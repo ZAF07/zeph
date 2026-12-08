@@ -45,6 +45,7 @@ from companion.core.journey_rules import (
 )
 from companion.core.memory_retrieval import format_local_time
 from companion.core.models import (
+    CasualPlanForm,
     Curiosity,
     CuriosityAim,
     CuriosityChanges,
@@ -62,7 +63,6 @@ from companion.core.models import (
     LearningAimPurpose,
     LearningAimSource,
     LearningAimStatus,
-    ReplyPlanForm,
     TakenJourneyStep,
     Tier,
     UserSnapshot,
@@ -148,11 +148,11 @@ ASK_NEW_TIME = (
 
 @dataclass(frozen=True)
 class JourneySteps:
-    """The Journey steps a reply may take, numbered as the Reply Plan reads them.
+    """The Journey steps a reply may take, numbered as the Casual Planner reads them.
 
     Attributes:
         offered: The steps, by number, most to weigh first.
-        descriptions: What the Reply Plan is shown for each, by number.
+        descriptions: What the Casual Planner is shown for each, by number.
         details: What each step reads (its knowledge, a lens and the User's
             memory), by number; the reply is given it with the step taken.
         stage_by_step: The stage of each of the User's Journey steps, by
@@ -504,10 +504,10 @@ def describe_offered_step(
     details: str,
     time_zone: str | None,
 ) -> str:
-    """Write one Journey step as the Reply Plan reads it.
+    """Write one Journey step as the Casual Planner reads it.
 
     Args:
-        number: The number the Reply Plan takes it by.
+        number: The number the Casual Plan takes it by.
         offered: The step.
         formulation: The Journey's Formulation; None for none.
         details: What the step reads (its knowledge, a lens and the User's
@@ -546,7 +546,7 @@ def describe_journey_steps(
     settings_lines: Mapping[str, Sequence[str]],
     invited: Collection[JourneyStage],
 ) -> str:
-    """Write the Journey section of the Reply Plan's input.
+    """Write the Journey section of the Casual Plan's input.
 
     Args:
         steps: The Journey steps offered.
@@ -586,7 +586,7 @@ def describe_journey_steps(
 
 
 def invitation_lines(snapshot: UserSnapshot) -> dict[str, list[str]]:
-    """Read the invitation lines the Reply Plan is shown.
+    """Read the invitation lines the Casual Planner is shown.
 
     Args:
         snapshot: The User being answered.
@@ -602,7 +602,7 @@ def invitation_lines(snapshot: UserSnapshot) -> dict[str, list[str]]:
 
 
 def journey_aim(form_aim: LearningAim | None, offered: OfferedStep) -> LearningAim:
-    """Make the Learning Aim of a Journey step the Reply Plan took.
+    """Make the Learning Aim of a Journey step the Casual Plan took.
 
     Args:
         form_aim: The aim the model wrote; kept when it is already a Journey
@@ -634,12 +634,12 @@ def journey_aim(form_aim: LearningAim | None, offered: OfferedStep) -> LearningA
     )
 
 
-def apply_taken_step(form: ReplyPlanForm, steps: JourneySteps) -> ReplyPlanForm:
+def apply_taken_step(form: CasualPlanForm, steps: JourneySteps) -> CasualPlanForm:
     """Hold the form's Journey step to the steps shown, and make it the Learning Aim.
 
     Args:
         form: The form, as read.
-        steps: The steps the Reply Plan was shown.
+        steps: The steps the Casual Planner was shown.
 
     Returns:
         The form with no Journey step when it took one it wasn't shown, or
@@ -661,7 +661,7 @@ def format_journey_step_for_reply(
     """Write the Journey step the reply takes, for the reply's instructions.
 
     Args:
-        taken: The step the Reply Plan took; None for none.
+        taken: The step the Casual Plan took; None for none.
         steps: The steps it was shown.
 
     Returns:
@@ -691,7 +691,7 @@ def read_taken_step(value: object, steps: JourneySteps) -> TakenJourneyStep | No
     Args:
         value: The field's value, e.g. {"number": 1, "raised_by_user":
             false}.
-        steps: The steps the Reply Plan was shown, by number.
+        steps: The steps the Casual Planner was shown, by number.
 
     Returns:
         The step taken; None for none, or a number not shown.
@@ -798,7 +798,7 @@ class JourneySteering:
     def next_steps(
         self, snapshot: UserSnapshot, struggling: bool, means: str
     ) -> JourneySteps:
-        """List the Journey steps the Reply Plan may take now, in order.
+        """List the Journey steps the Casual Planner may take now, in order.
 
         Args:
             snapshot: The User being answered.
@@ -808,7 +808,7 @@ class JourneySteering:
 
         Returns:
             The steps, numbered from 1, most to weigh first, each with what
-            the Reply Plan is shown, and each of the User's steps' stage;
+            the Casual Planner is shown, and each of the User's steps' stage;
             no steps when there are none or they are struggling.
         """
         user_id = snapshot.user.id
@@ -883,7 +883,7 @@ class JourneySteering:
         Args:
             snapshot: The User the reply went to.
             conversation_id: The Conversation it was sent in.
-            taken: The step the Reply Plan took; None for none.
+            taken: The step the Casual Plan took; None for none.
             steps: The steps it was shown.
         """
         if taken is None:

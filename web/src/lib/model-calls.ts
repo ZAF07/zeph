@@ -5,7 +5,7 @@ import type {
   LearningAimSource,
   LearningAimStatus,
   ModelStep,
-  ReplyPlanShape,
+  CasualPlanShape,
   TraceKind,
   UnderstandingShape,
 } from "@/lib/api-client";
@@ -14,7 +14,7 @@ import type {
 export const modelSteps: { id: ModelStep; label: string }[] = [
   { id: "safeguard", label: "Safeguard" },
   { id: "understanding", label: "Understanding" },
-  { id: "reply_plan", label: "Reply Plan" },
+  { id: "casual_planner", label: "Casual Planner" },
   { id: "photo", label: "Photo" },
   { id: "reply", label: "Reply" },
   { id: "check_in", label: "Check-in" },
@@ -168,14 +168,14 @@ export function understandingShapeFacts(
 }
 
 /**
- * Lists a Reply Plan's facts about Curiosities, as labels and values.
+ * Lists a Casual Plan's facts about Curiosities, as labels and values.
  *
- * @param shape - The Reply Plan's shape.
+ * @param shape - The Casual Plan's shape.
  * @returns "Curiosities offered: 2" and "Curiosity asked: Yes"; nothing for
  * a trace saved before they were recorded.
  */
 function curiosityFacts(
-  shape: ReplyPlanShape,
+  shape: CasualPlanShape,
 ): { label: string; value: string }[] {
   if (shape.curiosities_offered == null || shape.curiosity_asked == null) {
     return [];
@@ -219,15 +219,15 @@ function describeLearningAim(aim: LearningAimShape): string {
 }
 
 /**
- * Says what the Reply Plan's Learning Aim was, without its words.
+ * Says what the Casual Plan's Learning Aim was, without its words.
  *
- * @param shape - The Reply Plan's shape.
+ * @param shape - The Casual Plan's shape.
  * @returns "Learning aim: From curiosity · learning · 1 learned, 2 missing";
  * nothing when it held none, or on a trace saved before it was recorded,
  * since the two can't be told apart.
  */
 function learningAimFacts(
-  shape: ReplyPlanShape,
+  shape: CasualPlanShape,
 ): { label: string; value: string }[] {
   if (!shape.learning_aim) {
     return [];
@@ -238,17 +238,17 @@ function learningAimFacts(
 }
 
 /**
- * Lists the facts of a Reply Plan's shape, as labels and values.
+ * Lists the facts of a Casual Plan's shape, as labels and values.
  *
- * @param shape - The Reply Plan's shape.
+ * @param shape - The Casual Plan's shape.
  * @returns E.g. "Need picked: Be heard", "Lead Move: Calm", "Threads brought
  * up: 2 (1 lead, 1 weave)", "Read formed: Yes", "Read said: No", "Check-in
  * Kinds offered: 2", "Check-in Kind chosen: None", "Curiosities offered: 2",
  * "Curiosity asked: Yes", "Learning aim: From curiosity · learning · 1
  * learned, 2 missing".
  */
-export function replyPlanShapeFacts(
-  shape: ReplyPlanShape,
+export function casualPlanShapeFacts(
+  shape: CasualPlanShape,
 ): { label: string; value: string }[] {
   const broughtUp = shape.threads_led_with + shape.threads_woven_in;
   return [

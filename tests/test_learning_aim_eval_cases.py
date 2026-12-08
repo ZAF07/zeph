@@ -25,7 +25,7 @@ from companion.core.models import LearningAim, LearningAimSource, LearningAimSta
 from tests.fakes import FakeAuthVerifier, FakeChatChannel, FakeClock, ScriptedChatModel
 from tests.telegram_helpers import connect_telegram
 from tests.test_eval_helpers import seeded
-from tests.test_learning_aim_carry_over import CARRIED_OVER_A_BREAK, reply_plan_saw
+from tests.test_learning_aim_carry_over import CARRIED_OVER_A_BREAK, casual_planner_saw
 from tests.test_moves import reply_to
 from tests.test_understanding_eval_helpers import (
     CASE_FILE_START,
@@ -69,11 +69,11 @@ def test_aim_expectations_met_pass_each_check() -> None:
     checks = check_steps(expect, replace(NOTHING_RAISED, learning_aim=MONEY_AIM))
 
     assert checks == [
-        CheckResult("Reply Plan · aim from", True, "aim from the conversation"),
-        CheckResult("Reply Plan · aim status", True, "aim set aside"),
-        CheckResult("Reply Plan · aim changed", True, "aim changed"),
+        CheckResult("Casual Planner · aim from", True, "aim from the conversation"),
+        CheckResult("Casual Planner · aim status", True, "aim set aside"),
+        CheckResult("Casual Planner · aim changed", True, "aim changed"),
         CheckResult(
-            "Reply Plan · aim brushed off", True, "aim set aside as brushed off"
+            "Casual Planner · aim brushed off", True, "aim set aside as brushed off"
         ),
     ]
 
@@ -90,20 +90,20 @@ def test_aim_expectations_missed_fail_and_say_what_happened() -> None:
 
     assert checks == [
         CheckResult(
-            "Reply Plan · aim from",
+            "Casual Planner · aim from",
             False,
             "aim from the conversation, expected aim from a Curiosity",
         ),
         CheckResult(
-            "Reply Plan · aim status", False, "aim set aside, expected aim learned"
+            "Casual Planner · aim status", False, "aim set aside, expected aim learned"
         ),
         CheckResult(
-            "Reply Plan · aim changed",
+            "Casual Planner · aim changed",
             False,
             "aim changed, expected: aim didn't change",
         ),
         CheckResult(
-            "Reply Plan · aim brushed off",
+            "Casual Planner · aim brushed off",
             False,
             "aim set aside as brushed off, expected: aim not brushed off",
         ),
@@ -119,11 +119,11 @@ def test_no_aim_held_passes_an_expected_none_and_fails_an_expected_source() -> N
 
     assert checks == [
         CheckResult(
-            "Reply Plan · aim from",
+            "Casual Planner · aim from",
             False,
             "held no aim, expected aim from the conversation",
         ),
-        CheckResult("Reply Plan · aim status", True, "held no aim"),
+        CheckResult("Casual Planner · aim status", True, "held no aim"),
     ]
 
 
@@ -274,7 +274,7 @@ def test_the_conversation_before_a_break_carries_its_aim_into_the_next_reply(
 
     reply_to(client, chat_model, "ok back, where were we")
 
-    seen = reply_plan_saw(chat_model)
+    seen = casual_planner_saw(chat_model)
     assert (
         f"{CARRIED_OVER_A_BREAK}Learning aim (learning, from the conversation): "
         "understand their money situation. Learned so far: about 3 months of "

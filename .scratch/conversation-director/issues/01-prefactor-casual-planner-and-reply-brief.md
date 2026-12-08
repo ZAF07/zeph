@@ -1,6 +1,6 @@
 # 01 — Prefactor: Reply Plan becomes the Casual Planner, and the Composer reads a Reply Brief
 
-Status: ready-for-agent
+Status: in-progress
 Track: A
 Blocked by: —
 

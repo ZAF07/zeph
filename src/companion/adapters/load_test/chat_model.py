@@ -9,6 +9,7 @@ from companion.core.chat_settings import CLAIM_CHECK_PROMPT
 from companion.core.curiosities import ASKED_CHECK_PROMPT
 from companion.core.models import ChatLine, ModelAnswer, PhotoImage, PlatformSettings
 from companion.core.platform_settings import (
+    CASUAL_PLANNER_PROMPT,
     CHECK_IN_PROMPT,
     CURIOSITY_KEEPING_PROMPT,
     FORMULATION_PROMPT,
@@ -22,7 +23,6 @@ from companion.core.platform_settings import (
     PATTERN_PROMPT,
     PERSONAL_STICKER_KEEPING_PROMPT,
     PORTRAIT_PROMPT,
-    REPLY_PLAN_PROMPT,
     SAFEGUARD_PROMPT,
     UNDERSTANDING_PROMPT,
 )
@@ -50,7 +50,7 @@ class CallShape(StrEnum):
 
     SAFEGUARD = "safeguard"
     UNDERSTANDING = "understanding"
-    REPLY_PLAN = "reply plan"
+    CASUAL_PLANNER = "casual plan"
     REPLY = "reply"
     CHECK_IN = "check-in"
     JOURNEY_FOLLOW_UP = "journey follow-up"
@@ -82,7 +82,7 @@ def random_wait() -> float:
 def shape_of(instructions: str, settings: PlatformSettings) -> CallShape:
     """Tell which model call this is, from the prompts in Platform settings.
 
-    Most calls use one prompt as their whole instructions. The Reply Plan
+    Most calls use one prompt as their whole instructions. The Casual Plan
     ends with its prompt after the Outlook, and a Check-in and a Journey
     Follow-up with their prompts after the Persona. Anything else is a reply.
 
@@ -113,9 +113,9 @@ def shape_of(instructions: str, settings: PlatformSettings) -> CallShape:
     }
     if instructions in whole_prompts:
         return whole_prompts[instructions]
-    reply_plan_prompt = settings.get(REPLY_PLAN_PROMPT)
-    if reply_plan_prompt and instructions.endswith(reply_plan_prompt):
-        return CallShape.REPLY_PLAN
+    casual_planner_prompt = settings.get(CASUAL_PLANNER_PROMPT)
+    if casual_planner_prompt and instructions.endswith(casual_planner_prompt):
+        return CallShape.CASUAL_PLANNER
     check_in_prompt = settings.get(CHECK_IN_PROMPT)
     if check_in_prompt and instructions.endswith(check_in_prompt):
         return CallShape.CHECK_IN
@@ -148,8 +148,8 @@ def understanding_answer() -> str:
     )
 
 
-def reply_plan_answer(need: str) -> str:
-    """Write a Reply Plan form that listens, with no extras picked.
+def casual_planner_answer(need: str) -> str:
+    """Write a Casual Plan form that listens, with no extras picked.
 
     Args:
         need: The Need to pick; one Admins have set.
@@ -200,7 +200,7 @@ class LoadTestChatModel:
 
     Each call waits a random 3 to 8 seconds, then answers in the shape the
     app expects for that call: a risk label for the Safeguard, a form for
-    the Understanding and Reply Plan, a Check-in decision, empty lists for
+    the Understanding and Casual Plan, a Check-in decision, empty lists for
     the Conversation-end keeping steps, and a short reply otherwise. The
     call is told apart by comparing its instructions with the prompts in
     Platform settings, read again on each call, so Admin edits still match.
@@ -273,8 +273,8 @@ class LoadTestChatModel:
                 return "none"
             case CallShape.UNDERSTANDING:
                 return understanding_answer()
-            case CallShape.REPLY_PLAN:
-                return reply_plan_answer(self._first_need())
+            case CallShape.CASUAL_PLANNER:
+                return casual_planner_answer(self._first_need())
             case CallShape.CHECK_IN:
                 return self._check_in_answer(history)
             case CallShape.JOURNEY_FOLLOW_UP:
@@ -309,7 +309,7 @@ class LoadTestChatModel:
                 return CANNED_REPLY
 
     def _first_need(self) -> str:
-        """Name the first Need Admins set, for the Reply Plan to pick.
+        """Name the first Need Admins set, for the Casual Plan to pick.
 
         Returns:
             Its name; a stock one when there are none.

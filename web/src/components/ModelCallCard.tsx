@@ -10,13 +10,13 @@ import {
   formatDuration,
   formatTokens,
   modelStepLabel,
-  replyPlanShapeFacts,
+  casualPlanShapeFacts,
   understandingShapeFacts,
 } from "@/lib/model-calls";
 
 /**
  * One model call in a trace: its step, model, tokens, time taken, the tools
- * it called, its error and the shape of its Understanding, Reply Plan,
+ * it called, its error and the shape of its Understanding, Casual Plan,
  * brought-up check on a Woven-in Check-in or Curiosity keeping at a
  * Conversation end, then its content when it was kept.
  *
@@ -41,8 +41,8 @@ export function ModelCallCard({ call }: { call: ModelCall }) {
     ...(call.understanding_shape
       ? understandingShapeFacts(call.understanding_shape)
       : []),
-    ...(call.reply_plan_shape
-      ? replyPlanShapeFacts(call.reply_plan_shape)
+    ...(call.casual_plan_shape
+      ? casualPlanShapeFacts(call.casual_plan_shape)
       : []),
     ...(call.check_in_shape ? checkInShapeFacts(call.check_in_shape) : []),
     ...(call.curiosity_keeping_shape

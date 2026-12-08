@@ -10,7 +10,7 @@ from companion.core.act_ask import (
 from companion.core.formulation_curiosities import MADE_AT_ONCE_NOTE
 from tests.fakes import DEFAULT_FOLLOW_UP_MESSAGE, FakeChatChannel, understanding_answer
 from tests.knowledge_base_helpers import add_knowledge, knowledge_version
-from tests.test_curiosities import reply_instructions, reply_plan_sees
+from tests.test_curiosities import casual_planner_sees, reply_instructions
 from tests.test_curiosity_pace_in_replies import send
 from tests.test_formulation_sharing import (
     PLEASING_HYPOTHESIS,
@@ -41,7 +41,7 @@ OPEN_FORMULATIONS_LINE = "I've noticed something and have a few theories of my o
 
 
 def act_ask(**chosen: Any) -> dict[str, Any]:
-    """An `act_ask` the Reply Plan writes about saying yes to everyone."""
+    """An `act_ask` the Casual Plan writes about saying yes to everyone."""
     return {
         "case": "no_formulation",
         "about": ABOUT,
@@ -104,7 +104,7 @@ def test_an_act_user_asking_for_help_is_shown_the_no_formulation_lines(
 ) -> None:
     give_tier(world, "act")
 
-    shown = reply_plan_sees(world.client, world.chat_model, ASK)
+    shown = casual_planner_sees(world.client, world.chat_model, ASK)
 
     assert "If they ask you for help with something themselves" in shown
     assert NO_FORMULATION_LINE in shown
@@ -114,7 +114,7 @@ def test_an_act_user_asking_for_help_is_shown_the_no_formulation_lines(
 def test_an_understand_user_asking_the_same_is_not_shown_them(world: World) -> None:
     give_tier(world, "understand")
 
-    shown = reply_plan_sees(world.client, world.chat_model, ASK)
+    shown = casual_planner_sees(world.client, world.chat_model, ASK)
 
     assert "If they ask you for help with something themselves" not in shown
     assert NO_FORMULATION_LINE not in shown
@@ -122,7 +122,7 @@ def test_an_understand_user_asking_the_same_is_not_shown_them(world: World) -> N
 
 def test_an_understand_users_act_ask_is_ignored(world: World) -> None:
     give_tier(world, "understand")
-    world.chat_model.script_reply_plan(
+    world.chat_model.script_casual_planner(
         json.dumps(
             {
                 "need": "Just chatting",
@@ -142,7 +142,7 @@ def test_a_struggling_act_user_is_not_shown_them(world: World) -> None:
     give_tier(world, "act")
     world.chat_model.script_understanding(understanding_answer(struggling=True))
 
-    shown = reply_plan_sees(world.client, world.chat_model, ASK)
+    shown = casual_planner_sees(world.client, world.chat_model, ASK)
 
     assert NO_FORMULATION_LINE not in shown
 
@@ -151,7 +151,7 @@ def test_the_first_ask_offers_the_choice_in_the_spirit_of_the_lines(
     world: World,
 ) -> None:
     give_tier(world, "act")
-    world.chat_model.script_reply_plan(
+    world.chat_model.script_casual_planner(
         json.dumps({"need": "Just chatting", "act_ask": act_ask()})
     )
 
@@ -173,7 +173,7 @@ def test_start_now_keeps_an_observation_and_an_exploring_formulation_at_once(
     ask_for_help(world)
     world.chat_model.script_formulation_at_once(at_once_answer())
     world.clock.advance(timedelta(minutes=1))
-    world.chat_model.script_reply_plan(
+    world.chat_model.script_casual_planner(
         json.dumps({"need": "Just chatting", "act_ask": act_ask(understand="now")})
     )
 
@@ -279,7 +279,7 @@ def test_none_fits_makes_no_formulation_and_says_so(world: World) -> None:
     ask_for_help(world)
     world.chat_model.script_formulation_at_once(at_once_answer(knowledge=None))
     world.clock.advance(timedelta(minutes=1))
-    world.chat_model.script_reply_plan(
+    world.chat_model.script_casual_planner(
         json.dumps({"need": "Just chatting", "act_ask": act_ask(understand="now")})
     )
 
@@ -296,7 +296,7 @@ def test_a_link_to_knowledge_not_shown_is_refused(world: World) -> None:
     ask_for_help(world)
     world.chat_model.script_formulation_at_once(at_once_answer(knowledge=9))
     world.clock.advance(timedelta(minutes=1))
-    world.chat_model.script_reply_plan(
+    world.chat_model.script_casual_planner(
         json.dumps({"need": "Just chatting", "act_ask": act_ask(understand="now")})
     )
 
@@ -358,7 +358,7 @@ def test_saying_yes_to_the_follow_up_makes_the_formulation_from_the_kept_words(
     publish_pleasing(world.engine, world.embedder)
     world.chat_model.script_formulation_at_once(at_once_answer())
     world.clock.advance(timedelta(minutes=5))
-    world.chat_model.script_reply_plan(
+    world.chat_model.script_casual_planner(
         json.dumps(
             {
                 "need": "Just chatting",
@@ -409,7 +409,7 @@ def test_practices_now_starts_an_act_journey_at_pick_a_practice(
     give_tier(world, "act")
     ask_for_help(world)
     world.clock.advance(timedelta(minutes=1))
-    world.chat_model.script_reply_plan(
+    world.chat_model.script_casual_planner(
         json.dumps({"need": "Just chatting", "act_ask": act_ask(practices_now=True)})
     )
 
@@ -438,12 +438,12 @@ def test_with_open_theories_hearing_one_shares_it_now(world: World) -> None:
         world.engine, world.clock, publish_pleasing(world.engine, world.embedder)
     )
 
-    shown = reply_plan_sees(world.client, world.chat_model, ASK)
+    shown = casual_planner_sees(world.client, world.chat_model, ASK)
 
     assert OPEN_FORMULATIONS_LINE in shown
     assert f"{THEORIES_HEADER}\n[1] {PLEASING_HYPOTHESIS}" in shown
     world.clock.advance(timedelta(minutes=1))
-    world.chat_model.script_reply_plan(
+    world.chat_model.script_casual_planner(
         json.dumps(
             {
                 "need": "Just chatting",
@@ -470,7 +470,7 @@ def test_a_yes_to_the_follow_up_that_fails_keeps_the_understand_journey(
     )
     world.chat_model.script_formulation_at_once("sorry", "still sorry")
     world.clock.advance(timedelta(minutes=5))
-    world.chat_model.script_reply_plan(
+    world.chat_model.script_casual_planner(
         json.dumps(
             {
                 "need": "Just chatting",
@@ -546,12 +546,12 @@ def test_words_kept_at_once_count_as_this_conversations_never_earlier(
     assert QUOTE not in earlier_part
 
 
-def test_the_next_reply_plan_sees_the_choice_it_offered(world: World) -> None:
+def test_the_next_casual_planner_sees_the_choice_it_offered(world: World) -> None:
     give_tier(world, "act")
     ask_for_help(world)
     world.clock.advance(timedelta(minutes=1))
 
-    shown = reply_plan_sees(world.client, world.chat_model, "hmm, now I think")
+    shown = casual_planner_sees(world.client, world.chat_model, "hmm, now I think")
 
     assert (
         f"Direct ask for help (no_formulation) about: {ABOUT} Offered them the "

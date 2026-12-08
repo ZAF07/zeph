@@ -24,7 +24,7 @@ const plainUsersTrace: ModelCallTraceDetails = {
   user_name: "Maya Lin",
   user_email: "maya@example.com",
   started_at: "2026-11-14T10:30:00Z",
-  steps: ["safeguard", "understanding", "reply_plan", "reply"],
+  steps: ["safeguard", "understanding", "casual_planner", "reply"],
   tokens_in: 1200,
   tokens_out: 80,
   duration_ms: 2400,
@@ -46,7 +46,7 @@ const plainUsersTrace: ModelCallTraceDetails = {
       understanding_shape: null,
       check_in_shape: null,
       curiosity_keeping_shape: null,
-      reply_plan_shape: null,
+      casual_plan_shape: null,
     },
     {
       id: "c4",
@@ -68,11 +68,11 @@ const plainUsersTrace: ModelCallTraceDetails = {
       },
       check_in_shape: null,
       curiosity_keeping_shape: null,
-      reply_plan_shape: null,
+      casual_plan_shape: null,
     },
     {
       id: "c6",
-      step: "reply_plan",
+      step: "casual_planner",
       model: "deepseek-flash",
       thinking: true,
       started_at: "2026-11-14T10:30:00Z",
@@ -85,7 +85,7 @@ const plainUsersTrace: ModelCallTraceDetails = {
       understanding_shape: null,
       check_in_shape: null,
       curiosity_keeping_shape: null,
-      reply_plan_shape: {
+      casual_plan_shape: {
         need: "Be heard",
         lead_move: "Calm",
         support_move: null,
@@ -124,7 +124,7 @@ const plainUsersTrace: ModelCallTraceDetails = {
       understanding_shape: null,
       check_in_shape: { kind: "A follow-up", brought_up: true },
       curiosity_keeping_shape: null,
-      reply_plan_shape: null,
+      casual_plan_shape: null,
     },
     {
       id: "c2",
@@ -141,7 +141,7 @@ const plainUsersTrace: ModelCallTraceDetails = {
       understanding_shape: null,
       check_in_shape: null,
       curiosity_keeping_shape: null,
-      reply_plan_shape: null,
+      casual_plan_shape: null,
     },
   ],
 };
@@ -186,7 +186,7 @@ const adminsTrace: ModelCallTraceDetails = {
       understanding_shape: null,
       check_in_shape: null,
       curiosity_keeping_shape: null,
-      reply_plan_shape: null,
+      casual_plan_shape: null,
     },
   ],
 };
@@ -222,7 +222,7 @@ describe("ModelCallTraceView", () => {
     expect(screen.queryByText("Instructions")).not.toBeInTheDocument();
   });
 
-  it("shows the Understanding and the Reply Plan as separate steps, each with its own facts", async () => {
+  it("shows the Understanding and the Casual Plan as separate steps, each with its own facts", async () => {
     apiClient.getModelCallTrace.mockResolvedValue(plainUsersTrace);
 
     renderWithQueries(<ModelCallTraceView traceId="t1" />);
@@ -230,7 +230,7 @@ describe("ModelCallTraceView", () => {
     const understanding = await screen.findByRole("article", {
       name: "Understanding",
     });
-    const replyPlan = screen.getByRole("article", { name: "Reply Plan" });
+    const casualPlan = screen.getByRole("article", { name: "Casual Planner" });
     const factValue = (card: HTMLElement, label: string) =>
       within(card).getByText(label).nextElementSibling?.textContent;
     expect(factValue(understanding, "Mood intensity")).toBe("Strong");
@@ -240,24 +240,24 @@ describe("ModelCallTraceView", () => {
     expect(
       within(understanding).queryByText("Need picked"),
     ).not.toBeInTheDocument();
-    expect(factValue(replyPlan, "Need picked")).toBe("Be heard");
-    expect(factValue(replyPlan, "Lead Move")).toBe("Calm");
-    expect(factValue(replyPlan, "Supporting Move")).toBe("None");
-    expect(factValue(replyPlan, "Life Threads reminded")).toBe("3");
-    expect(factValue(replyPlan, "Threads brought up")).toBe(
+    expect(factValue(casualPlan, "Need picked")).toBe("Be heard");
+    expect(factValue(casualPlan, "Lead Move")).toBe("Calm");
+    expect(factValue(casualPlan, "Supporting Move")).toBe("None");
+    expect(factValue(casualPlan, "Life Threads reminded")).toBe("3");
+    expect(factValue(casualPlan, "Threads brought up")).toBe(
       "2 (1 lead, 1 weave)",
     );
-    expect(factValue(replyPlan, "Threads left alone")).toBe("1");
-    expect(factValue(replyPlan, "Threads held back")).toBe("1");
-    expect(factValue(replyPlan, "Read formed")).toBe("Yes");
-    expect(factValue(replyPlan, "Read said")).toBe("No");
-    expect(factValue(replyPlan, "Check-in Kinds offered")).toBe("4");
-    expect(factValue(replyPlan, "Check-in Kind chosen")).toBe("A follow-up");
-    expect(factValue(replyPlan, "Learning aim")).toBe(
+    expect(factValue(casualPlan, "Threads left alone")).toBe("1");
+    expect(factValue(casualPlan, "Threads held back")).toBe("1");
+    expect(factValue(casualPlan, "Read formed")).toBe("Yes");
+    expect(factValue(casualPlan, "Read said")).toBe("No");
+    expect(factValue(casualPlan, "Check-in Kinds offered")).toBe("4");
+    expect(factValue(casualPlan, "Check-in Kind chosen")).toBe("A follow-up");
+    expect(factValue(casualPlan, "Learning aim")).toBe(
       "From curiosity · learning · 1 learned, 2 missing",
     );
     expect(
-      within(replyPlan).queryByText("Mood intensity"),
+      within(casualPlan).queryByText("Mood intensity"),
     ).not.toBeInTheDocument();
     const reply = screen.getByRole("article", { name: "Reply" });
     expect(within(reply).queryByText("Need picked")).not.toBeInTheDocument();
@@ -288,7 +288,7 @@ describe("ModelCallTraceView", () => {
           id: "c10",
           step: "curiosities",
           understanding_shape: null,
-          reply_plan_shape: null,
+          casual_plan_shape: null,
           check_in_shape: null,
           curiosity_keeping_shape: {
             written_from_aims: 1,

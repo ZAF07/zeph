@@ -42,11 +42,11 @@ Three inputs:
 
 | Input | What goes in |
 |---|---|
-| `instructions` | The step's prompt, with the Persona's voice in front for calls that speak to the User, or its Outlook in front for the Reply Plan. Stays the same from call to call, so a provider can cache it. |
+| `instructions` | The step's prompt, with the Persona's voice in front for calls that speak to the User, or its Outlook in front for the Casual Planner. Stays the same from call to call, so a provider can cache it. |
 | `message_instructions` | Made for this one call. Only the Reply uses it today. |
 | `history` | The Reply gets the Recent Messages as chat turns. Every other step gets one user line: a text code builds for that step (`describe_...` functions; the Safeguard gets a transcript of the Recent Messages). |
 
-Tools are offered to two steps only: the Reply (web search, settings, stickers, photos) and the Reply Plan (`past_day`). The tool loop lives in the adapter, up to `MAX_TOOL_ROUNDS` (4, in `src/companion/adapters/chat_tools.py`), then the model must answer without tools.
+Tools are offered to two steps only: the Reply (web search, settings, stickers, photos) and the Casual Plan (`past_day`). The tool loop lives in the adapter, up to `MAX_TOOL_ROUNDS` (4, in `src/companion/adapters/chat_tools.py`), then the model must answer without tools.
 
 ## Providers
 
@@ -73,7 +73,7 @@ Each value of `ModelStep` (`src/companion/core/models.py`). Setting names are ke
 |---|---|---|---|---|
 | `safeguard` | Checks each text for risk | `safeguard_prompt` | `safeguard_model` | `safeguard_thinking` |
 | `understanding` | Reads what the User said, means and feels | `understanding_prompt` | `understanding_model` | `understanding_thinking` |
-| `reply_plan` | Forms the Read; picks Need, Moves, what the reply uses | `persona_outlook` + `reply_plan_prompt` | `reply_plan_model` | `reply_plan_thinking` |
+| `casual_plan` | Forms the Read; picks Need, Moves, what the reply uses | `persona_outlook` + `casual_planner_prompt` | `casual_planner_model` | `casual_planner_thinking` |
 | `reply` | Writes the reply, with tools | `persona` + `response_prompt` + sections | `response_model` | `response_thinking` |
 | `photo` | Describes a photo | `photo_description_prompt` | `photo_model` | `photo_thinking` |
 | `check_in` | A Check-in sent on its own | `persona` + `check_in_prompt` | `check_in_model` | `check_in_thinking` |
@@ -129,7 +129,7 @@ Per call, `UsageRecordingChatModel` adds `tokens_in` and `tokens_out` to the Use
 | Shape | On which call |
 |---|---|
 | `understanding_shape` | Understanding: mood intensity, cause known, struggling, past look-ups |
-| `reply_plan_shape` | Reply Plan: the Need, Moves, how many Life Threads, the Read, Check-in Kinds |
+| `casual_plan_shape` | Casual Plan: the Need, Moves, how many Life Threads, the Read, Check-in Kinds |
 | `check_in_shape` | Brought-up check: the Check-in Kind and whether it was brought up |
 | `tagging_shape` | Pattern tagging: how many Observations were tagged and dropped |
 

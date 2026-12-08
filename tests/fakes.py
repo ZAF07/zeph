@@ -574,7 +574,7 @@ def understanding_answer(
     )
 
 
-def reply_plan_answer(
+def casual_planner_answer(
     need: str = "Just chatting",
     memory_categories: Sequence[str] = (),
     guidance: str = "Just saying hi.",
@@ -600,7 +600,7 @@ def reply_plan_answer(
     journey_step: object = None,
     act_ask: object = None,
 ) -> str:
-    """Build the form the Reply Plan model answers with.
+    """Build the form the Casual Planner model answers with.
 
     Args:
         need: The Need's name.
@@ -693,13 +693,13 @@ def reply_plan_answer(
 class ScriptedChatModel:
     """Chat model that returns pre-written replies and records each call.
 
-    Safeguard, memory processing, Understanding, Reply Plan, Life Thread
+    Safeguard, memory processing, Understanding, Casual Plan, Life Thread
     keeping, Curiosity keeping, Move Outcome keeping, Portrait writing,
     Personal Sticker keeping and brought-up check calls are told apart by
     their instructions and kept apart from reply calls, each with its own
     script. The Safeguard defaults to "none",
-    the Understanding to `understanding_answer()`, the Reply Plan to
-    `reply_plan_answer()`, Life Thread, Pattern, Curiosity and Move Outcome
+    the Understanding to `understanding_answer()`, the Casual Plan to
+    `casual_planner_answer()`, Life Thread, Pattern, Curiosity and Move Outcome
     keeping to none kept, arguing the other side to no better
     explanation, Portrait writing to an empty answer (no
     Portrait), the brought-up check to "no", the check that a reply asked
@@ -719,7 +719,7 @@ class ScriptedChatModel:
         safeguard_prompt: str = "",
         memory_processing_prompt: str = "",
         understanding_prompt: str = "",
-        reply_plan_prompt: str = "",
+        casual_planner_prompt: str = "",
         sticker_keeping_prompt: str = "",
         thread_keeping_prompt: str = "",
         portrait_prompt: str = "",
@@ -741,7 +741,7 @@ class ScriptedChatModel:
                 post-conversation processing call.
             understanding_prompt: The instructions that mark an
                 Understanding call.
-            reply_plan_prompt: The prompt that ends a Reply Plan call's
+            casual_planner_prompt: The prompt that ends a Casual Planner call's
                 instructions, after the Outlook.
             sticker_keeping_prompt: The instructions that mark a Personal
                 Sticker keeping call.
@@ -770,7 +770,7 @@ class ScriptedChatModel:
         self._safeguard_answers: list[str | Exception] = []
         self._processing_answers: list[str | Exception] = []
         self._understanding_answers: list[str | Exception] = []
-        self._reply_plan_answers: list[str | Exception | ToolCall] = []
+        self._casual_planner_answers: list[str | Exception | ToolCall] = []
         self._sticker_keeping_answers: list[str | Exception] = []
         self._thread_keeping_answers: list[str | Exception] = []
         self._portrait_answers: list[str | Exception] = []
@@ -789,7 +789,7 @@ class ScriptedChatModel:
         self.safeguard_prompt = safeguard_prompt
         self.memory_processing_prompt = memory_processing_prompt
         self.understanding_prompt = understanding_prompt
-        self.reply_plan_prompt = reply_plan_prompt
+        self.casual_planner_prompt = casual_planner_prompt
         self.sticker_keeping_prompt = sticker_keeping_prompt
         self.thread_keeping_prompt = thread_keeping_prompt
         self.curiosity_keeping_prompt = curiosity_keeping_prompt
@@ -806,7 +806,7 @@ class ScriptedChatModel:
         self.safeguard_calls: list[ChatModelCall] = []
         self.processing_calls: list[ChatModelCall] = []
         self.understanding_calls: list[ChatModelCall] = []
-        self.reply_plan_calls: list[ChatModelCall] = []
+        self.casual_planner_calls: list[ChatModelCall] = []
         self.sticker_keeping_calls: list[ChatModelCall] = []
         self.thread_keeping_calls: list[ChatModelCall] = []
         self.portrait_calls: list[ChatModelCall] = []
@@ -867,16 +867,16 @@ class ScriptedChatModel:
         """
         self._understanding_answers.extend(answers)
 
-    def script_reply_plan(self, *answers: str | Exception | ToolCall) -> None:
-        """Queue Reply Plan answers, one per call.
+    def script_casual_planner(self, *answers: str | Exception | ToolCall) -> None:
+        """Queue Casual Plan answers, one per call.
 
         Args:
-            answers: The forms, e.g. from `reply_plan_answer()`; an exception
+            answers: The forms, e.g. from `casual_planner_answer()`; an exception
                 is raised instead of returned, to act like a failing model. A
                 tool call is run with the offered tool before the next answer
                 is returned.
         """
-        self._reply_plan_answers.extend(answers)
+        self._casual_planner_answers.extend(answers)
 
     def script_thread_keeping(self, *answers: str | Exception) -> None:
         """Queue Life Thread keeping answers, one per call.
@@ -1175,20 +1175,22 @@ class ScriptedChatModel:
                 if self._understanding_answers
                 else understanding_answer()
             )
-        elif self.reply_plan_prompt and instructions.endswith(self.reply_plan_prompt):
-            self.reply_plan_calls.append(call)
-            self.call_order.append("reply_plan")
+        elif self.casual_planner_prompt and instructions.endswith(
+            self.casual_planner_prompt
+        ):
+            self.casual_planner_calls.append(call)
+            self.call_order.append("casual_planner")
             answer = (
-                self._reply_plan_answers.pop(0)
-                if self._reply_plan_answers
-                else reply_plan_answer()
+                self._casual_planner_answers.pop(0)
+                if self._casual_planner_answers
+                else casual_planner_answer()
             )
             while isinstance(answer, ToolCall):
                 [tool] = [tool for tool in tools if tool.name == answer.name]
                 result = tool.run(answer.arguments)
                 call.tool_results.append(result)
                 tool_calls.append(ToolCallRecord(answer.name, answer.arguments, result))
-                answer = self._reply_plan_answers.pop(0)
+                answer = self._casual_planner_answers.pop(0)
         elif self.thread_keeping_prompt and instructions == self.thread_keeping_prompt:
             self.thread_keeping_calls.append(call)
             self.call_order.append("thread_keeping")

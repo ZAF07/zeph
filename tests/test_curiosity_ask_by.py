@@ -14,9 +14,9 @@ from tests.fakes import (
 from tests.telegram_helpers import connect_telegram
 from tests.test_curiosities import (
     PRESENTATION,
+    casual_planner_sees,
     end_conversation,
     new_curiosity,
-    reply_plan_sees,
     stored_curiosities,
 )
 from tests.test_older_summaries import set_settings
@@ -111,9 +111,9 @@ def test_a_curiosity_past_its_ask_by_day_is_not_offered(
     )
 
     clock.advance(timedelta(days=5))
-    on_the_last_day = reply_plan_sees(client, chat_model, "hey you")
+    on_the_last_day = casual_planner_sees(client, chat_model, "hey you")
     clock.advance(timedelta(days=1))
-    the_day_after = reply_plan_sees(client, chat_model, "morning")
+    the_day_after = casual_planner_sees(client, chat_model, "morning")
 
     assert f"[1] {INTERVIEW}" in on_the_last_day
     assert INTERVIEW not in the_day_after

@@ -13,6 +13,8 @@ from companion.core.evals.cases import (
 )
 from companion.core.life_threads import name_keys
 from companion.core.models import (
+    CasualPlan,
+    CasualPlanForm,
     Conversation,
     ConversationMessage,
     Curiosity,
@@ -38,8 +40,6 @@ from companion.core.models import (
     Pattern,
     PatternStatus,
     PatternToSave,
-    ReplyPlan,
-    ReplyPlanForm,
     UserPortrait,
 )
 from companion.core.move_outcomes import text_to_embed
@@ -126,15 +126,15 @@ def add_conversation_before_break(
     before_break: EvalConversationBeforeBreak,
     now: datetime,
 ) -> None:
-    """Save a Conversation that ended hours ago, its last Reply Plan holding an aim.
+    """Save a Conversation that ended hours ago, its last Casual Plan holding an aim.
 
     Its messages are a minute apart, the last one when it ended. The Reply
     Plan of the User's last message holds the aim, still being learned, so
-    the case's first Reply Plan is shown it to pick back up. It is saved
+    the case's first Casual Planner is shown it to pick back up. It is saved
     as processed, so the Conversation-end steps never run on it.
 
     Args:
-        repositories: Where Conversations and Reply Plans are stored.
+        repositories: Where Conversations and Casual Plans are stored.
         user_id: The User's ID.
         before_break: The Conversation and its aim.
         now: When the case's first Message is sent.
@@ -169,13 +169,13 @@ def add_conversation_before_break(
         learned_so_far=tuple(before_break.learned_so_far),
         still_missing=tuple(before_break.still_missing),
     )
-    repositories.reply_plans.add(
-        ReplyPlan(
+    repositories.casual_plans.add(
+        CasualPlan(
             id=uuid4(),
             user_id=user_id,
             conversation_id=conversation.id,
             message_id=last_from_person.id,
-            form=ReplyPlanForm(need=MADE_UP_NEED, learning_aim=aim),
+            form=CasualPlanForm(need=MADE_UP_NEED, learning_aim=aim),
             need=MADE_UP_NEED,
             asked_why=False,
             made_at=last_from_person.sent_at,

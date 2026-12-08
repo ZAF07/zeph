@@ -205,9 +205,11 @@ def test_a_reply_starts_a_conversation_the_curiosity_was_raised_in(
         "so... how did the presentation go?",
         "it went great!",
     ]
-    reply_plan_saw = without_times(chat_model.reply_plan_calls[-1].history[0].text)
-    assert "whose time has come:\nNone." in reply_plan_saw
-    assert WEDDING not in reply_plan_saw
+    casual_planner_saw = without_times(
+        chat_model.casual_planner_calls[-1].history[0].text
+    )
+    assert "whose time has come:\nNone." in casual_planner_saw
+    assert WEDDING not in casual_planner_saw
     presentation, _ = stored_curiosities(engine)
     assert presentation["raised_conversation_id"] is not None
 

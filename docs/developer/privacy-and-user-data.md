@@ -11,7 +11,7 @@ Anything that came from a User, or that Zeph wrote about them:
 | Messages (text, photos, stickers, replied-to text) | `conversation_messages`, under `conversations` |
 | User Memory: Memory Items, Day Summaries, Shared Photos | `memory_items`, `day_summaries`, `shared_photos` |
 | User Memory: Life Threads, Patterns, Observations (the User's quotes), Move Outcomes, User Portrait | `life_threads`, `patterns`, `observations`, `move_outcomes`, `user_portraits` |
-| What Zeph keeps that the User doesn't see: Understandings, Reply Plans, Curiosities, Explorations, Predictions | `understandings`, `reply_plans`, `curiosities`, `explorations`, `predictions` |
+| What Zeph keeps that the User doesn't see: Understandings, Casual Plans, Curiosities, Explorations, Predictions | `understandings`, `casual_plans`, `curiosities`, `explorations`, `predictions` |
 | Model Call Log entries (content, for Admins' own chats) | `model_calls` |
 | Personal Stickers, Check-in history, Telegram Connection | `personal_stickers`, `check_ins`, `telegram_connections` |
 | Profile and settings (name, onboarding answers, switches) | `users` |
@@ -33,7 +33,7 @@ How it works:
 
 - `delete_user_data` calls `delete_for_user(user_id)` on each repository, in one transaction.
 - Each `delete_for_user` is on a port in `src/companion/core/ports.py` and built in `src/companion/adapters/postgres/repositories.py`.
-- Tables with no `delete_for_user` of their own go through `ON DELETE CASCADE` foreign keys. Understandings, Reply Plans, `patterns_in_mind` and `life_threads_in_mind` go with their Conversation. Predictions, `pattern_reactions` and `pattern_evidence` go with their Pattern.
+- Tables with no `delete_for_user` of their own go through `ON DELETE CASCADE` foreign keys. Understandings, Casual Plans, `patterns_in_mind` and `life_threads_in_mind` go with their Conversation. Predictions, `pattern_reactions` and `pattern_evidence` go with their Pattern.
 - In chat, the "deleted" reply is sent but not saved, so nothing of theirs is left.
 - If the auth provider fails, the account stays on `pending_auth_account_deletions`. `ScheduledWork.tick` calls `delete_pending_auth_accounts` to try again. The User's data is gone either way.
 - The last Admin can't delete their account (`refuse_if_last_admin`).
@@ -64,7 +64,7 @@ User Memory can't be turned off (ADR-0040). Users are told at Onboarding that Ze
 |---|---|
 | Messages sent before the cutoff (`delete_messages_sent_before`) | Conversations (the rows) |
 | Model Call Log entries started before the cutoff | Day Summaries, Memory Items, Life Threads, Shared Photos, Observations (with quotes), Patterns, Personal Stickers |
-| Understandings and Reply Plans (cascade from their message) | |
+| Understandings and Casual Plans (cascade from their message) | |
 
 Why quotes outlive it: ADR 0027. An Observation keeps its own short quote, never the whole message. Rule of thumb for a new table that copies a User's words: delete it with messages (FK to `conversation_messages` with `ON DELETE CASCADE`), or, like quotes, let the User see and delete it, and tell them.
 
@@ -85,7 +85,7 @@ Admins see counts and shapes, never words.
 Code: `ModelCallLog` in `src/companion/core/model_call_log.py`.
 
 - Every call keeps: step, model, thinking, tokens, time, the error's type name (never its message), and tool names.
-- Some steps also keep a shape, never words: `record_understanding_shape`, `record_reply_plan_shape`, `record_check_in_shape`, `record_tagging_shape`.
+- Some steps also keep a shape, never words: `record_understanding_shape`, `record_casual_plan_shape`, `record_check_in_shape`, `record_tagging_shape`.
 - Full content (instructions, history, tools, tool calls, answer, reasoning) is saved only when `_keeps_content` says so: the User is an Admin, or `content_for_everyone` is on (Eval runs only).
 - The rule is by who the User is, not by step. Every step of a plain User's call saves no content.
 - `MODEL_CALL_DEVELOPER_LOGS=true` writes full content to the developer logs, for local and worktree runs. It is off by default and must stay off in production.

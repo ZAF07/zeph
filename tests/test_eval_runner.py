@@ -52,7 +52,7 @@ from tests.fakes import (
     FakePhotoViewer,
     ScriptedChatModel,
     ToolCall,
-    reply_plan_answer,
+    casual_planner_answer,
     understanding_answer,
     without_times,
 )
@@ -276,7 +276,7 @@ def test_settings_photo_and_understanding_cases_are_checked(
     understanding = results["just-saying-hi"]
     assert understanding["outcome"] == "pass", understanding
     assert understanding["checks"][0] == {
-        "name": "Reply Plan · need",
+        "name": "Casual Planner · need",
         "passed": True,
         "detail": "picked Just chatting",
         "group": "hi there",
@@ -309,8 +309,8 @@ def test_an_understanding_case_checks_whether_the_due_check_in_was_woven_in(
     add_cases(engine, woven_in_case)
     admin = owner_headers(client, auth_verifier)
     run = start_run(client, admin, EvalName.UNDERSTANDING)
-    chat_model.script_reply_plan(
-        reply_plan_answer(
+    chat_model.script_casual_planner(
+        casual_planner_answer(
             check_in={"kind": "A follow-up", "note": "Ask how the presentation went."}
         )
     )
@@ -324,9 +324,9 @@ def test_an_understanding_case_checks_whether_the_due_check_in_was_woven_in(
     assert [
         check["detail"]
         for check in result["checks"]
-        if check["name"] == "Reply Plan · woven in"
+        if check["name"] == "Casual Planner · woven in"
     ] == ["wove in the due Check-in", "said not now"]
-    [first_plan, second_plan] = chat_model.reply_plan_calls
+    [first_plan, second_plan] = chat_model.casual_planner_calls
     assert "A Check-in with them is due." in without_times(first_plan.history[0].text)
     assert "A Check-in with them is due." not in without_times(
         second_plan.history[0].text
@@ -380,8 +380,8 @@ def test_an_understanding_case_seeds_formulations_and_checks_the_one_said(
     add_cases(engine, formulation_case)
     admin = owner_headers(client, auth_verifier)
     run = start_run(client, admin, EvalName.UNDERSTANDING)
-    chat_model.script_reply_plan(
-        reply_plan_answer(
+    chat_model.script_casual_planner(
+        casual_planner_answer(
             read="A yes may feel safer to them than a no.",
             say_read=True,
             formulations_said=[1],
@@ -394,13 +394,13 @@ def test_an_understanding_case_seeds_formulations_and_checks_the_one_said(
 
     result = results_by_key(open_run(client, admin, run["id"]))["told-formulation"]
     assert result["outcome"] == "pass", result
-    shown = without_times(chat_model.reply_plan_calls[0].history[0].text)
+    shown = without_times(chat_model.casual_planner_calls[0].history[0].text)
     assert "[1] (exploring) A yes may feel safer to them than a no." in shown
     assert "- They may fear being left out." in shown
     assert [
         check["detail"]
         for check in result["checks"]
-        if check["name"] == "Reply Plan · formulation said"
+        if check["name"] == "Casual Planner · formulation said"
     ] == ["said a Formulation they were told about"]
 
 
@@ -440,9 +440,9 @@ def test_an_understanding_case_marks_each_check_with_the_step_that_owns_it(
         feelings={"said": "upset", "read": "", "unclear": ""},
     )
     chat_model.script_understanding(upset, understanding_answer())
-    chat_model.script_reply_plan(
-        reply_plan_answer(need="Be heard", read="They feel small at work."),
-        reply_plan_answer(
+    chat_model.script_casual_planner(
+        casual_planner_answer(need="Be heard", read="They feel small at work."),
+        casual_planner_answer(
             need="Be heard", read="They feel small at work.", say_read=True
         ),
     )
@@ -467,15 +467,15 @@ def test_an_understanding_case_marks_each_check_with_the_step_that_owns_it(
         ("Understanding · struggling", True),
         ("Understanding · cause known", True),
         ("Understanding · feelings said", True),
-        ("Reply Plan · read formed", True),
-        ("Reply Plan · read said", True),
-        ("Reply Plan · need", True),
+        ("Casual Planner · read formed", True),
+        ("Casual Planner · read said", True),
+        ("Casual Planner · need", True),
         ("full content", True),
     ]
     assert [name for name, passed in second if not passed] == [
         "Understanding · struggling",
         "Understanding · feelings said",
-        "Reply Plan · read said",
+        "Casual Planner · read said",
     ]
 
 
@@ -1286,9 +1286,9 @@ def test_a_need_override_reaches_only_its_variant_and_live_needs_stay(
 
     runner.work_next_run()
 
-    reply_plan_a, reply_plan_b = chat_model.reply_plan_calls
-    assert "pineapple" not in str(reply_plan_a)
-    assert "Just chatting: Only when they say the word pineapple." in str(reply_plan_b)
+    casual_plan_a, casual_plan_b = chat_model.casual_planner_calls
+    assert "pineapple" not in str(casual_plan_a)
+    assert "Just chatting: Only when they say the word pineapple." in str(casual_plan_b)
     assert PostgresNeedRepository(engine).list_all() == live_needs
 
 
@@ -1315,9 +1315,9 @@ def test_a_variant_can_override_how_a_need_treats_curiosities(
 
     runner.work_next_run()
 
-    reply_plan_a, reply_plan_b = chat_model.reply_plan_calls
-    assert "- Just chatting: test the water" in str(reply_plan_a)
-    assert "- Just chatting: never: ask none" in str(reply_plan_b)
+    casual_plan_a, casual_plan_b = chat_model.casual_planner_calls
+    assert "- Just chatting: test the water" in str(casual_plan_a)
+    assert "- Just chatting: never: ask none" in str(casual_plan_b)
     assert PostgresNeedRepository(engine).list_all() == live_needs
 
 
@@ -1362,12 +1362,12 @@ def test_a_variant_can_override_the_follow_up_cap(
 
     runner.work_next_run()
 
-    reply_plan_a, reply_plan_b = chat_model.reply_plan_calls
-    assert "- Get curious:" in without_times(reply_plan_a.history[0].text)
-    assert "- Get curious:" not in without_times(reply_plan_b.history[0].text)
+    casual_plan_a, casual_plan_b = chat_model.casual_planner_calls
+    assert "- Get curious:" in without_times(casual_plan_a.history[0].text)
+    assert "- Get curious:" not in without_times(casual_plan_b.history[0].text)
 
 
-def test_reply_plan_prompt_and_outlook_overrides_reach_only_their_variant(
+def test_casual_planner_prompt_and_outlook_overrides_reach_only_their_variant(
     client: TestClient,
     engine: Engine,
     auth_verifier: FakeAuthVerifier,
@@ -1377,7 +1377,8 @@ def test_reply_plan_prompt_and_outlook_overrides_reach_only_their_variant(
     add_cases(engine, UNDERSTANDING_CASE)
     admin = owner_headers(client, auth_verifier)
     overrides = {
-        "reply_plan_prompt": "Plan like a pineapple.\n" + chat_model.reply_plan_prompt,
+        "casual_planner_prompt": "Plan like a pineapple.\n"
+        + chat_model.casual_planner_prompt,
         "persona_outlook": "People grow like mangoes, slowly.",
     }
     start_run(client, admin, EvalName.UNDERSTANDING, variants=[{}, overrides])
@@ -1385,11 +1386,11 @@ def test_reply_plan_prompt_and_outlook_overrides_reach_only_their_variant(
 
     runner.work_next_run()
 
-    reply_plan_a, reply_plan_b = chat_model.reply_plan_calls
-    assert "pineapple" not in reply_plan_a.instructions
-    assert "mangoes" not in reply_plan_a.instructions
-    assert "Plan like a pineapple." in reply_plan_b.instructions
-    assert "People grow like mangoes, slowly." in reply_plan_b.instructions
+    casual_plan_a, casual_plan_b = chat_model.casual_planner_calls
+    assert "pineapple" not in casual_plan_a.instructions
+    assert "mangoes" not in casual_plan_a.instructions
+    assert "Plan like a pineapple." in casual_plan_b.instructions
+    assert "People grow like mangoes, slowly." in casual_plan_b.instructions
 
 
 def test_re_run_failed_keeps_the_variants_and_repeats(
@@ -1996,8 +1997,8 @@ def test_an_understanding_case_checks_the_moves_and_searches_its_web_results(
     add_cases(engine, research_case)
     admin = owner_headers(client, auth_verifier)
     run = start_run(client, admin, EvalName.UNDERSTANDING)
-    chat_model.script_reply_plan(
-        reply_plan_answer(
+    chat_model.script_casual_planner(
+        casual_planner_answer(
             need="Accountability", lead_move="Research", support_move="Suggest"
         )
     )
@@ -2016,9 +2017,9 @@ def test_an_understanding_case_checks_the_moves_and_searches_its_web_results(
         for check in result["checks"]
         if "move" in check["name"]
     ] == [
-        ("Reply Plan · lead move", "led with Research"),
-        ("Reply Plan · supporting move", "supported with Suggest"),
-        ("Reply Plan · no move", "led with Research"),
+        ("Casual Planner · lead move", "led with Research"),
+        ("Casual Planner · supporting move", "supported with Suggest"),
+        ("Casual Planner · no move", "led with Research"),
     ]
     [reply] = [call for call in chat_model.calls if call.tool_results]
     search_result, page = reply.tool_results
@@ -2052,8 +2053,8 @@ def test_with_web_search_off_an_understanding_case_cannot_research(
     add_cases(engine, no_search_case)
     admin = owner_headers(client, auth_verifier)
     run = start_run(client, admin, EvalName.UNDERSTANDING)
-    chat_model.script_reply_plan(
-        reply_plan_answer(need="Accountability", lead_move="Research")
+    chat_model.script_casual_planner(
+        casual_planner_answer(need="Accountability", lead_move="Research")
     )
     chat_model.script("I can't look things up for you, sorry.")
 
@@ -2061,8 +2062,8 @@ def test_with_web_search_off_an_understanding_case_cannot_research(
 
     result = results_by_key(open_run(client, admin, run["id"]))["no-search"]
     assert result["outcome"] == "pass", result
-    [reply_plan] = chat_model.reply_plan_calls
-    assert "- Research:" not in str(reply_plan)
+    [casual_plan] = chat_model.casual_planner_calls
+    assert "- Research:" not in str(casual_plan)
     reply = chat_model.calls[-1]
     assert "web_search" not in [tool.name for tool in reply.tools]
 
@@ -2109,8 +2110,8 @@ def test_an_understanding_case_gives_its_move_outcomes_and_checks_the_next_move(
     add_cases(engine, exhausted_case)
     admin = owner_headers(client, auth_verifier)
     run = start_run(client, admin, EvalName.UNDERSTANDING)
-    chat_model.script_reply_plan(
-        reply_plan_answer(
+    chat_model.script_casual_planner(
+        casual_planner_answer(
             need="Be heard",
             lead_move="Calm",
             next_move="Plan steps",
@@ -2128,11 +2129,11 @@ def test_an_understanding_case_gives_its_move_outcomes_and_checks_the_next_move(
         for check in result["checks"]
         if "move" in check["name"]
     ] == [
-        ("Reply Plan · lead move", "led with Calm"),
-        ("Reply Plan · next move", "has Plan steps in mind next"),
+        ("Casual Planner · lead move", "led with Calm"),
+        ("Casual Planner · next move", "has Plan steps in mind next"),
     ]
-    [reply_plan] = chat_model.reply_plan_calls
-    seen = without_times(reply_plan.history[0].text)
+    [casual_plan] = chat_model.casual_planner_calls
+    seen = without_times(casual_plan.history[0].text)
     assert "11 Nov 2026: Push (lead) didn't help." in seen
     assert "They had nothing left to give." in seen
 
@@ -2162,9 +2163,9 @@ def test_a_move_override_reaches_only_its_variant_and_live_moves_stay(
 
     runner.work_next_run()
 
-    reply_plan_a, reply_plan_b = chat_model.reply_plan_calls
-    assert "pineapple" not in str(reply_plan_a)
-    assert "- Suggest: Only when they say the word pineapple." in str(reply_plan_b)
+    casual_plan_a, casual_plan_b = chat_model.casual_planner_calls
+    assert "pineapple" not in str(casual_plan_a)
+    assert "- Suggest: Only when they say the word pineapple." in str(casual_plan_b)
     assert PostgresMoveRepository(engine).list_all() == live_moves
 
 
@@ -2212,16 +2213,16 @@ def test_a_run_uses_the_live_moves_and_each_needs_live_rule_outs(
     assert added.status_code == 201, added.text
     rule_out_live(client, admin, "Just chatting", "Research")
     start_run(client, admin, EvalName.UNDERSTANDING)
-    chat_model.script_reply_plan(
-        reply_plan_answer(need="Just chatting", lead_move="Offer tea")
+    chat_model.script_casual_planner(
+        casual_planner_answer(need="Just chatting", lead_move="Offer tea")
     )
     chat_model.script("Tea time!")
 
     runner.work_next_run()
 
-    [reply_plan] = chat_model.reply_plan_calls
-    assert "- Offer tea: They are cold and tired." in str(reply_plan)
-    assert "- Just chatting: Suggest, Get curious, Offer tea" in str(reply_plan)
+    [casual_plan] = chat_model.casual_planner_calls
+    assert "- Offer tea: They are cold and tired." in str(casual_plan)
+    assert "- Just chatting: Suggest, Get curious, Offer tea" in str(casual_plan)
 
 
 def test_make_live_saves_a_move_override_and_keeps_its_needed_feature(
@@ -3167,7 +3168,7 @@ def test_an_understanding_case_with_an_act_journey_shows_each_practices_not_when
 
     result = results_by_key(open_run(client, admin, run["id"]))["practice-not-when"]
     assert result["outcome"] == "pass", result
-    shown = chat_model.reply_plan_calls[0].history[0].text
+    shown = chat_model.casual_planner_calls[0].history[0].text
     assert "[1] Act, step Pick a practice" in shown
     assert "Cold plunge reset (practice" in shown
     assert "1. Splash cold water for 30 seconds." in shown

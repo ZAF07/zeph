@@ -14,6 +14,7 @@ from companion.adapters.load_test.chat_model import (
     shape_of,
 )
 from companion.adapters.postgres.repositories import build_postgres_repositories
+from companion.core.casual_planner import read_casual_plan_form
 from companion.core.chat_settings import CLAIM_CHECK_PROMPT
 from companion.core.check_ins import read_check_in_decision
 from companion.core.curiosities import (
@@ -26,6 +27,7 @@ from companion.core.models import ChatLine, ChatRole, PhotoImage
 from companion.core.move_outcomes import read_move_outcome_keeping_answer
 from companion.core.personal_stickers import read_stickers_to_keep
 from companion.core.platform_settings import (
+    CASUAL_PLANNER_PROMPT,
     CHECK_IN_PROMPT,
     CURIOSITY_KEEPING_PROMPT,
     LIFE_THREAD_KEEPING_PROMPT,
@@ -35,12 +37,10 @@ from companion.core.platform_settings import (
     PERSONA_OUTLOOK,
     PERSONAL_STICKER_KEEPING_PROMPT,
     PORTRAIT_PROMPT,
-    REPLY_PLAN_PROMPT,
     SAFEGUARD_PROMPT,
     UNDERSTANDING_PROMPT,
 )
 from companion.core.post_conversation import read_processing_answer
-from companion.core.reply_plan import read_reply_plan_form
 from companion.core.safeguard import read_risk_type
 from companion.core.understanding import read_understanding_form
 from companion.core.woven_check_ins import BROUGHT_UP_CHECK_PROMPT
@@ -95,8 +95,8 @@ def test_every_call_shape_is_told_apart_by_its_instructions(engine: Engine) -> N
         == CallShape.UNDERSTANDING
     )
     assert (
-        shape_of(f"{outlook}\n\n{settings.get(REPLY_PLAN_PROMPT)}", settings)
-        == CallShape.REPLY_PLAN
+        shape_of(f"{outlook}\n\n{settings.get(CASUAL_PLANNER_PROMPT)}", settings)
+        == CallShape.CASUAL_PLANNER
     )
     assert (
         shape_of(f"{persona}\n\n{settings.get(CHECK_IN_PROMPT)}", settings)
@@ -146,8 +146,8 @@ def test_each_canned_answer_is_read_by_the_app_as_a_real_answer(
 
     assert read_risk_type(keeping(SAFEGUARD_PROMPT)) is not None
     assert read_understanding_form(keeping(UNDERSTANDING_PROMPT)) is not None
-    plan = ask(chat_model, f"{outlook}\n\n{settings.get(REPLY_PLAN_PROMPT)}")
-    assert read_reply_plan_form(plan, [], NO_DUE_CURIOSITIES, {}) is not None
+    plan = ask(chat_model, f"{outlook}\n\n{settings.get(CASUAL_PLANNER_PROMPT)}")
+    assert read_casual_plan_form(plan, [], NO_DUE_CURIOSITIES, {}) is not None
     decision = read_check_in_decision(
         ask(
             chat_model,

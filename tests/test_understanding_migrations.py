@@ -24,6 +24,12 @@ from tests.test_photo_viewing import stored_setting
 
 OLD_UNDERSTANDING_PROMPT = "Pick a Need. Answer with JSON only."
 
+KEYS_RENAMED_BY_LATER_MIGRATIONS = {
+    "reply_plan_prompt": "casual_planner_prompt",
+    "reply_plan_model": "casual_planner_model",
+    "reply_plan_thinking": "casual_planner_thinking",
+}
+
 
 def downgrade_to(database_url: str, revision: str) -> None:
     """Move the test database back to an earlier migration."""
@@ -31,6 +37,11 @@ def downgrade_to(database_url: str, revision: str) -> None:
     config.set_main_option("script_location", str(MIGRATIONS_DIR))
     config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
     command.downgrade(config, revision)
+
+
+def key_after_rename(key: str) -> str:
+    """The key a setting stored before a later migration renamed it has now."""
+    return KEYS_RENAMED_BY_LATER_MIGRATIONS.get(key, key)
 
 
 def stored_needs(engine: Engine) -> list[dict[str, Any]]:
@@ -127,7 +138,7 @@ OLD_UNDERSTANDING_FORM = {
 }
 
 
-def test_an_existing_install_moves_deciding_to_reply_plans_and_resets_the_prompt(
+def test_an_existing_install_moves_deciding_to_casual_plans_and_resets_the_prompt(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -181,4 +192,4 @@ def test_an_existing_install_moves_deciding_to_reply_plans_and_resets_the_prompt
     assert understanding.form.struggling is True
     assert understanding.form.look_up_past == ("boss review",)
     assert understanding.form.means == ""
-    assert repositories.reply_plans.list_for_conversation(conversation_id) == []
+    assert repositories.casual_plans.list_for_conversation(conversation_id) == []

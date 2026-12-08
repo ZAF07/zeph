@@ -1,6 +1,6 @@
 """An Act Tier User asking for help directly (ADR-0042, GRILL D2, D3, D4, D24).
 
-When an Act Tier User asks for help with something, the Reply Plan is shown
+When an Act Tier User asks for help with something, the Casual Planner is shown
 which case applies (no possible reason on the topic, or open ones none
 Supported yet) with that moment's example lines, and says what they chose:
 look at why now or another time, practices now, or hear Zeph's theory.
@@ -123,7 +123,7 @@ THEORIES_HEADER = (
     "topic):"
 )
 CHOICES_NOTE = (
-    "When an earlier Reply Plan in this Conversation offered them the choice "
+    "When an earlier Casual Plan in this Conversation offered them the choice "
     'and their latest message answers it, always fill "act_ask" again with '
     "their choice: that is the only way a possible reason is made, a time is "
     'kept or practices are started. "understand": "now" to look at why now (a '
@@ -204,7 +204,7 @@ class PreparedAsk:
     """What a reply does about a direct ask, worked out before it is written.
 
     Attributes:
-        act_ask: The ask, as the Reply Plan read it.
+        act_ask: The ask, as the Casual Planner read it.
         reply_section: What the reply is told to do about it.
         new_observation: The Observation to keep once the reply is sent;
             None for none.
@@ -257,7 +257,7 @@ class AskContext:
 
     Attributes:
         recent: The Recent Messages, where their quote must be found.
-        theories: The theories the Reply Plan was shown, by number.
+        theories: The theories the Casual Planner was shown, by number.
         taken_step_id: The Journey Step the reply takes; None for none.
     """
 
@@ -314,7 +314,7 @@ def describe_act_ask(
     no_formulation_lines: Sequence[str],
     open_formulations_lines: Sequence[str],
 ) -> str:
-    """Write the direct-ask section of the Reply Plan's input.
+    """Write the direct-ask section of the Casual Plan's input.
 
     Args:
         theories: The User's theories that could be shared, by number.
@@ -349,7 +349,7 @@ def describe_act_ask(
 
 
 def describe_earlier_act_ask(act_ask: ActAsk) -> str:
-    """Write a direct ask an earlier Reply Plan read, for the next one.
+    """Write a direct ask an earlier Casual Planner read, for the next one.
 
     Args:
         act_ask: The ask.
@@ -426,7 +426,7 @@ def find_quoted_message(
     """Find the User's own text a quote comes from, word for word.
 
     Args:
-        quote: Their words, as the Reply Plan copied them.
+        quote: Their words, as the Casual Plan copied them.
         messages: The messages to look in, oldest first.
 
     Returns:
@@ -735,7 +735,7 @@ class DirectAsk:
 
         Args:
             snapshot: The User being answered.
-            act_ask: The ask the Reply Plan read; None for none.
+            act_ask: The ask the Casual Planner read; None for none.
             context: The Recent Messages, theories and step taken.
 
         Returns:

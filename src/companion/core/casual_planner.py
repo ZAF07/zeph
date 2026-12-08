@@ -26,7 +26,7 @@ from companion.core.curiosities import (
 from companion.core.formulation_read import (
     NO_FORMULATIONS_IN_MIND,
     FormulationsInMind,
-    describe_formulations_for_reply_plan,
+    describe_formulations_for_casual_planner,
     formulations_in_mind,
     read_formulations_said,
     with_pinned_knowledge,
@@ -63,6 +63,9 @@ from companion.core.memory_retrieval import (
 from companion.core.model_call_log import ModelCallLog
 from companion.core.models import (
     BringUpWay,
+    CasualPlan,
+    CasualPlanForm,
+    CasualPlanShape,
     ChatLine,
     ChatRole,
     CheckInKind,
@@ -84,9 +87,6 @@ from companion.core.models import (
     Move,
     MoveOutcome,
     Need,
-    ReplyPlan,
-    ReplyPlanForm,
-    ReplyPlanShape,
     ThreadLeftAlone,
     ThreadReaction,
     ThreadToBringUp,
@@ -98,6 +98,9 @@ from companion.core.models import (
 from companion.core.move_outcomes import describe_move_outcome
 from companion.core.past_day import PastDayTool
 from companion.core.platform_settings import (
+    CASUAL_PLANNER_MODEL,
+    CASUAL_PLANNER_PROMPT,
+    CASUAL_PLANNER_THINKING,
     CURIOSITY_HELD_WHEN_ASKING_WHY,
     FOLLOW_UPS_PER_CONVERSATION,
     HOME_GOALS_MEMORY_CATEGORY,
@@ -105,14 +108,11 @@ from companion.core.platform_settings import (
     INVITATION_LINES_ACT_OPEN_FORMULATIONS,
     PERSONA_OUTLOOK,
     REPLY_ASK_WHY_NOTE,
-    REPLY_PLAN_MODEL,
-    REPLY_PLAN_PROMPT,
-    REPLY_PLAN_THINKING,
     thinking_to_use,
 )
 from companion.core.ports import Clock, Repositories
 from companion.core.recent_messages import RecentMessages, describe_recent_messages
-from companion.core.reply_tools import ReplyGuidance
+from companion.core.reply_brief import Direction, ReplyBrief
 from companion.core.understanding import (
     describe_understanding,
     newest_incoming_message_id,
@@ -126,7 +126,7 @@ from companion.core.woven_check_ins import WovenCheckIn
 logger = logging.getLogger(__name__)
 
 ASKS_WHY_INSTEAD = "The reply asks why they feel as they do instead."
-NO_REPLY_PLAN = "The Reply Plan couldn't be made."
+NO_CASUAL_PLAN = "The Casual Planner couldn't be made."
 
 
 @dataclass(frozen=True)
@@ -167,15 +167,13 @@ class PickedMoves:
 
 @dataclass(frozen=True)
 class PlannedReply:
-    """A Message's saved Reply Plan, and what it tells the reply.
+    """A Message's saved Casual Plan, and what it tells the reply.
 
     Attributes:
-        reply_plan: The Reply Plan, as saved.
-        reply_guidance: What it adds to the reply's instructions, by
-            priority: the Life Threads to leave alone; the Need's "how to
-            reply", the Moves' "how to do it", the guidance and mood, the
-            "ask why" note when it applies, the Life Threads to bring up and
-            the Curiosity to ask.
+        casual_plan: The Casual Plan, as saved.
+        brief: The Reply Brief made from it, before the Knowledge, the
+            direct-ask section, the Woven-in Check-in and the Shared Photos
+            are added once they are recalled.
         asks_a_question: Whether the reply already asks the User a question:
             through a Move that asks one, asking why or a Curiosity.
         may_send_photo: Whether the reply may send one of the User's Shared
@@ -188,20 +186,20 @@ class PlannedReply:
             None when it wasn't shown the direct-ask section.
     """
 
-    reply_plan: ReplyPlan
-    reply_guidance: ReplyGuidance
+    casual_plan: CasualPlan
+    brief: ReplyBrief
     asks_a_question: bool = False
     may_send_photo: bool = True
     check_in: WovenCheckIn | None = None
-    shape: ReplyPlanShape | None = None
+    shape: CasualPlanShape | None = None
     theories: Mapping[int, Formulation] | None = None
 
 
-def format_earlier_reply_plan(reply_plan: ReplyPlan) -> str:
-    """Write one earlier Reply Plan as the next Reply Plan reads it.
+def format_earlier_casual_plan(casual_plan: CasualPlan) -> str:
+    """Write one earlier Casual Plan as the next Casual Planner reads it.
 
     Args:
-        reply_plan: The earlier Reply Plan.
+        casual_plan: The earlier Casual Plan.
 
     Returns:
         E.g. "- Where we were: venting, just started. Read (not said): It's
@@ -211,8 +209,8 @@ def format_earlier_reply_plan(reply_plan: ReplyPlan) -> str:
         from the conversation): understand what set it off. Still missing:
         who was there.", then a direct ask for help it read, if any."
     """
-    asked_why = "yes" if reply_plan.asked_why else "no"
-    form = reply_plan.form
+    asked_why = "yes" if casual_plan.asked_why else "no"
+    form = casual_plan.form
     parts = ["-"]
     if form.where_we_are:
         parts.append(f"Where we were: {form.where_we_are}.")
@@ -220,15 +218,15 @@ def format_earlier_reply_plan(reply_plan: ReplyPlan) -> str:
         said = "said" if form.say_read else "not said"
         parts.append(f"Read ({said}): {form.read}")
     parts.append(
-        f"Need: {reply_plan.need}; lead Move: {reply_plan.lead_move or 'none'}; "
-        f"supporting Move: {reply_plan.support_move or 'none'}; "
+        f"Need: {casual_plan.need}; lead Move: {casual_plan.lead_move or 'none'}; "
+        f"supporting Move: {casual_plan.support_move or 'none'}; "
         f"asked why: {asked_why}."
     )
     if form.guidance:
         parts.append(form.guidance)
-    if reply_plan.next_move:
-        why = f", {reply_plan.next_move_why}" if reply_plan.next_move_why else ""
-        parts.append(f"Next Move in mind: {reply_plan.next_move}{why}.")
+    if casual_plan.next_move:
+        why = f", {casual_plan.next_move_why}" if casual_plan.next_move_why else ""
+        parts.append(f"Next Move in mind: {casual_plan.next_move}{why}.")
     if form.learning_aim:
         parts.append(format_learning_aim(form.learning_aim))
     if form.act_ask:
@@ -269,17 +267,17 @@ def moves_that_work(moves: Sequence[Move], working: set[Feature]) -> list[Move]:
 
 
 def moves_without_repeat_questions(
-    moves: Sequence[Move], earlier: Sequence[ReplyPlan]
+    moves: Sequence[Move], earlier: Sequence[CasualPlan]
 ) -> list[Move]:
     """List the Moves, leaving out a question-asking one made in the previous reply.
 
-    A Move that asks a question is left out when the previous Reply Plan in
+    A Move that asks a question is left out when the previous Casual Plan in
     the Conversation made it, as lead or supporting, so it is never made in
     two replies in a row.
 
     Args:
         moves: Every Move, in order.
-        earlier: This Conversation's earlier Reply Plans, oldest first.
+        earlier: This Conversation's earlier Casual Plans, oldest first.
 
     Returns:
         The Moves still offered, in order.
@@ -297,7 +295,7 @@ def moves_without_repeat_questions(
     ]
 
 
-def follow_ups_made(moves: Sequence[Move], earlier: Sequence[ReplyPlan]) -> int:
+def follow_ups_made(moves: Sequence[Move], earlier: Sequence[CasualPlan]) -> int:
     """Count the replies in the Conversation that made a Move asking a question.
 
     These are follow-ups on what the User is telling now, e.g. the Get
@@ -305,7 +303,7 @@ def follow_ups_made(moves: Sequence[Move], earlier: Sequence[ReplyPlan]) -> int:
 
     Args:
         moves: Every Move, in order.
-        earlier: This Conversation's earlier Reply Plans, oldest first.
+        earlier: This Conversation's earlier Casual Plans, oldest first.
 
     Returns:
         How many of them led with or were supported by such a Move.
@@ -313,22 +311,22 @@ def follow_ups_made(moves: Sequence[Move], earlier: Sequence[ReplyPlan]) -> int:
     asking = {move.name.lower() for move in moves if move.asks_a_question}
     return sum(
         1
-        for reply_plan in earlier
+        for casual_plan in earlier
         if any(
             name and name.lower() in asking
-            for name in (reply_plan.lead_move, reply_plan.support_move)
+            for name in (casual_plan.lead_move, casual_plan.support_move)
         )
     )
 
 
 def moves_within_follow_up_cap(
-    moves: Sequence[Move], earlier: Sequence[ReplyPlan], cap: int
+    moves: Sequence[Move], earlier: Sequence[CasualPlan], cap: int
 ) -> list[Move]:
     """List the Moves, leaving out those that ask a question once the cap is reached.
 
     Args:
         moves: Every Move, in order.
-        earlier: This Conversation's earlier Reply Plans, oldest first.
+        earlier: This Conversation's earlier Casual Plans, oldest first.
         cap: The most follow-ups one Conversation may make.
 
     Returns:
@@ -340,7 +338,7 @@ def moves_within_follow_up_cap(
 
 
 def format_allowed_moves(need: Need, moves: Sequence[Move]) -> str:
-    """Write which Moves a Need allows, as the Reply Plan reads it.
+    """Write which Moves a Need allows, as the Casual Planner reads it.
 
     Args:
         need: The Need.
@@ -356,9 +354,9 @@ def format_allowed_moves(need: Need, moves: Sequence[Move]) -> str:
 def number_knowledge_entries(
     entries: Sequence[KnowledgeEntry],
 ) -> dict[int, KnowledgeEntry]:
-    """Number the knowledge entries the Reply Plan may choose from.
+    """Number the knowledge entries the Casual Planner may choose from.
 
-    The numbers hold for one Reply Plan call only, since the entries found
+    The numbers hold for one Casual Planner call only, since the entries found
     change with each message.
 
     Args:
@@ -371,10 +369,10 @@ def number_knowledge_entries(
 
 
 def format_knowledge_entry_for_choosing(number: int, entry: KnowledgeEntry) -> str:
-    """Write one knowledge entry as the Reply Plan reads it.
+    """Write one knowledge entry as the Casual Planner reads it.
 
     Args:
-        number: The number the Reply Plan chooses it by.
+        number: The number the Casual Planner chooses it by.
         entry: The published knowledge version.
 
     Returns:
@@ -387,9 +385,9 @@ def format_knowledge_entry_for_choosing(number: int, entry: KnowledgeEntry) -> s
 def describe_directness(
     directness: Directness, understanding: UnderstandingForm
 ) -> str:
-    """Write the line telling the Reply Plan how direct the User wants it to be.
+    """Write the line telling the Casual Plan how direct the User wants it to be.
 
-    It is left out while the User is struggling, so the Reply Plan takes care
+    It is left out while the User is struggling, so the Casual Plan takes care
     whatever the setting.
 
     Args:
@@ -405,13 +403,13 @@ def describe_directness(
     return f"How direct they want you to be with your Read: {directness.value}\n\n"
 
 
-def describe_message_for_reply_plan(
+def describe_message_for_casual_planner(
     snapshot: UserSnapshot,
     understanding: UnderstandingForm,
     needs: Sequence[Need],
     moves: Sequence[Move],
     saved: SavedMemory,
-    earlier: Sequence[ReplyPlan],
+    earlier: Sequence[CasualPlan],
     recent: RecentMessages,
     reminded: Sequence[RemindedThread],
     due: DueCuriosities,
@@ -425,7 +423,7 @@ def describe_message_for_reply_plan(
     life_areas: Sequence[LifeAreaDetails] = (),
     journey_section: str = "",
 ) -> str:
-    """Write what the Reply Plan model is given about the Message.
+    """Write what the Casual Planner model is given about the Message.
 
     Args:
         snapshot: The User being answered.
@@ -433,7 +431,7 @@ def describe_message_for_reply_plan(
         needs: Every Need, in order.
         moves: Every Move the reply may make, in order.
         saved: The User's saved memory, read for this reply.
-        earlier: This Conversation's earlier Reply Plans, oldest first.
+        earlier: This Conversation's earlier Casual Plans, oldest first.
         recent: The Recent Messages: every message from the last hours,
             across Conversations, ending with the Message being answered.
         reminded: The Life Threads in mind: those the Message reminds the
@@ -447,12 +445,12 @@ def describe_message_for_reply_plan(
         check_in_kinds: The Check-in Kinds it may weave in when a Check-in
             is due; empty when none is.
         last_conversation_where: Where the previous Conversation among the
-            Recent Messages was when its last Reply Plan was made; "" if
+            Recent Messages was when its last Casual Planner was made; "" if
             none.
         previous_conversation_aim: The last Learning Aim of the previous
             Conversation among the Recent Messages; None for none.
         check_in_aim: The Learning Aim the Check-in they are replying to
-            carried; None unless this is the Conversation's first Reply Plan.
+            carried; None unless this is the Conversation's first Casual Plan.
         formulations: The User's Formulations, sorted into those it may say
             and those it keeps silent.
         life_areas: Every life area's wording, for a Learning Aim's area
@@ -471,7 +469,7 @@ def describe_message_for_reply_plan(
         their example lines, the knowledge entries found, the due
         Check-in's Kinds when one is due, where the previous Conversation
         was, the Learning Aim carried over a break or by a Check-in, earlier
-        Reply Plans, earlier messages across Conversations and
+        Casual Plans, earlier messages across Conversations and
         latest message.
     """
     fallback = fallback_need(needs)
@@ -489,7 +487,7 @@ def describe_message_for_reply_plan(
     )
     summary_lines = "\n".join(summary_line(summary) for summary in saved.summaries)
     earlier_lines = "\n".join(
-        format_earlier_reply_plan(reply_plan) for reply_plan in earlier
+        format_earlier_casual_plan(casual_plan) for casual_plan in earlier
     )
     knowledge_lines = "\n".join(
         format_knowledge_entry_for_choosing(number, entry)
@@ -538,7 +536,7 @@ def describe_message_for_reply_plan(
         f"\n\nLife Threads in mind: those this message reminds you of, open "
         f"ones first, then those from earlier in this Conversation:\n"
         f"{describe_reminded_threads(reminded, snapshot.user.time_zone)}"
-        f"{describe_formulations_for_reply_plan(formulations, knowledge_numbers)}"
+        f"{describe_formulations_for_casual_planner(formulations, knowledge_numbers)}"
         f"\n\nTheir open Curiosities: things you've been wondering about them, "
         f"whose time has come:\n"
         f"{due_lines}"
@@ -553,14 +551,14 @@ def describe_message_for_reply_plan(
         f"{check_in_section}"
         f"\n\n{last_conversation_line}"
         f"{describe_carried_aim(previous_conversation_aim, check_in_aim)}"
-        f"Earlier Reply Plans in this Conversation, oldest first:\n"
+        f"Earlier Casual Plans in this Conversation, oldest first:\n"
         f"{earlier_lines or 'None yet.'}\n\n"
         f"{describe_recent_messages(recent, snapshot.user.time_zone)}"
     )
 
 
 def describe_life_areas_for_aims(life_areas: Sequence[LifeAreaDetails]) -> str:
-    """Write the life areas a Life Map Learning Aim may name, for the Reply Plan.
+    """Write the life areas a Life Map Learning Aim may name, for the Casual Planner.
 
     Args:
         life_areas: Every life area's wording, in order.
@@ -750,8 +748,8 @@ def read_curiosities_to_raise(
 
 
 def keep_held_back_threads_alone(
-    form: ReplyPlanForm, reminded: Sequence[RemindedThread]
-) -> ReplyPlanForm:
+    form: CasualPlanForm, reminded: Sequence[RemindedThread]
+) -> CasualPlanForm:
     """Make sure the form brings up no Thread that must be left alone.
 
     A held-back Thread the form chose to bring up is left alone instead,
@@ -854,7 +852,7 @@ def read_check_in_choice(
     return ChosenCheckIn(kind=kind.name, note=note) if kind else None
 
 
-def read_reply_plan_form(
+def read_casual_plan_form(
     answer: str,
     reminded: Sequence[RemindedThread],
     due: DueCuriosities,
@@ -863,8 +861,8 @@ def read_reply_plan_form(
     formulations: FormulationsInMind = NO_FORMULATIONS_IN_MIND,
     journey_steps: JourneySteps = NO_JOURNEY_STEPS,
     theories: Mapping[int, Formulation] | None = None,
-) -> ReplyPlanForm | None:
-    """Read the Reply Plan model's JSON form.
+) -> CasualPlanForm | None:
+    """Read the Casual Planner model's JSON form.
 
     Text around the JSON object, such as a code fence, is ignored. Life
     Threads are named by their numbers in the reminded list; no held-back
@@ -915,7 +913,7 @@ def read_reply_plan_form(
     read = read_form_text(parsed.get("read"))
     say_read = bool(read) and parsed.get("say_read") is True
     by_number = {item.number: item for item in reminded}
-    form = ReplyPlanForm(
+    form = CasualPlanForm(
         need=need,
         guidance=read_form_text(parsed.get("guidance")),
         lead_move=read_form_text(parsed.get("lead_move")),
@@ -961,11 +959,11 @@ def read_reply_plan_form(
 
 
 def settle_curiosities(
-    form: ReplyPlanForm,
+    form: CasualPlanForm,
     need: Need,
     due: DueCuriosities,
     held_back_why: str,
-) -> ReplyPlanForm:
+) -> CasualPlanForm:
     """Hold the form's Curiosities to what the picked Need and the reply allow.
 
     When Admins hold Curiosities back from a reply that asks why, such a
@@ -1016,16 +1014,16 @@ def settle_curiosities(
     )
 
 
-def may_send_photo(understanding: UnderstandingForm, plan: ReplyPlanForm) -> bool:
+def may_send_photo(understanding: UnderstandingForm, plan: CasualPlanForm) -> bool:
     """Decide whether the reply may send the User one of their Shared Photos.
 
-    The Reply Plan may rule a photo out. Whatever it says, a struggling User
+    The Casual Planner may rule a photo out. Whatever it says, a struggling User
     is never sent a photo back unless they asked for one: a photo can sting,
     or read as "cheer up" instead of listening.
 
     Args:
         understanding: How the Companion understood the Message.
-        plan: What the Reply Plan decided.
+        plan: What the Casual Planner decided.
 
     Returns:
         True if the plan allows it, unless the User is struggling and didn't
@@ -1037,13 +1035,13 @@ def may_send_photo(understanding: UnderstandingForm, plan: ReplyPlanForm) -> boo
 
 
 def woven_check_in_from_plan(
-    snapshot: UserSnapshot, form: ReplyPlanForm, kinds: Sequence[CheckInKind]
+    snapshot: UserSnapshot, form: CasualPlanForm, kinds: Sequence[CheckInKind]
 ) -> WovenCheckIn | None:
-    """Make the Woven-in Check-in the Reply Plan chose, ready to save.
+    """Make the Woven-in Check-in the Casual Planner chose, ready to save.
 
     Args:
         snapshot: The User being answered, as read for the reply.
-        form: This Message's Reply Plan form.
+        form: This Message's Casual Plan form.
         kinds: The Check-in Kinds it was offered.
 
     Returns:
@@ -1065,8 +1063,8 @@ def woven_check_in_from_plan(
     )
 
 
-def fallback_form(fallback: Need) -> ReplyPlanForm:
-    """Make the form used when the Reply Plan call fails or can't be read.
+def fallback_form(fallback: Need) -> CasualPlanForm:
+    """Make the form used when the Casual Planner call fails or can't be read.
 
     Args:
         fallback: The fallback Need.
@@ -1076,8 +1074,8 @@ def fallback_form(fallback: Need) -> ReplyPlanForm:
         no asking why, as the old combined call's fallback never asked. It
         says why it asks no Curiosity, kept only when the Need owes a reason.
     """
-    return ReplyPlanForm(
-        need=fallback.name, ask_why=False, curiosity_not_asked_why=NO_REPLY_PLAN
+    return CasualPlanForm(
+        need=fallback.name, ask_why=False, curiosity_not_asked_why=NO_CASUAL_PLAN
     )
 
 
@@ -1110,14 +1108,14 @@ def find_need(needs: Sequence[Need], name: str) -> Need:
 
 
 def pick_moves(
-    need: Need, needs: Sequence[Need], moves: Sequence[Move], form: ReplyPlanForm
+    need: Need, needs: Sequence[Need], moves: Sequence[Move], form: CasualPlanForm
 ) -> PickedMoves:
     """Find the Moves the form named, keeping only those that may be made.
 
     The lead and supporting Moves must be ones the Need allows. The next
     Move must be one some Need allows, since the User may need something
     else by then. An unknown Move, or one ruled out, is dropped rather than
-    failing the Reply Plan. A supporting Move the same as the lead is
+    failing the Casual Planner. A supporting Move the same as the lead is
     dropped too, and one left without a lead becomes the lead.
 
     Args:
@@ -1147,20 +1145,20 @@ def pick_moves(
 
 def should_ask_why(
     understanding: UnderstandingForm,
-    plan: ReplyPlanForm,
-    earlier: Sequence[ReplyPlan],
+    plan: CasualPlanForm,
+    earlier: Sequence[CasualPlan],
 ) -> bool:
     """Say whether the reply should gently ask why the User feels as they do.
 
-    The Reply Plan decides; when it doesn't say, the reply asks when their
+    The Casual Planner decides; when it doesn't say, the reply asks when their
     mood stands out (high intensity). Either way it never asks when the
     Companion knows why, or when the previous reply in the Conversation
     already asked.
 
     Args:
         understanding: How the Companion understood the Message.
-        plan: This Message's Reply Plan form.
-        earlier: This Conversation's earlier Reply Plans, oldest first.
+        plan: This Message's Casual Plan form.
+        earlier: This Conversation's earlier Casual Plans, oldest first.
 
     Returns:
         True if the reply should ask.
@@ -1196,24 +1194,25 @@ def drop_moves_that_ask(picked: PickedMoves) -> PickedMoves:
     )
 
 
-def format_reply_guidance(
+def casual_reply_brief(
     need: Need,
     picked: PickedMoves,
-    plan: ReplyPlanForm,
+    plan: CasualPlanForm,
     understanding: UnderstandingForm,
     ask_why_note: str,
     threads_section: str,
     left_alone_section: str,
     curiosities_section: str,
+    journey_step_section: str = "",
     past_days: Sequence[str] = (),
     dropped_topics_section: str = "",
-) -> ReplyGuidance:
-    """Write what the Reply Plan adds to the reply's instructions.
+) -> ReplyBrief:
+    """Turn a Casual Plan form into a Reply Brief.
 
     Args:
         need: The Need the reply follows.
         picked: The Moves the reply makes.
-        plan: This Message's Reply Plan form.
+        plan: This Message's Casual Plan form.
         understanding: How the Companion understood the Message, for the
             mood.
         ask_why_note: The "ask why" note; "" when the reply shouldn't ask.
@@ -1221,64 +1220,50 @@ def format_reply_guidance(
             "" if none matter.
         left_alone_section: The Life Threads to leave alone; "" if none.
         curiosities_section: The Curiosity to ask; "" if none.
+        journey_step_section: The Journey step to take; "" if none.
         past_days: What each call of the past-day tool read, in order.
         dropped_topics_section: The topics they asked Zeph to drop; "" if
             none.
 
     Returns:
-        The Threads to leave alone and the topics they asked to drop as
-        boundaries; the Need and how to reply,
-        the Read when the plan says to give it now, the lead and supporting
-        Moves and how to make them, the guidance, the mood, the note, the
-        Threads to bring up and the Curiosity to ask as the plan; and the
-        past days it read, with what the reply remembers.
+        A Casual Reply Brief: the Need and how to reply as its aim, the Read
+        when the plan says to give it now, the lead and supporting Moves,
+        the guidance and mood as its tone, and the Casual extras.
     """
-    lines = [f"What they need from you right now: {need.name}.", need.how_to_reply]
-    if plan.say_read:
-        lines.append(
-            "Your Read of what is really going on, to give in this reply as your "
-            f"view, never as fact: {plan.read}"
-        )
-    if picked.lead:
-        lines.append(f"Lead with: {picked.lead.name}. {picked.lead.how_to_do_it}")
-    if picked.support:
-        lines.append(
-            f"Support it with: {picked.support.name}. {picked.support.how_to_do_it}"
-        )
-    if plan.guidance:
-        lines.append(plan.guidance)
-    if understanding.mood:
-        lines.append(
-            f"How they seem: {understanding.mood} ({understanding.intensity.value})."
-        )
-    if ask_why_note:
-        lines.append(ask_why_note)
-    reply_plan = "\n".join(lines)
-    for section in (threads_section, curiosities_section):
-        if section:
-            reply_plan += f"\n\n{section}"
-    past_days_section = (
-        "Past days you looked up for this reply:\n\n" + "\n\n".join(past_days)
-        if past_days
+    mood = (
+        f"How they seem: {understanding.mood} ({understanding.intensity.value})."
+        if understanding.mood
         else ""
     )
-    boundaries = [left_alone_section, dropped_topics_section]
-    return ReplyGuidance(
-        boundaries="\n\n".join(section for section in boundaries if section),
-        plan=reply_plan,
-        past_days=past_days_section,
+    return ReplyBrief(
+        direction=Direction.CASUAL,
+        aim=f"What they need from you right now: {need.name}.\n{need.how_to_reply}",
+        read=plan.read if plan.say_read else "",
+        lead_move=picked.lead,
+        support_move=picked.support,
+        tone=tuple(line for line in (plan.guidance, mood) if line),
+        ask_why_note=ask_why_note,
+        threads=threads_section,
+        curiosities=curiosities_section,
+        journey=(journey_step_section,) if journey_step_section else (),
+        boundaries=tuple(
+            section
+            for section in (left_alone_section, dropped_topics_section)
+            if section
+        ),
+        past_days=tuple(past_days),
     )
 
 
-def describe_reply_plan_shape(
+def describe_casual_plan_shape(
     need: Need,
     picked: PickedMoves,
-    form: ReplyPlanForm,
+    form: CasualPlanForm,
     reminded: Sequence[RemindedThread],
     check_in_kinds_offered: int = 0,
     curiosities_offered: int = 0,
-) -> ReplyPlanShape:
-    """Describe the shape of a Reply Plan for the Model Call Log.
+) -> CasualPlanShape:
+    """Describe the shape of a Casual Plan for the Model Call Log.
 
     Args:
         need: The Need the reply follows.
@@ -1299,7 +1284,7 @@ def describe_reply_plan_shape(
     """
     ways = [item.how for item in form.bring_up]
     held_back = [item for item in reminded if item.hold_back]
-    return ReplyPlanShape(
+    return CasualPlanShape(
         need=need.name,
         threads_reminded=len(reminded),
         threads_led_with=ways.count(BringUpWay.LEAD),
@@ -1324,7 +1309,7 @@ def describe_reply_plan_shape(
 
 
 def may_ask_directly(snapshot: UserSnapshot, understanding: UnderstandingForm) -> bool:
-    """Say whether the Reply Plan is shown how to answer a direct ask for help.
+    """Say whether the Casual Planner is shown how to answer a direct ask for help.
 
     Args:
         snapshot: The User being answered.
@@ -1361,8 +1346,8 @@ def invited_stages(
     )
 
 
-class ReplyPlanService:
-    """Makes the Reply Plan of each Message, after the Understanding.
+class CasualPlanner:
+    """Makes the Casual Plan of each Message, after the Understanding.
 
     One model call, given the Persona's Outlook in front of its prompt,
     decides what the reply does: where the Conversation is now, Zeph's Read
@@ -1375,7 +1360,7 @@ class ReplyPlanService:
     (as the picked Need treats them), whether a
     Shared Photo may be sent, whether to ask why and, when a Check-in is
     due, whether one of its Kinds fits this reply. It sees this
-    Conversation's earlier Reply Plans with where the Conversation was, the
+    Conversation's earlier Casual Plans with where the Conversation was, the
     Reads formed and their Moves, so it knows whether it already asked why,
     gave a Read and which Move it had in mind next. It sees the Recent Messages
     (every message from the last hours, across Conversations) and where the
@@ -1394,10 +1379,10 @@ class ReplyPlanService:
         """Set up the service.
 
         Args:
-            repositories: Where Needs, Moves, Conversations and Reply Plans
+            repositories: Where Needs, Moves, Conversations and Casual Plans
                 are stored.
             chat_model: Fills in the form and records the tokens used.
-            model_call_log: Records the shape of each Reply Plan.
+            model_call_log: Records the shape of each Casual Plan.
             clock: Tells the current time.
             past_day: Lets the model read a past day's messages.
         """
@@ -1420,7 +1405,7 @@ class ReplyPlanService:
         knowledge_candidates: Sequence[KnowledgeEntry] = (),
         journey_steps: JourneySteps = NO_JOURNEY_STEPS,
     ) -> PlannedReply:
-        """Make and save the Reply Plan of the Conversation's newest Message.
+        """Make and save the Casual Plan of the Conversation's newest Message.
 
         Its shape goes into the Model Call Log, for every User. An unknown
         Need falls back to the fallback Need; an unknown Move, one the Need
@@ -1457,12 +1442,12 @@ class ReplyPlanService:
                 while the User is struggling.
 
         Returns:
-            The saved Reply Plan, what it adds to the reply and the Check-in
+            The saved Casual Plan, what it adds to the reply and the Check-in
             it chose.
         """
         conversation_id = recent.conversation_id
         needs = self._repositories.needs.list_all()
-        earlier = self._repositories.reply_plans.list_for_conversation(conversation_id)
+        earlier = self._repositories.casual_plans.list_for_conversation(conversation_id)
         all_moves = self._repositories.moves.list_all()
         moves = moves_within_follow_up_cap(
             moves_without_repeat_questions(
@@ -1489,7 +1474,7 @@ class ReplyPlanService:
         past_days: list[str] = []
         model_form = self._ask(
             snapshot,
-            describe_message_for_reply_plan(
+            describe_message_for_casual_planner(
                 snapshot,
                 understanding.form,
                 needs,
@@ -1558,7 +1543,7 @@ class ReplyPlanService:
         picked = pick_moves(need, needs, moves, form)
         if asks_another_question:
             picked = drop_moves_that_ask(picked)
-        reply_plan = ReplyPlan(
+        casual_plan = CasualPlan(
             id=uuid4(),
             user_id=snapshot.user.id,
             conversation_id=conversation_id,
@@ -1573,8 +1558,8 @@ class ReplyPlanService:
             next_move_why=(form.next_move_why or None) if picked.next else None,
             is_fallback=model_form is None,
         )
-        self._repositories.reply_plans.add(reply_plan)
-        shape = describe_reply_plan_shape(
+        self._repositories.casual_plans.add(casual_plan)
+        shape = describe_casual_plan_shape(
             need,
             picked,
             form,
@@ -1582,11 +1567,11 @@ class ReplyPlanService:
             len(check_in_kinds),
             len(due_under_need.offered),
         )
-        self._model_call_log.record_reply_plan_shape(snapshot, shape)
+        self._model_call_log.record_casual_plan_shape(snapshot, shape)
         ask_why_note = snapshot.settings.get(REPLY_ASK_WHY_NOTE) if asked_why else ""
         return PlannedReply(
-            reply_plan=reply_plan,
-            reply_guidance=format_reply_guidance(
+            casual_plan=casual_plan,
+            brief=casual_reply_brief(
                 need,
                 picked,
                 form,
@@ -1594,19 +1579,13 @@ class ReplyPlanService:
                 ask_why_note,
                 format_threads_for_reply(reminded, model_form, snapshot.user.time_zone),
                 format_threads_left_alone(model_form),
-                "\n\n".join(
-                    section
-                    for section in (
-                        format_curiosity_sections_for_reply(
-                            form.curiosities,
-                            need,
-                            asked_why,
-                            due.following_up if form.follow_up_curiosity else None,
-                        ),
-                        format_journey_step_for_reply(form.journey_step, journey_steps),
-                    )
-                    if section
+                format_curiosity_sections_for_reply(
+                    form.curiosities,
+                    need,
+                    asked_why,
+                    due.following_up if form.follow_up_curiosity else None,
                 ),
+                format_journey_step_for_reply(form.journey_step, journey_steps),
                 past_days,
                 format_dropped_topics_for_reply(due),
             ),
@@ -1628,7 +1607,7 @@ class ReplyPlanService:
                 theories they could hear are numbered too.
 
         Returns:
-            Their Formulations, as the Reply Plan is shown them, and the
+            Their Formulations, as the Casual Planner is shown them, and the
             theories by number; None for the theories when they may not ask.
         """
         store = self._repositories.formulations
@@ -1658,14 +1637,14 @@ class ReplyPlanService:
             list(dict.fromkeys(formulations.pinned.values()))
         )
 
-    def _previous_conversation_plans(self, recent: RecentMessages) -> list[ReplyPlan]:
-        """List the Reply Plans of the previous Conversation among the Recent Messages.
+    def _previous_conversation_plans(self, recent: RecentMessages) -> list[CasualPlan]:
+        """List the Casual Plans of the previous Conversation among the Recent Messages.
 
         Args:
             recent: The Recent Messages.
 
         Returns:
-            Its Reply Plans, oldest first; none if no earlier Conversation is
+            Its Casual Plans, oldest first; none if no earlier Conversation is
             among them.
         """
         earlier_conversation_ids = [
@@ -1675,7 +1654,7 @@ class ReplyPlanService:
         ]
         if not earlier_conversation_ids:
             return []
-        return self._repositories.reply_plans.list_for_conversation(
+        return self._repositories.casual_plans.list_for_conversation(
             earlier_conversation_ids[-1]
         )
 
@@ -1690,12 +1669,12 @@ class ReplyPlanService:
             Check-in carried none.
         """
         check_in = self._repositories.check_ins.find_replied_in(conversation_id)
-        if check_in is None or check_in.learning_aim_reply_plan_id is None:
+        if check_in is None or check_in.learning_aim_casual_plan_id is None:
             return None
-        reply_plan = self._repositories.reply_plans.get(
-            check_in.learning_aim_reply_plan_id
+        casual_plan = self._repositories.casual_plans.get(
+            check_in.learning_aim_casual_plan_id
         )
-        return reply_plan.form.learning_aim if reply_plan is not None else None
+        return casual_plan.form.learning_aim if casual_plan is not None else None
 
     def _working_features(self, snapshot: UserSnapshot) -> set[Feature]:
         """List the Features that work for the User right now.
@@ -1727,7 +1706,7 @@ class ReplyPlanService:
         formulations: FormulationsInMind = NO_FORMULATIONS_IN_MIND,
         journey_steps: JourneySteps = NO_JOURNEY_STEPS,
         theories: Mapping[int, Formulation] | None = None,
-    ) -> ReplyPlanForm | None:
+    ) -> CasualPlanForm | None:
         """Ask the model to fill in the form, with the Outlook before the prompt.
 
         The model may call the past-day tool before it answers.
@@ -1754,22 +1733,22 @@ class ReplyPlanService:
         try:
             answer = self._chat_model.generate(
                 snapshot=snapshot,
-                step=ModelStep.REPLY_PLAN,
-                model=settings.get(REPLY_PLAN_MODEL),
+                step=ModelStep.CASUAL_PLANNER,
+                model=settings.get(CASUAL_PLANNER_MODEL),
                 thinking=thinking_to_use(
-                    settings, REPLY_PLAN_MODEL, REPLY_PLAN_THINKING
+                    settings, CASUAL_PLANNER_MODEL, CASUAL_PLANNER_THINKING
                 ),
                 instructions=(
                     f"{settings.get(PERSONA_OUTLOOK)}\n\n"
-                    f"{settings.get(REPLY_PLAN_PROMPT)}"
+                    f"{settings.get(CASUAL_PLANNER_PROMPT)}"
                 ),
                 history=[ChatLine(role=ChatRole.USER, text=description)],
                 tools=[self._past_day.tool_for(snapshot, on_past_day_read)],
             )
         except Exception:
-            logger.exception("The Reply Plan call failed; using the fallback Need")
+            logger.exception("The Casual Planner call failed; using the fallback Need")
             return None
-        form = read_reply_plan_form(
+        form = read_casual_plan_form(
             answer,
             reminded,
             due,
@@ -1781,6 +1760,6 @@ class ReplyPlanService:
         )
         if form is None:
             logger.warning(
-                "The Reply Plan form couldn't be read; using the fallback Need"
+                "The Casual Plan form couldn't be read; using the fallback Need"
             )
         return form

@@ -24,6 +24,7 @@ from companion.core.memory_categories import MemoryCategoryService
 from companion.core.model_call_log import ModelCallLog
 from companion.core.models import (
     AdminCheckInChanges,
+    CasualPlanShape,
     ChatSetting,
     CheckInFrequency,
     CheckInKind,
@@ -63,7 +64,6 @@ from companion.core.models import (
     Need,
     NeedDetails,
     PauseLength,
-    ReplyPlanShape,
     RiskType,
     SafeguardEventOverview,
     StoredSetting,
@@ -642,7 +642,7 @@ class UnderstandingShapeResponse(BaseModel):
 
 
 class LearningAimShapeResponse(BaseModel):
-    """The shape of a Reply Plan's Learning Aim: source, status, counts; never words."""
+    """A Casual Plan's Learning Aim shape: source, status, counts; never words."""
 
     source: LearningAimSource
     status: LearningAimStatus
@@ -652,8 +652,8 @@ class LearningAimShapeResponse(BaseModel):
     missing: int
 
 
-class ReplyPlanShapeResponse(BaseModel):
-    """The shape of a Reply Plan: the Need, Move names, counts and Read facts.
+class CasualPlanShapeResponse(BaseModel):
+    """The shape of a Casual Plan: the Need, Move names, counts and Read facts.
 
     Never any words.
     """
@@ -706,7 +706,7 @@ class ModelCallResponse(BaseModel):
     content: ModelCallContentResponse | None
     understanding_shape: UnderstandingShapeResponse | None
     check_in_shape: CheckInShapeResponse | None
-    reply_plan_shape: ReplyPlanShapeResponse | None
+    casual_plan_shape: CasualPlanShapeResponse | None
     curiosity_keeping_shape: CuriosityKeepingShapeResponse | None
 
 
@@ -1119,8 +1119,8 @@ def to_understanding_shape_response(
     )
 
 
-def to_reply_plan_shape_response(shape: ReplyPlanShape) -> ReplyPlanShapeResponse:
-    """Describe a Reply Plan's shape for the admin area.
+def to_casual_plan_shape_response(shape: CasualPlanShape) -> CasualPlanShapeResponse:
+    """Describe a Casual Plan's shape for the admin area.
 
     Args:
         shape: The shape.
@@ -1128,7 +1128,7 @@ def to_reply_plan_shape_response(shape: ReplyPlanShape) -> ReplyPlanShapeRespons
     Returns:
         The response body.
     """
-    return ReplyPlanShapeResponse(
+    return CasualPlanShapeResponse(
         need=shape.need,
         lead_move=shape.lead_move,
         support_move=shape.support_move,
@@ -1155,7 +1155,7 @@ def to_reply_plan_shape_response(shape: ReplyPlanShape) -> ReplyPlanShapeRespons
 def to_learning_aim_shape_response(
     shape: LearningAimShape,
 ) -> LearningAimShapeResponse:
-    """Describe a Reply Plan's Learning Aim shape for the admin area.
+    """Describe a Casual Plan's Learning Aim shape for the admin area.
 
     Args:
         shape: The shape.
@@ -1209,9 +1209,9 @@ def to_model_call_response(call: ModelCall) -> ModelCallResponse:
             if call.check_in_shape
             else None
         ),
-        reply_plan_shape=(
-            to_reply_plan_shape_response(call.reply_plan_shape)
-            if call.reply_plan_shape
+        casual_plan_shape=(
+            to_casual_plan_shape_response(call.casual_plan_shape)
+            if call.casual_plan_shape
             else None
         ),
         curiosity_keeping_shape=(

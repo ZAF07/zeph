@@ -12,7 +12,7 @@ from tests.fakes import (
     FakeEmbedder,
     FakeScheduler,
     ScriptedChatModel,
-    reply_plan_answer,
+    casual_planner_answer,
 )
 from tests.knowledge_base_helpers import add_knowledge, knowledge_version
 from tests.telegram_helpers import (
@@ -23,10 +23,10 @@ from tests.telegram_helpers import (
 from tests.test_check_in_sending import set_up_user_with_check_ins
 from tests.test_curiosities import (
     bring_up_curiosity,
+    casual_planner_sees,
     end_conversation,
     end_current_conversation,
     reply_instructions,
-    reply_plan_sees,
     stored_curiosities,
 )
 from tests.test_curiosity_check_in import wondering_answer
@@ -304,7 +304,9 @@ def test_a_share_curiosity_asked_in_chat_makes_the_formulation_exploring(
     clock.advance(timedelta(days=1))
 
     bring_up_curiosity(chat_model, 1)
-    shown = reply_plan_sees(client, chat_model, "my boss asked me to stay late again")
+    shown = casual_planner_sees(
+        client, chat_model, "my boss asked me to stay late again"
+    )
 
     assert "share a possible reason for something they keep doing" in shown
     assert PLEASING_HYPOTHESIS in shown
@@ -315,7 +317,7 @@ def test_a_share_curiosity_asked_in_chat_makes_the_formulation_exploring(
     assert shared["shared_at"] == clock.now()
 
 
-def test_the_reply_plan_may_say_shared_formulations_and_keeps_the_rest_silent(
+def test_the_casual_planner_may_say_shared_formulations_and_keeps_the_rest_silent(
     client: TestClient,
     engine: Engine,
     auth_verifier: FakeAuthVerifier,
@@ -338,14 +340,14 @@ def test_the_reply_plan_may_say_shared_formulations_and_keeps_the_rest_silent(
         engine, clock, version_id, supporting=1, hypothesis=AVOIDANCE_HYPOTHESIS
     )
 
-    chat_model.script_reply_plan(
-        reply_plan_answer(
+    chat_model.script_casual_planner(
+        casual_planner_answer(
             read="Saying yes keeps the peace for them.",
             say_read=True,
             formulations_said=[1, 2, 7],
         )
     )
-    shown = reply_plan_sees(client, chat_model, "i said yes to everything again")
+    shown = casual_planner_sees(client, chat_model, "i said yes to everything again")
 
     sayable = shown.index("They have been told these")
     silent = shown.index("Possible reasons they have not been told yet")
@@ -356,7 +358,7 @@ def test_the_reply_plan_may_say_shared_formulations_and_keeps_the_rest_silent(
     assert "[1] People-pleasing (mechanism):" in shown
     with engine.connect() as connection:
         said = connection.execute(
-            text("SELECT form -> 'formulations_said' FROM reply_plans")
+            text("SELECT form -> 'formulations_said' FROM casual_plans")
         ).scalar_one()
     assert said == [str(exploring_id)]
 
@@ -380,14 +382,14 @@ def test_a_read_held_back_names_no_formulation(
         shared_at=shared_days_ago(clock, 3),
     )
 
-    chat_model.script_reply_plan(
-        reply_plan_answer(read="It keeps the peace.", formulations_said=[1])
+    chat_model.script_casual_planner(
+        casual_planner_answer(read="It keeps the peace.", formulations_said=[1])
     )
-    reply_plan_sees(client, chat_model, "i said yes to everything again")
+    casual_planner_sees(client, chat_model, "i said yes to everything again")
 
     with engine.connect() as connection:
         said = connection.execute(
-            text("SELECT form -> 'formulations_said' FROM reply_plans")
+            text("SELECT form -> 'formulations_said' FROM casual_plans")
         ).scalar_one()
     assert said == []
 
@@ -411,7 +413,7 @@ def test_why_do_i_do_that_after_a_share_draws_on_the_pinned_knowledge(
         shared_at=shared_days_ago(clock, 1),
     )
 
-    chat_model.script_reply_plan(reply_plan_answer(knowledge=[1]))
+    chat_model.script_casual_planner(casual_planner_answer(knowledge=[1]))
     told = reply_instructions(client, chat_model, "why do I do that?")
 
     assert f"People-pleasing (mechanism, knowledge version {version_id}" in told
@@ -437,7 +439,7 @@ def test_a_rejected_formulation_is_set_aside_and_never_shared_again(
     )
     clock.advance(timedelta(days=1))
     bring_up_curiosity(chat_model, 1)
-    reply_plan_sees(client, chat_model, "my boss asked me to stay late again")
+    casual_planner_sees(client, chat_model, "my boss asked me to stay late again")
 
     chat_model.script("hmm, no, that's not me at all")
     send_to_webhook(client, telegram_text_update("no, that's not me at all"))
@@ -520,12 +522,12 @@ def test_two_brush_offs_stop_a_formulation_being_brought_up(
         brushed_off_at=shared_days_ago(clock, 1),
     )
 
-    chat_model.script_reply_plan(
-        reply_plan_answer(
+    chat_model.script_casual_planner(
+        casual_planner_answer(
             read="It keeps the peace.", say_read=True, formulations_said=[1]
         )
     )
-    reply_plan_sees(client, chat_model, "i said yes to everything again")
+    casual_planner_sees(client, chat_model, "i said yes to everything again")
     end_current_conversation(
         chat_model, clock, scheduler, seeded_settings, [reaction(1, "brushed_off")]
     )
@@ -534,7 +536,7 @@ def test_two_brush_offs_stop_a_formulation_being_brought_up(
     assert held["brush_offs"] == 2
     assert held["status"] == "exploring"
     assert formulation_curiosities(engine) == []
-    shown = reply_plan_sees(client, chat_model, "anyway, how are you")
+    shown = casual_planner_sees(client, chat_model, "anyway, how are you")
     assert PLEASING_HYPOTHESIS not in shown
 
 

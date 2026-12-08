@@ -12,17 +12,17 @@ from tests.fakes import (
     FakeClock,
     FakeScheduler,
     ScriptedChatModel,
-    reply_plan_answer,
+    casual_planner_answer,
 )
 from tests.telegram_helpers import auth_headers, connect_telegram, owner_headers
 from tests.test_admin_needs import need_named
 from tests.test_curiosities import (
     PRESENTATION,
+    casual_planner_sees,
     end_conversation,
     end_current_conversation,
     new_curiosity,
     reply_instructions,
-    reply_plan_sees,
     stored_curiosities,
 )
 from tests.test_model_call_log import newest_call
@@ -68,10 +68,10 @@ def send(
     message: str,
     **plan: Any,
 ) -> str:
-    """Send a message a minute after the last; return what its Reply Plan saw."""
+    """Send a message a minute after the last; return what its Casual Planner saw."""
     clock.advance(A_MINUTE)
-    chat_model.script_reply_plan(reply_plan_answer(**plan))
-    return reply_plan_sees(client, chat_model, message)
+    chat_model.script_casual_planner(casual_planner_answer(**plan))
+    return casual_planner_sees(client, chat_model, message)
 
 
 def reactions(engine: Engine) -> dict[str, str | None]:
@@ -80,7 +80,7 @@ def reactions(engine: Engine) -> dict[str, str | None]:
 
 
 def raise_first(need: str = "Ask more") -> dict[str, Any]:
-    """A Reply Plan that asks the first Curiosity offered, under a Need."""
+    """A Casual Plan that asks the first Curiosity offered, under a Need."""
     return {"need": need, "bring_up": [{"curiosity": 1, "how": "weave"}]}
 
 
@@ -105,7 +105,7 @@ def brush_off_two(
     send(client, chat_model, clock, "whatever", curiosity_taken="brushed_off")
 
 
-def test_an_admin_can_set_a_need_to_test_the_water_and_the_reply_plan_is_told(
+def test_an_admin_can_set_a_need_to_test_the_water_and_the_casual_planner_is_told(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -116,7 +116,7 @@ def test_an_admin_can_set_a_need_to_test_the_water_and_the_reply_plan_is_told(
 
     set_treatment(client, admin, "Advice", "test_the_water")
 
-    saw = reply_plan_sees(client, chat_model, "hey")
+    saw = casual_planner_sees(client, chat_model, "hey")
     assert need_named(client, admin, "Advice")["curiosities"] == "test_the_water"
     assert need_named(client, admin, "Just chatting")["curiosities"] == (
         "test_the_water"
@@ -137,7 +137,9 @@ def test_under_test_the_water_the_opener_is_asked_lightly(
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
     three_are_due(client, chat_model, clock, scheduler, seeded_settings)
-    chat_model.script_reply_plan(reply_plan_answer(**raise_first("Just chatting")))
+    chat_model.script_casual_planner(
+        casual_planner_answer(**raise_first("Just chatting"))
+    )
 
     instructions = reply_instructions(client, chat_model, "hey you")
 
@@ -169,8 +171,8 @@ def test_under_test_the_water_none_is_asked_once_they_let_the_opener_pass(
 
     saw = send(client, chat_model, clock, "so anyway", **raise_first("Just chatting"))
 
-    shape = newest_call(client, owner_headers(client, auth_verifier), "reply_plan")[
-        "reply_plan_shape"
+    shape = newest_call(client, owner_headers(client, auth_verifier), "casual_planner")[
+        "casual_plan_shape"
     ]
     assert f"which it is following up: {PRESENTATION}" in after_opener
     assert "If Zeph's messages did ask it" in after_opener
@@ -498,7 +500,10 @@ def test_the_migration_moves_just_chatting_to_test_the_water(
             connection.execute(text("SELECT name, curiosities FROM needs")).all()
         )
         prompt = connection.execute(
-            text("SELECT value FROM platform_settings WHERE key = 'reply_plan_prompt'")
+            text(
+                "SELECT value FROM platform_settings "
+                "WHERE key = 'casual_planner_prompt'"
+            )
         ).all()
         connection.execute(
             text(

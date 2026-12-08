@@ -36,11 +36,11 @@ STATUS_WORDS = {
 
 @dataclass(frozen=True)
 class FormulationsInMind:
-    """The User's Formulations, as the Reply Plan is shown them.
+    """The User's Formulations, as the Casual Planner is shown them.
 
     Attributes:
         sayable: Those they were told about and may be said, by the number
-            the Reply Plan names them with.
+            the Casual Plan names them with.
         silent: Those not told yet, which only shape the Read silently.
         pinned: The knowledge version each sayable one is pinned to, by
             Formulation ID.
@@ -119,14 +119,14 @@ def with_pinned_knowledge(
     ]
 
 
-def describe_formulations_for_reply_plan(
+def describe_formulations_for_casual_planner(
     in_mind: FormulationsInMind, knowledge_numbers: Mapping[UUID, int]
 ) -> str:
-    """Write the User's Formulations as the Reply Plan reads them.
+    """Write the User's Formulations as the Casual Planner reads them.
 
     Args:
         in_mind: Their Formulations, sorted.
-        knowledge_numbers: The number each knowledge entry the Reply Plan
+        knowledge_numbers: The number each knowledge entry the Casual Plan
             may choose has, by knowledge version ID.
 
     Returns:

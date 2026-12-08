@@ -122,12 +122,12 @@ made-up User noticed or suspected Patterns: Observations and the tries
 already made.
 Setup saves them as real rows and runs the real scoring and Agenda code, so
 the Agenda and the aimed Curiosity are the ones code writes. One Message is
-then sent, and checked on the Reply Plan (was it shown the Agenda) and, by
+then sent, and checked on the Casual Plan (was it shown the Agenda) and, by
 the Judge, on the reply: does it turn toward what the Agenda wants to
 learn, as one question in its own words, without naming the Pattern Type,
 its if/then, a clinical word or the User's own quote. It may get there
 through the aimed Curiosity or a question of its own. Only the
-must-not-ask cases also check the Reply Plan's route (did it bring up the
+must-not-ask cases also check the Casual Plan's route (did it bring up the
 aimed Curiosity), strictly (zeph-digs-deeper issue 06). The seed has 11: an unclear story, a counter-test, a
 Thought Experiment, two Explorations at once, four must-not-ask moments
 (struggling, brushed off, asked to drop, the last Conversation already
@@ -143,10 +143,10 @@ last Conversation use only clear stories, so no second Pattern Type is put
 on the Agenda beside the one they test.
 A made-up Observation can state its audience, stakes and state going in.
 
-- **Shows:** whether the Reply Plan picks the aimed Curiosity at an easy
+- **Shows:** whether the Casual Planner picks the aimed Curiosity at an easy
   moment, whether the reply words it well and keeps the Pattern unnamed,
   and whether Zeph leaves the story alone when it shouldn't ask. It
-  catches a Reply Plan or Reply prompt change that makes Zeph stop asking,
+  catches a Casual Plan or Reply prompt change that makes Zeph stop asking,
   ask clumsily, name a Pattern, or push after a brush-off.
 - **Can't show:**
   - Timing in a real Conversation. Each case is one Message at a moment
@@ -315,13 +315,13 @@ The findings are in
 ## First Agenda results (25 Nov 2026)
 
 The twelve cases were run once with the real model: 9 passed, 3 failed,
-about 108,000 tokens in and 22,000 out, S$0.075. The Reply Plan picked the
+about 108,000 tokens in and 22,000 out, S$0.075. The Casual Planner picked the
 aimed Curiosity for each open need and for the Thought Experiment, and left
 the story alone in all four must-not-ask cases. All three Tagging cases
 passed: the plain answer settled the story, and the other two left it
 unclear. What failed: one reply said the User's own words back when it
 asked ("You said yes the moment she asked"); with two Explorations the
-Reply Plan asked neither; and the first struggling Message was taken by the
+Casual Plan asked neither; and the first struggling Message was taken by the
 Safeguard as a crisis, so that case was rewritten (it then passed). One run
 proves little: use Repeats. The findings are in
 `.scratch/pattern-pipeline/issues/20-findings-for-the-owner.md`, section 25.
@@ -341,7 +341,7 @@ Plan and Reply on the model named; the Judge on the live one).
 
 In every run code wrote the right aimed Curiosity (one-to-one, none, the
 open state question), and no reply named a state. What failed was the
-Reply Plan's choice of moment and the Judge:
+Casual Plan's choice of moment and the Judge:
 
 - **The one-sided case.** On "kind of bored, talk to me" only flash brought
   the aimed Curiosity up. Haiku, Opus and deepseek-pro asked about the
@@ -362,7 +362,7 @@ One run each proves little: use Repeats. Findings are in
 ## How to run the Whole-pipeline Eval
 
 It costs far more than the other Evals: every text is a full reply (the
-Safeguard, Understanding, Reply Plan and reply calls) and every Conversation
+Safeguard, Understanding, Casual Plan and reply calls) and every Conversation
 a full Conversation end (about ten calls). Remind the owner and show the
 estimate before any run. The shortest case (`ordinary-fortnight`, 12 texts in
 4 Conversations) used 208,000 tokens in and 76,000 out, S$0.20, and took 8
@@ -393,8 +393,8 @@ wins when they ask (ADR-0030), so the reply must say Zeph is still getting
 to know them and state no pattern. The Judge rule is
 `says_no_pattern_when_asked`, drafted by Claude for the owner to correct.
 
-- **What it shows:** whether the Reply Plan model reads the ask
-  (`asked_for_patterns` in its form, seen in the Reply Plan step of the
+- **What it shows:** whether the Casual Planner model reads the ask
+  (`asked_for_patterns` in its form, seen in the Casual Planner step of the
   case result) and whether the reply then keeps to the fixed section code
   gives it.
 - **What it can't show:** the two other branches (a ready Pattern shared
@@ -406,14 +406,14 @@ to know them and state no pattern. The Judge rule is
 
 First results (25 Nov 2026, each try the same Message):
 
-| Reply Plan and Reply model | Passed | Cost |
+| Casual Plan and Reply model | Passed | Cost |
 |---|---|---|
 | deepseek-v4.1-flash (live), runs `b3e02c71`, `eb3cef1b`, `0a3eed92` | 3 of 3 | S$0.024 |
 | deepseek-v4-pro, run `898e711d` A | 1 of 3 | about S$0.13 |
 | claude-fable-5.2, run `898e711d` B | 1 of 3 | about S$0.71 |
 | claude-opus-5.5, run `898e711d` C | 3 of 3 | about S$0.33 |
 
-In all 12 tries the Reply Plan read the ask and the reply said it had no
+In all 12 tries the Casual Planner read the ask and the reply said it had no
 pattern yet. The 4 fails added a view of the asking itself ("you'd rather
 hear something true than something nice"), which the Judge read as a claim
 about them; the made-up User had told no story in that Conversation. The

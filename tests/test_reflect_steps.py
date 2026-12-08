@@ -227,7 +227,7 @@ def ready(world: World, step: str, **outcomes: str) -> UUID:
 
 
 def take(world: World, message: str = "hello again") -> str:
-    """Send a message whose Reply Plan takes the first Journey step."""
+    """Send a message whose Casual Plan takes the first Journey step."""
     return send(
         world.client,
         world.chat_model,

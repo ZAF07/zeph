@@ -5,6 +5,7 @@ import pytest
 from companion.core.models import Setting
 from companion.core.platform_settings import (
     AVAILABLE_MODELS,
+    CASUAL_PLANNER_THINKING,
     CHECK_IN_THINKING,
     CORE_SERVICES,
     CURIOSITY_KEEPING_THINKING,
@@ -22,7 +23,6 @@ from companion.core.platform_settings import (
     PERSONAL_STICKER_KEEPING_THINKING,
     PHOTO_THINKING,
     PORTRAIT_THINKING,
-    REPLY_PLAN_THINKING,
     RESPONSE_THINKING,
     SAFEGUARD_THINKING,
     UNDERSTANDING_THINKING,
@@ -39,7 +39,7 @@ CLAUDE_MODELS = [
 
 THINKING_CALLS: list[Setting[bool]] = [
     UNDERSTANDING_THINKING,
-    REPLY_PLAN_THINKING,
+    CASUAL_PLANNER_THINKING,
     SAFEGUARD_THINKING,
     MEMORY_PROCESSING_THINKING,
     LIFE_MAP_THINKING,

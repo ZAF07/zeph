@@ -43,6 +43,7 @@ from companion.core.memory_retrieval import format_moment
 from companion.core.model_call_log import ModelCallLog
 from companion.core.models import (
     BringUpWay,
+    CasualPlan,
     ChatLine,
     ChatRole,
     ConversationMessage,
@@ -73,7 +74,6 @@ from companion.core.models import (
     MemoryItem,
     ModelStep,
     Need,
-    ReplyPlan,
     Setting,
     ThreadReaction,
     UserSnapshot,
@@ -291,7 +291,7 @@ class NumberedCuriosity:
 
 @dataclass(frozen=True)
 class DueCuriosities:
-    """The Curiosities the Reply Plan may bring up in a reply.
+    """The Curiosities the Casual Planner may bring up in a reply.
 
     Attributes:
         offered: The waiting Curiosities whose day has come, numbered; none
@@ -521,7 +521,7 @@ def describe_what_was_asked(curiosity: Curiosity) -> str:
 
 
 def describe_following_up(due: DueCuriosities) -> str:
-    """Write the Curiosity Zeph is following up, as the Reply Plan reads it.
+    """Write the Curiosity Zeph is following up, as the Casual Planner reads it.
 
     Args:
         due: The Curiosities read for this reply, with the one followed up.
@@ -572,7 +572,7 @@ def format_curiosity_sections_for_reply(
     """Write the reply's sections on the Curiosity to ask and the one to follow up.
 
     Args:
-        chosen: The Curiosities the Reply Plan chose to ask.
+        chosen: The Curiosities the Casual Planner chose to ask.
         need: The Need the reply follows.
         also_asks_why: Whether the reply also asks why they feel as they do.
         followed_up: The Curiosity the reply follows up; None for none.
@@ -606,7 +606,7 @@ def describe_last_day(not_after: date | None, today: date) -> str:
 
 
 def describe_weight(curiosity: Curiosity, today: date) -> str:
-    """Write what the Reply Plan weighs a due Curiosity by.
+    """Write what the Casual Planner weighs a due Curiosity by.
 
     Args:
         curiosity: The Curiosity.
@@ -628,13 +628,13 @@ def describe_purpose_and_target(
     area_names: Mapping[LifeArea, str],
     journey_numbers: Mapping[UUID, int],
 ) -> str:
-    """Say why a due Curiosity is asked and what it targets, for the Reply Plan.
+    """Say why a due Curiosity is asked and what it targets, for the Casual Planner.
 
     Args:
         curiosity: The Curiosity.
         area_names: Each life area's name.
         journey_numbers: The number each sayable Formulation has in the
-            Reply Plan's list, by ID.
+            Casual Plan's list, by ID.
 
     Returns:
         E.g. " Purpose: Life Map (work: Work and career)." or " Purpose:
@@ -667,7 +667,7 @@ def describe_due_curiosities(
     area_names: Mapping[LifeArea, str] | None = None,
     journey_numbers: Mapping[UUID, int] | None = None,
 ) -> str:
-    """Write the due Curiosities as the Reply Plan model reads them.
+    """Write the due Curiosities as the Casual Planner model reads them.
 
     Args:
         due: The Curiosities it may bring up, and how many it still may.
@@ -675,7 +675,7 @@ def describe_due_curiosities(
         today: Today, in the User's time zone, for each one's last day.
         area_names: Each life area's name; None to name each by its key.
         journey_numbers: The number each sayable Formulation has in the
-            Reply Plan's list, by ID; None for none.
+            Casual Plan's list, by ID; None for none.
 
     Returns:
         One line per Curiosity, with what Zeph wants to learn, its purpose
@@ -713,7 +713,7 @@ def list_dropped_topics(asked_to_drop: Sequence[Curiosity]) -> str:
 
 
 def describe_dropped_topics(due: DueCuriosities) -> str:
-    """Write the topics the User asked to drop as the Reply Plan model reads them.
+    """Write the topics the User asked to drop as the Casual Planner model reads them.
 
     Args:
         due: The Curiosities read for this reply, with those they asked to
@@ -779,7 +779,7 @@ def read_asked_answer(answer: str) -> bool:
 
 
 def describe_curiosity_treatments(needs: Sequence[Need]) -> str:
-    """Write how each Need treats Curiosities, as the Reply Plan model reads it.
+    """Write how each Need treats Curiosities, as the Casual Planner model reads it.
 
     Args:
         needs: Every Need, in order.
@@ -822,7 +822,7 @@ def why_none_asked(
         need: The Need the reply follows.
         due: The Curiosities it could ask under that Need.
         chosen: The Curiosities it asks.
-        reason: The reason the Reply Plan gave; "" if it gave none.
+        reason: The reason the Casual Plan gave; "" if it gave none.
 
     Returns:
         The reason, when the Need asks by default, one was offered and none
@@ -844,7 +844,7 @@ def format_curiosities_for_reply(
     """Write the reply's section on the Curiosity it is to ask.
 
     Args:
-        chosen: The Curiosities the Reply Plan chose, and how.
+        chosen: The Curiosities the Casual Planner chose, and how.
         need: The Need the reply follows; one that tests the water asks it
             lightly, as something they can let pass.
         also_asks_why: Whether the reply also asks why they feel as they do;
@@ -881,15 +881,15 @@ def format_curiosities_for_reply(
 
 
 class CuriosityRaiser:
-    """Offers the Reply Plan the Curiosities whose day has come.
+    """Offers the Casual Plan the Curiosities whose day has come.
 
     It lists the User's waiting Curiosities whose "not before" day has come
     in their time zone, until the Conversation has raised as many as Admins
     allow, never while they are struggling or before the pace allows one,
     with every topic they asked Zeph to drop. Once a reply is sent, a small
-    model call checks whether it really asked each Curiosity the Reply Plan
+    model call checks whether it really asked each Curiosity the Casual Plan
     picked, and only those are marked raised. It also saves how the User
-    took the last one, as the Reply Plan read it.
+    took the last one, as the Casual Planner read it.
     """
 
     def __init__(
@@ -915,7 +915,7 @@ class CuriosityRaiser:
         conversation_id: UUID,
         struggling: bool,
     ) -> DueCuriosities:
-        """List the Curiosities the Reply Plan may bring up now.
+        """List the Curiosities the Casual Planner may bring up now.
 
         Args:
             snapshot: The User being answered.
@@ -941,7 +941,7 @@ class CuriosityRaiser:
         per_conversation = snapshot.settings.get(CURIOSITIES_PER_CONVERSATION)
         raised_here = store.list_raised_in(conversation_id)
         learned_here = learned_curiosity_ids(
-            self._repositories.reply_plans.list_for_conversation(conversation_id)
+            self._repositories.casual_plans.list_for_conversation(conversation_id)
         )
         newest_here = raised_here[-1] if raised_here else None
         due_here = DueCuriosities(
@@ -998,7 +998,7 @@ class CuriosityRaiser:
         )
         newest = recently_raised[0] if recently_raised else None
         replies_since_last = (
-            self._repositories.reply_plans.count_since(
+            self._repositories.casual_plans.count_since(
                 snapshot.user.id, newest.raised_at
             )
             if newest is not None and newest.raised_at is not None
@@ -1023,14 +1023,14 @@ class CuriosityRaiser:
     ) -> None:
         """Save how the User has taken the Curiosity Zeph is following up.
 
-        Each Reply Plan reads it again, so a later reply can find a brush-off
+        Each Casual Planner reads it again, so a later reply can find a brush-off
         after Zeph followed up. The Conversation-end step judges it again
         from the whole Conversation.
 
         Args:
             due: The Curiosities offered to this reply, with the one followed
                 up.
-            reaction: How the Reply Plan read they have taken it; None if it
+            reaction: How the Casual Planner read they have taken it; None if it
                 couldn't tell.
         """
         if due.following_up is None or reaction is None:
@@ -1057,7 +1057,7 @@ class CuriosityRaiser:
         Args:
             snapshot: The User the reply went to.
             conversation_id: The Conversation the reply was sent in.
-            picked: The Curiosities the Reply Plan chose to bring up.
+            picked: The Curiosities the Casual Planner chose to bring up.
             reply_parts: The reply's texts, in order.
 
         Returns:
@@ -1442,7 +1442,7 @@ def plan_judged_curiosity(
         entry: What it wrote, e.g. {"curiosity": 1, "outcome": "partly"}.
         existing: The raised Curiosity.
         reaction: How the User took it: what the model wrote, else what the
-            Reply Plan saved; None if neither is known.
+            Casual Plan saved; None if neither is known.
         context: Today, the default number of days it may be asked and the
             wait before it is due again.
 
@@ -1623,7 +1623,7 @@ def plan_curiosity_from_aim(
         life area for Life Map, its Formulation for Journey. None for an aim
         from a Curiosity or for keeping it engaging, one learned, one they
         brushed off, one held for natural chat, or one for a Journey Step
-        the Reply Plan took (the step carries over). One held before purposes
+        the Casual Plan took (the step carries over). One held before purposes
         has none, so it is checked out later (`keep_only_purposeful`).
     """
     aim = held.aim
@@ -1838,22 +1838,22 @@ def describe_curiosity(curiosity: Curiosity, raised_here: set[UUID]) -> str:
     return f"({state}) {curiosity.question} Why: {curiosity.why}{goal}{guess}"
 
 
-def describe_unmade_next_move(reply_plans: Sequence[ReplyPlan]) -> str:
+def describe_unmade_next_move(casual_plans: Sequence[CasualPlan]) -> str:
     """Write the next Move the Companion still had in mind when it ended.
 
-    Only the newest Reply Plan's next Move counts: an earlier one was either
-    made or dropped by a later Reply Plan. A fallback Reply Plan neither
+    Only the newest Casual Plan's next Move counts: an earlier one was either
+    made or dropped by a later Casual Plan. A fallback Casual Plan neither
     makes nor drops one, so it is skipped.
 
     Args:
-        reply_plans: The Conversation's Reply Plans, oldest first.
+        casual_plans: The Conversation's Casual Plans, oldest first.
 
     Returns:
         E.g. "Plan steps, once they've picked a host."; "None." if the newest
-        Reply Plan that wasn't the fallback held no next Move.
+        Casual Plan that wasn't the fallback held no next Move.
     """
     made_by_the_model = [
-        reply_plan for reply_plan in reply_plans if not reply_plan.is_fallback
+        casual_plan for casual_plan in casual_plans if not casual_plan.is_fallback
     ]
     newest = made_by_the_model[-1] if made_by_the_model else None
     if newest is None or not newest.next_move:
@@ -2266,7 +2266,7 @@ class CuriosityKeeper:
             for curiosity in store.list_raised_in(conversation_id)
             if curiosity.aim not in AIMS_JUDGED_BY_JOURNEY_JUDGING
         ]
-        reply_plans = self._repositories.reply_plans.list_for_conversation(
+        casual_plans = self._repositories.casual_plans.list_for_conversation(
             conversation_id
         )
         threads = {
@@ -2313,7 +2313,7 @@ class CuriosityKeeper:
                 enumerate(
                     [
                         held
-                        for held in aims_held_in(reply_plans)
+                        for held in aims_held_in(casual_plans)
                         if held.aim.source != LearningAimSource.ENGAGING
                     ],
                     start=1,
@@ -2331,7 +2331,7 @@ class CuriosityKeeper:
         ]
         categories = self._repositories.memory_categories.list_all()
         category_names = {category.id: category.name for category in categories}
-        unmade_next_move = describe_unmade_next_move(reply_plans)
+        unmade_next_move = describe_unmade_next_move(casual_plans)
         asked_to_drop = store.list_asked_to_drop(user_id)
         started_at = messages[0].sent_at if messages else None
         brought_up = formulations_brought_up(
@@ -2339,8 +2339,8 @@ class CuriosityKeeper:
             raised_here,
             {
                 formulation_id
-                for reply_plan in reply_plans
-                for formulation_id in reply_plan.form.formulations_said
+                for casual_plan in casual_plans
+                for formulation_id in casual_plan.form.formulations_said
             },
             started_at,
         )

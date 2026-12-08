@@ -18,6 +18,7 @@ from companion.adapters.http.eval_case_api import build_eval_case_api_router
 from companion.adapters.telegram.webhook import build_telegram_webhook_router
 from companion.core.act_ask import DirectAsk
 from companion.core.admin_users import AdminUserService
+from companion.core.casual_planner import CasualPlanner
 from companion.core.chat_settings import SettingsTools
 from companion.core.check_in_kinds import CheckInKindService
 from companion.core.check_in_schedule import CheckInScheduleService
@@ -86,7 +87,6 @@ from companion.core.post_conversation import PostConversationProcessor
 from companion.core.reactions import ReactionKeeper
 from companion.core.recent_messages import RecentMessagesReader
 from companion.core.reply_gate import ReplyGate
-from companion.core.reply_plan import ReplyPlanService
 from companion.core.reply_service import ReplyService
 from companion.core.response_composition import ResponseComposer
 from companion.core.safeguard import Safeguard
@@ -300,7 +300,7 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             model_call_log=model_call_log,
             clock=dependencies.clock,
         ),
-        reply_plan=ReplyPlanService(
+        casual_planner=CasualPlanner(
             repositories=dependencies.repositories,
             chat_model=chat_model,
             model_call_log=model_call_log,

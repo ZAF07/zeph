@@ -16,7 +16,7 @@ from tests.test_curiosities import PRESENTATION, presentation_is_due, stored_cur
 from tests.test_curiosity_pace_in_replies import send
 from tests.test_life_threads import start_mei_thread
 from tests.test_moves import reply_to
-from tests.test_next_move import earlier_reply_plans_seen
+from tests.test_next_move import earlier_casual_plans_seen
 
 MONEY_AIM = {
     "aim": "understand their money situation: savings, how long they can last",
@@ -34,16 +34,18 @@ MONEY_AIM = {
 
 
 def saved_learning_aims(engine: Engine) -> list[dict[str, Any] | None]:
-    """The learning aim saved in each Reply Plan's form, oldest first."""
+    """The learning aim saved in each Casual Plan's form, oldest first."""
     with engine.connect() as connection:
         return list(
             connection.execute(
-                text("SELECT form -> 'learning_aim' FROM reply_plans ORDER BY position")
+                text(
+                    "SELECT form -> 'learning_aim' FROM casual_plans ORDER BY position"
+                )
             ).scalars()
         )
 
 
-def test_a_learning_aim_is_saved_and_shown_to_the_next_reply_plan(
+def test_a_learning_aim_is_saved_and_shown_to_the_next_casual_planner(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -62,7 +64,7 @@ def test_a_learning_aim_is_saved_and_shown_to_the_next_reply_plan(
     assert saved["status"] == "learning"
     assert saved["learned_so_far"] == MONEY_AIM["learned_so_far"]
     assert saved["still_missing"] == MONEY_AIM["still_missing"]
-    earlier = earlier_reply_plans_seen(chat_model)
+    earlier = earlier_casual_plans_seen(chat_model)
     assert (
         "Learning aim (learning, from the conversation, for the Life Map: money): "
         "understand their money "
@@ -92,7 +94,7 @@ def test_a_set_aside_aim_keeps_why_it_changed(
     assert (
         "Learning aim (set aside, brushed off, from the conversation, for the Life "
         "Map: money)"
-    ) in earlier_reply_plans_seen(chat_model)
+    ) in earlier_casual_plans_seen(chat_model)
 
 
 @pytest.mark.parametrize(
@@ -228,7 +230,7 @@ def test_an_aim_from_a_reminded_thread_points_at_it_and_only_from_the_thread_lis
     assert 'from the Life Thread "Falling-out with Mei"' in seen
 
 
-def test_an_earlier_reply_plan_saved_without_a_learning_aim_still_reads(
+def test_an_earlier_casual_planner_saved_without_a_learning_aim_still_reads(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -238,11 +240,11 @@ def test_an_earlier_reply_plan_saved_without_a_learning_aim_still_reads(
     connect_telegram(client, auth_verifier, chat_channel)
     reply_to(client, chat_model, "they cut my salary by 30%", learning_aim=MONEY_AIM)
     with engine.begin() as connection:
-        connection.execute(text("UPDATE reply_plans SET form = form - 'learning_aim'"))
+        connection.execute(text("UPDATE casual_plans SET form = form - 'learning_aim'"))
 
     reply_to(client, chat_model, "yeah it sucks")
 
-    assert "Learning aim" not in earlier_reply_plans_seen(chat_model)
+    assert "Learning aim" not in earlier_casual_plans_seen(chat_model)
     assert chat_channel.sent[-1].text == "ok"
 
 

@@ -382,7 +382,7 @@ def test_core_services_list_their_prompt_and_model_settings(
     assert [service["name"] for service in response["services"]] == [
         "Safeguard",
         "Understanding",
-        "Reply Plan",
+        "Casual Planner",
         "Response composition",
         "Post-conversation processing",
         "Photo viewing",
@@ -710,7 +710,7 @@ RESPONSE_COMPOSITION_NOTE_GROUPS = {
         "reply_data_deletion_word_not_alone_note",
     ],
     "Memory and Knowledge": ["reply_memory_intro", "reply_knowledge_intro"],
-    "Reply Plan": ["reply_ask_why_note"],
+    "Casual Planner": ["reply_ask_why_note"],
     "Features": ["reply_features_unavailable_note"],
     "Stickers": ["sticker_tool_description"],
 }
@@ -766,15 +766,15 @@ def test_other_core_services_keep_their_extra_prompts_in_a_flat_list(
     services = core_services_by_name(client, headers)
 
     photo_viewing = services["Photo viewing"]
-    reply_plan = services["Reply Plan"]
+    casual_plan = services["Casual Planner"]
 
     assert photo_viewing["extra_prompt_groups"] == []
     assert [prompt["key"] for prompt in photo_viewing["extra_prompts"]] == [
         "ask_about_photo_tool_description",
         "send_photo_tool_description",
     ]
-    assert reply_plan["extra_prompt_groups"] == []
-    assert [prompt["key"] for prompt in reply_plan["extra_prompts"]] == [
+    assert casual_plan["extra_prompt_groups"] == []
+    assert [prompt["key"] for prompt in casual_plan["extra_prompts"]] == [
         "shared_photos_memory_description"
     ]
     assert services["Understanding"]["extra_prompts"] == []

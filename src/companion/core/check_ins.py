@@ -1157,8 +1157,8 @@ class CheckInService:
             shared_photo_id=shared_photo.id if shared_photo is not None else None,
             curiosity_id=curiosity.id if curiosity is not None else None,
             requested_by=requested_by,
-            learning_aim_reply_plan_id=(
-                unfinished_aim.reply_plan_id
+            learning_aim_casual_plan_id=(
+                unfinished_aim.casual_plan_id
                 if decision.carries_aim and unfinished_aim is not None
                 else None
             ),
@@ -1501,7 +1501,7 @@ class CheckInService:
         if conversation is None:
             return None
         held = last_held_aim(
-            self._repositories.reply_plans.list_for_conversation(conversation.id)
+            self._repositories.casual_plans.list_for_conversation(conversation.id)
         )
         return held if held is not None and is_worth_picking_back_up(held.aim) else None
 

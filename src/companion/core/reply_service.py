@@ -1,6 +1,7 @@
 from dataclasses import replace
 
 from companion.core.act_ask import AskContext, DirectAsk
+from companion.core.casual_planner import CasualPlanner
 from companion.core.conversations import ConversationService, ReplyPartlySentError
 from companion.core.curiosities import CuriosityRaiser
 from companion.core.journeys import JourneySteering
@@ -13,8 +14,6 @@ from companion.core.move_outcomes import MoveOutcomeFinder
 from companion.core.recent_messages import RecentMessagesReader
 from companion.core.reply_attempt import ReplyAttempt
 from companion.core.reply_gate import ReplyGate, Stopped
-from companion.core.reply_plan import ReplyPlanService
-from companion.core.reply_tools import ReplyOffer
 from companion.core.response_composition import ResponseComposer
 from companion.core.understanding import UnderstandingService
 from companion.core.woven_check_ins import (
@@ -29,19 +28,19 @@ class ReplyService:
     The steps run in this order (ADR-0021): the ReplyGate applies the house
     rules left once the Message's texts are saved and checked, then the
     Recent Messages are read (every message from the last hours, across
-    Conversations), which the Understanding, Reply Plan and reply all see;
+    Conversations), which the Understanding, Casual Plan and reply all see;
     then the Understanding reads what the User said, means, feels and
     wants, deciding nothing; then the Companion is reminded of the User's
     Life Threads the Message touches, lists the Curiosities whose day has
     come, finds the User's past Move Outcomes closest to the Message and
     lists the Journey next steps it may take, in order;
-    then the Reply Plan
+    then the Casual Plan
     decides what the User needs and which Moves to make, which User Memory
     matters, which Threads and Curiosities to bring up, which of the
     knowledge entries found for the Message by meaning and keyword fit and,
     when code allows a due Check-in, whether one of its Kinds fits; then that
     memory, any older Conversations the Understanding asked to look up and
-    the knowledge entries the Reply Plan chose are recalled; then the reply
+    the knowledge entries the Casual Planner chose are recalled; then the reply
     is composed, in its strict priority order, a small check asks whether
     it brought up the Check-in it was offered, and it is delivered, and the
     Threads and Curiosities it brought up are marked raised and the Journey
@@ -62,7 +61,7 @@ class ReplyService:
         curiosity_raiser: CuriosityRaiser,
         move_outcome_finder: MoveOutcomeFinder,
         understanding: UnderstandingService,
-        reply_plan: ReplyPlanService,
+        casual_planner: CasualPlanner,
         memory_retrieval: MemoryRetrieval,
         knowledge_retrieval: KnowledgeRetrieval,
         response_composer: ResponseComposer,
@@ -84,17 +83,17 @@ class ReplyService:
             move_outcome_finder: Finds the User's past Move Outcomes that fit
                 each Message.
             understanding: Reads each Message before the reply is planned.
-            reply_plan: Decides what each reply does.
+            casual_planner: Plans each casual reply.
             memory_retrieval: Reads the User Memory and picks out what the
-                Reply Plan chose.
-            knowledge_retrieval: Finds the knowledge entries the Reply Plan
+                Casual Planner chose.
+            knowledge_retrieval: Finds the knowledge entries the Casual Plan
                 may choose from, and writes out those it chose.
             response_composer: Writes the Companion's reply.
-            woven_check_ins: Says which Check-in Kinds the Reply Plan may
+            woven_check_ins: Says which Check-in Kinds the Casual Planner may
                 weave in, and saves, checks and takes back the one it chose.
             recent_messages: Reads the messages every step of the reply sees.
             model_call_log: Records whether the Curiosity was really asked,
-                on the Reply Plan's shape.
+                on the Casual Plan's shape.
             journey_steering: Lists the Journey steps each reply may take,
                 and keeps the one it took.
             direct_ask: Works out what a reply does when an Act Tier User
@@ -106,7 +105,7 @@ class ReplyService:
         self._curiosity_raiser = curiosity_raiser
         self._move_outcome_finder = move_outcome_finder
         self._understanding = understanding
-        self._reply_plan = reply_plan
+        self._casual_planner = casual_planner
         self._memory_retrieval = memory_retrieval
         self._knowledge_retrieval = knowledge_retrieval
         self._response_composer = response_composer
@@ -125,7 +124,7 @@ class ReplyService:
         rules are skipped when an earlier try at the Message passed them. A
         failing step raises, so the caller can send its fallback message; so
         does a try a new text dropped before any of it was sent. A due
-        Check-in the Reply Plan chose is offered to the reply as an optional
+        Check-in the Casual Planner chose is offered to the reply as an optional
         extra. One the brought-up check finds the reply left out, or offered
         to a reply that fails or is dropped before any of it is sent, is
         taken back, so it stays due; once part of a reply that brought it up
@@ -166,7 +165,7 @@ class ReplyService:
         journey_steps = self._journey_steering.next_steps(
             snapshot, understanding.form.struggling, understanding.form.means
         )
-        planned = self._reply_plan.plan(
+        planned = self._casual_planner.plan(
             snapshot,
             understanding,
             recent,
@@ -180,7 +179,7 @@ class ReplyService:
             ),
             journey_steps=journey_steps,
         )
-        plan = planned.reply_plan.form
+        plan = planned.casual_plan.form
         attempt.raise_if_dropped()
         memory = self._memory_retrieval.recall(
             snapshot,
@@ -200,37 +199,36 @@ class ReplyService:
                 ),
             ),
         )
-        guidance = planned.reply_guidance
-        if asked is not None and asked.reply_section:
-            guidance = replace(
-                guidance, plan=f"{guidance.plan}\n\n{asked.reply_section}"
-            )
         offered = (
             self._woven_check_ins.save(snapshot, planned.check_in)
             if planned.check_in is not None
             else None
+        )
+        brief = replace(
+            planned.brief,
+            knowledge=knowledge,
+            journey=(
+                (*planned.brief.journey, asked.reply_section)
+                if asked is not None and asked.reply_section
+                else planned.brief.journey
+            ),
+            woven_check_in=(
+                format_woven_check_in_for_reply(offered.woven)
+                if offered is not None
+                else ""
+            ),
+            shared_photo_ids=(
+                tuple(memory.shared_photo_ids) if planned.may_send_photo else ()
+            ),
         )
         try:
             attempt.raise_if_dropped()
             reply = self._response_composer.compose(
                 recent,
                 snapshot,
-                memory.text,
-                knowledge,
-                guidance=guidance,
-                optional_offers=(
-                    [
-                        ReplyOffer(
-                            instructions=format_woven_check_in_for_reply(offered.woven)
-                        )
-                    ]
-                    if offered is not None
-                    else []
-                ),
+                brief,
+                memory=memory.text,
                 data_deletion_note=gate_result.data_deletion_note,
-                shared_photo_ids=(
-                    memory.shared_photo_ids if planned.may_send_photo else ()
-                ),
             )
             if offered is not None and not self._woven_check_ins.was_brought_up(
                 snapshot, offered.woven, reply.texts
@@ -267,4 +265,4 @@ class ReplyService:
             return
         shape = replace(planned.shape, curiosity_asked=bool(curiosities_asked))
         if shape != planned.shape:
-            self._model_call_log.record_reply_plan_shape(snapshot, shape)
+            self._model_call_log.record_casual_plan_shape(snapshot, shape)

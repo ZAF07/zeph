@@ -12,6 +12,7 @@ from companion.core.life_threads import (
 )
 from companion.core.memory_retrieval import format_day, format_time
 from companion.core.models import (
+    CasualPlan,
     ChatLine,
     ChatRole,
     ConversationMessage,
@@ -20,7 +21,6 @@ from companion.core.models import (
     MoveOutcomeToSave,
     MoveResult,
     MoveRole,
-    ReplyPlan,
     Understanding,
     UserSnapshot,
 )
@@ -60,38 +60,38 @@ class MoveMade:
     first_made_at: datetime
 
 
-def list_moves_made(reply_plans: Sequence[ReplyPlan]) -> list[MoveMade]:
-    """List the Moves a Conversation's Reply Plans made, each once.
+def list_moves_made(casual_plans: Sequence[CasualPlan]) -> list[MoveMade]:
+    """List the Moves a Conversation's Casual Plans made, each once.
 
     The same Move in the same role is listed once, at the first time it was
     made; names are matched ignoring case.
 
     Args:
-        reply_plans: The Conversation's Reply Plans, oldest first.
+        casual_plans: The Conversation's Casual Plans, oldest first.
 
     Returns:
         The Moves made, in the order first made, lead before support.
     """
     made: dict[tuple[str, MoveRole], MoveMade] = {}
-    for reply_plan in reply_plans:
+    for casual_plan in casual_plans:
         for name, role in (
-            (reply_plan.lead_move, MoveRole.LEAD),
-            (reply_plan.support_move, MoveRole.SUPPORT),
+            (casual_plan.lead_move, MoveRole.LEAD),
+            (casual_plan.support_move, MoveRole.SUPPORT),
         ):
             if name and (name.lower(), role) not in made:
                 made[(name.lower(), role)] = MoveMade(
-                    name=name, role=role, first_made_at=reply_plan.made_at
+                    name=name, role=role, first_made_at=casual_plan.made_at
                 )
     return list(made.values())
 
 
-def describe_reply_plan(
-    reply_plan: ReplyPlan, understanding: Understanding | None, time_zone: str | None
+def describe_casual_plan(
+    casual_plan: CasualPlan, understanding: Understanding | None, time_zone: str | None
 ) -> str:
     """Write how Zeph read and answered one message, as the keeping model sees it.
 
     Args:
-        reply_plan: The message's Reply Plan.
+        casual_plan: The message's Casual Plan.
         understanding: The message's Understanding, for the mood; None if
             there is none.
         time_zone: The User's IANA time zone, for the time.
@@ -103,8 +103,8 @@ def describe_reply_plan(
     moves = ", ".join(
         f"{role} {name}"
         for role, name in (
-            ("lead", reply_plan.lead_move),
-            ("support", reply_plan.support_move),
+            ("lead", casual_plan.lead_move),
+            ("support", casual_plan.support_move),
         )
         if name
     )
@@ -114,14 +114,14 @@ def describe_reply_plan(
         else "unclear"
     )
     return (
-        f"- {format_time(reply_plan.made_at, time_zone)}: {reply_plan.need}; "
+        f"- {format_time(casual_plan.made_at, time_zone)}: {casual_plan.need}; "
         f"{moves or 'no Move'}; mood {mood}"
     )
 
 
 def describe_moves_to_judge(
     moves_by_number: dict[int, MoveMade],
-    reply_plans: Sequence[ReplyPlan],
+    casual_plans: Sequence[CasualPlan],
     understandings: Sequence[Understanding],
     messages: list[ConversationMessage],
     now: datetime,
@@ -131,9 +131,9 @@ def describe_moves_to_judge(
 
     Args:
         moves_by_number: The Moves made, by the number the model is shown.
-        reply_plans: The Conversation's Reply Plans, oldest first.
+        casual_plans: The Conversation's Casual Plans, oldest first.
         understandings: The Conversation's Understandings, each matched to
-            its Reply Plan by message.
+            its Casual Plan by message.
         messages: The Conversation's messages, oldest first.
         now: The current time.
         time_zone: The User's IANA time zone, for the days and times.
@@ -151,12 +151,12 @@ def describe_moves_to_judge(
         understanding.message_id: understanding for understanding in understandings
     }
     read_lines = "\n".join(
-        describe_reply_plan(
-            reply_plan,
-            understanding_by_message.get(reply_plan.message_id),
+        describe_casual_plan(
+            casual_plan,
+            understanding_by_message.get(casual_plan.message_id),
             time_zone,
         )
-        for reply_plan in reply_plans
+        for casual_plan in casual_plans
     )
     return (
         f"Today: {format_day(now, time_zone)}\n\n"
@@ -295,7 +295,7 @@ class MoveOutcomeKeeper:
         """Set up the keeper.
 
         Args:
-            repositories: Where Reply Plans, Understandings and Move Outcomes are
+            repositories: Where Casual Plans, Understandings and Move Outcomes are
                 stored.
             chat_model: Writes the Move Outcomes and records the tokens used.
             embedder: Embeds each new Move Outcome.
@@ -323,17 +323,17 @@ class MoveOutcomeKeeper:
             conversation_id: The ended Conversation.
             messages: Its messages, oldest first.
         """
-        reply_plans = self._repositories.reply_plans.list_for_conversation(
+        casual_plans = self._repositories.casual_plans.list_for_conversation(
             conversation_id
         )
-        moves_by_number = dict(enumerate(list_moves_made(reply_plans), start=1))
+        moves_by_number = dict(enumerate(list_moves_made(casual_plans), start=1))
         if not moves_by_number:
             return
         entries = self._ask(
             snapshot,
             describe_moves_to_judge(
                 moves_by_number,
-                reply_plans,
+                casual_plans,
                 self._repositories.understandings.list_for_conversation(
                     conversation_id
                 ),

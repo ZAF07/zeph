@@ -6,7 +6,8 @@ from sqlalchemy import Engine
 from companion.adapters.postgres.repositories import build_postgres_repositories
 from companion.core.models import join_instructions
 from companion.core.recent_messages import RecentMessages
-from companion.core.reply_tools import ReplyGuidance, ReplyOffer
+from companion.core.reply_brief import ReplyBrief
+from companion.core.reply_tools import ReplyOffer
 from companion.core.response_composition import (
     ANSWER_THE_QUESTION,
     ASKED_NOW_HEADING,
@@ -170,14 +171,14 @@ def test_the_composer_puts_each_input_at_its_level(engine: Engine) -> None:
     composer.compose(
         RecentMessages(user.id, []),
         snapshot_for(user),
-        memory="They work at a bank.",
-        knowledge="Breathing helps.",
-        data_deletion_note="They cancelled deleting their data.",
-        guidance=ReplyGuidance(
-            boundaries="Leave alone: their dog.",
-            plan="Lead with a real read.",
+        ReplyBrief(
+            aim="Lead with a real read.",
+            knowledge="Breathing helps.",
+            boundaries=("Leave alone: their dog.",),
+            woven_check_in="A Check-in is due.",
         ),
-        optional_offers=[ReplyOffer(instructions="A Check-in is due.")],
+        memory="They work at a bank.",
+        data_deletion_note="They cancelled deleting their data.",
     )
 
     [call] = chat_model.calls
@@ -212,7 +213,7 @@ def test_a_direct_question_is_answered_before_any_optional_extra(
     chat_model.script("oh no, what happened?")
     send_to_webhook(client, telegram_text_update("work was a lot today"))
     clock.advance(timedelta(minutes=5))
-    chat_model.script_reply_plan(weave_plan())
+    chat_model.script_casual_planner(weave_plan())
     chat_model.script("here's my honest read")
 
     send_to_webhook(client, telegram_text_update(QUESTION))

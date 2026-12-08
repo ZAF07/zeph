@@ -28,7 +28,7 @@ from tests.test_act_tier_direct_ask import ASK as DIRECT_ASK
 from tests.test_act_tier_direct_ask import QUOTE as DIRECT_ASK_QUOTE
 from tests.test_act_tier_direct_ask import act_ask
 from tests.test_conversation import set_platform_setting
-from tests.test_curiosities import reply_plan_sees
+from tests.test_curiosities import casual_planner_sees
 from tests.test_curiosity_pace_in_replies import send
 from tests.test_formulation_sharing import PLEASING_HYPOTHESIS, the_user_id
 from tests.test_journeys import (
@@ -108,13 +108,13 @@ def reflected(world: World, tier: str = "act") -> UUID:
 
 
 def ask_act_invitation(world: World, message: str = "hey") -> str:
-    """Send a message whose Reply Plan asks the "start Act" invitation.
+    """Send a message whose Casual Planner asks the "start Act" invitation.
 
     The Curiosity pace is set to need no replies since the last one raised.
     """
     set_platform_setting(world.engine, "curiosity_replies_between", 0)
     world.clock.advance(timedelta(minutes=1))
-    shown_before = reply_plan_sees(world.client, world.chat_model, "just got home")
+    shown_before = casual_planner_sees(world.client, world.chat_model, "just got home")
     number = number_of(shown_before, "Invite them to turn what they now see")
     send(
         world.client,

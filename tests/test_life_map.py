@@ -39,7 +39,7 @@ from tests.fakes import (
 )
 from tests.telegram_helpers import auth_headers, connect_telegram, owner_headers
 from tests.test_check_in_sending import set_up_user_with_check_ins
-from tests.test_curiosities import end_conversation, reply_plan_sees
+from tests.test_curiosities import casual_planner_sees, end_conversation
 from tests.test_curiosity_check_in import WONDERING_OFFERED, check_in_model_saw
 
 NOW = datetime(2026, 12, 5, 9, 0, tzinfo=UTC)
@@ -429,7 +429,7 @@ def test_a_conversation_end_writes_one_life_map_curiosity_for_the_biggest_gap(
     assert (curiosity["not_before"], curiosity["not_after"]) == (None, None)
 
 
-def test_the_reply_plan_may_ask_a_life_map_curiosity_at_an_opening_or_a_calm_pause(
+def test_the_casual_planner_may_ask_a_life_map_curiosity_at_an_opening_or_a_calm_pause(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -443,7 +443,7 @@ def test_the_reply_plan_may_ask_a_life_map_curiosity_at_an_opening_or_a_calm_pau
         client, chat_model, clock, scheduler, seeded_settings
     )
 
-    saw = without_times(reply_plan_sees(client, chat_model, "work was odd today"))
+    saw = without_times(casual_planner_sees(client, chat_model, "work was odd today"))
 
     assert f"[1] {PARTNER_QUESTION}" in saw
     assert (
@@ -452,7 +452,7 @@ def test_the_reply_plan_may_ask_a_life_map_curiosity_at_an_opening_or_a_calm_pau
     )
     assert f"What Zeph wants to learn: {PARTNER_GOAL}" in saw
     assert "A Life Map Curiosity is about a part of their life" in (
-        chat_model.reply_plan_calls[-1].instructions
+        chat_model.casual_planner_calls[-1].instructions
     )
 
 

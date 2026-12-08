@@ -267,7 +267,7 @@ def describe_step_input(
     memory: StepMemory,
     tier: Tier,
 ) -> str:
-    """Write what one Reflect step reads, below its line in the Reply Plan.
+    """Write what one Reflect step reads, below its line in the Casual Planner.
 
     Args:
         journey: The Journey.

@@ -184,7 +184,7 @@ def describe_act_step_input(
     tier: Tier,
     time_zone: str | None,
 ) -> str:
-    """Write what one Act step reads, below its line in the Reply Plan.
+    """Write what one Act step reads, below its line in the Casual Planner.
 
     Args:
         step: The step.

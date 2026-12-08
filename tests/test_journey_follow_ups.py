@@ -14,7 +14,7 @@ from tests.telegram_helpers import (
     owner_headers,
 )
 from tests.test_check_in_sending import send_answer
-from tests.test_curiosities import reply_plan_sees
+from tests.test_curiosities import casual_planner_sees
 from tests.test_curiosity_pace_in_replies import send
 from tests.test_formulation_sharing import PLEASING_HYPOTHESIS
 from tests.test_journeys import (
@@ -444,7 +444,7 @@ def test_a_follow_up_to_a_user_who_blocked_the_companion_is_dropped(
     assert journey_steps(world)["meaning"]["scheduled_at"] is None
 
 
-def test_a_reply_plan_wont_take_a_held_step_twice_after_it_was_sent(
+def test_a_casual_planner_wont_take_a_held_step_twice_after_it_was_sent(
     world: World, chat_channel: FakeChatChannel
 ) -> None:
     onboard(world)
@@ -454,7 +454,7 @@ def test_a_reply_plan_wont_take_a_held_step_twice_after_it_was_sent(
     world.scheduler.tick()
     world.clock.advance(timedelta(days=2))
 
-    shown = reply_plan_sees(world.client, world.chat_model, "hi")
+    shown = casual_planner_sees(world.client, world.chat_model, "hi")
 
     assert FOLLOW_UP_DUE not in shown
 

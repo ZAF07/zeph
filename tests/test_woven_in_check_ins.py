@@ -16,7 +16,7 @@ from tests.fakes import (
     FakeScheduler,
     FakeTimer,
     ScriptedChatModel,
-    reply_plan_answer,
+    casual_planner_answer,
     understanding_answer,
     without_times,
 )
@@ -49,13 +49,13 @@ CHECK_IN_DUE = "A Check-in with them is due."
 
 
 def weave_plan(kind: object = "A follow-up", note: object = NOTE) -> str:
-    """Build a Reply Plan form that weaves the due Check-in in."""
-    return reply_plan_answer(check_in={"kind": kind, "note": note})
+    """Build a Casual Plan form that weaves the due Check-in in."""
+    return casual_planner_answer(check_in={"kind": kind, "note": note})
 
 
 def plan_weaves_and_reply_brings_it_up(chat_model: ScriptedChatModel) -> None:
-    """Have the next Reply Plan weave the Check-in in and the check say yes."""
-    chat_model.script_reply_plan(weave_plan())
+    """Have the next Casual Plan weave the Check-in in and the check say yes."""
+    chat_model.script_casual_planner(weave_plan())
     chat_model.script_brought_up_check("yes")
 
 
@@ -105,7 +105,7 @@ def test_a_check_in_due_mid_conversation_is_woven_into_the_reply_and_logged(
     ]
     assert chat_model.call_order[-5:] == [
         "understanding",
-        "reply_plan",
+        "casual_planner",
         "reply",
         "claim_check",
         "brought_up_check",
@@ -163,7 +163,7 @@ def test_a_due_check_in_reaches_the_reply_as_an_optional_extra_not_an_order(
 ) -> None:
     set_up_user_with_check_ins(client, auth_verifier, chat_channel)
     open_a_conversation_until_due(client, chat_model, chat_channel, clock)
-    chat_model.script_reply_plan(weave_plan())
+    chat_model.script_casual_planner(weave_plan())
     chat_model.script("sounds tasty!")
 
     send_to_webhook(client, telegram_text_update("now making a big salad"))
@@ -187,7 +187,7 @@ def test_a_check_in_the_reply_leaves_out_is_not_logged_and_stays_due(
     headers = set_up_user_with_check_ins(client, auth_verifier, chat_channel)
     due_at = next_due_at(engine, maya_id(client, headers))
     open_a_conversation_until_due(client, chat_model, chat_channel, clock)
-    chat_model.script_reply_plan(weave_plan(), weave_plan())
+    chat_model.script_casual_planner(weave_plan(), weave_plan())
     chat_model.script_brought_up_check("no", "yes")
     chat_model.script("sounds tasty!", "how did the board presentation go?")
 
@@ -216,7 +216,7 @@ def test_a_check_in_the_check_cannot_judge_is_taken_back_and_stays_due(
     headers = set_up_user_with_check_ins(client, auth_verifier, chat_channel)
     due_at = next_due_at(engine, maya_id(client, headers))
     open_a_conversation_until_due(client, chat_model, chat_channel, clock)
-    chat_model.script_reply_plan(weave_plan())
+    chat_model.script_casual_planner(weave_plan())
     chat_model.script_brought_up_check(RuntimeError("model down"))
     chat_model.script("how did the board presentation go?")
 
@@ -229,7 +229,7 @@ def test_a_check_in_the_check_cannot_judge_is_taken_back_and_stays_due(
     assert next_due_at(engine, maya_id(client, headers)) == due_at
 
 
-def test_the_reply_plan_is_given_the_due_check_in_kinds_and_no_check_in_model_runs(
+def test_the_casual_planner_is_given_the_due_check_in_kinds_and_no_check_in_model_runs(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -242,7 +242,7 @@ def test_the_reply_plan_is_given_the_due_check_in_kinds_and_no_check_in_model_ru
 
     send_to_webhook(client, telegram_text_update("now making a big salad"))
 
-    [line] = chat_model.reply_plan_calls[-1].history
+    [line] = chat_model.casual_planner_calls[-1].history
     assert CHECK_IN_DUE in line.text
     assert "A casual hello" in line.text
     assert "A follow-up" in line.text
@@ -256,8 +256,8 @@ def test_the_reply_plan_is_given_the_due_check_in_kinds_and_no_check_in_model_ru
 def assert_no_check_in_offered(
     client: TestClient, auth_verifier: FakeAuthVerifier, chat_model: ScriptedChatModel
 ) -> None:
-    """Check the last Reply Plan was offered no Check-in and none was woven in."""
-    [line] = chat_model.reply_plan_calls[-1].history
+    """Check the last Casual Planner was offered no Check-in and none was woven in."""
+    [line] = chat_model.casual_planner_calls[-1].history
     assert CHECK_IN_DUE not in line.text
     assert NOTE not in chat_model.calls[-1].instructions
     assert chat_model.brought_up_check_calls == []
@@ -274,7 +274,7 @@ def test_no_check_in_is_offered_while_the_user_is_struggling(
     headers = set_up_user_with_check_ins(client, auth_verifier, chat_channel)
     open_a_conversation_until_due(client, chat_model, chat_channel, clock)
     chat_model.script_understanding(understanding_answer(struggling=True))
-    chat_model.script_reply_plan(weave_plan())
+    chat_model.script_casual_planner(weave_plan())
     chat_model.script("I'm here. that sounds really hard.")
 
     send_to_webhook(client, telegram_text_update("my mum is in hospital again"))
@@ -293,7 +293,7 @@ def test_no_check_in_is_offered_while_check_ins_are_paused(
     headers = set_up_user_with_check_ins(client, auth_verifier, chat_channel)
     open_a_conversation_until_due(client, chat_model, chat_channel, clock)
     pause_check_ins(client, headers, "day")
-    chat_model.script_reply_plan(weave_plan())
+    chat_model.script_casual_planner(weave_plan())
     chat_model.script("sounds tasty!")
 
     send_to_webhook(client, telegram_text_update("now making a big salad"))
@@ -310,7 +310,7 @@ def test_no_check_in_is_offered_before_the_due_time(
 ) -> None:
     set_up_user_with_check_ins(client, auth_verifier, chat_channel)
     clock.advance(ONE_DAY - timedelta(minutes=5))
-    chat_model.script_reply_plan(weave_plan())
+    chat_model.script_casual_planner(weave_plan())
     chat_model.script("oh nice!")
 
     send_to_webhook(client, telegram_text_update("just got back from a run"))
@@ -333,7 +333,7 @@ def test_no_check_in_is_offered_with_check_ins_off_by_an_admin(
         headers=owner_headers(client, auth_verifier),
     )
     assert response.status_code == 200, response.text
-    chat_model.script_reply_plan(weave_plan())
+    chat_model.script_casual_planner(weave_plan())
     chat_model.script("sounds tasty!")
 
     send_to_webhook(client, telegram_text_update("now making a big salad"))
@@ -365,12 +365,12 @@ def test_a_check_in_can_be_woven_in_during_quiet_hours(
 @pytest.mark.parametrize(
     "answer",
     [
-        reply_plan_answer(),
+        casual_planner_answer(),
         weave_plan(kind="A look back at a photo"),
         weave_plan(kind="Not a Kind at all"),
         weave_plan(note=""),
         weave_plan(kind=3),
-        reply_plan_answer(check_in="A follow-up"),
+        casual_planner_answer(check_in="A follow-up"),
         "sure, let's do it",
         RuntimeError("model down"),
     ],
@@ -397,7 +397,7 @@ def test_no_check_in_or_an_unusable_one_weaves_nothing_and_it_stays_due(
     headers = set_up_user_with_check_ins(client, auth_verifier, chat_channel)
     due_at = next_due_at(engine, maya_id(client, headers))
     open_a_conversation_until_due(client, chat_model, chat_channel, clock)
-    chat_model.script_reply_plan(answer)
+    chat_model.script_casual_planner(answer)
     chat_model.script("sounds tasty!")
 
     send_to_webhook(client, telegram_text_update("now making a big salad"))
@@ -633,7 +633,7 @@ def test_a_woven_in_check_in_whose_save_fails_is_not_woven_in(
         "companion.adapters.postgres.repositories.PostgresCheckInRepository.add_woven_in",
         fail,
     )
-    chat_model.script_reply_plan(weave_plan())
+    chat_model.script_casual_planner(weave_plan())
     chat_model.script("sounds tasty!")
 
     send_to_webhook(client, telegram_text_update("now making a big salad"))
@@ -662,9 +662,9 @@ def test_the_model_call_log_shows_the_check_in_choice_and_check_as_shapes_only(
     trace = open_trace(client, admin, newest["trace_id"])
 
     assert newest["kind"] == "message"
-    [plan_call] = [call for call in trace["calls"] if call["step"] == "reply_plan"]
-    assert plan_call["reply_plan_shape"]["check_in_kinds_offered"] == 4
-    assert plan_call["reply_plan_shape"]["check_in_kind"] == "A follow-up"
+    [plan_call] = [call for call in trace["calls"] if call["step"] == "casual_planner"]
+    assert plan_call["casual_plan_shape"]["check_in_kinds_offered"] == 4
+    assert plan_call["casual_plan_shape"]["check_in_kind"] == "A follow-up"
     [call] = [call for call in trace["calls"] if call["step"] == "check_in"]
     assert call["content"] is None
     assert call["check_in_shape"] == {"kind": "A follow-up", "brought_up": True}
@@ -810,7 +810,7 @@ def test_a_check_in_now_is_never_woven_in_while_the_user_is_struggling(
         client, auth_verifier, chat_channel, chat_model, clock
     )
     chat_model.script_understanding(understanding_answer(struggling=True))
-    chat_model.script_reply_plan(weave_plan())
+    chat_model.script_casual_planner(weave_plan())
     chat_model.script("I'm here. that sounds really hard.")
 
     send_to_webhook(client, telegram_text_update("my mum is in hospital again"))
@@ -940,7 +940,7 @@ def test_a_check_in_now_woven_in_while_the_tick_decides_it_is_sent_once(
     assert as_json_time(next_due_at(engine, maya) - ONE_DAY) == entry["decided_at"]
 
 
-def test_the_migration_removes_the_woven_in_prompt_and_reloads_the_reply_plan_prompt(
+def test_the_migration_removes_the_woven_in_prompt_and_reloads_the_planner_prompt(
     engine: Engine, database_url: str
 ) -> None:
     downgrade_to(database_url, "0070")
@@ -966,7 +966,7 @@ def test_the_migration_removes_the_woven_in_prompt_and_reloads_the_reply_plan_pr
         left = connection.execute(
             text(
                 "SELECT key FROM platform_settings WHERE key IN "
-                "('woven_check_in_prompt', 'reply_plan_prompt')"
+                "('woven_check_in_prompt', 'casual_planner_prompt')"
             )
         ).all()
     assert left == []

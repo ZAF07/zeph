@@ -1549,7 +1549,7 @@ class BringUpWay(StrEnum):
 
 @dataclass(frozen=True)
 class ThreadToBringUp:
-    """A Life Thread the Reply Plan chose to bring up, and how.
+    """A Life Thread the Casual Planner chose to bring up, and how.
 
     Attributes:
         thread_id: The Thread's ID.
@@ -1566,7 +1566,7 @@ class ThreadToBringUp:
 
 @dataclass(frozen=True)
 class ThreadLeftAlone:
-    """A Life Thread the Reply Plan chose to leave alone, and why.
+    """A Life Thread the Casual Planner chose to leave alone, and why.
 
     Attributes:
         thread_id: The Thread's ID.
@@ -1897,7 +1897,7 @@ class LearningAim:
         formulation_id: The Formulation a Journey one moves forward; None
             otherwise.
         journey_step_id: The Journey Step a Journey one moves forward, when
-            the Reply Plan took that step; None otherwise. Such an aim
+            the Casual Plan took that step; None otherwise. Such an aim
             writes no Curiosity: the step itself carries over.
     """
 
@@ -1919,7 +1919,7 @@ class LearningAim:
 
 @dataclass(frozen=True)
 class CuriosityToRaise:
-    """A Curiosity the Reply Plan chose to bring up, and how.
+    """A Curiosity the Casual Planner chose to bring up, and how.
 
     Attributes:
         curiosity_id: The Curiosity's ID.
@@ -1947,7 +1947,7 @@ class CuriosityToRaise:
 
 @dataclass(frozen=True)
 class ChosenKnowledge:
-    """A knowledge entry the Reply Plan chose for a reply.
+    """A knowledge entry the Casual Planner chose for a reply.
 
     Attributes:
         version_id: The published knowledge version's ID.
@@ -1960,7 +1960,7 @@ class ChosenKnowledge:
 
 @dataclass(frozen=True)
 class KnowledgeLookup:
-    """The knowledge entries the Reply Plan chose for a reply.
+    """The knowledge entries the Casual Planner chose for a reply.
 
     Attributes:
         entries: The chosen entries, each once.
@@ -2041,7 +2041,7 @@ class Understanding:
 
 @dataclass(frozen=True)
 class ChosenCheckIn:
-    """A due Check-in the Reply Plan chose to offer the reply.
+    """A due Check-in the Casual Planner chose to offer the reply.
 
     Attributes:
         kind: The Check-in Kind, by name, exactly as Admins wrote it.
@@ -2054,10 +2054,10 @@ class ChosenCheckIn:
 
 @dataclass(frozen=True)
 class TakenJourneyStep:
-    """The Journey Step a Reply Plan takes in its reply.
+    """The Journey Step a Casual Plan takes in its reply.
 
     Attributes:
-        journey_step_id: The step, one of those the Reply Plan was shown.
+        journey_step_id: The step, one of those the Casual Planner was shown.
         raised_by_user: Whether the User's own latest message raised it, so
             it doesn't count toward the weekly cap.
     """
@@ -2086,7 +2086,7 @@ class ActAskUnderstand(StrEnum):
 
 @dataclass(frozen=True)
 class ActAsk:
-    """An Act Tier User asking for help directly, as the Reply Plan read it.
+    """An Act Tier User asking for help directly, as the Casual Planner read it.
 
     Nothing chosen means the reply offers the choice.
 
@@ -2121,8 +2121,8 @@ class ActAsk:
 
 
 @dataclass(frozen=True)
-class ReplyPlanForm:
-    """The form the Reply Plan model fills in: what the reply does.
+class CasualPlanForm:
+    """The form the Casual Planner model fills in: what the reply does.
 
     Attributes:
         need: The picked Need's name.
@@ -2201,15 +2201,15 @@ class ReplyPlanForm:
 
 
 @dataclass(frozen=True)
-class ReplyPlan:
+class CasualPlan:
     """What the Companion decided one reply does, made after the Understanding.
 
     Attributes:
-        id: Our ID for the Reply Plan.
+        id: Our ID for the Casual Planner.
         user_id: The User who sent the Message.
         conversation_id: The Conversation the Message is in.
         message_id: The Message's newest text, which it is removed with.
-        form: What the Reply Plan model decided.
+        form: What the Casual Planner model decided.
         need: The Need the reply followed, by name.
         asked_why: Whether the reply was asked to gently ask why they feel
             the way they do.
@@ -2220,15 +2220,15 @@ class ReplyPlan:
             name; None for none.
         next_move_why: Why, or when, that Move comes next; None when there
             is no next Move or no reason was given.
-        is_fallback: Whether this is the fallback Reply Plan, made because
-            the Reply Plan model failed or couldn't be read.
+        is_fallback: Whether this is the fallback Casual Plan, made because
+            the Casual Planner model failed or couldn't be read.
     """
 
     id: UUID
     user_id: UUID
     conversation_id: UUID
     message_id: UUID
-    form: ReplyPlanForm
+    form: CasualPlanForm
     need: str
     asked_why: bool
     made_at: datetime
@@ -2806,9 +2806,9 @@ class CheckIn:
             for a scheduled one, or if they were deleted since.
         woven_in: Whether it was woven into a reply mid-Conversation rather
             than sent as a message of its own; its message is then None.
-        learning_aim_reply_plan_id: The Reply Plan whose unfinished
+        learning_aim_casual_plan_id: The Casual Plan whose unfinished
             Learning Aim its message opened with; None if it carried none or
-            that Reply Plan was deleted since.
+            that Casual Planner was deleted since.
     """
 
     id: UUID
@@ -2824,7 +2824,7 @@ class CheckIn:
     curiosity_id: UUID | None = None
     requested_by: UUID | None = None
     woven_in: bool = False
-    learning_aim_reply_plan_id: UUID | None = None
+    learning_aim_casual_plan_id: UUID | None = None
 
     @property
     def was_sent(self) -> bool:
@@ -3370,7 +3370,7 @@ class ModelStep(StrEnum):
 
     SAFEGUARD = "safeguard"
     UNDERSTANDING = "understanding"
-    REPLY_PLAN = "reply_plan"
+    CASUAL_PLANNER = "casual_planner"
     REPLY = "reply"
     PHOTO = "photo"
     CHECK_IN = "check_in"
@@ -3462,7 +3462,7 @@ class UnderstandingShape:
 
 @dataclass(frozen=True)
 class LearningAimShape:
-    """The shape of a Reply Plan's Learning Aim. Never any words.
+    """The shape of a Casual Plan's Learning Aim. Never any words.
 
     Attributes:
         source: Where the aim came from.
@@ -3482,10 +3482,10 @@ class LearningAimShape:
 
 
 @dataclass(frozen=True)
-class ReplyPlanShape:
-    """The shape of a Reply Plan, kept for every User. Never any words.
+class CasualPlanShape:
+    """The shape of a Casual Plan, kept for every User. Never any words.
 
-    When the Reply Plan call failed or couldn't be read, it is the fallback
+    When the Casual Planner call failed or couldn't be read, it is the fallback
     the reply followed: the fallback Need, no Moves and no Read.
 
     Attributes:
@@ -3588,7 +3588,7 @@ class ModelCall:
             every User; None for other steps.
         check_in_shape: The shape of the brought-up check it made on a
             Woven-in Check-in, kept for every User; None for other calls.
-        reply_plan_shape: The shape of the Reply Plan it made, kept for
+        casual_plan_shape: The shape of the Casual Plan it made, kept for
             every User; None for other steps.
         curiosity_keeping_shape: How many Curiosities a Curiosity keeping
             call's Conversation end wrote from Learning Aims and how many
@@ -3611,7 +3611,7 @@ class ModelCall:
     content: ModelCallContent | None
     understanding_shape: UnderstandingShape | None
     check_in_shape: CheckInShape | None = None
-    reply_plan_shape: ReplyPlanShape | None = None
+    casual_plan_shape: CasualPlanShape | None = None
     curiosity_keeping_shape: CuriosityKeepingShape | None = None
 
 

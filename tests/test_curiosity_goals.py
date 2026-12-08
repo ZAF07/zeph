@@ -24,7 +24,7 @@ from tests.fakes import (
     FakeClock,
     FakeScheduler,
     ScriptedChatModel,
-    reply_plan_answer,
+    casual_planner_answer,
     understanding_answer,
 )
 from tests.telegram_helpers import connect_telegram, owner_headers
@@ -44,7 +44,7 @@ from tests.test_curiosity_pace_in_replies import raise_first, send
 from tests.test_needs_treat_curiosities import set_treatment
 from tests.test_older_summaries import set_settings
 from tests.test_photo_viewing import stored_setting
-from tests.test_understanding_migrations import downgrade_to
+from tests.test_understanding_migrations import downgrade_to, key_after_rename
 
 FOLLOWING_UP = (
     "A Curiosity Zeph asked earlier in this Conversation, which it is following up"
@@ -320,7 +320,7 @@ def test_a_curiosity_left_after_a_subject_change_is_offered_at_the_next_chance(
     assert f"[1] {PRESENTATION}" in next_time
 
 
-def test_the_reply_plan_follows_up_the_curiosity_asked_with_its_goal(
+def test_the_casual_planner_follows_up_the_curiosity_asked_with_its_goal(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -335,14 +335,14 @@ def test_the_reply_plan_follows_up_the_curiosity_asked_with_its_goal(
     raised_at = row_for(engine)["raised_at"]
 
     clock.advance(timedelta(minutes=1))
-    chat_model.script_reply_plan(
-        reply_plan_answer(curiosity_taken="engaged", follow_up_curiosity=True)
+    chat_model.script_casual_planner(
+        casual_planner_answer(curiosity_taken="engaged", follow_up_curiosity=True)
     )
     seen_by_reply = reply_instructions(client, chat_model, "fine")
-    seen_by_plan = chat_model.reply_plan_calls[-1].history[0].text
+    seen_by_plan = chat_model.casual_planner_calls[-1].history[0].text
     with engine.connect() as connection:
         form = connection.execute(
-            text("SELECT form FROM reply_plans ORDER BY made_at DESC LIMIT 1")
+            text("SELECT form FROM casual_plans ORDER BY made_at DESC LIMIT 1")
         ).scalar_one()
 
     assert (
@@ -394,11 +394,11 @@ def test_the_follow_up_never_uses_the_guess_as_its_own_thought(
     presentation_is_asked(client, chat_model, clock, scheduler, seeded_settings)
 
     clock.advance(timedelta(minutes=1))
-    chat_model.script_reply_plan(
-        reply_plan_answer(curiosity_taken="engaged", follow_up_curiosity=True)
+    chat_model.script_casual_planner(
+        casual_planner_answer(curiosity_taken="engaged", follow_up_curiosity=True)
     )
     seen_by_reply = reply_instructions(client, chat_model, "dunno")
-    seen_by_plan = chat_model.reply_plan_calls[-1].history[0].text
+    seen_by_plan = chat_model.casual_planner_calls[-1].history[0].text
 
     assert NEVER_THE_GUESS in seen_by_plan
     assert NEVER_THE_GUESS in seen_by_reply
@@ -418,17 +418,17 @@ def test_no_follow_up_under_a_need_that_never_asks_or_while_struggling(
     presentation_is_asked(client, chat_model, clock, scheduler, seeded_settings)
     set_treatment(client, owner_headers(client, auth_verifier), "Ask more", "never")
     clock.advance(timedelta(minutes=1))
-    chat_model.script_reply_plan(
-        reply_plan_answer(need="Ask more", follow_up_curiosity=True)
+    chat_model.script_casual_planner(
+        casual_planner_answer(need="Ask more", follow_up_curiosity=True)
     )
     under_never = reply_instructions(client, chat_model, "fine")
     clock.advance(timedelta(minutes=1))
     chat_model.script_understanding(understanding_answer(struggling=True))
-    chat_model.script_reply_plan(
-        reply_plan_answer(curiosity_taken="brushed_off", follow_up_curiosity=True)
+    chat_model.script_casual_planner(
+        casual_planner_answer(curiosity_taken="brushed_off", follow_up_curiosity=True)
     )
     struggling = reply_instructions(client, chat_model, "actually everything is awful")
-    plan_while_struggling = chat_model.reply_plan_calls[-1].history[0].text
+    plan_while_struggling = chat_model.casual_planner_calls[-1].history[0].text
 
     assert FOLLOW_UP_FOR_REPLY not in under_never
     assert FOLLOW_UP_FOR_REPLY not in struggling
@@ -436,7 +436,7 @@ def test_no_follow_up_under_a_need_that_never_asks_or_while_struggling(
     assert row_for(engine)["reaction"] == "brushed_off"
 
 
-def test_a_reply_plan_with_nothing_asked_earlier_cannot_follow_up(
+def test_a_casual_planner_with_nothing_asked_earlier_cannot_follow_up(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -447,8 +447,8 @@ def test_a_reply_plan_with_nothing_asked_earlier_cannot_follow_up(
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
     presentation_is_due(client, chat_model, clock, scheduler, seeded_settings)
-    chat_model.script_reply_plan(
-        reply_plan_answer(curiosity_taken="engaged", follow_up_curiosity=True)
+    chat_model.script_casual_planner(
+        casual_planner_answer(curiosity_taken="engaged", follow_up_curiosity=True)
     )
     instructions = reply_instructions(client, chat_model, "hey")
 
@@ -515,7 +515,10 @@ def test_the_migration_reloads_the_two_prompts_where_unedited(
     seed_platform_settings(engine, SEED_FILE)
 
     for key in RELOADED_PROMPTS:
-        assert stored_setting(engine, key) == seeded_settings[key]
+        assert (
+            stored_setting(engine, key_after_rename(key))
+            == seeded_settings[key_after_rename(key)]
+        )
 
 
 def test_the_migration_keeps_prompts_an_admin_edited(
@@ -529,20 +532,20 @@ def test_the_migration_keeps_prompts_an_admin_edited(
     seed_platform_settings(engine, SEED_FILE)
 
     for key in RELOADED_PROMPTS:
-        assert stored_setting(engine, key) == f"Our own {key}."
+        assert stored_setting(engine, key_after_rename(key)) == f"Our own {key}."
 
 
 def test_the_prompts_say_how_to_follow_up_and_what_each_reaction_means(
     seeded_settings: dict[str, Any],
 ) -> None:
-    reply_plan = seeded_settings["reply_plan_prompt"]
+    casual_plan = seeded_settings["casual_planner_prompt"]
     keeping = seeded_settings["curiosity_keeping_prompt"]
 
-    assert "it may just be how they text" in reply_plan
-    assert "Never say Zeph's guess out loud" in reply_plan
-    assert "circle back when there's an opening" in reply_plan
-    assert "follow_up_curiosity" in reply_plan
-    assert '"changed_subject"' in reply_plan
+    assert "it may just be how they text" in casual_plan
+    assert "Never say Zeph's guess out loud" in casual_plan
+    assert "circle back when there's an opening" in casual_plan
+    assert "follow_up_curiosity" in casual_plan
+    assert '"changed_subject"' in casual_plan
     assert '"goal"' in keeping
     assert '"guess_kind"' in keeping
     assert '"outcome"' in keeping

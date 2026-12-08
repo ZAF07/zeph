@@ -195,7 +195,7 @@ def describe_recent_messages(recent: RecentMessages, time_zone: str | None) -> s
 class RecentMessagesReader:
     """Reads the Recent Messages: every message from the last hours, all Conversations.
 
-    The Understanding, the Reply Plan and the Reply all see them, so a new
+    The Understanding, the Casual Plan and the Reply all see them, so a new
     Conversation still has what was said earlier, even before midnight. On a
     very heavy day the oldest messages past an Admin-set cap are left out
     and the Day Summaries of their days stand in.

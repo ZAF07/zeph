@@ -252,9 +252,9 @@ MEMORY_PROCESSING_PROMPT = Setting("memory_processing_prompt", read_text)
 UNDERSTANDING_MODEL = Setting("understanding_model", read_text)
 UNDERSTANDING_THINKING = Setting("understanding_thinking", read_on_off)
 UNDERSTANDING_PROMPT = Setting("understanding_prompt", read_text)
-REPLY_PLAN_MODEL = Setting("reply_plan_model", read_text)
-REPLY_PLAN_THINKING = Setting("reply_plan_thinking", read_on_off)
-REPLY_PLAN_PROMPT = Setting("reply_plan_prompt", read_text)
+CASUAL_PLANNER_MODEL = Setting("casual_planner_model", read_text)
+CASUAL_PLANNER_THINKING = Setting("casual_planner_thinking", read_on_off)
+CASUAL_PLANNER_PROMPT = Setting("casual_planner_prompt", read_text)
 REPLY_ASK_WHY_NOTE = Setting("reply_ask_why_note", read_text)
 SHARED_PHOTOS_MEMORY_DESCRIPTION = Setting(
     "shared_photos_memory_description", read_text
@@ -819,7 +819,7 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         SettingKind.TEXT,
         hint=(
             "What the Understanding is told to read. It runs first on every Message, "
-            "and its answer goes to the Reply Plan."
+            "and its answer goes to the Casual Planner."
         ),
     ),
     EditableSetting(
@@ -835,24 +835,24 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         hint=THINKING_HINT,
     ),
     EditableSetting(
-        REPLY_PLAN_PROMPT.key,
-        "Reply Plan prompt",
+        CASUAL_PLANNER_PROMPT.key,
+        "Casual Planner prompt",
         SettingKind.TEXT,
         hint=(
-            "How the Reply Plan weighs what a reply could do. It runs after the "
+            "How the Casual Planner weighs what a reply could do. It runs after the "
             "Understanding, and the Reply follows what it picks."
         ),
         max_length=40_000,
     ),
     EditableSetting(
-        REPLY_PLAN_MODEL.key,
-        "Reply Plan model",
+        CASUAL_PLANNER_MODEL.key,
+        "Casual Planner model",
         SettingKind.MODEL,
         hint=MODEL_HINT,
     ),
     EditableSetting(
-        REPLY_PLAN_THINKING.key,
-        "Reply Plan thinking",
+        CASUAL_PLANNER_THINKING.key,
+        "Casual Planner thinking",
         SettingKind.ON_OFF,
         hint=THINKING_HINT,
     ),
@@ -862,18 +862,20 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         SettingKind.TEXT,
         max_length=2_000,
         hint=(
-            "Added when the Reply Plan says to gently ask why the User feels as they "
-            "do and Zeph doesn’t know why, unless the previous reply already asked."
+            "Added when the Casual Planner says to gently ask why the User feels as "
+            "they do and Zeph doesn’t know why, unless the previous reply already "
+            "asked."
         ),
     ),
     EditableSetting(
         SHARED_PHOTOS_MEMORY_DESCRIPTION.key,
-        "Shared Photos description for the Reply Plan",
+        "Shared Photos description for the Casual Planner",
         SettingKind.TEXT,
         max_length=2_000,
         hint=(
-            "Describes the User’s Shared Photos to the Reply Plan, which picks them "
-            "like a Memory Category before each reply. When picked, the Reply can send "
+            "Describes the User’s Shared Photos to the Casual Planner, which picks "
+            "them like a Memory Category before each reply. When picked, the Reply can "
+            "send "
             "one back."
         ),
     ),
@@ -915,7 +917,7 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         max_length=4_000,
         hint=(
             "Tells the Reply when to use the send_photo tool to send back one of the "
-            "User’s Shared Photos. Offered when the Reply Plan picked Shared "
+            "User’s Shared Photos. Offered when the Casual Planner picked Shared "
             "Photos."
         ),
     ),
@@ -1124,7 +1126,7 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         SettingKind.TEXT,
         hint=(
             "Tells the User Portrait step how to write a short picture of the User, "
-            "which every Understanding, Reply Plan and reply sees. Runs last when "
+            "which every Understanding, Casual Plan and reply sees. Runs last when "
             "a Conversation ends, and after the User deletes something."
         ),
     ),
@@ -1607,7 +1609,7 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         minimum=0,
         maximum=30,
         hint=(
-            "How many Life Threads the Reply Plan can have in mind at once: those "
+            "How many Life Threads the Casual Planner can have in mind at once: those "
             "the message brings to mind first, then earlier ones in the "
             "Conversation. Set high; it is only there to protect cost."
         ),
@@ -1637,13 +1639,13 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
     ),
     EditableSetting(
         MOVE_OUTCOMES_PER_UNDERSTANDING.key,
-        "Most Move Outcomes per Reply Plan",
+        "Most Move Outcomes per Casual Plan",
         SettingKind.WHOLE_NUMBER,
         minimum=0,
         maximum=10,
         hint=(
             "How many of the User’s past Move Outcomes, closest first, the "
-            "Reply Plan sees before each reply."
+            "Casual Planner sees before each reply."
         ),
     ),
     EditableSetting(
@@ -1654,7 +1656,7 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         maximum=100,
         hint=(
             "How close in meaning a Move Outcome must be to the User’s last few texts "
-            "for the Reply Plan to see it. Real matches score about 75–85; "
+            "for the Casual Plan to see it. Real matches score about 75–85; "
             "unrelated ones up to about 62."
         ),
     ),
@@ -1665,7 +1667,7 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         minimum=1,
         maximum=365,
         hint=(
-            "Days before the Reply Plan may bring up a Life Thread again after the "
+            "Days before the Casual Planner may bring up a Life Thread again after the "
             "User brushed it off. One they asked to drop is never brought up again."
         ),
     ),
@@ -1797,7 +1799,7 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         maximum=5,
         hint=(
             "How many Curiosities can be raised in one Conversation; until then, due "
-            "ones are offered to the Reply Plan before each reply. 0 means none."
+            "ones are offered to the Casual Plan before each reply. 0 means none."
         ),
     ),
     EditableSetting(
@@ -1808,7 +1810,7 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         maximum=5,
         hint=(
             "A quiet safety cap on how many Curiosities one reply may ask; the "
-            "Reply Plan isn't told it. Most Curiosities raised per Conversation "
+            "Casual Planner isn't told it. Most Curiosities raised per Conversation "
             "still caps it."
         ),
     ),
@@ -1852,7 +1854,7 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         maximum=50,
         hint=(
             "How many replies must pass after a Curiosity is raised, in any "
-            "Conversation, before another is offered to the Reply Plan. For a "
+            "Conversation, before another is offered to the Casual Planner. For a "
             "User set to balanced; gentle and direct have their own."
         ),
     ),
@@ -1933,7 +1935,7 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         maximum=100,
         hint=(
             "How close in meaning a knowledge entry must be to the User’s message "
-            "for the Reply Plan to be shown it; ones sharing two words with it are "
+            "for the Casual Plan to be shown it; ones sharing two words with it are "
             "shown too. Fitting entries score about 65–80, unrelated ones about 50."
         ),
     ),
@@ -1944,7 +1946,7 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         minimum=0,
         maximum=10,
         hint=(
-            "The most knowledge entries, best match first, the Reply Plan is "
+            "The most knowledge entries, best match first, the Casual Planner is "
             "shown to choose from for each reply; 0 means none."
         ),
     ),
@@ -2159,15 +2161,15 @@ CORE_SERVICES: tuple[CoreService, ...] = (
         thinking_key=UNDERSTANDING_THINKING.key,
     ),
     CoreService(
-        name="Reply Plan",
+        name="Casual Planner",
         runs_when="Every Message · after the Understanding",
         description=(
             "Decides what the reply should do: the Need, the Moves, which "
             "Threads to bring up, whether a Check-in fits, and Zeph’s Read."
         ),
-        prompt_key=REPLY_PLAN_PROMPT.key,
-        model_key=REPLY_PLAN_MODEL.key,
-        thinking_key=REPLY_PLAN_THINKING.key,
+        prompt_key=CASUAL_PLANNER_PROMPT.key,
+        model_key=CASUAL_PLANNER_MODEL.key,
+        thinking_key=CASUAL_PLANNER_THINKING.key,
         extra_prompt_keys=(SHARED_PHOTOS_MEMORY_DESCRIPTION.key,),
     ),
     CoreService(
@@ -2205,7 +2207,7 @@ CORE_SERVICES: tuple[CoreService, ...] = (
                 "Memory and Knowledge",
                 (REPLY_MEMORY_INTRO.key, REPLY_KNOWLEDGE_INTRO.key),
             ),
-            ExtraPromptGroup("Reply Plan", (REPLY_ASK_WHY_NOTE.key,)),
+            ExtraPromptGroup("Casual Planner", (REPLY_ASK_WHY_NOTE.key,)),
             ExtraPromptGroup("Features", (REPLY_FEATURES_UNAVAILABLE_NOTE.key,)),
             ExtraPromptGroup("Stickers", (STICKER_TOOL_DESCRIPTION.key,)),
         ),
@@ -2400,7 +2402,7 @@ CORE_SERVICES: tuple[CoreService, ...] = (
         description=(
             "Writes what Zeph learned about each Move it made: the situation, "
             "how the User felt, whether it helped, didn’t or was mixed, and "
-            "why. Runs only when the Conversation’s Reply Plans made a "
+            "why. Runs only when the Conversation’s Casual Plans made a "
             "Move. Users see these under “What helps you”."
         ),
         prompt_key=MOVE_OUTCOME_KEEPING_PROMPT.key,
@@ -2415,7 +2417,7 @@ CORE_SERVICES: tuple[CoreService, ...] = (
             "Threads, Move Outcomes and newest Day Summaries: who "
             "they are, what’s going on now, recurring themes, what helps and "
             "what doesn’t, and where they stand on their Goals. Every "
-            "Understanding, Reply Plan and reply sees it. When the User deletes "
+            "Understanding, Casual Plan and reply sees it. When the User deletes "
             "a Memory Item, Life Thread, Move Outcome or Summary, it is written "
             "again without it."
         ),
@@ -2445,7 +2447,7 @@ CORE_SERVICES: tuple[CoreService, ...] = (
             "Decides whether to reach out to a User who opted in, which "
             "Check-in Kind to use and what to say, or to skip and give space, "
             "from their recent Day Summaries and Memory Items. When one "
-            "comes due mid-Conversation, the Reply Plan weighs it instead; "
+            "comes due mid-Conversation, the Casual Planner weighs it instead; "
             "this model, without thinking, then checks whether the reply "
             "brought it up, so it is logged only when sent."
         ),

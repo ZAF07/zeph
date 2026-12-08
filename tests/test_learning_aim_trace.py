@@ -36,7 +36,7 @@ def newest_curiosity_keeping_call(
     return next(call for call in calls if call["step"] == "curiosities")
 
 
-def test_a_plain_users_reply_plan_shape_holds_the_aims_facts_and_never_words(
+def test_a_plain_users_casual_planner_shape_holds_the_aims_facts_and_never_words(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -48,9 +48,11 @@ def test_a_plain_users_reply_plan_shape_holds_the_aims_facts_and_never_words(
 
     send(client, chat_model, clock, "they cut my salary", learning_aim=MONEY_AIM)
 
-    reply_plan = newest_call(client, owner_headers(client, auth_verifier), "reply_plan")
-    assert reply_plan["content"] is None
-    assert reply_plan["reply_plan_shape"]["learning_aim"] == {
+    casual_plan = newest_call(
+        client, owner_headers(client, auth_verifier), "casual_planner"
+    )
+    assert casual_plan["content"] is None
+    assert casual_plan["casual_plan_shape"]["learning_aim"] == {
         "source": "conversation",
         "status": "learning",
         "changed": False,
@@ -59,7 +61,7 @@ def test_a_plain_users_reply_plan_shape_holds_the_aims_facts_and_never_words(
         "missing": 2,
     }
     for words in (MONEY_AIM["aim"], "about 3 months of savings", "any debts"):
-        assert words not in str(reply_plan)
+        assert words not in str(casual_plan)
         assert not any(words in row for row in stored_model_calls(engine))
 
 
@@ -75,8 +77,8 @@ def test_a_brushed_off_aim_shows_it_changed_and_was_brushed_off(
 
     send(client, chat_model, clock, "can we not talk money", learning_aim=brushed_off)
 
-    shape = newest_call(client, owner_headers(client, auth_verifier), "reply_plan")[
-        "reply_plan_shape"
+    shape = newest_call(client, owner_headers(client, auth_verifier), "casual_planner")[
+        "casual_plan_shape"
     ]["learning_aim"]
     assert (shape["status"], shape["changed"], shape["brushed_off"]) == (
         "set_aside",
@@ -97,8 +99,8 @@ def test_an_aim_changed_for_another_reason_shows_changed_but_not_brushed_off(
 
     send(client, chat_model, clock, "oh my sister got engaged", learning_aim=richer)
 
-    shape = newest_call(client, owner_headers(client, auth_verifier), "reply_plan")[
-        "reply_plan_shape"
+    shape = newest_call(client, owner_headers(client, auth_verifier), "casual_planner")[
+        "casual_plan_shape"
     ]["learning_aim"]
     assert shape == {
         "source": "engaging",
@@ -110,7 +112,7 @@ def test_an_aim_changed_for_another_reason_shows_changed_but_not_brushed_off(
     }
 
 
-def test_a_reply_plan_without_an_aim_has_no_aim_in_its_shape(
+def test_a_casual_planner_without_an_aim_has_no_aim_in_its_shape(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -121,8 +123,8 @@ def test_a_reply_plan_without_an_aim_has_no_aim_in_its_shape(
 
     send(client, chat_model, clock, "hey")
 
-    shape = newest_call(client, owner_headers(client, auth_verifier), "reply_plan")[
-        "reply_plan_shape"
+    shape = newest_call(client, owner_headers(client, auth_verifier), "casual_planner")[
+        "casual_plan_shape"
     ]
     assert shape["learning_aim"] is None
 

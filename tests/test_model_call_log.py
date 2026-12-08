@@ -28,7 +28,7 @@ from tests.fakes import (
     FakeWebSearch,
     ScriptedChatModel,
     ToolCall,
-    reply_plan_answer,
+    casual_planner_answer,
     understanding_answer,
     without_times,
 )
@@ -109,7 +109,7 @@ def test_a_plain_users_message_makes_a_trace_with_no_content(
     assert steps == [
         "safeguard",
         "understanding",
-        "reply_plan",
+        "casual_planner",
         "reply",
         "settings_claim_check",
     ]
@@ -177,7 +177,7 @@ def newest_call(
     return next(call for call in calls if call["step"] == step)
 
 
-def test_a_plain_users_understanding_and_reply_plan_show_shapes_and_never_words(
+def test_a_plain_users_understanding_and_casual_planner_show_shapes_and_never_words(
     client: TestClient,
     engine: Engine,
     auth_verifier: FakeAuthVerifier,
@@ -200,8 +200,8 @@ def test_a_plain_users_understanding_and_reply_plan_show_shapes_and_never_words(
             look_up_past=["sister wedding", "mum's care"],
         )
     )
-    chat_model.script_reply_plan(
-        reply_plan_answer(
+    chat_model.script_casual_planner(
+        casual_planner_answer(
             need="Be heard",
             guidance="Let them rage about the lighthouse.",
             bring_up=[{"thread": 1, "how": "lead"}],
@@ -218,17 +218,17 @@ def test_a_plain_users_understanding_and_reply_plan_show_shapes_and_never_words(
 
     admin = owner_headers(client, auth_verifier)
     understanding = newest_call(client, admin, "understanding")
-    reply_plan = newest_call(client, admin, "reply_plan")
+    casual_plan = newest_call(client, admin, "casual_planner")
     assert understanding["content"] is None
-    assert reply_plan["content"] is None
+    assert casual_plan["content"] is None
     assert understanding["understanding_shape"] == {
         "intensity": "high",
         "cause_known": False,
         "struggling": True,
         "past_look_ups": 2,
     }
-    assert understanding["reply_plan_shape"] is None
-    assert reply_plan["reply_plan_shape"] == {
+    assert understanding["casual_plan_shape"] is None
+    assert casual_plan["casual_plan_shape"] == {
         "need": "Be heard",
         "lead_move": "Calm",
         "support_move": "Mirror",
@@ -246,7 +246,7 @@ def test_a_plain_users_understanding_and_reply_plan_show_shapes_and_never_words(
         "curiosity_asked": False,
         "learning_aim": None,
     }
-    assert reply_plan["understanding_shape"] is None
+    assert casual_plan["understanding_shape"] is None
     for words in (
         "furious",
         "lighthouse",
@@ -255,7 +255,7 @@ def test_a_plain_users_understanding_and_reply_plan_show_shapes_and_never_words(
         MEI_STORY,
     ):
         assert words not in str(understanding)
-        assert words not in str(reply_plan)
+        assert words not in str(casual_plan)
         assert not any(words in row for row in stored_model_calls(engine))
 
 
@@ -271,17 +271,19 @@ def test_a_held_back_thread_shows_as_held_back_and_left_alone_when_chosen(
     connect_telegram(client, auth_verifier, chat_channel)
     start_mei_thread(client, chat_model, clock, scheduler, seeded_settings)
     clock.advance(timedelta(days=30))
-    bring_up_mei = reply_plan_answer(bring_up=[{"thread": 1, "how": "weave"}])
-    chat_model.script_reply_plan(bring_up_mei, bring_up_mei, reply_plan_answer())
+    bring_up_mei = casual_planner_answer(bring_up=[{"thread": 1, "how": "weave"}])
+    chat_model.script_casual_planner(
+        bring_up_mei, bring_up_mei, casual_planner_answer()
+    )
     chat_model.script("mm", "mm", "mm")
 
     send_to_webhook(client, telegram_text_update("Mei's wedding is next week"))
     admin = owner_headers(client, auth_verifier)
-    first = newest_call(client, admin, "reply_plan")["reply_plan_shape"]
+    first = newest_call(client, admin, "casual_planner")["casual_plan_shape"]
     send_to_webhook(client, telegram_text_update("Mei wants me there"))
-    second = newest_call(client, admin, "reply_plan")["reply_plan_shape"]
+    second = newest_call(client, admin, "casual_planner")["casual_plan_shape"]
     send_to_webhook(client, telegram_text_update("Mei is getting married"))
-    third = newest_call(client, admin, "reply_plan")["reply_plan_shape"]
+    third = newest_call(client, admin, "casual_planner")["casual_plan_shape"]
 
     assert (first["threads_woven_in"], first["threads_held_back"]) == (1, 0)
     assert second["threads_reminded"] == 1
@@ -291,7 +293,7 @@ def test_a_held_back_thread_shows_as_held_back_and_left_alone_when_chosen(
     assert (third["threads_held_back"], third["threads_left_alone"]) == (1, 0)
 
 
-def test_an_admins_own_understanding_and_reply_plan_show_shapes_with_content(
+def test_an_admins_own_understanding_and_casual_planner_show_shapes_with_content(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -299,19 +301,19 @@ def test_an_admins_own_understanding_and_reply_plan_show_shapes_with_content(
 ) -> None:
     admin = connect_owner_telegram(client, auth_verifier, chat_channel)
     chat_model.script_understanding(understanding_answer(intensity="medium"))
-    chat_model.script_reply_plan(reply_plan_answer(need="Be heard"))
+    chat_model.script_casual_planner(casual_planner_answer(need="Be heard"))
     chat_model.script("that sounds lovely")
 
     send_to_webhook(client, telegram_text_update(SECRET_WORDS, OWNER_TELEGRAM_USER_ID))
 
     understanding = newest_call(client, admin, "understanding")
-    reply_plan = newest_call(client, admin, "reply_plan")
+    casual_plan = newest_call(client, admin, "casual_planner")
     assert understanding["content"] is not None
-    assert SECRET_WORDS in reply_plan["content"]["history"][0]["text"]
+    assert SECRET_WORDS in casual_plan["content"]["history"][0]["text"]
     shape = understanding["understanding_shape"]
     assert (shape["intensity"], shape["cause_known"]) == ("medium", True)
-    assert reply_plan["reply_plan_shape"]["need"] == "Be heard"
-    assert reply_plan["reply_plan_shape"]["threads_reminded"] == 0
+    assert casual_plan["casual_plan_shape"]["need"] == "Be heard"
+    assert casual_plan["casual_plan_shape"]["threads_reminded"] == 0
 
 
 def test_a_failed_understanding_shows_the_fallback_it_used(
@@ -337,22 +339,22 @@ def test_a_failed_understanding_shows_the_fallback_it_used(
     }
 
 
-def test_a_failed_reply_plan_shows_the_fallback_need_it_used(
+def test_a_failed_casual_planner_shows_the_fallback_need_it_used(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
     chat_model: ScriptedChatModel,
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
-    chat_model.script_reply_plan(RuntimeError("model is down"))
+    chat_model.script_casual_planner(RuntimeError("model is down"))
     chat_model.script("mm, tell me more")
 
     send_to_webhook(client, telegram_text_update(SECRET_WORDS))
 
     admin = owner_headers(client, auth_verifier)
-    reply_plan = newest_call(client, admin, "reply_plan")
-    assert reply_plan["error"] == "RuntimeError"
-    shape = reply_plan["reply_plan_shape"]
+    casual_plan = newest_call(client, admin, "casual_planner")
+    assert casual_plan["error"] == "RuntimeError"
+    shape = casual_plan["casual_plan_shape"]
     assert (shape["need"], shape["lead_move"], shape["support_move"]) == (
         "Ask more",
         None,
@@ -380,7 +382,7 @@ def test_texts_sent_in_a_row_make_one_trace_for_their_message(
         "safeguard",
         "safeguard",
         "understanding",
-        "reply_plan",
+        "casual_planner",
         "reply",
         "settings_claim_check",
     ]

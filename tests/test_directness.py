@@ -74,10 +74,10 @@ def help_text_of(client: TestClient) -> str:
     return help_text
 
 
-def reply_plan_input(chat_model: ScriptedChatModel) -> str:
-    """What the Reply Plan model was given about the newest message."""
-    reply_plan_call = chat_model.reply_plan_calls[-1]
-    return reply_plan_call.history[0].text
+def casual_planner_input(chat_model: ScriptedChatModel) -> str:
+    """What the Casual Planner model was given about the newest message."""
+    casual_planner_call = chat_model.casual_planner_calls[-1]
+    return casual_planner_call.history[0].text
 
 
 def test_a_new_user_starts_on_balanced(
@@ -174,7 +174,7 @@ def test_a_dashboard_change_clears_the_directness_changed_in_chat_mark(
     assert "directness" not in me(client, headers)["changed_in_chat"]
 
 
-def test_the_reply_plan_is_given_the_directness(
+def test_the_casual_planner_is_given_the_directness(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -186,10 +186,10 @@ def test_the_reply_plan_is_given_the_directness(
 
     send_to_webhook(client, telegram_text_update("hello"))
 
-    assert f"{DIRECTNESS_LINE}gentle" in reply_plan_input(chat_model)
+    assert f"{DIRECTNESS_LINE}gentle" in casual_planner_input(chat_model)
 
 
-def test_a_struggling_users_reply_plan_is_not_given_the_directness(
+def test_a_struggling_users_casual_planner_is_not_given_the_directness(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -202,13 +202,13 @@ def test_a_struggling_users_reply_plan_is_not_given_the_directness(
 
     send_to_webhook(client, telegram_text_update("I can't cope with any of it"))
 
-    assert DIRECTNESS_LINE not in reply_plan_input(chat_model)
+    assert DIRECTNESS_LINE not in casual_planner_input(chat_model)
 
 
-def test_the_seeded_reply_plan_prompt_says_what_each_level_means(
+def test_the_seeded_casual_planner_prompt_says_what_each_level_means(
     seeded_settings: dict[str, Any],
 ) -> None:
-    prompt = seeded_settings["reply_plan_prompt"]
+    prompt = seeded_settings["casual_planner_prompt"]
 
     for level in ("- **gentle:**", "- **balanced:**", "- **direct:**"):
         assert level in prompt
@@ -246,7 +246,7 @@ def test_an_existing_install_puts_users_on_balanced_and_reloads_the_prompts(
     seed_platform_settings(engine, SEED_FILE)
 
     assert me(client, maya)["directness"] == "balanced"
-    for key in ("reply_plan_prompt", "reply_settings_instructions"):
+    for key in ("casual_planner_prompt", "reply_settings_instructions"):
         assert stored_setting(engine, key) == seeded_settings[key]
 
 

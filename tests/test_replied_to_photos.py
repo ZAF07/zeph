@@ -68,8 +68,8 @@ def test_a_reply_to_a_photo_gets_its_description_in_the_understanding_plan_and_r
 
     send_to_webhook(client, telegram_reply_to_photo_update("so cute", "my cat"))
 
-    understanding, reply_plan, reply = newest_reply_steps(chat_model)
-    for call in (understanding, reply_plan):
+    understanding, casual_plan, reply = newest_reply_steps(chat_model)
+    for call in (understanding, casual_plan):
         assert f"Person: {SEEN_PHOTO}" in given_text(call)
     assert without_times(reply.history[-1].text) == SEEN_PHOTO
     assert chat_channel.downloaded_photos == ["file-old-cat"]
@@ -139,8 +139,8 @@ def test_with_photo_viewing_off_only_the_safeguard_reads_the_description(
         SEEN_PHOTO
     )
     off = f'{REPLIED_PHOTO}, "my cat", {not_looked_at(seeded_settings)}) so cute'
-    understanding, reply_plan, reply = newest_reply_steps(chat_model)
-    for call in (understanding, reply_plan):
+    understanding, casual_plan, reply = newest_reply_steps(chat_model)
+    for call in (understanding, casual_plan):
         assert f"Person: {off}" in given_text(call)
         assert CAT not in given_text(call)
     assert without_times(reply.history[-1].text) == off

@@ -8,6 +8,8 @@ from uuid import UUID
 from companion.core.models import (
     AccountIdentity,
     AssessedObservation,
+    CasualPlan,
+    CasualPlanShape,
     ChangePlan,
     ChannelSticker,
     ChatLine,
@@ -76,8 +78,6 @@ from companion.core.models import (
     PhotoImage,
     PlatformSettings,
     Reflection,
-    ReplyPlan,
-    ReplyPlanShape,
     RiskType,
     SafeguardEvent,
     SafeguardEventOverview,
@@ -1087,45 +1087,45 @@ class UnderstandingRepository(Protocol):
         ...
 
 
-class ReplyPlanRepository(Protocol):
-    """Stores the Reply Plan made for each answered Message."""
+class CasualPlanRepository(Protocol):
+    """Stores the Casual Planner made for each answered Message."""
 
-    def add(self, reply_plan: ReplyPlan) -> None:
-        """Save a Reply Plan.
+    def add(self, casual_plan: CasualPlan) -> None:
+        """Save a Casual Plan.
 
         Args:
-            reply_plan: The Reply Plan to save.
+            casual_plan: The Casual Plan to save.
         """
         ...
 
-    def list_for_conversation(self, conversation_id: UUID) -> list[ReplyPlan]:
-        """List a Conversation's Reply Plans, oldest first.
+    def list_for_conversation(self, conversation_id: UUID) -> list[CasualPlan]:
+        """List a Conversation's Casual Plans, oldest first.
 
         Args:
             conversation_id: The Conversation's ID.
 
         Returns:
-            The Reply Plans.
+            The Casual Plans.
         """
         ...
 
-    def get(self, reply_plan_id: UUID) -> ReplyPlan | None:
-        """Read one Reply Plan.
+    def get(self, casual_plan_id: UUID) -> CasualPlan | None:
+        """Read one Casual Plan.
 
         Args:
-            reply_plan_id: The Reply Plan's ID.
+            casual_plan_id: The Casual Plan's ID.
 
         Returns:
-            The Reply Plan; None if there is none with that ID.
+            The Casual Plan; None if there is none with that ID.
         """
         ...
 
     def count_since(self, user_id: UUID, since: datetime) -> int:
-        """Count the Reply Plans made for a User after a time, in any Conversation.
+        """Count the Casual Plans made for a User after a time, in any Conversation.
 
         Args:
             user_id: The User's ID.
-            since: The time; Reply Plans made at it or before are left out.
+            since: The time; Casual Plans made at it or before are left out.
 
         Returns:
             How many there are.
@@ -2597,12 +2597,12 @@ class ModelCallRepository(Protocol):
         """
         ...
 
-    def set_reply_plan_shape(self, trace_id: UUID, shape: ReplyPlanShape) -> None:
-        """Save the Reply Plan's shape on a trace's newest Reply Plan call.
+    def set_casual_plan_shape(self, trace_id: UUID, shape: CasualPlanShape) -> None:
+        """Save the Casual Plan's shape on a trace's newest Casual Planner call.
 
         Args:
             trace_id: The trace's ID.
-            shape: The Reply Plan's shape.
+            shape: The Casual Plan's shape.
         """
         ...
 
@@ -3498,7 +3498,7 @@ class Repositories:
     needs: NeedRepository
     moves: MoveRepository
     understandings: UnderstandingRepository
-    reply_plans: ReplyPlanRepository
+    casual_plans: CasualPlanRepository
     user_memory: UserMemoryRepository
     life_threads: LifeThreadRepository
     life_map: LifeMapRepository

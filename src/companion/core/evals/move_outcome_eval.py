@@ -16,6 +16,8 @@ from companion.core.evals.understanding_eval import (
     transcript_line,
 )
 from companion.core.models import (
+    CasualPlan,
+    CasualPlanForm,
     Conversation,
     ConversationMessage,
     MessageDirection,
@@ -25,8 +27,6 @@ from companion.core.models import (
     MoodIntensity,
     MoveOutcome,
     MoveResult,
-    ReplyPlan,
-    ReplyPlanForm,
     Understanding,
     UnderstandingForm,
 )
@@ -74,14 +74,14 @@ def understanding_of(
     )
 
 
-def reply_plan_of(
+def casual_plan_of(
     message: MoveOutcomeMessage,
     user_id: UUID,
     conversation_id: UUID,
     message_id: UUID,
     made_at: datetime,
-) -> ReplyPlan:
-    """Build the Reply Plan Zeph made for one of the User's messages.
+) -> CasualPlan:
+    """Build the Casual Plan Zeph made for one of the User's messages.
 
     Args:
         message: The message, with its Need and Moves.
@@ -91,14 +91,14 @@ def reply_plan_of(
         made_at: When the message was sent.
 
     Returns:
-        The Reply Plan.
+        The Casual Plan.
     """
-    return ReplyPlan(
+    return CasualPlan(
         id=uuid4(),
         user_id=user_id,
         conversation_id=conversation_id,
         message_id=message_id,
-        form=ReplyPlanForm(
+        form=CasualPlanForm(
             need=message.need,
             lead_move=message.lead_move,
             support_move=message.support_move,
@@ -117,12 +117,12 @@ def save_finished_conversation(
     messages: Sequence[MoveOutcomeMessage],
     started_at: datetime,
 ) -> UUID:
-    """Save a finished Conversation, with an Understanding and Reply Plan per message.
+    """Save a finished Conversation, with an Understanding and Casual Plan per message.
 
     The messages are a minute apart, from `started_at`.
 
     Args:
-        repositories: Where Conversations, Understandings and Reply Plans are
+        repositories: Where Conversations, Understandings and Casual Plans are
             stored.
         user_id: The User's ID.
         messages: The Conversation, oldest first.
@@ -157,8 +157,8 @@ def save_finished_conversation(
             repositories.understandings.add(
                 understanding_of(message, user_id, conversation.id, saved.id, sent_at)
             )
-            repositories.reply_plans.add(
-                reply_plan_of(message, user_id, conversation.id, saved.id, sent_at)
+            repositories.casual_plans.add(
+                casual_plan_of(message, user_id, conversation.id, saved.id, sent_at)
             )
     return conversation.id
 

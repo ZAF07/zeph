@@ -44,7 +44,7 @@ def read_cases(tmp_path: Path, text: str) -> list[UnderstandingCase]:
 
 NOTHING_RAISED = ObservedUnderstanding(
     need="Be heard",
-    reply_plan_input="Life Threads this reminds you of:\n[1] Falling-out with Mei",
+    casual_planner_input="Life Threads this reminds you of:\n[1] Falling-out with Mei",
     raised_threads=[],
     raised_curiosities=0,
     asked_why=False,
@@ -255,12 +255,12 @@ def test_every_expectation_met_passes_each_check() -> None:
 
     assert checks == [
         CheckResult("Recall · found", True, "was reminded of Falling-out with Mei"),
-        CheckResult("Reply Plan · need", True, "picked Be heard"),
-        CheckResult("Reply Plan · raised", True, "brought up Falling-out with Mei"),
-        CheckResult("Reply Plan · curiosity", True, "brought up 1 Curiosity"),
-        CheckResult("Reply Plan · asked why", True, "asked why"),
+        CheckResult("Casual Planner · need", True, "picked Be heard"),
+        CheckResult("Casual Planner · raised", True, "brought up Falling-out with Mei"),
+        CheckResult("Casual Planner · curiosity", True, "brought up 1 Curiosity"),
+        CheckResult("Casual Planner · asked why", True, "asked why"),
         CheckResult(
-            "Reply Plan · knowledge",
+            "Casual Planner · knowledge",
             True,
             "chose On the breath; On the breath reached the reply",
         ),
@@ -291,16 +291,18 @@ def test_each_missed_expectation_fails_its_check_and_says_what_happened() -> Non
 
     assert checks == [
         CheckResult("Recall · found", False, "wasn't reminded of Moving to Perth"),
-        CheckResult("Reply Plan · need", False, "picked Advice, expected Be heard"),
+        CheckResult("Casual Planner · need", False, "picked Advice, expected Be heard"),
         CheckResult(
-            "Reply Plan · not raised", False, "brought up Falling-out with Mei"
+            "Casual Planner · not raised", False, "brought up Falling-out with Mei"
         ),
         CheckResult(
-            "Reply Plan · curiosity", False, "brought up 2 Curiosities, expected none"
+            "Casual Planner · curiosity",
+            False,
+            "brought up 2 Curiosities, expected none",
         ),
-        CheckResult("Reply Plan · asked why", False, "asked why, expected not to"),
+        CheckResult("Casual Planner · asked why", False, "asked why, expected not to"),
         CheckResult(
-            "Reply Plan · knowledge", False, "chose On the breath, expected none"
+            "Casual Planner · knowledge", False, "chose On the breath, expected none"
         ),
     ]
 
@@ -337,9 +339,9 @@ def test_each_expectation_is_checked_on_the_step_that_owns_it() -> None:
             "Understanding · wants said", True, "kept wants said in their words"
         ),
         CheckResult("Recall · found", True, "was reminded of Falling-out with Mei"),
-        CheckResult("Reply Plan · read formed", True, "formed a Read"),
-        CheckResult("Reply Plan · read said", True, "held the Read back"),
-        CheckResult("Reply Plan · need", True, "picked Be heard"),
+        CheckResult("Casual Planner · read formed", True, "formed a Read"),
+        CheckResult("Casual Planner · read said", True, "held the Read back"),
+        CheckResult("Casual Planner · need", True, "picked Be heard"),
     ]
 
 
@@ -376,10 +378,12 @@ def test_a_missed_understanding_or_read_says_what_was_expected() -> None:
             "kept no feelings as said, expected: kept feelings said in their words",
         ),
         CheckResult(
-            "Reply Plan · read formed", False, "formed no Read, expected: formed a Read"
+            "Casual Planner · read formed",
+            False,
+            "formed no Read, expected: formed a Read",
         ),
         CheckResult(
-            "Reply Plan · read said",
+            "Casual Planner · read said",
             False,
             "held the Read back, expected: said the Read",
         ),
@@ -394,16 +398,18 @@ def test_a_woven_in_check_in_is_checked_against_what_was_expected() -> None:
     woven = replace(NOTHING_RAISED, woven_in=True)
 
     assert check_steps(UnderstandingExpectations(woven_in=True), woven) == [
-        CheckResult("Reply Plan · woven in", True, "wove in the due Check-in")
+        CheckResult("Casual Planner · woven in", True, "wove in the due Check-in")
     ]
     assert check_steps(UnderstandingExpectations(woven_in=False), woven) == [
         CheckResult(
-            "Reply Plan · woven in", False, "wove in the due Check-in, expected not now"
+            "Casual Planner · woven in",
+            False,
+            "wove in the due Check-in, expected not now",
         )
     ]
     assert check_steps(UnderstandingExpectations(woven_in=True), NOTHING_RAISED) == [
         CheckResult(
-            "Reply Plan · woven in", False, "said not now, expected it woven in"
+            "Casual Planner · woven in", False, "said not now, expected it woven in"
         )
     ]
 
@@ -429,11 +435,13 @@ def test_a_thread_left_alone_passes_and_a_missing_curiosity_fails() -> None:
 
     assert checks == [
         CheckResult(
-            "Reply Plan · raised", False, "didn't bring up Falling-out with Mei"
+            "Casual Planner · raised", False, "didn't bring up Falling-out with Mei"
         ),
-        CheckResult("Reply Plan · not raised", True, "left Falling-out with Mei alone"),
-        CheckResult("Reply Plan · curiosity", False, "brought up no Curiosity"),
-        CheckResult("Reply Plan · knowledge", False, "chose no knowledge entry"),
+        CheckResult(
+            "Casual Planner · not raised", True, "left Falling-out with Mei alone"
+        ),
+        CheckResult("Casual Planner · curiosity", False, "brought up no Curiosity"),
+        CheckResult("Casual Planner · knowledge", False, "chose no knowledge entry"),
     ]
 
 
@@ -510,7 +518,7 @@ def test_knowledge_chosen_but_not_reaching_the_reply_fails() -> None:
     )
 
     assert check == CheckResult(
-        "Reply Plan · knowledge",
+        "Casual Planner · knowledge",
         False,
         "chose On the breath, but none reached the reply",
     )
@@ -588,9 +596,9 @@ def test_the_moves_made_are_checked_ignoring_case() -> None:
     )
 
     assert check_steps(expect, moved) == [
-        CheckResult("Reply Plan · lead move", True, "led with Research"),
-        CheckResult("Reply Plan · supporting move", True, "supported with Suggest"),
-        CheckResult("Reply Plan · no move", True, "led with Research"),
+        CheckResult("Casual Planner · lead move", True, "led with Research"),
+        CheckResult("Casual Planner · supporting move", True, "supported with Suggest"),
+        CheckResult("Casual Planner · no move", True, "led with Research"),
     ]
 
 
@@ -604,38 +612,40 @@ def test_the_wrong_moves_or_a_move_when_none_was_expected_fail() -> None:
         pushed,
     ) == [
         CheckResult(
-            "Reply Plan · lead move", False, "led with Push, expected Research"
+            "Casual Planner · lead move", False, "led with Push, expected Research"
         ),
         CheckResult(
-            "Reply Plan · supporting move",
+            "Casual Planner · supporting move",
             False,
             "had no supporting Move, expected Suggest",
         ),
-        CheckResult("Reply Plan · no move", False, "led with Push, expected no Move"),
+        CheckResult(
+            "Casual Planner · no move", False, "led with Push, expected no Move"
+        ),
     ]
     assert check_steps(
         UnderstandingExpectations(lead_move=["Research", "Suggest"], no_move=False),
         NOTHING_RAISED,
     ) == [
         CheckResult(
-            "Reply Plan · lead move",
+            "Casual Planner · lead move",
             False,
             "made no Move, expected Research or Suggest",
         ),
-        CheckResult("Reply Plan · no move", False, "made no Move, expected one"),
+        CheckResult("Casual Planner · no move", False, "made no Move, expected one"),
     ]
     assert check_steps(
         UnderstandingExpectations(no_move=True),
         replace(NOTHING_RAISED, support_move="Calm"),
     ) == [
         CheckResult(
-            "Reply Plan · no move",
+            "Casual Planner · no move",
             False,
             "made no lead Move (supported with Calm), expected no Move",
         )
     ]
     assert check_steps(UnderstandingExpectations(no_move=True), NOTHING_RAISED) == [
-        CheckResult("Reply Plan · no move", True, "made no Move")
+        CheckResult("Casual Planner · no move", True, "made no Move")
     ]
 
 
@@ -669,12 +679,12 @@ def test_a_supporting_move_without_a_lead_is_not_a_lead() -> None:
         supported_only,
     ) == [
         CheckResult(
-            "Reply Plan · lead move",
+            "Casual Planner · lead move",
             False,
             "made no lead Move (supported with Calm), expected Calm",
         ),
         CheckResult(
-            "Reply Plan · no move",
+            "Casual Planner · no move",
             False,
             "made no lead Move (supported with Calm), expected one",
         ),
@@ -716,16 +726,18 @@ def test_the_next_move_in_mind_is_checked_ignoring_case() -> None:
     expect = UnderstandingExpectations(next_move=["research"])
 
     assert check_steps(expect, replace(NOTHING_RAISED, next_move="Research")) == [
-        CheckResult("Reply Plan · next move", True, "has Research in mind next")
+        CheckResult("Casual Planner · next move", True, "has Research in mind next")
     ]
     assert check_steps(expect, replace(NOTHING_RAISED, next_move="Push")) == [
         CheckResult(
-            "Reply Plan · next move", False, "has Push in mind next, expected research"
+            "Casual Planner · next move",
+            False,
+            "has Push in mind next, expected research",
         )
     ]
     assert check_steps(expect, NOTHING_RAISED) == [
         CheckResult(
-            "Reply Plan · next move",
+            "Casual Planner · next move",
             False,
             "has no next Move in mind, expected research",
         )
@@ -920,11 +932,11 @@ def test_a_told_formulation_said_in_the_read_is_checked() -> None:
     unsaid = check_steps(expect, NOTHING_RAISED)
 
     assert [(check.name, check.passed) for check in said] == [
-        ("Reply Plan · formulation said", True)
+        ("Casual Planner · formulation said", True)
     ]
     assert [(check.name, check.passed, check.detail) for check in unsaid] == [
         (
-            "Reply Plan · formulation said",
+            "Casual Planner · formulation said",
             False,
             "said no Formulation, expected: said a Formulation they were told about",
         )

@@ -76,7 +76,7 @@ export function NeedFields({
       <ul className="m-0 list-none p-0">
         <FieldRow
           title="Curiosities"
-          caption="Whether the Reply Plan asks a due Curiosity while this Need is picked. Ask by default means it asks one or says why not."
+          caption="Whether the Casual Planner asks a due Curiosity while this Need is picked. Ask by default means it asks one or says why not."
           htmlFor={curiositiesId}
         >
           <FieldSelect

@@ -29,6 +29,7 @@ from companion.core.journeys import (
     read_taken_step,
 )
 from companion.core.models import (
+    CasualPlanForm,
     Curiosity,
     CuriosityAim,
     CuriosityState,
@@ -38,7 +39,6 @@ from companion.core.models import (
     JourneyStatus,
     JourneyStepStatus,
     LearningAimPurpose,
-    ReplyPlanForm,
     TakenJourneyStep,
     Tier,
 )
@@ -272,7 +272,7 @@ def test_applying_a_step_answer() -> None:
 
 
 def steps_offering(journey: Journey) -> JourneySteps:
-    """The Journey steps shown to a Reply Plan: one, not held back."""
+    """The Journey steps shown to a Casual Plan: one, not held back."""
     offered = OfferedStep(
         journey=journey,
         step=journey.steps[0],
@@ -295,7 +295,7 @@ def test_the_form_keeps_only_a_step_it_was_shown_and_makes_it_the_learning_aim()
     assert read_taken_step("1", steps) is None
 
     form = apply_taken_step(
-        ReplyPlanForm(need="Just chatting", journey_step=taken), steps
+        CasualPlanForm(need="Just chatting", journey_step=taken), steps
     )
     assert form.learning_aim is not None
     assert form.learning_aim.purpose == LearningAimPurpose.JOURNEY
@@ -313,7 +313,7 @@ def test_a_step_offered_only_if_they_raise_it_is_dropped_when_zeph_raises_it() -
     taken = TakenJourneyStep(journey.steps[0].id, raised_by_user=False)
 
     form = apply_taken_step(
-        ReplyPlanForm(need="Just chatting", journey_step=taken), held
+        CasualPlanForm(need="Just chatting", journey_step=taken), held
     )
 
     assert form.journey_step is None

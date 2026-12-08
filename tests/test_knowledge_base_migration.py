@@ -79,8 +79,8 @@ def test_an_existing_install_gets_the_knowledge_base_and_loses_knowledge_documen
     } <= tables
     assert not {"knowledge_documents", "knowledge_chunks"} & tables
     assert (
-        stored_setting(engine, "reply_plan_prompt")
-        == (seeded_settings["reply_plan_prompt"])
+        stored_setting(engine, "casual_planner_prompt")
+        == (seeded_settings["casual_planner_prompt"])
     )
     assert (
         stored_setting(engine, "reply_knowledge_intro")

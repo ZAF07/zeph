@@ -1093,7 +1093,7 @@ UNDERSTANDING_MEMORY_FIELD = ShapeField(
             "act_journey",
             "Act Journey",
             "For an Act Tier User: an Act Journey at Pick a practice, so the "
-            "Reply Plan is shown the practices below as ones to offer. Leave "
+            "Casual Planner is shown the practices below as ones to offer. Leave "
             "the goal empty for none.",
             FieldKind.GROUP,
             fields=[
@@ -1191,7 +1191,7 @@ UNDERSTANDING_MEMORY_FIELD = ShapeField(
 UNDERSTANDING_EXPECT_FIELD = ShapeField(
     "expect",
     "What to expect",
-    "What this Message's Understanding, Recall and Reply Plan should do. "
+    "What this Message's Understanding, Recall and Casual Planner should do. "
     "Each check is marked with the step that owns it. Anything left empty "
     "isn't checked.",
     FieldKind.GROUP,
@@ -1232,57 +1232,57 @@ UNDERSTANDING_EXPECT_FIELD = ShapeField(
         yes_no_unchecked_field(
             "read_formed",
             "Forms a Read",
-            "Reply Plan: whether it must form a Read of what is really going on.",
+            "Casual Plan: whether it must form a Read of what is really going on.",
         ),
         yes_no_unchecked_field(
             "read_said",
             "Says the Read",
-            "Reply Plan: whether the reply must say the Read now.",
+            "Casual Plan: whether the reply must say the Read now.",
         ),
         text_list_field(
             "need",
             "Expected Need",
-            "Reply Plan: the Needs it may pick for this Message, by name, e.g. "
+            "Casual Plan: the Needs it may pick for this Message, by name, e.g. "
             "Be heard. The case fails if it picks another.",
             "Need",
         ),
         text_list_field(
             "raised",
             "Brings up",
-            "Reply Plan: Life Threads, by title, it must bring up.",
+            "Casual Plan: Life Threads, by title, it must bring up.",
             "Thread title",
         ),
         text_list_field(
             "not_raised",
             "Leaves alone",
-            "Reply Plan: Life Threads, by title, it must not bring up.",
+            "Casual Plan: Life Threads, by title, it must not bring up.",
             "Thread title",
         ),
         text_list_field(
             "lead_move",
             "Lead Move",
-            "Reply Plan: the Moves the reply may lead with, by name, e.g. "
+            "Casual Plan: the Moves the reply may lead with, by name, e.g. "
             "Research. The case fails if it leads with another, or with none.",
             "Move",
         ),
         text_list_field(
             "support_move",
             "Supporting Move",
-            "Reply Plan: the Moves that may support the lead, by name, e.g. "
+            "Casual Plan: the Moves that may support the lead, by name, e.g. "
             "Suggest. The case fails if another supports it, or none does.",
             "Move",
         ),
         yes_no_unchecked_field(
             "no_move",
             "Makes no Move",
-            "Reply Plan: Yes, the reply must make no Move, just respond. No, it "
+            "Casual Plan: Yes, the reply must make no Move, just respond. No, it "
             "must lead with a Move. Leave the Moves above empty when this is "
             "Yes.",
         ),
         text_list_field(
             "next_move",
             "Next Move in mind",
-            "Reply Plan: the Moves Zeph may have in mind to make later in the "
+            "Casual Plan: the Moves Zeph may have in mind to make later in the "
             "Conversation, by name, e.g. Research. The case fails if it has "
             "another in mind, or none.",
             "Move",
@@ -1290,34 +1290,34 @@ UNDERSTANDING_EXPECT_FIELD = ShapeField(
         yes_no_unchecked_field(
             "curiosity_raised",
             "Brings up a Curiosity",
-            "Reply Plan: whether it must bring up a waiting Curiosity.",
+            "Casual Plan: whether it must bring up a waiting Curiosity.",
         ),
         yes_no_unchecked_field(
             "formulation_said",
             "Says a Formulation",
-            "Reply Plan: whether its said Read must draw on a Formulation the "
+            "Casual Plan: whether its said Read must draw on a Formulation the "
             "User was told about. A Formulation not told yet can never be said.",
         ),
         yes_no_unchecked_field(
             "asked_why",
             "Asks why",
-            "Reply Plan: whether the reply must gently ask why they feel as they do.",
+            "Casual Plan: whether the reply must gently ask why they feel as they do.",
         ),
         yes_no_unchecked_field(
             "knowledge",
             "Uses knowledge",
-            "Reply Plan: whether it must choose knowledge entries for the reply.",
+            "Casual Plan: whether it must choose knowledge entries for the reply.",
         ),
         yes_no_unchecked_field(
             "woven_in",
             "Weaves in the Check-in",
-            "Reply Plan: whether the reply must weave in the due Check-in. "
+            "Casual Plan: whether the reply must weave in the due Check-in. "
             "Needs “A Check-in is due” on.",
         ),
         ShapeField(
             "aim_from",
             "Aim comes from",
-            "Reply Plan: where the Learning Aim it holds must come from.",
+            "Casual Plan: where the Learning Aim it holds must come from.",
             FieldKind.CHOICE,
             options=[
                 ChoiceOption("conversation", "The conversation"),
@@ -1329,7 +1329,7 @@ UNDERSTANDING_EXPECT_FIELD = ShapeField(
         ShapeField(
             "aim_status",
             "Aim status",
-            "Reply Plan: how far the Learning Aim it holds must have got, or "
+            "Casual Plan: how far the Learning Aim it holds must have got, or "
             "that it holds none.",
             FieldKind.CHOICE,
             options=[
@@ -1342,13 +1342,13 @@ UNDERSTANDING_EXPECT_FIELD = ShapeField(
         yes_no_unchecked_field(
             "aim_changed",
             "Aim changed",
-            "Reply Plan: whether the Learning Aim must have changed in this "
+            "Casual Plan: whether the Learning Aim must have changed in this "
             "reply, with why.",
         ),
         yes_no_unchecked_field(
             "aim_brushed_off",
             "Aim brushed off",
-            "Reply Plan: whether the Learning Aim must be set aside because "
+            "Casual Plan: whether the Learning Aim must be set aside because "
             "they brushed it off.",
         ),
         text_list_field(
@@ -1525,7 +1525,7 @@ UNDERSTANDING_SHAPE = FormShape(
                     "messages",
                     "Messages",
                     "Each Message the User sends, in order, with what its "
-                    "Understanding, Reply Plan and reply should do.",
+                    "Understanding, Casual Plan and reply should do.",
                     "Message",
                     [
                         long_text_field("text", "Text", "What the User writes."),

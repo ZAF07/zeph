@@ -234,7 +234,7 @@ The design changed for the issues in `.scratch/message-pipeline/issues`. Build e
 
 | Issue | What changed in the design | Reference files |
 |---|---|---|
-| 05, 09 | Reply Plan is a core service with its own section. The woven-in Check-in prompt is gone. The trace shows Understanding and Reply Plan as separate steps, with the facts each one owns. | `AdminPrompts`, `AdminModelCallTrace` |
+| 05, 09 | Casual Planner is a core service with its own section. The woven-in Check-in prompt is gone. The trace shows Understanding and Casual Plan as separate steps, with the facts each one owns. | `AdminPrompts`, `AdminModelCallTrace` |
 | 06 | Every editable field has a hint under its label: 13px, soft, at most two sentences. An editor gets a label and hint above it. | `AdminPrompts`, `AdminPersona`, `AdminCheckInKinds` |
 | 07 | Persona has two tabs, Voice and Outlook, each with its own editor and save bar. The trace records "Read formed" and "Read said", and an Admin's own trace shows the Read in Content. | `AdminPersona`, `AdminPersonaOutlook`, `AdminModelCallTrace` |
 | 11, 12, 14 | New limits are ordinary field rows with hints. No new parts. | field rows in `AdminPersona` |
@@ -243,11 +243,11 @@ The design changed for the issues in `.scratch/message-pipeline/issues`. Build e
 
 **Copy.** The wording in these files is the wording to seed. For issue 16 take the tab name, heading, intro and delete texts from the reference files.
 
-**Prompts & models.** `AdminPrompts` is the page as it is built today plus three additions: a hint under Model, Thinking and every limit; a Prompt label with its hint above each editor; and the Reply Plan service. Do not restyle anything else on a service card.
+**Prompts & models.** `AdminPrompts` is the page as it is built today plus three additions: a hint under Model, Thinking and every limit; a Prompt label with its hint above each editor; and the Casual Plan service. Do not restyle anything else on a service card.
 
 **Tabs.** The Persona tabs work like the Memories tabs: clicking swaps the editor and sets `?tab=outlook`. Unsaved text in one tab is kept when switching to the other.
 
-**Fixtures.** Fixture mode must show exactly what is drawn. Prompts & models lists three services, in this order: Understanding, Reply Plan, Reply. The trace at `/admin/model-calls/design-trace` is the one drawn, an Admin's own, with all Content closed. The new Day Summary case form opens filled in as drawn. The annotation rows and the samples under them are rendered in fixture mode, as on the other template pages.
+**Fixtures.** Fixture mode must show exactly what is drawn. Prompts & models lists three services, in this order: Understanding, Casual Plan, Reply. The trace at `/admin/model-calls/design-trace` is the one drawn, an Admin's own, with all Content closed. The new Day Summary case form opens filled in as drawn. The annotation rows and the samples under them are rendered in fixture mode, as on the other template pages.
 
 **Baselines.** After any change to `reference/`, Zaf runs `node design/shoot.cjs` on his own machine to rebuild `baseline/`. Baselines made on another machine render type differently and will not pass.
 

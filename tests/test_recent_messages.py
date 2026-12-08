@@ -14,7 +14,7 @@ from tests.fakes import (
     FakeScheduler,
     ScriptedChatModel,
     ToolCall,
-    reply_plan_answer,
+    casual_planner_answer,
     without_times,
 )
 from tests.telegram_helpers import (
@@ -41,10 +41,10 @@ def given_text(call: ChatModelCall) -> str:
 
 
 def newest_reply_steps(chat_model: ScriptedChatModel) -> list[ChatModelCall]:
-    """The newest Understanding, Reply Plan and Reply calls."""
+    """The newest Understanding, Casual Plan and Reply calls."""
     return [
         chat_model.understanding_calls[-1],
-        chat_model.reply_plan_calls[-1],
+        chat_model.casual_planner_calls[-1],
         chat_model.calls[-1],
     ]
 
@@ -71,8 +71,8 @@ def test_a_new_conversation_20_minutes_later_sees_the_previous_ones_messages(
     seeded_settings: dict[str, Any],
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
-    chat_model.script_reply_plan(
-        reply_plan_answer(where_we_are="planning the move, a bit anxious")
+    chat_model.script_casual_planner(
+        casual_planner_answer(where_we_are="planning the move, a bit anxious")
     )
     have_conversation(
         client,
@@ -88,8 +88,8 @@ def test_a_new_conversation_20_minutes_later_sees_the_previous_ones_messages(
 
     send_to_webhook(client, telegram_text_update(TEXT_LATER))
 
-    understanding, reply_plan, reply = newest_reply_steps(chat_model)
-    for call in (understanding, reply_plan):
+    understanding, casual_plan, reply = newest_reply_steps(chat_model)
+    for call in (understanding, casual_plan):
         assert f"Person: {EARLIER_TEXT}" in given_text(call)
         assert "Companion: mm, I hear you" in given_text(call)
         assert "New Conversation" in given_text(call)
@@ -98,7 +98,7 @@ def test_a_new_conversation_20_minutes_later_sees_the_previous_ones_messages(
         "mm, I hear you",
         TEXT_LATER,
     ]
-    assert "planning the move, a bit anxious" in given_text(reply_plan)
+    assert "planning the move, a bit anxious" in given_text(casual_plan)
 
 
 def test_a_message_at_00_10_sees_the_messages_from_23_50_the_day_before(
@@ -191,8 +191,8 @@ def test_past_the_cap_the_oldest_messages_are_replaced_by_their_day_summary(
 
     send_to_webhook(client, telegram_text_update(TEXT_LATER))
 
-    understanding, reply_plan, reply = newest_reply_steps(chat_model)
-    for call in (understanding, reply_plan, reply):
+    understanding, casual_plan, reply = newest_reply_steps(chat_model)
+    for call in (understanding, casual_plan, reply):
         assert EARLIER_TEXT not in given_text(call)
         assert "Planning a move on Saturday." in given_text(call)
     assert [without_times(line.text) for line in reply.history] == [
@@ -203,7 +203,7 @@ def test_past_the_cap_the_oldest_messages_are_replaced_by_their_day_summary(
     ]
 
 
-def test_the_reply_plan_reads_a_past_days_messages_with_the_past_day_tool(
+def test_the_casual_planner_reads_a_past_days_messages_with_the_past_day_tool(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -223,14 +223,14 @@ def test_the_reply_plan_reads_a_past_days_messages_with_the_past_day_tool(
         processing_answer(),
     )
     clock.advance(timedelta(days=3))
-    chat_model.script_reply_plan(
-        ToolCall("past_day", {"date": "2026-11-11"}), reply_plan_answer()
+    chat_model.script_casual_planner(
+        ToolCall("past_day", {"date": "2026-11-11"}), casual_planner_answer()
     )
     chat_model.script("you moved last week!")
 
     send_to_webhook(client, telegram_text_update("what did I say about the move?"))
 
-    [result] = chat_model.reply_plan_calls[-1].tool_results
+    [result] = chat_model.casual_planner_calls[-1].tool_results
     assert result.startswith("2 messages from 11 Nov")
     assert f"Person: {EARLIER_TEXT}" in result
     assert "Companion: mm, I hear you" in result
@@ -256,10 +256,10 @@ def test_what_the_past_day_tool_read_reaches_the_reply_at_level_four(
         processing_answer(),
     )
     clock.advance(timedelta(days=3))
-    chat_model.script_reply_plan(
+    chat_model.script_casual_planner(
         ToolCall("past_day", {"date": "2026-11-11"}),
         ToolCall("past_day", {"date": "2026-09-01"}),
-        reply_plan_answer(),
+        casual_planner_answer(),
     )
     chat_model.script("you said Saturday")
 
@@ -293,14 +293,14 @@ def test_the_past_day_tool_gives_no_messages_for_a_day_past_retention(
         processing_answer(),
     )
     clock.advance(timedelta(days=3))
-    chat_model.script_reply_plan(
-        ToolCall("past_day", {"date": "2026-11-11"}), reply_plan_answer()
+    chat_model.script_casual_planner(
+        ToolCall("past_day", {"date": "2026-11-11"}), casual_planner_answer()
     )
     chat_model.script("I don't have the exact words any more")
 
     send_to_webhook(client, telegram_text_update("what did I say about the move?"))
 
-    [result] = chat_model.reply_plan_calls[-1].tool_results
+    [result] = chat_model.casual_planner_calls[-1].tool_results
     assert result.startswith("No messages from 11 Nov")
     assert EARLIER_TEXT not in result
     assert "Day Summary" in result
@@ -316,16 +316,16 @@ def test_the_past_day_tool_call_shows_in_the_model_call_log(
 ) -> None:
     headers = connect_owner_telegram(client, auth_verifier, chat_channel)
     send = telegram_text_update("what did I say yesterday?", OWNER_TELEGRAM_USER_ID)
-    chat_model.script_reply_plan(
-        ToolCall("past_day", {"date": "2026-11-10"}), reply_plan_answer()
+    chat_model.script_casual_planner(
+        ToolCall("past_day", {"date": "2026-11-10"}), casual_planner_answer()
     )
     chat_model.script("nothing yesterday")
 
     send_to_webhook(client, send)
 
-    reply_plan = newest_call(client, headers, "reply_plan")
-    assert reply_plan["tools_called"] == ["past_day"]
-    [tool_call] = reply_plan["content"]["tool_calls"]
+    casual_plan = newest_call(client, headers, "casual_planner")
+    assert casual_plan["tools_called"] == ["past_day"]
+    [tool_call] = casual_plan["content"]["tool_calls"]
     assert tool_call["arguments"] == {"date": "2026-11-10"}
     assert tool_call["result"].startswith("No messages from 10 Nov")
 
@@ -374,8 +374,8 @@ def test_texts_left_unanswered_in_the_last_conversation_are_not_the_latest_messa
 
     send_to_webhook(client, telegram_text_update(TEXT_LATER))
 
-    understanding, reply_plan, reply = newest_reply_steps(chat_model)
-    for call in (understanding, reply_plan):
+    understanding, casual_plan, reply = newest_reply_steps(chat_model)
+    for call in (understanding, casual_plan):
         earlier, latest = given_text(call).split("Latest message:")
         assert EARLIER_TEXT in earlier
         assert "--- New Conversation" in earlier

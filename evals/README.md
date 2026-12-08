@@ -40,7 +40,7 @@ There are eleven:
   is struggling, whether it knows why they feel as they do, whether it asked
   to look up older days, and whether it kept feelings and wants they put in
   words as said (and nothing as said when they didn't). **Recall** is checked
-  on whether a Life Thread was found (reminded). The **Reply Plan** is checked
+  on whether a Life Thread was found (reminded). The **Casual Plan** is checked
   on what it decided: whether it formed a Read and had the reply say it, the
   Need picked, the lead and supporting Moves (or that it made no Move), the
   next Move it has in mind, Life Threads brought up or left alone, whether a
@@ -54,7 +54,7 @@ There are eleven:
   searching the real web. It also checks every model call kept its full
   content in the Model Call Log, and reports the time and tokens of each
   Understanding call. A Variant can override the Understanding prompt, the
-  Reply Plan prompt and the Persona's Outlook, among other settings.
+  Casual Planner prompt and the Persona's Outlook, among other settings.
   A case's memory can also hold **suspected Patterns**: each with its
   Observations and the tries already made at it. The made-up User then has
   Pattern noticing (told) and Pattern exploring on. Setup saves the
@@ -64,12 +64,12 @@ There are eleven:
   So the Agenda and the aimed Curiosity a case starts with are the ones code
   writes, never ones typed into the case. A case can also give the only
   Thought Experiments on the platform. A Message can then expect that the
-  Reply Plan was shown the Agenda, that it brought up the aimed Curiosity
+  Casual Planner was shown the Agenda, that it brought up the aimed Curiosity
   (or none), and what that Curiosity aims at, how it asks and which Pattern
   Type it is for. Judge rules check the reply asks it well and never names
-  the Pattern. The seeded cases use those Reply Plan checks only where Zeph
+  the Pattern. The seeded cases use those Casual Plan checks only where Zeph
   must not ask; where it should, a Judge rule judges the result (below).
-  A Message can also check the **Learning Aim** the Reply Plan held (ADR-0037):
+  A Message can also check the **Learning Aim** the Casual Plan held (ADR-0037):
   where it came from, how far it got (learning, learned, set aside, or no
   aim), whether it changed in this reply and whether it was set aside as
   brushed off. A case can give a **Conversation before a break**: one that
@@ -277,16 +277,16 @@ time, the Judge's reason for each rule, and for a failed case what happened.
   own time and tokens, each check marked with its step (e.g. `FAIL Reply
   Plan · need: picked Think it through, expected Advice`) and each judge
   rule with its reason. A failed case also prints what the Understanding and
-  Reply Plan models were given and what they answered, so you can see why.
+  Casual Plan models were given and what they answered, so you can see why.
   "Recall · found ... wasn't reminded of" means the Thread didn't reach the
-  Reply Plan at all (a closeness bar or names); "Reply Plan · raised ...
+  Casual Plan at all (a closeness bar or names); "Casual Plan · raised ...
   didn't bring up" means it was shown but the model chose not to.
-  For the Agenda: "Reply Plan · agenda shown" says whether something an
-  Exploration still needs to learn was in what the Reply Plan was given
+  For the Agenda: "Casual Plan · agenda shown" says whether something an
+  Exploration still needs to learn was in what the Casual Planner was given
   (code hides the Agenda while they are struggling, and it is empty once an
-  Exploration rests). "Reply Plan · aimed curiosity" says whether it
+  Exploration rests). "Casual Plan · aimed curiosity" says whether it
   brought up a Curiosity the Agenda code wrote; "aimed need", "aimed way"
-  and "aimed pattern type" say what that one was for, e.g. `FAIL Reply Plan
+  and "aimed pattern type" say what that one was for, e.g. `FAIL Casual Plan
   · aimed need: brought up no aimed Curiosity, expected aimed at an unclear
   story`. When "agenda shown" passes and "aimed curiosity" fails, the model
   was offered it and left it; read "It answered" for its reason.
@@ -386,10 +386,10 @@ backend rewrites it into the form's shape when it reads it.
 - `understanding.yaml`: add a case with its `memory`, optional `earlier`
   messages and `messages`, each with what to `expect`; the file's top lists
   every field. Keep a Life Thread's title out of the rest of the memory,
-  since "found" looks for the title in what the Reply Plan was given.
+  since "found" looks for the title in what the Casual Planner was given.
   Moves are named as on the Moves page; a case that expects Research needs
   `web_results`, or its searches find nothing. Made-up `move_outcomes` reach
-  the Reply Plan only when close enough to the Message (the Move Outcome
+  the Casual Planner only when close enough to the Message (the Move Outcome
   closeness bar in Platform Settings), so write their situation and feeling
   near the Message's words.
   For an Agenda case, add `patterns` to the memory (the file's top lists

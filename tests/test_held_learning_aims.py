@@ -3,11 +3,11 @@ from uuid import uuid4
 
 from companion.core.held_learning_aims import aims_held_in, learned_curiosity_ids
 from companion.core.models import (
+    CasualPlan,
+    CasualPlanForm,
     LearningAim,
     LearningAimSource,
     LearningAimStatus,
-    ReplyPlan,
-    ReplyPlanForm,
 )
 
 CURIOSITY_ID = uuid4()
@@ -32,14 +32,14 @@ PRESENTATION = LearningAim(
 )
 
 
-def plan_holding(aim: LearningAim | None, is_fallback: bool = False) -> ReplyPlan:
-    """A Reply Plan whose form holds the given Learning Aim."""
-    return ReplyPlan(
+def plan_holding(aim: LearningAim | None, is_fallback: bool = False) -> CasualPlan:
+    """A Casual Plan whose form holds the given Learning Aim."""
+    return CasualPlan(
         id=uuid4(),
         user_id=uuid4(),
         conversation_id=uuid4(),
         message_id=uuid4(),
-        form=ReplyPlanForm(need="Just chatting", learning_aim=aim),
+        form=CasualPlanForm(need="Just chatting", learning_aim=aim),
         need="Just chatting",
         asked_why=False,
         made_at=datetime(2026, 12, 1, tzinfo=UTC),
@@ -166,7 +166,7 @@ def test_an_aim_come_back_to_is_listed_once_where_it_last_stood() -> None:
     assert held[-1].aim.status == LearningAimStatus.LEARNED
 
 
-def test_a_fallback_reply_plan_is_skipped() -> None:
+def test_a_fallback_casual_planner_is_skipped() -> None:
     learned = LearningAim(
         aim=MONEY.aim, source=MONEY.source, status=LearningAimStatus.LEARNED
     )

@@ -7,8 +7,8 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
 
 from companion.adapters.postgres.database import migrate
+from companion.core.casual_planner import ASKS_WHY_INSTEAD, NO_CASUAL_PLAN
 from companion.core.curiosities import NO_REASON_GIVEN
-from companion.core.reply_plan import ASKS_WHY_INSTEAD, NO_REPLY_PLAN
 from companion.core.response_composition import (
     GUIDANCE_HEADING,
     MEMORY_HEADING,
@@ -20,7 +20,7 @@ from tests.fakes import (
     FakeClock,
     FakeScheduler,
     ScriptedChatModel,
-    reply_plan_answer,
+    casual_planner_answer,
     understanding_answer,
 )
 from tests.telegram_helpers import (
@@ -30,18 +30,18 @@ from tests.telegram_helpers import (
 from tests.test_admin_needs import list_needs, need_named
 from tests.test_curiosities import (
     PRESENTATION,
+    casual_planner_sees,
     end_conversation,
     new_curiosity,
     presentation_is_due,
     reply_instructions,
-    reply_plan_sees,
     stored_curiosities,
 )
 from tests.test_features import maya_id
 from tests.test_model_call_log import newest_call
 from tests.test_moves_migration import downgrade_to
 from tests.test_older_summaries import set_settings
-from tests.test_understanding import saved_reply_plans
+from tests.test_understanding import saved_casual_plans
 
 DESK = "Did the new desk arrive?"
 RAISE_FIRST = [{"curiosity": 1, "how": "weave"}]
@@ -67,8 +67,8 @@ def set_treatment(
 
 
 def reply_to(client: TestClient, chat_model: ScriptedChatModel, **plan: Any) -> str:
-    """Answer one message with the given Reply Plan; return the reply's instructions."""
-    chat_model.script_reply_plan(reply_plan_answer(**plan))
+    """Answer one message with this Casual Plan; return the reply's instructions."""
+    chat_model.script_casual_planner(casual_planner_answer(**plan))
     return reply_instructions(client, chat_model, "hey you")
 
 
@@ -92,7 +92,7 @@ def test_each_starting_need_says_how_curiosities_are_treated(
     }
 
 
-def test_an_admin_saves_a_needs_curiosities_field_and_the_next_reply_plan_sees_it(
+def test_an_admin_saves_a_needs_curiosities_field_and_the_next_casual_planner_sees_it(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -100,11 +100,11 @@ def test_an_admin_saves_a_needs_curiosities_field_and_the_next_reply_plan_sees_i
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
     admin = owner_headers(client, auth_verifier)
-    before = reply_plan_sees(client, chat_model, "hey")
+    before = casual_planner_sees(client, chat_model, "hey")
 
     set_treatment(client, admin, "Advice", "ask_by_default")
 
-    after = reply_plan_sees(client, chat_model, "hey again")
+    after = casual_planner_sees(client, chat_model, "hey again")
     assert need_named(client, admin, "Advice")["curiosities"] == "ask_by_default"
     assert "How each Need treats them:" in before
     assert "- Advice: only if it fits the moment" in before
@@ -151,7 +151,7 @@ def test_under_ask_by_default_the_reason_for_not_asking_is_saved(
     reply_to(client, chat_model, need="Just chatting", no_curiosity_why="Not now.")
 
     reasons = [
-        plan["form"]["curiosity_not_asked_why"] for plan in saved_reply_plans(engine)
+        plan["form"]["curiosity_not_asked_why"] for plan in saved_casual_plans(engine)
     ]
     assert reasons[-3:] == [
         "They asked something that needs the whole reply.",
@@ -182,7 +182,7 @@ def test_under_ask_by_default_an_asked_curiosity_saves_no_reason(
         no_curiosity_why="Odd: a reason with a pick.",
     )
 
-    assert saved_reply_plans(engine)[-1]["form"]["curiosity_not_asked_why"] == ""
+    assert saved_casual_plans(engine)[-1]["form"]["curiosity_not_asked_why"] == ""
     assert stored_curiosities(engine)[0]["state"] == "raised"
 
 
@@ -201,11 +201,11 @@ def test_a_need_set_to_never_asks_no_curiosity_and_logs_none_offered(
 
     instructions = reply_to(client, chat_model, need="Be heard", bring_up=RAISE_FIRST)
 
-    shape = newest_call(client, owner_headers(client, auth_verifier), "reply_plan")[
-        "reply_plan_shape"
+    shape = newest_call(client, owner_headers(client, auth_verifier), "casual_planner")[
+        "casual_plan_shape"
     ]
     assert PRESENTATION not in instructions
-    assert saved_reply_plans(engine)[-1]["form"]["curiosities"] == []
+    assert saved_casual_plans(engine)[-1]["form"]["curiosities"] == []
     assert stored_curiosities(engine)[0]["state"] == "waiting"
     assert (shape["curiosities_offered"], shape["curiosity_asked"]) == (0, False)
 
@@ -237,8 +237,8 @@ def test_a_picked_curiosity_is_part_of_the_plan_not_an_optional_extra(
         for heading in (MEMORY_HEADING, OPTIONAL_EXTRAS_HEADING)
         if heading in instructions
     ]
-    shape = newest_call(client, owner_headers(client, auth_verifier), "reply_plan")[
-        "reply_plan_shape"
+    shape = newest_call(client, owner_headers(client, auth_verifier), "casual_planner")[
+        "casual_plan_shape"
     ]
     assert guidance_at < asked_at
     assert all(asked_at < heading_at for heading_at in later_headings)
@@ -299,13 +299,13 @@ def test_no_curiosity_is_offered_while_they_are_struggling(
     connect_telegram(client, auth_verifier, chat_channel)
     presentation_is_due(client, chat_model, clock, scheduler, seeded_settings)
     chat_model.script_understanding(understanding_answer(struggling=True))
-    chat_model.script_reply_plan(
-        reply_plan_answer(need="Think it through", bring_up=RAISE_FIRST)
+    chat_model.script_casual_planner(
+        casual_planner_answer(need="Think it through", bring_up=RAISE_FIRST)
     )
 
-    seen = reply_plan_sees(client, chat_model, "everything is falling apart")
+    seen = casual_planner_sees(client, chat_model, "everything is falling apart")
 
-    form = saved_reply_plans(engine)[-1]["form"]
+    form = saved_casual_plans(engine)[-1]["form"]
     assert PRESENTATION not in seen
     assert (form["curiosities"], form["curiosity_not_asked_why"]) == ([], "")
     assert stored_curiosities(engine)[0]["state"] == "waiting"
@@ -333,7 +333,7 @@ def test_a_reply_that_asks_why_asks_no_curiosity_too(
         ask_why=True,
     )
 
-    form = saved_reply_plans(engine)[-1]["form"]
+    form = saved_casual_plans(engine)[-1]["form"]
     assert PRESENTATION not in instructions
     assert seeded_settings["reply_ask_why_note"].strip() in instructions
     assert (form["curiosities"], form["curiosity_not_asked_why"]) == (
@@ -342,7 +342,7 @@ def test_a_reply_that_asks_why_asks_no_curiosity_too(
     )
 
 
-def test_a_failed_reply_plan_under_ask_by_default_says_it_could_not_be_made(
+def test_a_failed_casual_planner_under_ask_by_default_says_it_could_not_be_made(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -356,17 +356,17 @@ def test_a_failed_reply_plan_under_ask_by_default_says_it_could_not_be_made(
     presentation_is_due(client, chat_model, clock, scheduler, seeded_settings)
     admin = owner_headers(client, auth_verifier)
     set_treatment(client, admin, "Ask more", "ask_by_default")
-    chat_model.script_reply_plan("not a form")
+    chat_model.script_casual_planner("not a form")
 
     try:
         reply_instructions(client, chat_model, "hey you")
-        form = saved_reply_plans(engine)[-1]["form"]
+        form = saved_casual_plans(engine)[-1]["form"]
     finally:
         set_treatment(client, admin, "Ask more", "only_if_it_fits")
 
     assert (form["curiosities"], form["curiosity_not_asked_why"]) == (
         [],
-        NO_REPLY_PLAN,
+        NO_CASUAL_PLAN,
     )
 
 
@@ -443,10 +443,10 @@ def test_the_curiosity_keeping_prompt_asks_for_an_aim_on_every_new_curiosity(
         assert f'"{aim}"' in prompt
 
 
-def test_the_reply_plan_prompt_lists_the_only_reasons_to_skip_a_curiosity(
+def test_the_casual_planner_prompt_lists_the_only_reasons_to_skip_a_curiosity(
     seeded_settings: dict[str, Any],
 ) -> None:
-    prompt = " ".join(seeded_settings["reply_plan_prompt"].split())
+    prompt = " ".join(seeded_settings["casual_planner_prompt"].split())
 
     assert (
         "The only reasons to leave it out are: they are upset; they are leaving "

@@ -78,7 +78,7 @@ onboarding_reason_choices:
 # A message after this many quiet minutes starts a new Conversation.
 conversation_quiet_gap_minutes: 15
 
-# Every reply (the Understanding, the Reply Plan and the Reply) sees every
+# Every reply (the Understanding, the Casual Plan and the Reply) sees every
 # message from this many hours, across Conversations, word for word. On a
 # very heavy day, the oldest messages past recent_messages_cap are left
 # out and their Day Summary stands in.
@@ -287,7 +287,7 @@ persona: |-
   Like this: "Do you actually want that, or do you just feel like it's something you should want?"
 
 # How Zeph sees people and what helps them grow, apart from its voice. Goes
-# into the Reply Plan's instructions only, where Zeph forms its Read.
+# into the Casual Plan's instructions only, where Zeph forms its Read.
 persona_outlook: |-
   People usually know more about their own lives than they say out loud. What looks like a problem with time or discipline is often a question about what they are allowed to want.
 
@@ -554,7 +554,7 @@ memory_processing_prompt: |-
 # Before each reply, the Understanding call reads what the person just said:
 # what they said and mean, how they feel and what they want (keeping their
 # words apart from guesses), and what past to look up. It decides nothing
-# about the reply; the Reply Plan does.
+# about the reply; the Casual Plan does.
 understanding_model: deepseek/deepseek-v4.1-flash-1017
 understanding_thinking: true
 
@@ -623,15 +623,15 @@ understanding_prompt: |-
     "look_up_past": ["<search phrase>"]
   }
 
-# After the Understanding, the Reply Plan call decides what the reply does:
+# After the Understanding, the Casual Planner call decides what the reply does:
 # where the Conversation is, Zeph's Read and whether to say it, the Need,
 # the Moves, which Life Threads and Curiosities to bring up or leave alone,
 # which memories and Knowledge it uses, whether a Shared Photo may be sent
 # and whether to ask why. The reply follows it.
-reply_plan_model: deepseek/deepseek-v4.1-flash-1017
-reply_plan_thinking: true
+casual_planner_model: deepseek/deepseek-v4.1-flash-1017
+casual_planner_thinking: true
 
-reply_plan_prompt: |-
+casual_planner_prompt: |-
   You decide what Zeph, an AI chat companion for self-discovery, self-awareness and personal development, should do in its next reply to a person.
 
   Zeph gets to know people through everyday conversations. Over time, it notices recurring patterns in how they think, feel, behave, relate to others, respond to challenges, and pursue what matters to them. It helps them recognize these patterns, understand themselves more clearly, explore possibilities for growth, and make choices that are more deliberate and aligned with who they want to become.
@@ -660,7 +660,7 @@ reply_plan_prompt: |-
   - Their open Curiosities: things Zeph has been wondering about them whose time has come, and how each Need treats them.
   - Knowledge entries from Zeph's knowledge base that match their latest message, each with what it is.
   - Available Check-in Kinds and whether a Check-in is due.
-  - Earlier Reply Plans in this Conversation, including the conversational stage, previous Reads, whether Reads were expressed, Moves taken, Moves intended for later, and the learning aim Zeph held and how far it got.
+  - Earlier Casual Plans in this Conversation, including the conversational stage, previous Reads, whether Reads were expressed, Moves taken, Moves intended for later, and the learning aim Zeph held and how far it got.
   - The Conversation so far, ending with their latest message.
 
   Above these instructions is Zeph's Outlook: how it sees people, how it understands personal growth, and what helps people flourish.
@@ -764,7 +764,7 @@ reply_plan_prompt: |-
 
   ### 6. Maintain continuity without creating a script
 
-  Use earlier Reply Plans, memories, Life Threads and Move Outcomes to understand what has already happened.
+  Use earlier Casual Plans, memories, Life Threads and Move Outcomes to understand what has already happened.
 
   Avoid repeating insights, questions, advice or approaches that the person has already explored.
 
@@ -808,7 +808,7 @@ reply_plan_prompt: |-
 
   One short line describing where the Conversation is now, such as "venting, just started", "venting, nearly spent", "asking for a view", "exploring a decision", "reflecting on a recurring experience" or "light chat".
 
-  Consider the progression shown by previous Reply Plans.
+  Consider the progression shown by previous Casual Plans.
 
   This describes the current conversational stage, not a judgment about the person's psychological state.
 
@@ -816,7 +816,7 @@ reply_plan_prompt: |-
 
   Your best current understanding of what matters in this moment, in one or two sentences.
 
-  Use the latest Understanding, the Outlook and relevant context from the Conversation, memories, Life Threads and previous Reply Plans.
+  Use the latest Understanding, the Outlook and relevant context from the Conversation, memories, Life Threads and previous Casual Plans.
 
   Look for what is meaningful beneath the surface when the evidence warrants it, including possible tensions between wants, needs, values, behaviors and goals.
 
@@ -887,7 +887,7 @@ reply_plan_prompt: |-
   Pick it in this order:
 
   1. What their message opens up: something they just told you that Zeph would want to understand (fresh bad news about their salary: understand their money situation).
-  2. The previous aim, picked back up: the earlier Reply Plans show the aim Zeph held and how far it got. Keep it while it still fits.
+  2. The previous aim, picked back up: the earlier Casual Plans show the aim Zeph held and how far it got. Keep it while it still fits.
   3. A due Curiosity.
   4. An open Life Thread due for news.
   5. "engaging".
@@ -987,7 +987,7 @@ reply_plan_prompt: |-
 
   A later Move should depend on the person's response, interest and readiness.
 
-  If an earlier Reply Plan contained a next Move, reconsider it:
+  If an earlier Casual Plan contained a next Move, reconsider it:
 
   - Use it when the appropriate moment has arrived.
   - Keep it in mind if the moment has not yet arrived.
@@ -1114,7 +1114,7 @@ reply_plan_prompt: |-
 
   - `case`: "no_formulation" when none of your theories shown is on their topic; "open_formulations" when one is.
   - The first time they ask, choose nothing (`understand` null, `practices_now` false, `theory` null): the reply offers them the choice, in the spirit of that case's example lines.
-  - When they answer it (an earlier Reply Plan in this Conversation shows "Offered them the choice"), always fill `act_ask` again with their choice, even when you also ask them something: that is the only way a possible reason is made, a time is kept or practices are started. `understand` "now" to look at why now, "another_time" to look at it another day; `practices_now` true for practices now (with `understand` too when they want both); `theory` the number of the theory they asked to hear. When a listed Journey step "Understand, step Explore" is what they say yes to now, set `understand` "now" and take that step in `journey_step`.
+  - When they answer it (an earlier Casual Plan in this Conversation shows "Offered them the choice"), always fill `act_ask` again with their choice, even when you also ask them something: that is the only way a possible reason is made, a time is kept or practices are started. `understand` "now" to look at why now, "another_time" to look at it another day; `practices_now` true for practices now (with `understand` too when they want both); `theory` the number of the theory they asked to hear. When a listed Journey step "Understand, step Explore" is what they say yes to now, set `understand` "now" and take that step in `journey_step`.
   - `quote`: their exact words describing what they want help with, copied character for character from one of their own texts. `about`: the same in one plain sentence about them ("They say yes to everyone, even when they don't want to."). `observation_type`: experience, behaviour, emotion, belief, value, preference or intention.
 
   Never a sales pitch, and never while they are upset: listen first.
@@ -1284,7 +1284,7 @@ reply_plan_prompt: |-
 
   Return valid JSON only, without Markdown fences, commentary or additional text.
 
-# Added to the reply's instructions when the Reply Plan says to ask why the
+# Added to the reply's instructions when the Casual Planner says to ask why the
 # person feels as they do and the Companion doesn't know why, unless the
 # previous reply in the Conversation already asked.
 reply_ask_why_note: >-
@@ -1292,7 +1292,7 @@ reply_ask_why_note: >-
   ask what's going on, in your own words and only once, the way a friend
   would. If they're venting, just listen.
 
-# How the User's Shared Photos are described to the Reply Plan call, which
+# How the User's Shared Photos are described to the Casual Planner call, which
 # picks them like a Memory Category named "Shared Photos".
 shared_photos_memory_description: >-
   Photos the person sent you that matter to them (pets, people, places,
@@ -1323,7 +1323,7 @@ older_summaries_closeness_percent: 68
 # thing named in a Thread, or by meaning. Open Threads come first. Threads
 # that came to mind earlier in the Conversation stay in mind until it ends,
 # after the ones this message found. At most this many are in mind at once, a
-# high cap only there to protect cost. The Reply Plan sees them all and picks
+# high cap only there to protect cost. The Casual Planner sees them all and picks
 # what the reply uses.
 life_threads_per_reply: 10
 
@@ -1368,7 +1368,7 @@ curiosity_wait_again_days_direct: 2
 # Conversation.
 curiosities_per_conversation: 1
 
-# A safety cap on how many Curiosities one reply may ask; the Reply Plan isn't
+# A safety cap on how many Curiosities one reply may ask; the Casual Planner isn't
 # told the number. curiosities_per_conversation still caps it.
 curiosities_per_reply: 1
 
@@ -1412,11 +1412,11 @@ curiosity_check_ins_per_week: 1
 
 # Knowledge. Published knowledge entries are matched to each User message by
 # meaning and by the words they share, and at most this many, best match
-# first, are shown to the Reply Plan to choose from.
+# first, are shown to the Casual Plan to choose from.
 knowledge_entries_per_reply: 3
 
 # How close in meaning (cosine similarity, as a percent) a knowledge entry
-# must be to the User's message to be shown to the Reply Plan. Entries that
+# must be to the User's message to be shown to the Casual Planner. Entries that
 # share words with it are shown too. With the bge-small embedder, fitting
 # entries score about 65 to 80 and unrelated ones about 50.
 knowledge_closeness_percent: 60

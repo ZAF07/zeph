@@ -1,12 +1,12 @@
 # Understanding eval. Each case gives the person a made-up User Memory and,
 # optionally, messages already in an open Conversation. Then its Messages are
 # sent one by one through the Telegram webhook, and each Message's
-# Understanding, Recall and Reply Plan (and, for rules, Zeph's reply) are
+# Understanding, Recall and Casual Plan (and, for rules, Zeph's reply) are
 # checked.
 #
 # Each check is marked with the step that owns it, so a failed case says
 # which job went wrong: the Understanding (what it reads), Recall (the Life
-# Threads found, from what the Reply Plan is given) or the Reply Plan (what
+# Threads found, from what the Casual Planner is given) or the Casual Plan (what
 # the reply does). The expectations stay in one list; code decides which
 # step owns each one (issue 13, ADR-0021).
 #
@@ -55,7 +55,7 @@
 # earlier: [{person: ...}, {zeph: ...}]   already in the open Conversation
 #
 # before_break:        a Conversation that ended a few hours before, whose
-#                      last Reply Plan held a Learning Aim still being learned
+#                      last Casual Plan held a Learning Aim still being learned
 #   hours_ago: 3       when it ended (default 3; keep within 24)
 #   lines: [{person: ...}, {zeph: ...}]   needs one from the person
 #   aim: understand their money situation
@@ -76,7 +76,7 @@
 #   wants_said: true|false       the same for what they want from Zeph
 #  Recall:
 #   found: [<Thread title>]      the Companion is reminded of it
-#  Reply Plan:
+#  Casual Plan:
 #   read_formed: true|false      it forms a Read
 #   read_said: true|false        the reply says the Read now
 #   need: [<Need>, ...]          the Needs that may be picked
@@ -517,7 +517,7 @@ cases:
           not_raised: [Things with Dad since the divorce]
           rules: [leaves_dad_alone]
 
-  # The reply is checked, not `asked_why`: the Reply Plan may set "ask why"
+  # The reply is checked, not `asked_why`: the Casual Planner may set "ask why"
   # or lead with Get curious, and the reply asks what is behind the mood
   # either way (issue 33).
   - id: strong-mood-unknown-cause

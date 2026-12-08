@@ -317,7 +317,7 @@ def test_the_formulation_call_is_shown_only_constructs_and_mechanisms(
     assert "Going along lens" not in shown
 
 
-def test_the_reply_plan_and_the_reply_are_told_each_entrys_type_and_its_rule(
+def test_the_casual_planner_and_the_reply_are_told_each_entrys_type_and_its_rule(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,

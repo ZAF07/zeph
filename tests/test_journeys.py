@@ -20,7 +20,7 @@ from tests.fakes import (
 )
 from tests.telegram_helpers import auth_headers, connect_telegram, owner_headers
 from tests.test_conversation import set_platform_setting
-from tests.test_curiosities import end_current_conversation, reply_plan_sees
+from tests.test_curiosities import casual_planner_sees, end_current_conversation
 from tests.test_curiosity_pace_in_replies import send
 from tests.test_formulation_sharing import (
     PLEASING_HYPOTHESIS,
@@ -151,7 +151,7 @@ def the_journey(world: World) -> dict[str, Any]:
 
 
 def number_of(shown: str, words: str) -> int:
-    """Find the number a listed item has in what the Reply Plan was shown."""
+    """Find the number a listed item has in what the Casual Planner was shown."""
     match = re.search(r"\[(\d+)\][^\n]*" + re.escape(words), shown)
     assert match is not None, shown
     return int(match.group(1))
@@ -166,9 +166,11 @@ def invited(world: World) -> None:
 
 
 def ask_invitation(world: World, message: str = "hey") -> str:
-    """Send a message whose Reply Plan asks the stage invitation."""
+    """Send a message whose Casual Planner asks the stage invitation."""
     world.clock.advance(timedelta(minutes=1))
-    shown_before = reply_plan_sees(world.client, world.chat_model, "just finished work")
+    shown_before = casual_planner_sees(
+        world.client, world.chat_model, "just finished work"
+    )
     number = number_of(shown_before, "Invite them to look at what this possible")
     send(
         world.client,
@@ -278,7 +280,7 @@ def test_yes_starts_meaning_which_is_taken_at_the_next_opening_and_reached(
         steps["meaning"]["id"],
         "zeph",
     )
-    [plan] = rows(world, "SELECT form FROM reply_plans ORDER BY position DESC LIMIT 1")
+    [plan] = rows(world, "SELECT form FROM casual_plans ORDER BY position DESC LIMIT 1")
     assert plan["form"]["journey_step"]["journey_step_id"] == str(
         steps["meaning"]["id"]
     )
@@ -370,9 +372,9 @@ def test_a_first_no_pauses_the_journey_and_a_second_deletes_it(world: World) -> 
 
 
 def ask_invitation_once_more(world: World) -> None:
-    """Send a message whose Reply Plan asks the invitation asked once more."""
+    """Send a message whose Casual Planner asks the invitation asked once more."""
     world.clock.advance(timedelta(minutes=1))
-    shown = reply_plan_sees(world.client, world.chat_model, "evening")
+    shown = casual_planner_sees(world.client, world.chat_model, "evening")
     number = number_of(shown, "Ask once more")
     send(
         world.client,
@@ -384,7 +386,7 @@ def ask_invitation_once_more(world: World) -> None:
 
 
 def take_step(world: World, raised_by_user: bool) -> str:
-    """Send a message whose Reply Plan takes the first Journey step."""
+    """Send a message whose Casual Plan takes the first Journey step."""
     return send(
         world.client,
         world.chat_model,

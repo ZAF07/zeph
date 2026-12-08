@@ -16,9 +16,9 @@ from tests.fakes import (
 )
 from tests.telegram_helpers import connect_telegram
 from tests.test_curiosities import (
+    casual_planner_sees,
     end_conversation,
     new_curiosity,
-    reply_plan_sees,
     stored_curiosities,
 )
 from tests.test_curiosity_pace_in_replies import send
@@ -301,7 +301,7 @@ def test_a_life_map_aim_without_an_area_is_not_kept(
     )
 
 
-def test_the_reply_plan_sees_each_due_curiositys_purpose_and_target(
+def test_the_casual_planner_sees_each_due_curiositys_purpose_and_target(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -325,7 +325,7 @@ def test_the_reply_plan_sees_each_due_curiositys_purpose_and_target(
     )
     clock.advance(timedelta(days=1))
 
-    shown = reply_plan_sees(client, chat_model, "hey")
+    shown = casual_planner_sees(client, chat_model, "hey")
 
     assert "Purpose: Life Map (work: Work and career)." in shown
     assert "Purpose: Journey (a possible reason not told yet)." in shown

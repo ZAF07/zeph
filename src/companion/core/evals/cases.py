@@ -419,7 +419,7 @@ class EarlierLine:
 
 @dataclass(frozen=True)
 class UnderstandingExpectations:
-    """What one Message's Understanding, Recall and Reply Plan should do.
+    """What one Message's Understanding, Recall and Casual Planner should do.
 
     Each field left empty, or None, isn't checked. Code decides which step
     owns each one (see `check_steps`).
@@ -431,8 +431,8 @@ class UnderstandingExpectations:
         feelings_said: Whether the Understanding must keep feelings they said
             in their own words; False means it keeps none as said.
         wants_said: The same for what they want from Zeph.
-        read_formed: Whether the Reply Plan must form a Read.
-        read_said: Whether the Reply Plan must have the reply say its Read.
+        read_formed: Whether the Casual Planner must form a Read.
+        read_said: Whether the Casual Planner must have the reply say its Read.
         need: The Needs that may be picked.
         found: Life Threads, by title, the Companion must be reminded of.
         raised: Life Threads, by title, it must bring up.
@@ -498,7 +498,7 @@ class UnderstandingMessage:
 
     Attributes:
         text: What it says.
-        expect: What its Understanding, Recall and Reply Plan should do.
+        expect: What its Understanding, Recall and Casual Planner should do.
     """
 
     text: str
@@ -528,7 +528,7 @@ class EvalConversationBeforeBreak:
     Attributes:
         hours_ago: How many hours before the case's time it ended.
         lines: Its messages, oldest first.
-        aim: The Learning Aim its last Reply Plan held, still being learned.
+        aim: The Learning Aim its last Casual Plan held, still being learned.
         learned_so_far: What Zeph had learned toward it.
         still_missing: What Zeph still wanted to learn.
     """
@@ -556,7 +556,7 @@ class UnderstandingCase:
         web_search: Whether Web Search works for the person.
         web_results: What every web search finds; none when empty.
         before_break: A Conversation that ended a few hours before, whose
-            aim the first Reply Plan may pick back up; None for none.
+            aim the first Casual Planner may pick back up; None for none.
     """
 
     id: str

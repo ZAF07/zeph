@@ -39,6 +39,7 @@ from companion.adapters.postgres.journeys import (
 )
 from companion.adapters.postgres.knowledge_base import PostgresKnowledgeBaseRepository
 from companion.adapters.postgres.tables import (
+    casual_plans,
     change_plans,
     check_in_kinds,
     check_ins,
@@ -74,7 +75,6 @@ from companion.adapters.postgres.tables import (
     personal_stickers,
     platform_settings,
     reflections,
-    reply_plans,
     safeguard_events,
     shared_photos,
     stickers,
@@ -92,6 +92,9 @@ from companion.core.models import (
     ActAskUnderstand,
     AssessedObservation,
     BringUpWay,
+    CasualPlan,
+    CasualPlanForm,
+    CasualPlanShape,
     ChannelPhoto,
     ChannelSticker,
     ChatLine,
@@ -193,9 +196,6 @@ from companion.core.models import (
     PlatformSettings,
     RepliedToSender,
     RepliedToText,
-    ReplyPlan,
-    ReplyPlanForm,
-    ReplyPlanShape,
     RiskType,
     SafeguardEvent,
     SafeguardEventOverview,
@@ -2546,8 +2546,8 @@ def _to_understanding_form(stored: dict[str, Any]) -> UnderstandingForm:
     )
 
 
-class PostgresReplyPlanRepository:
-    """Stores Reply Plans in Postgres, each with its Message."""
+class PostgresCasualPlanRepository:
+    """Stores Casual Plans in Postgres, each with its Message."""
 
     def __init__(self, database: Database) -> None:
         """Set up the repository.
@@ -2557,37 +2557,37 @@ class PostgresReplyPlanRepository:
         """
         self._database = database
 
-    def add(self, reply_plan: ReplyPlan) -> None:
-        """Save a Reply Plan.
+    def add(self, casual_plan: CasualPlan) -> None:
+        """Save a Casual Plan.
 
         Args:
-            reply_plan: The Reply Plan to save.
+            casual_plan: The Casual Plan to save.
         """
         with self._database.begin() as connection:
             connection.execute(
-                insert(reply_plans).values(
-                    id=reply_plan.id,
-                    user_id=reply_plan.user_id,
-                    conversation_id=reply_plan.conversation_id,
-                    message_id=reply_plan.message_id,
-                    form=_reply_plan_form_values(reply_plan.form),
-                    need=reply_plan.need,
-                    lead_move=reply_plan.lead_move,
-                    support_move=reply_plan.support_move,
-                    next_move=reply_plan.next_move,
-                    next_move_why=reply_plan.next_move_why,
-                    is_fallback=reply_plan.is_fallback,
-                    asked_why=reply_plan.asked_why,
-                    made_at=reply_plan.made_at,
+                insert(casual_plans).values(
+                    id=casual_plan.id,
+                    user_id=casual_plan.user_id,
+                    conversation_id=casual_plan.conversation_id,
+                    message_id=casual_plan.message_id,
+                    form=_casual_plan_form_values(casual_plan.form),
+                    need=casual_plan.need,
+                    lead_move=casual_plan.lead_move,
+                    support_move=casual_plan.support_move,
+                    next_move=casual_plan.next_move,
+                    next_move_why=casual_plan.next_move_why,
+                    is_fallback=casual_plan.is_fallback,
+                    asked_why=casual_plan.asked_why,
+                    made_at=casual_plan.made_at,
                 )
             )
 
     def count_since(self, user_id: UUID, since: datetime) -> int:
-        """Count the Reply Plans made for a User after a time, in any Conversation.
+        """Count the Casual Plans made for a User after a time, in any Conversation.
 
         Args:
             user_id: The User's ID.
-            since: The time; Reply Plans made at it or before are left out.
+            since: The time; Casual Plans made at it or before are left out.
 
         Returns:
             How many there are.
@@ -2595,62 +2595,62 @@ class PostgresReplyPlanRepository:
         with self._database.connect() as connection:
             count = connection.execute(
                 select(func.count())
-                .select_from(reply_plans)
+                .select_from(casual_plans)
                 .where(
-                    reply_plans.c.user_id == user_id,
-                    reply_plans.c.made_at > since,
+                    casual_plans.c.user_id == user_id,
+                    casual_plans.c.made_at > since,
                 )
             ).scalar_one()
         return int(count)
 
-    def list_for_conversation(self, conversation_id: UUID) -> list[ReplyPlan]:
-        """List a Conversation's Reply Plans, oldest first.
+    def list_for_conversation(self, conversation_id: UUID) -> list[CasualPlan]:
+        """List a Conversation's Casual Plans, oldest first.
 
         Args:
             conversation_id: The Conversation's ID.
 
         Returns:
-            The Reply Plans.
+            The Casual Plans.
         """
         with self._database.connect() as connection:
             rows = connection.execute(
-                select(reply_plans)
-                .where(reply_plans.c.conversation_id == conversation_id)
-                .order_by(reply_plans.c.position)
+                select(casual_plans)
+                .where(casual_plans.c.conversation_id == conversation_id)
+                .order_by(casual_plans.c.position)
             ).all()
-        return [_to_reply_plan(row) for row in rows]
+        return [_to_casual_plan(row) for row in rows]
 
-    def get(self, reply_plan_id: UUID) -> ReplyPlan | None:
-        """Read one Reply Plan.
+    def get(self, casual_plan_id: UUID) -> CasualPlan | None:
+        """Read one Casual Plan.
 
         Args:
-            reply_plan_id: The Reply Plan's ID.
+            casual_plan_id: The Casual Plan's ID.
 
         Returns:
-            The Reply Plan; None if there is none with that ID.
+            The Casual Plan; None if there is none with that ID.
         """
         with self._database.connect() as connection:
             row = connection.execute(
-                select(reply_plans).where(reply_plans.c.id == reply_plan_id)
+                select(casual_plans).where(casual_plans.c.id == casual_plan_id)
             ).one_or_none()
-        return _to_reply_plan(row) if row is not None else None
+        return _to_casual_plan(row) if row is not None else None
 
 
-def _to_reply_plan(row: Row[Any]) -> ReplyPlan:
-    """Turn a Reply Plan row into a ReplyPlan.
+def _to_casual_plan(row: Row[Any]) -> CasualPlan:
+    """Turn a Casual Plan row into a CasualPlan.
 
     Args:
         row: The database row.
 
     Returns:
-        The Reply Plan.
+        The Casual Plan.
     """
-    return ReplyPlan(
+    return CasualPlan(
         id=row.id,
         user_id=row.user_id,
         conversation_id=row.conversation_id,
         message_id=row.message_id,
-        form=_to_reply_plan_form(row.form),
+        form=_to_casual_plan_form(row.form),
         need=row.need,
         asked_why=row.asked_why,
         made_at=row.made_at,
@@ -2662,8 +2662,8 @@ def _to_reply_plan(row: Row[Any]) -> ReplyPlan:
     )
 
 
-def _reply_plan_form_values(form: ReplyPlanForm) -> dict[str, Any]:
-    """Turn a Reply Plan form into JSON to save.
+def _casual_plan_form_values(form: CasualPlanForm) -> dict[str, Any]:
+    """Turn a Casual Plan form into JSON to save.
 
     Args:
         form: The form.
@@ -2731,10 +2731,10 @@ def _to_knowledge_lookup(stored: dict[str, Any] | None) -> KnowledgeLookup | Non
     return KnowledgeLookup(entries=entries)
 
 
-def _to_reply_plan_form(stored: dict[str, Any]) -> ReplyPlanForm:
-    """Turn a saved form back into a Reply Plan form.
+def _to_casual_plan_form(stored: dict[str, Any]) -> CasualPlanForm:
+    """Turn a saved form back into a Casual Plan form.
 
-    A form saved before Reply Plans formed a Read, weighed a Check-in,
+    A form saved before Casual Plans formed a Read, weighed a Check-in,
     said why no Curiosity was asked, held a Learning Aim, named the
     Formulations its Read drew on, took a Journey Step or read a direct
     ask for help, reads as having none.
@@ -2745,7 +2745,7 @@ def _to_reply_plan_form(stored: dict[str, Any]) -> ReplyPlanForm:
     Returns:
         The form.
     """
-    return ReplyPlanForm(
+    return CasualPlanForm(
         need=stored["need"],
         guidance=stored["guidance"],
         lead_move=stored["lead_move"],
@@ -5723,7 +5723,7 @@ class PostgresCheckInRepository:
                 curiosity_id=check_in.curiosity_id,
                 requested_by=check_in.requested_by,
                 woven_in=check_in.woven_in,
-                learning_aim_reply_plan_id=check_in.learning_aim_reply_plan_id,
+                learning_aim_casual_plan_id=check_in.learning_aim_casual_plan_id,
             )
         )
 
@@ -5762,7 +5762,7 @@ class PostgresCheckInRepository:
             curiosity_id=row.curiosity_id,
             requested_by=row.requested_by,
             woven_in=row.woven_in,
-            learning_aim_reply_plan_id=row.learning_aim_reply_plan_id,
+            learning_aim_casual_plan_id=row.learning_aim_casual_plan_id,
         )
 
     def delete_for_user(self, user_id: UUID) -> None:
@@ -6215,10 +6215,10 @@ def _to_understanding_shape(values: dict[str, Any]) -> UnderstandingShape:
     )
 
 
-def _to_reply_plan_shape(values: dict[str, Any]) -> ReplyPlanShape:
-    """Read a Reply Plan call's stored shape.
+def _to_casual_plan_shape(values: dict[str, Any]) -> CasualPlanShape:
+    """Read a Casual Planner call's stored shape.
 
-    A shape saved before Reply Plans formed a Read, or weighed a Check-in,
+    A shape saved before Casual Plans formed a Read, or weighed a Check-in,
     reads as forming none and being offered none; one saved before
     Curiosities or Learning Aims were recorded has none
     recorded.
@@ -6229,7 +6229,7 @@ def _to_reply_plan_shape(values: dict[str, Any]) -> ReplyPlanShape:
     Returns:
         The shape.
     """
-    return ReplyPlanShape(
+    return CasualPlanShape(
         need=values["need"],
         threads_reminded=values["threads_reminded"],
         threads_led_with=values["threads_led_with"],
@@ -6254,7 +6254,7 @@ def _to_reply_plan_shape(values: dict[str, Any]) -> ReplyPlanShape:
 
 
 def _to_learning_aim_shape(values: dict[str, Any]) -> LearningAimShape:
-    """Read the stored shape of a Reply Plan's Learning Aim.
+    """Read the stored shape of a Casual Plan's Learning Aim.
 
     Args:
         values: The stored JSON.
@@ -6318,8 +6318,10 @@ def to_model_call(row: Row[Any]) -> ModelCall:
         check_in_shape=(
             _to_check_in_shape(row.check_in_shape) if row.check_in_shape else None
         ),
-        reply_plan_shape=(
-            _to_reply_plan_shape(row.reply_plan_shape) if row.reply_plan_shape else None
+        casual_plan_shape=(
+            _to_casual_plan_shape(row.casual_plan_shape)
+            if row.casual_plan_shape
+            else None
         ),
         curiosity_keeping_shape=(
             CuriosityKeepingShape(**row.curiosity_keeping_shape)
@@ -6371,8 +6373,10 @@ class PostgresModelCallRepository:
                     check_in_shape=(
                         asdict(call.check_in_shape) if call.check_in_shape else None
                     ),
-                    reply_plan_shape=(
-                        asdict(call.reply_plan_shape) if call.reply_plan_shape else None
+                    casual_plan_shape=(
+                        asdict(call.casual_plan_shape)
+                        if call.casual_plan_shape
+                        else None
                     ),
                     curiosity_keeping_shape=(
                         asdict(call.curiosity_keeping_shape)
@@ -6408,18 +6412,18 @@ class PostgresModelCallRepository:
                 .values(understanding_shape=asdict(shape))
             )
 
-    def set_reply_plan_shape(self, trace_id: UUID, shape: ReplyPlanShape) -> None:
-        """Save the Reply Plan's shape on a trace's newest Reply Plan call.
+    def set_casual_plan_shape(self, trace_id: UUID, shape: CasualPlanShape) -> None:
+        """Save the Casual Plan's shape on a trace's newest Casual Planner call.
 
         Args:
             trace_id: The trace's ID.
-            shape: The Reply Plan's shape.
+            shape: The Casual Plan's shape.
         """
-        newest_reply_plan_call = (
+        newest_casual_planner_call = (
             select(model_calls.c.id)
             .where(
                 model_calls.c.trace_id == trace_id,
-                model_calls.c.step == ModelStep.REPLY_PLAN.value,
+                model_calls.c.step == ModelStep.CASUAL_PLANNER.value,
             )
             .order_by(model_calls.c.position.desc())
             .limit(1)
@@ -6428,8 +6432,8 @@ class PostgresModelCallRepository:
         with self._database.begin() as connection:
             connection.execute(
                 update(model_calls)
-                .where(model_calls.c.id == newest_reply_plan_call)
-                .values(reply_plan_shape=asdict(shape))
+                .where(model_calls.c.id == newest_casual_planner_call)
+                .values(casual_plan_shape=asdict(shape))
             )
 
     def set_check_in_shape(self, trace_id: UUID, shape: CheckInShape) -> None:
@@ -7532,7 +7536,7 @@ def _build_repositories(
         needs=PostgresNeedRepository(database),
         moves=PostgresMoveRepository(database),
         understandings=PostgresUnderstandingRepository(database),
-        reply_plans=PostgresReplyPlanRepository(database),
+        casual_plans=PostgresCasualPlanRepository(database),
         user_memory=PostgresUserMemoryRepository(database),
         life_threads=PostgresLifeThreadRepository(database),
         life_map=PostgresLifeMapRepository(database),

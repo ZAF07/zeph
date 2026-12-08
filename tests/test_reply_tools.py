@@ -47,6 +47,7 @@ from companion.core.platform_settings import (
 )
 from companion.core.ports import ChatTool, Repositories
 from companion.core.recent_messages import RecentMessages
+from companion.core.reply_brief import ReplyBrief
 from companion.core.reply_tools import Attachment, ReplyContext, ReplyOffer
 from companion.core.response_composition import EmptyReplyError, ResponseComposer
 from companion.core.sticker_adding import ADDING_TOOL, StickerAdding
@@ -232,9 +233,10 @@ def test_the_composer_offers_every_providers_tools_and_instructions_in_order(
     reply = composer.compose(
         RecentMessages(conversation_id, []),
         snapshot,
+        ReplyBrief(
+            knowledge="Breathing helps.", shared_photo_ids=tuple(shared_photo_ids)
+        ),
         memory="They like tea.",
-        knowledge="Breathing helps.",
-        shared_photo_ids=shared_photo_ids,
     )
 
     assert reply.texts == ["Hello there"]

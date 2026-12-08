@@ -9,7 +9,7 @@ from tests.fakes import (
     FakeClock,
     FakeScheduler,
     ScriptedChatModel,
-    reply_plan_answer,
+    casual_planner_answer,
 )
 from tests.telegram_helpers import (
     TELEGRAM_CHAT_ID,
@@ -49,7 +49,7 @@ def remember_some_things(
         ),
     )
     chat_model.calls.clear()
-    chat_model.reply_plan_calls.clear()
+    chat_model.casual_planner_calls.clear()
 
 
 def test_reply_gets_picked_and_always_include_memories_and_recent_summaries(
@@ -63,13 +63,15 @@ def test_reply_gets_picked_and_always_include_memories_and_recent_summaries(
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
     remember_some_things(client, chat_model, clock, scheduler, seeded_settings)
-    chat_model.script_reply_plan(reply_plan_answer(memory_categories=["Relationships"]))
+    chat_model.script_casual_planner(
+        casual_planner_answer(memory_categories=["Relationships"])
+    )
     chat_model.script("aw, Jo")
 
     send_to_webhook(client, telegram_text_update("my sister called"))
 
-    [reply_plan_call] = chat_model.reply_plan_calls
-    asked = reply_plan_call.history[0].text
+    [casual_planner_call] = chat_model.casual_planner_calls
+    asked = casual_planner_call.history[0].text
     assert "my sister called" in asked
     assert "- Relationships:" in asked
     assert "- Life details:" in asked
@@ -117,7 +119,7 @@ def test_only_the_newest_conversation_summaries_reach_the_reply(
         assert f"Summary number {number}." in reply_call.instructions
 
 
-def test_reply_still_gets_always_include_memories_when_the_reply_plan_fails(
+def test_reply_still_gets_always_include_memories_when_the_casual_planner_fails(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -128,7 +130,7 @@ def test_reply_still_gets_always_include_memories_when_the_reply_plan_fails(
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
     remember_some_things(client, chat_model, clock, scheduler, seeded_settings)
-    chat_model.script_reply_plan(TimeoutError("DeepSeek timed out"))
+    chat_model.script_casual_planner(TimeoutError("DeepSeek timed out"))
     chat_model.script("hey")
 
     send_to_webhook(client, telegram_text_update("my sister called"))
@@ -150,8 +152,8 @@ def test_a_new_user_with_nothing_remembered_is_offered_no_memory_categories(
 
     send_to_webhook(client, telegram_text_update("hello"))
 
-    [reply_plan_call] = chat_model.reply_plan_calls
+    [casual_planner_call] = chat_model.casual_planner_calls
     assert "Memory Categories with something saved:\nNone yet." in (
-        reply_plan_call.history[0].text
+        casual_planner_call.history[0].text
     )
     assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == ["hey"]

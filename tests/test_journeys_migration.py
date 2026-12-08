@@ -8,13 +8,13 @@ from tests.conftest import SEED_FILE
 from tests.test_curiosity_goals import store_prompts
 from tests.test_moves_migration import upgrade_to
 from tests.test_photo_viewing import stored_setting
-from tests.test_understanding_migrations import downgrade_to
+from tests.test_understanding_migrations import downgrade_to, key_after_rename
 
 SEED_PROMPTS_BEFORE_0144 = Path(__file__).parent / "seed_prompts_before_0144"
 SEED_PROMPTS_BEFORE_0145 = Path(__file__).parent / "seed_prompts_before_0145"
 
 
-def test_the_migration_reloads_the_reply_plan_prompt_where_unedited(
+def test_the_migration_reloads_the_casual_planner_prompt_where_unedited(
     engine: Engine, database_url: str, seeded_settings: dict[str, Any]
 ) -> None:
     downgrade_to(database_url, "0143")
@@ -32,23 +32,26 @@ def test_the_migration_reloads_the_reply_plan_prompt_where_unedited(
     seed_platform_settings(engine, SEED_FILE)
 
     assert (
-        stored_setting(engine, "reply_plan_prompt")
-        == (seeded_settings["reply_plan_prompt"])
+        stored_setting(engine, "casual_planner_prompt")
+        == (seeded_settings["casual_planner_prompt"])
     )
-    assert '"journey_step": null' in seeded_settings["reply_plan_prompt"]
+    assert '"journey_step": null' in seeded_settings["casual_planner_prompt"]
 
 
-def test_the_migration_keeps_a_reply_plan_prompt_an_admin_edited(
+def test_the_migration_keeps_a_casual_planner_prompt_an_admin_edited(
     engine: Engine, database_url: str
 ) -> None:
     downgrade_to(database_url, "0143")
     try:
-        store_prompts(engine, {"reply_plan_prompt": "Our own Reply Plan prompt."})
+        store_prompts(engine, {"reply_plan_prompt": "Our own Casual Planner prompt."})
     finally:
         migrate(database_url)
     seed_platform_settings(engine, SEED_FILE)
 
-    assert stored_setting(engine, "reply_plan_prompt") == "Our own Reply Plan prompt."
+    assert (
+        stored_setting(engine, "casual_planner_prompt")
+        == "Our own Casual Planner prompt."
+    )
 
 
 def test_the_new_journey_settings_load_with_their_starting_values(
@@ -152,7 +155,7 @@ def test_the_follow_up_settings_load_with_their_starting_values(
     assert "exact day and time" in seeded_settings["journey_follow_up_prompt"]
 
 
-def test_the_follow_up_migration_reloads_judging_and_reply_plan_prompts_if_unedited(
+def test_the_follow_up_migration_reloads_judging_and_casual_planner_prompts_if_unedited(
     engine: Engine, database_url: str, seeded_settings: dict[str, Any]
 ) -> None:
     downgrade_to(database_url, "0144")
@@ -169,8 +172,8 @@ def test_the_follow_up_migration_reloads_judging_and_reply_plan_prompts_if_unedi
     seed_platform_settings(engine, SEED_FILE)
 
     for key in ("journey_judging_prompt", "reply_plan_prompt"):
-        stored = stored_setting(engine, key)
-        assert stored == seeded_settings[key]
+        stored = stored_setting(engine, key_after_rename(key))
+        assert stored == seeded_settings[key_after_rename(key)]
         assert "make it Friday instead" in stored
 
 
@@ -183,7 +186,7 @@ def test_the_follow_up_migration_keeps_prompts_an_admin_edited(
             engine,
             {
                 "journey_judging_prompt": "Our own judging prompt.",
-                "reply_plan_prompt": "Our own Reply Plan prompt.",
+                "reply_plan_prompt": "Our own Casual Planner prompt.",
             },
         )
     finally:
@@ -193,4 +196,7 @@ def test_the_follow_up_migration_keeps_prompts_an_admin_edited(
     assert stored_setting(engine, "journey_judging_prompt") == (
         "Our own judging prompt."
     )
-    assert stored_setting(engine, "reply_plan_prompt") == "Our own Reply Plan prompt."
+    assert (
+        stored_setting(engine, "casual_planner_prompt")
+        == "Our own Casual Planner prompt."
+    )

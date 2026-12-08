@@ -15,10 +15,10 @@ from tests.fakes import (
 from tests.telegram_helpers import auth_headers, connect_telegram, owner_headers
 from tests.test_curiosities import (
     bring_up_curiosity,
+    casual_planner_sees,
     end_conversation,
     new_curiosity,
     reply_instructions,
-    reply_plan_sees,
     stored_curiosities,
 )
 from tests.test_curiosity_check_in import (
@@ -137,7 +137,7 @@ def test_an_answered_waiting_guess_is_closed_by_the_keeping_step(
     assert row["state"] == "closed"
 
 
-def test_a_due_guess_is_shown_to_the_reply_plan_as_a_guess_to_check_gently(
+def test_a_due_guess_is_shown_to_the_casual_planner_as_a_guess_to_check_gently(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -149,7 +149,7 @@ def test_a_due_guess_is_shown_to_the_reply_plan_as_a_guess_to_check_gently(
     connect_telegram(client, auth_verifier, chat_channel)
     mum_guess_is_waiting(client, chat_model, clock, scheduler, seeded_settings)
 
-    seen = reply_plan_sees(client, chat_model, "talked to mum last night")
+    seen = casual_planner_sees(client, chat_model, "talked to mum last night")
 
     assert (
         f"[1] {MUM} Why: {MUM_WHY} What Zeph wants to learn: {MUM_GOAL}. "

@@ -299,8 +299,8 @@ understandings = Table(
     Column("made_at", DateTime(timezone=True), nullable=False),
 )
 
-reply_plans = Table(
-    "reply_plans",
+casual_plans = Table(
+    "casual_plans",
     metadata,
     Column("id", Uuid, primary_key=True),
     Column("position", BigInteger, Identity(), nullable=False, unique=True),
@@ -1353,9 +1353,9 @@ check_ins = Table(
     Column("requested_by", Uuid, ForeignKey("users.id", ondelete="SET NULL")),
     Column("woven_in", Boolean, nullable=False, server_default="false"),
     Column(
-        "learning_aim_reply_plan_id",
+        "learning_aim_casual_plan_id",
         Uuid,
-        ForeignKey("reply_plans.id", ondelete="SET NULL"),
+        ForeignKey("casual_plans.id", ondelete="SET NULL"),
     ),
     Column(
         "replied_in_conversation_id",
@@ -1450,7 +1450,7 @@ model_calls = Table(
     Column("content", JSONB(none_as_null=True)),
     Column("understanding_shape", JSONB(none_as_null=True)),
     Column("check_in_shape", JSONB(none_as_null=True)),
-    Column("reply_plan_shape", JSONB(none_as_null=True)),
+    Column("casual_plan_shape", JSONB(none_as_null=True)),
     Column("curiosity_keeping_shape", JSONB(none_as_null=True)),
 )
 
@@ -1584,6 +1584,6 @@ eval_model_calls = Table(
     Column("content", JSONB(none_as_null=True)),
     Column("understanding_shape", JSONB(none_as_null=True)),
     Column("check_in_shape", JSONB(none_as_null=True)),
-    Column("reply_plan_shape", JSONB(none_as_null=True)),
+    Column("casual_plan_shape", JSONB(none_as_null=True)),
     Column("curiosity_keeping_shape", JSONB(none_as_null=True)),
 )
