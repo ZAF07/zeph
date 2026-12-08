@@ -30,3 +30,11 @@ What the User says outside a Journey that fills one of its gaps is caught and ke
 
 - 03
 - 04
+
+## Notes from issue 04 (8 Dec 2026)
+
+Evidence with context is built (archive/04-evidence-keeps-its-context.md). Reuse it; don't make a second shape:
+- `EvidenceContext` (the exchange and the note) and `ExchangeMessage` in `core/models.py`. A step outcome keeps it in `journey_steps.outcome_context` (JSON, a copy, so it outlives Message Retention).
+- `core/journey_evidence.py`: `evidence_context_for(messages, quote, note, size)` builds it from the Conversation (it finds the User's latest message holding the quote word for word, else gives None, so it doubles as the word-for-word check); `describe_evidence(label, quote, context)` writes it for a model, or marks it "no context"; `WITH_CONTEXT` is the shared heading phrase.
+- The size is the Platform Setting `journey_evidence_context_messages` (6). The model gives the one-line note itself, as Journey judging's `note` does.
+- Gap notes are a new place to keep it: store the quote with its `EvidenceContext`, and test that Message Retention leaves it and Delete My Data and Account Deletion remove it, as issue 04 did.

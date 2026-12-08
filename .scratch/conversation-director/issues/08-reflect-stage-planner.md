@@ -29,3 +29,11 @@ Reflect steps are planned by their own Planner, following the pattern issue 05 s
 ## Blocked by
 
 - 05
+
+## Notes from issue 04 (8 Dec 2026)
+
+Evidence with context is built (archive/04-evidence-keeps-its-context.md). Reuse it; don't make a second shape:
+- `EvidenceContext` (the exchange and the note) and `ExchangeMessage` in `core/models.py`. A step outcome keeps it in `journey_steps.outcome_context` (JSON, a copy, so it outlives Message Retention).
+- `core/journey_evidence.py`: `evidence_context_for(messages, quote, note, size)` builds it from the Conversation (it finds the User's latest message holding the quote word for word, else gives None, so it doubles as the word-for-word check); `describe_evidence(label, quote, context)` writes it for a model, or marks it "no context"; `WITH_CONTEXT` is the shared heading phrase.
+- The size is the Platform Setting `journey_evidence_context_messages` (6). The model gives the one-line note itself, as Journey judging's `note` does.
+- The earlier steps' outcomes already carry context: show them with `describe_evidence` (as `reflect_steps.describe_outcomes` does today), never as bare quotes.

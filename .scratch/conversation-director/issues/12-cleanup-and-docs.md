@@ -26,6 +26,7 @@ Finish the split, so each Planner holds only its own job, and bring the docs up 
 - [ ] The full test suite, ruff, ruff format and mypy pass; no dead references (grep evidence in Comments).
 - [ ] The docs are updated.
 - [ ] `/run`: a full pass on the worktree stack: casual chat with a Check-in → nudge → Understand through recognition → Reflect invitation. The Model Call Log shows the expected steps.
+- [ ] No model call is shown a bare Journey quote: every step outcome, Step Check evidence, Gap note, Recognition point and Change Plan goal or try goes through `describe_evidence` (grep evidence in Comments; issue 04, GRILL Q4a).
 
 ## Blocked by
 

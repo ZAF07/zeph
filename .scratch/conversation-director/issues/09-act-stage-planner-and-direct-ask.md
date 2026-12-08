@@ -23,6 +23,11 @@ Act steps and the Direct ask are planned by the Act Stage Planner.
   Other Tiers get Casual's usual reply, never an upsell.
 - **Remove Act steps, the "start Act" lines and the Direct ask lines from the Casual Planner.**
 - Add Eval cases (don't run them). Check whether understand-reflect-act issue 14 (Direct ask reliability) is now covered, and say so in Comments.
+- **Change Plan evidence keeps its context** (issue 04, GRILL Q4a). The goal (from Choose a change) and each try (from Try and follow up) are stored with their exchange and note, in the same shape as step outcomes (`EvidenceContext`), including every try: today only the last try gets context, since earlier ones just move the step to the next agreed time.
+  - Every call shown the goal or the tries (the Act Stage Planner, the Step Check, Follow-up writing) is shown quote + note + exchange, never the bare quote. Goals and tries kept before this show "no context".
+  - Home still shows only their words: nothing changes for the User.
+  - Needs a migration on `change_plans` (a context field for the goal, and context inside each try's JSON); check the newest migration number first.
+  - The Follow-up message shows the goal twice today: with context (Choose a change's outcome, under earlier steps) and bare ("Their goal, in their words"). Keep one.
 
 ## Acceptance criteria
 
@@ -31,7 +36,16 @@ Act steps and the Direct ask are planned by the Act Stage Planner.
 - [ ] A practice not in the Knowledge shown is refused (test).
 - [ ] The Casual Planner's call no longer shows Act steps or Direct ask lines (test).
 - [ ] `/run`: an Act Tier User asks for help; "practices now" leads to Pick a practice and a Change Plan.
+- [ ] Each try kept at Conversation end saves its exchange and note, also tries before the last (Seam 1); Delete My Data and Account Deletion remove them (tests).
+- [ ] The Act Stage Planner's and the Follow-up's calls show the goal and tries with their exchange and note; old ones show "no context" (test on what the scripted call received).
 
 ## Blocked by
 
 - 08
+
+## Notes from issue 04 (8 Dec 2026)
+
+Evidence with context is built (archive/04-evidence-keeps-its-context.md). Reuse it; don't make a second shape:
+- `EvidenceContext` (the exchange and the note) and `ExchangeMessage` in `core/models.py`. A step outcome keeps it in `journey_steps.outcome_context` (JSON, a copy, so it outlives Message Retention).
+- `core/journey_evidence.py`: `evidence_context_for(messages, quote, note, size)` builds it from the Conversation (it finds the User's latest message holding the quote word for word, else gives None, so it doubles as the word-for-word check); `describe_evidence(label, quote, context)` writes it for a model, or marks it "no context"; `WITH_CONTEXT` is the shared heading phrase.
+- The size is the Platform Setting `journey_evidence_context_messages` (6). The model gives the one-line note itself, as Journey judging's `note` does.
