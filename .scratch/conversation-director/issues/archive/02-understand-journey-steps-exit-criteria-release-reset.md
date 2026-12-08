@@ -1,6 +1,6 @@
 # 02 — Understand Journey steps, Exit criteria and the release reset
 
-Status: in-progress
+Status: completed
 Track: B
 Blocked by: —
 
@@ -21,13 +21,13 @@ The data and rules for the new Understand stage. No Planner uses it yet (issue 0
 
 ## Acceptance criteria
 
-- [ ] Seam 2: step order, the Understand stage's Tier, and the Journey made with a Formulation (tests).
-- [ ] A new Formulation at Conversation end has an Understand Journey at Explore with a plain name (Seam 1).
-- [ ] Every step has Exit criteria on the Admin prompts page; an Admin edit survives re-running the seed (test).
-- [ ] The reset migration maps statuses and wipes exactly what's listed, keeping everything else (migration test on seeded data).
-- [ ] The Direct ask "another time" still gets a Follow-up at the given time (existing test updated).
-- [ ] `/run` (after `make db-copy`): the migration on a copy of the main database gives each kept Formulation the right Journey step; the Exit criteria are visible and editable in Admin.
-- [ ] The owner is told the Exit criteria first versions are ready to edit (Comments).
+- [x] Seam 2: step order, the Understand stage's Tier, and the Journey made with a Formulation (tests).
+- [x] A new Formulation at Conversation end has an Understand Journey at Explore with a plain name (Seam 1).
+- [x] Every step has Exit criteria on the Admin prompts page; an Admin edit survives re-running the seed (test).
+- [x] The reset migration maps statuses and wipes exactly what's listed, keeping everything else (migration test on seeded data).
+- [x] The Direct ask "another time" still gets a Follow-up at the given time (existing test updated).
+- [x] `/run` (after `make db-copy`): the migration on a copy of the main database gives each kept Formulation the right Journey step; the Exit criteria are visible and editable in Admin.
+- [x] The owner is told the Exit criteria first versions are ready to edit (Comments).
 
 ## Blocked by
 
@@ -50,3 +50,21 @@ None - can start immediately.
 - **Shared files touched:** migration 0149, `platform_settings.yaml` (new Exit criteria after `journey_review_after_days`; `plain_name` in the two Formulation prompts; "Start understanding" → "Explore" in one line of `reply_plan_prompt`, which issue 01 is also reworking), `copy.yaml` (`home.journey.step.start_understanding` → `home.journey.step.explore`).
 
 **Owner to-do:** the first versions of the Exit criteria for every step are ready to edit on Admin → Prompts & models → Journey judging card (three "Exit criteria" groups). Recognise's spells out "understands", "recognises it in their own experiences" and "can connect it", and that a bare "yes, that's me" counts for none.
+
+**Running-app evidence (`/run`, 8 Dec 2026, worktree stack on ports 3020/8020):**
+
+- *Migration on a copy of main:* `make db-copy` copied the main stack's database (at 0135, one User, no Formulations) and the backend migrated it 0135 → 0149 with no error and no "Kept the stored" warning; all 14 `exit_criteria_*` rows were seeded. Since main had no Formulations, the copy was taken back to 0148, Formulations of each status (plus a Reflect Journey with step, a Reflection, a Change Plan and Share and Explore Curiosities) were added for its real User, and 0149 run again:
+  - Hypothesised → stays Hypothesised, `explore/share/validate/recognise` all pending, plain name "say yes to everyone".
+  - Exploring → Exploring, `explore:reached, share:reached, validate:pending, recognise:pending`.
+  - Supported and relevant (recognised) → Exploring, `recognised_at` cleared, Journey at Validate, plain name "work late to feel they've earned rest".
+  - Set aside → stays Set aside, no Journey.
+  - Reflect Journeys 1 → 0, Reflections 1 → 0, Change Plans 1 → 0, Share/Explore Curiosities 2 → 0; the other 27 Curiosities and the 4 Patterns kept.
+- *New Formulation at Conversation end:* the real `FormulationKeeper`, built as the app builds it, run in the backend container with the real model on a seeded Pattern ("Says yes to everyone", 3 Observations): one `formulations` call logged; a Hypothesised Formulation with an Understand Journey `explore/share/validate/recognise` all pending and plain name "saying yes before thinking". (A first run named it "saying yes before I think", so the two Formulation prompts now say never "I", "you" or "they".)
+- *Admin page:* signed in as Admin with Playwright on Admin → Prompts & models; the Journey judging card shows the three "Exit criteria" groups with all 14 steps (Understand: Explore, Share, Validate, Recognise; Reflect: 5; Act: 5); Recognise's text includes the bare "that's me" rule; edited it, saved, reloaded: the edit was kept (also in `platform_settings`), page errors none.
+- *Direct ask "another time":* the real `DirectAsk.record` made an Understand Journey with no Formulation, Explore in progress with what they asked help with in its goal and the other steps skipped. With its time moved to now (as Journey judging sets it), the real Follow-up job (chat channel swapped for a recording one, backend stopped so its scheduler didn't race) first held it because the copied User had Check-ins paused (existing rule: ask for a new time); with Check-ins unpaused it wrote and "sent" the Follow-up ("it's the time you picked … to look at the saying-yes-when-you-don't-want-to thing …") and recorded it as covering "Understand, step Explore".
+- *Checks:* `ruff check`, `ruff format --check`, `mypy src` pass; `pytest` 2913 passed after rebasing on `origin/main`; web `pnpm typecheck`, `lint`, `format:check` pass and `pnpm test` 930 passed.
+
+## Completion
+
+- Completed: 2026-12-08
+- Commit: <filled in after merge>
