@@ -100,4 +100,4 @@ Evidence with context is built (archive/04-evidence-keeps-its-context.md). Reuse
 ## Completion
 
 - Completed: 2026-12-08
-- Commit: <to be filled in after merge>
+- Commit: caf05935 (merged to main by fast-forward and pushed, 8 Dec 2026). Work commits: 058ddece "Gap Match: casual chat fills Journey gaps…", f05f22be "Gap Match: compare each sentence… (found in /run)", 5b1a000e "Code review fixes…", d2e6f60a "Delete My Data test seeds a Gap note; issue 06 decisions and running-app evidence", caf05935 "Issue 06 done: evidence, archive, CONTEXT Gap Match and Gap note, handover note on issue 08".
