@@ -58,4 +58,4 @@ Every piece of Journey evidence is kept with the Conversation around it, so late
 ## Completion
 
 - Completed: 2026-12-08
-- Commit: <to be filled in after merge>
+- Commit: aa7e44a3 (merged to main by fast-forward and pushed, 8 Dec 2026). Work commits: 630ddb31 "Journey evidence keeps its Conversation context (conversation-director issue 04)", bbef653b "Code review fixes: the exchange always keeps the question answered; shared evidence heading", d4f9794a "Rebase onto issues 01 and 03: renumber the evidence context migration to 0152", aa7e44a3 "Issue 04 done: evidence, archive, CONTEXT built note".
