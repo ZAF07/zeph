@@ -9,7 +9,12 @@ from companion.core.gap_match import FILLED_SINCE_LAST_MESSAGE
 from companion.core.journey_rules import new_journey
 from companion.core.models import JourneyStage
 from tests.fakes import director_answer, gap_match_answer
-from tests.telegram_helpers import auth_headers, owner_headers
+from tests.telegram_helpers import (
+    auth_headers,
+    owner_headers,
+    send_to_webhook,
+    telegram_text_update,
+)
 from tests.test_conversation import set_platform_setting
 from tests.test_curiosity_pace_in_replies import send
 from tests.test_formulation_sharing import (
@@ -167,9 +172,11 @@ def test_the_closeness_bar_decides_whether_the_call_is_made(world: World) -> Non
 def test_the_journey_the_reply_was_on_is_not_matched(world: World) -> None:
     understand_journey(world)
     world.chat_model.script_director(director_answer("understand", 1, "On it."))
+    world.chat_model.script("mm, tell me more")
 
-    send(world.client, world.chat_model, world.clock, FILLS_THE_GAP)
+    send_to_webhook(world.client, telegram_text_update(FILLS_THE_GAP))
 
+    assert world.chat_model.understand_stage_planner_calls
     assert world.chat_model.gap_match_calls == []
 
 
