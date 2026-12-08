@@ -11,13 +11,13 @@ from tests.test_formulations_migration import add_user_with_a_pattern
 from tests.test_photo_viewing import stored_setting
 from tests.test_understanding_migrations import downgrade_to
 
-SEED_PROMPTS_BEFORE_0150 = Path(__file__).parent / "seed_prompts_before_0150"
+SEED_PROMPTS_BEFORE_0152 = Path(__file__).parent / "seed_prompts_before_0152"
 RELOADED = ("journey_judging_prompt", "journey_follow_up_prompt")
 OLD_OUTCOME = "it's always at work, and with my mum"
 
 
 def add_reached_step(engine: Engine) -> None:
-    """Store a Reflect Journey whose Meaning step was reached, as at 0149."""
+    """Store a Reflect Journey whose Meaning step was reached, as at 0151."""
     user_id, _ = add_user_with_a_pattern(engine)
     journey_id = str(uuid4())
     with engine.begin() as connection:
@@ -43,7 +43,7 @@ def add_reached_step(engine: Engine) -> None:
 def test_an_outcome_kept_before_the_migration_has_no_context(
     engine: Engine, database_url: str
 ) -> None:
-    downgrade_to(database_url, "0149")
+    downgrade_to(database_url, "0151")
     try:
         add_reached_step(engine)
     finally:
@@ -59,12 +59,12 @@ def test_an_outcome_kept_before_the_migration_has_no_context(
 def test_the_migration_reloads_the_prompts_where_unedited(
     engine: Engine, database_url: str, seeded_settings: dict[str, Any]
 ) -> None:
-    downgrade_to(database_url, "0149")
+    downgrade_to(database_url, "0151")
     try:
         store_prompts(
             engine,
             {
-                key: (SEED_PROMPTS_BEFORE_0150 / f"{key}.txt").read_text()
+                key: (SEED_PROMPTS_BEFORE_0152 / f"{key}.txt").read_text()
                 for key in RELOADED
             },
         )
@@ -81,7 +81,7 @@ def test_the_migration_reloads_the_prompts_where_unedited(
 def test_the_migration_keeps_prompts_an_admin_edited(
     engine: Engine, database_url: str
 ) -> None:
-    downgrade_to(database_url, "0149")
+    downgrade_to(database_url, "0151")
     try:
         store_prompts(engine, {key: f"Our own {key}." for key in RELOADED})
     finally:

@@ -12,8 +12,8 @@ Reloads, where no Admin edited them, the Journey judging prompt (it now
 writes the note) and the Journey Follow-up prompt (it is now shown the note
 and the exchange).
 
-Revision ID: 0150
-Revises: 0149
+Revision ID: 0152
+Revises: 0151
 Create Date: 2026-12-08
 """
 
@@ -25,8 +25,8 @@ from sqlalchemy.dialects.postgresql import JSONB
 
 from companion.adapters.postgres.prompt_reload import reload_prompt_unless_edited
 
-revision: str = "0150"
-down_revision: str | None = "0149"
+revision: str = "0152"
+down_revision: str | None = "0151"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
