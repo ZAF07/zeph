@@ -1,6 +1,6 @@
 # Journey steps exit mid-Conversation, judged against Admin-written criteria
 
-Status: accepted (8 Dec 2026, `.scratch/conversation-director/GRILL.md`). Changes ADR-0043 ("judged at Conversation end") and ADR-0042 (Understand had no steps).
+Status: accepted (8 Dec 2026, `.scratch/conversation-director/GRILL.md`). Changes ADR-0043 ("judged at Conversation end") and ADR-0042 (Understand had no steps). Built 9 Dec 2026 (conversation-director issues 01 to 12, `.scratch/conversation-director/`).
 
 If a step could only be judged at Conversation end, Zeph would keep validating after the User had already got there, and the Journey would feel endless. Understand also had no steps, so recognition came down to a "yes, that's me" plus 3 Observations. We decided:
 
