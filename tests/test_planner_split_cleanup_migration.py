@@ -1,4 +1,5 @@
 import json
+import logging
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -149,30 +150,39 @@ def test_no_journey_learning_aim_or_journey_curiosity_is_left(
         migrate(database_url)
 
     forms = stored_forms(engine)
-    journey_aim = forms[journey_plan]["learning_aim"]
-    assert journey_aim["purpose"] == "natural_chat"
-    assert journey_aim["aim"] == JOURNEY_AIM["aim"]
+    assert forms[journey_plan]["learning_aim"] is None
     assert forms[life_map_plan]["learning_aim"]["purpose"] == "life_map"
     for form in forms.values():
         assert not {"journey_step", "formulations_said", "act_ask"} & set(form)
-        assert not {"formulation_id", "journey_step_id"} & set(form["learning_aim"])
+        assert not {"formulation_id", "journey_step_id"} & set(
+            form["learning_aim"] or {}
+        )
     with engine.connect() as connection:
         left = connection.execute(text("SELECT aim FROM curiosities ORDER BY aim"))
         assert [row.aim for row in left] == ["journey_invitation", "look_back"]
 
 
-def test_the_retired_invitation_lines_are_deleted(
-    engine: Engine, database_url: str, seeded_settings: dict[str, Any]
+def test_the_retired_invitation_lines_are_logged_then_deleted(
+    engine: Engine,
+    database_url: str,
+    seeded_settings: dict[str, Any],
+    caplog: pytest.LogCaptureFixture,
 ) -> None:
+    caplog.set_level(logging.WARNING)
     downgrade_to(database_url, "0159")
     try:
-        store_prompts(
-            engine,
-            {
-                "invitation_lines_start_reflect": "Want to look at it?",
-                "invitation_lines_start_act": "Want to try something?",
-            },
-        )
+        for key, lines in (
+            ("invitation_lines_start_reflect", ["Want to look at it?"]),
+            ("invitation_lines_start_act", ["Want to try something?"]),
+        ):
+            run(
+                engine,
+                "INSERT INTO platform_settings (key, value, updated_at) "
+                "VALUES (:key, CAST(:value AS jsonb), now()) "
+                "ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value",
+                key=key,
+                value=json.dumps(lines),
+            )
     finally:
         migrate(database_url)
 
@@ -182,6 +192,8 @@ def test_the_retired_invitation_lines_are_deleted(
         ).scalars()
         assert "invitation_lines_start_reflect" not in set(keys)
     assert "invitation_lines_start_act" not in seeded_settings
+    assert "Deleting the retired setting invitation_lines_start_act" in caplog.text
+    assert "Want to try something?" in caplog.text
 
 
 @pytest.mark.parametrize("key", RELOADED_PROMPTS)

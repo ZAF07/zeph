@@ -530,7 +530,8 @@ class JourneySteering:
         """Set up the steering.
 
         Args:
-            repositories: Where Journeys and Formulations are stored.
+            repositories: Where Journeys, their asks, Follow-ups and Formulations
+                are stored.
             clock: Tells the current time.
         """
         self._repositories = repositories

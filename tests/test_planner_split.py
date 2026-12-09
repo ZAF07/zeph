@@ -4,8 +4,7 @@ from typing import Any
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine
 
-from companion.core.journey_rules import STEP_GOALS, STEPS_BY_STAGE
-from companion.core.models import JourneyStage
+from companion.core.journey_rules import STEP_GOALS
 from tests.fakes import (
     FakeAuthVerifier,
     FakeChatChannel,
@@ -35,14 +34,6 @@ from tests.test_woven_in_check_ins import (
 
 __all__ = ["world"]
 
-REFLECT_EXIT_CRITERIA_KEYS = (
-    "exit_criteria_meaning",
-    "exit_criteria_origins",
-    "exit_criteria_costs_and_gains",
-    "exit_criteria_links",
-    "exit_criteria_what_i_see_now",
-)
-
 
 def test_the_casual_planners_call_shows_no_step_goal_exit_criteria_or_formulation(
     world: World,
@@ -53,10 +44,16 @@ def test_the_casual_planners_call_shows_no_step_goal_exit_criteria_or_formulatio
 
     shown = casual_sees(world)
     assert PLAIN_NAME in shown
-    for step in STEPS_BY_STAGE[JourneyStage.REFLECT]:
-        assert STEP_GOALS[step] not in shown
-    for key in REFLECT_EXIT_CRITERIA_KEYS:
-        assert world.seeded_settings[key] not in shown
+    for goal in STEP_GOALS.values():
+        assert goal not in shown
+    exit_criteria = [
+        value
+        for key, value in world.seeded_settings.items()
+        if key.startswith("exit_criteria_")
+    ]
+    assert len(exit_criteria) >= len(STEP_GOALS) - 1
+    for criteria in exit_criteria:
+        assert criteria not in shown
     for formulation_detail in (
         PLEASING_HYPOTHESIS,
         EXPLORATION_QUESTION,

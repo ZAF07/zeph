@@ -16,6 +16,7 @@ from companion.core.memory_retrieval import MemoryRetrieval, SavedMemory
 from companion.core.model_call_log import ModelCallLog
 from companion.core.models import (
     Direction,
+    KnowledgeLookup,
     MessageToAnswer,
     StagePlan,
     Understanding,
@@ -411,13 +412,10 @@ class ReplyService:
             attempt,
             gate_result,
             recent,
-            replace(
-                planned.brief,
-                knowledge=self._knowledge_retrieval.recall(snapshot, planned.knowledge),
-            ),
-            self._memory_retrieval.recall(
-                snapshot, saved_memory, [], understanding.form.look_up_past
-            ).text,
+            saved_memory,
+            understanding,
+            planned.brief,
+            planned.knowledge,
         )
         self._stage_planners()[planned.brief.direction].record_after_reply(
             snapshot, message.conversation_id, planned
@@ -458,13 +456,10 @@ class ReplyService:
             attempt,
             gate_result,
             recent,
-            replace(
-                planned.brief,
-                knowledge=self._knowledge_retrieval.recall(snapshot, planned.knowledge),
-            ),
-            self._memory_retrieval.recall(
-                snapshot, saved_memory, [], understanding.form.look_up_past
-            ).text,
+            saved_memory,
+            understanding,
+            planned.brief,
+            planned.knowledge,
         )
         self._act_planner.record_direct_ask(
             snapshot,
@@ -481,10 +476,12 @@ class ReplyService:
         attempt: ReplyAttempt,
         gate_result: ReplyNeeded,
         recent: RecentMessages,
+        saved_memory: SavedMemory,
+        understanding: Understanding,
         brief: ReplyBrief,
-        memory: str,
+        knowledge: KnowledgeLookup | None,
     ) -> None:
-        """Compose and send a reply a Stage Planner planned.
+        """Recall what a Stage Planner's reply uses, then compose and send it.
 
         Args:
             message: The Message being answered.
@@ -492,19 +489,27 @@ class ReplyService:
             attempt: This try at the Message.
             gate_result: What the house rules let through.
             recent: The Recent Messages.
-            brief: The Reply Brief, with its Knowledge read.
-            memory: What was recalled for the reply.
+            saved_memory: The User's saved memory.
+            understanding: The Understanding of the Message.
+            brief: The planner's Reply Brief.
+            knowledge: The Knowledge entries it picked; None for none.
 
         Raises:
             ReplyDroppedError: If a new text dropped the try before any of
                 the reply was sent.
         """
+        memory = self._memory_retrieval.recall(
+            snapshot, saved_memory, [], understanding.form.look_up_past
+        )
+        brief = replace(
+            brief, knowledge=self._knowledge_retrieval.recall(snapshot, knowledge)
+        )
         attempt.raise_if_dropped()
         reply = self._response_composer.compose(
             recent,
             snapshot,
             brief,
-            memory=memory,
+            memory=memory.text,
             data_deletion_note=gate_result.data_deletion_note,
         )
         self._conversations.deliver_reply(

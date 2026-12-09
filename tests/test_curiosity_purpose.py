@@ -242,6 +242,37 @@ def test_a_natural_chat_aim_is_not_kept_but_a_life_map_aim_is(
     assert (money["purpose"], money["life_area"]) == ("life_map", "money")
 
 
+def test_a_journey_aim_the_model_writes_has_no_purpose_and_is_not_kept(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+    engine: Engine,
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    journey_aim = {
+        **MONEY_AIM,
+        "aim": "move the saying-yes Journey forward",
+        "purpose": "journey",
+        "area": None,
+        "formulation": 1,
+    }
+
+    send(client, chat_model, clock, "I said yes again", learning_aim=journey_aim)
+    end_now(chat_model, clock, scheduler, seeded_settings)
+
+    with engine.connect() as connection:
+        [aim] = connection.execute(
+            text("SELECT form -> 'learning_aim' FROM casual_plans")
+        ).scalars()
+    assert aim["purpose"] is None
+    assert "formulation_id" not in aim
+    assert curiosities_from_aims(engine) == []
+
+
 def test_a_life_map_aim_without_an_area_is_not_kept(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,

@@ -96,7 +96,7 @@ class StagePlannerSettings:
 
 @dataclass(frozen=True)
 class PlannedStage:
-    """What the Understand Stage Planner adds to a reply.
+    """What a Stage Planner adds to a reply.
 
     Attributes:
         stage_plan: The saved form.
@@ -217,7 +217,7 @@ def read_stage_plan_form(
     knowledge_entries: Mapping[int, KnowledgeEntry],
     moves: Sequence[Move],
 ) -> StagePlanForm | None:
-    """Read the Understand Stage Planner's answer.
+    """Read a Stage Planner's answer.
 
     Args:
         answer: The model's answer, as JSON.
@@ -377,7 +377,7 @@ def describe_step_notes(
     """Write when the planner may take the Journey's step.
 
     Args:
-        journey: The Reflect Journey.
+        journey: The Reflect or Act Journey.
         terms: The terms its step may be taken on; None for none.
         time_zone: The User's IANA time zone, for an agreed time.
 

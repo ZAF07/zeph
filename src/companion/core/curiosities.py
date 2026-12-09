@@ -1299,9 +1299,9 @@ def plan_new_curiosity(
         context: What it is checked against.
 
     Returns:
-        The Curiosity, with its goal, purpose Life Map and the life area
-        it names; a guess also with its kind, how sure the model is and the missing
-        point it fills. It has an "ask by" day: the model's, or the default
+        The Curiosity, with its goal, purpose Life Map and the life area it
+        names; a guess also with its kind, how sure the model is and the
+        missing point it fills. It has an "ask by" day: the model's, or the default
         when it gave none or one that can't be used. None if it has no
         question, no aim or a "not before" day that can't be read. An
         unknown Memory Item, Thread or life area is left out, so a
@@ -2102,17 +2102,15 @@ class CuriosityKeeper:
         touches, their waiting Curiosities and those raised in it (never a
         Journey invitation, waiting or raised: Journey judging judges those),
         the Formulations shared in it, to judge how they were taken, those
-        raised
-        recently, the next Move the Companion had in mind but never made,
-        and the Learning Aims Zeph held in it.
+        raised recently, the next Move the Companion had in mind but never
+        made, and the Learning Aims Zeph held in it.
         An unreadable answer is asked again once; if it is still unreadable
         only what code writes from the Learning Aims changes. How many
         Curiosities came from the aims, and how many aims were skipped as
         brushed off, are recorded on the keeping call. Then the reactions
         to the Formulations are recorded (`FormulationFollowUp`).
         Last, the one waiting Life Map Curiosity is written or brought up to
-        date
-        (`plan_life_map_curiosity`).
+        date (`plan_life_map_curiosity`).
 
         Args:
             snapshot: The User whose Conversation it was; User Memory and
