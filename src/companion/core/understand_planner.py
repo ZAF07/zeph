@@ -20,7 +20,11 @@ from uuid import UUID, uuid4
 
 from companion.core.casual_planner import format_knowledge_entry_for_choosing
 from companion.core.conversation_director import journey_names
-from companion.core.direction_rules import describe_pull_back
+from companion.core.direction_rules import (
+    STAGE_DIRECTIONS,
+    DriftAction,
+    describe_pull_back,
+)
 from companion.core.formulation_read import is_whole_number
 from companion.core.formulation_rules import (
     count_evidence_by_formulation,
@@ -109,6 +113,15 @@ EXPLORE_NOTE = (
     "Don't say the possible reason Zeph has in mind, or hint at it: only ask "
     "about their life."
 )
+ASK_TO_GO_ON_AIM = (
+    "They keep drifting off this, so stop pushing. Say lightly, in a line, "
+    "that they seem distracted, then ask only one thing: do they want to go on "
+    "with it now, or come back to it another time?"
+)
+ASK_TO_GO_ON_NOTE = (
+    "This reply asks nothing else: no question about the topic or the step, "
+    "no possible reason, no pushing on. Either answer is fine."
+)
 ASK_TO_SHARE_NOTE = (
     "Don't say the possible reason Zeph has in mind yet: only ask whether they "
     "want to hear Zeph's theory, and accept a no or a not now warmly."
@@ -131,6 +144,8 @@ class PlannedStage:
         step_terms: The terms its step may be taken on (an agreed time
             come or to come, or only if they raise it); None when the
             planner keeps no such terms.
+        asks_to_go_on: Whether the reply asks whether they want to go on
+            now or come back another time, after drifting past the limit.
     """
 
     stage_plan: StagePlan
@@ -140,6 +155,7 @@ class PlannedStage:
     summed_up: Formulation | None = None
     invitation: Curiosity | None = None
     step_terms: OfferedStep | None = None
+    asks_to_go_on: bool = False
 
 
 def understand_moves(
@@ -255,7 +271,7 @@ def describe_for_understand_planner(
     earlier: Sequence[StagePlan],
     recent: RecentMessages,
     points_section: str,
-    pull_back: bool = False,
+    drift: DriftAction = DriftAction.NONE,
 ) -> str:
     """Write what the Understand Stage Planner is given.
 
@@ -276,8 +292,8 @@ def describe_for_understand_planner(
         recent: The Recent Messages.
         points_section: The Recognition points met and missing, at Validate
             and Recognise; "" otherwise.
-        pull_back: Whether they drifted off the step and the reply should
-            pull them back.
+        drift: What the reply does about a Drift; only a pull-back is
+            shown.
 
     Returns:
         The time, the Understanding, any pull-back note, the shared base,
@@ -299,7 +315,7 @@ def describe_for_understand_planner(
         f"Time where they are: {format_local_time(snapshot.local_now)}\n\n"
         f"The Understanding of their latest message:\n"
         f"{describe_understanding(understanding.form)}\n\n"
-        f"{describe_pull_back(pull_back)}"
+        f"{describe_pull_back(drift)}"
         f"Their User Portrait:\n{saved.portrait or 'Not written yet.'}\n\n"
         f"Life Threads in mind:\n"
         f"{describe_reminded_threads(reminded, snapshot.user.time_zone)}\n\n"
@@ -588,6 +604,82 @@ def reach_explore_if_ready(
     return reached
 
 
+def ask_to_go_on_brief(
+    journey: Journey, name: str, understanding: Understanding
+) -> ReplyBrief:
+    """Write the Reply Brief that asks whether to go on, after drifting.
+
+    Args:
+        journey: The Journey they drifted off.
+        name: Its plain name.
+        understanding: The Understanding, for the mood.
+
+    Returns:
+        A Brief on the Journey's stage whose aim only asks whether they want
+        to go on with it now or come back another time.
+    """
+    return ReplyBrief(
+        direction=STAGE_DIRECTIONS[journey.stage],
+        aim=(
+            f"What this reply is for: the {journey.stage.value.capitalize()} "
+            f'Journey on "{name}".\n'
+            f"This reply's aim: {ASK_TO_GO_ON_AIM}\n{ASK_TO_GO_ON_NOTE}"
+        ),
+        tone=mood_lines(understanding),
+    )
+
+
+def plan_ask_to_go_on(
+    repositories: Repositories,
+    understanding: Understanding,
+    recent: RecentMessages,
+    journey: Journey,
+    name: str,
+    now: datetime,
+    step_terms: OfferedStep | None = None,
+) -> PlannedStage | None:
+    """Plan the reply that asks whether to go on, with no model call.
+
+    Its form is saved like any Stage Planner form, with no Step Check.
+
+    Args:
+        repositories: Where Stage Planner forms are stored.
+        understanding: The Understanding of their latest message.
+        recent: The Recent Messages, ending with the Message.
+        journey: The Journey they drifted off.
+        name: Its plain name.
+        now: The current time.
+        step_terms: The terms its step may be taken on, for a Reflect
+            Journey; None otherwise.
+
+    Returns:
+        The saved form and the Reply Brief, marked as asking; None when the
+        Journey has no step left.
+    """
+    step = next_step(journey)
+    if step is None:
+        return None
+    stage_plan = StagePlan(
+        id=uuid4(),
+        user_id=journey.user_id,
+        journey_id=journey.id,
+        conversation_id=recent.conversation_id,
+        message_id=newest_incoming_message_id(recent.messages),
+        step=step.step,
+        form=StagePlanForm(step_aim=ASK_TO_GO_ON_AIM),
+        made_at=now,
+    )
+    repositories.stage_plans.add(stage_plan)
+    return PlannedStage(
+        stage_plan=stage_plan,
+        brief=ask_to_go_on_brief(journey, name, understanding),
+        knowledge=None,
+        journey=journey,
+        step_terms=step_terms,
+        asks_to_go_on=True,
+    )
+
+
 class UnderstandStagePlanner:
     """Plans each reply on an Understand Journey, and keeps its form."""
 
@@ -618,7 +710,7 @@ class UnderstandStagePlanner:
         journey_id: UUID,
         reminded: Sequence[RemindedThread],
         knowledge_candidates: Sequence[KnowledgeEntry],
-        pull_back: bool = False,
+        drift: DriftAction = DriftAction.NONE,
     ) -> PlannedStage | None:
         """Plan and save the reply on an Understand Journey.
 
@@ -638,8 +730,9 @@ class UnderstandStagePlanner:
             reminded: The Life Threads in mind.
             knowledge_candidates: The published Knowledge that matches the
                 Message, best first.
-            pull_back: Whether they drifted off the step, so the reply
-                pulls them back to it.
+            drift: What the reply does about a Drift: pull them back, or,
+                past the limit, ask whether to go on now or another time,
+                with no model call.
 
         Returns:
             The saved form and the Reply Brief; None when the Journey is
@@ -676,6 +769,10 @@ class UnderstandStagePlanner:
             return None
         names = journey_names(journeys, formulations)
         name = names.get(journey.id, formulation.plain_name)
+        if drift == DriftAction.ASK_TO_GO_ON:
+            return plan_ask_to_go_on(
+                self._repositories, understanding, recent, journey, name, now
+            )
         moves = understand_moves(
             self._repositories.moves.list_all(),
             snapshot.settings.get(UNDERSTAND_STAGE_MOVES),
@@ -718,7 +815,7 @@ class UnderstandStagePlanner:
                 if step.step in POINT_STEPS
                 else ""
             ),
-            pull_back,
+            drift,
         )
         form = self._ask(snapshot, description, knowledge_entries, moves)
         stage_plan = StagePlan(
@@ -772,7 +869,7 @@ class UnderstandStagePlanner:
         )
         if step is None:
             return
-        if step.step in ASKED_STEPS:
+        if step.step in ASKED_STEPS or planned.asks_to_go_on:
             self._repositories.journeys.record_ask(
                 snapshot.user.id,
                 JourneyAsk(

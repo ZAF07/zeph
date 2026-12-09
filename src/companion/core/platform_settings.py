@@ -1451,8 +1451,8 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         maximum=10,
         hint=(
             "How many times in a Conversation Zeph pulls a User back to a "
-            "Journey when they drift off it. On the next drift Zeph lets it go "
-            "and chats casually, and it counts as one brush-off on the step."
+            "Journey when they drift off it. On the next drift Zeph asks whether "
+            "they want to go on now or come back another time."
         ),
     ),
     EditableSetting(

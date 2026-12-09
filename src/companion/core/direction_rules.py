@@ -3,7 +3,8 @@
 These functions decide which Journeys the Director may pick from, when code
 picks the Direction without asking it, how its answer is read and checked,
 what happens when it fails, how long a Direction has been held, how a Drift
-is counted and when it pulls the User back or drifts out (PRD "Drift"), and
+is counted and when it pulls the User back or asks whether to go on (PRD
+"Drift"), and
 the Direction a sent Journey Follow-up sets.
 """
 
@@ -11,6 +12,7 @@ import json
 from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
+from enum import StrEnum
 from typing import Any
 from uuid import UUID, uuid4
 
@@ -42,9 +44,12 @@ FAILED_CASUAL_REASON = "The Director's call failed: Casual."
 FOLLOW_UP_REASON = (
     "Zeph sent a Follow-up on this step at the time they agreed: start here."
 )
-DRIFT_OUT_REASON = (
+ASK_TO_GO_ON_REASON = (
     "They drifted off the Journey {count} times, past the limit of {limit}: "
-    "Casual, and it counts as a brush-off."
+    "ask whether they want to go on now or come back another time."
+)
+KEPT_DRIFTING_REASON = (
+    "They drifted again instead of answering whether to go on: Casual."
 )
 PULL_BACK_REASON = "Drift {count} of {limit}: pull them back. {reason}"
 PULL_BACK_NOTE = (
@@ -130,18 +135,24 @@ class DriftDecision:
 
     Attributes:
         choice: The Direction for the reply: the Director's, the current
-            Journey held to pull them back, or Casual on a drift-out.
+            Journey held to pull them back or to ask whether to go on, or
+            Casual when they drift again instead of answering.
         drift_count: The Conversation's drift count for the choice's
-            Journey; on a drift-out, the count that went over the limit.
+            Journey; past the limit, the reply asks whether to go on.
         counted: Whether a Drift was counted.
-        drifted_out_of: The Journey drifted out of, which gets a brush-off;
-            None for no drift-out.
     """
 
     choice: DirectionChoice
     drift_count: int
     counted: bool
-    drifted_out_of: UUID | None = None
+
+
+class DriftAction(StrEnum):
+    """What a Stage Planner does about a Drift in the reply it plans."""
+
+    NONE = "none"
+    PULL_BACK = "pull_back"
+    ASK_TO_GO_ON = "ask_to_go_on"
 
 
 def journey_name(stage: JourneyStage, plain_name: str | None) -> str:
@@ -460,17 +471,22 @@ def name_direction(record: DirectionRecord, names: Mapping[UUID, str]) -> str:
     return f"{record.direction.value.capitalize()} on {name or 'a Journey now gone'}"
 
 
-def drift_count_on(journey_id: UUID, earlier: Sequence[DirectionRecord]) -> int:
+def drift_count_on(
+    journey_id: UUID, earlier: Sequence[DirectionRecord], limit: int
+) -> int:
     """Read the Conversation's drift count for a Journey.
 
     Args:
         journey_id: The Journey.
         earlier: The Conversation's earlier Direction records, oldest first.
+        limit: How many Drifts are pulled back (an Admin setting).
 
     Returns:
-        The drift count on the latest record on that Journey; 0 for none.
+        The drift count on the latest record on that Journey; 0 for none,
+        and 0 again once a count past the limit asked whether to go on, so
+        a User who chose to go on gets fresh pull-backs.
     """
-    return next(
+    count = next(
         (
             record.drift_count
             for record in reversed(earlier)
@@ -478,6 +494,7 @@ def drift_count_on(journey_id: UUID, earlier: Sequence[DirectionRecord]) -> int:
         ),
         0,
     )
+    return count if count <= limit else 0
 
 
 def decide_drift(
@@ -487,13 +504,16 @@ def decide_drift(
     listed: Sequence[ListedJourney],
     limit: int,
 ) -> DriftDecision:
-    """Count a Drift and decide whether to pull the User back or let go.
+    """Count a Drift and decide whether to pull the User back or ask.
 
     A Drift counts only when the current Direction is a stage on a Journey
     that can still be picked. Up to the limit, the current Journey is held
-    so its Stage Planner pulls them back; the next Drift goes Casual and
-    drifts out of it. Struggling never reaches here: code goes Casual
-    without asking the Director.
+    so its Stage Planner pulls them back; the next Drift holds it once more
+    so the reply asks whether they want to go on now or come back another
+    time. A Drift instead of answering that goes Casual; Conversation-end
+    Journey judging then applies their answer, a brush-off included.
+    Struggling never reaches here: code goes Casual without asking the
+    Director.
 
     Args:
         choice: The Director's pick, saying whether it was a Drift.
@@ -509,33 +529,27 @@ def decide_drift(
     drifted_from = journey_drifted_from(current, listed) if choice.drift else None
     if current is None or drifted_from is None:
         carried = (
-            drift_count_on(choice.journey_id, earlier)
+            drift_count_on(choice.journey_id, earlier, limit)
             if choice.journey_id is not None
             else 0
         )
         return DriftDecision(choice, carried, counted=False)
-    count = drift_count_on(drifted_from, earlier) + 1
-    if count <= limit:
+    if drift_action(current, limit) == DriftAction.ASK_TO_GO_ON:
         return DriftDecision(
-            DirectionChoice(
-                current.direction,
-                drifted_from,
-                PULL_BACK_REASON.format(count=count, limit=limit, reason=choice.reason),
-                drift=True,
-            ),
-            count,
-            counted=True,
+            DirectionChoice(Direction.CASUAL, None, KEPT_DRIFTING_REASON),
+            0,
+            counted=False,
         )
+    count = drift_count_on(drifted_from, earlier, limit) + 1
+    reason = (
+        PULL_BACK_REASON.format(count=count, limit=limit, reason=choice.reason)
+        if count <= limit
+        else ASK_TO_GO_ON_REASON.format(count=count, limit=limit)
+    )
     return DriftDecision(
-        DirectionChoice(
-            Direction.CASUAL,
-            None,
-            DRIFT_OUT_REASON.format(count=count, limit=limit),
-            drift=True,
-        ),
+        DirectionChoice(current.direction, drifted_from, reason, drift=True),
         count,
         counted=True,
-        drifted_out_of=drifted_from,
     )
 
 
@@ -559,46 +573,34 @@ def journey_drifted_from(
     return current.journey_id
 
 
-def is_pull_back(record: DirectionRecord) -> bool:
-    """Say whether a reply's Stage Planner should pull the User back.
+def drift_action(record: DirectionRecord, limit: int) -> DriftAction:
+    """Say what a reply's Stage Planner does about a Drift.
 
     Args:
         record: The reply's Direction record.
+        limit: How many Drifts are pulled back (an Admin setting).
 
     Returns:
-        True for a stage Direction held on a counted Drift.
+        Pull back for a stage Direction held on a counted Drift up to the
+        limit; ask whether to go on past it; nothing otherwise.
     """
-    return record.drifted and record.direction != Direction.CASUAL
+    if not record.drifted or record.direction == Direction.CASUAL:
+        return DriftAction.NONE
+    if record.drift_count <= limit:
+        return DriftAction.PULL_BACK
+    return DriftAction.ASK_TO_GO_ON
 
 
-def describe_pull_back(pull_back: bool) -> str:
-    """Write the pull-back flag as a Stage Planner reads it.
+def describe_pull_back(action: DriftAction) -> str:
+    """Write the pull-back as a Stage Planner reads it.
 
     Args:
-        pull_back: Whether the reply should pull the User back to the step.
+        action: What the reply does about a Drift.
 
     Returns:
-        The pull-back note and a blank line; "" with no pull-back.
+        The pull-back note and a blank line; "" for anything else.
     """
-    return f"{PULL_BACK_NOTE}\n\n" if pull_back else ""
-
-
-def drifted_out_journey_ids(records: Sequence[DirectionRecord]) -> set[UUID]:
-    """Find the Journeys a Conversation drifted out of.
-
-    Args:
-        records: The Conversation's Direction records, oldest first.
-
-    Returns:
-        The Journey of each record just before a drifted Casual record.
-    """
-    return {
-        before.journey_id
-        for before, after in zip(records, records[1:], strict=False)
-        if after.drifted
-        and after.direction == Direction.CASUAL
-        and before.journey_id is not None
-    }
+    return f"{PULL_BACK_NOTE}\n\n" if action == DriftAction.PULL_BACK else ""
 
 
 def follow_up_direction(

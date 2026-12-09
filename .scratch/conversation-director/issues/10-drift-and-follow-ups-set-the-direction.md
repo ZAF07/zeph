@@ -88,3 +88,35 @@ Keeping a Journey on track, and picking it up when a Follow-up lands.
   - The `pull_back` flag passed to the planners. It is one plain yes/no; passing the whole record would give the planners more than they need.
   - `ConversationService` writing the Follow-up's record. That is where the Conversation and the Follow-up's message are made, and the rule itself is in `direction_rules`.
   - The pull-back rule worded in both planner prompts. Each prompt is edited by Admins on its own.
+
+### Change after review: ask instead of quietly going Casual (9 Dec 2026)
+
+The owner asked that, past the limit, Zeph doesn't quietly go Casual but says something like "ok you seem distracted here. Do you want to go on with this or shall we come back another time?". Agreed handling of the answer:
+
+- **Go on** → back on the step, with a fresh count (2 more pull-backs).
+- **Another time / a time** → Casual now; a time given is kept by Conversation-end judging as for any ask.
+- **No** → the existing "no" rules.
+- **Ignores it and keeps chatting** → Casual, and judging counts one brush-off (two pause the step).
+
+How it's built:
+- `decide_drift`: past the limit the Journey is held once more with `ASK_TO_GO_ON_REASON`; a Drift right after the ask goes Casual (`KEPT_DRIFTING_REASON`); a count past the limit reads as 0, so "go on" starts fresh.
+- `drift_action(record, limit)` gives `DriftAction.NONE`, `PULL_BACK` or `ASK_TO_GO_ON`; the planners take it in place of the `pull_back` flag.
+- On `ASK_TO_GO_ON` the Understand and Reflect planners make no model call. `plan_ask_to_go_on` saves a form with `ASK_TO_GO_ON_AIM`, and `ask_to_go_on_brief` gives a Reply Brief that asks nothing else. The Understand planner keeps the step as a Journey ask (Explore too), and Reflect already does through steering.
+- **Removed:** the instant brush-off at drift-out, and the Conversation-end skip of a "brushed off" (`counted_at_drift_out`, `drifted_out_journey_ids`). Judging now decides the brush-off from their answer.
+- The Director's prompt says how to read their answer to the ask; the setting's hint is updated.
+- This replaces the Decisions above on "drift-out" and "no double brush-off", and the owner's open question on fresh pull-backs.
+
+#### What the `/run` of this change found and fixed
+
+- **The Director chose Casual itself instead of flagging a Drift.** It treated an everyday topic as "light chat → Casual", or sidestepping as "wants to stop", so drifts weren't counted. Its prompt now says: during a Journey an everyday topic is a Drift, even when it seems light and even after earlier drifts; wanting to stop means they say so in words; the "light or happy → Casual" rule is only for a Direction already Casual. (Migration 0157 reloads this prompt; it isn't on main yet.)
+- **The reply writer pushed on with the step instead of asking.** The first aim was too soft. It now says to stop pushing and ask only one thing, and the Brief says the reply asks nothing else.
+- Unrelated noise seen: the Understanding sometimes read a plain message as "struggling", and the end-of-Conversation Formulation step rewrote the seeded Formulation between runs, giving its Understand Journey a new ID. Both are existing steps working on my seeded data, not this change.
+
+#### Evidence for the change
+
+- **Seam 2** (`tests/test_drift_rules.py`, 14 tests): past the limit the Journey is held with the ask reason; a Drift right after the ask goes Casual; a count past the limit reads as 0, so "go on" starts fresh; `drift_action` gives pull back up to the limit, then ask; limit 0 asks at the first Drift.
+- **Seam 1** (`tests/test_drift.py`, 9 tests): `test_two_drifts_are_pulled_back_then_the_third_asks_whether_to_go_on` (records `(reflect,0,f) (reflect,1,t) (reflect,2,t) (reflect,3,t)`; no planner call on the 4th; the reply is told `ASK_TO_GO_ON_AIM`, not the step's aim; no brush-off); `test_saying_go_on_gets_fresh_pull_backs`; `test_drifting_again_instead_of_answering_goes_casual_and_is_judged_a_brush_off` (Casual with `KEPT_DRIFTING_REASON`; Conversation-end judging counts one brush-off); `test_the_ask_on_an_understand_explore_step_is_kept_and_judged` (no planner call; Explore kept as an ask raised by Zeph).
+- **`/run` (9 Dec 2026, same worktree stack, real models):**
+  - **Run A (go on):** "ugh, my manager just dumped another project on me…" → understand 0. "anyway did you see the arsenal match…" → understand 1, pulled back ("Okay but I'm going to be a bit annoying and come back to it…"). "saka was unreal…" → understand 2, pulled back. "thinking of getting tickets…" → **understand 3, ask**: "Ha, I notice you slipped past that one again. Do you want to stay with the manager thing for a bit, or park it and come back to it later? Either's fine." Then "haha ok fine, let's go on. I think I picture him being annoyed…" → **understand, drift count 0** (fresh), reply on the step.
+  - **Run B (another time, firmer aim and prompt):** "my manager asked me to stay late tomorrow…" → understand. Laundry → drift 1, pulled back. "should I get oat milk…" → drift 2, pulled back ("…this is the third thing you've added to the list since we got near the manager…"). "also thinking of making pasta tonight" → **understand 3**, no planner call: **"You seem distracted. Do you want to go on with this now, or come back to it another time?"** Then "yeah sorry, not now. can we do it tomorrow evening instead?" → **casual** ("They said 'not now' and asked for another time…"): "Ha, nothing to be sorry for… We'll come back to it." The Explore step was kept as a Journey ask raised by Zeph. At Conversation end, Journey judging listed "[1] Step Explore of Understand" and judged it **not_now**. Zeph had pointed out tomorrow evening clashes with the late shift, so no time was agreed. The Journey is active with 0 brush-offs, Explore in progress.
+  - The "ignores it" path (a brush-off judged at the end) is covered at Seam 1. It uses Journey judging's existing brush-off rule.

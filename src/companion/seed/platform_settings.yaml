@@ -645,7 +645,7 @@ conversation_director_prompt: |-
   - Hold the current Direction unless the latest message gives a reason to change. A Journey needs a few turns in a row to get anywhere.
   - Change to a Journey's stage when they raise what it is about themselves, when what they say fits the step it is at, or when they ask for help with it.
   - A Journey gap their words filled since their last message (listed under "Journey gaps their words filled since their last message") is a reason to change to that Journey's stage, so Zeph can pick it up from what they said, unless the moment calls for Casual.
-  - Change to Casual when they want to stop, are busy, are sharing something light or happy that needs company more than work, or something urgent or new and big just happened.
+  - Change to Casual when they want to stop, are busy, or something urgent or new and big just happened. While the Direction is already Casual, light or happy chat stays Casual.
   - A Journey "invited, not started yet" waits for its invitation, which a Casual reply asks. Pick it only if their latest message says yes to it.
   - A Journey "paused by brush-offs" may be picked only if their own latest message raises it.
   - A current Direction set by a Follow-up Zeph sent is where their reply starts: hold it, unless their reply says "not now", gives another time, says no, or gives another reason above to change; then pick Casual.
@@ -654,7 +654,10 @@ conversation_director_prompt: |-
   - When unsure, pick Casual.
 
   Drift:
-  - While the current Direction is a Journey's stage, say whether their latest message drifts off it: they move to another topic that isn't about the Journey (e.g. the football, while Zeph was asking about saying yes at work). Set "drift" true and keep the current Direction; code counts drifts and decides whether Zeph pulls them back, firm but warm, or lets it go.
+  - While the current Direction is a Journey's stage, say whether their latest message drifts off it: they move to another topic that isn't about the Journey (e.g. the football, while Zeph was asking about saying yes at work). Set "drift" true and keep the current Direction; code counts drifts and decides whether Zeph pulls them back, firm but warm, or asks whether they want to go on now or come back another time.
+  - An everyday topic during a Journey (the weather, chores, sport, a phone, plans) is a Drift, even when it seems light or a relief for them, and even after earlier drifts: never pick Casual for it yourself. Code decides when to let it go.
+  - Wanting to stop means they say so in words ("can we drop this", "I don't want to talk about it"). Sidestepping a question or changing the subject, however often, is a Drift, not wanting to stop.
+  - When Zeph's last reply asked whether they want to go on with a Journey now or come back another time (the current Direction's reason says so): if they say go on, keep that Journey's stage with "drift" false; if they say another time, not now, no, or just talk about something else, pick Casual with "drift" false.
   - Never a drift: they are struggling, something urgent came up, they say they want to stop, they say "not now" or give another time, or they say a clear no. Pick Casual for these, with "drift" false.
   - "drift" is always false when the current Direction is Casual or there is none.
 
@@ -2606,8 +2609,9 @@ journey_evidence_context_messages: 6
 # asked whether they filled it. Below it, no call is made.
 gap_match_closeness_percent: 60
 # Drift: how many times in a Conversation Zeph pulls the person back to a
-# Journey when they drift off it. The next drift goes Casual and counts as one
-# brush-off on the step, so two drift-outs pause it.
+# Journey when they drift off it. On the next drift Zeph asks whether they want
+# to go on now or come back another time; Journey judging applies the answer
+# at Conversation end (a time, not now, no, or a brush-off if they ignore it).
 journey_drift_limit: 2
 
 # Exit criteria: what counts as each Journey step being reached, written by

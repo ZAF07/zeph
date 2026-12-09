@@ -19,7 +19,7 @@ from uuid import UUID, uuid4
 
 from companion.core.casual_planner import format_knowledge_entry_for_choosing
 from companion.core.conversation_director import journey_names
-from companion.core.direction_rules import describe_pull_back
+from companion.core.direction_rules import DriftAction, describe_pull_back
 from companion.core.gap_notes import describe_gap_notes_for
 from companion.core.journey_evidence import WITH_CONTEXT
 from companion.core.journey_rules import (
@@ -88,6 +88,7 @@ from companion.core.understand_planner import (
     format_earlier_stage_plan,
     knowledge_lookup,
     mood_lines,
+    plan_ask_to_go_on,
     read_stage_plan_form,
     understand_moves,
 )
@@ -148,7 +149,7 @@ def describe_for_reflect_planner(
     moves: Sequence[Move],
     earlier: Sequence[StagePlan],
     recent: RecentMessages,
-    pull_back: bool = False,
+    drift: DriftAction = DriftAction.NONE,
 ) -> str:
     """Write what the Reflect Stage Planner is given.
 
@@ -171,8 +172,8 @@ def describe_for_reflect_planner(
         moves: The Moves it may make.
         earlier: Its earlier forms for this Journey, oldest first.
         recent: The Recent Messages.
-        pull_back: Whether they drifted off the step and the reply should
-            pull them back.
+        drift: What the reply does about a Drift; only a pull-back is
+            shown.
 
     Returns:
         The time, the Understanding, any pull-back note, the shared base,
@@ -194,7 +195,7 @@ def describe_for_reflect_planner(
         f"Time where they are: {format_local_time(snapshot.local_now)}\n\n"
         f"The Understanding of their latest message:\n"
         f"{describe_understanding(understanding.form)}\n\n"
-        f"{describe_pull_back(pull_back)}"
+        f"{describe_pull_back(drift)}"
         f"Their User Portrait:\n{saved.portrait or 'Not written yet.'}\n\n"
         f"Life Threads in mind:\n"
         f"{describe_reminded_threads(reminded, snapshot.user.time_zone)}\n\n"
@@ -388,7 +389,7 @@ class ReflectStagePlanner:
         journey_id: UUID,
         reminded: Sequence[RemindedThread],
         knowledge_candidates: Sequence[KnowledgeEntry],
-        pull_back: bool = False,
+        drift: DriftAction = DriftAction.NONE,
     ) -> PlannedStage | None:
         """Plan and save the reply on a Reflect Journey.
 
@@ -404,8 +405,9 @@ class ReflectStagePlanner:
             reminded: The Life Threads in mind.
             knowledge_candidates: The published Knowledge that matches the
                 Message, best first.
-            pull_back: Whether they drifted off the step, so the reply
-                pulls them back to it.
+            drift: What the reply does about a Drift: pull them back, or,
+                past the limit, ask whether to go on now or another time,
+                with no model call.
 
         Returns:
             The saved form and the Reply Brief; None when the Journey is
@@ -433,6 +435,10 @@ class ReflectStagePlanner:
         )
         names = journey_names(journeys, formulations)
         name = names.get(journey.id, formulation.plain_name)
+        if drift == DriftAction.ASK_TO_GO_ON:
+            return plan_ask_to_go_on(
+                self._repositories, understanding, recent, journey, name, now, terms
+            )
         moves = reflect_moves(snapshot, self._repositories.moves.list_all())
         knowledge_entries = dict(
             enumerate(
@@ -463,7 +469,7 @@ class ReflectStagePlanner:
                 journey.id, EARLIER_PLANS_SHOWN
             ),
             recent,
-            pull_back,
+            drift,
         )
         form = self._ask(snapshot, description, knowledge_entries, moves)
         stage_plan = StagePlan(

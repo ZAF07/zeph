@@ -6,9 +6,10 @@ set off in the Conversation, or no Journey could be picked. Otherwise one
 model call picks Casual or one listed Journey's stage, with a one-line
 reason; a failed or unreadable call keeps the current Direction while its
 Journey may still be picked. The Director also says whether the latest
-message drifted from the current Journey's stage: code counts it, holds the
-Journey so its Stage Planner pulls the User back up to the Admin-set limit,
-and on the next Drift goes Casual and counts a brush-off on that Journey.
+message drifted from the current Journey's stage: code counts it and holds
+the Journey, so its Stage Planner pulls the User back up to the Admin-set
+limit, and on the next Drift the reply asks whether they want to go on now
+or come back another time.
 Every reply gets a Direction record. The rules are in `direction_rules`.
 """
 
@@ -20,7 +21,6 @@ from uuid import UUID, uuid4
 from companion.core.direction_rules import (
     SUMMARY_REASON,
     DirectionChoice,
-    DriftDecision,
     ListedJourney,
     ListingFacts,
     count_turns,
@@ -42,7 +42,7 @@ from companion.core.formulation_rules import (
 from companion.core.formulation_rules import (
     limits_from as formulation_limits_from,
 )
-from companion.core.journey_rules import apply_brush_off, plain_name_from
+from companion.core.journey_rules import plain_name_from
 from companion.core.journeys import formulations_by_id, journey_cap_reached
 from companion.core.memory_retrieval import format_local_time
 from companion.core.models import (
@@ -238,8 +238,7 @@ class ConversationDirector:
         Safeguard was set off), so the reply sums it up. A Journey gap
         their words filled since their last message is shown to the
         Director as a reason to change to that Journey's stage. A Drift the
-        Director names is counted by `decide_drift`; a drift-out is saved
-        with its brush-off on the Journey, in one transaction.
+        Director names is counted by `decide_drift`.
 
         Args:
             snapshot: The User being answered.
@@ -306,36 +305,8 @@ class ConversationDirector:
             made_at=now,
             drifted=drift.counted,
         )
-        self._save(record, drift, journeys, now)
+        self._repositories.directions.add(record)
         return record
-
-    def _save(
-        self,
-        record: DirectionRecord,
-        drift: DriftDecision,
-        journeys: Sequence[Journey],
-        now: datetime,
-    ) -> None:
-        """Save the Direction record, with a drift-out's brush-off if any.
-
-        The Journey drifted out of keeps its step as it is, with what is
-        known and missing kept (its Stage Planner forms, step evidence and
-        Gap notes), and gets one brush-off; two pause it until the User
-        raises it.
-
-        Args:
-            record: The Direction record.
-            drift: The drift decision it was made from.
-            journeys: The User's Journeys.
-            now: The current time.
-        """
-        journey = next(
-            (item for item in journeys if item.id == drift.drifted_out_of), None
-        )
-        with self._repositories.transaction() as transaction:
-            transaction.repositories.directions.add(record)
-            if journey is not None:
-                transaction.repositories.journeys.save(apply_brush_off(journey, now))
 
     def _safeguard_set_off(self, snapshot: UserSnapshot, conversation_id: UUID) -> bool:
         """Say whether the Safeguard was set off in this Conversation.

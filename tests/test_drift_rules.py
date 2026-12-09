@@ -5,14 +5,15 @@ from uuid import UUID, uuid4
 
 from companion.core.direction_rules import (
     FOLLOW_UP_REASON,
+    KEPT_DRIFTING_REASON,
     DirectionChoice,
+    DriftAction,
     ListingFacts,
     decide_drift,
     describe_listed_journey,
+    drift_action,
     drift_count_on,
-    drifted_out_journey_ids,
     follow_up_direction,
-    is_pull_back,
     journeys_to_list,
     read_director_choice,
 )
@@ -68,8 +69,20 @@ def test_the_drift_count_is_carried_by_the_latest_record_on_that_journey() -> No
         on_journey(uuid4(), drift_count=3),
     ]
 
-    assert drift_count_on(journey_id, earlier) == 1
-    assert drift_count_on(uuid4(), earlier) == 0
+    assert drift_count_on(journey_id, earlier, LIMIT) == 1
+    assert drift_count_on(uuid4(), earlier, LIMIT) == 0
+
+
+def test_a_count_past_the_limit_starts_fresh_once_they_chose_to_go_on() -> None:
+    journeys = listed(JourneyStage.REFLECT)
+    journey_id = journeys[0].journey_id
+    asked = on_journey(journey_id, drift_count=3, drifted=True)
+
+    decision = decide_drift(held(journey_id, False), asked, [asked], journeys, LIMIT)
+
+    assert decision.choice == held(journey_id, False)
+    assert decision.drift_count == 0
+    assert not decision.counted
 
 
 def test_a_drift_under_the_limit_holds_the_journey_and_pulls_back() -> None:
@@ -84,21 +97,34 @@ def test_a_drift_under_the_limit_holds_the_journey_and_pulls_back() -> None:
     assert decision.choice.journey_id == journey_id
     assert decision.drift_count == 2
     assert decision.counted
-    assert decision.drifted_out_of is None
 
 
-def test_the_drift_past_the_limit_goes_casual_and_drifts_out() -> None:
+def test_the_drift_past_the_limit_holds_the_journey_to_ask_whether_to_go_on() -> None:
     journeys = listed(JourneyStage.REFLECT)
     journey_id = journeys[0].journey_id
     current = on_journey(journey_id, drift_count=2, drifted=True)
 
     decision = decide_drift(held(journey_id, True), current, [current], journeys, LIMIT)
 
-    assert decision.choice.direction == Direction.CASUAL
-    assert decision.choice.journey_id is None
+    assert decision.choice.direction == Direction.REFLECT
+    assert decision.choice.journey_id == journey_id
+    assert "go on now or come back another time" in decision.choice.reason
     assert decision.drift_count == 3
     assert decision.counted
-    assert decision.drifted_out_of == journey_id
+
+
+def test_drifting_again_instead_of_answering_goes_casual() -> None:
+    journeys = listed(JourneyStage.REFLECT)
+    journey_id = journeys[0].journey_id
+    asked = on_journey(journey_id, drift_count=3, drifted=True)
+
+    decision = decide_drift(held(journey_id, True), asked, [asked], journeys, LIMIT)
+
+    assert decision.choice == DirectionChoice(
+        Direction.CASUAL, None, KEPT_DRIFTING_REASON
+    )
+    assert decision.drift_count == 0
+    assert not decision.counted
 
 
 def test_a_message_on_the_step_carries_the_count_without_adding_to_it() -> None:
@@ -127,7 +153,6 @@ def test_a_drift_is_never_counted_off_a_stage_direction() -> None:
         assert decision.choice == pick
         assert decision.drift_count == 0
         assert not decision.counted
-        assert decision.drifted_out_of is None
 
 
 def test_a_drift_holds_the_current_journey_even_when_another_is_picked() -> None:
@@ -142,7 +167,7 @@ def test_a_drift_holds_the_current_journey_even_when_another_is_picked() -> None
     assert decision.counted
 
 
-def test_a_limit_of_zero_drifts_out_at_the_first_drift() -> None:
+def test_a_limit_of_zero_asks_at_the_first_drift() -> None:
     journeys = listed(JourneyStage.REFLECT)
     current = on_journey(journeys[0].journey_id)
 
@@ -150,31 +175,26 @@ def test_a_limit_of_zero_drifts_out_at_the_first_drift() -> None:
         held(journeys[0].journey_id, True), current, [current], journeys, 0
     )
 
-    assert decision.choice.direction == Direction.CASUAL
-    assert decision.drifted_out_of == journeys[0].journey_id
-
-
-def test_only_a_drifted_stage_record_pulls_back() -> None:
-    journey_id = uuid4()
-
-    assert is_pull_back(on_journey(journey_id, drift_count=1, drifted=True))
-    assert not is_pull_back(on_journey(journey_id, drift_count=1))
-    assert not is_pull_back(
-        on_journey(None, drift_count=3, drifted=True, direction=Direction.CASUAL)
+    assert decision.drift_count == 1
+    assert (
+        drift_action(on_journey(journeys[0].journey_id, 1, drifted=True), 0)
+        == DriftAction.ASK_TO_GO_ON
     )
 
 
-def test_the_journeys_drifted_out_of_are_read_from_the_records() -> None:
-    drifted_from = uuid4()
-    other = uuid4()
-    records = [
-        on_journey(drifted_from, drift_count=2, drifted=True),
-        on_journey(None, drift_count=3, drifted=True, direction=Direction.CASUAL),
-        on_journey(other),
-        on_journey(None, direction=Direction.CASUAL),
-    ]
+def test_a_drifted_stage_record_pulls_back_up_to_the_limit_then_asks() -> None:
+    journey_id = uuid4()
 
-    assert drifted_out_journey_ids(records) == {drifted_from}
+    assert drift_action(on_journey(journey_id, 1, True), LIMIT) == DriftAction.PULL_BACK
+    assert drift_action(on_journey(journey_id, 2, True), LIMIT) == DriftAction.PULL_BACK
+    assert (
+        drift_action(on_journey(journey_id, 3, True), LIMIT) == DriftAction.ASK_TO_GO_ON
+    )
+    assert drift_action(on_journey(journey_id, 1), LIMIT) == DriftAction.NONE
+    assert (
+        drift_action(on_journey(None, 3, True, direction=Direction.CASUAL), LIMIT)
+        == DriftAction.NONE
+    )
 
 
 def test_a_due_follow_up_is_listed_as_a_reason_to_switch() -> None:
