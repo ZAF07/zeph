@@ -9,7 +9,9 @@ from companion.core.direction_rules import (
     PULL_BACK_NOTE,
     STRUGGLING_REASON,
 )
-from companion.core.understand_planner import ASK_TO_GO_ON_AIM
+from companion.core.stage_planner import (
+    ASK_TO_GO_ON_AIM,
+)
 from tests.fakes import (
     FakeChatChannel,
     director_answer,

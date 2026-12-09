@@ -23,7 +23,6 @@ from tests.test_curiosities import (
 )
 from tests.test_curiosity_pace_in_replies import send
 from tests.test_formulation_sharing import (
-    PLEASING_HYPOTHESIS,
     publish_pleasing,
     seed_formulation,
 )

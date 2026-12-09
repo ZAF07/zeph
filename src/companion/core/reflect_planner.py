@@ -19,14 +19,11 @@ from uuid import UUID, uuid4
 
 from companion.core.casual_planner import format_knowledge_entry_for_choosing
 from companion.core.direction_rules import DriftAction, describe_drift_for_planner
-from companion.core.gap_notes import describe_gap_notes_for
 from companion.core.journey_evidence import WITH_CONTEXT
 from companion.core.journey_rules import (
     EXIT_CRITERIA_SETTINGS,
     STEP_GOALS,
     STEP_NAMES,
-    OfferedStep,
-    is_started,
     next_step,
     skip_links_when_alone,
     step_terms_of,
@@ -36,17 +33,13 @@ from companion.core.journeys import (
     formulations_by_id,
     journey_cap_reached,
     journey_names,
-    step_notes,
 )
 from companion.core.life_map import list_life_areas
 from companion.core.life_threads import RemindedThread, describe_reminded_threads
 from companion.core.memory_retrieval import SavedMemory, format_local_time
 from companion.core.models import (
-    ChatLine,
-    ChatRole,
     Direction,
     Formulation,
-    GapNote,
     Journey,
     JourneyStage,
     JourneyStatus,
@@ -61,12 +54,10 @@ from companion.core.models import (
     UserSnapshot,
 )
 from companion.core.platform_settings import (
-    PERSONA_OUTLOOK,
     REFLECT_STAGE_MOVES,
     REFLECT_STAGE_PLANNER_MODEL,
     REFLECT_STAGE_PLANNER_PROMPT,
     REFLECT_STAGE_PLANNER_THINKING,
-    thinking_to_use,
 )
 from companion.core.ports import Clock, Embedder, Repositories
 from companion.core.recent_messages import RecentMessages, describe_recent_messages
@@ -77,18 +68,22 @@ from companion.core.reflect_steps import (
     has_other_recognised,
 )
 from companion.core.reply_brief import ReplyBrief
-from companion.core.understand_planner import (
+from companion.core.stage_planner import (
     EARLIER_PLANS_SHOWN,
     FALLBACK_AIM,
     PlannedStage,
+    StagePlannerSettings,
+    ask_stage_planner_model,
+    describe_journey_gap_notes,
     describe_journey_list,
+    describe_step_notes,
     describe_steps_so_far,
     format_earlier_stage_plan,
     knowledge_lookup,
     mood_lines,
     plan_ask_to_go_on,
     read_stage_plan_form,
-    understand_moves,
+    stage_moves,
 )
 from companion.core.understanding import (
     describe_understanding,
@@ -99,16 +94,6 @@ from companion.core.usage import UsageRecordingChatModel
 logger = logging.getLogger(__name__)
 
 REFLECT_KNOWLEDGE_TYPES = frozenset({KnowledgeType.CONCEPT})
-GAP_NOTES_SHOWN = 10
-GAP_NOTES_HEADING = (
-    "Gap notes: their words in casual chat that filled a gap in this Journey, "
-    f"{WITH_CONTEXT}"
-)
-NOT_STARTED_NOTE = (
-    "Not started yet: Zeph invited them to it. Unless their latest messages "
-    "say yes to looking at it now, only ask whether they'd like to, now or "
-    "another day, and leave check_step_exit false."
-)
 STEP_GUIDANCE: Mapping[JourneyStepName, str] = {
     JourneyStepName.ORIGINS: ORIGINS_GUIDANCE,
     JourneyStepName.WHAT_I_SEE_NOW: WHAT_I_SEE_NOW_GUIDANCE,
@@ -218,25 +203,6 @@ def describe_for_reflect_planner(
     )
 
 
-def describe_step_notes(
-    journey: Journey, terms: OfferedStep | None, time_zone: str | None
-) -> str:
-    """Write when the planner may take the Journey's step.
-
-    Args:
-        journey: The Reflect Journey.
-        terms: The terms its step may be taken on; None for none.
-        time_zone: The User's IANA time zone, for an agreed time.
-
-    Returns:
-        The note that it isn't started yet, or the notes on its agreed time
-        and on taking it only if they raise it; "" for none.
-    """
-    if not is_started(journey) and (terms is None or not terms.only_if_they_raise):
-        return NOT_STARTED_NOTE
-    return " ".join(step_notes(terms, time_zone)) if terms else ""
-
-
 def reflect_reply_brief(
     name: str,
     step: JourneyStepName,
@@ -280,13 +246,20 @@ def reflect_reply_brief(
     )
 
 
+REFLECT_STAGE_PLANNER = StagePlannerSettings(
+    step=ModelStep.REFLECT_STAGE_PLANNER,
+    model=REFLECT_STAGE_PLANNER_MODEL,
+    thinking=REFLECT_STAGE_PLANNER_THINKING,
+    prompt=REFLECT_STAGE_PLANNER_PROMPT,
+)
+
+
 def ask_reflect_stage_planner_model(
     chat_model: UsageRecordingChatModel, snapshot: UserSnapshot, description: str
 ) -> str:
     """Make the Reflect Stage Planner's model call, as the reply path makes it.
 
-    The Outlook comes before the planner's prompt, with its model and
-    thinking. The reply path and the Eval both call this.
+    The reply path and the Eval both call this (`ask_stage_planner_model`).
 
     Args:
         chat_model: Plans the reply and records the tokens used.
@@ -296,19 +269,8 @@ def ask_reflect_stage_planner_model(
     Returns:
         The model's answer, not yet read.
     """
-    settings = snapshot.settings
-    return chat_model.generate(
-        snapshot=snapshot,
-        step=ModelStep.REFLECT_STAGE_PLANNER,
-        model=settings.get(REFLECT_STAGE_PLANNER_MODEL),
-        thinking=thinking_to_use(
-            settings, REFLECT_STAGE_PLANNER_MODEL, REFLECT_STAGE_PLANNER_THINKING
-        ),
-        instructions=(
-            f"{settings.get(PERSONA_OUTLOOK)}\n\n"
-            f"{settings.get(REFLECT_STAGE_PLANNER_PROMPT)}"
-        ),
-        history=[ChatLine(role=ChatRole.USER, text=description)],
+    return ask_stage_planner_model(
+        chat_model, snapshot, description, REFLECT_STAGE_PLANNER
     )
 
 
@@ -322,7 +284,7 @@ def reflect_moves(snapshot: UserSnapshot, moves: Sequence[Move]) -> list[Move]:
     Returns:
         The Moves named in the Reflect stage's setting, in their order.
     """
-    return understand_moves(moves, snapshot.settings.get(REFLECT_STAGE_MOVES))
+    return stage_moves(moves, snapshot.settings.get(REFLECT_STAGE_MOVES))
 
 
 def open_reflect_journey(
@@ -460,7 +422,7 @@ class ReflectStagePlanner:
             describe_step_notes(journey, terms, snapshot.user.time_zone),
             formulation,
             self._step_reader.describe(snapshot, journey, step.step, formulations),
-            self._gap_notes(user_id, journey),
+            describe_journey_gap_notes(self._repositories, user_id, journey),
             knowledge_entries,
             moves,
             self._repositories.stage_plans.list_for_journey(
@@ -544,23 +506,6 @@ class ReflectStagePlanner:
         if changed != journey:
             self._repositories.journeys.save(changed)
         return changed
-
-    def _gap_notes(self, user_id: UUID, journey: Journey) -> str:
-        """Write the Journey's latest Gap notes for the planner.
-
-        Args:
-            user_id: The User.
-            journey: The Journey.
-
-        Returns:
-            The latest notes with their heading and context; "" for none.
-        """
-        notes: list[GapNote] = self._repositories.gap_notes.list_for_journeys(
-            [journey.id]
-        )
-        return describe_gap_notes_for(
-            self._repositories, user_id, GAP_NOTES_HEADING, notes[-GAP_NOTES_SHOWN:]
-        )
 
     def _ask(
         self,

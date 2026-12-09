@@ -30,7 +30,7 @@ from companion.core.models import (
 )
 from companion.core.recent_messages import RecentMessages
 from companion.core.reflect_planner import describe_for_reflect_planner
-from companion.core.understand_planner import (
+from companion.core.stage_planner import (
     describe_journey_list,
     read_stage_plan_form,
 )

@@ -26,10 +26,16 @@ from companion.core.platform_settings import JOURNEY_DRIFT_LIMIT
 from companion.core.recent_messages import RecentMessages, RecentMessagesReader
 from companion.core.reflect_planner import ReflectStagePlanner
 from companion.core.reply_attempt import ReplyAttempt
+from companion.core.reply_brief import ReplyBrief
 from companion.core.reply_gate import ReplyGate, ReplyNeeded, Stopped
 from companion.core.response_composition import ResponseComposer
+from companion.core.stage_planner import (
+    PlannedStage,
+)
 from companion.core.step_check import StepCheck
-from companion.core.understand_planner import PlannedStage, UnderstandStagePlanner
+from companion.core.understand_planner import (
+    UnderstandStagePlanner,
+)
 from companion.core.understanding import (
     UnderstandingService,
     newest_incoming_message_id,
@@ -399,31 +405,19 @@ class ReplyService:
             ReplyDroppedError: If a new text dropped the try before any of
                 the reply was sent.
         """
-        memory = self._memory_retrieval.recall(
-            snapshot, saved_memory, [], understanding.form.look_up_past
-        )
-        brief = replace(
-            planned.brief,
-            knowledge=self._knowledge_retrieval.recall(snapshot, planned.knowledge),
-        )
-        attempt.raise_if_dropped()
-        reply = self._response_composer.compose(
-            recent,
+        self._compose_and_deliver(
+            message,
             snapshot,
-            brief,
-            memory=memory.text,
-            data_deletion_note=gate_result.data_deletion_note,
-        )
-        self._conversations.deliver_reply(
-            message.user_id,
-            message.conversation_id,
-            message.chat_id,
-            reply.parts,
-            snapshot.settings,
-            reply.sticker.id if reply.sticker else None,
-            None,
-            before_sending=attempt.start_sending,
-            reaction=reply.reaction,
+            attempt,
+            gate_result,
+            recent,
+            replace(
+                planned.brief,
+                knowledge=self._knowledge_retrieval.recall(snapshot, planned.knowledge),
+            ),
+            self._memory_retrieval.recall(
+                snapshot, saved_memory, [], understanding.form.look_up_past
+            ).text,
         )
         self._stage_planners()[planned.brief.direction].record_after_reply(
             snapshot, message.conversation_id, planned
@@ -458,19 +452,59 @@ class ReplyService:
             ReplyDroppedError: If a new text dropped the try before any of
                 the reply was sent.
         """
-        memory = self._memory_retrieval.recall(
-            snapshot, saved_memory, [], understanding.form.look_up_past
+        self._compose_and_deliver(
+            message,
+            snapshot,
+            attempt,
+            gate_result,
+            recent,
+            replace(
+                planned.brief,
+                knowledge=self._knowledge_retrieval.recall(snapshot, planned.knowledge),
+            ),
+            self._memory_retrieval.recall(
+                snapshot, saved_memory, [], understanding.form.look_up_past
+            ).text,
         )
-        brief = replace(
-            planned.brief,
-            knowledge=self._knowledge_retrieval.recall(snapshot, planned.knowledge),
+        self._act_planner.record_direct_ask(
+            snapshot,
+            message.conversation_id,
+            newest_incoming_message_id(recent.messages),
+            planned,
         )
+        self._match_gaps(snapshot, message.conversation_id)
+
+    def _compose_and_deliver(
+        self,
+        message: MessageToAnswer,
+        snapshot: UserSnapshot,
+        attempt: ReplyAttempt,
+        gate_result: ReplyNeeded,
+        recent: RecentMessages,
+        brief: ReplyBrief,
+        memory: str,
+    ) -> None:
+        """Compose and send a reply a Stage Planner planned.
+
+        Args:
+            message: The Message being answered.
+            snapshot: The User who sent it.
+            attempt: This try at the Message.
+            gate_result: What the house rules let through.
+            recent: The Recent Messages.
+            brief: The Reply Brief, with its Knowledge read.
+            memory: What was recalled for the reply.
+
+        Raises:
+            ReplyDroppedError: If a new text dropped the try before any of
+                the reply was sent.
+        """
         attempt.raise_if_dropped()
         reply = self._response_composer.compose(
             recent,
             snapshot,
             brief,
-            memory=memory.text,
+            memory=memory,
             data_deletion_note=gate_result.data_deletion_note,
         )
         self._conversations.deliver_reply(
@@ -484,13 +518,6 @@ class ReplyService:
             before_sending=attempt.start_sending,
             reaction=reply.reaction,
         )
-        self._act_planner.record_direct_ask(
-            snapshot,
-            message.conversation_id,
-            newest_incoming_message_id(recent.messages),
-            planned,
-        )
-        self._match_gaps(snapshot, message.conversation_id)
 
     def _stage_planners(
         self,

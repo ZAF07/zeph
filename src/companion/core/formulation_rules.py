@@ -524,23 +524,6 @@ def is_held_back(formulation: Formulation, counts: EvidenceCounts) -> bool:
     return not support_since_last_brush_off(formulation, counts)
 
 
-def is_sayable(formulation: Formulation, counts: EvidenceCounts) -> bool:
-    """Say whether Zeph may say a Formulation out loud, as its view.
-
-    Args:
-        formulation: The Formulation.
-        counts: Its evidence, added up.
-
-    Returns:
-        True when it was shared (Exploring or Supported and relevant) and
-        brush-offs don't hold it back.
-    """
-    return formulation.status in (
-        FormulationStatus.EXPLORING,
-        FormulationStatus.SUPPORTED_AND_RELEVANT,
-    ) and not is_held_back(formulation, counts)
-
-
 def apply_reaction(
     formulation: Formulation,
     reaction: FormulationReaction,
@@ -578,51 +561,6 @@ def apply_reaction(
     if reaction == FormulationReaction.REJECTED:
         return replace(reacted, rejected_at=formulation.rejected_at or now)
     return reacted
-
-
-def pick_to_share(
-    formulations: Sequence[Formulation],
-    counts_by_id: Mapping[UUID, EvidenceCounts],
-    published_version_ids: Collection[UUID],
-    limits: FormulationLimits,
-    now: datetime,
-) -> Formulation | None:
-    """Pick the Formulation to share next with a User, if any is ready.
-
-    Args:
-        formulations: All of the User's Formulations.
-        counts_by_id: Their evidence, added up, by Formulation ID.
-        published_version_ids: The knowledge versions that are published
-            now.
-        limits: The Admin-set limits.
-        now: The current time.
-
-    Returns:
-        The strongest one that is ready to share and not held back by
-        brush-offs, the oldest on a tie; None if none is.
-    """
-    ready = [
-        formulation
-        for formulation in formulations
-        if ready_to_share(
-            formulation,
-            counts_for(formulation, counts_by_id),
-            formulations,
-            published_version_ids,
-            limits,
-            now,
-        )
-        and not is_held_back(formulation, counts_for(formulation, counts_by_id))
-    ]
-    if not ready:
-        return None
-    return min(
-        ready,
-        key=lambda formulation: (
-            -strength_of(counts_for(formulation, counts_by_id)),
-            formulation.created_at,
-        ),
-    )
 
 
 def list_work(

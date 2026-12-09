@@ -48,6 +48,10 @@ from companion.core.models import (
     UserSnapshot,
 )
 from companion.core.recent_messages import RecentMessages
+from companion.core.stage_planner import (
+    describe_journey_list,
+    read_stage_plan_form,
+)
 from companion.core.step_check import describe_for_step_check
 from companion.core.step_check_rules import (
     StepVerdict,
@@ -57,8 +61,6 @@ from companion.core.step_check_rules import (
 from companion.core.understand_planner import (
     describe_for_understand_planner,
     describe_formulation_for_stage,
-    describe_journey_list,
-    read_stage_plan_form,
 )
 from companion.core.understanding import newest_incoming_message_id
 

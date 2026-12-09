@@ -1,7 +1,7 @@
 """How a User took the Formulations Zeph shared in a Conversation, judged at its end."""
 
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any
 from uuid import UUID
@@ -54,24 +54,6 @@ class UsersFormulations:
 
     formulations: Sequence[Formulation] = ()
     counts_by_id: Mapping[UUID, EvidenceCounts] = field(default_factory=dict)
-
-    def with_changes(self, changed: Sequence[Formulation]) -> "UsersFormulations":
-        """Give the Formulations with some of them changed.
-
-        Args:
-            changed: The Formulations as they are now stored.
-
-        Returns:
-            The same Formulations, each changed one replaced.
-        """
-        by_id = {formulation.id: formulation for formulation in changed}
-        return replace(
-            self,
-            formulations=[
-                by_id.get(formulation.id, formulation)
-                for formulation in self.formulations
-            ],
-        )
 
 
 def formulations_brought_up(

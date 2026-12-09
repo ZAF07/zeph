@@ -2,18 +2,14 @@ from dataclasses import replace
 from datetime import timedelta
 from typing import Any
 
-import pytest
-
 from companion.core.formulation_rules import (
     FEWEST_BRUSH_OFFS_TO_HOLD_BACK,
     apply_reaction,
     is_held_back,
-    is_sayable,
-    pick_to_share,
     plan_statuses,
     with_status_from_evidence,
 )
-from companion.core.models import Formulation, FormulationReaction, FormulationStatus
+from companion.core.models import Formulation, FormulationReaction
 from tests.test_formulation_rules import (
     EXPLORING,
     HYPOTHESISED,
@@ -101,13 +97,11 @@ def test_two_brush_offs_hold_it_back_until_new_support() -> None:
 
     assert twice.brush_offs == FEWEST_BRUSH_OFFS_TO_HOLD_BACK
     assert is_held_back(twice, counts(supporting=2, newest_supporting_days_ago=3))
-    assert not is_sayable(twice, counts(supporting=2, newest_supporting_days_ago=3))
     newer_support = replace(
         counts(supporting=3),
         newest_supporting_at=NOW + timedelta(hours=1),
     )
     assert not is_held_back(twice, newer_support)
-    assert is_sayable(twice, newer_support)
 
 
 def test_brush_offs_count_again_from_one_after_new_support() -> None:
@@ -140,16 +134,6 @@ def test_a_formulation_set_aside_by_evidence_reopens_fresh() -> None:
     assert reopened.brushed_off_at is None
 
 
-@pytest.mark.parametrize(
-    ("status", "sayable"),
-    [(HYPOTHESISED, False), (EXPLORING, True), (SUPPORTED, True), (SET_ASIDE, False)],
-)
-def test_only_exploring_and_supported_formulations_are_sayable(
-    status: FormulationStatus, sayable: bool
-) -> None:
-    assert is_sayable(formulation(status=status), counts(supporting=3)) is sayable
-
-
 def test_the_next_is_shared_only_after_a_reaction_or_after_the_wait() -> None:
     two_at_once = replace(LIMITS, exploring_at_once=2, share_gap=timedelta(days=7))
     no_reaction_yet = formulation(status=EXPLORING, shared_at=NOW - timedelta(days=10))
@@ -170,31 +154,6 @@ def test_the_next_is_shared_only_after_a_reaction_or_after_the_wait() -> None:
         counts(supporting=2),
         [no_reaction_yet],
         limits=replace(two_at_once, next_share_after=timedelta(days=10)),
-    )
-
-
-def test_the_strongest_ready_formulation_is_picked_to_share() -> None:
-    weaker = formulation(created_at=NOW - timedelta(days=9))
-    stronger = formulation()
-    not_ready = formulation()
-    by_id = {
-        weaker.id: counts(supporting=2),
-        stronger.id: counts(supporting=4),
-        not_ready.id: counts(supporting=1),
-    }
-    published = {f.knowledge_version_id for f in (weaker, stronger, not_ready)}
-
-    picked = pick_to_share([weaker, stronger, not_ready], by_id, published, LIMITS, NOW)
-
-    assert picked == stronger
-
-
-def test_a_held_back_formulation_is_never_picked_to_share() -> None:
-    held = formulation(brush_offs=2, brushed_off_at=NOW - timedelta(days=1))
-    by_id = {held.id: counts(supporting=3, newest_supporting_days_ago=4)}
-
-    assert (
-        pick_to_share([held], by_id, {held.knowledge_version_id}, LIMITS, NOW) is None
     )
 
 

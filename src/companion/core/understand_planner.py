@@ -10,17 +10,14 @@ sees Curiosities or Learning Aims. Its form becomes a Reply Brief, and it
 may flag the step to be judged by the Step Check once the reply is sent.
 """
 
-import json
 import logging
-from collections.abc import Collection, Mapping, Sequence
-from dataclasses import dataclass, replace
+from collections.abc import Mapping, Sequence
+from dataclasses import replace
 from datetime import datetime
-from typing import Any
 from uuid import UUID, uuid4
 
 from companion.core.casual_planner import format_knowledge_entry_for_choosing
 from companion.core.direction_rules import (
-    STAGE_DIRECTIONS,
     DriftAction,
     describe_drift_for_planner,
 )
@@ -32,12 +29,11 @@ from companion.core.formulation_rules import (
 from companion.core.formulation_rules import (
     limits_from as formulation_limits_from,
 )
-from companion.core.journey_evidence import WITH_CONTEXT, describe_evidence
+from companion.core.journey_evidence import WITH_CONTEXT
 from companion.core.journey_rules import (
     EXIT_CRITERIA_SETTINGS,
     STEP_GOALS,
     STEP_NAMES,
-    OfferedStep,
     next_step,
     start_step,
 )
@@ -46,9 +42,6 @@ from companion.core.life_map import list_life_areas
 from companion.core.life_threads import RemindedThread, describe_reminded_threads
 from companion.core.memory_retrieval import SavedMemory, format_local_time
 from companion.core.models import (
-    ChatLine,
-    ChatRole,
-    ChosenKnowledge,
     Curiosity,
     CuriosityState,
     Direction,
@@ -61,7 +54,6 @@ from companion.core.models import (
     JourneyStepName,
     JourneyStepStatus,
     KnowledgeEntry,
-    KnowledgeLookup,
     KnowledgeType,
     ModelStep,
     Move,
@@ -72,12 +64,10 @@ from companion.core.models import (
     UserSnapshot,
 )
 from companion.core.platform_settings import (
-    PERSONA_OUTLOOK,
     UNDERSTAND_STAGE_MOVES,
     UNDERSTAND_STAGE_PLANNER_MODEL,
     UNDERSTAND_STAGE_PLANNER_PROMPT,
     UNDERSTAND_STAGE_PLANNER_THINKING,
-    thinking_to_use,
 )
 from companion.core.ports import Clock, Repositories
 from companion.core.recent_messages import RecentMessages, describe_recent_messages
@@ -88,10 +78,24 @@ from companion.core.recognition_rules import (
     summary_due_journey,
 )
 from companion.core.reply_brief import ReplyBrief
+from companion.core.stage_planner import (
+    EARLIER_PLANS_SHOWN,
+    FALLBACK_AIM,
+    PlannedStage,
+    StagePlannerSettings,
+    ask_stage_planner_model,
+    describe_journey_list,
+    describe_steps_so_far,
+    format_earlier_stage_plan,
+    knowledge_lookup,
+    mood_lines,
+    plan_ask_to_go_on,
+    read_stage_plan_form,
+    stage_moves,
+)
 from companion.core.step_check_rules import explore_reached_if_ready
 from companion.core.understanding import (
     describe_understanding,
-    is_whole_number,
     newest_incoming_message_id,
 )
 from companion.core.usage import UsageRecordingChatModel
@@ -101,117 +105,19 @@ logger = logging.getLogger(__name__)
 UNDERSTAND_KNOWLEDGE_TYPES = frozenset(
     {KnowledgeType.CONSTRUCT, KnowledgeType.MECHANISM}
 )
-EARLIER_PLANS_SHOWN = 10
 ASKED_STEPS = frozenset({JourneyStepName.SHARE, JourneyStepName.VALIDATE})
 POINT_STEPS = frozenset({JourneyStepName.VALIDATE, JourneyStepName.RECOGNISE})
 SUMMARY_STEP_AIM = (
     "Sum up what they recognised, in their words, and say it's on their Dashboard."
 )
-FALLBACK_AIM = "Carry on gently toward the step's goal, answering what they said."
 EXPLORE_NOTE = (
     "Don't say the possible reason Zeph has in mind, or hint at it: only ask "
     "about their life."
-)
-ASK_TO_GO_ON_AIM = (
-    "They keep drifting off this, so stop pushing. Say lightly, in a line, "
-    "that they seem distracted, then ask only one thing: do they want to go on "
-    "with it now, or come back to it another time?"
-)
-ASK_TO_GO_ON_NOTE = (
-    "This reply asks nothing else: no question about the topic or the step, "
-    "no possible reason, no pushing on. Either answer is fine."
 )
 ASK_TO_SHARE_NOTE = (
     "Don't say the possible reason Zeph has in mind yet: only ask whether they "
     "want to hear Zeph's theory, and accept a no or a not now warmly."
 )
-
-
-@dataclass(frozen=True)
-class PlannedStage:
-    """What the Understand Stage Planner adds to a reply.
-
-    Attributes:
-        stage_plan: The saved form.
-        brief: The Reply Brief, its Knowledge still to be recalled.
-        knowledge: The Knowledge entries it picked; None for none.
-        journey: The Journey it planned for, as it stands now.
-        summed_up: The recognised Formulation the reply sums up; None for a
-            reply on a step.
-        invitation: The waiting Reflect invitation the summary offers; None
-            for none.
-        step_terms: The terms its step may be taken on (an agreed time
-            come or to come, or only if they raise it); None when the
-            planner keeps no such terms.
-        asks_to_go_on: Whether the reply asks whether they want to go on
-            now or come back another time, after drifting past the limit.
-    """
-
-    stage_plan: StagePlan
-    brief: ReplyBrief
-    knowledge: KnowledgeLookup | None
-    journey: Journey
-    summed_up: Formulation | None = None
-    invitation: Curiosity | None = None
-    step_terms: OfferedStep | None = None
-    asks_to_go_on: bool = False
-
-
-def understand_moves(
-    moves: Sequence[Move], allowed_names: Collection[str]
-) -> list[Move]:
-    """List the Moves the Understand stage may make.
-
-    Args:
-        moves: Every Move, in order.
-        allowed_names: The Admin-set Move names for the stage.
-
-    Returns:
-        The Moves named, in their order; names are matched ignoring case.
-    """
-    allowed = {name.strip().lower() for name in allowed_names}
-    return [move for move in moves if move.name.lower() in allowed]
-
-
-def describe_journey_list(
-    journeys: Sequence[Journey], names: Mapping[UUID, str]
-) -> str:
-    """Write the User's open Journeys at a high level, for the shared base.
-
-    Args:
-        journeys: Their Journeys.
-        names: Each named Journey's plain name, by ID.
-
-    Returns:
-        One line per Journey not ended: its name, stage, next step and
-        status; "None." when there is none.
-    """
-    lines = [
-        f"- {names.get(journey.id, 'Unnamed')}: {journey.stage.value.title()}, "
-        f"step {STEP_NAMES[step.step]}, {journey.status.value}."
-        for journey in journeys
-        if journey.status != JourneyStatus.ENDED
-        and (step := next_step(journey)) is not None
-    ]
-    return "\n".join(lines) or "None."
-
-
-def describe_steps_so_far(journey: Journey) -> str:
-    """Write the evidence the Journey's reached steps kept.
-
-    Args:
-        journey: The Journey.
-
-    Returns:
-        Each reached step with a quote, with its context; "None yet." when
-        none kept one.
-    """
-    lines = [
-        describe_evidence(STEP_NAMES[step.step], step.outcome, step.outcome_context)
-        for step in journey.steps
-        if step.status == JourneyStepStatus.REACHED and step.outcome
-    ]
-    return "\n".join(lines) or "None yet."
 
 
 def describe_formulation_for_stage(
@@ -238,21 +144,6 @@ def describe_formulation_for_stage(
         f"Still missing:\n{missing or '- Nothing listed.'}\n"
         f"What Zeph could ask:\n{questions or '- Nothing listed.'}"
     )
-
-
-def format_earlier_stage_plan(stage_plan: StagePlan) -> str:
-    """Write one earlier Stage Planner form for the next call.
-
-    Args:
-        stage_plan: The form.
-
-    Returns:
-        E.g. "- Share: Ask whether they want to hear the theory (check: no)."
-    """
-    form = stage_plan.form
-    read = f" Read: {form.read}" if form.read else ""
-    check = "yes" if form.check_step_exit else "no"
-    return f"- {STEP_NAMES[stage_plan.step]}: {form.step_aim}{read} (check: {check})."
 
 
 def describe_for_understand_planner(
@@ -336,68 +227,6 @@ def describe_for_understand_planner(
     )
 
 
-def read_move_name(value: object, moves: Sequence[Move]) -> str | None:
-    """Read a Move's name, keeping it only when it may be made.
-
-    Args:
-        value: The name given.
-        moves: The Moves it may make.
-
-    Returns:
-        The Move's name as stored; None for none, or one it may not make.
-    """
-    if not isinstance(value, str):
-        return None
-    return next(
-        (move.name for move in moves if move.name.lower() == value.strip().lower()),
-        None,
-    )
-
-
-def read_stage_plan_form(
-    answer: str,
-    knowledge_entries: Mapping[int, KnowledgeEntry],
-    moves: Sequence[Move],
-) -> StagePlanForm | None:
-    """Read the Understand Stage Planner's answer.
-
-    Args:
-        answer: The model's answer, as JSON.
-        knowledge_entries: The Knowledge it was shown, by number.
-        moves: The Moves it was shown.
-
-    Returns:
-        The form, with unknown Knowledge numbers and Moves dropped; None
-        when it can't be read or has no step aim.
-    """
-    try:
-        parsed: Any = json.loads(answer)
-    except ValueError:
-        return None
-    if not isinstance(parsed, dict):
-        return None
-    step_aim = parsed.get("step_aim")
-    if not isinstance(step_aim, str) or not step_aim.strip():
-        return None
-    read = parsed.get("read")
-    numbers = parsed.get("knowledge")
-    knowledge = tuple(
-        dict.fromkeys(
-            knowledge_entries[number].version_id
-            for number in (numbers if isinstance(numbers, list) else [])
-            if is_whole_number(number) and number in knowledge_entries
-        )
-    )
-    return StagePlanForm(
-        step_aim=step_aim.strip(),
-        read=read.strip() if isinstance(read, str) else "",
-        knowledge=knowledge,
-        lead_move=read_move_name(parsed.get("lead_move"), moves),
-        support_move=read_move_name(parsed.get("support_move"), moves),
-        check_step_exit=parsed.get("check_step_exit") is True,
-    )
-
-
 def says_the_reason(step: JourneyStepName, form: StagePlanForm) -> bool:
     """Say whether a reply may say the possible reason, by code's rule.
 
@@ -469,45 +298,6 @@ def understand_reply_brief(
         support_move=by_name.get(form.support_move) if form.support_move else None,
         tone=mood_lines(understanding),
     )
-
-
-def knowledge_lookup(
-    form: StagePlanForm, knowledge_entries: Mapping[int, KnowledgeEntry]
-) -> KnowledgeLookup | None:
-    """List the Knowledge a Stage Planner's form picked, for recall.
-
-    Args:
-        form: The form, its Knowledge already held to the entries shown.
-        knowledge_entries: The entries it was shown, by number.
-
-    Returns:
-        The picked entries by version and name, in order; None for none.
-    """
-    if not form.knowledge:
-        return None
-    names = {entry.version_id: entry.name for entry in knowledge_entries.values()}
-    return KnowledgeLookup(
-        entries=tuple(
-            ChosenKnowledge(version_id=version_id, name=names[version_id])
-            for version_id in form.knowledge
-        )
-    )
-
-
-def mood_lines(understanding: Understanding) -> tuple[str, ...]:
-    """Write how the User seems, for the Reply Brief's tone.
-
-    Args:
-        understanding: The Understanding of their latest message.
-
-    Returns:
-        One line with their mood and its intensity; none when no mood was
-        read.
-    """
-    form = understanding.form
-    if not form.mood:
-        return ()
-    return (f"How they seem: {form.mood} ({form.intensity.value}).",)
 
 
 def formulation_ready_to_share(
@@ -603,79 +393,31 @@ def reach_explore_if_ready(
     return reached
 
 
-def ask_to_go_on_brief(
-    journey: Journey, name: str, understanding: Understanding
-) -> ReplyBrief:
-    """Write the Reply Brief that asks whether to go on, after drifting.
+UNDERSTAND_STAGE_PLANNER = StagePlannerSettings(
+    step=ModelStep.UNDERSTAND_STAGE_PLANNER,
+    model=UNDERSTAND_STAGE_PLANNER_MODEL,
+    thinking=UNDERSTAND_STAGE_PLANNER_THINKING,
+    prompt=UNDERSTAND_STAGE_PLANNER_PROMPT,
+)
+
+
+def ask_understand_stage_planner_model(
+    chat_model: UsageRecordingChatModel, snapshot: UserSnapshot, description: str
+) -> str:
+    """Make the Understand Stage Planner's model call, as the reply path makes it.
+
+    The reply path and the Eval both call this (`ask_stage_planner_model`).
 
     Args:
-        journey: The Journey they drifted off.
-        name: Its plain name.
-        understanding: The Understanding, for the mood.
+        chat_model: Plans the reply and records the tokens used.
+        snapshot: The User being answered.
+        description: What the planner is given.
 
     Returns:
-        A Brief on the Journey's stage whose aim only asks whether they want
-        to go on with it now or come back another time.
+        The model's answer, not yet read.
     """
-    return ReplyBrief(
-        direction=STAGE_DIRECTIONS[journey.stage],
-        aim=(
-            f"What this reply is for: the {journey.stage.value.capitalize()} "
-            f'Journey on "{name}".\n'
-            f"This reply's aim: {ASK_TO_GO_ON_AIM}\n{ASK_TO_GO_ON_NOTE}"
-        ),
-        tone=mood_lines(understanding),
-    )
-
-
-def plan_ask_to_go_on(
-    repositories: Repositories,
-    understanding: Understanding,
-    recent: RecentMessages,
-    journey: Journey,
-    name: str,
-    now: datetime,
-    step_terms: OfferedStep | None = None,
-) -> PlannedStage | None:
-    """Plan the reply that asks whether to go on, with no model call.
-
-    Its form is saved like any Stage Planner form, with no Step Check.
-
-    Args:
-        repositories: Where Stage Planner forms are stored.
-        understanding: The Understanding of their latest message.
-        recent: The Recent Messages, ending with the Message.
-        journey: The Journey they drifted off.
-        name: Its plain name.
-        now: The current time.
-        step_terms: The terms its step may be taken on, for a Reflect
-            Journey; None otherwise.
-
-    Returns:
-        The saved form and the Reply Brief, marked as asking; None when the
-        Journey has no step left.
-    """
-    step = next_step(journey)
-    if step is None:
-        return None
-    stage_plan = StagePlan(
-        id=uuid4(),
-        user_id=journey.user_id,
-        journey_id=journey.id,
-        conversation_id=recent.conversation_id,
-        message_id=newest_incoming_message_id(recent.messages),
-        step=step.step,
-        form=StagePlanForm(step_aim=ASK_TO_GO_ON_AIM),
-        made_at=now,
-    )
-    repositories.stage_plans.add(stage_plan)
-    return PlannedStage(
-        stage_plan=stage_plan,
-        brief=ask_to_go_on_brief(journey, name, understanding),
-        knowledge=None,
-        journey=journey,
-        step_terms=step_terms,
-        asks_to_go_on=True,
+    return ask_stage_planner_model(
+        chat_model, snapshot, description, UNDERSTAND_STAGE_PLANNER
     )
 
 
@@ -772,7 +514,7 @@ class UnderstandStagePlanner:
             return plan_ask_to_go_on(
                 self._repositories, understanding, recent, journey, name, now
             )
-        moves = understand_moves(
+        moves = stage_moves(
             self._repositories.moves.list_all(),
             snapshot.settings.get(UNDERSTAND_STAGE_MOVES),
         )
@@ -1028,22 +770,9 @@ class UnderstandStagePlanner:
         Returns:
             The form; None if the call failed or the answer can't be read.
         """
-        settings = snapshot.settings
         try:
-            answer = self._chat_model.generate(
-                snapshot=snapshot,
-                step=ModelStep.UNDERSTAND_STAGE_PLANNER,
-                model=settings.get(UNDERSTAND_STAGE_PLANNER_MODEL),
-                thinking=thinking_to_use(
-                    settings,
-                    UNDERSTAND_STAGE_PLANNER_MODEL,
-                    UNDERSTAND_STAGE_PLANNER_THINKING,
-                ),
-                instructions=(
-                    f"{settings.get(PERSONA_OUTLOOK)}\n\n"
-                    f"{settings.get(UNDERSTAND_STAGE_PLANNER_PROMPT)}"
-                ),
-                history=[ChatLine(role=ChatRole.USER, text=description)],
+            answer = ask_understand_stage_planner_model(
+                self._chat_model, snapshot, description
             )
         except Exception:
             logger.exception("The Understand Stage Planner call failed")

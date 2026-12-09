@@ -42,7 +42,6 @@ from companion.core.direction_rules import (
     journey_name,
 )
 from companion.core.formulation_rules import count_evidence_by_formulation
-from companion.core.gap_notes import describe_gap_notes_for
 from companion.core.journey_evidence import WITH_CONTEXT
 from companion.core.journey_rules import (
     EXIT_CRITERIA_SETTINGS,
@@ -65,12 +64,9 @@ from companion.core.life_threads import RemindedThread, describe_reminded_thread
 from companion.core.memory_retrieval import SavedMemory, format_local_time
 from companion.core.models import (
     ActAsk,
-    ChatLine,
-    ChatRole,
     DirectAskRecord,
     Direction,
     Formulation,
-    GapNote,
     Journey,
     JourneyStage,
     JourneyStatus,
@@ -93,25 +89,26 @@ from companion.core.platform_settings import (
     ACT_STAGE_PLANNER_THINKING,
     INVITATION_LINES_ACT_NO_FORMULATION,
     INVITATION_LINES_ACT_OPEN_FORMULATIONS,
-    PERSONA_OUTLOOK,
-    thinking_to_use,
 )
 from companion.core.ports import Clock, Embedder, Repositories
 from companion.core.recent_messages import RecentMessages, describe_recent_messages
-from companion.core.reflect_planner import GAP_NOTES_HEADING, describe_step_notes
 from companion.core.reply_brief import ReplyBrief
-from companion.core.understand_planner import (
+from companion.core.stage_planner import (
     EARLIER_PLANS_SHOWN,
     FALLBACK_AIM,
     PlannedStage,
+    StagePlannerSettings,
+    ask_stage_planner_model,
+    describe_journey_gap_notes,
     describe_journey_list,
+    describe_step_notes,
     describe_steps_so_far,
     format_earlier_stage_plan,
     knowledge_lookup,
     mood_lines,
     plan_ask_to_go_on,
     read_stage_plan_form,
-    understand_moves,
+    stage_moves,
 )
 from companion.core.understanding import (
     describe_understanding,
@@ -122,7 +119,6 @@ from companion.core.usage import UsageRecordingChatModel
 logger = logging.getLogger(__name__)
 
 ACT_KNOWLEDGE_TYPES = frozenset({KnowledgeType.PRACTICE})
-GAP_NOTES_SHOWN = 10
 PRACTICES_NOW_SHOWN = 2
 DIRECT_ASK_AIM = "What this reply is for: their Direct ask for help."
 FALLBACK_DIRECT_ASK_AIM = "Answer what they asked warmly, in a line or two."
@@ -442,13 +438,20 @@ def brief_with_moves(
     )
 
 
+ACT_STAGE_PLANNER = StagePlannerSettings(
+    step=ModelStep.ACT_STAGE_PLANNER,
+    model=ACT_STAGE_PLANNER_MODEL,
+    thinking=ACT_STAGE_PLANNER_THINKING,
+    prompt=ACT_STAGE_PLANNER_PROMPT,
+)
+
+
 def ask_act_stage_planner_model(
     chat_model: UsageRecordingChatModel, snapshot: UserSnapshot, description: str
 ) -> str:
     """Make the Act Stage Planner's model call, as the reply path makes it.
 
-    The Outlook comes before the planner's prompt, with its model and
-    thinking. The reply path and the Eval both call this.
+    The reply path and the Eval both call this (`ask_stage_planner_model`).
 
     Args:
         chat_model: Plans the reply and records the tokens used.
@@ -458,19 +461,7 @@ def ask_act_stage_planner_model(
     Returns:
         The model's answer, not yet read.
     """
-    settings = snapshot.settings
-    return chat_model.generate(
-        snapshot=snapshot,
-        step=ModelStep.ACT_STAGE_PLANNER,
-        model=settings.get(ACT_STAGE_PLANNER_MODEL),
-        thinking=thinking_to_use(
-            settings, ACT_STAGE_PLANNER_MODEL, ACT_STAGE_PLANNER_THINKING
-        ),
-        instructions=(
-            f"{settings.get(PERSONA_OUTLOOK)}\n\n{settings.get(ACT_STAGE_PLANNER_PROMPT)}"
-        ),
-        history=[ChatLine(role=ChatRole.USER, text=description)],
-    )
+    return ask_stage_planner_model(chat_model, snapshot, description, ACT_STAGE_PLANNER)
 
 
 def act_moves(snapshot: UserSnapshot, moves: Sequence[Move]) -> list[Move]:
@@ -483,7 +474,7 @@ def act_moves(snapshot: UserSnapshot, moves: Sequence[Move]) -> list[Move]:
     Returns:
         The Moves named in the Act stage's setting, in their order.
     """
-    return understand_moves(moves, snapshot.settings.get(ACT_STAGE_MOVES))
+    return stage_moves(moves, snapshot.settings.get(ACT_STAGE_MOVES))
 
 
 def open_act_journey(journeys: Sequence[Journey], journey_id: UUID) -> Journey | None:
@@ -694,7 +685,7 @@ class ActStagePlanner:
             describe_step_notes(journey, terms, snapshot.user.time_zone),
             formulation,
             self._step_reader.describe(snapshot, journey, step.step, formulations),
-            self._gap_notes(user_id, journey),
+            describe_journey_gap_notes(self._repositories, user_id, journey),
             describe_practices(knowledge_entries, moves),
             self._repositories.stage_plans.list_for_journey(
                 journey.id, EARLIER_PLANS_SHOWN
@@ -975,23 +966,6 @@ class ActStagePlanner:
             return ""
         return describe_another_time(
             describe_observation(observation), observation.source_excerpt
-        )
-
-    def _gap_notes(self, user_id: UUID, journey: Journey) -> str:
-        """Write the Journey's latest Gap notes for the planner.
-
-        Args:
-            user_id: The User.
-            journey: The Journey.
-
-        Returns:
-            The latest notes with their heading and context; "" for none.
-        """
-        notes: list[GapNote] = self._repositories.gap_notes.list_for_journeys(
-            [journey.id]
-        )
-        return describe_gap_notes_for(
-            self._repositories, user_id, GAP_NOTES_HEADING, notes[-GAP_NOTES_SHOWN:]
         )
 
     def _call(self, snapshot: UserSnapshot, description: str) -> str | None:

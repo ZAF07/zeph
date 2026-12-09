@@ -34,7 +34,7 @@ from companion.core.models import (
     UserSnapshot,
 )
 from companion.core.recent_messages import RecentMessages
-from companion.core.understand_planner import (
+from companion.core.stage_planner import (
     describe_journey_list,
     read_stage_plan_form,
 )

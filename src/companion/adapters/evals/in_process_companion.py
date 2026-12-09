@@ -43,10 +43,7 @@ from companion.core.formulations import FormulationKeeper
 from companion.core.journey_judging import JourneyJudge
 from companion.core.model_call_log import ModelCallLog, start_trace
 from companion.core.models import (
-    ChatLine,
-    ChatRole,
     KnowledgeLinkKind,
-    ModelStep,
     Move,
     Observation,
     PhotoImage,
@@ -58,15 +55,7 @@ from companion.core.observations import ObservationKeeper
 from companion.core.past_day import PastDayTool
 from companion.core.platform_settings import (
     CONVERSATION_QUIET_GAP,
-    PERSONA_OUTLOOK,
-    STEP_CHECK_MODEL,
-    STEP_CHECK_PROMPT,
-    STEP_CHECK_THINKING,
     UNDERSTAND_STAGE_MOVES,
-    UNDERSTAND_STAGE_PLANNER_MODEL,
-    UNDERSTAND_STAGE_PLANNER_PROMPT,
-    UNDERSTAND_STAGE_PLANNER_THINKING,
-    thinking_to_use,
 )
 from companion.core.ports import ChatModel, Embedder, PhotoViewer, Repositories
 from companion.core.post_conversation import DayMemoryWriter
@@ -74,7 +63,11 @@ from companion.core.reflect_planner import (
     ask_reflect_stage_planner_model,
     reflect_moves,
 )
-from companion.core.understand_planner import understand_moves
+from companion.core.stage_planner import (
+    stage_moves,
+)
+from companion.core.step_check import ask_step_check_model
+from companion.core.understand_planner import ask_understand_stage_planner_model
 from companion.core.usage import UsageLimiter, UsageRecordingChatModel
 from companion.core.user_snapshot import UserSnapshotLoader
 
@@ -773,23 +766,11 @@ class InProcessCompanion:
         """
         snapshot = self._snapshot_in_trace(TraceKind.MESSAGE)
         settings = snapshot.settings
-        moves = understand_moves(
+        moves = stage_moves(
             self._repositories.moves.list_all(), settings.get(UNDERSTAND_STAGE_MOVES)
         )
-        answer = self._logged_chat_model().generate(
-            snapshot=snapshot,
-            step=ModelStep.UNDERSTAND_STAGE_PLANNER,
-            model=settings.get(UNDERSTAND_STAGE_PLANNER_MODEL),
-            thinking=thinking_to_use(
-                settings,
-                UNDERSTAND_STAGE_PLANNER_MODEL,
-                UNDERSTAND_STAGE_PLANNER_THINKING,
-            ),
-            instructions=(
-                f"{settings.get(PERSONA_OUTLOOK)}\n\n"
-                f"{settings.get(UNDERSTAND_STAGE_PLANNER_PROMPT)}"
-            ),
-            history=[ChatLine(role=ChatRole.USER, text=describe(snapshot, moves))],
+        answer = ask_understand_stage_planner_model(
+            self._logged_chat_model(), snapshot, describe(snapshot, moves)
         )
         return answer, moves
 
@@ -862,14 +843,8 @@ class InProcessCompanion:
             EvalSetupError: If no User is connected.
         """
         snapshot = self._snapshot_in_trace(TraceKind.MESSAGE)
-        settings = snapshot.settings
-        return self._logged_chat_model().generate(
-            snapshot=snapshot,
-            step=ModelStep.STEP_CHECK,
-            model=settings.get(STEP_CHECK_MODEL),
-            thinking=thinking_to_use(settings, STEP_CHECK_MODEL, STEP_CHECK_THINKING),
-            instructions=settings.get(STEP_CHECK_PROMPT),
-            history=[ChatLine(role=ChatRole.USER, text=describe(snapshot))],
+        return ask_step_check_model(
+            self._logged_chat_model(), snapshot, describe(snapshot)
         )
 
     def keep_formulations(self) -> None:

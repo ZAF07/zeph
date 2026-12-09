@@ -67,6 +67,9 @@ from companion.core.ports import Clock, Embedder, Repositories
 from companion.core.recognition import Recognition, is_at_recognise
 from companion.core.recognition_rules import describe_points
 from companion.core.reflect_planner import open_reflect_journey
+from companion.core.stage_planner import (
+    describe_steps_so_far,
+)
 from companion.core.step_check_rules import (
     StepVerdict,
     act_judgement,
@@ -85,7 +88,6 @@ from companion.core.step_check_rules import (
 from companion.core.transcripts import to_transcript_lines
 from companion.core.understand_planner import (
     POINT_STEPS,
-    describe_steps_so_far,
     open_understand_journey,
     reach_explore_if_ready,
 )
@@ -151,6 +153,32 @@ def describe_for_step_check(
         f"{act_part}"
         f"The Conversation so far, ending with Zeph's reply just sent:\n"
         f"{transcript}"
+    )
+
+
+def ask_step_check_model(
+    chat_model: UsageRecordingChatModel, snapshot: UserSnapshot, description: str
+) -> str:
+    """Make the Step Check's model call, as the reply path makes it.
+
+    The reply path and the Eval both call this.
+
+    Args:
+        chat_model: Checks the step and records the tokens used.
+        snapshot: The User who was answered.
+        description: What the Step Check is given.
+
+    Returns:
+        The model's answer, not yet read.
+    """
+    settings = snapshot.settings
+    return chat_model.generate(
+        snapshot=snapshot,
+        step=ModelStep.STEP_CHECK,
+        model=settings.get(STEP_CHECK_MODEL),
+        thinking=thinking_to_use(settings, STEP_CHECK_MODEL, STEP_CHECK_THINKING),
+        instructions=settings.get(STEP_CHECK_PROMPT),
+        history=[ChatLine(role=ChatRole.USER, text=description)],
     )
 
 
@@ -563,18 +591,8 @@ class StepCheck:
         Returns:
             The verdict; None if the call failed or the answer can't be read.
         """
-        settings = snapshot.settings
         try:
-            answer = self._chat_model.generate(
-                snapshot=snapshot,
-                step=ModelStep.STEP_CHECK,
-                model=settings.get(STEP_CHECK_MODEL),
-                thinking=thinking_to_use(
-                    settings, STEP_CHECK_MODEL, STEP_CHECK_THINKING
-                ),
-                instructions=settings.get(STEP_CHECK_PROMPT),
-                history=[ChatLine(role=ChatRole.USER, text=description)],
-            )
+            answer = ask_step_check_model(self._chat_model, snapshot, description)
         except Exception:
             logger.exception("The Step Check call failed")
             return None
