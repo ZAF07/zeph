@@ -1,6 +1,6 @@
 # 10 — Drift, and Follow-ups set the Direction
 
-Status: in-progress
+Status: completed
 Track: A
 Blocked by: 05
 
@@ -21,12 +21,12 @@ Keeping a Journey on track, and picking it up when a Follow-up lands.
 
 ## Acceptance criteria
 
-- [ ] Seam 2: drift count, limit and drift-out as a brush-off (tests).
-- [ ] Seam 1: two drifts get pull-backs; the third goes to Casual and counts a brush-off; two drift-outs on a step pause it.
-- [ ] Struggling mid-Journey goes to Casual with no pull-back and no drift counted (test).
-- [ ] A reply to a sent Follow-up starts in that Journey's stage (test).
-- [ ] The drift limit is a Platform Setting.
-- [ ] `/run`: drift three times during an Understand Journey; the replies pull back twice, then go casual; the Direction records show the count.
+- [x] Seam 2: drift count, limit and drift-out as a brush-off (tests). *(Changed by the owner, 9 Dec 2026: past the limit Zeph asks whether to go on now or another time, and Journey judging applies the answer, a brush-off when ignored. See "Change after review".)*
+- [x] Seam 1: two drifts get pull-backs; the third goes to Casual and counts a brush-off; two drift-outs on a step pause it. *(As changed by the owner: the third asks whether to go on; "go on" gets fresh pull-backs; drifting again goes Casual and judging counts the brush-off, two of which pause it.)*
+- [x] Struggling mid-Journey goes to Casual with no pull-back and no drift counted (test).
+- [x] A reply to a sent Follow-up starts in that Journey's stage (test).
+- [x] The drift limit is a Platform Setting.
+- [x] `/run`: drift three times during an Understand Journey; the replies pull back twice, then go casual; the Direction records show the count. *(As changed: then ask whether to go on; the answer decides.)*
 
 ## Blocked by
 
@@ -132,3 +132,14 @@ How it's built:
   - **Owner to OK:** the Director prompt now counts everyday topics during a Journey as Drift, and "light or happy → Casual" holds only while already Casual. This came from the `/run`.
   - "A time" given in answer is applied by Journey judging's existing time rule. The `/run` showed "not now", and the Seam 1 tests show the brush-off.
 - **Standards:** no hard breach, no dead code. Fixed: one `is_past_limit` helper for the three "past the limit" checks; `describe_pull_back` renamed `describe_drift_for_planner`; a broken docstring line. Left: `PlannedStage.asks_to_go_on` (the one flag the Understand planner reads to keep the ask), and `plan_ask_to_go_on` living in `understand_planner.py` beside `PlannedStage`, which the Reflect planner already imports from there (moving it would make an import loop).
+
+### Final checks (9 Dec 2026)
+
+- Full `uv run pytest`: **3159 passed** (9 min 3 s).
+- `ruff check`, `ruff format --check` and `mypy src` (349 files) are clean.
+- Web: `pnpm lint`, `format:check` and `typecheck` are clean; `pnpm vitest run` gives 937 passed.
+
+## Completion
+
+- Completed: 2026-12-09
+- Commit: <filled in after the merge>
