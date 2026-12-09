@@ -130,6 +130,15 @@ Covered by this issue's design, not by prompt wording: the Direct ask no longer 
 - **Seen in the run, not this issue's code:** the Step Check's notes still sometimes say "her" (noted in issue 08); Eli's "still on the saying yes thing: what can I do about it?" in a new Conversation after an offer in the earlier one was read as "practices now" without offering again (the planner sees only this Conversation's earlier Direct asks, but recent messages across Conversations).
 - **Checks:** `uv run pytest` 3166 passed (after the code-review fixes); `ruff check`, `ruff format --check` and `mypy src` (352 files) clean; `pnpm lint`, `format:check`, `typecheck` pass and `pnpm test` 937 passed.
 
+### Rebase onto issue 10 (9 Dec 2026)
+
+- Issue 10 (Drift, Follow-ups set the Direction) merged first with its own migration 0157, so this issue's migration is now **0158** (`down_revision` 0157). Its previous seed hash for `conversation_director_prompt` is now issue 10's version; the fixtures are in `tests/seed_prompts_before_0158/` (issue 10 keeps `seed_prompts_before_0157/`).
+- **Drift and the Act Stage Planner:** the Act planner now takes issue 10's `drift` action like the other two: a pull-back note in its input ("whether they drifted off this step", and a pull-back line in its prompt), and past the limit the shared `plan_ask_to_go_on` reply with no model call. A Direct ask is never a Drift (`journey_drifted_from` returns None for it; the Director prompt says `drift` is false on a Direct ask), since it has no step to pull back to.
+- Director prompt merged: issue 10's Casual and Drift rules kept, with the Direct ask rule and the `direct_ask` field added to its JSON. `DirectionChoice` carries both `drift` and `direct_ask`; `ListedJourney` both `follow_up_due` and `direct_ask`; `DirectionRecord` both `drifted` and `direct_ask`.
+- Tests: `test_a_drift_on_an_act_journey_is_pulled_back_by_the_act_planner`; full suite after the rebase 3197 passed (before this one test was added), `pnpm test` 938 passed, ruff, format and mypy clean.
+- `/run` after the rebase (fresh database migrated to 0158, same setup): an Act Tier User's ask → Director → Direct ask → Act Stage Planner offer; "practices now please" → Act Journey and Change Plan (goal with its note); "ok, which ones?" → Act at Pick a practice with no Director call. An off-topic "anyway did you see the football last night?" was taken by the real Director as Casual, not a Drift (issue 10's Director prompt), so the Act pull-back was checked by the test above.
+- My branch's commits were squashed into one before the rebase. The handover note I had added to issue 10 was dropped (issue 10 is archived).
+
 ## Completion
 
 - Completed: 2026-12-09

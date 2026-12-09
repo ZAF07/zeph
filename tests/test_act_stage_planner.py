@@ -3,12 +3,18 @@ from datetime import timedelta
 
 from sqlalchemy import text
 
+from companion.core.direction_rules import PULL_BACK_NOTE
 from companion.core.journey_evidence import NO_CONTEXT
 from companion.core.journey_rules import STEP_GOALS
 from companion.core.models import JourneyStepName
-from tests.fakes import FakeChatChannel, stage_plan_answer, step_check_answer
+from tests.fakes import (
+    FakeChatChannel,
+    director_answer,
+    stage_plan_answer,
+    step_check_answer,
+)
 from tests.knowledge_base_helpers import add_knowledge, knowledge_version
-from tests.telegram_helpers import auth_headers
+from tests.telegram_helpers import auth_headers, send_to_webhook, telegram_text_update
 from tests.test_act_steps import (
     GOAL_SAID,
     PRACTICE,
@@ -374,3 +380,27 @@ def test_a_try_told_after_the_one_the_step_check_kept_is_judged_at_the_end(
 
     tries = the_change_plan(world)["tries"]
     assert [item["how_it_went"] for item in tries] == [TRIED_SAID, SECOND_TRY]
+
+
+def test_a_drift_on_an_act_journey_is_pulled_back_by_the_act_planner(
+    world: World,
+) -> None:
+    acting(world)
+    take_act_step(world, "ok so what do I change")
+    world.clock.advance(timedelta(minutes=1))
+    world.chat_model.script_director(
+        director_answer("act", 1, "They went to the football.", drift=True)
+    )
+    world.chat_model.script_act_stage_planner(stage_plan_answer("Pull them back."))
+    world.chat_model.script("ha, hold that thought")
+
+    send_to_webhook(world.client, telegram_text_update("anyway did you see the match?"))
+
+    shown = world.chat_model.act_stage_planner_calls[-1].history[0].text
+    assert PULL_BACK_NOTE in shown
+    latest = rows(world, "SELECT * FROM directions ORDER BY position DESC LIMIT 1")[0]
+    assert (latest["direction"], latest["drifted"], latest["drift_count"]) == (
+        "act",
+        True,
+        1,
+    )

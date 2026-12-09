@@ -308,7 +308,7 @@ def test_the_another_time_journey_picked_is_a_direct_ask_on_it() -> None:
     for direction in ("act", "understand"):
         answer = json.dumps({"direction": direction, "journey": 1, "reason": "Yes."})
         assert read_director_choice(answer, [another], may_direct_ask=True) == (
-            DirectionChoice(Direction.ACT, another.journey_id, "Yes.", True)
+            DirectionChoice(Direction.ACT, another.journey_id, "Yes.", direct_ask=True)
         )
 
 
