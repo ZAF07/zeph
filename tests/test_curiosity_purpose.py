@@ -130,7 +130,7 @@ def test_look_backs_commitments_and_guesses_are_saved_for_the_life_map(
     }
 
 
-def test_a_next_move_is_saved_with_the_purpose_and_target_it_names_or_not_at_all(
+def test_curiosity_keeping_writes_no_journey_curiosity(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -143,8 +143,7 @@ def test_a_next_move_is_saved_with_the_purpose_and_target_it_names_or_not_at_all
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
     version_id = publish_pleasing(engine, embedder)
-    formulation_id = seed_formulation(engine, clock, version_id, status="set_aside")
-    open_id = seed_formulation(
+    seed_formulation(
         engine,
         clock,
         version_id,
@@ -152,7 +151,6 @@ def test_a_next_move_is_saved_with_the_purpose_and_target_it_names_or_not_at_all
         hypothesis="They may rush.",
         shared_at=clock.now() - timedelta(days=3),
     )
-    seed_formulation(engine, clock, version_id, hypothesis="Not told yet.")
     next_move = {"aim": "next_move", "area": None}
 
     end_conversation(
@@ -163,37 +161,33 @@ def test_a_next_move_is_saved_with_the_purpose_and_target_it_names_or_not_at_all
         seeded_settings,
         "still stuck on deploying the app, and my boss asked me to stay late",
         [
-            {
-                **new_curiosity(ask=HOST),
-                **next_move,
-                "purpose": "life_map",
-                "area": "work",
-            },
+            {**new_curiosity(ask=HOST), **next_move, "area": "work"},
             {
                 **new_curiosity(ask=SAYING_NO),
                 **next_move,
                 "purpose": "journey",
                 "journey": 1,
             },
-            {**new_curiosity(ask=NO_PURPOSE), **next_move, "area": "home"},
+            {**new_curiosity(ask=NO_PURPOSE), **next_move},
         ],
     )
 
     shown = keeper_saw(chat_model)
-    assert "Journeys: possible reasons Zeph told them and is exploring" in shown
-    assert "[1] They may rush." in shown
-    assert PLEASING_HYPOTHESIS not in shown
-    assert "Not told yet." not in shown
+    assert "Journeys:" not in shown
+    assert "They may rush." not in shown
     assert "- work (Work and career). Missing: " in shown
-    host, saying_no = row_with(engine, HOST), row_with(engine, SAYING_NO)
+    host = row_with(engine, HOST)
     assert (host["purpose"], host["life_area"], host["formulation_id"]) == (
         "life_map",
         "work",
         None,
     )
-    assert (saying_no["purpose"], saying_no["life_area"]) == ("journey", None)
-    assert saying_no["formulation_id"] == open_id != formulation_id
-    assert NO_PURPOSE not in {row["question"] for row in stored_curiosities(engine)}
+    questions = {row["question"] for row in stored_curiosities(engine)}
+    assert SAYING_NO not in questions
+    assert NO_PURPOSE not in questions
+    assert [
+        row for row in stored_curiosities(engine) if row["purpose"] == "journey"
+    ] == []
 
 
 def test_a_life_map_curiosity_is_saved_with_its_purpose_and_target(

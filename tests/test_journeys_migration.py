@@ -35,7 +35,6 @@ def test_the_migration_reloads_the_casual_planner_prompt_where_unedited(
         stored_setting(engine, "casual_planner_prompt")
         == (seeded_settings["casual_planner_prompt"])
     )
-    assert '"journey_step": null' in seeded_settings["casual_planner_prompt"]
 
 
 def test_the_migration_keeps_a_casual_planner_prompt_an_admin_edited(
@@ -172,7 +171,7 @@ def test_the_follow_up_migration_reloads_judging_and_casual_planner_prompts_if_u
     for key in ("journey_judging_prompt", "reply_plan_prompt"):
         stored = stored_setting(engine, key_after_rename(key))
         assert stored == seeded_settings[key_after_rename(key)]
-        assert "make it Friday instead" in stored
+    assert "make it Friday instead" in seeded_settings["journey_judging_prompt"]
 
 
 def test_the_follow_up_migration_keeps_prompts_an_admin_edited(

@@ -16,7 +16,7 @@ from tests.test_understanding_migrations import downgrade_to
 SEED_PROMPTS_BEFORE_0160 = Path(__file__).parent / "seed_prompts_before_0160"
 RELOADED_PROMPTS = ("casual_planner_prompt", "curiosity_keeping_prompt")
 EDITED = "Plan the reply. (Edited by an Admin.)"
-JOURNEY_AIM = {
+JOURNEY_AIM: dict[str, Any] = {
     "aim": "Where it shows up for them",
     "source": "conversation",
     "status": "learning",
@@ -32,7 +32,7 @@ JOURNEY_AIM = {
     "formulation_id": str(uuid4()),
     "journey_step_id": str(uuid4()),
 }
-LIFE_MAP_AIM = {
+LIFE_MAP_AIM: dict[str, Any] = {
     **JOURNEY_AIM,
     "aim": "Their work",
     "purpose": "life_map",
@@ -169,8 +169,8 @@ def test_the_retired_invitation_lines_are_deleted(
         store_prompts(
             engine,
             {
-                "invitation_lines_start_reflect": ["Want to look at it?"],
-                "invitation_lines_start_act": ["Want to try something?"],
+                "invitation_lines_start_reflect": "Want to look at it?",
+                "invitation_lines_start_act": "Want to try something?",
             },
         )
     finally:

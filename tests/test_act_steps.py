@@ -17,7 +17,6 @@ from tests.fakes import (
     ScriptedChatModel,
     director_answer,
     stage_plan_answer,
-    understanding_answer,
 )
 from tests.knowledge_base_helpers import add_knowledge, knowledge_version
 from tests.telegram_helpers import (
@@ -814,19 +813,6 @@ def test_a_review_judged_only_reached_keeps_it_open_with_no_result(
     assert the_change_plan(world)["review_result"] is None
     assert act_steps(world)["review"]["status"] == "in_progress"
     assert act_journey(world)["status"] == "active"
-
-
-def test_an_act_invitation_followed_up_while_struggling_shows_no_stage_lines(
-    world: World,
-) -> None:
-    reflected(world)
-    world.clock.advance(timedelta(days=1))
-    ask_act_invitation(world)
-    world.chat_model.script_understanding(understanding_answer(struggling=True))
-
-    shown = send(world.client, world.chat_model, world.clock, "ugh, awful day")
-
-    assert world.seeded_settings["invitation_lines_follow_up_time"][0] not in shown
 
 
 def test_with_no_linked_practice_one_is_found_even_when_not_close_in_meaning(

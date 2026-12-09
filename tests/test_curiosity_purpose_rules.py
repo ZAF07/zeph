@@ -36,7 +36,7 @@ LIFE_MAP_ONE = Curiosity(
 )
 JOURNEY_ONE = replace(
     LIFE_MAP_ONE,
-    aim=CuriosityAim.SHARE_FORMULATION,
+    aim=CuriosityAim.JOURNEY_INVITATION,
     purpose=CuriosityPurpose.JOURNEY,
     life_area=None,
     formulation_id=uuid4(),
@@ -100,7 +100,7 @@ def test_only_new_curiosities_with_purpose_goal_and_target_are_kept(
     assert kept.added == [LIFE_MAP_ONE, JOURNEY_ONE]
     assert kept.updated == [old_one_changed]
     assert "look_back" in caplog.text and "target" in caplog.text
-    assert "share_formulation" in caplog.text and "goal" in caplog.text
+    assert "journey_invitation" in caplog.text and "goal" in caplog.text
     assert LIFE_MAP_ONE.question not in caplog.text
 
 

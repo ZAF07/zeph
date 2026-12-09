@@ -62,7 +62,6 @@ def casual_brief() -> ReplyBrief:
         threads_section="Bring up: the move.",
         left_alone_section="Leave alone: their dog.",
         curiosities_section="Ask: how did the talk go?",
-        journey_step_section="Take the step: Explore.",
         past_days=("Tuesday: they moved.",),
         dropped_topics_section="Dropped: their ex.",
     )
@@ -79,7 +78,6 @@ def test_a_casual_form_turns_into_a_reply_brief_with_every_field() -> None:
         ask_why_note="Gently ask why.",
         threads="Bring up: the move.",
         curiosities="Ask: how did the talk go?",
-        journey=("Take the step: Explore.",),
         boundaries=("Leave alone: their dog.", "Dropped: their ex."),
         past_days=("Tuesday: they moved.",),
     )
@@ -99,8 +97,7 @@ def test_a_casual_brief_gives_the_reply_the_guidance_it_was_given_before() -> No
             "How they seem: fed up (high).\n"
             "Gently ask why.\n\n"
             "Bring up: the move.\n\n"
-            "Ask: how did the talk go?\n\n"
-            "Take the step: Explore."
+            "Ask: how did the talk go?"
         ),
         past_days="Past days you looked up for this reply:\n\nTuesday: they moved.",
     )
