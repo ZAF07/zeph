@@ -23,7 +23,7 @@ from companion.core.conversation_director import journey_names
 from companion.core.direction_rules import (
     STAGE_DIRECTIONS,
     DriftAction,
-    describe_pull_back,
+    describe_drift_for_planner,
 )
 from companion.core.formulation_read import is_whole_number
 from companion.core.formulation_rules import (
@@ -315,7 +315,7 @@ def describe_for_understand_planner(
         f"Time where they are: {format_local_time(snapshot.local_now)}\n\n"
         f"The Understanding of their latest message:\n"
         f"{describe_understanding(understanding.form)}\n\n"
-        f"{describe_pull_back(drift)}"
+        f"{describe_drift_for_planner(drift)}"
         f"Their User Portrait:\n{saved.portrait or 'Not written yet.'}\n\n"
         f"Life Threads in mind:\n"
         f"{describe_reminded_threads(reminded, snapshot.user.time_zone)}\n\n"

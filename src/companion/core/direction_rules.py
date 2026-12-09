@@ -3,8 +3,8 @@
 These functions decide which Journeys the Director may pick from, when code
 picks the Direction without asking it, how its answer is read and checked,
 what happens when it fails, how long a Direction has been held, how a Drift
-is counted and when it pulls the User back or asks whether to go on (PRD
-"Drift"), and
+is counted and when it pulls the User back or asks whether to go on
+(PRD "Drift"), and
 the Direction a sent Journey Follow-up sets.
 """
 
@@ -494,7 +494,7 @@ def drift_count_on(
         ),
         0,
     )
-    return count if count <= limit else 0
+    return 0 if is_past_limit(count, limit) else count
 
 
 def decide_drift(
@@ -542,9 +542,9 @@ def decide_drift(
         )
     count = drift_count_on(drifted_from, earlier, limit) + 1
     reason = (
-        PULL_BACK_REASON.format(count=count, limit=limit, reason=choice.reason)
-        if count <= limit
-        else ASK_TO_GO_ON_REASON.format(count=count, limit=limit)
+        ASK_TO_GO_ON_REASON.format(count=count, limit=limit)
+        if is_past_limit(count, limit)
+        else PULL_BACK_REASON.format(count=count, limit=limit, reason=choice.reason)
     )
     return DriftDecision(
         DirectionChoice(current.direction, drifted_from, reason, drift=True),
@@ -586,13 +586,29 @@ def drift_action(record: DirectionRecord, limit: int) -> DriftAction:
     """
     if not record.drifted or record.direction == Direction.CASUAL:
         return DriftAction.NONE
-    if record.drift_count <= limit:
-        return DriftAction.PULL_BACK
-    return DriftAction.ASK_TO_GO_ON
+    if is_past_limit(record.drift_count, limit):
+        return DriftAction.ASK_TO_GO_ON
+    return DriftAction.PULL_BACK
 
 
-def describe_pull_back(action: DriftAction) -> str:
-    """Write the pull-back as a Stage Planner reads it.
+def is_past_limit(drift_count: int, limit: int) -> bool:
+    """Say whether a drift count is past the limit, so the reply asks.
+
+    Args:
+        drift_count: The Conversation's drift count for a Journey.
+        limit: How many Drifts are pulled back (an Admin setting).
+
+    Returns:
+        True once the count is past the limit: Zeph asks whether they want
+        to go on now or come back another time.
+    """
+    return drift_count > limit
+
+
+def describe_drift_for_planner(action: DriftAction) -> str:
+    """Write a Drift as a Stage Planner reads it: only a pull-back is shown.
+
+    The ask whether to go on makes no planner call, so it is never shown.
 
     Args:
         action: What the reply does about a Drift.
