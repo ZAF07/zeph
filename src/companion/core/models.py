@@ -1440,7 +1440,9 @@ class Formulation:
         created_at: When it was first written.
         updated_at: When it last changed.
         shared_at: When it was shared with the User; None if not yet.
-        recognised_at: When the User said it fits; None if they haven't.
+        recognised_at: When the User met all three Recognition points
+            since it was last shared; None if they haven't. With 3 or more
+            supporting Observations it is Supported and relevant.
         rejected_at: When the User said it doesn't fit; None if they
             haven't. A rejected Formulation is never reopened.
         reacted_at: When the User last recognised it, rejected it or said
@@ -1450,6 +1452,16 @@ class Formulation:
             newest support it had then.
         brushed_off_at: When the User last brushed it off; None if they
             haven't.
+        plain_name: A short name for it in the User's own terms, e.g.
+            "saying yes to everyone"; names its Understand Journey.
+        revised_at: When a Validate Step Check last revised it, made it
+            from a revision, or None. A revised Formulation waives the gap
+            between shares until it is shared again.
+        set_aside_revised_at: When it was Set aside as revised, because a
+            new Formulation replaced it; None otherwise. It reopens only on
+            supporting evidence newer than that.
+        recognition_summed_up_at: When Zeph summed it up in chat after it
+            was recognised; None if not yet.
     """
 
     id: UUID
@@ -1470,6 +1482,10 @@ class Formulation:
     reacted_at: datetime | None = None
     brush_offs: int = 0
     brushed_off_at: datetime | None = None
+    plain_name: str = ""
+    revised_at: datetime | None = None
+    set_aside_revised_at: datetime | None = None
+    recognition_summed_up_at: datetime | None = None
 
 
 class FormulationReaction(StrEnum):
@@ -1546,7 +1562,7 @@ class BringUpWay(StrEnum):
 
 @dataclass(frozen=True)
 class ThreadToBringUp:
-    """A Life Thread the Reply Plan chose to bring up, and how.
+    """A Life Thread the Casual Planner chose to bring up, and how.
 
     Attributes:
         thread_id: The Thread's ID.
@@ -1563,7 +1579,7 @@ class ThreadToBringUp:
 
 @dataclass(frozen=True)
 class ThreadLeftAlone:
-    """A Life Thread the Reply Plan chose to leave alone, and why.
+    """A Life Thread the Casual Planner chose to leave alone, and why.
 
     Attributes:
         thread_id: The Thread's ID.
@@ -1611,10 +1627,7 @@ class CuriosityAim(StrEnum):
     still asked only when the User's own message opens the topic.
     Learning aim is what a Learning Aim still missed when its Conversation
     ended (ADR-0037): code writes it, and the keeping step judges it like
-    the ones the model writes. Share a Formulation and Explore a
-    Formulation are written by code from the User's Formulations: sharing
-    one offers a possible reason as a question, exploring one asks one of
-    its exploration questions or what it is missing. A Journey invitation
+    the ones the model writes. A Journey invitation
     asks whether the User wants to start a Journey's stage, or, after a
     pause for a first "no", whether they want to go on: code writes it, the
     Journey judging step judges it, and it is never asked in a Check-in.
@@ -1627,16 +1640,15 @@ class CuriosityAim(StrEnum):
     FILL_A_GAP = "fill_a_gap"
     LIFE_MAP = "life_map"
     LEARNING_AIM = "learning_aim"
-    SHARE_FORMULATION = "share_formulation"
-    EXPLORE_FORMULATION = "explore_formulation"
     JOURNEY_INVITATION = "journey_invitation"
 
 
 class CuriosityPurpose(StrEnum):
-    """Why a Curiosity is asked: fill a Life Map gap, or move a Journey forward.
+    """Why a Curiosity is asked: fill a Life Map gap, or invite to a Journey stage.
 
     Every Curiosity saved since Curiosity purposes has one, with a Goal and
     a target; one saved before has none and still works until it closes.
+    The only Journey ones are the Reflect and Act invitations (ADR-0044).
     """
 
     LIFE_MAP = "life_map"
@@ -1849,15 +1861,15 @@ class LearningAimSource(StrEnum):
 
 
 class LearningAimPurpose(StrEnum):
-    """Why Zeph holds a Learning Aim.
+    """Why Zeph holds a Learning Aim; Learning Aims are Casual only (ADR-0044).
 
-    Life Map and Journey ones not learned by the Conversation's end become
-    Curiosities; a Natural chat one only keeps the chat flowing so the User
-    opens up, and is never saved as a Curiosity.
+    A Life Map one not learned by the Conversation's end becomes a
+    Curiosity; a Natural chat one only keeps the chat flowing so the User
+    opens up, and is never saved as a Curiosity. A Stage Planner holds its
+    step's aim on the Journey instead.
     """
 
     LIFE_MAP = "life_map"
-    JOURNEY = "journey"
     NATURAL_CHAT = "natural_chat"
 
 
@@ -1891,11 +1903,6 @@ class LearningAim:
         purpose: Why Zeph holds it; None for one held before purposes.
         life_area: The life area a Life Map one fills a gap in; None
             otherwise.
-        formulation_id: The Formulation a Journey one moves forward; None
-            otherwise.
-        journey_step_id: The Journey Step a Journey one moves forward, when
-            the Reply Plan took that step; None otherwise. Such an aim
-            writes no Curiosity: the step itself carries over.
     """
 
     aim: str
@@ -1910,13 +1917,11 @@ class LearningAim:
     changed_because: str = ""
     purpose: LearningAimPurpose | None = None
     life_area: LifeArea | None = None
-    formulation_id: UUID | None = None
-    journey_step_id: UUID | None = None
 
 
 @dataclass(frozen=True)
 class CuriosityToRaise:
-    """A Curiosity the Reply Plan chose to bring up, and how.
+    """A Curiosity the Casual Planner chose to bring up, and how.
 
     Attributes:
         curiosity_id: The Curiosity's ID.
@@ -1944,7 +1949,7 @@ class CuriosityToRaise:
 
 @dataclass(frozen=True)
 class ChosenKnowledge:
-    """A knowledge entry the Reply Plan chose for a reply.
+    """A knowledge entry the Casual Planner chose for a reply.
 
     Attributes:
         version_id: The published knowledge version's ID.
@@ -1957,7 +1962,7 @@ class ChosenKnowledge:
 
 @dataclass(frozen=True)
 class KnowledgeLookup:
-    """The knowledge entries the Reply Plan chose for a reply.
+    """The knowledge entries the Casual Planner chose for a reply.
 
     Attributes:
         entries: The chosen entries, each once.
@@ -2038,7 +2043,7 @@ class Understanding:
 
 @dataclass(frozen=True)
 class ChosenCheckIn:
-    """A due Check-in the Reply Plan chose to offer the reply.
+    """A due Check-in the Casual Planner chose to offer the reply.
 
     Attributes:
         kind: The Check-in Kind, by name, exactly as Admins wrote it.
@@ -2047,20 +2052,6 @@ class ChosenCheckIn:
 
     kind: str
     note: str
-
-
-@dataclass(frozen=True)
-class TakenJourneyStep:
-    """The Journey Step a Reply Plan takes in its reply.
-
-    Attributes:
-        journey_step_id: The step, one of those the Reply Plan was shown.
-        raised_by_user: Whether the User's own latest message raised it, so
-            it doesn't count toward the weekly cap.
-    """
-
-    journey_step_id: UUID
-    raised_by_user: bool
 
 
 class ActAskCase(StrEnum):
@@ -2083,7 +2074,7 @@ class ActAskUnderstand(StrEnum):
 
 @dataclass(frozen=True)
 class ActAsk:
-    """An Act Tier User asking for help directly, as the Reply Plan read it.
+    """An Act Tier User asking for help directly, as the Casual Planner read it.
 
     Nothing chosen means the reply offers the choice.
 
@@ -2117,9 +2108,18 @@ class ActAsk:
         )
 
 
+class NudgeAction(StrEnum):
+    """What a Casual reply does about a Journey nudge."""
+
+    NONE = "none"
+    OFFER = "offer"
+    LIST = "list"
+    NOT_NOW = "not_now"
+
+
 @dataclass(frozen=True)
-class ReplyPlanForm:
-    """The form the Reply Plan model fills in: what the reply does.
+class CasualPlanForm:
+    """The form the Casual Planner model fills in: what the reply does.
 
     Attributes:
         need: The picked Need's name.
@@ -2160,12 +2160,9 @@ class ReplyPlanForm:
             answer, or circling back after a change of subject.
         learning_aim: What Zeph is trying to understand about them,
             carried across the Conversation's replies; None for none.
-        formulations_said: The Formulations the said Read draws on, by ID;
-            only ones the User was told about, and only when the Read is
-            said.
-        journey_step: The Journey Step the reply takes; None for none.
-        act_ask: An Act Tier User asking for help directly, and what they
-            chose; None when they didn't ask.
+        journey_nudge: What the reply does about a Journey nudge: offers
+            one, lists the Journeys after a yes, lets it go after a "not
+            now", or nothing.
     """
 
     need: str
@@ -2192,21 +2189,19 @@ class ReplyPlanForm:
     curiosity_taken: ThreadReaction | None = None
     follow_up_curiosity: bool = False
     learning_aim: LearningAim | None = None
-    formulations_said: tuple[UUID, ...] = ()
-    journey_step: TakenJourneyStep | None = None
-    act_ask: ActAsk | None = None
+    journey_nudge: NudgeAction = NudgeAction.NONE
 
 
 @dataclass(frozen=True)
-class ReplyPlan:
+class CasualPlan:
     """What the Companion decided one reply does, made after the Understanding.
 
     Attributes:
-        id: Our ID for the Reply Plan.
+        id: Our ID for the Casual Planner.
         user_id: The User who sent the Message.
         conversation_id: The Conversation the Message is in.
         message_id: The Message's newest text, which it is removed with.
-        form: What the Reply Plan model decided.
+        form: What the Casual Planner model decided.
         need: The Need the reply followed, by name.
         asked_why: Whether the reply was asked to gently ask why they feel
             the way they do.
@@ -2217,15 +2212,15 @@ class ReplyPlan:
             name; None for none.
         next_move_why: Why, or when, that Move comes next; None when there
             is no next Move or no reason was given.
-        is_fallback: Whether this is the fallback Reply Plan, made because
-            the Reply Plan model failed or couldn't be read.
+        is_fallback: Whether this is the fallback Casual Plan, made because
+            the Casual Planner model failed or couldn't be read.
     """
 
     id: UUID
     user_id: UUID
     conversation_id: UUID
     message_id: UUID
-    form: ReplyPlanForm
+    form: CasualPlanForm
     need: str
     asked_why: bool
     made_at: datetime
@@ -2803,9 +2798,9 @@ class CheckIn:
             for a scheduled one, or if they were deleted since.
         woven_in: Whether it was woven into a reply mid-Conversation rather
             than sent as a message of its own; its message is then None.
-        learning_aim_reply_plan_id: The Reply Plan whose unfinished
+        learning_aim_casual_plan_id: The Casual Plan whose unfinished
             Learning Aim its message opened with; None if it carried none or
-            that Reply Plan was deleted since.
+            that Casual Plan was deleted since.
     """
 
     id: UUID
@@ -2821,7 +2816,7 @@ class CheckIn:
     curiosity_id: UUID | None = None
     requested_by: UUID | None = None
     woven_in: bool = False
-    learning_aim_reply_plan_id: UUID | None = None
+    learning_aim_casual_plan_id: UUID | None = None
 
     @property
     def was_sent(self) -> bool:
@@ -3022,8 +3017,9 @@ class UserTierStatus:
 class JourneyStage(StrEnum):
     """A stage of a Journey: Understand, then Reflect, then Act.
 
-    An Understand Journey comes only from an Act Tier User asking for help
-    and choosing to look at why at a time they pick.
+    An Understand Journey is made with each Formulation (ADR-0045), or with
+    no Formulation when an Act Tier User asks for help and chooses to look
+    at why at a time they pick.
     """
 
     UNDERSTAND = "understand"
@@ -3048,7 +3044,10 @@ class JourneyStatus(StrEnum):
 class JourneyStepName(StrEnum):
     """A step of a Journey, fixed in code; each belongs to one stage."""
 
-    START_UNDERSTANDING = "start_understanding"
+    EXPLORE = "explore"
+    SHARE = "share"
+    VALIDATE = "validate"
+    RECOGNISE = "recognise"
     MEANING = "meaning"
     ORIGINS = "origins"
     COSTS_AND_GAINS = "costs_and_gains"
@@ -3083,6 +3082,111 @@ class JourneyAskRaiser(StrEnum):
 
 
 @dataclass(frozen=True)
+class ExchangeMessage:
+    """One message of the exchange kept around a piece of Journey evidence.
+
+    Attributes:
+        direction: Whether the User sent it or Zeph did.
+        text: What it said, word for word.
+        sent_at: When it was sent.
+    """
+
+    direction: MessageDirection
+    text: str
+    sent_at: datetime
+
+
+@dataclass(frozen=True)
+class EvidenceContext:
+    """The Conversation kept with a piece of Journey evidence, as a copy.
+
+    It outlives Message Retention, like a quote kept as evidence (ADR-0027),
+    and goes with Delete My Data and Account Deletion.
+
+    Attributes:
+        exchange: The messages around the quote, oldest first: the Zeph
+            message it answered and the ones just before and after, both
+            sides, up to an Admin-set number.
+        note: One line on what the quote shows; "" for none given.
+    """
+
+    exchange: tuple[ExchangeMessage, ...]
+    note: str
+
+
+class GapKind(StrEnum):
+    """What a Journey gap is (ADR-0044).
+
+    An Understand Journey's gaps are its Formulation's missing evidence and
+    exploration questions; a Reflect or Act Journey's gap is its current
+    step's goal.
+    """
+
+    MISSING_EVIDENCE = "missing_evidence"
+    EXPLORATION_QUESTION = "exploration_question"
+    STEP_GOAL = "step_goal"
+
+
+@dataclass(frozen=True)
+class JourneyGap:
+    """Something a Journey still needs to hear from the User.
+
+    Attributes:
+        journey_id: The Journey it belongs to.
+        journey_step_id: The Journey's current step.
+        stage: The Journey's stage.
+        journey_name: The Journey's plain name, in the User's terms.
+        kind: What the gap is.
+        text: The gap, in words.
+    """
+
+    journey_id: UUID
+    journey_step_id: UUID
+    stage: JourneyStage
+    journey_name: str
+    kind: GapKind
+    text: str
+
+
+@dataclass(frozen=True)
+class GapNote:
+    """The User's words that filled a Journey gap, kept by the Gap Match.
+
+    It never moves a step or a status. It is shown to the next Understanding
+    and Director, and to the Conversation-end steps as evidence. The
+    context is a copy, so it outlives Message Retention; it goes with
+    Delete My Data and Account Deletion.
+
+    Attributes:
+        id: The note's ID.
+        user_id: The User it is about.
+        journey_id: The Journey whose gap it filled.
+        journey_step_id: The Journey's step when it was kept.
+        conversation_id: The Conversation the words were said in.
+        direction_id: The Direction record of the reply it came after;
+            None for none.
+        kind: What the gap was.
+        gap: The gap, in words, as it was then.
+        quote: The User's words, word for word.
+        context: The exchange around the quote and the note on what it
+            shows.
+        made_at: When it was kept.
+    """
+
+    id: UUID
+    user_id: UUID
+    journey_id: UUID
+    journey_step_id: UUID | None
+    conversation_id: UUID
+    direction_id: UUID | None
+    kind: GapKind
+    gap: str
+    quote: str
+    context: EvidenceContext
+    made_at: datetime
+
+
+@dataclass(frozen=True)
 class JourneyStep:
     """One step of a Journey: what Zeph wants to reach with the User.
 
@@ -3100,6 +3204,9 @@ class JourneyStep:
         reached_at: When it was reached; None until then.
         outcome: What the User said at this step, in their own words; None
             until it is reached. User Memory: Admins never see it.
+        outcome_context: The exchange around the outcome and a note on
+            what it shows; None when there is no outcome, or it was kept
+            before context was saved ("no context").
         follow_up_held: Whether its agreed time came during a Check-in
             Pause: the Follow-up is held and Zeph asks for a new time.
         follow_up_retry_at: When to try its Follow-up again after the chat
@@ -3116,6 +3223,7 @@ class JourneyStep:
     scheduled_at: datetime | None = None
     reached_at: datetime | None = None
     outcome: str | None = None
+    outcome_context: EvidenceContext | None = None
     follow_up_held: bool = False
     follow_up_retry_at: datetime | None = None
 
@@ -3140,6 +3248,7 @@ class Journey:
         observation_id: The Observation an Understand Journey starts from:
             what the User asked help with, kept when they chose another
             time; None for other Journeys.
+        paused_at: When it was last paused; None while it isn't paused.
     """
 
     id: UUID
@@ -3154,6 +3263,251 @@ class Journey:
     no_count: int = 0
     brush_offs: int = 0
     observation_id: UUID | None = None
+    paused_at: datetime | None = None
+
+
+class NudgeState(StrEnum):
+    """Where a Journey nudge stands in its Conversation."""
+
+    OFFERED = "offered"
+    LISTED = "listed"
+    ACCEPTED = "accepted"
+    NOT_NOW = "not_now"
+
+
+@dataclass(frozen=True)
+class JourneyNudge:
+    """The Casual Planner inviting the User to start or carry on a Journey.
+
+    At most one per Conversation. It counts toward the weekly cap on
+    Journey asks Zeph starts itself, unless the User said "not now".
+
+    Attributes:
+        id: Our ID for the nudge.
+        user_id: The User nudged.
+        conversation_id: The Conversation it was made in.
+        direction_id: The Direction record of the reply that last offered
+            or listed it, so only the User's next message answers it.
+        state: Offered, listed, accepted or "not now".
+        journey_ids: The Journeys it could start or carry on.
+        picked_journey_id: The Journey the User picked; None until then.
+        offered_at: When it was offered.
+        updated_at: When it last changed.
+    """
+
+    id: UUID
+    user_id: UUID
+    conversation_id: UUID
+    direction_id: UUID
+    state: NudgeState
+    journey_ids: tuple[UUID, ...]
+    picked_journey_id: UUID | None
+    offered_at: datetime
+    updated_at: datetime
+
+
+class Direction(StrEnum):
+    """What a reply is for (ADR-0044).
+
+    Casual is getting to know the User, filling their Life Map and keeping
+    them company; Understand, Reflect and Act each work on one Journey of
+    that stage.
+    """
+
+    CASUAL = "casual"
+    UNDERSTAND = "understand"
+    REFLECT = "reflect"
+    ACT = "act"
+
+
+@dataclass(frozen=True)
+class DirectionRecord:
+    """The Direction the Conversation Director set for one reply.
+
+    Saved for every answered Message, whether the Director's call ran or
+    code chose without it, and for a Journey Follow-up sent on its own once
+    the User's reply opens a Conversation with it. The next Director call
+    sees the Conversation's earlier ones.
+
+    Attributes:
+        id: Our ID for the record.
+        user_id: The User who sent the Message.
+        conversation_id: The Conversation the Message is in.
+        message_id: The Message's newest text, or the Follow-up's text, which
+            it is removed with.
+        direction: What the reply is for.
+        journey_id: The Journey a stage Direction works on; None for Casual
+            or once the Journey is deleted.
+        reason: One line on why, from the Director or from code.
+        turns_held: How many replies in a row this Direction has been held,
+            this one included; 0 for one a sent Follow-up set, before any
+            reply.
+        drift_count: How many times the User drifted from this record's
+            Journey in this Conversation; on a drift-out, the count that went
+            over the limit; 0 for other Casual records.
+        asked_director: Whether the Director's call ran; False when code
+            chose without it.
+        made_at: When it was made.
+        drifted: Whether the Director said the Message drifted from the
+            current Journey's stage and code counted it.
+        direct_ask: Whether the reply answers an Act Tier User's Direct ask
+            (an Act Direction); its Journey is then the Understand Journey
+            of "another time" taken up, or None.
+    """
+
+    id: UUID
+    user_id: UUID
+    conversation_id: UUID
+    message_id: UUID
+    direction: Direction
+    journey_id: UUID | None
+    reason: str
+    turns_held: int
+    drift_count: int
+    asked_director: bool
+    made_at: datetime
+    drifted: bool = False
+    direct_ask: bool = False
+
+
+@dataclass(frozen=True)
+class DirectAskRecord:
+    """The Act Stage Planner's form for one Direct ask reply, kept once it is sent.
+
+    The next Act Stage Planner call in the Conversation sees the earlier
+    ones, and the next Director turn takes the Direction code worked out
+    from their choice.
+
+    Attributes:
+        id: Our ID for it.
+        user_id: The User answered.
+        conversation_id: The Conversation the Message is in.
+        message_id: The Message's newest text.
+        act_ask: The ask as the planner read it: the offer, or their
+            choice; None when it read none.
+        step_aim: What the reply was for.
+        next_direction: The Direction their choice leads to; None when
+            nothing was chosen.
+        next_journey_id: The Journey that Direction works on; None for
+            Casual or none.
+        made_at: When it was kept.
+    """
+
+    id: UUID
+    user_id: UUID
+    conversation_id: UUID
+    message_id: UUID
+    act_ask: ActAsk | None
+    step_aim: str
+    next_direction: Direction | None
+    next_journey_id: UUID | None
+    made_at: datetime
+
+
+@dataclass(frozen=True)
+class StagePlanForm:
+    """What a Stage Planner decided for one reply on a Journey's step.
+
+    Attributes:
+        step_aim: What this reply says or asks toward the step's goal.
+        read: The Read about the Formulation to give in the reply as Zeph's
+            view; "" for none.
+        knowledge: The knowledge version IDs picked, in order.
+        lead_move: The name of the Move the reply leads with; None for none.
+        support_move: The name of the Move that supports it; None for none.
+        check_step_exit: Whether the Step Check should judge the step once
+            the reply is sent.
+    """
+
+    step_aim: str
+    read: str = ""
+    knowledge: tuple[UUID, ...] = ()
+    lead_move: str | None = None
+    support_move: str | None = None
+    check_step_exit: bool = False
+
+
+@dataclass(frozen=True)
+class StagePlan:
+    """A Stage Planner's form for one reply, kept with its Journey.
+
+    The next Stage Planner call on the same Journey sees the earlier ones,
+    across Conversations.
+
+    Attributes:
+        id: Our ID for it.
+        user_id: The User answered.
+        journey_id: The Journey it works on.
+        conversation_id: The Conversation the Message is in; None once
+            Message Retention deleted it.
+        message_id: The Message's newest text; None once Message Retention
+            deleted it. The form outlives it, as Journey state.
+        step: The step it planned for.
+        form: What it decided.
+        made_at: When it was made.
+    """
+
+    id: UUID
+    user_id: UUID
+    journey_id: UUID
+    conversation_id: UUID | None
+    message_id: UUID | None
+    step: JourneyStepName
+    form: StagePlanForm
+    made_at: datetime
+
+
+class StepCheckResult(StrEnum):
+    """What a Step Check judged about a step, by its Exit criteria."""
+
+    REACHED = "reached"
+    NOT_REACHED = "not_reached"
+    RECOGNISED = "recognised"
+    REVISED = "revised"
+    REJECTED = "rejected"
+    SKIPPED = "skipped"
+    PART_OF_LIFE = "part_of_life"
+    NEEDS_ADJUSTING = "needs_adjusting"
+    NOT_WORKING = "not_working"
+    UNSURE = "unsure"
+
+
+class RecognitionPoint(StrEnum):
+    """One of the three things a User shows before a Formulation is recognised."""
+
+    UNDERSTANDS = "understands"
+    RECOGNISES = "recognises"
+    CONNECTS = "connects"
+
+
+@dataclass(frozen=True)
+class RecognitionPointMet:
+    """A Recognition point the User met, in their own words.
+
+    The context is a copy, so it outlives Message Retention; it goes with
+    its Formulation, Delete My Data and Account Deletion.
+
+    Attributes:
+        id: Its ID.
+        user_id: The User who met it.
+        formulation_id: The Formulation it is about.
+        conversation_id: The Conversation it was said in; None once that
+            is gone.
+        point: Which point it is.
+        quote: The User's words, word for word.
+        context: The exchange around the quote and the note on what it
+            shows.
+        met_at: When it was kept.
+    """
+
+    id: UUID
+    user_id: UUID
+    formulation_id: UUID
+    conversation_id: UUID | None
+    point: RecognitionPoint
+    quote: str
+    context: EvidenceContext
+    met_at: datetime
 
 
 @dataclass(frozen=True)
@@ -3202,10 +3556,14 @@ class ChangePlanTry:
     Attributes:
         at: When the User said how it went.
         how_it_went: What they said, in their own words; "" for nothing.
+        context: The exchange around what they said and a note on what it
+            shows, a copy; None for a try kept before context was, or with
+            nothing said.
     """
 
     at: datetime
     how_it_went: str
+    context: EvidenceContext | None = None
 
 
 @dataclass(frozen=True)
@@ -3235,6 +3593,8 @@ class ChangePlan:
         tries: Each try they told Zeph about, oldest first.
         review_result: How the latest Review was judged; None before one.
         status: Active, or completed once it became part of their life.
+        goal_context: The exchange around the goal and a note on what it
+            shows, a copy; None for a goal kept before context was.
     """
 
     id: UUID
@@ -3253,6 +3613,7 @@ class ChangePlan:
     tries: tuple[ChangePlanTry, ...] = ()
     review_result: ReviewResult | None = None
     status: ChangePlanStatus = ChangePlanStatus.ACTIVE
+    goal_context: EvidenceContext | None = None
 
 
 @dataclass(frozen=True)
@@ -3363,7 +3724,13 @@ class ModelStep(StrEnum):
 
     SAFEGUARD = "safeguard"
     UNDERSTANDING = "understanding"
-    REPLY_PLAN = "reply_plan"
+    CONVERSATION_DIRECTOR = "conversation_director"
+    CASUAL_PLANNER = "casual_planner"
+    GAP_MATCH = "gap_match"
+    UNDERSTAND_STAGE_PLANNER = "understand_stage_planner"
+    REFLECT_STAGE_PLANNER = "reflect_stage_planner"
+    ACT_STAGE_PLANNER = "act_stage_planner"
+    STEP_CHECK = "step_check"
     REPLY = "reply"
     PHOTO = "photo"
     CHECK_IN = "check_in"
@@ -3455,7 +3822,7 @@ class UnderstandingShape:
 
 @dataclass(frozen=True)
 class LearningAimShape:
-    """The shape of a Reply Plan's Learning Aim. Never any words.
+    """The shape of a Casual Plan's Learning Aim. Never any words.
 
     Attributes:
         source: Where the aim came from.
@@ -3475,10 +3842,10 @@ class LearningAimShape:
 
 
 @dataclass(frozen=True)
-class ReplyPlanShape:
-    """The shape of a Reply Plan, kept for every User. Never any words.
+class CasualPlanShape:
+    """The shape of a Casual Plan, kept for every User. Never any words.
 
-    When the Reply Plan call failed or couldn't be read, it is the fallback
+    When the Casual Planner call failed or couldn't be read, it is the fallback
     the reply followed: the fallback Need, no Moves and no Read.
 
     Attributes:
@@ -3581,7 +3948,7 @@ class ModelCall:
             every User; None for other steps.
         check_in_shape: The shape of the brought-up check it made on a
             Woven-in Check-in, kept for every User; None for other calls.
-        reply_plan_shape: The shape of the Reply Plan it made, kept for
+        casual_plan_shape: The shape of the Casual Plan it made, kept for
             every User; None for other steps.
         curiosity_keeping_shape: How many Curiosities a Curiosity keeping
             call's Conversation end wrote from Learning Aims and how many
@@ -3604,7 +3971,7 @@ class ModelCall:
     content: ModelCallContent | None
     understanding_shape: UnderstandingShape | None
     check_in_shape: CheckInShape | None = None
-    reply_plan_shape: ReplyPlanShape | None = None
+    casual_plan_shape: CasualPlanShape | None = None
     curiosity_keeping_shape: CuriosityKeepingShape | None = None
 
 

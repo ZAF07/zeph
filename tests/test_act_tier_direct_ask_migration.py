@@ -6,8 +6,9 @@ from sqlalchemy import Engine, text
 from companion.adapters.postgres.database import migrate, seed_platform_settings
 from tests.conftest import SEED_FILE
 from tests.test_curiosity_goals import store_prompts
+from tests.test_moves_migration import upgrade_to
 from tests.test_photo_viewing import stored_setting
-from tests.test_understanding_migrations import downgrade_to
+from tests.test_understanding_migrations import downgrade_to, key_after_rename
 
 SEED_PROMPTS_BEFORE_0147 = Path(__file__).parent / "seed_prompts_before_0147"
 RELOADED = ("reply_plan_prompt", "journey_follow_up_prompt")
@@ -37,13 +38,14 @@ def test_existing_journeys_are_kept_with_no_observation(
     downgrade_to(database_url, "0146")
     try:
         add_reflect_journey(engine)
+        upgrade_to(database_url, "0147")
+        with engine.connect() as connection:
+            [journey] = connection.execute(
+                text("SELECT stage, status, observation_id FROM journeys")
+            ).all()
     finally:
         migrate(database_url)
 
-    with engine.connect() as connection:
-        [journey] = connection.execute(
-            text("SELECT stage, status, observation_id FROM journeys")
-        ).all()
     assert (journey.stage, journey.status, journey.observation_id) == (
         "reflect",
         "active",
@@ -68,8 +70,10 @@ def test_the_migration_reloads_both_prompts_where_unedited(
     seed_platform_settings(engine, SEED_FILE)
 
     for key in RELOADED:
-        assert stored_setting(engine, key) == seeded_settings[key]
-    assert "### act_ask" in seeded_settings["reply_plan_prompt"]
+        assert (
+            stored_setting(engine, key_after_rename(key))
+            == seeded_settings[key_after_rename(key)]
+        )
     assert "asked help with" in seeded_settings["journey_follow_up_prompt"]
 
 
@@ -84,7 +88,7 @@ def test_the_migration_keeps_prompts_an_admin_edited(
     seed_platform_settings(engine, SEED_FILE)
 
     for key in RELOADED:
-        assert stored_setting(engine, key) == f"Our own {key}."
+        assert stored_setting(engine, key_after_rename(key)) == f"Our own {key}."
 
 
 def test_the_made_at_once_settings_load_with_their_starting_values(

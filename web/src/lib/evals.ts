@@ -32,7 +32,7 @@ export const evalDetails: Record<EvalName, { label: string; checks: string }> =
     understanding: {
       label: "Understanding",
       checks:
-        "Each Message’s Understanding reads it right, and its Reply Plan picks the right Read, Need, Moves, Life Threads, Curiosities and Knowledge. Each check names its step.",
+        "Each Message’s Understanding reads it right, and its Casual Planner picks the right Read, Need, Moves, Life Threads, Curiosities and Knowledge. Each check names its step.",
     },
     move_outcome: {
       label: "Move Outcome",
@@ -58,6 +58,31 @@ export const evalDetails: Record<EvalName, { label: string; checks: string }> =
       label: "Journey judging",
       checks:
         "Runs the Journey judging step alone on one Reflect step Zeph took. The step is reached or not as expected, and What I see now keeps a Reflection word for word in the User’s words, or none.",
+    },
+    conversation_director: {
+      label: "Conversation Director",
+      checks:
+        "Runs the Conversation Director call alone on a made-up moment: the Understanding, the current Direction, the Journeys it may pick and the recent messages. It picks the expected Direction, and the right Journey for a stage; an unreadable answer fails.",
+    },
+    understand_stage_planner: {
+      label: "Understand Stage Planner",
+      checks:
+        "Runs the Understand Stage Planner call alone on a made-up Understand Journey at one step and the recent messages. It flags the step for the Step Check as expected, and its step aim holds the words asked for and none it must not; an unreadable answer fails.",
+    },
+    step_check: {
+      label: "Step Check",
+      checks:
+        "Runs the Step Check call alone on a made-up Conversation at Share, Validate, a Reflect step or an Act step, ending with Zeph’s reply. It judges the expected result, and its quote is word for word from the User’s messages; an unreadable answer fails.",
+    },
+    reflect_stage_planner: {
+      label: "Reflect Stage Planner",
+      checks:
+        "Runs the Reflect Stage Planner call alone on a made-up Reflect Journey at one step and the recent messages. It flags the step for the Step Check as expected, and its step aim holds the words asked for and none it must not; an unreadable answer fails.",
+    },
+    act_stage_planner: {
+      label: "Act Stage Planner",
+      checks:
+        "Runs the Act Stage Planner call alone on a made-up Act Journey at one step and the recent messages. It flags the step for the Step Check as expected, and its step aim holds the words asked for and none it must not; an unreadable answer fails.",
     },
   };
 

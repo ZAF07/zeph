@@ -16,7 +16,7 @@ from tests.test_curiosities import bring_up_curiosity
 from tests.test_curiosity_goals import store_prompts
 from tests.test_formulation_sharing import the_user_id
 from tests.test_photo_viewing import stored_setting
-from tests.test_understanding_migrations import downgrade_to
+from tests.test_understanding_migrations import downgrade_to, key_after_rename
 
 SEED_PROMPTS_BEFORE_0141 = Path(__file__).parent / "seed_prompts_before_0141"
 RELOADED_PROMPTS = ("curiosity_keeping_prompt", "reply_plan_prompt")
@@ -40,9 +40,12 @@ def test_the_migration_reloads_the_prompts_that_name_purposes_where_unedited(
     seed_platform_settings(engine, SEED_FILE)
 
     for key in RELOADED_PROMPTS:
-        assert stored_setting(engine, key) == seeded_settings[key]
+        assert (
+            stored_setting(engine, key_after_rename(key))
+            == seeded_settings[key_after_rename(key)]
+        )
     assert '"area": "<life area key>"' in seeded_settings["curiosity_keeping_prompt"]
-    assert '"purpose": "natural_chat"' in seeded_settings["reply_plan_prompt"]
+    assert '"purpose": "natural_chat"' in seeded_settings["casual_planner_prompt"]
 
 
 def test_the_migration_keeps_prompts_an_admin_edited(
@@ -56,7 +59,7 @@ def test_the_migration_keeps_prompts_an_admin_edited(
     seed_platform_settings(engine, SEED_FILE)
 
     for key in RELOADED_PROMPTS:
-        assert stored_setting(engine, key) == f"Our own {key}."
+        assert stored_setting(engine, key_after_rename(key)) == f"Our own {key}."
 
 
 def test_an_existing_curiosity_without_a_purpose_still_loads_and_can_be_asked(
@@ -88,7 +91,7 @@ def test_an_existing_curiosity_without_a_purpose_still_loads_and_can_be_asked(
     chat_model.script("mm, how did it go?")
     send_to_webhook(client, telegram_text_update("hey"))
 
-    shown = chat_model.reply_plan_calls[-1].history[0].text
+    shown = chat_model.casual_planner_calls[-1].history[0].text
     assert f"[1] {OLD_QUESTION}" in shown
     assert "Purpose:" not in shown.split(f"[1] {OLD_QUESTION}")[1].split("\n")[0]
     with engine.connect() as connection:

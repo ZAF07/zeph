@@ -136,7 +136,7 @@ def model_call_shape(line: str) -> str | None:
         line: A backend log line.
 
     Returns:
-        The call's shape, e.g. "reply plan"; None if the line isn't one.
+        The call's shape, e.g. "casual plan"; None if the line isn't one.
     """
     match = MODEL_CALL.search(line)
     return match.group(1) if match else None

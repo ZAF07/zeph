@@ -16,23 +16,23 @@ from tests.fakes import (
     FakeClock,
     FakeScheduler,
     ScriptedChatModel,
-    reply_plan_answer,
+    casual_planner_answer,
     understanding_answer,
 )
 from tests.telegram_helpers import connect_telegram, owner_headers
 from tests.test_curiosities import (
     PRESENTATION,
+    casual_planner_sees,
     end_conversation,
     new_curiosity,
     presentation_is_due,
-    reply_plan_sees,
     stored_curiosities,
 )
 from tests.test_model_call_log import newest_call
 from tests.test_moves_migration import downgrade_to
 from tests.test_needs_treat_curiosities import DESK, RAISE_FIRST, reply_to
 from tests.test_older_summaries import set_settings
-from tests.test_understanding import saved_reply_plans
+from tests.test_understanding import saved_casual_plans
 
 RAISE_BOTH = [{"curiosity": 1, "how": "lead"}, {"curiosity": 2, "how": "weave"}]
 
@@ -101,13 +101,13 @@ def test_an_existing_install_gets_both_rules_at_their_starting_values(
                 text(
                     "SELECT key, value FROM platform_settings WHERE key IN "
                     "('curiosities_per_reply', 'curiosity_held_when_asking_why', "
-                    "'reply_plan_prompt')"
+                    "'casual_planner_prompt')"
                 )
             ).all()
         )
     assert stored["curiosities_per_reply"] == 1
     assert stored["curiosity_held_when_asking_why"] is True
-    assert stored["reply_plan_prompt"] != "An edited prompt."
+    assert stored["casual_planner_prompt"] != "An edited prompt."
 
 
 def test_at_two_per_reply_a_reply_asks_two_curiosities(
@@ -132,8 +132,8 @@ def test_at_two_per_reply_a_reply_asks_two_curiosities(
         client, chat_model, need="Think it through", bring_up=RAISE_BOTH
     )
 
-    shape = newest_call(client, owner_headers(client, auth_verifier), "reply_plan")[
-        "reply_plan_shape"
+    shape = newest_call(client, owner_headers(client, auth_verifier), "casual_planner")[
+        "casual_plan_shape"
     ]
     assert PRESENTATION in instructions
     assert DESK in instructions
@@ -172,7 +172,7 @@ def test_the_per_conversation_limit_still_caps_the_per_reply_number(
     ]
 
 
-def test_the_reply_plan_is_not_told_the_per_reply_number(
+def test_the_casual_planner_is_not_told_the_per_reply_number(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -188,11 +188,11 @@ def test_the_reply_plan_is_not_told_the_per_reply_number(
         auth_verifier,
         {"curiosities_per_conversation": 3, "curiosities_per_reply": 2},
     )
-    chat_model.script_reply_plan(reply_plan_answer(need="Think it through"))
+    chat_model.script_casual_planner(casual_planner_answer(need="Think it through"))
 
-    seen = reply_plan_sees(client, chat_model, "hey you")
+    seen = casual_planner_sees(client, chat_model, "hey you")
 
-    prompt = " ".join(seeded_settings["reply_plan_prompt"].split())
+    prompt = " ".join(seeded_settings["casual_planner_prompt"].split())
     assert "whose time has come:\n[1]" in seen
     assert "at most 2" not in seen
     assert "No more per reply" not in prompt
@@ -222,9 +222,9 @@ def test_with_holding_off_a_reply_that_asks_why_also_asks_the_curiosity(
         ask_why=True,
     )
 
-    form = saved_reply_plans(engine)[-1]["form"]
-    shape = newest_call(client, owner_headers(client, auth_verifier), "reply_plan")[
-        "reply_plan_shape"
+    form = saved_casual_plans(engine)[-1]["form"]
+    shape = newest_call(client, owner_headers(client, auth_verifier), "casual_planner")[
+        "casual_plan_shape"
     ]
     assert seeded_settings["reply_ask_why_note"].strip() in instructions
     assert PRESENTATION in instructions
@@ -258,8 +258,8 @@ def test_with_holding_on_the_curiosity_is_dropped_and_stays_due(
         bring_up=RAISE_FIRST,
         ask_why=True,
     )
-    shape = newest_call(client, owner_headers(client, auth_verifier), "reply_plan")[
-        "reply_plan_shape"
+    shape = newest_call(client, owner_headers(client, auth_verifier), "casual_planner")[
+        "casual_plan_shape"
     ]
     state_after_asking_why = stored_curiosities(engine)[0]["state"]
 
@@ -299,14 +299,16 @@ def test_no_curiosity_is_offered_while_struggling_whatever_the_rules_say(
     chat_model.script_understanding(
         understanding_answer(struggling=True, cause_known=False)
     )
-    chat_model.script_reply_plan(
-        reply_plan_answer(need="Think it through", bring_up=RAISE_BOTH, ask_why=True)
+    chat_model.script_casual_planner(
+        casual_planner_answer(
+            need="Think it through", bring_up=RAISE_BOTH, ask_why=True
+        )
     )
 
-    seen = reply_plan_sees(client, chat_model, "everything is falling apart")
+    seen = casual_planner_sees(client, chat_model, "everything is falling apart")
 
-    shape = newest_call(client, owner_headers(client, auth_verifier), "reply_plan")[
-        "reply_plan_shape"
+    shape = newest_call(client, owner_headers(client, auth_verifier), "casual_planner")[
+        "casual_plan_shape"
     ]
     assert PRESENTATION not in seen
     assert DESK not in seen

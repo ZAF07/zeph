@@ -10,7 +10,7 @@ The user manual is `docs/knowledge-pipeline/user-manual.md`.
 
 ## How Zeph uses it
 
-- **Replies:** the Reply Plan searches published versions by meaning (`embedding`) and keyword (`search_vector`). The reply draws on the definition, mechanism and claims, in Zeph's own words.
+- **Replies:** the Casual Plan searches published versions by meaning (`embedding`) and keyword (`search_vector`). The reply draws on the definition, mechanism and claims, in Zeph's own words.
 - **Formulations (Understand):** at Conversation end, Zeph matches a User's Patterns against `indicators` to offer a possible *why*. Only `construct` and `mechanism` items are used. The Formulation pins the knowledge version it used.
 - **Reflect (planned):** `concept` items help a User reflect on a Formulation they recognised. Reads a construct's or mechanism's `origins`, and a concept's `reflection_questions`, `misreadings` and `not_when`.
 - **Act (planned):** `practice` items give a User something to try. Reads `steps`, `dose`, `signs_its_working`, `obstacles` and `not_when`.

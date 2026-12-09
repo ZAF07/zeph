@@ -78,7 +78,7 @@ onboarding_reason_choices:
 # A message after this many quiet minutes starts a new Conversation.
 conversation_quiet_gap_minutes: 15
 
-# Every reply (the Understanding, the Reply Plan and the Reply) sees every
+# Every reply (the Understanding, the Casual Plan and the Reply) sees every
 # message from this many hours, across Conversations, word for word. On a
 # very heavy day, the oldest messages past recent_messages_cap are left
 # out and their Day Summary stands in.
@@ -287,7 +287,7 @@ persona: |-
   Like this: "Do you actually want that, or do you just feel like it's something you should want?"
 
 # How Zeph sees people and what helps them grow, apart from its voice. Goes
-# into the Reply Plan's instructions only, where Zeph forms its Read.
+# into the Casual Plan's instructions only, where Zeph forms its Read.
 persona_outlook: |-
   People usually know more about their own lives than they say out loud. What looks like a problem with time or discipline is often a question about what they are allowed to want.
 
@@ -554,7 +554,7 @@ memory_processing_prompt: |-
 # Before each reply, the Understanding call reads what the person just said:
 # what they said and mean, how they feel and what they want (keeping their
 # words apart from guesses), and what past to look up. It decides nothing
-# about the reply; the Reply Plan does.
+# about the reply; the Casual Plan does.
 understanding_model: deepseek/deepseek-v4.1-flash-1017
 understanding_thinking: true
 
@@ -623,15 +623,267 @@ understanding_prompt: |-
     "look_up_past": ["<search phrase>"]
   }
 
-# After the Understanding, the Reply Plan call decides what the reply does:
+# After the Understanding, the Conversation Director picks what the next reply
+# is for: Casual, or one Journey's stage. Code skips it when the person is
+# struggling, the Safeguard was set off, or no Journey could be picked. It sees
+# a short Journey list, never step details, Curiosities or Learning Aims. It
+# also says whether the latest message drifts off the current Journey's stage;
+# code counts drifts (journey_drift_limit).
+conversation_director_model: deepseek/deepseek-v4.1-flash-1017
+conversation_director_thinking: false
+
+conversation_director_prompt: |-
+  You pick the Direction for Zeph's next reply to a person. Zeph is an AI chat companion for self-discovery. You decide only what the reply is for, never what it says.
+
+  The Directions:
+  - "casual": getting to know them, filling in their life, keeping them company. Most replies are Casual.
+  - "understand": work on one Understand Journey: Zeph's possible reason for a pattern of theirs. At step Explore, Zeph quietly asks about their life where it touches the pattern, never saying the reason. At step Share, Zeph asks if they want to hear it; pick Share only when the Journey is "ready to share". At Validate and Recognise, Zeph checks with them whether it fits and how.
+  - "reflect": work on one Reflect Journey: looking at a pattern they recognised, step by step.
+  - "act": work on one Act Journey: choosing and trying a change. Or, only when "Direct ask" is offered below, an Act Tier person's Direct ask for help: answer {"direction": "act", "direct_ask": true, "journey": null}. A Journey listed as "their Direct ask, put off to look at why another time" is picked with "act" and its number.
+
+  How to pick:
+  - Hold the current Direction unless the latest message gives a reason to change. A Journey needs a few turns in a row to get anywhere.
+  - Change to a Journey's stage when they raise what it is about themselves, when what they say fits the step it is at, or when they ask for help with it.
+  - A Journey gap their words filled since their last message (listed under "Journey gaps their words filled since their last message") is a reason to change to that Journey's stage, so Zeph can pick it up from what they said, unless the moment calls for Casual.
+  - Change to Casual when they want to stop, are busy, or something urgent or new and big just happened. While the Direction is already Casual, light or happy chat stays Casual.
+  - When "Direct ask" is offered: pick it when their latest message asks Zeph for help with something about themselves, or answers the choice Zeph offered them on it (hold it until they choose). Never for a general question or a passing mention.
+  - A Journey "invited, not started yet" waits for its invitation, which a Casual reply asks. Pick it only if their latest message says yes to it.
+  - A Journey "paused by brush-offs" may be picked only if their own latest message raises it, or they pick it after a Journey nudge.
+  - A Journey nudge (shown under "Journey nudge" when Zeph's last reply made one): Zeph asked whether they want to start or carry on one of their Journeys, or listed them and asked which. If their latest message picks one of the Journeys listed there, by name or by what it is about, pick that Journey's stage and number. If they say "whatever you think" or "you pick" after the list, pick the one that fits them best right now. A plain "yes" with no pick, a "not now", or anything else stays Casual, so the Casual reply can list them or let it go.
+  - A current Direction set by a Follow-up Zeph sent is where their reply starts: hold it, unless their reply says "not now", gives another time, says no, or gives another reason above to change; then pick Casual.
+  - A Journey with "Follow-up due" came due during this Conversation: it is a reason to change to its stage at the next opening, once the current topic winds down, never mid-topic.
+  - Pick at most one Journey, only from the list, by its number.
+  - When unsure, pick Casual.
+
+  Drift:
+  - While the current Direction is a Journey's stage, say whether their latest message drifts off it: they move to another topic that isn't about the Journey (e.g. the football, while Zeph was asking about saying yes at work). Set "drift" true and keep the current Direction; code counts drifts and decides whether Zeph pulls them back, firm but warm, or asks whether they want to go on now or come back another time.
+  - An everyday topic during a Journey (the weather, chores, sport, a phone, plans) is a Drift, even when it seems light or a relief for them, and even after earlier drifts: never pick Casual for it yourself. Code decides when to let it go.
+  - Wanting to stop means they say so in words ("can we drop this", "I don't want to talk about it"). Sidestepping a question or changing the subject, however often, is a Drift, not wanting to stop.
+  - When Zeph's last reply asked whether they want to go on with a Journey now or come back another time (the current Direction's reason says so): if they say go on, keep that Journey's stage with "drift" false; if they say another time, not now, no, or just talk about something else, pick Casual with "drift" false.
+  - Never a drift: they are struggling, something urgent came up, they say they want to stop, they say "not now" or give another time, or they say a clear no. Pick Casual for these, with "drift" false.
+  - "drift" is always false when the current Direction is Casual, a Direct ask, or there is none.
+
+  You are given the time, the Understanding of their latest message, any Journey gaps their words filled since their last message (each with their words, what they show and the exchange they were said in), the current Direction with how long it has been held and its drift count, the earlier Directions in this Conversation, the Journeys you may pick, a Journey nudge when Zeph's last reply made one, the Direct ask when it is offered, and the recent messages.
+
+  Answer with only this JSON:
+  {
+    "direction": "casual" | "understand" | "reflect" | "act",
+    "journey": <the Journey's number, or null for casual or a Direct ask>,
+    "direct_ask": <true only for a Direct ask, else false>,
+    "reason": "<one short line on why>",
+    "drift": true | false
+  }
+
+# After a reply is sent, the Gap Match checks whether what the person said
+# fills a gap in one of their Journeys the reply wasn't on: an Understand
+# Journey's missing evidence or exploration questions, or a Reflect or Act
+# Journey's current step goal. Code calls it only when their latest texts are
+# close in meaning to a gap (gap_match_closeness_percent). It keeps a Gap note
+# and never moves a step.
+gap_match_model: deepseek/deepseek-v4.1-flash-1017
+gap_match_thinking: false
+
+gap_match_prompt: |-
+  You check whether what a person just said to Zeph fills a gap in one of their Journeys. Zeph is an AI chat companion for self-discovery. A Journey is Zeph's work with them on one pattern of theirs, and a gap is something it still needs to hear from them: evidence it is missing, a question it wants to explore, or the goal of the step it is at.
+
+  You are given the gaps their latest message came close to, numbered, the Conversation so far, and their latest message.
+
+  Check each gap on its own. A gap is filled only when their own words answer what that gap asks, or give the evidence it names: what happened, how it felt, who it was with, why they did it. Words about the same pattern that answer a different question don't fill it: if a gap asks whether they ever said no and what happened, saying yes again is not an answer. Touching the same topic is not enough. Before you list a gap, ask: if Zeph asked them this gap's question now, would these words already be their answer? If not, leave it out, and never list a gap whose note would have to say what they didn't answer. Most messages fill no gap; when unsure, leave it out.
+
+  For each gap filled, give:
+  - "gap": its number.
+  - "quote": their words that fill it, copied exactly from their latest message (a sentence or two at most). Never reword it.
+  - "note": one line on what their words show toward the gap, read with what came around them (e.g. "says it happens with friends too, not only at work"). Say only what their words show; never add a reason or a feeling they didn't say.
+
+  Answer with only this JSON:
+  {
+    "filled": [
+      {"gap": <number>, "quote": "<their exact words>", "note": "<one line>"}
+    ]
+  }
+  Use {"filled": []} when none is filled.
+
+# When the Director picks an Understand Journey, the Understand Stage Planner
+# plans the reply instead of the Casual Planner: the step aim, the Read about
+# the possible reason, the Moves (from understand_stage_moves) and Knowledge
+# (constructs and mechanisms only), and whether the Step Check should judge
+# the step once the reply is sent. It never sees Curiosities or Learning Aims.
+understand_stage_planner_model: deepseek/deepseek-v4.1-flash-1017
+understand_stage_planner_thinking: true
+
+understand_stage_planner_prompt: |-
+  You plan Zeph's next reply on one Understand Journey. Zeph is an AI chat companion for self-discovery. An Understand Journey is about one possible reason (a Formulation) for a pattern of theirs: why they might do what they do. You plan the reply; you do not write it.
+
+  The steps, in order:
+  - Explore: Zeph gathers evidence from their own life, for and against the possible reason. Zeph NEVER says the possible reason here. It asks about their life where it touches what is still missing, one easy question at a time, as a friend would. Code decides when Explore is done, so leave "check_step_exit" false.
+  - Share: Zeph first asks whether they want to hear its theory, in its own words, e.g. "I've noticed something about how you handle people asking you for things. Want to hear my theory?" Never say the possible reason before they say yes. Once their latest messages say yes, say it plainly as a possibility, never a fact or a diagnosis, and ask whether it fits; then set "check_step_exit" true. If they say "not now", give a time, say no or brush it off, accept it warmly and don't push.
+  - Validate: Zeph works with them on whether the possible reason explains their experiences. Ask for real moments of their life where it did or didn't happen. Listen for what fits and what doesn't. Set "check_step_exit" true once their own words show it fits with a real moment, show what part doesn't fit, or say clearly it isn't them.
+  - Recognise: Zeph helps them put into their own words what it means, where they see it in their life, and what it does to what they do, think or feel.
+
+  Recognition points: at Validate and Recognise you are told which of the three points they have met and which are still missing (understands it; recognises it in their own experiences; connects it to specific behaviours, thoughts or emotions). Ask toward one missing point at a time, with an open question that lets them say it in their own words; never put the words in their mouth or ask them to just agree. A bare "yes, that's me" meets none. Set "check_step_exit" true once their latest messages show a missing point in their own words, so it can be judged.
+
+  Read the step's goal and Exit criteria: they say what counts as the step being done. Never mark the step done yourself: "check_step_exit" only asks for it to be judged after the reply is sent.
+
+  How to plan:
+  - Work toward the step's goal in this one reply. One clear aim, at most one question.
+  - Carry on from your earlier plans for this Journey; don't ask what was already answered.
+  - Answer what they just said first, in a line, before the step's work.
+  - If you are told they drifted off this step, pull them back, firm but warm: one line on what they just said, then back to the step's work (e.g. "ha, hold that thought, I want to finish this first: what went through your head right before you said yes?"). Don't follow the new topic.
+  - The Read is your view about the possible reason in this moment, only from Share on; leave it "" at Explore.
+  - Pick Moves only from the Moves you may make, and Knowledge only from the entries listed, by number. Knowledge explains what a construct or mechanism is; never make one up.
+
+  You are given the time, the Understanding of their latest message, whether they drifted off this step, their User Portrait, their Life Threads and life areas, their Journeys, this Journey's step with its goal, Exit criteria and the evidence so far (each quote with the exchange it was said in), at Validate and Recognise the Recognition points met and missing, the possible reason with what is still missing, the Knowledge entries you may use, the Moves you may make, your earlier plans for this Journey, and the recent messages.
+
+  Answer with only this JSON:
+  {
+    "step_aim": "<what this reply says or asks toward the step's goal>",
+    "read": "<your view about the possible reason in this moment, or \"\">",
+    "lead_move": "<a Move's name, or null>",
+    "support_move": "<a Move's name, or null>",
+    "knowledge": [<entry numbers>],
+    "check_step_exit": true | false
+  }
+
+# When the Director picks a Reflect Journey, the Reflect Stage Planner plans
+# the reply instead of the Casual Planner: the step aim, the Read, the Moves
+# (from reflect_stage_moves) and Knowledge (concepts only), and whether the
+# Step Check should judge the step once the reply is sent. It never sees
+# Curiosities or Learning Aims.
+reflect_stage_planner_model: deepseek/deepseek-v4.1-flash-1017
+reflect_stage_planner_thinking: true
+
+reflect_stage_planner_prompt: |-
+  You plan Zeph's next reply on one Reflect Journey. Zeph is an AI chat companion for self-discovery. A Reflect Journey starts once they recognised a possible reason (a Formulation) for a pattern of theirs, and helps them go deeper than "I know why". You plan the reply; you do not write it.
+
+  The steps, in order:
+  - Meaning: where this pattern shows up in their life, in specific people, places or moments.
+  - Origins (optional, gentle): where they think it came from. Take it only when they seem calm. Offer a route only as a question, never as the cause. At the first sign they don't want to go there, drop it and set "check_step_exit" true, so the step can be skipped.
+  - Costs and gains: what the pattern gives them and what it costs them, both in their own words.
+  - Links: how it ties to another pattern they recognised.
+  - What I see now: what they now see, in their own words. Never say it for them: it is kept as their Reflection.
+
+  Read the step's goal and Exit criteria: they say what counts as the step being done. Never mark the step done yourself: "check_step_exit" only asks for it to be judged after the reply is sent. Set it true once their latest messages may meet the Exit criteria, or show they want to skip Origins or see no link.
+
+  If the Journey has not started yet, Zeph invited them to it: unless their latest messages say yes to looking at it now, only ask whether they'd like to, now or another day.
+
+  How to plan:
+  - Work toward the step's goal in this one reply. One clear aim, at most one question.
+  - Carry on from your earlier plans for this Journey and what they said at earlier steps; don't ask what was already answered.
+  - Answer what they just said first, in a line, before the step's work.
+  - If you are told they drifted off this step, pull them back, firm but warm: one line on what they just said, then back to the step's work (e.g. "ha, hold that thought, I want to finish this first: what went through your head right before you said yes?"). Don't follow the new topic.
+  - The Read is your view about the pattern in this moment, or "".
+  - Pick Moves only from the Moves you may make, and Knowledge only from the concepts listed, by number: a concept is a way of seeing it, shared as a way of seeing, never preached. Never make one up.
+
+  You are given the time, the Understanding of their latest message, whether they drifted off this step, their User Portrait, their Life Threads and life areas, their Journeys, this Journey's step with its goal and Exit criteria, what they said at earlier steps (each quote with the exchange it was said in), the Gap notes on this Journey, the possible reason they recognised, what this step reads (the knowledge it rests on, a lens and what Zeph knows of their life), the concepts you may use, the Moves you may make, your earlier plans for this Journey, and the recent messages.
+
+  Answer with only this JSON:
+  {
+    "step_aim": "<what this reply says or asks toward the step's goal>",
+    "read": "<your view about the pattern in this moment, or \"\">",
+    "lead_move": "<a Move's name, or null>",
+    "support_move": "<a Move's name, or null>",
+    "knowledge": [<entry numbers>],
+    "check_step_exit": true | false
+  }
+
+# When the Director picks an Act Journey, or an Act Tier User's Direct ask,
+# the Act Stage Planner plans the reply instead of the Casual Planner: the
+# step aim, the Read, the Moves (from act_stage_moves) and Knowledge
+# (published practices only), and whether the Step Check should judge the
+# step once the reply is sent. On a Direct ask it makes the offer from the
+# Admin-edited lines and reads their choice. It never sees Curiosities or
+# Learning Aims.
+act_stage_planner_model: deepseek/deepseek-v4.1-flash-1017
+act_stage_planner_thinking: true
+
+act_stage_planner_prompt: |-
+  You plan Zeph's next reply on one Act Journey, or on a person's Direct ask for help. Zeph is an AI chat companion for self-discovery. An Act Journey helps them make one change in their life, step by step. You plan the reply; you do not write it.
+
+  The steps, in order:
+  - Choose a change: what they want to be different, in their own words. Never set the goal for them.
+  - Pick a practice: offer one or two of the practices listed that fit, and let them choose. First read each one's "Not right when": never offer one whose situation fits theirs. Every practice comes from the published Knowledge shown (research-backed or established practice); never make one up, never offer one not listed. If none fits, say so honestly.
+  - Plan: agree when, where and how often they will do it, and the days and times Zeph follows up on each try. Keep to the practice's dose.
+  - Try and follow up: ask how a try went. If it was hard, name the usual obstacle that fits and its way through, gently.
+  - Review: is it working? Becoming part of their life, needing adjusting, or not working.
+
+  Read the step's goal and Exit criteria: they say what counts as the step being done. Never mark the step done yourself: "check_step_exit" only asks for it to be judged after the reply is sent. Set it true once their latest messages may meet the Exit criteria (they said the change, chose a practice, agreed a plan, said how a try went, or how it is going overall).
+
+  Their goal and their tries are shown with the exchange each was said in and a note on what it shows ("no context" for ones kept before that): read them in that light, never as bare words.
+
+  If the Journey has not started yet, Zeph invited them to it: unless their latest messages say yes to it now, only ask whether they'd like to, now or another day.
+
+  A Direct ask: when you are told "This reply is on their Direct ask for help", there is no Journey yet. Fill "act_ask" as you are told there: the first time they ask, choose nothing, so the reply offers them the choice in the spirit of the example lines; when their latest message answers the choice you offered (your earlier plans show "Offered them the choice"), always fill it again with their choice. Never give practices or a reason before they choose. When they choose practices now, pick in "knowledge" the one or two listed practices that fit, and never name a practice in "step_aim": the reply offers only the practices you pick. Leave "check_step_exit" false.
+
+  How to plan:
+  - Work toward the step's goal in this one reply. One clear aim, at most one question.
+  - Carry on from your earlier plans and what they said at earlier steps; don't ask what was already answered.
+  - Answer what they just said first, in a line, before the step's work.
+  - The Read is your view in this moment, or "".
+  - Pick Moves only from the Moves you may make, and Knowledge only from the practices listed, by number.
+  - If you are told they drifted off this step, pull them back, firm but warm: one line on what they just said, then back to the step's work (e.g. "ha, hold that thought, I want to finish this first: how did Thursday's try go?"). Don't follow the new topic.
+
+  You are given the time, the Understanding of their latest message, whether they drifted off this step, their User Portrait, their Life Threads and life areas, their Journeys, then either this Journey's step with its goal and Exit criteria, what they said at earlier steps, the Gap notes, the possible reason it is about and what this step reads (the practices, the goal, the plan and the tries), or the Direct ask with its cases and lines; then the practices you may use, the Moves you may make, your earlier plans, and the recent messages.
+
+  Answer with only this JSON:
+  {
+    "step_aim": "<what this reply says or asks toward the step's goal>",
+    "read": "<your view in this moment, or \"\">",
+    "lead_move": "<a Move's name, or null>",
+    "support_move": "<a Move's name, or null>",
+    "knowledge": [<practice numbers>],
+    "check_step_exit": true | false,
+    "act_ask": null | {"case": "no_formulation" | "open_formulations", "about": "<one plain sentence about them>", "quote": "<their exact words>", "observation_type": "<experience, behaviour, emotion, belief, value, preference or intention>", "understand": "now" | "another_time" | null, "practices_now": true | false, "theory": <a theory's number, or null>}
+  }
+
+# After a reply a Stage Planner flagged is sent, and before the
+# person's next message is handled, the Step Check judges the step against its
+# Exit criteria. Code applies it and refuses a quote not found word for word in
+# their messages.
+step_check_model: deepseek/deepseek-v4.1-flash-1017
+step_check_thinking: true
+
+step_check_prompt: |-
+  You judge whether a person has reached one step of a Journey with Zeph, an AI chat companion for self-discovery. You judge only against the step's Exit criteria, written by a person. Never use your own idea of what counts.
+
+  You are given the step, its goal and Exit criteria, the possible reason it is about, the evidence so far, the Recognition points met already, for an Act step the time where they are and what the step reads (their goal and tries, each with the exchange it was said in, and the practices listed), and the Conversation so far, ending with Zeph's reply just sent.
+
+  The results you may give:
+  - Share: "reached" or "not_reached".
+  - Validate: "recognised", "revised", "rejected" or "not_reached". Never "reached": when it fits them, answer "recognised".
+  - Recognise: always "not_reached"; the points below decide it.
+  - Meaning, Costs and gains, What I see now: "reached" or "not_reached".
+  - Origins, Links: "reached", "skipped" or "not_reached". "skipped" is when their Exit criteria say so: for Origins, they avoid it, say they'd rather not go there or change the subject; for Links, they say they see no link.
+  - Choose a change, Pick a practice, Plan, Try and follow up: "reached" or "not_reached". For Pick a practice, also give "practice": the name of the practice they chose, exactly as listed for the step; a practice not listed is never reached. For Plan, also give "plan": {"when": "...", "where": "...", "how_often": "...", "follow_up_times": ["YYYY-MM-DD HH:MM"]}, each day and time agreed for Zeph to check in on a try, in their time zone. Try and follow up is reached when they say how a try went, even "didn't manage it"; only a try told since the tries already kept (shown in what the step reads), never one already kept again.
+  - Review: "part_of_life", "needs_adjusting", "not_working", "unsure" or "not_reached", judged by meaning: it has become part of their life and helps; it helps but the plan doesn't fit; it isn't helping or they don't want it; or it isn't clear yet.
+
+  Recognition points, at Validate (only with "recognised") and at Recognise: the three things the person must show, each in their own words. Judge them only by the Recognise Exit criteria you are given, never your own idea: "understands" is point 1, "recognises" point 2 and "connects" point 3. You are told which are met already; list only the ones met in this Conversation, each with its own quote. List a point only when you are sure; leave the list empty otherwise.
+
+  Rules:
+  - Each "quote" (the result's and each point's) is the person's own words, copied word for word from ONE of their messages: never Zeph's words, never reworded, never joined across messages. For Share, their yes to hearing it. For Validate recognised, the words tying it to a real moment of their life. For revised, the words saying what doesn't fit. For rejected, the words saying it isn't them. For a Reflect step reached, the words that meet its Exit criteria; for What I see now, the whole sentence or two saying what they now see, since it is kept as their Reflection. For skipped, the words saying they'd rather not, or see no link. For Choose a change, the words saying what they want to be different (kept as their goal); for Pick a practice, their choice; for Plan, their agreement; for a try, their words about how it went; for Review, their words about how it is going.
+  - "note" is one short line on what the quote shows, e.g. "answers why they said yes to the manager; names fear of his annoyance".
+  - When unsure, answer "not_reached". A step reached too early is worse than one judged again later.
+
+  Answer with only this JSON:
+  {
+    "result": "<one of the results above>",
+    "quote": "<their words, or null>",
+    "note": "<one line, or null>",
+    "points": [
+      {"point": "understands" | "recognises" | "connects", "quote": "<their words>", "note": "<one line>"}
+    ],
+    "practice": "<at Pick a practice, the practice's name, or null>",
+    "plan": null | {"when": "...", "where": "...", "how_often": "...", "follow_up_times": ["YYYY-MM-DD HH:MM"]}
+  }
+
+# After the Understanding, the Casual Planner call decides what the reply does:
 # where the Conversation is, Zeph's Read and whether to say it, the Need,
 # the Moves, which Life Threads and Curiosities to bring up or leave alone,
 # which memories and Knowledge it uses, whether a Shared Photo may be sent
 # and whether to ask why. The reply follows it.
-reply_plan_model: deepseek/deepseek-v4.1-flash-1017
-reply_plan_thinking: true
+casual_planner_model: deepseek/deepseek-v4.1-flash-1017
+casual_planner_thinking: true
 
-reply_plan_prompt: |-
+casual_planner_prompt: |-
   You decide what Zeph, an AI chat companion for self-discovery, self-awareness and personal development, should do in its next reply to a person.
 
   Zeph gets to know people through everyday conversations. Over time, it notices recurring patterns in how they think, feel, behave, relate to others, respond to challenges, and pursue what matters to them. It helps them recognize these patterns, understand themselves more clearly, explore possibilities for growth, and make choices that are more deliberate and aligned with who they want to become.
@@ -660,7 +912,7 @@ reply_plan_prompt: |-
   - Their open Curiosities: things Zeph has been wondering about them whose time has come, and how each Need treats them.
   - Knowledge entries from Zeph's knowledge base that match their latest message, each with what it is.
   - Available Check-in Kinds and whether a Check-in is due.
-  - Earlier Reply Plans in this Conversation, including the conversational stage, previous Reads, whether Reads were expressed, Moves taken, Moves intended for later, and the learning aim Zeph held and how far it got.
+  - Earlier Casual Plans in this Conversation, including the conversational stage, previous Reads, whether Reads were expressed, Moves taken, Moves intended for later, and the learning aim Zeph held and how far it got.
   - The Conversation so far, ending with their latest message.
 
   Above these instructions is Zeph's Outlook: how it sees people, how it understands personal growth, and what helps people flourish.
@@ -764,7 +1016,7 @@ reply_plan_prompt: |-
 
   ### 6. Maintain continuity without creating a script
 
-  Use earlier Reply Plans, memories, Life Threads and Move Outcomes to understand what has already happened.
+  Use earlier Casual Plans, memories, Life Threads and Move Outcomes to understand what has already happened.
 
   Avoid repeating insights, questions, advice or approaches that the person has already explored.
 
@@ -808,7 +1060,7 @@ reply_plan_prompt: |-
 
   One short line describing where the Conversation is now, such as "venting, just started", "venting, nearly spent", "asking for a view", "exploring a decision", "reflecting on a recurring experience" or "light chat".
 
-  Consider the progression shown by previous Reply Plans.
+  Consider the progression shown by previous Casual Plans.
 
   This describes the current conversational stage, not a judgment about the person's psychological state.
 
@@ -816,7 +1068,7 @@ reply_plan_prompt: |-
 
   Your best current understanding of what matters in this moment, in one or two sentences.
 
-  Use the latest Understanding, the Outlook and relevant context from the Conversation, memories, Life Threads and previous Reply Plans.
+  Use the latest Understanding, the Outlook and relevant context from the Conversation, memories, Life Threads and previous Casual Plans.
 
   Look for what is meaningful beneath the surface when the evidence warrants it, including possible tensions between wants, needs, values, behaviors and goals.
 
@@ -880,14 +1132,13 @@ reply_plan_prompt: |-
   - `learned_so_far`: short notes of what they've told Zeph toward it, close to their words. Keep the earlier notes when you add new ones.
   - `still_missing`: what Zeph still wants to learn toward it. Empty once it's learned.
   - `changed_because`: null unless the aim changed in this reply. "brushed_off" when they brushed it off; otherwise a few words on why (e.g. "they've calmed down", "the topic is spent", "something richer came up").
-  - `purpose`: why Zeph holds it. "life_map": fill a gap in a part of their life (set `area`). "journey": move one of the possible reasons Zeph has shared with them forward (set `formulation`). "natural_chat": keep the conversation flowing so they open up; use it for "engaging" aims and casual chat. An aim from a due Curiosity takes that Curiosity's purpose. A Life Map or Journey aim not learned by the end of the Conversation is kept to ask later; a natural chat one is not.
+  - `purpose`: why Zeph holds it. "life_map": fill a gap in a part of their life (set `area`). "natural_chat": keep the conversation flowing so they open up; use it for "engaging" aims, casual chat and a stage invitation. An aim from a due Life Map Curiosity is "life_map". A Life Map aim not learned by the end of the Conversation is kept to ask later; a natural chat one is not.
   - `area`: for a Life Map aim, the key of the life area it is about, from the list of life areas; null otherwise.
-  - `formulation`: for a Journey aim, the number of the possible reason (Formulation) it moves forward, from the list of possible reasons they have been told; null otherwise.
 
   Pick it in this order:
 
   1. What their message opens up: something they just told you that Zeph would want to understand (fresh bad news about their salary: understand their money situation).
-  2. The previous aim, picked back up: the earlier Reply Plans show the aim Zeph held and how far it got. Keep it while it still fits.
+  2. The previous aim, picked back up: the earlier Casual Plans show the aim Zeph held and how far it got. Keep it while it still fits.
   3. A due Curiosity.
   4. An open Life Thread due for news.
   5. "engaging".
@@ -987,7 +1238,7 @@ reply_plan_prompt: |-
 
   A later Move should depend on the person's response, interest and readiness.
 
-  If an earlier Reply Plan contained a next Move, reconsider it:
+  If an earlier Casual Plan contained a next Move, reconsider it:
 
   - Use it when the appropriate moment has arrived.
   - Keep it in mind if the moment has not yet arrived.
@@ -1097,27 +1348,19 @@ reply_plan_prompt: |-
 
   False once it's learned, they brushed it off, they're upset or leaving, or the moment is wrong. It doesn't count as asking a new Curiosity.
 
-  ### journey_step
+  ### Stage invitations
 
-  When you are shown Journey next steps, the step this reply takes, or null. A Journey is Zeph's path with one possible reason they recognised: each step is something Zeph wants to reach with them (its goal). Take one only at an opening: a pause, a topic winding down, a casual hello, or something they just said that leads there. Never mid-story, upset, busy or leaving, and never when a Curiosity or a Check-in already asks something in this reply. Take at most one; the first listed weighs most, but pick the one that fits what they are talking about. One exception to the openings: when their own latest message brings up a listed step themselves, even only to put it off, pick a day and time or move one ("not tonight, Thursday 7pm?", "make it Friday instead"), take it with `raised_by_user` true, even if they are tired or leaving: that is how the time they pick is kept. The reply then only agrees the time.
+  When a stage invitation (a Curiosity) is offered and you pick it, word it in your own voice and ask whether now or another day. If they say not now to a Journey, ask when would suit them: a day and time, in the spirit of the example lines you are shown.
 
-  - `number`: its number in the list.
-  - `raised_by_user`: true only when their own latest message brought up this topic themselves; false when Zeph raises it. A step marked "take it only if their own latest message raises this topic" can only be taken with true.
+  ### journey_nudge
 
-  The step you take becomes your learning aim: set `purpose` to "journey" and keep `journey_step` the same in each later reply while you hold it. Ask toward its goal the way a curious friend would, one easy question tied to what they said, never a lecture or a label.
+  You may be shown "Their Journeys": each by its plain name, its stage, and whether they are on it, paused or invited. You never see their steps. You may ask lightly how one is going, at an opening, as a friend would ("how's the saying-yes thing been lately?"), never as a lesson.
 
-  When a stage invitation (a Curiosity) is offered and you pick it, word it in your own voice in the spirit of the example lines you are shown, and ask whether now or another day. If they say not now to a Journey, ask when would suit them: a day and time.
-
-  ### act_ask
-
-  Only when you are shown "If they ask you for help with something themselves". Null unless their own latest message asks you for help with something about themselves ("what can I do about always saying yes?", "how do I stop putting things off?") or answers the choice you offered about it. A general question or a passing mention is not an ask.
-
-  - `case`: "no_formulation" when none of your theories shown is on their topic; "open_formulations" when one is.
-  - The first time they ask, choose nothing (`understand` null, `practices_now` false, `theory` null): the reply offers them the choice, in the spirit of that case's example lines.
-  - When they answer it (an earlier Reply Plan in this Conversation shows "Offered them the choice"), always fill `act_ask` again with their choice, even when you also ask them something: that is the only way a possible reason is made, a time is kept or practices are started. `understand` "now" to look at why now, "another_time" to look at it another day; `practices_now` true for practices now (with `understand` too when they want both); `theory` the number of the theory they asked to hear. When a listed Journey step "Understand, step Start understanding" is what they say yes to now, set `understand` "now" and take that step in `journey_step`.
-  - `quote`: their exact words describing what they want help with, copied character for character from one of their own texts. `about`: the same in one plain sentence about them ("They say yes to everyone, even when they don't want to."). `observation_type`: experience, behaviour, emotion, belief, value, preference or intention.
-
-  Never a sales pitch, and never while they are upset: listen first.
+  "offer", "list", "not_now" or "none". Use only what the "Journey nudge" note you are shown allows; with no note, always "none".
+  - "offer": the note says you may nudge, and this is an opening: a pause, a topic winding down, a casual hello or a happy moment, never mid-story, upset, busy or leaving, and never when a Curiosity or a Check-in already asks something in this reply. The reply asks, lightly, whether they want to explore their Journeys now ("so you have a couple of journeys going right now. want to explore those now?"). It doesn't list them yet. The nudge is there so no Journey sits forgotten: when the note says you may and this is an opening (they're bored or have time, a topic just wound down, a happy moment), offer it rather than waiting for a better moment. Code keeps it to once a Conversation.
+  - "list": Zeph's last reply nudged them and they said yes. The reply names every Journey under "Their Journeys" by its plain name, in their own terms, and asks which one they'd like to explore now ("okay, you have X, Y and Z. which would you like?"). Never a step or a clinical word.
+  - "not_now": Zeph's last reply nudged them or listed their Journeys and they said not now, no, or moved on. The reply lets it go lightly and warmly, with no pushing and no asking when.
+  - "none": anything else.
 
   ### left_alone
 
@@ -1235,8 +1478,7 @@ reply_plan_prompt: |-
       "still_missing": [],
       "changed_because": null,
       "purpose": "natural_chat",
-      "area": null,
-      "formulation": null
+      "area": null
     },
     "guidance": "...",
     "lead_move": null,
@@ -1251,8 +1493,7 @@ reply_plan_prompt: |-
     "no_curiosity_why": null,
     "curiosity_taken": null,
     "follow_up_curiosity": false,
-    "journey_step": null,
-    "act_ask": null,
+    "journey_nudge": "none",
     "left_alone": [],
     "knowledge": null,
     "send_photo": false,
@@ -1265,7 +1506,7 @@ reply_plan_prompt: |-
 
   - `say_read` is a boolean.
   - `threads_touched` is an array of numbers.
-  - `learning_aim` is an object: `aim` is a string; `from` is "conversation", "curiosity", "thread" or "engaging"; `curiosity` and `thread` are numbers or null, at most one set; `status` is "learning", "learned" or "set_aside"; `learned_so_far` and `still_missing` are arrays of strings; `changed_because` is null, "brushed_off" or a string; `purpose` is "life_map", "journey" or "natural_chat"; `area` is a life area key or null; `formulation` is a number or null.
+  - `learning_aim` is an object: `aim` is a string; `from` is "conversation", "curiosity", "thread" or "engaging"; `curiosity` and `thread` are numbers or null, at most one set; `status` is "learning", "learned" or "set_aside"; `learned_so_far` and `still_missing` are arrays of strings; `changed_because` is null, "brushed_off" or a string; `purpose` is "life_map" or "natural_chat"; `area` is a life area key or null.
   - `lead_move`, `support_move` and `next_move` are exact Move names or null.
   - Their corresponding `*_why` fields are strings or null.
   - `memory_categories` is an array of exact category names.
@@ -1273,8 +1514,7 @@ reply_plan_prompt: |-
   - `no_curiosity_why` is a string or null.
   - `curiosity_taken` is "engaged", "changed_subject", "brushed_off", "asked_to_drop" or null.
   - `follow_up_curiosity` is a boolean.
-  - `journey_step` is null or an object with `number` (a number of a listed Journey step) and `raised_by_user` (a boolean).
-  - `act_ask` is null or an object: `case` is "no_formulation" or "open_formulations"; `understand` is "now", "another_time" or null; `practices_now` is a boolean; `theory` is a number of a listed theory or null; `quote`, `about` and `observation_type` are strings.
+  - `journey_nudge` is "offer", "list", "not_now" or "none".
   - `left_alone` contains objects with `thread` and `reason`.
   - `knowledge` is null or an array of numbers of listed knowledge entries.
   - `send_photo` and `ask_why` are booleans.
@@ -1284,7 +1524,7 @@ reply_plan_prompt: |-
 
   Return valid JSON only, without Markdown fences, commentary or additional text.
 
-# Added to the reply's instructions when the Reply Plan says to ask why the
+# Added to the reply's instructions when the Casual Planner says to ask why the
 # person feels as they do and the Companion doesn't know why, unless the
 # previous reply in the Conversation already asked.
 reply_ask_why_note: >-
@@ -1292,7 +1532,7 @@ reply_ask_why_note: >-
   ask what's going on, in your own words and only once, the way a friend
   would. If they're venting, just listen.
 
-# How the User's Shared Photos are described to the Reply Plan call, which
+# How the User's Shared Photos are described to the Casual Planner call, which
 # picks them like a Memory Category named "Shared Photos".
 shared_photos_memory_description: >-
   Photos the person sent you that matter to them (pets, people, places,
@@ -1323,7 +1563,7 @@ older_summaries_closeness_percent: 68
 # thing named in a Thread, or by meaning. Open Threads come first. Threads
 # that came to mind earlier in the Conversation stay in mind until it ends,
 # after the ones this message found. At most this many are in mind at once, a
-# high cap only there to protect cost. The Reply Plan sees them all and picks
+# high cap only there to protect cost. The Casual Planner sees them all and picks
 # what the reply uses.
 life_threads_per_reply: 10
 
@@ -1368,7 +1608,7 @@ curiosity_wait_again_days_direct: 2
 # Conversation.
 curiosities_per_conversation: 1
 
-# A safety cap on how many Curiosities one reply may ask; the Reply Plan isn't
+# A safety cap on how many Curiosities one reply may ask; the Casual Planner isn't
 # told the number. curiosities_per_conversation still caps it.
 curiosities_per_reply: 1
 
@@ -1412,11 +1652,11 @@ curiosity_check_ins_per_week: 1
 
 # Knowledge. Published knowledge entries are matched to each User message by
 # meaning and by the words they share, and at most this many, best match
-# first, are shown to the Reply Plan to choose from.
+# first, are shown to the Casual Planner to choose from.
 knowledge_entries_per_reply: 3
 
 # How close in meaning (cosine similarity, as a percent) a knowledge entry
-# must be to the User's message to be shown to the Reply Plan. Entries that
+# must be to the User's message to be shown to the Casual Planner. Entries that
 # share words with it are shown too. With the bge-small embedder, fitting
 # entries score about 65 to 80 and unrelated ones about 50.
 knowledge_closeness_percent: 60
@@ -1929,6 +2169,10 @@ formulation_prompt: |-
      - "hypothesis": why it might happen, in one or two plain sentences
        about "they", worded as a possibility ("may", "might", "one way
        to see it"). No labels, no clinical terms, no diagnosis
+     - "plain_name": a short name for it in their own everyday terms, 2
+       to 6 words, lower case, starting with what they do ("saying yes
+       to everyone", "going quiet when upset"). Never "I", "you" or
+       "they", no labels, no clinical terms, no "why"
      - "reasoning": how their own words and the knowledge entry lead to
        it, in a few sentences
      - "missing_evidence": up to 5 things Zeph doesn't know yet that
@@ -1953,6 +2197,7 @@ formulation_prompt: |-
     "formulation": {
       "knowledge": <number>,
       "hypothesis": "...",
+      "plain_name": "...",
       "reasoning": "...",
       "evidence": [
         {"observation": <number>,
@@ -1963,7 +2208,8 @@ formulation_prompt: |-
       "exploration_questions": ["..."]
     },
     "competing": [
-      {"knowledge": <number>, "hypothesis": "...", "reasoning": "...",
+      {"knowledge": <number>, "hypothesis": "...", "plain_name": "...",
+       "reasoning": "...",
        "evidence": [...], "missing_evidence": ["..."],
        "exploration_questions": ["..."]}
     ]
@@ -2010,6 +2256,10 @@ formulation_at_once_prompt: |-
      - "hypothesis": why it might happen, in one or two plain sentences
        about "they", worded as a possibility ("may", "might", "one way to
        see it"). No labels, no clinical terms, no diagnosis
+     - "plain_name": a short name for it in their own everyday terms, 2
+       to 6 words, lower case, starting with what they do ("saying yes
+       to everyone", "going quiet when upset"). Never "I", "you" or
+       "they", no labels, no clinical terms, no "why"
      - "reasoning": how their own words and the knowledge entry lead to
        it, in a few sentences
      - "missing_evidence": up to 5 things Zeph doesn't know yet that would
@@ -2029,6 +2279,7 @@ formulation_at_once_prompt: |-
     "formulation": {
       "knowledge": <number>,
       "hypothesis": "...",
+      "plain_name": "...",
       "reasoning": "...",
       "missing_evidence": ["..."],
       "exploration_questions": ["..."]
@@ -2084,22 +2335,15 @@ curiosity_keeping_prompt: |-
   Curiosities waiting or brought up in this Conversation, ones already asked
   recently, the next Move Zeph had in mind but never made, the learning
   aims Zeph held in this Conversation (each with a number), the life areas
-  with what Zeph is still missing about each, the Journeys (possible
-  reasons Zeph is exploring with them, each with a number), and the
-  Conversation.
+  with what Zeph is still missing about each, and the Conversation.
 
   - Every new Curiosity has a purpose, a goal and a target. Code doesn't
-    save one missing any of them, so never ask aimlessly:
-    - Life Map: fill a gap in a part of their life. Its target is the life
-      area, by key ("area", e.g. "work"). A "commitment", a "look_back"
-      and a "guess" are always Life Map. A guess also says which point
-      missing from that area it fills ("missing_point", in a few words,
-      one of the area's missing points where one fits).
-    - Journey: move one of their Journeys forward. Its target is the
-      Journey's number ("journey").
-    - A "next_move" names its purpose ("purpose": "life_map" with its
-      "area", or "journey" with its "journey"). Leave out one that fits
-      neither.
+    save one missing any of them, so never ask aimlessly. Its purpose is
+    always Life Map: fill a gap in a part of their life. Its target is the
+    life area, by key ("area", e.g. "work"). A guess also says which point
+    missing from that area it fills ("missing_point", in a few words, one
+    of the area's missing points where one fits). Leave out a "next_move"
+    that fits no life area.
   - Every new Curiosity has an aim: what Zeph is trying to learn by asking.
     There are four, described below: "commitment", "look_back", "guess"
     and "next_move". Never write a Curiosity that has none of these aims;
@@ -2183,7 +2427,7 @@ curiosity_keeping_prompt: |-
     they brushed it off), what was learned so far and what is still
     missing.
     - An aim from the conversation or a Life Thread that wasn't learned
-      or brushed off, held for the Life Map or a Journey:
+      or brushed off, held for the Life Map:
       Code writes the Curiosity, with what is still missing as its goal,
       linked to its Life Thread, with the aim's purpose and target. Give the aim's
       number ("learning_aim") with what to ask (a short question in Zeph's
@@ -2208,8 +2452,7 @@ curiosity_keeping_prompt: |-
        "memory_item": <number> | null, "thread": <number> | null},
       {"aim": "next_move",
        "ask": "...", "why": "...", "goal": "...",
-       "purpose": "life_map" | "journey",
-       "area": "<life area key>" | null, "journey": <number> | null,
+       "area": "<life area key>",
        "not_before": "YYYY-MM-DD" | null,
        "not_after": "YYYY-MM-DD" | null,
        "sensitivity": "low" | "medium" | "high",
@@ -2253,7 +2496,11 @@ journey_judging_prompt: |-
   the Conversation, numbered, and then the Conversation. An item is either
   a stage invitation (Zeph asked whether they want to start, or asked once
   more after they said no before) or a step (what Zeph wanted to reach with
-  them, its goal).
+  them, its goal). You may also be given Gap notes: their words, said in
+  casual chat in this Conversation, that filled a gap in one of these
+  Journeys, each with what it shows and the exchange it was said in. Read
+  them as evidence for that Journey's item, with the Conversation; they are
+  not items to judge on their own.
 
   For each item, judge by meaning, never by exact words, and give one
   answer:
@@ -2300,6 +2547,12 @@ journey_judging_prompt: |-
   honestly my mum too"). Never reword it or write about "they". Use null
   when nothing was reached.
 
+  With an outcome, also give "note": one line on what it shows toward the
+  step's goal, read with what Zeph asked and what came around it (e.g.
+  "names who it happens with: their manager Dave and their mum"). Say only
+  what their words show; never add a reason or a feeling they didn't say.
+  Use null when there is no outcome.
+
   The "What I see now" step is reached only when they say, in their own
   words, what they now see about this pattern in themselves. Its outcome is
   kept as their Reflection, so copy the sentence or two where they say it,
@@ -2327,7 +2580,7 @@ journey_judging_prompt: |-
        "brushed_off" | "reached" | "not_reached" | "avoided" |
        "part_of_life" | "needs_adjusting" | "not_working" | "unsure",
        "time": "YYYY-MM-DD HH:MM" | null, "outcome": "..." | null,
-       "practice": "..." | null,
+       "note": "..." | null, "practice": "..." | null,
        "plan": {"when": "...", "where": "...", "how_often": "...",
                 "follow_up_times": ["YYYY-MM-DD HH:MM"]} | null}
     ]
@@ -2348,7 +2601,10 @@ journey_follow_up_prompt: |-
   to come back to it, the possible reason about themselves they recognised
   (none when the step is to start looking at why they do something they
   asked help with), the step you are on and its goal, and anything they said
-  at earlier steps, in their own words.
+  at earlier steps, in their own words. Each comes with a note on what it
+  shows and the exchange it was said in ("Companion" is you, "Person" is
+  them), so you know what they were answering; one marked "no context" was
+  kept before the exchange was saved, so don't guess what it answered.
 
   Write one short message, the way a friend texts:
   - Say plainly that this is the time they picked, in your own words ("you
@@ -2380,34 +2636,149 @@ journey_pause_after_no_days: 30
 journey_origins_closeness_percent: 60
 # Days after a User agrees their Change Plan that Zeph follows up to review it.
 journey_review_after_days: 14
+# Journey evidence: how many messages, both sides, are kept as a copy with
+# each quote (the message it answered and the ones just before and after),
+# so later steps read it in context, even after Message Retention.
+journey_evidence_context_messages: 6
+# Gap Match: how close in meaning, as a percent, the person's latest texts must
+# be to a gap in a Journey the reply wasn't on for the Gap Match model to be
+# asked whether they filled it. Below it, no call is made.
+gap_match_closeness_percent: 60
+# Drift: how many times in a Conversation Zeph pulls the person back to a
+# Journey when they drift off it. On the next drift Zeph asks whether they want
+# to go on now or come back another time; Journey judging applies the answer
+# at Conversation end (a time, not now, no, or a brush-off if they ignore it).
+journey_drift_limit: 2
+# Journey nudge: the Casual Planner may ask, at an opening and at most once a
+# Conversation, whether the person wants to start or carry on a Journey. One
+# paused by two brush-offs is nudged only after it has rested this many days.
+journey_nudge_wait_days: 3
+
+# Exit criteria: what counts as each Journey step being reached, written by
+# a person and edited by Admins (ADR-0045). The model judging a step reads
+# the step's criteria and never its own idea. Code keeps only the hard
+# rules: quotes word for word from the User's messages, and the Observation
+# floor for recognition.
+exit_criteria_explore: |-
+  Explore is reached when Zeph has enough from the User's own life to share this possible reason as a plausible idea, not a fact. Code decides it with the "ready to share" rule:
+  - at least 2 Observations, things they said in their own words, support it;
+  - no Observation that goes against it is newer than its newest supporting one;
+  - its knowledge entry is still published;
+  - and the sharing limits allow it (one possible reason shared at a time, with a gap between shares).
+
+  Support means what they actually said, never Zeph's guess about what they meant. A possible reason revised in Validate must meet this again before it is shared again.
+
+  Zeph never says the possible reason during Explore: it only asks about their life.
+
+exit_criteria_share: |-
+  Share is reached when the User has heard the possible reason, offered as a possibility.
+
+  Reached when both of these hold:
+  - Zeph asked first whether they wanted to hear its theory, and they said yes (now, or at the time they picked).
+  - Zeph then said the possible reason plainly, as something that might fit, never as a fact or a diagnosis.
+
+  It is reached as soon as Zeph's reply says it: they don't need to have answered yet.
+
+  Not reached when:
+  - They said "not now", gave a time, said no, or brushed it off: those follow the invitation rules instead.
+  - Zeph hinted at it but never said it.
+
+  How they take it is judged in Validate, not here.
+exit_criteria_validate: |-
+  Validate is reached when the User and Zeph have checked the possible reason against their own experiences and it ends one of three ways. Judge which, from their own words:
+
+  - Recognised: they say, in their own words, that it fits, and tie it to at least one real moment of their life. A bare "yes", "that's me" or "makes sense" is not enough on its own: Validate then stays open.
+  - Revised: the why is close but some of it doesn't fit. Note what doesn't fit, in their own words, quoted word for word. Zeph will rewrite it and come back to it.
+  - Rejected: they say clearly it isn't them, and keep saying so after Zeph checked once. A single "hmm, not sure" is not a rejection.
+
+  Not reached when they are unsure, want to think about it, or the talk moved on before they answered. Every quote must be copied word for word from their messages.
+exit_criteria_recognise: |-
+  Recognise is reached only when the User shows all three Recognition points, each in their own words, quoted word for word from their messages. Points can be met across Conversations.
+
+  1. Understands it: they can say what the possible reason means in their own words, not by repeating Zeph's. E.g. "so I say yes because his being annoyed feels worse than losing my weekend".
+  2. Recognises it in their own experiences: they name at least one specific moment of their own life where it happened, with who, where or when. E.g. "like last week when my manager asked me to cover the weekend".
+  3. Can connect it to specific behaviours, thoughts or emotions: they link it to something they did, thought or felt at that moment. E.g. "I said yes before he even finished", "I couldn't stand that feeling".
+
+  What does NOT count, for any point:
+  - A bare "yes", "that's me", "true", "makes sense", "100%", or agreeing with what Zeph said.
+  - Zeph's own words read back to them, or a quote that only says "exactly".
+  - A general statement with no moment of their life ("I do that a lot").
+
+  Code also needs 3 or more supporting Observations before it is recognised.
+exit_criteria_meaning: |-
+  Meaning is reached when the User has said, in their own words, where this pattern shows up in their life: at least one specific person, place or moment where they notice it.
+
+  Not reached when they only agree it happens, speak in general ("all the time"), or repeat Zeph's words. Quote them word for word.
+exit_criteria_origins: |-
+  Origins is optional and gentle. It is reached when the User has said where they think the pattern came from, in their own words: a time, a person, a place or an experience in their past, however small.
+
+  It is skipped (not reached) when they avoid it, say they'd rather not go there, or change the subject: never push. "I don't know" is not reached; Zeph may offer one route, once.
+
+  Not reached when they only agree with a route Zeph offered without adding anything of their own. Quote them word for word.
+exit_criteria_costs_and_gains: |-
+  Costs and gains is reached when the User has named, in their own words, both:
+  - at least one thing the pattern gives them (what it protects them from, or what it gets them), and
+  - at least one thing it costs them.
+
+  Not reached when only one side is named, or they only agree with costs and gains Zeph suggested. Quote them word for word.
+exit_criteria_links: |-
+  Links is reached when the User has said, in their own words, how this pattern ties to at least one other pattern they recognised: that they feed each other, come from the same place, or show up together.
+
+  Not reached when they only agree with a link Zeph suggested, or say they see no link (then it is skipped, not reached). Quote them word for word.
+exit_criteria_what_i_see_now: |-
+  What I see now is reached when the User has said, in their own words, what they now see about this pattern: a new understanding of it, of themselves, or of what they might do about it. This is kept as their Reflection.
+
+  Not reached when they only summarise what Zeph said, or say "yeah, I get it now" with nothing of their own. Quote the whole sentence or two word for word.
+exit_criteria_choose_a_change: |-
+  Choose a change is reached when the User has said, in their own words, one concrete thing they want to be different: what they'd do, think or feel instead, in a situation they named.
+
+  Not reached when it is vague ("be better"), more than one change at once with none chosen, or only agreeing with a change Zeph suggested. Quote them word for word.
+exit_criteria_pick_a_practice: |-
+  Pick a practice is reached when the User has chosen one practice from those Zeph offered, and every practice offered came from the published Knowledge shown (research-backed or established practice), never made up.
+
+  Not reached when they are still weighing options, said they'll think about it, or chose something not in the Knowledge shown.
+exit_criteria_plan: |-
+  Plan is reached when the User has agreed when, where and how often they will try the practice, specific enough to do (e.g. "Monday and Thursday evenings, at home, after dinner"), and the Follow-up times for each try.
+
+  Not reached when any of when, where or how often is missing or vague ("sometime this week").
+exit_criteria_try_and_follow_up: |-
+  Try and follow up is reached for one try when the User has said how that try went, in their own words: that they did it or didn't, and what happened or what got in the way.
+
+  Not reached when they only say "ok", "fine", or haven't tried yet. Quote them word for word.
+exit_criteria_review: |-
+  Review is reached when the User has said, in their own words, whether the practice is working, judged by meaning into one of:
+  - part of life: they do it without much effort now, and it helps;
+  - needs adjusting: it helps but something about the plan doesn't fit;
+  - not working: it doesn't help or doesn't fit their life;
+  - unsure.
+
+  Not reached when they haven't said how it is going overall. Quote them word for word.
+
+# The Moves the Understand Stage Planner may make, one Move name per line.
+understand_stage_moves:
+  - Get curious
+  - Mirror
+  - Reframe
+
+# The Moves the Reflect Stage Planner may make, one Move name per line.
+reflect_stage_moves:
+  - Get curious
+  - Mirror
+  - Reframe
+
+# The Moves the Act Stage Planner may make, one Move name per line.
+act_stage_moves:
+  - Get curious
+  - Mirror
+  - Suggest
+  - Plan steps
 
 # Invitation lines: examples Zeph words in its own voice, one list per
 # moment. Admins can add, edit and remove lines.
-invitation_lines_start_reflect:
-  - >-
-    Want to look at what this means for you, where it shows up in your
-    life? We could now, or another day.
-  - >-
-    I've been thinking about what you said fits you. Fancy exploring where
-    it shows up for you? Now, or some other time?
-  - >-
-    Would it help to dig into what this means in your life? No rush, now or
-    later is fine.
-  - >-
-    Curious to see where else this turns up for you? We can start now, or
-    pick a day.
 invitation_lines_follow_up_time:
   - When would suit you? Give me a day and time and I'll come back to it then.
   - No problem. When's a good time to pick this up?
   - Sure, another day then. Which day and time works for you?
-invitation_lines_start_act:
-  - >-
-    Now that you can see it more clearly, want to try something that could
-    help? Now, or another day?
-  - >-
-    Would you like to pick one small thing to try about this? We can start
-    now or later.
-  - Fancy turning what you see into a change you want? Now or another time?
 invitation_lines_act_no_formulation:
   - >-
     There are a few things I could suggest you try right now. Would you also

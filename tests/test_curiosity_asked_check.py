@@ -18,8 +18,8 @@ from tests.test_curiosities import (
     PRESENTATION,
     PRESENTATION_GOAL,
     bring_up_curiosity,
+    casual_planner_sees,
     presentation_is_due,
-    reply_plan_sees,
     stored_curiosities,
 )
 from tests.test_curiosity_pace_in_replies import (
@@ -50,9 +50,9 @@ def test_a_picked_curiosity_the_reply_never_asked_stays_waiting_and_is_offered_a
 
     bring_up_curiosity(chat_model, 1)
     chat_model.script_asked_check("no")
-    reply_plan_sees(client, chat_model, "hey you")
+    casual_planner_sees(client, chat_model, "hey you")
     [curiosity] = stored_curiosities(engine)
-    next_message = reply_plan_sees(client, chat_model, "busy day today")
+    next_message = casual_planner_sees(client, chat_model, "busy day today")
 
     assert curiosity["state"] == "waiting"
     assert curiosity["raised_at"] is None
@@ -76,7 +76,7 @@ def test_the_asked_check_reads_the_question_and_the_reply_as_sent(
 
     bring_up_curiosity(chat_model, 1)
     chat_model.script("hey!\n\nhow did the presentation go in the end?")
-    reply_plan_sees(client, chat_model, "hey you")
+    casual_planner_sees(client, chat_model, "hey you")
 
     [check] = chat_model.asked_check_calls
     [curiosity] = stored_curiosities(engine)
@@ -104,7 +104,7 @@ def test_a_reply_that_picked_no_curiosity_makes_no_asked_check(
     connect_telegram(client, auth_verifier, chat_channel)
     presentation_is_due(client, chat_model, clock, scheduler, seeded_settings)
 
-    reply_plan_sees(client, chat_model, "hey you")
+    casual_planner_sees(client, chat_model, "hey you")
 
     assert chat_model.asked_check_calls == []
 
@@ -124,7 +124,7 @@ def test_a_failed_asked_check_counts_as_asked_so_it_is_never_asked_twice(
 
     bring_up_curiosity(chat_model, 1)
     chat_model.script_asked_check(RuntimeError("model down"))
-    reply_plan_sees(client, chat_model, "hey you")
+    casual_planner_sees(client, chat_model, "hey you")
 
     [curiosity] = stored_curiosities(engine)
     assert curiosity["state"] == "raised"
@@ -170,13 +170,13 @@ def test_the_model_call_log_says_whether_the_curiosity_was_really_asked(
 
     bring_up_curiosity(chat_model, 1)
     chat_model.script_asked_check("no")
-    reply_plan_sees(client, chat_model, "hey you")
-    left_out = newest_call(client, headers, "reply_plan")["reply_plan_shape"]
+    casual_planner_sees(client, chat_model, "hey you")
+    left_out = newest_call(client, headers, "casual_planner")["casual_plan_shape"]
     asked_check = newest_call(client, headers, "curiosity_asked_check")
     clock.advance(timedelta(minutes=1))
     bring_up_curiosity(chat_model, 1)
-    reply_plan_sees(client, chat_model, "so anyway")
-    asked = newest_call(client, headers, "reply_plan")["reply_plan_shape"]
+    casual_planner_sees(client, chat_model, "so anyway")
+    asked = newest_call(client, headers, "casual_planner")["casual_plan_shape"]
 
     assert left_out["curiosities_offered"] == 2
     assert left_out["curiosity_asked"] is False

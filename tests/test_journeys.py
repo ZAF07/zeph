@@ -16,11 +16,20 @@ from tests.fakes import (
     FakeEmbedder,
     FakeScheduler,
     ScriptedChatModel,
+    director_answer,
+    stage_plan_answer,
+    step_check_answer,
     understanding_answer,
 )
-from tests.telegram_helpers import auth_headers, connect_telegram, owner_headers
+from tests.telegram_helpers import (
+    auth_headers,
+    connect_telegram,
+    owner_headers,
+    send_to_webhook,
+    telegram_text_update,
+)
 from tests.test_conversation import set_platform_setting
-from tests.test_curiosities import end_current_conversation, reply_plan_sees
+from tests.test_curiosities import casual_planner_sees, end_current_conversation
 from tests.test_curiosity_pace_in_replies import send
 from tests.test_formulation_sharing import (
     PLEASING_HYPOTHESIS,
@@ -30,6 +39,7 @@ from tests.test_formulation_sharing import (
 )
 
 ONLY_IF_THEY_RAISE = "Take it only if their own latest message raises this topic."
+MEANING_AIM = "Ask where it shows up most in their week."
 OUTCOME = "it's always Dave, and honestly my mum too"
 THEIR_WORDS = f"hmm, {OUTCOME}. I just can't say no to them"
 
@@ -151,7 +161,7 @@ def the_journey(world: World) -> dict[str, Any]:
 
 
 def number_of(shown: str, words: str) -> int:
-    """Find the number a listed item has in what the Reply Plan was shown."""
+    """Find the number a listed item has in what the Casual Planner was shown."""
     match = re.search(r"\[(\d+)\][^\n]*" + re.escape(words), shown)
     assert match is not None, shown
     return int(match.group(1))
@@ -166,9 +176,11 @@ def invited(world: World) -> None:
 
 
 def ask_invitation(world: World, message: str = "hey") -> str:
-    """Send a message whose Reply Plan asks the stage invitation."""
+    """Send a message whose Casual Planner asks the stage invitation."""
     world.clock.advance(timedelta(minutes=1))
-    shown_before = reply_plan_sees(world.client, world.chat_model, "just finished work")
+    shown_before = casual_planner_sees(
+        world.client, world.chat_model, "just finished work"
+    )
     number = number_of(shown_before, "Invite them to look at what this possible")
     send(
         world.client,
@@ -232,7 +244,7 @@ def test_an_understand_user_gets_no_invitation_and_no_journey(world: World) -> N
     assert rows(world, "SELECT * FROM journeys") == []
 
 
-def test_the_invitation_is_shown_with_its_example_lines_and_never_to_the_keeper(
+def test_the_invitation_is_shown_without_reflect_lines_and_never_to_the_keeper(
     world: World,
 ) -> None:
     invited(world)
@@ -240,8 +252,8 @@ def test_the_invitation_is_shown_with_its_example_lines_and_never_to_the_keeper(
     shown = ask_invitation(world)
     end_now(world)
 
-    assert "Example lines for a start Reflect invitation" in shown
-    assert world.seeded_settings["invitation_lines_start_reflect"][0] in shown
+    assert "Invite them to look at what this possible reason means" in shown
+    assert "start Reflect invitation" not in shown
     assert world.seeded_settings["invitation_lines_follow_up_time"][0] in shown
     keeper_saw = world.chat_model.curiosity_keeping_calls[-1].history[0].text
     assert "Invite them to look at" not in keeper_saw
@@ -249,7 +261,7 @@ def test_the_invitation_is_shown_with_its_example_lines_and_never_to_the_keeper(
     assert "[1] Stage invitation: start Reflect" in judged
 
 
-def test_yes_starts_meaning_which_is_taken_at_the_next_opening_and_reached(
+def test_yes_starts_meaning_which_the_reflect_stage_planner_plans_and_is_reached(
     world: World,
 ) -> None:
     invited(world)
@@ -262,33 +274,18 @@ def test_yes_starts_meaning_which_is_taken_at_the_next_opening_and_reached(
     assert invitations(world)[0]["state"] == "closed"
     world.clock.advance(timedelta(days=1))
 
-    shown = send(
-        world.client,
-        world.chat_model,
-        world.clock,
-        "work was fine today, quiet",
-        journey_step={"number": 1, "raised_by_user": False},
-    )
+    shown = take_step(world, "work was fine today, quiet")
 
-    assert "Journey next steps" in shown
-    assert "[1] Reflect, step Meaning, on the possible reason" in shown
+    assert "Reflect, step Meaning." in shown
     assert "The knowledge it rests on:" in shown
     [ask] = rows(world, "SELECT * FROM journey_asks")
     assert (ask["journey_step_id"], ask["raised_by"]) == (
         steps["meaning"]["id"],
         "zeph",
     )
-    [plan] = rows(world, "SELECT form FROM reply_plans ORDER BY position DESC LIMIT 1")
-    assert plan["form"]["journey_step"]["journey_step_id"] == str(
-        steps["meaning"]["id"]
-    )
-    assert plan["form"]["learning_aim"]["purpose"] == "journey"
-    assert plan["form"]["learning_aim"]["journey_step_id"] == str(
-        steps["meaning"]["id"]
-    )
-    assert "Move a Journey forward in this reply" in (
-        world.chat_model.calls[-1].instructions
-    )
+    [plan] = rows(world, "SELECT * FROM stage_plans")
+    assert plan["step"] == "meaning"
+    assert MEANING_AIM in world.chat_model.calls[-1].instructions
     send(world.client, world.chat_model, world.clock, THEIR_WORDS)
 
     end_now(
@@ -338,13 +335,7 @@ def test_not_now_without_a_time_asks_again_later_and_isnt_a_brush_off(
 def test_a_first_no_pauses_the_journey_and_a_second_deletes_it(world: World) -> None:
     set_platform_setting(world.engine, "curiosity_replies_between", 1)
     started(world)
-    send(
-        world.client,
-        world.chat_model,
-        world.clock,
-        "hey",
-        journey_step={"number": 1, "raised_by_user": False},
-    )
+    take_step(world, "hey")
 
     end_now(world, {"item": 1, "answer": "no", "time": None, "outcome": None})
 
@@ -370,9 +361,9 @@ def test_a_first_no_pauses_the_journey_and_a_second_deletes_it(world: World) -> 
 
 
 def ask_invitation_once_more(world: World) -> None:
-    """Send a message whose Reply Plan asks the invitation asked once more."""
+    """Send a message whose Casual Planner asks the invitation asked once more."""
     world.clock.advance(timedelta(minutes=1))
-    shown = reply_plan_sees(world.client, world.chat_model, "evening")
+    shown = casual_planner_sees(world.client, world.chat_model, "evening")
     number = number_of(shown, "Ask once more")
     send(
         world.client,
@@ -383,49 +374,75 @@ def ask_invitation_once_more(world: World) -> None:
     )
 
 
-def take_step(world: World, raised_by_user: bool) -> str:
-    """Send a message whose Reply Plan takes the first Journey step."""
-    return send(
-        world.client,
-        world.chat_model,
-        world.clock,
-        "hello again",
-        journey_step={"number": 1, "raised_by_user": raised_by_user},
+def take_step(
+    world: World,
+    message: str = "hello again",
+    plan: str | None = None,
+    check: str | None = None,
+) -> str:
+    """Send a message the Director puts on the Reflect Journey, a minute later.
+
+    Returns:
+        What the Reflect Stage Planner was shown; "" when it wasn't called,
+        e.g. when code went Casual without asking the Director.
+    """
+    world.clock.advance(timedelta(minutes=1))
+    planner_calls = world.chat_model.reflect_stage_planner_calls
+    calls_before = len(planner_calls)
+    world.chat_model.script_director(director_answer("reflect", 1, "They raised it."))
+    world.chat_model.script_reflect_stage_planner(
+        plan or stage_plan_answer(MEANING_AIM)
     )
+    if check is not None:
+        world.chat_model.script_step_check(check)
+    world.chat_model.script("mm, tell me more")
+    send_to_webhook(world.client, telegram_text_update(message))
+    if len(planner_calls) == calls_before:
+        return ""
+    return planner_calls[-1].history[0].text
 
 
-def test_the_weekly_cap_stops_a_fourth_zeph_raised_ask_but_not_a_user_raised_one(
+def test_the_weekly_cap_keeps_the_director_off_a_reflect_journey_in_a_new_chat(
     world: World,
 ) -> None:
     set_platform_setting(world.engine, "journey_asks_per_week", 3)
     started(world)
     for _ in range(2):
-        assert ONLY_IF_THEY_RAISE not in take_step(world, raised_by_user=False)
+        assert take_step(world)
         end_now(world)
         world.clock.advance(timedelta(hours=6))
     asks_before = rows(world, "SELECT raised_by FROM journey_asks")
     assert [ask["raised_by"] for ask in asks_before] == ["zeph", "zeph"]
 
-    shown = take_step(world, raised_by_user=False)
-    end_now(world)
-    world.clock.advance(timedelta(hours=6))
+    assert take_step(world) == ""
 
-    assert ONLY_IF_THEY_RAISE in shown
     assert len(rows(world, "SELECT * FROM journey_asks")) == 2
 
-    take_step(world, raised_by_user=True)
 
-    raised = [row["raised_by"] for row in rows(world, "SELECT * FROM journey_asks")]
-    assert raised == ["zeph", "zeph", "user"]
+def test_steps_of_one_journey_in_one_chat_count_once_toward_the_weekly_cap(
+    world: World,
+) -> None:
+    set_platform_setting(world.engine, "journey_asks_per_week", 3)
+    started(world)
+    take_step(
+        world,
+        f"hmm, {OUTCOME}",
+        plan=stage_plan_answer(MEANING_AIM, check_step_exit=True),
+        check=step_check_answer("reached", OUTCOME, "names who"),
+    )
+    take_step(world, "where it started? no idea")
+    end_now(world)
+    world.clock.advance(timedelta(hours=6))
+    assert len(rows(world, "SELECT * FROM journey_asks")) == 2
+
+    assert "Reflect, step Origins." in take_step(world, "hey again")
 
 
 def test_the_invitation_counts_toward_the_weekly_cap(world: World) -> None:
     set_platform_setting(world.engine, "journey_asks_per_week", 1)
     started(world)
 
-    shown = take_step(world, raised_by_user=False)
-
-    assert ONLY_IF_THEY_RAISE in shown
+    assert take_step(world) == ""
     assert rows(world, "SELECT * FROM journey_asks") == []
 
 
@@ -433,31 +450,32 @@ def test_no_journey_step_is_shown_while_the_user_is_struggling(world: World) -> 
     started(world)
     world.chat_model.script_understanding(understanding_answer(struggling=True))
 
-    shown = take_step(world, raised_by_user=False)
+    shown = take_step(world)
 
-    assert "Journey next steps" not in shown
+    assert shown == ""
     assert rows(world, "SELECT * FROM journey_asks") == []
 
 
 def test_two_brush_offs_pause_the_journey_until_the_user_raises_it(
     world: World,
 ) -> None:
+    set_platform_setting(world.engine, "journey_asks_per_week", 10)
     started(world)
     for _ in range(2):
-        take_step(world, raised_by_user=False)
+        take_step(world)
         end_now(
             world, {"item": 1, "answer": "brushed_off", "time": None, "outcome": None}
         )
         world.clock.advance(timedelta(days=1))
     assert the_journey(world)["status"] == "paused"
 
-    assert ONLY_IF_THEY_RAISE in take_step(world, raised_by_user=False)
-    end_now(world)
-    world.clock.advance(timedelta(days=1))
-    take_step(world, raised_by_user=True)
+    shown = take_step(world, "actually, about saying yes to everyone, again")
 
+    assert "Reflect, step Meaning." in shown
     journey = the_journey(world)
     assert (journey["status"], journey["brush_offs"]) == ("active", 0)
+    [*_, ask] = rows(world, "SELECT raised_by FROM journey_asks ORDER BY asked_at")
+    assert ask["raised_by"] == "user"
 
 
 def test_a_downgrade_pauses_steps_above_the_tier(world: World) -> None:
@@ -465,9 +483,9 @@ def test_a_downgrade_pauses_steps_above_the_tier(world: World) -> None:
     with world.engine.begin() as connection:
         connection.execute(text("UPDATE user_tiers SET tier = 'understand'"))
 
-    shown = take_step(world, raised_by_user=False)
+    shown = take_step(world)
 
-    assert "Journey next steps" not in shown
+    assert shown == ""
     assert the_journey(world)["status"] == "active"
 
 
@@ -501,7 +519,7 @@ def test_admins_see_journey_counts_per_status_and_steps_reached_never_content(
 def meaning_reached(world: World, outcome: str = OUTCOME) -> None:
     """Take the Meaning step, have the User answer it, and judge it reached."""
     started(world)
-    take_step(world, raised_by_user=False)
+    take_step(world)
     send(world.client, world.chat_model, world.clock, THEIR_WORDS)
     end_now(world, {"item": 1, "answer": "reached", "time": None, "outcome": outcome})
 

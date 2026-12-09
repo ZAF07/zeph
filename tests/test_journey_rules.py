@@ -21,7 +21,6 @@ from companion.core.journey_rules import (
     may_start_another,
     new_journey,
     next_step,
-    order_steps,
     plan_follow_ups,
     raiser_for,
     reach_step,
@@ -31,7 +30,7 @@ from companion.core.journey_rules import (
     skip_links_when_alone,
     skip_step,
     start_step,
-    steps_to_offer,
+    step_terms_of,
     weekly_cap_reached,
     zeph_asks_this_week,
 )
@@ -65,6 +64,16 @@ def reflect_journey() -> Journey:
 def started(journey: Journey | None = None) -> Journey:
     """A Reflect Journey the User said yes to: Meaning in progress."""
     return accept_invitation(journey or reflect_journey(), NOW, None)
+
+
+def new_act_journey() -> Journey:
+    """An Act Journey just made: its first step in progress."""
+    return new_journey(USER_ID, uuid4(), JourneyStage.ACT, NOW)
+
+
+def started_act() -> Journey:
+    """An Act Journey the User said yes to: Choose a change in progress."""
+    return accept_invitation(new_act_journey(), NOW, None)
 
 
 def step_named(journey: Journey, name: JourneyStepName) -> JourneyStep:
@@ -281,21 +290,43 @@ def test_the_weekly_cap_counts_only_asks_zeph_raised_in_the_last_week() -> None:
     assert weekly_cap_reached(3, LIMITS.asks_per_week)
 
 
+def test_steps_of_one_journey_asked_in_one_conversation_count_once() -> None:
+    journey = started()
+    conversation_id = uuid4()
+    asks = [
+        JourneyAsk(
+            journey_step_id=step.id,
+            conversation_id=conversation_id,
+            asked_at=NOW - timedelta(hours=1),
+            raised_by=JourneyAskRaiser.ZEPH,
+        )
+        for step in journey.steps[:3]
+    ]
+    by_step = {step.id: journey.id for step in journey.steps}
+
+    assert zeph_asks_this_week(asks, [], NOW, by_step) == 1
+    assert zeph_asks_this_week(asks, [], NOW) == 3
+
+
 def offer(
     journeys: list[Journey],
-    tier: Tier = Tier.REFLECT,
+    tier: Tier = Tier.ACT,
     struggling: bool = False,
     cap_reached: bool = False,
     check_ins_paused: bool = False,
 ) -> list[OfferedStep]:
-    """The steps a reply may take, as the rules give them."""
-    return steps_to_offer(
-        journeys, tier, NOW, struggling, cap_reached, check_ins_paused
-    )
+    """The Act steps a Stage Planner reply may take, as the rules give them."""
+    if struggling:
+        return []
+    return [
+        terms
+        for journey in journeys
+        if (terms := step_terms_of(journey, tier, NOW, cap_reached, check_ins_paused))
+    ]
 
 
 def test_a_started_journeys_next_step_is_offered() -> None:
-    journey = started()
+    journey = started_act()
 
     [offered] = offer([journey])
 
@@ -305,19 +336,26 @@ def test_a_started_journeys_next_step_is_offered() -> None:
 
 
 def test_no_step_is_offered_while_the_user_is_struggling() -> None:
-    assert offer([started()], struggling=True) == []
+    assert offer([started_act()], struggling=True) == []
 
 
 def test_a_journey_not_started_or_ended_or_paused_after_a_no_is_not_offered() -> None:
-    paused = apply_no(started(), NOW, LIMITS.pause_after_no)
+    paused = apply_no(started_act(), NOW, LIMITS.pause_after_no)
     assert paused is not None
-    ended = replace(started(), status=JourneyStatus.ENDED)
+    ended = replace(started_act(), status=JourneyStatus.ENDED)
+    fresh = new_act_journey()
+    not_started = replace(
+        fresh,
+        steps=tuple(
+            replace(step, status=JourneyStepStatus.PENDING) for step in fresh.steps
+        ),
+    )
 
-    assert offer([reflect_journey(), paused, ended]) == []
+    assert offer([not_started, paused, ended]) == []
 
 
 def test_a_journey_paused_by_brush_offs_is_offered_only_if_they_raise_it() -> None:
-    paused = apply_brush_off(apply_brush_off(started(), NOW), NOW)
+    paused = apply_brush_off(apply_brush_off(started_act(), NOW), NOW)
 
     [offered] = offer([paused])
 
@@ -325,13 +363,13 @@ def test_a_journey_paused_by_brush_offs_is_offered_only_if_they_raise_it() -> No
 
 
 def test_over_the_weekly_cap_steps_are_offered_only_if_they_raise_them() -> None:
-    [offered] = offer([started()], cap_reached=True)
+    [offered] = offer([started_act()], cap_reached=True)
 
     assert offered.only_if_they_raise
 
 
 def test_an_agreed_time_that_has_come_is_offered_even_over_the_cap() -> None:
-    due = accept_invitation(reflect_journey(), NOW, NOW - timedelta(minutes=5))
+    due = accept_invitation(new_act_journey(), NOW, NOW - timedelta(minutes=5))
 
     [offered] = offer([due], cap_reached=True)
 
@@ -341,7 +379,7 @@ def test_an_agreed_time_that_has_come_is_offered_even_over_the_cap() -> None:
 
 def test_a_step_whose_agreed_time_hasnt_come_is_offered_only_if_they_raise_it() -> None:
     later_at = NOW + timedelta(days=1)
-    later = accept_invitation(reflect_journey(), NOW, later_at)
+    later = accept_invitation(new_act_journey(), NOW, later_at)
 
     [offered] = offer([later])
 
@@ -351,7 +389,7 @@ def test_a_step_whose_agreed_time_hasnt_come_is_offered_only_if_they_raise_it() 
 
 
 def test_a_follow_up_held_in_a_pause_is_offered_to_ask_for_a_new_time() -> None:
-    due = accept_invitation(reflect_journey(), NOW, NOW - timedelta(hours=2))
+    due = accept_invitation(new_act_journey(), NOW, NOW - timedelta(hours=2))
     held = hold_follow_up(due, due.steps[0].id, NOW)
 
     [offered] = offer([held], cap_reached=True)
@@ -362,25 +400,21 @@ def test_a_follow_up_held_in_a_pause_is_offered_to_ask_for_a_new_time() -> None:
 
 
 def test_no_step_above_the_users_tier_is_offered() -> None:
-    assert offer([started()], tier=Tier.UNDERSTAND) == []
-    act = accept_invitation(
-        new_journey(USER_ID, None, JourneyStage.ACT, NOW), NOW, None
-    )
-    assert offer([act], tier=Tier.REFLECT) == []
-    [offered] = offer([act], tier=Tier.ACT)
+    assert offer([started_act()], tier=Tier.UNDERSTAND) == []
+    assert offer([started_act()], tier=Tier.REFLECT) == []
+    [offered] = offer([started_act()], tier=Tier.ACT)
     assert offered.step.step == JourneyStepName.CHOOSE_A_CHANGE
 
 
-@pytest.mark.parametrize("stage", [JourneyStage.REFLECT, JourneyStage.ACT])
-def test_every_step_of_each_stage_is_offered_in_turn(stage: JourneyStage) -> None:
-    journey = accept_invitation(new_journey(USER_ID, None, stage, NOW), NOW, None)
+def test_every_act_step_is_offered_in_turn() -> None:
+    journey = started_act()
     offered_names = []
     for step in journey.steps:
-        [offered] = offer([journey], tier=Tier.ACT)
+        [offered] = offer([journey])
         offered_names.append(offered.step.step)
         journey = reach_step(journey, step.id, NOW, "said")
 
-    assert offered_names == list(STEPS_BY_STAGE[stage])
+    assert offered_names == list(STEPS_BY_STAGE[JourneyStage.ACT])
 
 
 def test_reaching_what_i_see_now_ends_the_journey_and_skips_the_steps_left() -> None:
@@ -448,23 +482,6 @@ def offered_step(
     )
 
 
-def test_steps_are_ordered_by_time_come_then_closeness_then_waiting_longest() -> None:
-    newest_far = offered_step(1)
-    oldest_far = offered_step(5)
-    close = offered_step(0)
-    time_come = offered_step(0, scheduled_minutes_ago=10)
-    closeness = {
-        newest_far.step.id: 0.2,
-        oldest_far.step.id: 0.2,
-        close.step.id: 0.9,
-        time_come.step.id: 0.1,
-    }
-
-    ordered = order_steps([newest_far, oldest_far, close, time_come], closeness)
-
-    assert ordered == [time_come, close, oldest_far, newest_far]
-
-
 @pytest.mark.parametrize(
     ("follow_up_due", "raised_by_user", "expected"),
     [
@@ -483,7 +500,7 @@ def test_who_raised_a_step_decides_whether_it_counts_toward_the_cap(
 
 
 def test_taking_a_step_at_its_agreed_time_uses_the_time_up() -> None:
-    due = accept_invitation(reflect_journey(), NOW, NOW - timedelta(minutes=5))
+    due = accept_invitation(new_act_journey(), NOW, NOW - timedelta(minutes=5))
 
     taken = start_step(due, due.steps[0].id, NOW)
 
@@ -494,7 +511,7 @@ def test_taking_a_step_at_its_agreed_time_uses_the_time_up() -> None:
 
 
 def test_during_a_check_in_pause_a_time_come_asks_for_a_new_time_not_woven_in() -> None:
-    due = accept_invitation(reflect_journey(), NOW, NOW - timedelta(minutes=5))
+    due = accept_invitation(new_act_journey(), NOW, NOW - timedelta(minutes=5))
 
     [offered] = offer([due], check_ins_paused=True)
 

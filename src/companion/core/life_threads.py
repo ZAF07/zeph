@@ -15,6 +15,7 @@ from companion.core.life_map import (
 from companion.core.memory_retrieval import format_day
 from companion.core.models import (
     BringUpWay,
+    CasualPlanForm,
     ChatLine,
     ChatRole,
     ConversationMessage,
@@ -23,7 +24,6 @@ from companion.core.models import (
     LifeThreadToSave,
     MessageDirection,
     ModelStep,
-    ReplyPlanForm,
     ThreadReaction,
     ThreadToBringUp,
     UserSnapshot,
@@ -277,7 +277,7 @@ def describe_thread(thread: LifeThread, time_zone: str | None) -> str:
 def describe_reminded_threads(
     reminded: Sequence[RemindedThread], time_zone: str | None
 ) -> str:
-    """Write the reminded Threads as the Reply Plan model reads them.
+    """Write the reminded Threads as the Casual Planner model reads them.
 
     Args:
         reminded: The Threads, numbered.
@@ -309,20 +309,20 @@ def describe_reminded_threads(
 
 def format_threads_for_reply(
     reminded: Sequence[RemindedThread],
-    form: ReplyPlanForm | None,
+    form: CasualPlanForm | None,
     time_zone: str | None,
 ) -> str:
     """Write the reply's section on the Life Threads that matter here.
 
-    Only the Threads the Reply Plan picked go in: those it touches or
+    Only the Threads the Casual Planner picked go in: those it touches or
     brings up, with their stories, then how to bring each up; the ones to
     leave alone are left out, for `format_threads_left_alone`. Without a
-    form, because the Reply Plan failed, no Thread goes in, so a wide
+    form, because the Casual Planner failed, no Thread goes in, so a wide
     memory never crowds the reply.
 
     Args:
         reminded: The Threads the Companion was reminded of.
-        form: The Reply Plan's form; None if it couldn't be made.
+        form: The Casual Plan's form; None if it couldn't be made.
         time_zone: The User's IANA time zone, for the days.
 
     Returns:
@@ -359,11 +359,11 @@ def format_threads_for_reply(
     return "\n\n".join(sections)
 
 
-def format_threads_left_alone(form: ReplyPlanForm | None) -> str:
+def format_threads_left_alone(form: CasualPlanForm | None) -> str:
     """Write the reply's section on the Life Threads to leave alone.
 
     Args:
-        form: The Reply Plan's form; None if it couldn't be made.
+        form: The Casual Plan's form; None if it couldn't be made.
 
     Returns:
         The Threads to leave alone, each with why; "" if there are none.
@@ -508,7 +508,7 @@ class ThreadReminder:
 
         Args:
             conversation_id: The Conversation the reply was sent in.
-            brought_up: The Threads the Reply Plan chose to bring up.
+            brought_up: The Threads the Casual Planner chose to bring up.
         """
         self._repositories.life_threads.mark_raised(
             [item.thread_id for item in brought_up], conversation_id, self._clock.now()

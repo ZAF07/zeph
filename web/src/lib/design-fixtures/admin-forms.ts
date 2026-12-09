@@ -82,20 +82,20 @@ function drawnSetting(
 const promptSettings: AdminSettings = {
   understanding_prompt: drawnSetting(
     "Read the Message. Say what the User said and what they mean.\nSplit feelings and wants into said, read and unclear.\nDo not choose how to reply.",
-    "What the Understanding is told to read. It runs first on every Message, and its answer goes to the Reply Plan.",
+    "What the Understanding is told to read. It runs first on every Message, and its answer goes to the Casual Planner.",
     "2026-11-18T16:02:00+08:00",
   ),
   understanding_model: drawnSetting("deepseek-chat", modelHint),
   understanding_thinking: drawnSetting(false, thinkingHint),
-  reply_plan_prompt: drawnSetting(
+  casual_planner_prompt: drawnSetting(
     "You are given the Understanding, what Zeph remembers, and the Outlook.\nForm a Read of what is really going on. Say it only when there is room,\nit adds something, and it has not been said in this Conversation.",
-    "How the Reply Plan weighs what a reply could do. It runs after the Understanding, and the Reply follows what it picks.",
+    "How the Casual Planner weighs what a reply could do. It runs after the Understanding, and the Reply follows what it picks.",
   ),
-  reply_plan_model: drawnSetting("deepseek-reasoner", modelHint),
-  reply_plan_thinking: drawnSetting(true, thinkingHint),
+  casual_planner_model: drawnSetting("deepseek-reasoner", modelHint),
+  casual_planner_thinking: drawnSetting(true, thinkingHint),
   response_prompt: drawnSetting(
     "Answer a direct question first. Keep it short.\nFollow the plan. Never state a Read as fact.",
-    "How the Reply writes. It runs last on every Message, after the voice and the Reply Plan’s guidance.",
+    "How the Reply writes. It runs last on every Message, after the voice and the Casual Plan’s guidance.",
     "2026-11-12T21:14:00+08:00",
   ),
   response_model: drawnSetting("deepseek-chat", modelHint),
@@ -118,13 +118,13 @@ const coreServices: CoreServices = {
       limits: [],
     },
     {
-      name: "Reply Plan",
+      name: "Casual Planner",
       runs_when: "Every Message · after the Understanding",
       description:
         "Decides what the reply should do: the Need, the Moves, which Threads to bring up, whether a Check-in fits, and Zeph’s Read.",
-      prompt_key: "reply_plan_prompt",
-      model_key: "reply_plan_model",
-      thinking_key: "reply_plan_thinking",
+      prompt_key: "casual_planner_prompt",
+      model_key: "casual_planner_model",
+      thinking_key: "casual_planner_thinking",
       extra_prompts: [],
       extra_prompt_groups: [],
       limits: [],
@@ -133,7 +133,7 @@ const coreServices: CoreServices = {
       name: "Reply",
       runs_when: "Every Message · last",
       description:
-        "Writes the message the User receives, in Zeph’s voice, following the Reply Plan.",
+        "Writes the message the User receives, in Zeph’s voice, following the Casual Planner.",
       prompt_key: "response_prompt",
       model_key: "response_model",
       thinking_key: "response_thinking",

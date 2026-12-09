@@ -55,6 +55,7 @@ from companion.core.platform_settings import (
     thinking_to_use,
 )
 from companion.core.ports import Clock, Embedder, Repositories
+from companion.core.step_check import StepCheck
 from companion.core.timing import day_span, users_today
 from companion.core.transcripts import to_transcript_lines
 from companion.core.usage import UsageRecordingChatModel
@@ -731,6 +732,7 @@ class PostConversationProcessor:
         curiosity_keeper: CuriosityKeeper,
         journey_judge: JourneyJudge,
         journey_inviter: JourneyInviter,
+        step_check: StepCheck,
         move_outcome_keeper: MoveOutcomeKeeper,
         portrait_writer: PortraitWriter,
         embedder: Embedder,
@@ -761,6 +763,8 @@ class PostConversationProcessor:
             journey_judge: Judges how the User answered the Journeys raised
                 in the Conversation and applies it.
             journey_inviter: Writes the stage invitation due for the User.
+            step_check: Checks the Recognition points once more, as the
+                final sweep.
             move_outcome_keeper: Keeps what was learned about each Move made.
             portrait_writer: Rewrites the User's Portrait.
             embedder: Embeds each Summary, so it can be found by meaning.
@@ -777,6 +781,7 @@ class PostConversationProcessor:
         self._curiosity_keeper = curiosity_keeper
         self._journey_judge = journey_judge
         self._journey_inviter = journey_inviter
+        self._step_check = step_check
         self._move_outcome_keeper = move_outcome_keeper
         self._portrait_writer = portrait_writer
         self._clock = clock
@@ -987,11 +992,12 @@ class PostConversationProcessor:
         conversation_id: UUID,
         messages: list[ConversationMessage],
     ) -> None:
-        """Judge the Journeys raised, then write any invitation due.
+        """Judge the Journeys raised, sweep Recognise, then write any invitation due.
 
-        A failure in either is logged, not raised. The invitation is a
-        Curiosity, so none is written while Curiosities don't work for the
-        User.
+        The final sweep checks the Recognition points once more and reaches
+        Recognise for a Formulation now Supported and relevant. A failure in
+        any of them is logged, not raised. The invitation is a Curiosity, so
+        none is written while Curiosities don't work for the User.
 
         Args:
             snapshot: The User whose Conversation it was.
@@ -1002,6 +1008,10 @@ class PostConversationProcessor:
             self._journey_judge.judge(snapshot, conversation_id, messages)
         except Exception:
             logger.exception("Could not judge Journeys")
+        try:
+            self._step_check.final_sweep(snapshot, conversation_id)
+        except Exception:
+            logger.exception("Could not sweep Recognise")
         if not snapshot.works(Feature.CURIOSITIES):
             return
         try:

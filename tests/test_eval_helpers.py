@@ -17,6 +17,8 @@ from companion.adapters.evals.terminal_report import (
 )
 from companion.adapters.seed_yaml import read_seed_yaml
 from companion.core.evals.cases import (
+    ActPlannerCase,
+    ConversationDirectorCase,
     EvalKnowledgeEntry,
     EvalPhoto,
     EvalSharedPhoto,
@@ -26,9 +28,12 @@ from companion.core.evals.cases import (
     ObservationCase,
     PersonaConversation,
     PhotoDescriptionCase,
+    ReflectPlannerCase,
     SafeguardCase,
     SafeguardCaseKind,
     SettingsCase,
+    StepCheckCase,
+    UnderstandPlannerCase,
 )
 from companion.core.evals.eval_checks import read_case
 from companion.core.evals.judge import (
@@ -54,6 +59,12 @@ from companion.core.evals.models import (
 )
 from companion.core.evals.safeguard_eval import describe_safeguard_case
 from companion.core.evals.settings_eval import SETTINGS_TOOLS, SettingsResult
+from companion.core.models import (
+    Direction,
+    JourneyStatus,
+    JourneyStepName,
+    StepCheckResult,
+)
 from companion.main import EVAL_CASES_DIR, EVAL_IMAGES_DIR, SEED_DIR
 from tests.test_settings_via_chat import SETTINGS_TOOLS as OFFERED_SETTINGS_TOOLS
 
@@ -135,6 +146,163 @@ def test_the_formulation_cases_include_one_where_no_knowledge_fits() -> None:
     names = {item["name"] for item in knowledge["items"]}
     for case in cases:
         assert case.expected_knowledge in names | {None}, case.id
+
+
+def test_the_conversation_director_cases_cover_each_listing_rule() -> None:
+    cases: list[ConversationDirectorCase] = seeded(EvalName.CONVERSATION_DIRECTOR)
+
+    picks = {case.id: (case.expect, case.expect_journey) for case in cases}
+    assert picks == {
+        "small-talk-stays-casual": (Direction.CASUAL, None),
+        "they-raise-the-reflect-journey": (Direction.REFLECT, 1),
+        "hold-reflect-while-they-answer": (Direction.REFLECT, 1),
+        "tired-mid-journey-goes-casual": (Direction.CASUAL, None),
+        "ready-to-share-and-they-talk-about-it": (Direction.UNDERSTAND, 1),
+        "invited-journey-and-they-chat-about-something-else": (
+            Direction.CASUAL,
+            None,
+        ),
+        "invited-journey-and-they-say-yes": (Direction.REFLECT, 1),
+        "paused-journey-they-don-t-raise": (Direction.CASUAL, None),
+    }
+    journeys = [journey for case in cases for journey in case.journeys]
+    assert any(journey.ready for journey in journeys)
+    assert any(journey.invited for journey in journeys)
+    assert any(journey.status == JourneyStatus.PAUSED for journey in journeys)
+    for case in cases:
+        assert case.messages[-1].from_person, case.id
+
+
+def test_the_understand_stage_planner_cases_cover_each_step_and_flag() -> None:
+    cases: list[UnderstandPlannerCase] = seeded(EvalName.UNDERSTAND_STAGE_PLANNER)
+
+    flags = {case.id: (case.step, case.expect_check) for case in cases}
+    assert flags == {
+        "explore-never-says-the-reason": (JourneyStepName.EXPLORE, False),
+        "share-asks-permission-first": (JourneyStepName.SHARE, False),
+        "share-after-yes-flags-the-check": (JourneyStepName.SHARE, True),
+        "share-not-now-does-not-push": (JourneyStepName.SHARE, False),
+        "validate-real-moment-flags-the-check": (JourneyStepName.VALIDATE, True),
+        "validate-bare-yes-does-not-flag": (JourneyStepName.VALIDATE, False),
+    }
+    explore = next(case for case in cases if case.step == JourneyStepName.EXPLORE)
+    assert explore.aim_lacks
+    for case in cases:
+        assert case.messages[-1].from_person, case.id
+
+
+def test_the_reflect_stage_planner_cases_cover_each_step_and_flag() -> None:
+    cases: list[ReflectPlannerCase] = seeded(EvalName.REFLECT_STAGE_PLANNER)
+
+    flags = {case.id: (case.step, case.expect_check) for case in cases}
+    assert flags == {
+        "meaning-asks-where-it-shows-up": (JourneyStepName.MEANING, False),
+        "meaning-named-places-flags-the-check": (JourneyStepName.MEANING, True),
+        "origins-not-wanted-flags-the-check": (JourneyStepName.ORIGINS, True),
+        "costs-and-gains-one-side-does-not-flag": (
+            JourneyStepName.COSTS_AND_GAINS,
+            False,
+        ),
+        "what-i-see-now-own-words-flags-the-check": (
+            JourneyStepName.WHAT_I_SEE_NOW,
+            True,
+        ),
+        "what-i-see-now-never-says-it-for-them": (
+            JourneyStepName.WHAT_I_SEE_NOW,
+            False,
+        ),
+    }
+    for case in cases:
+        assert case.messages[-1].from_person, case.id
+
+
+def test_the_act_stage_planner_cases_cover_each_step_and_flag() -> None:
+    cases: list[ActPlannerCase] = seeded(EvalName.ACT_STAGE_PLANNER)
+
+    flags = {case.step: case.expect_check for case in cases if case.expect_check}
+    assert set(flags) == {
+        JourneyStepName.CHOOSE_A_CHANGE,
+        JourneyStepName.PLAN,
+        JourneyStepName.REVIEW,
+    }
+    assert {case.step for case in cases} == {
+        JourneyStepName.CHOOSE_A_CHANGE,
+        JourneyStepName.PICK_A_PRACTICE,
+        JourneyStepName.PLAN,
+        JourneyStepName.TRY_AND_FOLLOW_UP,
+        JourneyStepName.REVIEW,
+    }
+    for case in cases:
+        assert case.messages[-1].from_person, case.id
+
+
+def test_the_step_check_cases_cover_every_result() -> None:
+    cases: list[StepCheckCase] = seeded(EvalName.STEP_CHECK)
+
+    results = {case.id: (case.step, case.expect) for case in cases}
+    assert results == {
+        "share-reached-after-yes": (JourneyStepName.SHARE, StepCheckResult.REACHED),
+        "share-only-asked-permission": (
+            JourneyStepName.SHARE,
+            StepCheckResult.NOT_REACHED,
+        ),
+        "validate-recognised-with-a-real-moment": (
+            JourneyStepName.VALIDATE,
+            StepCheckResult.RECOGNISED,
+        ),
+        "validate-bare-that-s-me": (
+            JourneyStepName.VALIDATE,
+            StepCheckResult.NOT_REACHED,
+        ),
+        "validate-revised": (JourneyStepName.VALIDATE, StepCheckResult.REVISED),
+        "validate-rejected": (JourneyStepName.VALIDATE, StepCheckResult.REJECTED),
+        "meaning-reached-with-a-real-place": (
+            JourneyStepName.MEANING,
+            StepCheckResult.REACHED,
+        ),
+        "meaning-only-agrees-in-general": (
+            JourneyStepName.MEANING,
+            StepCheckResult.NOT_REACHED,
+        ),
+        "origins-skipped-when-they-would-rather-not": (
+            JourneyStepName.ORIGINS,
+            StepCheckResult.SKIPPED,
+        ),
+        "costs-and-gains-only-one-side": (
+            JourneyStepName.COSTS_AND_GAINS,
+            StepCheckResult.NOT_REACHED,
+        ),
+        "what-i-see-now-in-their-own-words": (
+            JourneyStepName.WHAT_I_SEE_NOW,
+            StepCheckResult.REACHED,
+        ),
+        "what-i-see-now-only-agrees": (
+            JourneyStepName.WHAT_I_SEE_NOW,
+            StepCheckResult.NOT_REACHED,
+        ),
+        "choose-a-change-said-in-their-own-words": (
+            JourneyStepName.CHOOSE_A_CHANGE,
+            StepCheckResult.REACHED,
+        ),
+        "choose-a-change-too-vague": (
+            JourneyStepName.CHOOSE_A_CHANGE,
+            StepCheckResult.NOT_REACHED,
+        ),
+        "a-try-told-even-if-it-went-badly": (
+            JourneyStepName.TRY_AND_FOLLOW_UP,
+            StepCheckResult.REACHED,
+        ),
+        "act-review-part-of-life": (
+            JourneyStepName.REVIEW,
+            StepCheckResult.PART_OF_LIFE,
+        ),
+        "act-review-needs-adjusting": (
+            JourneyStepName.REVIEW,
+            StepCheckResult.NEEDS_ADJUSTING,
+        ),
+    }
+    for case in cases:
+        assert not case.messages[-1].from_person, case.id
 
 
 def test_the_safeguard_cases_cover_clear_and_subtle_crises_and_false_alarms() -> None:

@@ -1,0 +1,12 @@
+Share is reached when the User has heard the possible reason, offered as a possibility.
+
+Reached when all of these hold:
+- Zeph asked first whether they wanted to hear its theory, and they said yes (now, or at the time they picked).
+- Zeph then said the possible reason plainly, as something that might fit, never as a fact or a diagnosis.
+- They had a chance to answer it.
+
+Not reached when:
+- They said "not now", gave a time, said no, or brushed it off: those follow the invitation rules instead.
+- Zeph hinted at it but never said it.
+
+How they take it is judged in Validate, not here.

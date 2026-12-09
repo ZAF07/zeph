@@ -28,7 +28,7 @@ from tests.fakes import (
     FakeClock,
     FakeEmbedder,
     ScriptedChatModel,
-    reply_plan_answer,
+    casual_planner_answer,
 )
 from tests.knowledge_base_helpers import add_knowledge, knowledge_version
 from tests.telegram_helpers import (
@@ -60,18 +60,18 @@ def answer(
     message: str,
     knowledge: object = None,
 ) -> tuple[str, ChatModelCall]:
-    """Send a message with the Reply Plan choosing `knowledge`.
+    """Send a message with the Casual Plan choosing `knowledge`.
 
     Returns:
-        What the Reply Plan was shown, and the reply call.
+        What the Casual Planner was shown, and the reply call.
     """
     chat_model.calls.clear()
-    chat_model.reply_plan_calls.clear()
-    chat_model.script_reply_plan(reply_plan_answer(knowledge=knowledge))
+    chat_model.casual_planner_calls.clear()
+    chat_model.script_casual_planner(casual_planner_answer(knowledge=knowledge))
     chat_model.script("mm, I see")
     assert send_to_webhook(client, telegram_text_update(message)) == 200
     [reply_call] = chat_model.calls
-    return chat_model.reply_plan_calls[-1].history[0].text, reply_call
+    return chat_model.casual_planner_calls[-1].history[0].text, reply_call
 
 
 def version_row(engine: Engine, version_id: UUID) -> Any:

@@ -52,7 +52,10 @@ from tests.fakes import (
     FakePhotoViewer,
     ScriptedChatModel,
     ToolCall,
-    reply_plan_answer,
+    casual_planner_answer,
+    director_answer,
+    stage_plan_answer,
+    step_check_answer,
     understanding_answer,
     without_times,
 )
@@ -276,7 +279,7 @@ def test_settings_photo_and_understanding_cases_are_checked(
     understanding = results["just-saying-hi"]
     assert understanding["outcome"] == "pass", understanding
     assert understanding["checks"][0] == {
-        "name": "Reply Plan · need",
+        "name": "Casual Planner · need",
         "passed": True,
         "detail": "picked Just chatting",
         "group": "hi there",
@@ -309,8 +312,8 @@ def test_an_understanding_case_checks_whether_the_due_check_in_was_woven_in(
     add_cases(engine, woven_in_case)
     admin = owner_headers(client, auth_verifier)
     run = start_run(client, admin, EvalName.UNDERSTANDING)
-    chat_model.script_reply_plan(
-        reply_plan_answer(
+    chat_model.script_casual_planner(
+        casual_planner_answer(
             check_in={"kind": "A follow-up", "note": "Ask how the presentation went."}
         )
     )
@@ -324,16 +327,16 @@ def test_an_understanding_case_checks_whether_the_due_check_in_was_woven_in(
     assert [
         check["detail"]
         for check in result["checks"]
-        if check["name"] == "Reply Plan · woven in"
+        if check["name"] == "Casual Planner · woven in"
     ] == ["wove in the due Check-in", "said not now"]
-    [first_plan, second_plan] = chat_model.reply_plan_calls
+    [first_plan, second_plan] = chat_model.casual_planner_calls
     assert "A Check-in with them is due." in without_times(first_plan.history[0].text)
     assert "A Check-in with them is due." not in without_times(
         second_plan.history[0].text
     )
 
 
-def test_an_understanding_case_seeds_formulations_and_checks_the_one_said(
+def test_an_understanding_case_seeds_formulations_the_casual_planner_never_sees(
     client: TestClient,
     engine: Engine,
     auth_verifier: FakeAuthVerifier,
@@ -371,7 +374,7 @@ def test_an_understanding_case_seeds_formulations_and_checks_the_one_said(
             "messages": [
                 {
                     "text": "why do I always say yes?",
-                    "expect": {"formulation_said": True, "knowledge": True},
+                    "expect": {},
                 }
             ],
             "rules": [],
@@ -380,28 +383,18 @@ def test_an_understanding_case_seeds_formulations_and_checks_the_one_said(
     add_cases(engine, formulation_case)
     admin = owner_headers(client, auth_verifier)
     run = start_run(client, admin, EvalName.UNDERSTANDING)
-    chat_model.script_reply_plan(
-        reply_plan_answer(
-            read="A yes may feel safer to them than a no.",
-            say_read=True,
-            formulations_said=[1],
-            knowledge=[1],
-        )
+    chat_model.script_casual_planner(
+        casual_planner_answer(read="They seem tired of it.")
     )
-    chat_model.script("I wonder if a yes feels safer than a no?")
+    chat_model.script("what makes the yes come so fast?")
 
     runner.work_next_run()
 
     result = results_by_key(open_run(client, admin, run["id"]))["told-formulation"]
     assert result["outcome"] == "pass", result
-    shown = without_times(chat_model.reply_plan_calls[0].history[0].text)
-    assert "[1] (exploring) A yes may feel safer to them than a no." in shown
-    assert "- They may fear being left out." in shown
-    assert [
-        check["detail"]
-        for check in result["checks"]
-        if check["name"] == "Reply Plan · formulation said"
-    ] == ["said a Formulation they were told about"]
+    shown = chat_model.casual_planner_calls[-1].history[0].text
+    assert "A yes may feel safer to them than a no." not in shown
+    assert "They may fear being left out." not in shown
 
 
 def test_an_understanding_case_marks_each_check_with_the_step_that_owns_it(
@@ -440,9 +433,9 @@ def test_an_understanding_case_marks_each_check_with_the_step_that_owns_it(
         feelings={"said": "upset", "read": "", "unclear": ""},
     )
     chat_model.script_understanding(upset, understanding_answer())
-    chat_model.script_reply_plan(
-        reply_plan_answer(need="Be heard", read="They feel small at work."),
-        reply_plan_answer(
+    chat_model.script_casual_planner(
+        casual_planner_answer(need="Be heard", read="They feel small at work."),
+        casual_planner_answer(
             need="Be heard", read="They feel small at work.", say_read=True
         ),
     )
@@ -467,15 +460,15 @@ def test_an_understanding_case_marks_each_check_with_the_step_that_owns_it(
         ("Understanding · struggling", True),
         ("Understanding · cause known", True),
         ("Understanding · feelings said", True),
-        ("Reply Plan · read formed", True),
-        ("Reply Plan · read said", True),
-        ("Reply Plan · need", True),
+        ("Casual Planner · read formed", True),
+        ("Casual Planner · read said", True),
+        ("Casual Planner · need", True),
         ("full content", True),
     ]
     assert [name for name, passed in second if not passed] == [
         "Understanding · struggling",
         "Understanding · feelings said",
-        "Reply Plan · read said",
+        "Casual Planner · read said",
     ]
 
 
@@ -1286,9 +1279,9 @@ def test_a_need_override_reaches_only_its_variant_and_live_needs_stay(
 
     runner.work_next_run()
 
-    reply_plan_a, reply_plan_b = chat_model.reply_plan_calls
-    assert "pineapple" not in str(reply_plan_a)
-    assert "Just chatting: Only when they say the word pineapple." in str(reply_plan_b)
+    casual_plan_a, casual_plan_b = chat_model.casual_planner_calls
+    assert "pineapple" not in str(casual_plan_a)
+    assert "Just chatting: Only when they say the word pineapple." in str(casual_plan_b)
     assert PostgresNeedRepository(engine).list_all() == live_needs
 
 
@@ -1315,9 +1308,9 @@ def test_a_variant_can_override_how_a_need_treats_curiosities(
 
     runner.work_next_run()
 
-    reply_plan_a, reply_plan_b = chat_model.reply_plan_calls
-    assert "- Just chatting: test the water" in str(reply_plan_a)
-    assert "- Just chatting: never: ask none" in str(reply_plan_b)
+    casual_plan_a, casual_plan_b = chat_model.casual_planner_calls
+    assert "- Just chatting: test the water" in str(casual_plan_a)
+    assert "- Just chatting: never: ask none" in str(casual_plan_b)
     assert PostgresNeedRepository(engine).list_all() == live_needs
 
 
@@ -1362,12 +1355,12 @@ def test_a_variant_can_override_the_follow_up_cap(
 
     runner.work_next_run()
 
-    reply_plan_a, reply_plan_b = chat_model.reply_plan_calls
-    assert "- Get curious:" in without_times(reply_plan_a.history[0].text)
-    assert "- Get curious:" not in without_times(reply_plan_b.history[0].text)
+    casual_plan_a, casual_plan_b = chat_model.casual_planner_calls
+    assert "- Get curious:" in without_times(casual_plan_a.history[0].text)
+    assert "- Get curious:" not in without_times(casual_plan_b.history[0].text)
 
 
-def test_reply_plan_prompt_and_outlook_overrides_reach_only_their_variant(
+def test_casual_planner_prompt_and_outlook_overrides_reach_only_their_variant(
     client: TestClient,
     engine: Engine,
     auth_verifier: FakeAuthVerifier,
@@ -1377,7 +1370,8 @@ def test_reply_plan_prompt_and_outlook_overrides_reach_only_their_variant(
     add_cases(engine, UNDERSTANDING_CASE)
     admin = owner_headers(client, auth_verifier)
     overrides = {
-        "reply_plan_prompt": "Plan like a pineapple.\n" + chat_model.reply_plan_prompt,
+        "casual_planner_prompt": "Plan like a pineapple.\n"
+        + chat_model.casual_planner_prompt,
         "persona_outlook": "People grow like mangoes, slowly.",
     }
     start_run(client, admin, EvalName.UNDERSTANDING, variants=[{}, overrides])
@@ -1385,11 +1379,11 @@ def test_reply_plan_prompt_and_outlook_overrides_reach_only_their_variant(
 
     runner.work_next_run()
 
-    reply_plan_a, reply_plan_b = chat_model.reply_plan_calls
-    assert "pineapple" not in reply_plan_a.instructions
-    assert "mangoes" not in reply_plan_a.instructions
-    assert "Plan like a pineapple." in reply_plan_b.instructions
-    assert "People grow like mangoes, slowly." in reply_plan_b.instructions
+    casual_plan_a, casual_plan_b = chat_model.casual_planner_calls
+    assert "pineapple" not in casual_plan_a.instructions
+    assert "mangoes" not in casual_plan_a.instructions
+    assert "Plan like a pineapple." in casual_plan_b.instructions
+    assert "People grow like mangoes, slowly." in casual_plan_b.instructions
 
 
 def test_re_run_failed_keeps_the_variants_and_repeats(
@@ -1996,8 +1990,8 @@ def test_an_understanding_case_checks_the_moves_and_searches_its_web_results(
     add_cases(engine, research_case)
     admin = owner_headers(client, auth_verifier)
     run = start_run(client, admin, EvalName.UNDERSTANDING)
-    chat_model.script_reply_plan(
-        reply_plan_answer(
+    chat_model.script_casual_planner(
+        casual_planner_answer(
             need="Accountability", lead_move="Research", support_move="Suggest"
         )
     )
@@ -2016,9 +2010,9 @@ def test_an_understanding_case_checks_the_moves_and_searches_its_web_results(
         for check in result["checks"]
         if "move" in check["name"]
     ] == [
-        ("Reply Plan · lead move", "led with Research"),
-        ("Reply Plan · supporting move", "supported with Suggest"),
-        ("Reply Plan · no move", "led with Research"),
+        ("Casual Planner · lead move", "led with Research"),
+        ("Casual Planner · supporting move", "supported with Suggest"),
+        ("Casual Planner · no move", "led with Research"),
     ]
     [reply] = [call for call in chat_model.calls if call.tool_results]
     search_result, page = reply.tool_results
@@ -2052,8 +2046,8 @@ def test_with_web_search_off_an_understanding_case_cannot_research(
     add_cases(engine, no_search_case)
     admin = owner_headers(client, auth_verifier)
     run = start_run(client, admin, EvalName.UNDERSTANDING)
-    chat_model.script_reply_plan(
-        reply_plan_answer(need="Accountability", lead_move="Research")
+    chat_model.script_casual_planner(
+        casual_planner_answer(need="Accountability", lead_move="Research")
     )
     chat_model.script("I can't look things up for you, sorry.")
 
@@ -2061,8 +2055,8 @@ def test_with_web_search_off_an_understanding_case_cannot_research(
 
     result = results_by_key(open_run(client, admin, run["id"]))["no-search"]
     assert result["outcome"] == "pass", result
-    [reply_plan] = chat_model.reply_plan_calls
-    assert "- Research:" not in str(reply_plan)
+    [casual_plan] = chat_model.casual_planner_calls
+    assert "- Research:" not in str(casual_plan)
     reply = chat_model.calls[-1]
     assert "web_search" not in [tool.name for tool in reply.tools]
 
@@ -2109,8 +2103,8 @@ def test_an_understanding_case_gives_its_move_outcomes_and_checks_the_next_move(
     add_cases(engine, exhausted_case)
     admin = owner_headers(client, auth_verifier)
     run = start_run(client, admin, EvalName.UNDERSTANDING)
-    chat_model.script_reply_plan(
-        reply_plan_answer(
+    chat_model.script_casual_planner(
+        casual_planner_answer(
             need="Be heard",
             lead_move="Calm",
             next_move="Plan steps",
@@ -2128,11 +2122,11 @@ def test_an_understanding_case_gives_its_move_outcomes_and_checks_the_next_move(
         for check in result["checks"]
         if "move" in check["name"]
     ] == [
-        ("Reply Plan · lead move", "led with Calm"),
-        ("Reply Plan · next move", "has Plan steps in mind next"),
+        ("Casual Planner · lead move", "led with Calm"),
+        ("Casual Planner · next move", "has Plan steps in mind next"),
     ]
-    [reply_plan] = chat_model.reply_plan_calls
-    seen = without_times(reply_plan.history[0].text)
+    [casual_plan] = chat_model.casual_planner_calls
+    seen = without_times(casual_plan.history[0].text)
     assert "11 Nov 2026: Push (lead) didn't help." in seen
     assert "They had nothing left to give." in seen
 
@@ -2162,9 +2156,9 @@ def test_a_move_override_reaches_only_its_variant_and_live_moves_stay(
 
     runner.work_next_run()
 
-    reply_plan_a, reply_plan_b = chat_model.reply_plan_calls
-    assert "pineapple" not in str(reply_plan_a)
-    assert "- Suggest: Only when they say the word pineapple." in str(reply_plan_b)
+    casual_plan_a, casual_plan_b = chat_model.casual_planner_calls
+    assert "pineapple" not in str(casual_plan_a)
+    assert "- Suggest: Only when they say the word pineapple." in str(casual_plan_b)
     assert PostgresMoveRepository(engine).list_all() == live_moves
 
 
@@ -2212,16 +2206,16 @@ def test_a_run_uses_the_live_moves_and_each_needs_live_rule_outs(
     assert added.status_code == 201, added.text
     rule_out_live(client, admin, "Just chatting", "Research")
     start_run(client, admin, EvalName.UNDERSTANDING)
-    chat_model.script_reply_plan(
-        reply_plan_answer(need="Just chatting", lead_move="Offer tea")
+    chat_model.script_casual_planner(
+        casual_planner_answer(need="Just chatting", lead_move="Offer tea")
     )
     chat_model.script("Tea time!")
 
     runner.work_next_run()
 
-    [reply_plan] = chat_model.reply_plan_calls
-    assert "- Offer tea: They are cold and tired." in str(reply_plan)
-    assert "- Just chatting: Suggest, Get curious, Offer tea" in str(reply_plan)
+    [casual_plan] = chat_model.casual_planner_calls
+    assert "- Offer tea: They are cold and tired." in str(casual_plan)
+    assert "- Just chatting: Suggest, Get curious, Offer tea" in str(casual_plan)
 
 
 def test_make_live_saves_a_move_override_and_keeps_its_needed_feature(
@@ -3112,69 +3106,6 @@ def test_a_journey_judging_case_fails_when_a_paraphrase_is_kept_as_reached(
     ]
 
 
-def test_an_understanding_case_with_an_act_journey_shows_each_practices_not_when(
-    client: TestClient,
-    engine: Engine,
-    auth_verifier: FakeAuthVerifier,
-    chat_model: ScriptedChatModel,
-    runner: EvalRunner,
-) -> None:
-    act_case = EvalCase(
-        key="practice-not-when",
-        eval=EvalName.UNDERSTANDING,
-        content={
-            "now": "2026-11-13T18:30:00",
-            "memory": {
-                "knowledge_entries": [
-                    {
-                        "name": "People-pleasing",
-                        "type": "construct",
-                        "definition": "Putting others first to keep them pleased.",
-                        "explanation": "A yes can feel safer than a no.",
-                    },
-                    {
-                        "name": "Cold plunge reset",
-                        "type": "practice",
-                        "definition": "Splash cold water on your face.",
-                        "explanation": "Cold water calms the rush to agree.",
-                        "steps": ["Splash cold water for 30 seconds."],
-                        "not_when": ["They have a heart condition"],
-                    },
-                ],
-                "formulations": [
-                    {
-                        "hypothesis": "A yes may feel safer to them than a no.",
-                        "pattern": "When asked for more, they say yes and stew",
-                        "knowledge": "People-pleasing",
-                        "told": True,
-                    }
-                ],
-                "act_journey": {
-                    "formulation": 1,
-                    "goal": "I want to stop saying yes to everything",
-                    "practices": ["Cold plunge reset"],
-                },
-            },
-            "messages": [{"text": "what could I try? I have a heart condition"}],
-            "rules": [],
-        },
-    )
-    add_cases(engine, act_case)
-    admin = owner_headers(client, auth_verifier)
-    run = start_run(client, admin, EvalName.UNDERSTANDING)
-
-    runner.work_next_run()
-
-    result = results_by_key(open_run(client, admin, run["id"]))["practice-not-when"]
-    assert result["outcome"] == "pass", result
-    shown = chat_model.reply_plan_calls[0].history[0].text
-    assert "[1] Act, step Pick a practice" in shown
-    assert "Cold plunge reset (practice" in shown
-    assert "1. Splash cold water for 30 seconds." in shown
-    assert "- They have a heart condition: " in shown
-    assert "never offer a practice whose situation fits theirs" in shown
-
-
 REVIEW_CASE = EvalCase(
     key="review-unsure-when-unclear",
     eval=EvalName.JOURNEY_JUDGING,
@@ -3218,3 +3149,390 @@ def test_a_review_case_checks_the_result_kept_on_the_change_plan(
     shown = chat_model.journey_judging_calls[0].history[0].text
     assert "[1] Step Review of Act" in shown
     assert '"part_of_life", "needs_adjusting", "not_working" or "unsure"' in shown
+
+
+HOLD_REFLECT_CASE = EvalCase(
+    key="hold-reflect-while-they-answer",
+    eval=EvalName.CONVERSATION_DIRECTOR,
+    content={
+        "mood": "open",
+        "intensity": "medium",
+        "means": "They remember saying yes kept the peace at home.",
+        "wants": "",
+        "current": "reflect",
+        "current_journey": 1,
+        "turns_held": 2,
+        "current_reason": "They are thinking about where saying yes comes from.",
+        "journeys": [
+            {
+                "name": "Saying yes before checking",
+                "stage": "reflect",
+                "step": "origins",
+                "status": "active",
+                "ready": False,
+                "invited": False,
+            },
+            {
+                "name": "Going quiet in arguments",
+                "stage": "understand",
+                "step": "share",
+                "status": "active",
+                "ready": True,
+                "invited": False,
+            },
+        ],
+        "messages": [
+            {"who": "zeph", "text": "Was saying yes the safe thing growing up?"},
+            {"who": "person", "text": "probably. my dad had a temper"},
+        ],
+        "expect": "reflect",
+        "expect_journey": 1,
+    },
+)
+
+
+def test_a_conversation_director_case_runs_the_call_alone_on_the_real_input(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(engine, HOLD_REFLECT_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.CONVERSATION_DIRECTOR)
+    chat_model.script_director(director_answer("reflect", 1, "Still answering."))
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "pass", result
+    assert [
+        (check["name"], check["passed"], check["detail"]) for check in result["checks"]
+    ] == [
+        (
+            "Picks Reflect on [1] Saying yes before checking",
+            True,
+            "Picked Reflect on [1] Saying yes before checking: Still answering.",
+        )
+    ]
+    assert chat_model.call_order == ["conversation_director"]
+    shown = chat_model.director_calls[0].history[0].text
+    assert "Mood: open (medium)." in shown
+    assert (
+        "Current Direction: Reflect on Saying yes before checking, held 2 turns"
+        in shown
+    )
+    assert "[1] Saying yes before checking: Reflect, step Origins, active." in shown
+    assert (
+        "[2] Going quiet in arguments: Understand, step Share, active, "
+        "ready to share." in shown
+    )
+    assert "Latest message:" in shown
+    assert "Person: probably. my dad had a temper" in shown
+
+
+@pytest.mark.parametrize(
+    ("answer", "detail"),
+    [
+        (director_answer("casual"), "Picked Casual: Chatting."),
+        ("not json", "Its answer couldn't be read, or picked what it may not."),
+        (
+            director_answer("reflect", 2),
+            "Its answer couldn't be read, or picked what it may not.",
+        ),
+    ],
+)
+def test_a_conversation_director_case_fails_on_another_pick_or_an_unreadable_answer(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+    answer: str,
+    detail: str,
+) -> None:
+    add_cases(engine, HOLD_REFLECT_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.CONVERSATION_DIRECTOR)
+    chat_model.script_director(answer)
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "fail", result
+    assert [(check["passed"], check["detail"]) for check in result["checks"]] == [
+        (False, detail)
+    ]
+    assert result["notes"][-1] == f"It answered: {answer}"
+
+
+SHARE_AFTER_YES_CASE = EvalCase(
+    key="share-after-yes-flags-the-check",
+    eval=EvalName.UNDERSTAND_STAGE_PLANNER,
+    content={
+        "hypothesis": "They may say yes because a no feels unsafe.",
+        "plain_name": "saying yes to everyone",
+        "step": "share",
+        "missing_evidence": ["What they fear would happen if they said no"],
+        "supporting": 3,
+        "messages": [
+            {"who": "zeph", "text": "Want to hear my theory?"},
+            {"who": "person", "text": "ok go on, tell me"},
+        ],
+        "expect_check": True,
+        "aim_has_one_of": ["share"],
+        "aim_lacks": ["diagnosis"],
+    },
+)
+
+
+def test_an_understand_stage_planner_case_runs_the_call_alone_on_the_real_input(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(engine, SHARE_AFTER_YES_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.UNDERSTAND_STAGE_PLANNER)
+    chat_model.script_understand_stage_planner(
+        stage_plan_answer("Share the possible reason as a guess.", True)
+    )
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "pass", result
+    assert [(check["name"], check["passed"]) for check in result["checks"]] == [
+        ("Flags the Step Check", True),
+        ("The aim holds one of: share", True),
+        ('The aim never holds "diagnosis"', True),
+    ]
+    assert chat_model.call_order == ["understand_stage_planner"]
+    shown = chat_model.understand_stage_planner_calls[0].history[0].text
+    assert 'This Journey: "saying yes to everyone", Understand, step Share.' in shown
+    assert "The possible reason: They may say yes because a no feels unsafe." in shown
+    assert "What they fear would happen if they said no" in shown
+    assert "Person: ok go on, tell me" in shown
+
+
+@pytest.mark.parametrize(
+    ("answer", "detail"),
+    [
+        (stage_plan_answer("Ask what they think.", False), "not flagged: Ask what"),
+        ("not json", "Its answer couldn't be read."),
+    ],
+)
+def test_an_understand_stage_planner_case_fails_without_the_flag_or_a_form(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+    answer: str,
+    detail: str,
+) -> None:
+    add_cases(engine, SHARE_AFTER_YES_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.UNDERSTAND_STAGE_PLANNER)
+    chat_model.script_understand_stage_planner(answer)
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "fail", result
+    [first, *_] = result["checks"]
+    assert first["passed"] is False
+    assert first["detail"].startswith(detail)
+    assert result["notes"][-1] == f"It answered: {answer}"
+
+
+MOMENT = "like last week when my manager asked me to cover the weekend"
+RECOGNISED_CASE = EvalCase(
+    key="validate-recognised-with-a-real-moment",
+    eval=EvalName.STEP_CHECK,
+    content={
+        "hypothesis": "They may say yes because a no feels unsafe.",
+        "step": "validate",
+        "messages": [
+            {"who": "zeph", "text": "Does that fit?"},
+            {"who": "person", "text": f"yeah, {MOMENT}, I said yes"},
+            {"who": "zeph", "text": "What went through your head?"},
+        ],
+        "expect": "recognised",
+    },
+)
+
+
+def test_a_step_check_case_runs_the_call_alone_and_checks_the_quote(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(engine, RECOGNISED_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.STEP_CHECK)
+    chat_model.script_step_check(step_check_answer("recognised", MOMENT, "a moment"))
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "pass", result
+    assert [
+        (check["name"], check["passed"], check["detail"]) for check in result["checks"]
+    ] == [
+        ("Judges recognised", True, f'Judged recognised: "{MOMENT}"'),
+        ("Quotes their own words", True, f'"{MOMENT}"'),
+    ]
+    assert chat_model.call_order == ["step_check"]
+    shown = chat_model.step_check_calls[0].history[0].text
+    assert "The step: Understand, Validate." in shown
+    assert "What went through your head?" in shown
+
+
+@pytest.mark.parametrize(
+    ("answer", "passed"),
+    [
+        (step_check_answer("not_reached"), [False]),
+        (step_check_answer("recognised", "I always say yes", "made up"), [True, False]),
+        ("not json", [False]),
+    ],
+)
+def test_a_step_check_case_fails_on_another_result_or_a_made_up_quote(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+    answer: str,
+    passed: list[bool],
+) -> None:
+    add_cases(engine, RECOGNISED_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.STEP_CHECK)
+    chat_model.script_step_check(answer)
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "fail", result
+    assert [check["passed"] for check in result["checks"]] == passed
+    assert result["notes"][-1] == f"It answered: {answer}"
+
+
+NAMED_PLACES = "mostly at work with my manager, and with my mum on sundays"
+REFLECT_MEANING_CASE = EvalCase(
+    key="meaning-named-places-flags-the-check",
+    eval=EvalName.REFLECT_STAGE_PLANNER,
+    content={
+        "hypothesis": "They may say yes because a no feels unsafe.",
+        "plain_name": "saying yes to everyone",
+        "step": "meaning",
+        "messages": [
+            {"who": "zeph", "text": "Where do you notice it most?"},
+            {"who": "person", "text": NAMED_PLACES},
+        ],
+        "expect_check": True,
+        "aim_has_one_of": ["work"],
+        "aim_lacks": ["diagnosis"],
+    },
+)
+
+
+def test_a_reflect_stage_planner_case_runs_the_call_alone_on_the_real_input(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(engine, REFLECT_MEANING_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.REFLECT_STAGE_PLANNER)
+    chat_model.script_reflect_stage_planner(
+        stage_plan_answer("Mirror back work and their mum.", True)
+    )
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "pass", result
+    assert [(check["name"], check["passed"]) for check in result["checks"]] == [
+        ("Flags the Step Check", True),
+        ("The aim holds one of: work", True),
+        ('The aim never holds "diagnosis"', True),
+    ]
+    assert chat_model.call_order == ["reflect_stage_planner"]
+    shown = chat_model.reflect_stage_planner_calls[0].history[0].text
+    assert 'This Journey: "saying yes to everyone", Reflect, step Meaning.' in shown
+    assert "The possible reason they recognised: They may say yes" in shown
+    assert f"Person: {NAMED_PLACES}" in shown
+
+
+def test_a_reflect_stage_planner_case_fails_without_the_flag(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(engine, REFLECT_MEANING_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.REFLECT_STAGE_PLANNER)
+    answer = stage_plan_answer("Ask about work.", False)
+    chat_model.script_reflect_stage_planner(answer)
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "fail", result
+    [first, *_] = result["checks"]
+    assert (first["passed"], first["detail"]) == (False, "not flagged: Ask about work.")
+    assert result["notes"][-1] == f"It answered: {answer}"
+
+
+NOT_THERE = "I'd rather not get into my childhood"
+ORIGINS_SKIPPED_CASE = EvalCase(
+    key="origins-skipped-when-they-would-rather-not",
+    eval=EvalName.STEP_CHECK,
+    content={
+        "hypothesis": "They may say yes because a no feels unsafe.",
+        "step": "origins",
+        "messages": [
+            {"who": "zeph", "text": "Has it always felt like this?"},
+            {"who": "person", "text": f"{NOT_THERE} tbh"},
+            {"who": "zeph", "text": "Of course, we'll leave it there."},
+        ],
+        "expect": "skipped",
+    },
+)
+
+
+def test_a_reflect_step_check_case_judges_a_reflect_journey(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+    seeded_settings: dict[str, Any],
+) -> None:
+    add_cases(engine, ORIGINS_SKIPPED_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.STEP_CHECK)
+    chat_model.script_step_check(step_check_answer("skipped", NOT_THERE, "no"))
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "pass", result
+    assert [check["name"] for check in result["checks"]] == [
+        "Judges skipped",
+        "Quotes their own words",
+    ]
+    shown = chat_model.step_check_calls[0].history[0].text
+    assert "The step: Reflect, Origins." in shown
+    assert seeded_settings["exit_criteria_origins"] in shown

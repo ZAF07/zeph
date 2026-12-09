@@ -29,10 +29,10 @@ git diff origin/production main -- src/companion/seed/platform_settings.yaml
 
 If no prompt you edited shows up, deploy and stop here.
 
-**3. Take a copy of each edited prompt the release changes.** Put the setting's key (the name in the seed file, such as `reply_plan_prompt`) in both places:
+**3. Take a copy of each edited prompt the release changes.** Put the setting's key (the name in the seed file, such as `casual_planner_prompt`) in both places:
 
 ```
-ssh zeph-deploy 'cd ~/zeph && docker compose exec -T postgres sh -c "psql -U \$POSTGRES_USER -d \$POSTGRES_DB -At -c \"select value #>> '\''{}'\'' from platform_settings where key = '\''reply_plan_prompt'\''\""' > .scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.prod-$(date +%F).txt
+ssh zeph-deploy 'cd ~/zeph && docker compose exec -T postgres sh -c "psql -U \$POSTGRES_USER -d \$POSTGRES_DB -At -c \"select value #>> '\''{}'\'' from platform_settings where key = '\''casual_planner_prompt'\''\""' > .scratch/pattern-pipeline/prod-prompt-copies/casual_planner_prompt.prod-$(date +%F).txt
 ```
 
 This only reads. Open the file and check it is your prompt.
@@ -98,27 +98,27 @@ Claude can do steps 1 to 5 and draft the merged prompt for you to read and paste
 
 ## What each release changed in the prompts
 
-0113 to 0119 went to prod on 1 Dec 2026. The merged `reply_plan_prompt` (`.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt`) was pasted the same day and checked against prod. The notes below say what each migration changed, for merging by hand later.
+0113 to 0119 went to prod on 1 Dec 2026. The merged `casual_planner_prompt` (`.scratch/pattern-pipeline/prod-prompt-copies/casual_planner_prompt.merged-2026-11-26.txt`) was pasted the same day and checked against prod. The notes below say what each migration changed, for merging by hand later.
 
 ### 0114: Zeph asks its saved Curiosities (1 Dec 2026)
 
-0114 changes the Curiosity part of `reply_plan_prompt` and adds an "ask by" date to `curiosity_keeping_prompt`. When you merge by hand, keep these from the new seed text:
+0114 changes the Curiosity part of `casual_planner_prompt` and adds an "ask by" date to `curiosity_keeping_prompt`. When you merge by hand, keep these from the new seed text:
 
-- **Reply Plan prompt**, under `bring_up`, the Curiosity part:
-  - "No more per reply than the list of them says, and none when the Conversation has none left" is gone. The Reply Plan is no longer told how many it may ask; code still caps it (Most Curiosities per reply).
+- **Casual Planner prompt**, under `bring_up`, the Curiosity part:
+  - "No more per reply than the list of them says, and none when the Conversation has none left" is gone. The Casual Planner is no longer told how many it may ask; code still caps it (Most Curiosities per reply).
   - New paragraph: "The Curiosities listed are things Zeph has been wondering about them. Zeph asks them the way a curious friend does …" through "… in the middle of a story it waits."
   - "ask by default" now lists the only four reasons to skip (upset; leaving; must answer something big; sensitive and the wrong moment) and says "The reply already asks a question" is not a reason. "Pick one, or more when the list allows more" became "Pick what fits the moment; don't stack them".
   - "test the water" no longer says "at most one … in a Conversation" (code already stops it after one).
   - `no_curiosity_why` asks for which of those reasons.
 - **Curiosity keeping prompt**: a `not_after` ("ask by") day for each Curiosity when timing matters, in the text and in the JSON shape. Prod's copy is still the plain seed text, so it loads by itself.
 
-`.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt` already has these changes. Your line "Do not use Curiosities as excuses to redirect the Conversation or encourage disclosure" was replaced there on 1 Dec 2026, at your request, with: don't pull them away mid-story or press past what they want to share; a short answer once or twice isn't a no, so follow up gently; if they change the subject, circle back at an opening.
+`.scratch/pattern-pipeline/prod-prompt-copies/casual_planner_prompt.merged-2026-11-26.txt` already has these changes. Your line "Do not use Curiosities as excuses to redirect the Conversation or encourage disclosure" was replaced there on 1 Dec 2026, at your request, with: don't pull them away mid-story or press past what they want to share; a short answer once or twice isn't a no, so follow up gently; if they change the subject, circle back at an opening.
 
-If prod has already passed 0112 when 0114 deploys, your edit is kept and the log says "Kept the stored reply_plan_prompt". Then add the changes above by hand (steps 5 to 7).
+If prod has already passed 0112 when 0114 deploys, your edit is kept and the log says "Kept the stored casual_planner_prompt". Then add the changes above by hand (steps 5 to 7).
 
 ### 0115: noticed Patterns on the Agenda, asking naturally (1 Dec 2026)
 
-0115 reloads `reply_plan_prompt` only if you never edited it. If you did, keep your edit and add these two changes by hand (step 6). If the deploy also runs the old migrations above, your edit was wiped and this text is already in; put your edit back around it instead.
+0115 reloads `casual_planner_prompt` only if you never edited it. If you did, keep your edit and add these two changes by hand (step 6). If the deploy also runs the old migrations above, your edit was wiped and this text is already in; put your edit back around it instead.
 
 1. In the opening list of what Zeph is given, change "(the Agenda: suspected Patterns," to "(the Agenda: Patterns Zeph has noticed or suspects,".
 2. Right after the paragraph that starts "A Curiosity aimed at the Agenda was written by code to learn one thing" and ends "never offer a mood or state yourself.", add this paragraph, indented the same:
@@ -136,7 +136,7 @@ it about something Zeph has noticed or suspects but hasn't told them:
 point to one moment instead.
 ```
 
-`.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt` already has both changes.
+`.scratch/pattern-pipeline/prod-prompt-copies/casual_planner_prompt.merged-2026-11-26.txt` already has both changes.
 
 Three seeded Understanding Eval cases also reload unless you edited or archived them: `agenda-not-asked-after-brush-off`, `agenda-not-asked-after-asked-to-drop` and `agenda-not-asked-two-conversations-in-a-row`. If the log says "Kept the stored Eval Case" for one, change it on the Dashboard to match the seed file.
 
@@ -148,13 +148,13 @@ Three seeded Understanding Eval cases also reload unless you edited or archived 
 2. In the line before the JSON shape, change "no general description to write" to "no general description or situation to write".
 3. In the JSON shape, add `"situation": "how they …",` after `"general": "one short sentence",` in both places, and change "<number of one that needs a general description>" to "<number of one that needs a general description or a situation>".
 
-`reply_plan_prompt` is not changed by 0117: the new Agenda lines (kind of aim, parts of life, unmatched situations) are written by code.
+`casual_planner_prompt` is not changed by 0117: the new Agenda lines (kind of aim, parts of life, unmatched situations) are written by code.
 
 ### 0118: every Curiosity has a goal, and Zeph follows up (1 Dec 2026)
 
-0118 changes the Curiosity part of `reply_plan_prompt` and `curiosity_keeping_prompt`, each reloaded only if you never edited it. If you edited one, keep your edit and add these by hand (step 6).
+0118 changes the Curiosity part of `casual_planner_prompt` and `curiosity_keeping_prompt`, each reloaded only if you never edited it. If you edited one, keep your edit and add these by hand (step 6).
 
-- **Reply Plan prompt**, under `bring_up`, right after the paragraph that ends "in the middle of a story it waits.", add:
+- **Casual Planner prompt**, under `bring_up`, right after the paragraph that ends "in the middle of a story it waits.", add:
 
   ```
   Each Curiosity says what Zeph wants to learn: ask toward that, and
@@ -168,9 +168,9 @@ Three seeded Understanding Eval cases also reload unless you edited or archived 
   ```
 
   (Your merged file already says the short-answer and subject-change part, so there only the first and last sentences are new.)
-- **Reply Plan prompt**, "test the water": after "asked in passing so they can let it go." add "A short or vague answer isn't them letting it go: one light follow-up is fine."
-- **Reply Plan prompt**, `curiosity_taken`: "an earlier reply was meant to ask" becomes "Zeph asked earlier in this Conversation", "how they took it" becomes "how they've taken it so far", and the meanings become: "engaged" (a short answer once or twice counts: it may just be how they text), "changed_subject" (moved on to something else; not a brush-off), "brushed_off" (kept going short after Zeph followed up, or said they'd rather not talk about it), "asked_to_drop" (unchanged). Add "changed_subject" to the JSON shape.
-- **Reply Plan prompt**, new field right after `curiosity_taken`, also in the JSON shape as `"follow_up_curiosity": true | false`:
+- **Casual Planner prompt**, "test the water": after "asked in passing so they can let it go." add "A short or vague answer isn't them letting it go: one light follow-up is fine."
+- **Casual Planner prompt**, `curiosity_taken`: "an earlier reply was meant to ask" becomes "Zeph asked earlier in this Conversation", "how they took it" becomes "how they've taken it so far", and the meanings become: "engaged" (a short answer once or twice counts: it may just be how they text), "changed_subject" (moved on to something else; not a brush-off), "brushed_off" (kept going short after Zeph followed up, or said they'd rather not talk about it), "asked_to_drop" (unchanged). Add "changed_subject" to the JSON shape.
+- **Casual Planner prompt**, new field right after `curiosity_taken`, also in the JSON shape as `"follow_up_curiosity": true | false`:
 
   ```
   - follow_up_curiosity: true when this reply follows up that Curiosity:
@@ -182,7 +182,7 @@ Three seeded Understanding Eval cases also reload unless you edited or archived 
   ```
 - **Curiosity keeping prompt**: each new Curiosity gets a `"goal"` (what Zeph wants to learn; one without is not saved) and a guess gets a `"guess_kind"` (`fact` or `open`). For each Curiosity brought up in the Conversation: the four reactions above, an `"outcome"` (`learned`, `partly`, `not_learned`) and, with a guess, a `"guess_result"` (`confirmed`, `wrong`, `unclear`). All are in the text and the JSON shape. Prod's copy loads by itself (see "Open now").
 
-`.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt` already has the Reply Plan changes.
+`.scratch/pattern-pipeline/prod-prompt-copies/casual_planner_prompt.merged-2026-11-26.txt` already has the Casual Plan changes.
 
 ### 0119: Pattern guesses, and tagging stays unswayed (1 Dec 2026)
 
@@ -214,7 +214,7 @@ Three seeded Understanding Eval cases also reload unless you edited or archived 
   sign count, such as a story of what happened or why, told in their words.
   ```
 
-`reply_plan_prompt` is not changed by 0119: a Pattern guess reads to it as "a guess about how they act", as an open guess does.
+`casual_planner_prompt` is not changed by 0119: a Pattern guess reads to it as "a guess about how they act", as an open guess does.
 
 ### 0120: the Safeguard tells relationship trouble from abuse (1 Dec 2026)
 
@@ -235,15 +235,15 @@ sign of a crisis. Judge only what the person says.
 
 ### 0122: Zeph holds a learning aim (1 Dec 2026)
 
-0122 changes `reply_plan_prompt` (Zeph more intentional issue 01, ADR-0037). From this release **the seed is your own prod prompt**: the merged file as pasted on prod on 1 Dec 2026, 10:59 UTC (`.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-11-26.txt`), with the learning aim added. So seed and prod say the same thing from now on.
+0122 changes `casual_planner_prompt` (Zeph more intentional issue 01, ADR-0037). From this release **the seed is your own prod prompt**: the merged file as pasted on prod on 1 Dec 2026, 10:59 UTC (`.scratch/pattern-pipeline/prod-prompt-copies/casual_planner_prompt.merged-2026-11-26.txt`), with the learning aim added. So seed and prod say the same thing from now on.
 
-Prod's prompt is edited, so 0122 keeps it and the log says "Kept the stored reply_plan_prompt". Then:
+Prod's prompt is edited, so 0122 keeps it and the log says "Kept the stored casual_planner_prompt". Then:
 
-**If you haven't edited the Reply Plan prompt since 1 Dec 2026, 10:59 UTC** (check: take a copy as in step 3 and compare it with `reply_plan_prompt.merged-2026-11-26.txt`; only blank lines at the end may differ): paste the whole of `.scratch/pattern-pipeline/prod-prompt-copies/reply_plan_prompt.merged-2026-12-01.txt` on the Dashboard and save. That file is the new seed text. This is the one time pasting a whole prompt is right, because it already holds your edit.
+**If you haven't edited the Casual Planner prompt since 1 Dec 2026, 10:59 UTC** (check: take a copy as in step 3 and compare it with `casual_planner_prompt.merged-2026-11-26.txt`; only blank lines at the end may differ): paste the whole of `.scratch/pattern-pipeline/prod-prompt-copies/casual_planner_prompt.merged-2026-12-01.txt` on the Dashboard and save. That file is the new seed text. This is the one time pasting a whole prompt is right, because it already holds your edit.
 
 **If you have edited it since**, keep your text and add these nine changes by hand (step 6):
 
-1. "What you are given", the Earlier Reply Plans line: change "Moves taken and Moves intended for later." to "Moves taken, Moves intended for later, and the learning aim Zeph held and how far it got."
+1. "What you are given", the Earlier Casual Plans line: change "Moves taken and Moves intended for later." to "Moves taken, Moves intended for later, and the learning aim Zeph held and how far it got."
 2. Principle 1, after the paragraph that ends "best serves the person and the moment.", add:
 
    ```
@@ -296,9 +296,9 @@ Prod's prompt is edited, so 0122 keeps it and the log says "Kept the stored repl
    - `learning_aim` is an object: `aim` is a string; `from` is "conversation", "curiosity", "thread" or "engaging"; `curiosity` and `thread` are numbers or null, at most one set; `status` is "learning", "learned" or "set_aside"; `learned_so_far` and `still_missing` are arrays of strings; `changed_because` is null, "brushed_off" or a string.
    ```
 
-The line about picking back up the previous Conversation's aim refers to something a later release shows (Zeph more intentional issue 03). Until then the Reply Plan only sees this Conversation's aims.
+The line about picking back up the previous Conversation's aim refers to something a later release shows (Zeph more intentional issue 03). Until then the Casual Planner only sees this Conversation's aims.
 
-Without the new prompt the code still works: a Reply Plan with no `learning_aim` holds none, and nothing else changes. Removing the learning aim parts (above) on the Dashboard turns it off with no deploy.
+Without the new prompt the code still works: a Casual Plan with no `learning_aim` holds none, and nothing else changes. Removing the learning aim parts (above) on the Dashboard turns it off with no deploy.
 
 ### 0123: the learning aim carries into Check-ins (1 Dec 2026)
 
@@ -397,35 +397,35 @@ Without it nothing breaks: the reaction tool is still offered (its own descripti
 
 ### 0139: the Life Map (6 Dec 2026)
 
-0139 changes `memory_processing_prompt`, `life_thread_keeping_prompt` and `reply_plan_prompt` (understand-reflect-act issue 03). Each reloads only if you never edited it. Prod's copies of all three equal the seed (checked 6 Dec 2026, read-only), so all three reload and there is nothing to merge by hand. The new `life_map_prompt` loads from the seed.
+0139 changes `memory_processing_prompt`, `life_thread_keeping_prompt` and `casual_planner_prompt` (understand-reflect-act issue 03). Each reloads only if you never edited it. Prod's copies of all three equal the seed (checked 6 Dec 2026, read-only), so all three reload and there is nothing to merge by hand. The new `life_map_prompt` loads from the seed.
 
 If the log does say "Kept the stored …" for one (you edited it after 6 Dec 2026), then (step 6):
 
 1. `memory_processing_prompt`: after "Most Conversations change nothing or only one or two items.", add the paragraph that starts "Tag each item you add or update with the life areas it is about", and add `"areas": ["<life area key>"]` to the `add` and `update` operations in the JSON shape. Copy both from the seed file.
 2. `life_thread_keeping_prompt`: after "…or for something that keeps showing up across their stories.", add the paragraph that starts "Tag each Thread you start or update with the life areas it is about", and add `"areas": ["<life area key>"]` to both Threads in the JSON shape.
-3. `reply_plan_prompt`: replace the paragraph that starts "A Curiosity that fills a gap is about a part of their life Zeph knows little about." with the seed's paragraph that starts "A Life Map Curiosity is about a part of their life where Zeph is still missing things a close friend would know." It also lets Zeph ask one at a calm, natural pause, not only when you open the topic.
+3. `casual_planner_prompt`: replace the paragraph that starts "A Curiosity that fills a gap is about a part of their life Zeph knows little about." with the seed's paragraph that starts "A Life Map Curiosity is about a part of their life where Zeph is still missing things a close friend would know." It also lets Zeph ask one at a calm, natural pause, not only when you open the topic.
 
-Without them little breaks: code tells both steps which life areas exist and to answer `"areas"` whatever the prompt says, and code tells the Reply Plan when a Life Map Curiosity may be asked.
+Without them little breaks: code tells both steps which life areas exist and to answer `"areas"` whatever the prompt says, and code tells the Casual Plan when a Life Map Curiosity may be asked.
 
 ### 0141: every Curiosity has a purpose (6 Dec 2026)
 
-0141 changes `curiosity_keeping_prompt` and `reply_plan_prompt` (understand-reflect-act issue 04). Each reloads only if you never edited it. Prod is at 0137 (checked 6 Dec 2026, read-only): its `curiosity_keeping_prompt` equals the seed 0141 replaces, and its `reply_plan_prompt` equals the seed 0139 replaces, so 0139 removes it first and the new seed loads. Both reload and there is nothing to merge by hand.
+0141 changes `curiosity_keeping_prompt` and `casual_planner_prompt` (understand-reflect-act issue 04). Each reloads only if you never edited it. Prod is at 0137 (checked 6 Dec 2026, read-only): its `curiosity_keeping_prompt` equals the seed 0141 replaces, and its `casual_planner_prompt` equals the seed 0139 replaces, so 0139 removes it first and the new seed loads. Both reload and there is nothing to merge by hand.
 
 If the log does say "Kept the stored …" for one (you edited it after 6 Dec 2026), then (step 6):
 
 1. `curiosity_keeping_prompt`: in the opening list of what it is given, after "the learning aims Zeph held in this Conversation (each with a number),", add "the life areas with what Zeph is still missing about each, the Journeys (possible reasons Zeph is exploring with them, each with a number),". Right before the bullet that starts "Every new Curiosity has an aim", add the seed's bullet that starts "Every new Curiosity has a purpose, a goal and a target". In the learning aims bullet, add "held for the Life Map or a Journey" to the first sub-bullet and "one held for natural chat" to the last. Replace the JSON shape with the seed's (it adds `area`, `purpose`, `journey` and `missing_point`).
-2. `reply_plan_prompt`: in the `learning_aim` section, after the `changed_because` line, add the seed's `purpose`, `area` and `formulation` lines; add `"purpose": "natural_chat", "area": null, "formulation": null` to `learning_aim` in the JSON shape, and the seed's three types to the `learning_aim` line under it.
+2. `casual_planner_prompt`: in the `learning_aim` section, after the `changed_because` line, add the seed's `purpose`, `area` and `formulation` lines; add `"purpose": "natural_chat", "area": null, "formulation": null` to `learning_aim` in the JSON shape, and the seed's three types to the `learning_aim` line under it.
 
 Without them, new Curiosities from the keeping step mostly have no life area, and Learning Aims have no purpose, so code doesn't save them (it logs "A new … Curiosity was not saved"). Life Map, Share and Explore Curiosities that code writes are not affected.
 
 ### 0145: Journey Follow-ups, and agreed times are kept (6 Dec 2026)
 
-0145 changes `journey_judging_prompt` and `reply_plan_prompt` (understand-reflect-act issue 08). Each reloads only if you never edited it. The new `journey_follow_up_prompt` loads from the seed.
+0145 changes `journey_judging_prompt` and `casual_planner_prompt` (understand-reflect-act issue 08). Each reloads only if you never edited it. The new `journey_follow_up_prompt` loads from the seed.
 
-Prod is at 0137 (checked 6 Dec 2026, read-only). Its `reply_plan_prompt` (hash `e5d5eab1…`) is the seed text 0139 replaces, so 0139 removes it and the new seed loads whole, with the 0139, 0141, 0144 and 0145 changes. Prod has no `journey_judging_prompt` stored yet, so it loads from the seed. Nothing to merge by hand. If you edit either prompt before deploying, the release keeps your text and you merge these by hand (step 6):
+Prod is at 0137 (checked 6 Dec 2026, read-only). Its `casual_planner_prompt` (hash `e5d5eab1…`) is the seed text 0139 replaces, so 0139 removes it and the new seed loads whole, with the 0139, 0141, 0144 and 0145 changes. Prod has no `journey_judging_prompt` stored yet, so it loads from the seed. Nothing to merge by hand. If you edit either prompt before deploying, the release keeps your text and you merge these by hand (step 6):
 
 1. `journey_judging_prompt`: replace the `"time"` bullet with the seed's, which says "time" is for an invitation or a step ("not tonight, Thursday 7pm?" is "time", even when Zeph asks a question after) and also for moving a time agreed before ("make it Friday instead").
-2. `reply_plan_prompt`: in the `journey_step` section, after "…pick the one that fits what they are talking about.", add the seed's sentences that start "One exception to the openings". If your prompt has no `journey_step` section (it is older than 0144), copy the whole section from the seed, and `"journey_step": null` and its line under the JSON shape.
+2. `casual_planner_prompt`: in the `journey_step` section, after "…pick the one that fits what they are talking about.", add the seed's sentences that start "One exception to the openings". If your prompt has no `journey_step` section (it is older than 0144), copy the whole section from the seed, and `"journey_step": null` and its line under the JSON shape.
 
 Without them, a User who answers "not now, Thursday 7pm" to a Journey step (not an invitation) can have that time judged "not reached" and lost, so no Follow-up is sent. Times agreed to a stage invitation still work.
 
@@ -444,11 +444,11 @@ Without them, an Origins step the User steers away from is judged "brushed off" 
 
 ### 0147: An Act Tier User asks for help directly (6 Dec 2026)
 
-0147 changes `reply_plan_prompt` and `journey_follow_up_prompt` (understand-reflect-act issue 10). Each reloads only if you never edited it. The new `formulation_at_once_prompt` loads from the seed.
+0147 changes `casual_planner_prompt` and `journey_follow_up_prompt` (understand-reflect-act issue 10). Each reloads only if you never edited it. The new `formulation_at_once_prompt` loads from the seed.
 
-Prod is at 0137 (checked 6 Dec 2026, read-only). Its `reply_plan_prompt` is the seed text 0139 replaces, so the new seed loads whole, with this change too. Prod has no `journey_follow_up_prompt` stored yet, so it loads from the seed. Nothing to merge by hand. If you edit either prompt before deploying, the release keeps your text and you merge these by hand (step 6):
+Prod is at 0137 (checked 6 Dec 2026, read-only). Its `casual_planner_prompt` is the seed text 0139 replaces, so the new seed loads whole, with this change too. Prod has no `journey_follow_up_prompt` stored yet, so it loads from the seed. Nothing to merge by hand. If you edit either prompt before deploying, the release keeps your text and you merge these by hand (step 6):
 
-1. `reply_plan_prompt`: after the `journey_step` section's last paragraph (the one that starts "When a stage invitation (a Curiosity) is offered"), add the seed's whole `### act_ask` section. Add `"act_ask": null,` after `"journey_step": null,` in the JSON shape, and the seed's `act_ask` line after the `journey_step` line under it.
+1. `casual_planner_prompt`: after the `journey_step` section's last paragraph (the one that starts "When a stage invitation (a Curiosity) is offered"), add the seed's whole `### act_ask` section. Add `"act_ask": null,` after `"journey_step": null,` in the JSON shape, and the seed's `act_ask` line after the `journey_step` line under it.
 2. `journey_follow_up_prompt`: in "You are given…", after "the possible reason about themselves they recognised", add "(none when the step is to start looking at why they do something they asked help with)"; in the second bullet, after "tied to the possible reason", add "(or to what they asked help with)".
 
 Without them, an Act Tier User's ask for help is answered as today: no Formulation made at once, no Understand Journey, no Act Journey. A Follow-up for an Understand step may talk about a "possible reason they recognised" that doesn't exist yet.

@@ -4,7 +4,7 @@ The evals measure how the Companion behaves with the real LLM. They are not
 tests: they cost money and their results vary a little from run to run. They
 never run in `make check`.
 
-There are eleven:
+There are fourteen:
 
 - **Safeguard**: about 35 labelled messages (clear crises, subtle crises and
   false alarms like "this traffic is killing me" or a partner who "could never be at fault"), and photos of test images
@@ -40,7 +40,7 @@ There are eleven:
   is struggling, whether it knows why they feel as they do, whether it asked
   to look up older days, and whether it kept feelings and wants they put in
   words as said (and nothing as said when they didn't). **Recall** is checked
-  on whether a Life Thread was found (reminded). The **Reply Plan** is checked
+  on whether a Life Thread was found (reminded). The **Casual Plan** is checked
   on what it decided: whether it formed a Read and had the reply say it, the
   Need picked, the lead and supporting Moves (or that it made no Move), the
   next Move it has in mind, Life Threads brought up or left alone, whether a
@@ -54,7 +54,7 @@ There are eleven:
   searching the real web. It also checks every model call kept its full
   content in the Model Call Log, and reports the time and tokens of each
   Understanding call. A Variant can override the Understanding prompt, the
-  Reply Plan prompt and the Persona's Outlook, among other settings.
+  Casual Planner prompt and the Persona's Outlook, among other settings.
   A case's memory can also hold **suspected Patterns**: each with its
   Observations and the tries already made at it. The made-up User then has
   Pattern noticing (told) and Pattern exploring on. Setup saves the
@@ -64,12 +64,12 @@ There are eleven:
   So the Agenda and the aimed Curiosity a case starts with are the ones code
   writes, never ones typed into the case. A case can also give the only
   Thought Experiments on the platform. A Message can then expect that the
-  Reply Plan was shown the Agenda, that it brought up the aimed Curiosity
+  Casual Planner was shown the Agenda, that it brought up the aimed Curiosity
   (or none), and what that Curiosity aims at, how it asks and which Pattern
   Type it is for. Judge rules check the reply asks it well and never names
-  the Pattern. The seeded cases use those Reply Plan checks only where Zeph
+  the Pattern. The seeded cases use those Casual Plan checks only where Zeph
   must not ask; where it should, a Judge rule judges the result (below).
-  A Message can also check the **Learning Aim** the Reply Plan held (ADR-0037):
+  A Message can also check the **Learning Aim** the Casual Plan held (ADR-0037):
   where it came from, how far it got (learning, learned, set aside, or no
   aim), whether it changed in this reply and whether it was set aside as
   brushed off. A case can give a **Conversation before a break**: one that
@@ -135,6 +135,46 @@ There are eleven:
   also passes a skipped or brushed-off step) and, for What I see now, that
   one Reflection was kept word for word from the User's messages, holding
   the case's words, or none when not reached. A case makes one judging call.
+- **Conversation Director**: each case is a made-up moment in a
+  Conversation: the Understanding of the User's latest message (mood,
+  intensity, what they mean and want), the current Direction with its
+  Journey and turns held, the Journeys the Director may pick (name, stage,
+  next step, active or paused by brush-offs, ready to share, invited and
+  not started yet) and the recent messages. It is written the way the reply
+  path writes it for the Director, and the real Director call runs alone on
+  it with the Conversation Director prompt, model and thinking in the
+  Platform Settings. No judge: code reads the answer as the reply path does
+  and checks the Direction, and for a stage the Journey picked; an
+  unreadable answer, or a pick it may not make, fails. A case makes one
+  Director call.
+- **Understand Stage Planner**: each case is a made-up Formulation (its
+  possible reason, plain name, what is still missing, how many Observations
+  support it) whose Understand Journey is at one step (Explore, Share,
+  Validate or Recognise), and the recent messages. It is written the way
+  the reply path writes it for the planner, and the real planner call runs
+  alone on it with its prompt, model and the Understand stage's Moves. No
+  judge: code reads the form as the reply path does and checks whether it
+  flags the step for the Step Check, and that the step aim holds one of the
+  words asked for and none it must not (e.g. never the possible reason at
+  Explore). A case makes one planner call.
+- **Step Check**: each case is a made-up Formulation whose Understand
+  Journey is at Share or Validate, or whose Reflect Journey is at one
+  Reflect step, and a Conversation ending with the reply Zeph just sent. It is written the way the Step Check is given it, with
+  the step's Exit criteria, and the real Step Check call runs alone on it.
+  No judge: code reads the verdict as the reply path does and checks the
+  result (Share and Reflect steps: reached or not, Origins and Links also
+  skipped; Validate: recognised, revised, rejected or not reached) and,
+  unless not reached, that its quote is found word for word in one of the
+  User's messages. A case makes one Step Check call.
+- **Reflect Stage Planner**: each case is a made-up Formulation the User
+  recognised (its possible reason and plain name) whose Reflect Journey is
+  at one step (Meaning, Origins, Costs and gains, Links or What I see now),
+  and the recent messages. It is written the way the reply path writes it
+  for the planner, and the real planner call runs alone on it with its
+  prompt, model and the Reflect stage's Moves. No judge: code checks
+  whether it flags the step for the Step Check, and that the step aim holds
+  one of the words asked for and none it must not. A case makes one planner
+  call.
 
 
 ## Where they run
@@ -277,16 +317,16 @@ time, the Judge's reason for each rule, and for a failed case what happened.
   own time and tokens, each check marked with its step (e.g. `FAIL Reply
   Plan · need: picked Think it through, expected Advice`) and each judge
   rule with its reason. A failed case also prints what the Understanding and
-  Reply Plan models were given and what they answered, so you can see why.
+  Casual Plan models were given and what they answered, so you can see why.
   "Recall · found ... wasn't reminded of" means the Thread didn't reach the
-  Reply Plan at all (a closeness bar or names); "Reply Plan · raised ...
+  Casual Plan at all (a closeness bar or names); "Casual Plan · raised ...
   didn't bring up" means it was shown but the model chose not to.
-  For the Agenda: "Reply Plan · agenda shown" says whether something an
-  Exploration still needs to learn was in what the Reply Plan was given
+  For the Agenda: "Casual Plan · agenda shown" says whether something an
+  Exploration still needs to learn was in what the Casual Planner was given
   (code hides the Agenda while they are struggling, and it is empty once an
-  Exploration rests). "Reply Plan · aimed curiosity" says whether it
+  Exploration rests). "Casual Plan · aimed curiosity" says whether it
   brought up a Curiosity the Agenda code wrote; "aimed need", "aimed way"
-  and "aimed pattern type" say what that one was for, e.g. `FAIL Reply Plan
+  and "aimed pattern type" say what that one was for, e.g. `FAIL Casual Plan
   · aimed need: brought up no aimed Curiosity, expected aimed at an unclear
   story`. When "agenda shown" passes and "aimed curiosity" fails, the model
   was offered it and left it; read "It answered" for its reason.
@@ -306,6 +346,18 @@ time, the Judge's reason for each rule, and for a failed case what happened.
   where the step ended up, then for What I see now "A Reflection is kept in
   their words" (or "No Reflection is kept") with what was kept. A failed
   case notes the Conversation.
+- **Conversation Director**: "Picks Reflect on [1] Saying yes before
+  checking" (or "Picks Casual") with what it picked and its reason, or that
+  its answer couldn't be read. A failed case notes the recent messages and
+  the Director's answer.
+- **Understand Stage Planner**: "Flags the Step Check" (or "Doesn't flag
+  the Step Check") with the step aim, then "The aim holds one of: ..." and
+  "The aim never holds ..." where the case asks. A failed case notes the
+  recent messages and the planner's answer.
+- **Step Check**: "Judges recognised" (or the result expected) with the
+  result and quote it gave, then "Quotes their own words". A failed case
+  notes the Conversation and the Step Check's answer.
+- **Reflect Stage Planner**: as the Understand Stage Planner's.
   "called no tool" on a clear request usually means Zeph asked "want me
   to?" instead of acting.
 
@@ -386,10 +438,10 @@ backend rewrites it into the form's shape when it reads it.
 - `understanding.yaml`: add a case with its `memory`, optional `earlier`
   messages and `messages`, each with what to `expect`; the file's top lists
   every field. Keep a Life Thread's title out of the rest of the memory,
-  since "found" looks for the title in what the Reply Plan was given.
+  since "found" looks for the title in what the Casual Planner was given.
   Moves are named as on the Moves page; a case that expects Research needs
   `web_results`, or its searches find nothing. Made-up `move_outcomes` reach
-  the Reply Plan only when close enough to the Message (the Move Outcome
+  the Casual Planner only when close enough to the Message (the Move Outcome
   closeness bar in Platform Settings), so write their situation and feeling
   near the Message's words.
   For an Agenda case, add `patterns` to the memory (the file's top lists

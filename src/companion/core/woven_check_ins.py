@@ -39,7 +39,7 @@ BROUGHT_UP_CHECK_PROMPT = (
 
 @dataclass(frozen=True)
 class WovenCheckIn:
-    """A due Check-in the Reply Plan chose to offer this reply.
+    """A due Check-in the Casual Planner chose to offer this reply.
 
     Attributes:
         kind: The Check-in Kind to weave in.
@@ -72,7 +72,7 @@ def may_weave_check_in(
         now: The current time.
 
     Returns:
-        True if the Reply Plan may be offered Check-in Kinds.
+        True if the Casual Planner may be offered Check-in Kinds.
     """
     settings = snapshot.user.check_ins
     if (
@@ -182,7 +182,7 @@ class WovenCheckIns:
     """Lets a reply weave in a Check-in that comes due mid-Conversation.
 
     Code decides whether one may be offered, and lists the Kinds the Reply
-    Plan weighs. One the Reply Plan chose is saved before the reply goes
+    Plan weighs. One the Casual Planner chose is saved before the reply goes
     and reaches the reply as an optional extra. Once the reply is written,
     a small model call checks whether it brought the Check-in up; one it
     left out, or whose reply fails, is taken back, so it is only logged
@@ -214,7 +214,7 @@ class WovenCheckIns:
     def kinds_to_offer(
         self, snapshot: UserSnapshot, understanding: UnderstandingForm
     ) -> list[CheckInKind]:
-        """List the Check-in Kinds the Reply Plan may weave in, if one is due.
+        """List the Check-in Kinds the Casual Planner may weave in, if one is due.
 
         Args:
             snapshot: The User being answered.

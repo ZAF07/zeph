@@ -1,4 +1,4 @@
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from datetime import UTC, datetime, timedelta
 from pathlib import PurePosixPath
 from typing import Any, Protocol
@@ -34,6 +34,8 @@ from companion.adapters.postgres.knowledge_base_seed import (
 )
 from companion.adapters.postgres.repositories import build_postgres_repositories
 from companion.app import AppDependencies, create_app
+from companion.core.act_planner import act_moves, ask_act_stage_planner_model
+from companion.core.conversation_director import ask_director_model
 from companion.core.evals.cases import EvalKnowledgeEntry, EvalWebResult
 from companion.core.evals.models import EvalImage, ModelTokens, Replies
 from companion.core.evals.ports import EvalSetupError
@@ -42,6 +44,7 @@ from companion.core.journey_judging import JourneyJudge
 from companion.core.model_call_log import ModelCallLog, start_trace
 from companion.core.models import (
     KnowledgeLinkKind,
+    Move,
     Observation,
     PhotoImage,
     TraceKind,
@@ -50,9 +53,21 @@ from companion.core.models import (
 from companion.core.move_outcomes import MoveOutcomeKeeper
 from companion.core.observations import ObservationKeeper
 from companion.core.past_day import PastDayTool
-from companion.core.platform_settings import CONVERSATION_QUIET_GAP
+from companion.core.platform_settings import (
+    CONVERSATION_QUIET_GAP,
+    UNDERSTAND_STAGE_MOVES,
+)
 from companion.core.ports import ChatModel, Embedder, PhotoViewer, Repositories
 from companion.core.post_conversation import DayMemoryWriter
+from companion.core.reflect_planner import (
+    ask_reflect_stage_planner_model,
+    reflect_moves,
+)
+from companion.core.stage_planner import (
+    stage_moves,
+)
+from companion.core.step_check import ask_step_check_model
+from companion.core.understand_planner import ask_understand_stage_planner_model
 from companion.core.usage import UsageLimiter, UsageRecordingChatModel
 from companion.core.user_snapshot import UserSnapshotLoader
 
@@ -584,7 +599,7 @@ class InProcessCompanion:
         snapshot = self._conversation_end_snapshot()
         keeper = MoveOutcomeKeeper(
             self._repositories,
-            self._conversation_end_chat_model(),
+            self._logged_chat_model(),
             self._embedder,
             self._clock,
         )
@@ -647,7 +662,7 @@ class InProcessCompanion:
             raise EvalSetupError("The made-up User has no Conversation")
         writer = DayMemoryWriter(
             self._repositories,
-            self._conversation_end_chat_model(),
+            self._logged_chat_model(),
             self._embedder,
             self._clock,
         )
@@ -676,7 +691,7 @@ class InProcessCompanion:
             raise EvalSetupError("The made-up User has no Conversation")
         keeper = ObservationKeeper(
             self._repositories,
-            self._conversation_end_chat_model(),
+            self._logged_chat_model(),
             self._embedder,
             self._clock,
         )
@@ -700,12 +715,136 @@ class InProcessCompanion:
             raise EvalSetupError("The made-up User has no Conversation")
         judge = JourneyJudge(
             self._repositories,
-            self._conversation_end_chat_model(),
+            self._logged_chat_model(),
             self._embedder,
             self._clock,
         )
         judge.judge(
             snapshot, conversation.id, conversations.list_messages(conversation.id)
+        )
+
+    def ask_conversation_director(self, describe: Callable[[UserSnapshot], str]) -> str:
+        """Make the Conversation Director's model call alone, on a described moment.
+
+        It is made as the reply path makes it, with the Model Call Log
+        keeping full content, in its own Message trace. Nothing is saved.
+
+        Args:
+            describe: Writes what the Director is given, from the made-up
+                User as the reply path reads them.
+
+        Returns:
+            The model's answer, not yet read.
+
+        Raises:
+            EvalSetupError: If no User is connected.
+        """
+        snapshot = self._snapshot_in_trace(TraceKind.MESSAGE)
+        return ask_director_model(
+            self._logged_chat_model(), snapshot, describe(snapshot)
+        )
+
+    def ask_understand_stage_planner(
+        self, describe: Callable[[UserSnapshot, Sequence[Move]], str]
+    ) -> tuple[str, list[Move]]:
+        """Make the Understand Stage Planner's model call alone, on a described moment.
+
+        It is made as the reply path makes it (the Outlook before the
+        planner's prompt, its model and thinking), with the Understand
+        stage's Moves, the Model Call Log keeping full content, in its own
+        Message trace. Nothing is saved.
+
+        Args:
+            describe: Writes what the planner is given, from the made-up User
+                as the reply path reads them and the Moves it may make.
+
+        Returns:
+            The model's answer, not yet read, and the Moves it was shown.
+
+        Raises:
+            EvalSetupError: If no User is connected.
+        """
+        snapshot = self._snapshot_in_trace(TraceKind.MESSAGE)
+        settings = snapshot.settings
+        moves = stage_moves(
+            self._repositories.moves.list_all(), settings.get(UNDERSTAND_STAGE_MOVES)
+        )
+        answer = ask_understand_stage_planner_model(
+            self._logged_chat_model(), snapshot, describe(snapshot, moves)
+        )
+        return answer, moves
+
+    def ask_reflect_stage_planner(
+        self, describe: Callable[[UserSnapshot, Sequence[Move]], str]
+    ) -> tuple[str, list[Move]]:
+        """Make the Reflect Stage Planner's model call alone, on a described moment.
+
+        It is made by the reply path's own call, with the Reflect stage's
+        Moves, the Model Call Log keeping full content, in its own Message
+        trace. Nothing is saved.
+
+        Args:
+            describe: Writes what the planner is given, from the made-up User
+                as the reply path reads them and the Moves it may make.
+
+        Returns:
+            The model's answer, not yet read, and the Moves it was shown.
+
+        Raises:
+            EvalSetupError: If no User is connected.
+        """
+        snapshot = self._snapshot_in_trace(TraceKind.MESSAGE)
+        moves = reflect_moves(snapshot, self._repositories.moves.list_all())
+        answer = ask_reflect_stage_planner_model(
+            self._logged_chat_model(), snapshot, describe(snapshot, moves)
+        )
+        return answer, moves
+
+    def ask_act_stage_planner(
+        self, describe: Callable[[UserSnapshot, Sequence[Move]], str]
+    ) -> tuple[str, list[Move]]:
+        """Make the Act Stage Planner's model call alone, on a described moment.
+
+        It is made by the reply path's own call, with the Act stage's Moves,
+        the Model Call Log keeping full content, in its own Message trace.
+        Nothing is saved.
+
+        Args:
+            describe: Writes what the planner is given, from the made-up User
+                as the reply path reads them and the Moves it may make.
+
+        Returns:
+            The model's answer, not yet read, and the Moves it was shown.
+
+        Raises:
+            EvalSetupError: If no User is connected.
+        """
+        snapshot = self._snapshot_in_trace(TraceKind.MESSAGE)
+        moves = act_moves(snapshot, self._repositories.moves.list_all())
+        answer = ask_act_stage_planner_model(
+            self._logged_chat_model(), snapshot, describe(snapshot, moves)
+        )
+        return answer, moves
+
+    def ask_step_check(self, describe: Callable[[UserSnapshot], str]) -> str:
+        """Make the Step Check's model call alone, on a described Conversation.
+
+        It is made as the reply path makes it, with the Model Call Log
+        keeping full content, in its own Message trace. Nothing is saved.
+
+        Args:
+            describe: Writes what the Step Check is given, from the made-up
+                User as the reply path reads them.
+
+        Returns:
+            The model's answer, not yet read.
+
+        Raises:
+            EvalSetupError: If no User is connected.
+        """
+        snapshot = self._snapshot_in_trace(TraceKind.MESSAGE)
+        return ask_step_check_model(
+            self._logged_chat_model(), snapshot, describe(snapshot)
         )
 
     def keep_formulations(self) -> None:
@@ -721,7 +860,7 @@ class InProcessCompanion:
         """
         keeper = FormulationKeeper(
             self._repositories,
-            self._conversation_end_chat_model(),
+            self._logged_chat_model(),
             self._embedder,
             PastDayTool(self._repositories),
             self._clock,
@@ -758,16 +897,31 @@ class InProcessCompanion:
         Raises:
             EvalSetupError: If no User is connected.
         """
+        return self._snapshot_in_trace(TraceKind.CONVERSATION_END)
+
+    def _snapshot_in_trace(self, kind: TraceKind) -> UserSnapshot:
+        """Read the made-up User in a new trace of some kind.
+
+        Args:
+            kind: What the trace is for, e.g. a Message.
+
+        Returns:
+            The User, their Features and the Eval database's Platform
+            Settings, in the new trace.
+
+        Raises:
+            EvalSetupError: If no User is connected.
+        """
         if self._user_id is None:
             raise EvalSetupError("Connect the made-up User first")
         return UserSnapshotLoader(self._repositories, self._clock).load(
             self._user_id,
             self._repositories.platform_settings.load(),
-            start_trace(TraceKind.CONVERSATION_END),
+            start_trace(kind),
         )
 
-    def _conversation_end_chat_model(self) -> UsageRecordingChatModel:
-        """Build the chat model a Conversation-end step uses.
+    def _logged_chat_model(self) -> UsageRecordingChatModel:
+        """Build the chat model a step run alone uses.
 
         Returns:
             The counted chat model, recording usage and keeping each call's

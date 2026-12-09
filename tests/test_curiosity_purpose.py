@@ -16,14 +16,13 @@ from tests.fakes import (
 )
 from tests.telegram_helpers import connect_telegram
 from tests.test_curiosities import (
+    casual_planner_sees,
     end_conversation,
     new_curiosity,
-    reply_plan_sees,
     stored_curiosities,
 )
 from tests.test_curiosity_pace_in_replies import send
 from tests.test_formulation_sharing import (
-    PLEASING_HYPOTHESIS,
     publish_pleasing,
     seed_formulation,
 )
@@ -130,7 +129,7 @@ def test_look_backs_commitments_and_guesses_are_saved_for_the_life_map(
     }
 
 
-def test_a_next_move_is_saved_with_the_purpose_and_target_it_names_or_not_at_all(
+def test_curiosity_keeping_writes_no_journey_curiosity(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -143,8 +142,7 @@ def test_a_next_move_is_saved_with_the_purpose_and_target_it_names_or_not_at_all
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
     version_id = publish_pleasing(engine, embedder)
-    formulation_id = seed_formulation(engine, clock, version_id, status="set_aside")
-    open_id = seed_formulation(
+    seed_formulation(
         engine,
         clock,
         version_id,
@@ -152,7 +150,6 @@ def test_a_next_move_is_saved_with_the_purpose_and_target_it_names_or_not_at_all
         hypothesis="They may rush.",
         shared_at=clock.now() - timedelta(days=3),
     )
-    seed_formulation(engine, clock, version_id, hypothesis="Not told yet.")
     next_move = {"aim": "next_move", "area": None}
 
     end_conversation(
@@ -163,40 +160,36 @@ def test_a_next_move_is_saved_with_the_purpose_and_target_it_names_or_not_at_all
         seeded_settings,
         "still stuck on deploying the app, and my boss asked me to stay late",
         [
-            {
-                **new_curiosity(ask=HOST),
-                **next_move,
-                "purpose": "life_map",
-                "area": "work",
-            },
+            {**new_curiosity(ask=HOST), **next_move, "area": "work"},
             {
                 **new_curiosity(ask=SAYING_NO),
                 **next_move,
                 "purpose": "journey",
                 "journey": 1,
             },
-            {**new_curiosity(ask=NO_PURPOSE), **next_move, "area": "home"},
+            {**new_curiosity(ask=NO_PURPOSE), **next_move},
         ],
     )
 
     shown = keeper_saw(chat_model)
-    assert "Journeys: possible reasons Zeph told them and is exploring" in shown
-    assert "[1] They may rush." in shown
-    assert PLEASING_HYPOTHESIS not in shown
-    assert "Not told yet." not in shown
+    assert "Journeys:" not in shown
+    assert "They may rush." not in shown
     assert "- work (Work and career). Missing: " in shown
-    host, saying_no = row_with(engine, HOST), row_with(engine, SAYING_NO)
+    host = row_with(engine, HOST)
     assert (host["purpose"], host["life_area"], host["formulation_id"]) == (
         "life_map",
         "work",
         None,
     )
-    assert (saying_no["purpose"], saying_no["life_area"]) == ("journey", None)
-    assert saying_no["formulation_id"] == open_id != formulation_id
-    assert NO_PURPOSE not in {row["question"] for row in stored_curiosities(engine)}
+    questions = {row["question"] for row in stored_curiosities(engine)}
+    assert SAYING_NO not in questions
+    assert NO_PURPOSE not in questions
+    assert [
+        row for row in stored_curiosities(engine) if row["purpose"] == "journey"
+    ] == []
 
 
-def test_share_and_life_map_curiosities_are_saved_with_their_purpose_and_target(
+def test_a_life_map_curiosity_is_saved_with_its_purpose_and_target(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -208,19 +201,19 @@ def test_share_and_life_map_curiosities_are_saved_with_their_purpose_and_target(
     engine: Engine,
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
-    formulation_id = seed_formulation(engine, clock, publish_pleasing(engine, embedder))
+    seed_formulation(engine, clock, publish_pleasing(engine, embedder))
 
     end_conversation(
         client, chat_model, clock, scheduler, seeded_settings, "long day today", []
     )
 
     by_aim = {row["aim"]: row for row in all_curiosities(engine)}
-    share, life_map = by_aim["share_formulation"], by_aim["life_map"]
-    assert (share["purpose"], share["formulation_id"]) == ("journey", formulation_id)
+    assert "share_formulation" not in by_aim
+    life_map = by_aim["life_map"]
     assert (life_map["purpose"], life_map["life_area"]) == ("life_map", "work")
 
 
-def test_a_natural_chat_aim_is_not_kept_but_life_map_and_journey_aims_are(
+def test_a_natural_chat_aim_is_not_kept_but_a_life_map_aim_is(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -232,25 +225,11 @@ def test_a_natural_chat_aim_is_not_kept_but_life_map_and_journey_aims_are(
     engine: Engine,
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
-    formulation_id = seed_formulation(
-        engine,
-        clock,
-        publish_pleasing(engine, embedder),
-        status="exploring",
-        shared_at=clock.now() - timedelta(days=3),
-    )
     chatty = {
         **MONEY_AIM,
         "aim": "keep the chat going about the match",
         "purpose": "natural_chat",
         "area": None,
-    }
-    saying_yes = {
-        **MONEY_AIM,
-        "aim": "what happens just before they say yes",
-        "purpose": "journey",
-        "area": None,
-        "formulation": 1,
     }
 
     send(client, chat_model, clock, "did you see the match", learning_aim=chatty)
@@ -262,14 +241,36 @@ def test_a_natural_chat_aim_is_not_kept_but_life_map_and_journey_aims_are(
     [money] = curiosities_from_aims(engine)
     assert (money["purpose"], money["life_area"]) == ("life_map", "money")
 
-    shown = send(client, chat_model, clock, "said yes again", learning_aim=saying_yes)
+
+def test_a_journey_aim_the_model_writes_has_no_purpose_and_is_not_kept(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+    engine: Engine,
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    journey_aim = {
+        **MONEY_AIM,
+        "aim": "move the saying-yes Journey forward",
+        "purpose": "journey",
+        "area": None,
+        "formulation": 1,
+    }
+
+    send(client, chat_model, clock, "I said yes again", learning_aim=journey_aim)
     end_now(chat_model, clock, scheduler, seeded_settings)
-    assert f"[1] (exploring) {PLEASING_HYPOTHESIS}" in shown
-    [_, journey] = curiosities_from_aims(engine)
-    assert (journey["purpose"], journey["formulation_id"]) == (
-        "journey",
-        formulation_id,
-    )
+
+    with engine.connect() as connection:
+        [aim] = connection.execute(
+            text("SELECT form -> 'learning_aim' FROM casual_plans")
+        ).scalars()
+    assert aim["purpose"] is None
+    assert "formulation_id" not in aim
+    assert curiosities_from_aims(engine) == []
 
 
 def test_a_life_map_aim_without_an_area_is_not_kept(
@@ -301,7 +302,7 @@ def test_a_life_map_aim_without_an_area_is_not_kept(
     )
 
 
-def test_the_reply_plan_sees_each_due_curiositys_purpose_and_target(
+def test_the_casual_planner_sees_each_due_curiositys_purpose_and_target(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -325,9 +326,8 @@ def test_the_reply_plan_sees_each_due_curiositys_purpose_and_target(
     )
     clock.advance(timedelta(days=1))
 
-    shown = reply_plan_sees(client, chat_model, "hey")
+    shown = casual_planner_sees(client, chat_model, "hey")
 
     assert "Purpose: Life Map (work: Work and career)." in shown
-    assert "Purpose: Journey (a possible reason not told yet)." in shown
     assert "Life areas, by key, for a Life Map learning aim's area:" in shown
     assert "- money (Money)" in shown

@@ -84,7 +84,7 @@ edited, switched off or archived. So:
 |---|---|---|
 | Wording | The situation and its question, as the User hears it. | The reply (in its own words) and the tagging step. |
 | Pattern Type, Its look-alike | The two Pattern Types its answer tells apart, from the catalog. The order doesn't matter. | Code, to pick it for the pair with the most unclear stories. |
-| Sensitivity | Low, medium or high, as a Curiosity's. | The Reply Plan and the Check-ins model, which are told it and wait for a better moment for a sensitive one. |
+| Sensitivity | Low, medium or high, as a Curiosity's. | The Casual Plan and the Check-ins model, which are told it and wait for a better moment for a sensitive one. |
 | Starter | Broad enough to put to a new User in their first Conversations. | Code, to pick the next one for a new User (see "Starters for new Users" below). Any Thought Experiment, starter or not, can also be picked for an Exploration. |
 | On | Whether Zeph may ask it. | Code. Switching it off closes any Curiosity waiting to ask it. |
 
@@ -203,7 +203,7 @@ them in their first Conversations:
   first.
 - The next one is written when a Conversation ends, so the first is asked in
   their second Conversation.
-- It is asked like any Curiosity: the Reply Plan picks the moment under the
+- It is asked like any Curiosity: the Casual Planner picks the moment under the
   usual Need rules, and it may be skipped.
 - Its answer is a "what if" answer. Such answers add to a Pattern's score but
   alone never make it suspected.

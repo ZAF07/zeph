@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { ReplyPlanShape } from "@/lib/api-client";
+import type { CasualPlanShape } from "@/lib/api-client";
 import {
   curiosityKeepingShapeFacts,
   describeSteps,
@@ -8,13 +8,25 @@ import {
   formatTokens,
   modelStepLabel,
   traceKindLabel,
-  replyPlanShapeFacts,
+  casualPlanShapeFacts,
   understandingShapeFacts,
 } from "@/lib/model-calls";
 
 describe("model call labels", () => {
   it("names steps and trace kinds in plain words", () => {
     expect(modelStepLabel("understanding")).toBe("Understanding");
+    expect(modelStepLabel("conversation_director")).toBe(
+      "Conversation Director",
+    );
+    expect(modelStepLabel("gap_match")).toBe("Gap Match");
+    expect(modelStepLabel("understand_stage_planner")).toBe(
+      "Understand Stage Planner",
+    );
+    expect(modelStepLabel("reflect_stage_planner")).toBe(
+      "Reflect Stage Planner",
+    );
+    expect(modelStepLabel("act_stage_planner")).toBe("Act Stage Planner");
+    expect(modelStepLabel("step_check")).toBe("Step Check");
     expect(modelStepLabel("life_threads")).toBe("Life Threads");
     expect(modelStepLabel("observations")).toBe("Observations");
     expect(modelStepLabel("patterns")).toBe("Patterns");
@@ -61,8 +73,8 @@ describe("model call labels", () => {
     ]);
   });
 
-  it("writes how many Curiosities a Reply Plan was offered and whether it asked one", () => {
-    const facts = replyPlanShapeFacts({
+  it("writes how many Curiosities a Casual Planner was offered and whether it asked one", () => {
+    const facts = casualPlanShapeFacts({
       need: "Think it through",
       lead_move: null,
       support_move: null,
@@ -86,7 +98,7 @@ describe("model call labels", () => {
   });
 
   it("writes the Learning aim's source, status, change and counts", () => {
-    const shape: ReplyPlanShape = {
+    const shape: CasualPlanShape = {
       need: "Ask more",
       lead_move: null,
       support_move: null,
@@ -101,8 +113,8 @@ describe("model call labels", () => {
       check_in_kinds_offered: 0,
       check_in_kind: null,
     };
-    const aim = (learningAim: ReplyPlanShape["learning_aim"]) =>
-      replyPlanShapeFacts({ ...shape, learning_aim: learningAim }).find(
+    const aim = (learningAim: CasualPlanShape["learning_aim"]) =>
+      casualPlanShapeFacts({ ...shape, learning_aim: learningAim }).find(
         (fact) => fact.label === "Learning aim",
       )?.value;
     const learning = {
@@ -140,8 +152,8 @@ describe("model call labels", () => {
     expect(aim(undefined)).toBeUndefined();
   });
 
-  it("writes a Reply Plan with no Moves or Threads brought up", () => {
-    const facts = replyPlanShapeFacts({
+  it("writes a Casual Plan with no Moves or Threads brought up", () => {
+    const facts = casualPlanShapeFacts({
       need: "Ask more",
       lead_move: null,
       support_move: null,
@@ -176,8 +188,8 @@ describe("model call labels", () => {
     });
   });
 
-  it("names the lead, supporting and next Moves a Reply Plan picked", () => {
-    const facts = replyPlanShapeFacts({
+  it("names the lead, supporting and next Moves a Casual Planner picked", () => {
+    const facts = casualPlanShapeFacts({
       need: "Accountability",
       lead_move: "Research",
       support_move: "Suggest",

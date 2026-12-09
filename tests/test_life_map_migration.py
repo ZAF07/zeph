@@ -7,7 +7,7 @@ from companion.adapters.postgres.database import migrate, seed_platform_settings
 from tests.conftest import SEED_FILE
 from tests.test_curiosity_goals import store_prompts
 from tests.test_photo_viewing import stored_setting
-from tests.test_understanding_migrations import downgrade_to
+from tests.test_understanding_migrations import downgrade_to, key_after_rename
 
 SEED_PROMPTS_BEFORE_0139 = Path(__file__).parent / "seed_prompts_before_0139"
 RELOADED_PROMPTS = (
@@ -35,12 +35,15 @@ def test_the_migration_reloads_the_prompts_that_tag_where_unedited(
     seed_platform_settings(engine, SEED_FILE)
 
     for key in RELOADED_PROMPTS:
-        assert stored_setting(engine, key) == seeded_settings[key]
+        assert (
+            stored_setting(engine, key_after_rename(key))
+            == seeded_settings[key_after_rename(key)]
+        )
     assert '"areas": ["<life area key>"]' in seeded_settings["memory_processing_prompt"]
     assert (
         '"areas": ["<life area key>"]' in seeded_settings["life_thread_keeping_prompt"]
     )
-    assert "fills a gap" not in seeded_settings["reply_plan_prompt"]
+    assert "fills a gap" not in seeded_settings["casual_planner_prompt"]
 
 
 def test_the_migration_keeps_prompts_an_admin_edited(
@@ -54,7 +57,7 @@ def test_the_migration_keeps_prompts_an_admin_edited(
     seed_platform_settings(engine, SEED_FILE)
 
     for key in RELOADED_PROMPTS:
-        assert stored_setting(engine, key) == f"Our own {key}."
+        assert stored_setting(engine, key_after_rename(key)) == f"Our own {key}."
 
 
 def test_the_migration_leaves_fill_a_gap_curiosities_and_untagged_memory_as_they_are(

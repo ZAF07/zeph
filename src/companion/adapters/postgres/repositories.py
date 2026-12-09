@@ -32,13 +32,20 @@ from sqlalchemy.dialects.postgresql import (
 )
 from sqlalchemy.exc import IntegrityError
 
+from companion.adapters.postgres.direct_asks import PostgresDirectAskRepository
+from companion.adapters.postgres.gap_notes import PostgresGapNoteRepository
+from companion.adapters.postgres.journey_nudges import PostgresJourneyNudgeRepository
 from companion.adapters.postgres.journeys import (
     PostgresChangePlanRepository,
     PostgresJourneyRepository,
     PostgresReflectionRepository,
 )
 from companion.adapters.postgres.knowledge_base import PostgresKnowledgeBaseRepository
+from companion.adapters.postgres.recognition_points import (
+    PostgresRecognitionPointRepository,
+)
 from companion.adapters.postgres.tables import (
+    casual_plans,
     change_plans,
     check_in_kinds,
     check_ins,
@@ -49,6 +56,7 @@ from companion.adapters.postgres.tables import (
     curiosities,
     daily_usage,
     day_summaries,
+    directions,
     everyone_tier,
     feature_switches,
     formulation_evidence,
@@ -74,9 +82,9 @@ from companion.adapters.postgres.tables import (
     personal_stickers,
     platform_settings,
     reflections,
-    reply_plans,
     safeguard_events,
     shared_photos,
+    stage_plans,
     stickers,
     telegram_connections,
     understandings,
@@ -87,11 +95,11 @@ from companion.adapters.postgres.tables import (
 )
 from companion.core.features import feature_details
 from companion.core.models import (
-    ActAsk,
-    ActAskCase,
-    ActAskUnderstand,
     AssessedObservation,
     BringUpWay,
+    CasualPlan,
+    CasualPlanForm,
+    CasualPlanShape,
     ChannelPhoto,
     ChannelSticker,
     ChatLine,
@@ -126,6 +134,8 @@ from companion.core.models import (
     CuriosityTreatment,
     DailyUsage,
     DaySummary,
+    Direction,
+    DirectionRecord,
     Directness,
     EveryoneTier,
     EvidenceStance,
@@ -133,6 +143,7 @@ from companion.core.models import (
     FeatureSwitch,
     Formulation,
     FormulationChanges,
+    FormulationEvidence,
     FormulationStatus,
     GuessKind,
     GuessResult,
@@ -142,6 +153,7 @@ from companion.core.models import (
     HoldBackReason,
     HowSure,
     JourneyStatus,
+    JourneyStepName,
     JourneyStepStatus,
     KnowledgeLookup,
     LearningAim,
@@ -179,6 +191,7 @@ from companion.core.models import (
     Need,
     NeedDetails,
     NextDueTimeChange,
+    NudgeAction,
     Observation,
     ObservationToSave,
     ObservationType,
@@ -193,17 +206,15 @@ from companion.core.models import (
     PlatformSettings,
     RepliedToSender,
     RepliedToText,
-    ReplyPlan,
-    ReplyPlanForm,
-    ReplyPlanShape,
     RiskType,
     SafeguardEvent,
     SafeguardEventOverview,
     SaidReadUnclear,
     SharedPhoto,
+    StagePlan,
+    StagePlanForm,
     StoredSetting,
     SupportingObservation,
-    TakenJourneyStep,
     TelegramConnection,
     ThreadLeftAlone,
     ThreadReaction,
@@ -2546,8 +2557,8 @@ def _to_understanding_form(stored: dict[str, Any]) -> UnderstandingForm:
     )
 
 
-class PostgresReplyPlanRepository:
-    """Stores Reply Plans in Postgres, each with its Message."""
+class PostgresCasualPlanRepository:
+    """Stores Casual Plans in Postgres, each with its Message."""
 
     def __init__(self, database: Database) -> None:
         """Set up the repository.
@@ -2557,37 +2568,37 @@ class PostgresReplyPlanRepository:
         """
         self._database = database
 
-    def add(self, reply_plan: ReplyPlan) -> None:
-        """Save a Reply Plan.
+    def add(self, casual_plan: CasualPlan) -> None:
+        """Save a Casual Plan.
 
         Args:
-            reply_plan: The Reply Plan to save.
+            casual_plan: The Casual Plan to save.
         """
         with self._database.begin() as connection:
             connection.execute(
-                insert(reply_plans).values(
-                    id=reply_plan.id,
-                    user_id=reply_plan.user_id,
-                    conversation_id=reply_plan.conversation_id,
-                    message_id=reply_plan.message_id,
-                    form=_reply_plan_form_values(reply_plan.form),
-                    need=reply_plan.need,
-                    lead_move=reply_plan.lead_move,
-                    support_move=reply_plan.support_move,
-                    next_move=reply_plan.next_move,
-                    next_move_why=reply_plan.next_move_why,
-                    is_fallback=reply_plan.is_fallback,
-                    asked_why=reply_plan.asked_why,
-                    made_at=reply_plan.made_at,
+                insert(casual_plans).values(
+                    id=casual_plan.id,
+                    user_id=casual_plan.user_id,
+                    conversation_id=casual_plan.conversation_id,
+                    message_id=casual_plan.message_id,
+                    form=_casual_plan_form_values(casual_plan.form),
+                    need=casual_plan.need,
+                    lead_move=casual_plan.lead_move,
+                    support_move=casual_plan.support_move,
+                    next_move=casual_plan.next_move,
+                    next_move_why=casual_plan.next_move_why,
+                    is_fallback=casual_plan.is_fallback,
+                    asked_why=casual_plan.asked_why,
+                    made_at=casual_plan.made_at,
                 )
             )
 
     def count_since(self, user_id: UUID, since: datetime) -> int:
-        """Count the Reply Plans made for a User after a time, in any Conversation.
+        """Count the Casual Plans made for a User after a time, in any Conversation.
 
         Args:
             user_id: The User's ID.
-            since: The time; Reply Plans made at it or before are left out.
+            since: The time; Casual Plans made at it or before are left out.
 
         Returns:
             How many there are.
@@ -2595,62 +2606,238 @@ class PostgresReplyPlanRepository:
         with self._database.connect() as connection:
             count = connection.execute(
                 select(func.count())
-                .select_from(reply_plans)
+                .select_from(casual_plans)
                 .where(
-                    reply_plans.c.user_id == user_id,
-                    reply_plans.c.made_at > since,
+                    casual_plans.c.user_id == user_id,
+                    casual_plans.c.made_at > since,
                 )
             ).scalar_one()
         return int(count)
 
-    def list_for_conversation(self, conversation_id: UUID) -> list[ReplyPlan]:
-        """List a Conversation's Reply Plans, oldest first.
+    def list_for_conversation(self, conversation_id: UUID) -> list[CasualPlan]:
+        """List a Conversation's Casual Plans, oldest first.
 
         Args:
             conversation_id: The Conversation's ID.
 
         Returns:
-            The Reply Plans.
+            The Casual Plans.
         """
         with self._database.connect() as connection:
             rows = connection.execute(
-                select(reply_plans)
-                .where(reply_plans.c.conversation_id == conversation_id)
-                .order_by(reply_plans.c.position)
+                select(casual_plans)
+                .where(casual_plans.c.conversation_id == conversation_id)
+                .order_by(casual_plans.c.position)
             ).all()
-        return [_to_reply_plan(row) for row in rows]
+        return [_to_casual_plan(row) for row in rows]
 
-    def get(self, reply_plan_id: UUID) -> ReplyPlan | None:
-        """Read one Reply Plan.
+    def get(self, casual_plan_id: UUID) -> CasualPlan | None:
+        """Read one Casual Plan.
 
         Args:
-            reply_plan_id: The Reply Plan's ID.
+            casual_plan_id: The Casual Plan's ID.
 
         Returns:
-            The Reply Plan; None if there is none with that ID.
+            The Casual Plan; None if there is none with that ID.
         """
         with self._database.connect() as connection:
             row = connection.execute(
-                select(reply_plans).where(reply_plans.c.id == reply_plan_id)
+                select(casual_plans).where(casual_plans.c.id == casual_plan_id)
             ).one_or_none()
-        return _to_reply_plan(row) if row is not None else None
+        return _to_casual_plan(row) if row is not None else None
 
 
-def _to_reply_plan(row: Row[Any]) -> ReplyPlan:
-    """Turn a Reply Plan row into a ReplyPlan.
+class PostgresDirectionRepository:
+    """Stores Direction records in Postgres, each with its Message."""
+
+    def __init__(self, database: Database) -> None:
+        """Set up the repository.
+
+        Args:
+            database: Where to run queries: the engine, or one transaction.
+        """
+        self._database = database
+
+    def add(self, record: DirectionRecord) -> None:
+        """Save a Direction record.
+
+        Args:
+            record: The record to save.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                insert(directions).values(
+                    id=record.id,
+                    user_id=record.user_id,
+                    conversation_id=record.conversation_id,
+                    message_id=record.message_id,
+                    direction=record.direction.value,
+                    journey_id=record.journey_id,
+                    reason=record.reason,
+                    turns_held=record.turns_held,
+                    drift_count=record.drift_count,
+                    asked_director=record.asked_director,
+                    made_at=record.made_at,
+                    drifted=record.drifted,
+                    direct_ask=record.direct_ask,
+                )
+            )
+
+    def list_for_conversation(self, conversation_id: UUID) -> list[DirectionRecord]:
+        """List a Conversation's Direction records, oldest first.
+
+        Args:
+            conversation_id: The Conversation's ID.
+
+        Returns:
+            The records.
+        """
+        with self._database.connect() as connection:
+            rows = connection.execute(
+                select(directions)
+                .where(directions.c.conversation_id == conversation_id)
+                .order_by(directions.c.position)
+            ).all()
+        return [
+            DirectionRecord(
+                id=row.id,
+                user_id=row.user_id,
+                conversation_id=row.conversation_id,
+                message_id=row.message_id,
+                direction=Direction(row.direction),
+                journey_id=row.journey_id,
+                reason=row.reason,
+                turns_held=row.turns_held,
+                drift_count=row.drift_count,
+                asked_director=row.asked_director,
+                made_at=row.made_at,
+                drifted=row.drifted,
+                direct_ask=row.direct_ask,
+            )
+            for row in rows
+        ]
+
+
+class PostgresStagePlanRepository:
+    """Stores Stage Planners' forms in Postgres, each with its Journey and Message."""
+
+    def __init__(self, database: Database) -> None:
+        """Set up the repository.
+
+        Args:
+            database: Where to run queries: the engine, or one transaction.
+        """
+        self._database = database
+
+    def add(self, stage_plan: StagePlan) -> None:
+        """Save a Stage Planner's form.
+
+        Args:
+            stage_plan: The form to save.
+        """
+        form = stage_plan.form
+        with self._database.begin() as connection:
+            connection.execute(
+                insert(stage_plans).values(
+                    id=stage_plan.id,
+                    user_id=stage_plan.user_id,
+                    journey_id=stage_plan.journey_id,
+                    conversation_id=stage_plan.conversation_id,
+                    message_id=stage_plan.message_id,
+                    step=stage_plan.step.value,
+                    form={
+                        "step_aim": form.step_aim,
+                        "read": form.read,
+                        "knowledge": [str(version) for version in form.knowledge],
+                        "lead_move": form.lead_move,
+                        "support_move": form.support_move,
+                        "check_step_exit": form.check_step_exit,
+                    },
+                    made_at=stage_plan.made_at,
+                )
+            )
+
+    def list_for_journey(self, journey_id: UUID, limit: int) -> list[StagePlan]:
+        """List a Journey's latest Stage Planner forms, oldest first.
+
+        Args:
+            journey_id: The Journey's ID.
+            limit: The most to list, the latest kept.
+
+        Returns:
+            The forms.
+        """
+        with self._database.connect() as connection:
+            rows = connection.execute(
+                select(stage_plans)
+                .where(stage_plans.c.journey_id == journey_id)
+                .order_by(stage_plans.c.position.desc())
+                .limit(limit)
+            ).all()
+        return [_to_stage_plan(row) for row in reversed(rows)]
+
+    def list_for_conversation(self, conversation_id: UUID) -> list[StagePlan]:
+        """List the Stage Planner forms made in a Conversation, oldest first.
+
+        Args:
+            conversation_id: The Conversation's ID.
+
+        Returns:
+            The forms.
+        """
+        with self._database.connect() as connection:
+            rows = connection.execute(
+                select(stage_plans)
+                .where(stage_plans.c.conversation_id == conversation_id)
+                .order_by(stage_plans.c.position)
+            ).all()
+        return [_to_stage_plan(row) for row in rows]
+
+
+def _to_stage_plan(row: Row[Any]) -> StagePlan:
+    """Turn a stage plan row into a StagePlan.
 
     Args:
         row: The database row.
 
     Returns:
-        The Reply Plan.
+        The Stage Planner's form.
     """
-    return ReplyPlan(
+    form = row.form
+    return StagePlan(
+        id=row.id,
+        user_id=row.user_id,
+        journey_id=row.journey_id,
+        conversation_id=row.conversation_id,
+        message_id=row.message_id,
+        step=JourneyStepName(row.step),
+        form=StagePlanForm(
+            step_aim=form.get("step_aim", ""),
+            read=form.get("read", ""),
+            knowledge=tuple(UUID(version) for version in form.get("knowledge", [])),
+            lead_move=form.get("lead_move"),
+            support_move=form.get("support_move"),
+            check_step_exit=bool(form.get("check_step_exit", False)),
+        ),
+        made_at=row.made_at,
+    )
+
+
+def _to_casual_plan(row: Row[Any]) -> CasualPlan:
+    """Turn a Casual Plan row into a CasualPlan.
+
+    Args:
+        row: The database row.
+
+    Returns:
+        The Casual Plan.
+    """
+    return CasualPlan(
         id=row.id,
         user_id=row.user_id,
         conversation_id=row.conversation_id,
         message_id=row.message_id,
-        form=_to_reply_plan_form(row.form),
+        form=_to_casual_plan_form(row.form),
         need=row.need,
         asked_why=row.asked_why,
         made_at=row.made_at,
@@ -2662,8 +2849,8 @@ def _to_reply_plan(row: Row[Any]) -> ReplyPlan:
     )
 
 
-def _reply_plan_form_values(form: ReplyPlanForm) -> dict[str, Any]:
-    """Turn a Reply Plan form into JSON to save.
+def _casual_plan_form_values(form: CasualPlanForm) -> dict[str, Any]:
+    """Turn a Casual Plan form into JSON to save.
 
     Args:
         form: The form.
@@ -2673,9 +2860,6 @@ def _reply_plan_form_values(form: ReplyPlanForm) -> dict[str, Any]:
         Formulation's ID as text, the Learning Aim's too.
     """
     values = asdict(form)
-    values["formulations_said"] = [
-        str(formulation_id) for formulation_id in form.formulations_said
-    ]
     for field_name in ("bring_up", "left_alone"):
         values[field_name] = [
             {**item, "thread_id": str(item["thread_id"])} for item in values[field_name]
@@ -2691,19 +2875,8 @@ def _reply_plan_form_values(form: ReplyPlanForm) -> dict[str, Any]:
         ]
     if values["learning_aim"] is not None:
         aim = values["learning_aim"]
-        for id_name in (
-            "curiosity_id",
-            "thread_id",
-            "formulation_id",
-            "journey_step_id",
-        ):
+        for id_name in ("curiosity_id", "thread_id"):
             aim[id_name] = str(aim[id_name]) if aim[id_name] else None
-    if values["journey_step"] is not None:
-        values["journey_step"]["journey_step_id"] = str(
-            values["journey_step"]["journey_step_id"]
-        )
-    if values["act_ask"] is not None and values["act_ask"]["theory_id"] is not None:
-        values["act_ask"]["theory_id"] = str(values["act_ask"]["theory_id"])
     return values
 
 
@@ -2731,13 +2904,12 @@ def _to_knowledge_lookup(stored: dict[str, Any] | None) -> KnowledgeLookup | Non
     return KnowledgeLookup(entries=entries)
 
 
-def _to_reply_plan_form(stored: dict[str, Any]) -> ReplyPlanForm:
-    """Turn a saved form back into a Reply Plan form.
+def _to_casual_plan_form(stored: dict[str, Any]) -> CasualPlanForm:
+    """Turn a saved form back into a Casual Plan form.
 
-    A form saved before Reply Plans formed a Read, weighed a Check-in,
-    said why no Curiosity was asked, held a Learning Aim, named the
-    Formulations its Read drew on, took a Journey Step or read a direct
-    ask for help, reads as having none.
+    A form saved before Casual Plans formed a Read, weighed a Check-in,
+    said why no Curiosity was asked or held a Learning Aim reads as having
+    none.
 
     Args:
         stored: The form as saved.
@@ -2745,7 +2917,7 @@ def _to_reply_plan_form(stored: dict[str, Any]) -> ReplyPlanForm:
     Returns:
         The form.
     """
-    return ReplyPlanForm(
+    return CasualPlanForm(
         need=stored["need"],
         guidance=stored["guidance"],
         lead_move=stored["lead_move"],
@@ -2806,55 +2978,7 @@ def _to_reply_plan_form(stored: dict[str, Any]) -> ReplyPlanForm:
         ),
         follow_up_curiosity=stored.get("follow_up_curiosity", False),
         learning_aim=_to_learning_aim(stored.get("learning_aim")),
-        formulations_said=tuple(
-            UUID(formulation_id)
-            for formulation_id in stored.get("formulations_said") or []
-        ),
-        journey_step=_to_taken_journey_step(stored.get("journey_step")),
-        act_ask=_to_act_ask(stored.get("act_ask")),
-    )
-
-
-def _to_act_ask(stored: dict[str, Any] | None) -> ActAsk | None:
-    """Turn a saved direct ask for help back into one.
-
-    Args:
-        stored: The ask as saved; None for a form with none, or one saved
-            before direct asks.
-
-    Returns:
-        The ask; None if none was saved.
-    """
-    if stored is None:
-        return None
-    return ActAsk(
-        case=ActAskCase(stored["case"]),
-        about=stored["about"],
-        quote=stored["quote"],
-        observation_type=ObservationType(stored["observation_type"]),
-        understand=(
-            ActAskUnderstand(stored["understand"]) if stored["understand"] else None
-        ),
-        practices_now=stored["practices_now"],
-        theory_id=UUID(stored["theory_id"]) if stored["theory_id"] else None,
-    )
-
-
-def _to_taken_journey_step(stored: dict[str, Any] | None) -> TakenJourneyStep | None:
-    """Turn a saved taken Journey Step back into one.
-
-    Args:
-        stored: The step as saved; None for a form that took none, or one
-            saved before Journeys.
-
-    Returns:
-        The taken step; None if none was saved.
-    """
-    if stored is None:
-        return None
-    return TakenJourneyStep(
-        journey_step_id=UUID(stored["journey_step_id"]),
-        raised_by_user=stored["raised_by_user"],
+        journey_nudge=NudgeAction(stored.get("journey_nudge", NudgeAction.NONE)),
     )
 
 
@@ -2884,12 +3008,6 @@ def _to_learning_aim(stored: dict[str, Any] | None) -> LearningAim | None:
         if stored.get("purpose")
         else None,
         life_area=LifeArea(stored["life_area"]) if stored.get("life_area") else None,
-        formulation_id=(
-            UUID(stored["formulation_id"]) if stored.get("formulation_id") else None
-        ),
-        journey_step_id=(
-            UUID(stored["journey_step_id"]) if stored.get("journey_step_id") else None
-        ),
     )
 
 
@@ -3769,31 +3887,6 @@ class PostgresCuriosityRepository:
                 select(curiosities)
                 .where(curiosities.c.raised_conversation_id == conversation_id)
                 .order_by(curiosities.c.raised_at, curiosities.c.position)
-            ).all()
-        return [_to_curiosity(row) for row in rows]
-
-    def list_formulation_curiosities(self, user_id: UUID) -> list[Curiosity]:
-        """List every one of a User's Curiosities that shares or explores a Formulation.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            The Curiosities, whatever their state, the first made first.
-        """
-        with self._database.connect() as connection:
-            rows = connection.execute(
-                select(curiosities)
-                .where(
-                    curiosities.c.user_id == user_id,
-                    curiosities.c.aim.in_(
-                        [
-                            CuriosityAim.SHARE_FORMULATION,
-                            CuriosityAim.EXPLORE_FORMULATION,
-                        ]
-                    ),
-                )
-                .order_by(curiosities.c.created_at, curiosities.c.position)
             ).all()
         return [_to_curiosity(row) for row in rows]
 
@@ -5723,7 +5816,7 @@ class PostgresCheckInRepository:
                 curiosity_id=check_in.curiosity_id,
                 requested_by=check_in.requested_by,
                 woven_in=check_in.woven_in,
-                learning_aim_reply_plan_id=check_in.learning_aim_reply_plan_id,
+                learning_aim_casual_plan_id=check_in.learning_aim_casual_plan_id,
             )
         )
 
@@ -5762,7 +5855,7 @@ class PostgresCheckInRepository:
             curiosity_id=row.curiosity_id,
             requested_by=row.requested_by,
             woven_in=row.woven_in,
-            learning_aim_reply_plan_id=row.learning_aim_reply_plan_id,
+            learning_aim_casual_plan_id=row.learning_aim_casual_plan_id,
         )
 
     def delete_for_user(self, user_id: UUID) -> None:
@@ -6215,10 +6308,10 @@ def _to_understanding_shape(values: dict[str, Any]) -> UnderstandingShape:
     )
 
 
-def _to_reply_plan_shape(values: dict[str, Any]) -> ReplyPlanShape:
-    """Read a Reply Plan call's stored shape.
+def _to_casual_plan_shape(values: dict[str, Any]) -> CasualPlanShape:
+    """Read a Casual Planner call's stored shape.
 
-    A shape saved before Reply Plans formed a Read, or weighed a Check-in,
+    A shape saved before Casual Plans formed a Read, or weighed a Check-in,
     reads as forming none and being offered none; one saved before
     Curiosities or Learning Aims were recorded has none
     recorded.
@@ -6229,7 +6322,7 @@ def _to_reply_plan_shape(values: dict[str, Any]) -> ReplyPlanShape:
     Returns:
         The shape.
     """
-    return ReplyPlanShape(
+    return CasualPlanShape(
         need=values["need"],
         threads_reminded=values["threads_reminded"],
         threads_led_with=values["threads_led_with"],
@@ -6254,7 +6347,7 @@ def _to_reply_plan_shape(values: dict[str, Any]) -> ReplyPlanShape:
 
 
 def _to_learning_aim_shape(values: dict[str, Any]) -> LearningAimShape:
-    """Read the stored shape of a Reply Plan's Learning Aim.
+    """Read the stored shape of a Casual Plan's Learning Aim.
 
     Args:
         values: The stored JSON.
@@ -6318,8 +6411,10 @@ def to_model_call(row: Row[Any]) -> ModelCall:
         check_in_shape=(
             _to_check_in_shape(row.check_in_shape) if row.check_in_shape else None
         ),
-        reply_plan_shape=(
-            _to_reply_plan_shape(row.reply_plan_shape) if row.reply_plan_shape else None
+        casual_plan_shape=(
+            _to_casual_plan_shape(row.casual_plan_shape)
+            if row.casual_plan_shape
+            else None
         ),
         curiosity_keeping_shape=(
             CuriosityKeepingShape(**row.curiosity_keeping_shape)
@@ -6371,8 +6466,10 @@ class PostgresModelCallRepository:
                     check_in_shape=(
                         asdict(call.check_in_shape) if call.check_in_shape else None
                     ),
-                    reply_plan_shape=(
-                        asdict(call.reply_plan_shape) if call.reply_plan_shape else None
+                    casual_plan_shape=(
+                        asdict(call.casual_plan_shape)
+                        if call.casual_plan_shape
+                        else None
                     ),
                     curiosity_keeping_shape=(
                         asdict(call.curiosity_keeping_shape)
@@ -6408,18 +6505,18 @@ class PostgresModelCallRepository:
                 .values(understanding_shape=asdict(shape))
             )
 
-    def set_reply_plan_shape(self, trace_id: UUID, shape: ReplyPlanShape) -> None:
-        """Save the Reply Plan's shape on a trace's newest Reply Plan call.
+    def set_casual_plan_shape(self, trace_id: UUID, shape: CasualPlanShape) -> None:
+        """Save the Casual Plan's shape on a trace's newest Casual Planner call.
 
         Args:
             trace_id: The trace's ID.
-            shape: The Reply Plan's shape.
+            shape: The Casual Plan's shape.
         """
-        newest_reply_plan_call = (
+        newest_casual_planner_call = (
             select(model_calls.c.id)
             .where(
                 model_calls.c.trace_id == trace_id,
-                model_calls.c.step == ModelStep.REPLY_PLAN.value,
+                model_calls.c.step == ModelStep.CASUAL_PLANNER.value,
             )
             .order_by(model_calls.c.position.desc())
             .limit(1)
@@ -6428,8 +6525,8 @@ class PostgresModelCallRepository:
         with self._database.begin() as connection:
             connection.execute(
                 update(model_calls)
-                .where(model_calls.c.id == newest_reply_plan_call)
-                .values(reply_plan_shape=asdict(shape))
+                .where(model_calls.c.id == newest_casual_planner_call)
+                .values(casual_plan_shape=asdict(shape))
             )
 
     def set_check_in_shape(self, trace_id: UUID, shape: CheckInShape) -> None:
@@ -6747,6 +6844,10 @@ def _to_formulation(row: Row[Any]) -> Formulation:
         reacted_at=row.reacted_at,
         brush_offs=row.brush_offs,
         brushed_off_at=row.brushed_off_at,
+        plain_name=row.plain_name,
+        revised_at=row.revised_at,
+        set_aside_revised_at=row.set_aside_revised_at,
+        recognition_summed_up_at=row.recognition_summed_up_at,
     )
 
 
@@ -7323,6 +7424,8 @@ class PostgresFormulationRepository:
                         reasoning=formulation.reasoning,
                         missing_evidence=list(formulation.missing_evidence),
                         exploration_questions=list(formulation.exploration_questions),
+                        plain_name=formulation.plain_name,
+                        revised_at=formulation.revised_at,
                         updated_at=formulation.updated_at,
                     )
                 )
@@ -7351,6 +7454,28 @@ class PostgresFormulationRepository:
                     )
                 )
 
+    def reassess_evidence(self, links: Sequence[FormulationEvidence]) -> None:
+        """Store each link's stance and reasoning, replacing one already kept.
+
+        Args:
+            links: The evidence links, each for one Formulation and one
+                Observation; one already kept for that pair is rewritten.
+        """
+        if not links:
+            return
+        values = [{**asdict(link), "stance": link.stance.value} for link in links]
+        statement = insert(formulation_evidence).values(values)
+        with self._database.begin() as connection:
+            connection.execute(
+                statement.on_conflict_do_update(
+                    constraint="uq_formulation_evidence_formulation_observation",
+                    set_={
+                        "stance": statement.excluded.stance,
+                        "reasoning": statement.excluded.reasoning,
+                    },
+                )
+            )
+
     def update_statuses(self, changed: Sequence[Formulation]) -> None:
         """Store some Formulations' status, sharing and the User's reactions.
 
@@ -7370,6 +7495,9 @@ class PostgresFormulationRepository:
                         reacted_at=formulation.reacted_at,
                         brush_offs=formulation.brush_offs,
                         brushed_off_at=formulation.brushed_off_at,
+                        revised_at=formulation.revised_at,
+                        set_aside_revised_at=formulation.set_aside_revised_at,
+                        recognition_summed_up_at=(formulation.recognition_summed_up_at),
                         updated_at=formulation.updated_at,
                     )
                 )
@@ -7530,7 +7658,13 @@ def _build_repositories(
         needs=PostgresNeedRepository(database),
         moves=PostgresMoveRepository(database),
         understandings=PostgresUnderstandingRepository(database),
-        reply_plans=PostgresReplyPlanRepository(database),
+        casual_plans=PostgresCasualPlanRepository(database),
+        directions=PostgresDirectionRepository(database),
+        direct_asks=PostgresDirectAskRepository(database),
+        journey_nudges=PostgresJourneyNudgeRepository(database),
+        gap_notes=PostgresGapNoteRepository(database),
+        recognition_points=PostgresRecognitionPointRepository(database),
+        stage_plans=PostgresStagePlanRepository(database),
         user_memory=PostgresUserMemoryRepository(database),
         life_threads=PostgresLifeThreadRepository(database),
         life_map=PostgresLifeMapRepository(database),

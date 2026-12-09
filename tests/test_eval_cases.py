@@ -130,6 +130,80 @@ VALID_CONTENT: dict[EvalName, dict[str, Any]] = {
             {"who": "person", "text": "I keep the peace by giving myself away."},
         ],
     },
+    EvalName.CONVERSATION_DIRECTOR: {
+        "mood": "thoughtful",
+        "intensity": "medium",
+        "means": "They said yes to extra work again and wonder why.",
+        "wants": "",
+        "current": "casual",
+        "current_journey": None,
+        "turns_held": 2,
+        "current_reason": "Chatting about their week.",
+        "journeys": [
+            {
+                "name": "Saying yes before checking",
+                "stage": "reflect",
+                "step": "origins",
+                "status": "active",
+                "ready": False,
+                "invited": False,
+            }
+        ],
+        "messages": [
+            {"who": "zeph", "text": "How was the week?"},
+            {"who": "person", "text": "I said yes again. why do I keep doing that?"},
+        ],
+        "expect": "reflect",
+        "expect_journey": 1,
+    },
+    EvalName.UNDERSTAND_STAGE_PLANNER: {
+        "hypothesis": "They may say yes because a no feels unsafe.",
+        "plain_name": "saying yes to everyone",
+        "step": "share",
+        "missing_evidence": ["What they fear would happen if they said no"],
+        "supporting": 3,
+        "messages": [
+            {"who": "zeph", "text": "Want to hear my theory?"},
+            {"who": "person", "text": "ok go on, tell me"},
+        ],
+        "expect_check": True,
+        "aim_has_one_of": [],
+        "aim_lacks": [],
+    },
+    EvalName.STEP_CHECK: {
+        "hypothesis": "They may say yes because a no feels unsafe.",
+        "step": "validate",
+        "messages": [
+            {"who": "zeph", "text": "Does that fit?"},
+            {"who": "person", "text": "like last week with my manager"},
+            {"who": "zeph", "text": "What went through your head?"},
+        ],
+        "expect": "recognised",
+    },
+    EvalName.REFLECT_STAGE_PLANNER: {
+        "hypothesis": "They may say yes because a no feels unsafe.",
+        "plain_name": "saying yes to everyone",
+        "step": "meaning",
+        "messages": [
+            {"who": "zeph", "text": "Where do you notice it most?"},
+            {"who": "person", "text": "at work, and with my mum"},
+        ],
+        "expect_check": True,
+        "aim_has_one_of": [],
+        "aim_lacks": [],
+    },
+    EvalName.ACT_STAGE_PLANNER: {
+        "hypothesis": "They may say yes because a no feels unsafe.",
+        "plain_name": "saying yes to everyone",
+        "step": "choose_a_change",
+        "messages": [
+            {"who": "zeph", "text": "What would you like to be different?"},
+            {"who": "person", "text": "saying no to friday work"},
+        ],
+        "expect_check": True,
+        "aim_has_one_of": [],
+        "aim_lacks": [],
+    },
 }
 
 
@@ -154,6 +228,11 @@ EDITS: dict[EvalName, dict[str, Any]] = {
     },
     EvalName.FORMULATION: {"expected_knowledge": ""},
     EvalName.JOURNEY_JUDGING: {"expect": "not_reached", "reflection_has": ""},
+    EvalName.CONVERSATION_DIRECTOR: {"expect": "casual", "expect_journey": None},
+    EvalName.UNDERSTAND_STAGE_PLANNER: {"expect_check": False},
+    EvalName.STEP_CHECK: {"expect": "not_reached"},
+    EvalName.REFLECT_STAGE_PLANNER: {"expect_check": False},
+    EvalName.ACT_STAGE_PLANNER: {"expect_check": False},
 }
 
 
@@ -477,6 +556,75 @@ def test_an_invalid_save_is_refused_with_a_message_per_field(
             "review",
             "Say how the Review should be judged: part_of_life, "
             "needs_adjusting, not_working or unsure.",
+        ),
+        (
+            EvalName.CONVERSATION_DIRECTOR,
+            {"expect": "understand", "expect_journey": 1},
+            "expect_journey",
+            "Journey 1 is Reflect, not Understand.",
+        ),
+        (
+            EvalName.CONVERSATION_DIRECTOR,
+            {"expect": "reflect", "expect_journey": None},
+            "expect_journey",
+            "Give the number of a listed Journey.",
+        ),
+        (
+            EvalName.CONVERSATION_DIRECTOR,
+            {"current": "casual", "current_journey": 1},
+            "current_journey",
+            "Leave empty for Casual.",
+        ),
+        (
+            EvalName.CONVERSATION_DIRECTOR,
+            {
+                "journeys": [
+                    {
+                        "name": "Saying yes before checking",
+                        "stage": "reflect",
+                        "step": "explore",
+                        "status": "active",
+                    }
+                ]
+            },
+            "journeys.0.step",
+            "Pick a step of the Reflect stage.",
+        ),
+        (
+            EvalName.CONVERSATION_DIRECTOR,
+            {"messages": [{"who": "zeph", "text": "How was the week?"}]},
+            "messages",
+            "End with the User's latest message.",
+        ),
+        (
+            EvalName.UNDERSTAND_STAGE_PLANNER,
+            {"messages": [{"who": "zeph", "text": "Want to hear my theory?"}]},
+            "messages",
+            "End with the User's latest message.",
+        ),
+        (
+            EvalName.REFLECT_STAGE_PLANNER,
+            {"messages": [{"who": "zeph", "text": "Where do you notice it?"}]},
+            "messages",
+            "End with the User's latest message.",
+        ),
+        (
+            EvalName.STEP_CHECK,
+            {"step": "origins", "expect": "recognised"},
+            "expect",
+            "Origins is judged not_reached, reached, skipped.",
+        ),
+        (
+            EvalName.STEP_CHECK,
+            {"step": "share", "expect": "recognised"},
+            "expect",
+            "Share is judged not_reached, reached.",
+        ),
+        (
+            EvalName.STEP_CHECK,
+            {"messages": [{"who": "zeph", "text": "Does that fit?"}]},
+            "messages",
+            "Give at least one message from the User.",
         ),
     ],
 )

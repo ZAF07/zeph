@@ -49,7 +49,7 @@ def parse_day_argument(value: Any) -> date | None:
 
 
 class PastDayTool:
-    """Lets the Reply Plan read a past day's messages, within Message Retention."""
+    """Lets the Casual Planner read a past day's messages, within Message Retention."""
 
     def __init__(self, repositories: Repositories) -> None:
         """Set up the tool.
@@ -62,7 +62,7 @@ class PastDayTool:
     def tool_for(
         self, snapshot: UserSnapshot, on_read: Callable[[str], None]
     ) -> ChatTool:
-        """Make the past-day tool for one Reply Plan.
+        """Make the past-day tool for one Casual Plan.
 
         Args:
             snapshot: The User being answered; only their messages are read.
@@ -99,7 +99,7 @@ class PastDayTool:
         )
 
     def read_day(self, snapshot: UserSnapshot, day: date) -> str:
-        """Write the User's messages from one day, as the Reply Plan reads them.
+        """Write the User's messages from one day, as the Casual Planner reads them.
 
         A day wholly older than `message_retention_days` has no messages,
         even before the clean-up has deleted them. On the day retention

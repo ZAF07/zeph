@@ -91,11 +91,13 @@ def proposed(
     knowledge: int | None = 1,
     evidence: dict[int, str] | None = None,
     hypothesis: str = PLEASING_HYPOTHESIS,
+    plain_name: str | None = None,
 ) -> dict[str, Any]:
     """Build a Formulation as the model writes it."""
     return {
         "knowledge": knowledge,
         "hypothesis": hypothesis,
+        **({"plain_name": plain_name} if plain_name is not None else {}),
         "reasoning": "Both times someone asked for more and they kept quiet.",
         "evidence": [
             {"observation": number, "stance": stance, "reasoning": "Their words."}
@@ -250,6 +252,84 @@ def test_a_conversation_end_writes_a_hypothesised_formulation_grounded_in_knowle
         (PLEASING_HYPOTHESIS, "I stayed late and said nothing", "supports"),
         (PLEASING_HYPOTHESIS, "I said yes like always", "unclear"),
     ]
+
+
+def stored_understand_journeys(engine: Engine) -> list[dict[str, Any]]:
+    """Every Understand Journey with its Formulation's plain name and steps."""
+    with engine.connect() as connection:
+        rows = connection.execute(
+            text(
+                "SELECT j.id, j.status, f.plain_name, f.hypothesis, "
+                "array_agg(s.step || ':' || s.status ORDER BY s.position) AS steps "
+                "FROM journeys j JOIN formulations f ON f.id = j.formulation_id "
+                "JOIN journey_steps s ON s.journey_id = j.id "
+                "WHERE j.stage = 'understand' "
+                "GROUP BY j.id, f.plain_name, f.hypothesis, f.created_at "
+                "ORDER BY f.created_at"
+            )
+        ).mappings()
+        return [dict(row) for row in rows]
+
+
+def test_a_new_formulation_has_an_understand_journey_at_explore_with_a_plain_name(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    embedder: FakeEmbedder,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    publish_pleasing_and_avoidance(engine, embedder)
+
+    have_two_conversations(
+        client,
+        chat_model,
+        clock,
+        scheduler,
+        seeded_settings,
+        formulation_answer(proposed(plain_name="Going along to keep the peace")),
+    )
+
+    [journey] = stored_understand_journeys(engine)
+    assert journey["plain_name"] == "Going along to keep the peace"
+    assert journey["status"] == "active"
+    assert journey["steps"] == [
+        "explore:pending",
+        "share:pending",
+        "validate:pending",
+        "recognise:pending",
+    ]
+
+
+def test_a_formulation_with_no_plain_name_gets_one_from_its_hypothesis(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    embedder: FakeEmbedder,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    publish_pleasing_and_avoidance(engine, embedder)
+
+    have_two_conversations(
+        client,
+        chat_model,
+        clock,
+        scheduler,
+        seeded_settings,
+        formulation_answer(proposed()),
+    )
+
+    [journey] = stored_understand_journeys(engine)
+    assert journey["plain_name"] == "go along with what others ask"
 
 
 def test_the_formulation_call_is_shown_the_pattern_its_evidence_and_knowledge(

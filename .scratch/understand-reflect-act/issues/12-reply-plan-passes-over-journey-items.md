@@ -43,3 +43,5 @@ Settings at the time: `curiosities_per_conversation` 1, `curiosity_replies_betwe
 - Prompts: build any prompt change on prod's text plus unrun migrations (see the issues README, "Build prompts on prod's text").
 
 ## Comments
+
+- 8 Dec 2026: Likely superseded by the Conversation Director release (`.scratch/conversation-director/`, ADR-0044/0045): Journey items move out of the single Reply Plan into their own Stage Planners, picked by the Director, so a Life Map Curiosity no longer competes with them. Don't fix it on the old Reply Plan. After that release, re-test; close as wontfix if it no longer happens, otherwise re-file against the Director or Stage Planners.

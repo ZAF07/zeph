@@ -13,7 +13,7 @@ from tests.test_understanding_migrations import downgrade_to
 SEED_PROMPTS_BEFORE_0122 = Path(__file__).parent / "seed_prompts_before_0122"
 
 
-def test_the_migration_reloads_the_reply_plan_prompt_where_unedited(
+def test_the_migration_reloads_the_casual_planner_prompt_where_unedited(
     engine: Engine, database_url: str, seeded_settings: dict[str, Any]
 ) -> None:
     downgrade_to(database_url, "0121")
@@ -31,22 +31,25 @@ def test_the_migration_reloads_the_reply_plan_prompt_where_unedited(
     seed_platform_settings(engine, SEED_FILE)
 
     assert (
-        stored_setting(engine, "reply_plan_prompt")
-        == seeded_settings["reply_plan_prompt"]
+        stored_setting(engine, "casual_planner_prompt")
+        == seeded_settings["casual_planner_prompt"]
     )
 
 
-def test_the_migration_keeps_a_reply_plan_prompt_an_admin_edited(
+def test_the_migration_keeps_a_casual_planner_prompt_an_admin_edited(
     engine: Engine, database_url: str
 ) -> None:
     downgrade_to(database_url, "0121")
     try:
-        store_prompts(engine, {"reply_plan_prompt": "Our own Reply Plan prompt."})
+        store_prompts(engine, {"reply_plan_prompt": "Our own Casual Planner prompt."})
     finally:
         migrate(database_url)
     seed_platform_settings(engine, SEED_FILE)
 
-    assert stored_setting(engine, "reply_plan_prompt") == "Our own Reply Plan prompt."
+    assert (
+        stored_setting(engine, "casual_planner_prompt")
+        == "Our own Casual Planner prompt."
+    )
 
 
 @pytest.mark.parametrize(
@@ -89,7 +92,7 @@ def test_the_migration_keeps_a_reply_plan_prompt_an_admin_edited(
         "`learning_aim` is an object",
     ],
 )
-def test_the_seeded_reply_plan_prompt_holds_the_learning_aim_rules(
+def test_the_seeded_casual_planner_prompt_holds_the_learning_aim_rules(
     seeded_settings: dict[str, Any], rule: str
 ) -> None:
-    assert rule in seeded_settings["reply_plan_prompt"]
+    assert rule in seeded_settings["casual_planner_prompt"]

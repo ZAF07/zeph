@@ -8,17 +8,17 @@ from companion.core.models import LearningAim
 
 UNDERSTANDING_STEP = "Understanding"
 RECALL_STEP = "Recall"
-REPLY_PLAN_STEP = "Reply Plan"
+CASUAL_PLANNER_STEP = "Casual Planner"
 NO_AIM_HELD = "held no aim"
 
 
 @dataclass(frozen=True)
 class ObservedUnderstanding:
-    """What one Message's Understanding and Reply Plan did, as the eval saw it.
+    """What one Message's Understanding and Casual Plan did, as the eval saw it.
 
     Attributes:
-        need: The Need the Reply Plan picked.
-        reply_plan_input: What the Reply Plan model was given, from the
+        need: The Need the Casual Planner picked.
+        casual_planner_input: What the Casual Planner model was given, from the
             Model Call Log; the Life Threads the Companion was reminded of
             are in it.
         raised_threads: The titles of the Life Threads it brought up.
@@ -28,7 +28,7 @@ class ObservedUnderstanding:
             empty when none.
         knowledge_in_reply: The knowledge entries that reached the reply's
             instructions.
-        woven_in: Whether the Reply Plan chose to weave the due Check-in
+        woven_in: Whether the Casual Planner chose to weave the due Check-in
             into the reply.
         lead_move: The Move the reply led with; None for none.
         support_move: The Move that supported it; None for none.
@@ -40,15 +40,13 @@ class ObservedUnderstanding:
             in their own words.
         wants_said: Whether the Understanding kept wants the User said in
             their own words.
-        read_formed: Whether the Reply Plan formed a Read.
-        read_said: Whether the Reply Plan had the reply say its Read.
-        learning_aim: The Learning Aim the Reply Plan held; None for none.
-        formulation_said: Whether the said Read drew on a Formulation the
-            User was told about.
+        read_formed: Whether the Casual Plan formed a Read.
+        read_said: Whether the Casual Planner had the reply say its Read.
+        learning_aim: The Learning Aim the Casual Plan held; None for none.
     """
 
     need: str
-    reply_plan_input: str
+    casual_planner_input: str
     raised_threads: list[str]
     raised_curiosities: int
     asked_why: bool
@@ -66,7 +64,6 @@ class ObservedUnderstanding:
     read_formed: bool = False
     read_said: bool = False
     learning_aim: LearningAim | None = None
-    formulation_said: bool = False
 
 
 @dataclass(frozen=True)
@@ -290,7 +287,7 @@ def check_knowledge(
 
     Args:
         expected: Whether Knowledge must be chosen and reach the reply.
-        chosen: The names of the knowledge entries the Reply Plan chose.
+        chosen: The names of the knowledge entries the Casual Planner chose.
         in_reply: The knowledge entries that reached the reply.
 
     Returns:
@@ -319,7 +316,7 @@ def check_woven_in(expected: bool, woven_in: bool) -> CheckResult:
 
     Args:
         expected: Whether it must be woven in.
-        woven_in: Whether the Reply Plan chose to weave it in.
+        woven_in: Whether the Casual Planner chose to weave it in.
 
     Returns:
         The check's outcome.
@@ -363,7 +360,7 @@ def check_same(name: str, wanted: str, found: str) -> CheckResult:
 def check_learning_aim(
     expect: UnderstandingExpectations, aim: LearningAim | None
 ) -> list[CheckResult]:
-    """Check the Learning Aim the Reply Plan held.
+    """Check the Learning Aim the Casual Plan held.
 
     Args:
         expect: What it should have held; empty fields aren't checked.
@@ -421,11 +418,11 @@ def mark_with_step(step: str, results: list[CheckResult]) -> list[CheckResult]:
     """Mark checks with the step that owns them.
 
     Args:
-        step: The step, e.g. "Reply Plan".
+        step: The step, e.g. "Casual Planner".
         results: Its checks.
 
     Returns:
-        The checks, each named e.g. "Reply Plan · need".
+        The checks, each named e.g. "Casual Planner · need".
     """
     return [replace(result, name=f"{step} · {result.name}") for result in results]
 
@@ -492,13 +489,13 @@ def check_recall(
 ) -> list[CheckResult]:
     """Check Recall reminded the Companion of each Life Thread expected.
 
-    A Life Thread counts as found when its title is in what the Reply Plan
+    A Life Thread counts as found when its title is in what the Casual Plan
     model was given; the cases file keeps titles out of the rest of the
     memory, so only being reminded puts it there.
 
     Args:
         expect: The Threads to be found.
-        observed: What the Reply Plan was given.
+        observed: What the Casual Planner was given.
 
     Returns:
         One outcome per Thread.
@@ -506,16 +503,16 @@ def check_recall(
     return check_each_thread(
         "found",
         expect.found,
-        lambda title: title in observed.reply_plan_input,
+        lambda title: title in observed.casual_planner_input,
         "was reminded of {title}",
         "wasn't reminded of {title}",
     )
 
 
-def check_reply_plan(
+def check_casual_plan(
     expect: UnderstandingExpectations, observed: ObservedUnderstanding
 ) -> list[CheckResult]:
-    """Check what the Reply Plan decided.
+    """Check what the Casual Planner decided.
 
     Args:
         expect: What it should have decided; empty fields aren't checked.
@@ -594,16 +591,6 @@ def check_reply_plan(
         checks.append(
             check_curiosity(expect.curiosity_raised, observed.raised_curiosities)
         )
-    if expect.formulation_said is not None:
-        checks.append(
-            check_yes_no(
-                "formulation said",
-                expect.formulation_said,
-                observed.formulation_said,
-                "said a Formulation they were told about",
-                "said no Formulation",
-            )
-        )
     if expect.asked_why is not None:
         checks.append(check_asked_why(expect.asked_why, observed.asked_why))
     if expect.knowledge is not None:
@@ -626,7 +613,7 @@ def check_steps(
     """Check one Message on each step that owns an expectation.
 
     The Understanding owns what it reads, Recall owns the Life Threads found
-    and the Reply Plan owns what the reply does, so a failed check says
+    and the Casual Plan owns what the reply does, so a failed check says
     which step went wrong.
 
     Args:
@@ -634,11 +621,11 @@ def check_steps(
         observed: What its steps did.
 
     Returns:
-        The Understanding's checks, then Recall's, then the Reply Plan's,
-        each named after its step, e.g. "Reply Plan · need".
+        The Understanding's checks, then Recall's, then the Casual Plan's,
+        each named after its step, e.g. "Casual Planner · need".
     """
     return [
         *mark_with_step(UNDERSTANDING_STEP, check_understanding_step(expect, observed)),
         *mark_with_step(RECALL_STEP, check_recall(expect, observed)),
-        *mark_with_step(REPLY_PLAN_STEP, check_reply_plan(expect, observed)),
+        *mark_with_step(CASUAL_PLANNER_STEP, check_casual_plan(expect, observed)),
     ]

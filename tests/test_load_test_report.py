@@ -67,7 +67,7 @@ def test_failed_replies_and_database_errors_are_spotted() -> None:
 def test_tick_times_and_model_calls_are_read() -> None:
     assert tick_seconds("Load test: tick took 61.5s") == pytest.approx(61.5)
     assert tick_seconds("Load test: tick started") is None
-    assert model_call_shape("Load test: answered a reply plan call") == "reply plan"
+    assert model_call_shape("Load test: answered a casual plan call") == "casual plan"
     assert model_call_shape("Load test: tick started") is None
 
 

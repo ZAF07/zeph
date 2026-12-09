@@ -136,12 +136,38 @@ const settings: AdminSettings = {
   journey_pause_after_no_days: seeded(30),
   journey_follow_up_check_in_window_hours: seeded(24),
   journey_origins_closeness_percent: seeded(60),
-  invitation_lines_start_reflect: seeded([
-    "Want to look at what this means for you? Now, or another day?",
-    "Fancy exploring where it shows up for you?",
+  journey_evidence_context_messages: seeded(
+    6,
+    "How many messages, both sides, are kept with each quote a Journey keeps as evidence.",
+  ),
+  gap_match_closeness_percent: seeded(
+    60,
+    "How close in meaning the User’s latest texts must be to a Journey gap for the Gap Match model to be asked.",
+  ),
+  journey_drift_limit: seeded(
+    2,
+    "How many times in a Conversation Zeph pulls a User back to a Journey when they drift off it.",
+  ),
+  journey_nudge_wait_days: seeded(
+    3,
+    "A Journey paused by two brush-offs can be nudged in casual chat only once it has rested this many days.",
+  ),
+  understand_stage_moves: seeded(
+    ["Get curious", "Mirror", "Reframe"],
+    "The Moves the Understand Stage Planner may make, one Move name per line.",
+  ),
+  reflect_stage_moves: seeded(
+    ["Get curious", "Mirror", "Reframe"],
+    "The Moves the Reflect Stage Planner may make, one Move name per line.",
+  ),
+  act_stage_moves: seeded(
+    ["Get curious", "Mirror", "Suggest", "Plan steps"],
+    "The Moves the Act Stage Planner may make, one Move name per line.",
+  ),
+  invitation_lines_follow_up_time: seeded([
+    "When would suit you?",
+    "Which day works for you?",
   ]),
-  invitation_lines_follow_up_time: seeded(["When would suit you?"]),
-  invitation_lines_start_act: seeded(["Want to try something about this?"]),
   invitation_lines_act_no_formulation: seeded([
     "I could suggest some practices now.",
   ]),
@@ -434,15 +460,15 @@ describe("PlatformSettingsForm", () => {
     const followUpWindow = screen.getByLabelText(
       "Hours a Check-in waits after a Follow-up",
     );
-    const startReflect = screen.getByLabelText(
-      /Invitation lines: start Reflect/,
+    const followUpTime = screen.getByLabelText(
+      /Invitation lines: pick a Follow-up time/,
     );
     for (const field of [
       active,
       perWeek,
       pause,
       followUpWindow,
-      startReflect,
+      followUpTime,
     ]) {
       expect(journeys).toContainElement(field);
     }
@@ -450,25 +476,163 @@ describe("PlatformSettingsForm", () => {
     expect(perWeek).toHaveValue(3);
     expect(pause).toHaveValue(30);
     expect(followUpWindow).toHaveValue(24);
-    expect(startReflect).toHaveValue(
-      "Want to look at what this means for you? Now, or another day?\nFancy exploring where it shows up for you?",
+    expect(followUpTime).toHaveValue(
+      "When would suit you?\nWhich day works for you?",
     );
-    expect(
-      screen.getByLabelText(/Invitation lines: pick a Follow-up time/),
-    ).toHaveValue("When would suit you?");
 
     await user.clear(perWeek);
     await user.type(perWeek, "5");
-    await user.type(startReflect, "{Enter}Shall we look at it together?");
+    await user.type(followUpTime, "{Enter}Shall we pick a time?");
     await user.click(screen.getByRole("button", { name: "Save settings" }));
 
     expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
       journey_asks_per_week: 5,
-      invitation_lines_start_reflect: [
-        "Want to look at what this means for you? Now, or another day?",
-        "Fancy exploring where it shows up for you?",
-        "Shall we look at it together?",
+      invitation_lines_follow_up_time: [
+        "When would suit you?",
+        "Which day works for you?",
+        "Shall we pick a time?",
       ],
+    });
+  });
+
+  it("shows and saves the Moves for the Understand stage, one per line", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<PlatformSettingsForm />);
+    await expandAllGroups(user);
+    const moves = await screen.findByLabelText(
+      /Moves for the Understand stage/,
+    );
+    expect(moves).toHaveValue("Get curious\nMirror\nReframe");
+
+    await user.type(moves, "{Enter}Ground");
+    await user.click(screen.getByRole("button", { name: "Save settings" }));
+
+    expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
+      understand_stage_moves: ["Get curious", "Mirror", "Reframe", "Ground"],
+    });
+  });
+
+  it("shows and saves the Moves for the Reflect stage, one per line", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<PlatformSettingsForm />);
+    await expandAllGroups(user);
+    const moves = await screen.findByLabelText(/Moves for the Reflect stage/);
+    expect(moves).toHaveValue("Get curious\nMirror\nReframe");
+
+    await user.type(moves, "{Enter}Ground");
+    await user.click(screen.getByRole("button", { name: "Save settings" }));
+
+    expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
+      reflect_stage_moves: ["Get curious", "Mirror", "Reframe", "Ground"],
+    });
+  });
+
+  it("shows and saves the Moves for the Act stage, one per line", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<PlatformSettingsForm />);
+    await expandAllGroups(user);
+    const moves = await screen.findByLabelText(/Moves for the Act stage/);
+    expect(moves).toHaveValue("Get curious\nMirror\nSuggest\nPlan steps");
+
+    await user.type(moves, "{Enter}Ground");
+    await user.click(screen.getByRole("button", { name: "Save settings" }));
+
+    expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
+      act_stage_moves: [
+        "Get curious",
+        "Mirror",
+        "Suggest",
+        "Plan steps",
+        "Ground",
+      ],
+    });
+  });
+
+  it("shows and saves the messages kept around Journey evidence, with its hint", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<PlatformSettingsForm />);
+    await expandAllGroups(user);
+    const kept = await screen.findByLabelText(
+      "Messages kept around Journey evidence",
+    );
+    expect(kept).toHaveValue(6);
+    expect(
+      screen.getByText(
+        "How many messages, both sides, are kept with each quote a Journey keeps as evidence.",
+      ),
+    ).toBeInTheDocument();
+
+    await user.clear(kept);
+    await user.type(kept, "8");
+    await user.click(screen.getByRole("button", { name: "Save settings" }));
+
+    expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
+      journey_evidence_context_messages: 8,
+    });
+  });
+
+  it("shows and saves the Gap Match closeness bar, with its hint", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<PlatformSettingsForm />);
+    await expandAllGroups(user);
+    const bar = await screen.findByLabelText("Gap Match closeness bar");
+    expect(bar).toHaveValue(60);
+    expect(
+      screen.getByText(
+        "How close in meaning the User’s latest texts must be to a Journey gap for the Gap Match model to be asked.",
+      ),
+    ).toBeInTheDocument();
+
+    await user.clear(bar);
+    await user.type(bar, "70");
+    await user.click(screen.getByRole("button", { name: "Save settings" }));
+
+    expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
+      gap_match_closeness_percent: 70,
+    });
+  });
+
+  it("shows and saves the drift pull-backs, with its hint", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<PlatformSettingsForm />);
+    await expandAllGroups(user);
+    const limit = await screen.findByLabelText("Drift pull-backs");
+    expect(limit).toHaveValue(2);
+    expect(
+      screen.getByText(
+        "How many times in a Conversation Zeph pulls a User back to a Journey when they drift off it.",
+      ),
+    ).toBeInTheDocument();
+
+    await user.clear(limit);
+    await user.type(limit, "3");
+    await user.click(screen.getByRole("button", { name: "Save settings" }));
+
+    expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
+      journey_drift_limit: 3,
+    });
+  });
+
+  it("shows and saves the nudge wait, with its hint", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<PlatformSettingsForm />);
+    await expandAllGroups(user);
+    const wait = await screen.findByLabelText(
+      "Days before a nudge on a paused Journey",
+    );
+    expect(wait).toHaveValue(3);
+    expect(
+      screen.getByText(
+        "A Journey paused by two brush-offs can be nudged in casual chat only once it has rested this many days.",
+      ),
+    ).toBeInTheDocument();
+
+    await user.clear(wait);
+    await user.type(wait, "5");
+    await user.click(screen.getByRole("button", { name: "Save settings" }));
+
+    expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
+      journey_nudge_wait_days: 5,
     });
   });
 
@@ -477,7 +641,9 @@ describe("PlatformSettingsForm", () => {
     renderWithQueries(<PlatformSettingsForm />);
     await expandAllGroups(user);
 
-    await user.clear(screen.getByLabelText(/Invitation lines: start Act/));
+    await user.clear(
+      screen.getByLabelText(/Invitation lines: pick a Follow-up time/),
+    );
 
     expect(
       screen.getByRole("button", { name: "Save settings" }),

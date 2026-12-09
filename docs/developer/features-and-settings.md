@@ -48,7 +48,7 @@ A User can't change their own switch while the Admin side is off. The change rai
 
 - In a reply, Check-in tick or Conversation end, ask the snapshot: `snapshot.works(Feature.PATTERN_SHARING)`. `UserSnapshot` is in `src/companion/core/models.py`. `UserSnapshotLoader` in `src/companion/core/user_snapshot.py` reads it once, so a switch changed mid-reply applies from the next one.
 - Elsewhere, use `FeatureService`: `works_for(user_id, feature)`, `available_for(...)` (Admin side only) or `require_available(...)`.
-- A Move can name a `needed_feature`. The Reply Plan leaves it out when that Feature doesn't work.
+- A Move can name a `needed_feature`. The Casual Plan leaves it out when that Feature doesn't work.
 
 ### Why it is off
 
@@ -76,9 +76,9 @@ An `EditableSetting` has a `key`, a `label`, a `kind`, a `hint`, and the rule it
 | Kind (`SettingKind`) | Holds | Example |
 |---|---|---|
 | `WHOLE_NUMBER` | A number in a range | `pattern_half_life_days` (1 to 3650) |
-| `TEXT` | A prompt or wording; may have to keep placeholders such as `{features}` | `reply_plan_prompt`, `crisis_reply` |
-| `MODEL` | One of `available_models` | `reply_plan_model` |
-| `ON_OFF` | Thinking, or another switch | `reply_plan_thinking` |
+| `TEXT` | A prompt or wording; may have to keep placeholders such as `{features}` | `casual_planner_prompt`, `crisis_reply` |
+| `MODEL` | One of `available_models` | `casual_planner_model` |
+| `ON_OFF` | Thinking, or another switch | `casual_planner_thinking` |
 | `TEXT_LIST` | A list of words | `pattern_ruled_out_topics` |
 | `HOURS_BY_FREQUENCY` | Hours for each Check-in frequency | `check_in_hours_between` |
 

@@ -6,6 +6,7 @@ from sqlalchemy import Engine, text
 
 from companion.adapters.postgres.database import migrate
 from companion.adapters.postgres.repositories import build_postgres_repositories
+from companion.core.casual_planner import read_curiosities_to_raise
 from companion.core.curiosities import (
     DueCuriosities,
     NumberedCuriosity,
@@ -22,7 +23,6 @@ from companion.core.models import (
     HowSure,
     User,
 )
-from companion.core.reply_plan import read_curiosities_to_raise
 from tests.test_curiosities_ask_by_migration import add_curiosity
 from tests.test_curiosities_ask_by_migration import add_user as add_user_in_sql
 from tests.test_reply_tools import NOW, add_user, snapshot_for
@@ -174,7 +174,7 @@ def test_each_due_curiosity_line_says_its_last_day_and_tries() -> None:
     assert "Agenda" not in "\n".join(lines)
 
 
-def test_a_fill_a_gap_line_tells_the_reply_plan_to_wait_for_their_opening() -> None:
+def test_a_fill_a_gap_line_tells_the_casual_planner_to_wait_for_their_opening() -> None:
     [line] = describe_due_curiosities(
         offered(waiting("Gap?", 1, CuriosityAim.FILL_A_GAP)), "UTC", TODAY
     ).split("\n")

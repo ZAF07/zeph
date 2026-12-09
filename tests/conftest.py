@@ -295,7 +295,8 @@ def chat_model(seeded_settings: dict[str, Any]) -> ScriptedChatModel:
         safeguard_prompt=seeded_settings["safeguard_prompt"],
         memory_processing_prompt=seeded_settings["memory_processing_prompt"],
         understanding_prompt=seeded_settings["understanding_prompt"],
-        reply_plan_prompt=seeded_settings["reply_plan_prompt"],
+        casual_planner_prompt=seeded_settings["casual_planner_prompt"],
+        conversation_director_prompt=seeded_settings["conversation_director_prompt"],
         sticker_keeping_prompt=seeded_settings["personal_sticker_keeping_prompt"],
         thread_keeping_prompt=seeded_settings["life_thread_keeping_prompt"],
         portrait_prompt=seeded_settings["portrait_prompt"],
@@ -307,7 +308,14 @@ def chat_model(seeded_settings: dict[str, Any]) -> ScriptedChatModel:
         formulation_at_once_prompt=seeded_settings["formulation_at_once_prompt"],
         life_map_prompt=seeded_settings["life_map_prompt"],
         journey_judging_prompt=seeded_settings["journey_judging_prompt"],
+        gap_match_prompt=seeded_settings["gap_match_prompt"],
         journey_follow_up_prompt=seeded_settings["journey_follow_up_prompt"],
+        understand_stage_planner_prompt=seeded_settings[
+            "understand_stage_planner_prompt"
+        ],
+        reflect_stage_planner_prompt=seeded_settings["reflect_stage_planner_prompt"],
+        act_stage_planner_prompt=seeded_settings["act_stage_planner_prompt"],
+        step_check_prompt=seeded_settings["step_check_prompt"],
     )
 
 

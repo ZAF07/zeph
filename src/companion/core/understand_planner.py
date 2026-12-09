@@ -1,0 +1,783 @@
+"""The Understand Stage Planner: plans a reply on one Understand Journey (ADR-0044).
+
+When the Conversation Director picks an Understand Journey, this planner
+plans the reply instead of the Casual Planner. It is shown the shared base
+(User Portrait, Life Threads and life areas, the Journey list), the
+Journey's step with its goal, Exit criteria and evidence, the Formulation
+with what is still missing, construct and mechanism Knowledge only, the
+stage's Admin-set Moves and its own earlier forms for that Journey. It never
+sees Curiosities or Learning Aims. Its form becomes a Reply Brief, and it
+may flag the step to be judged by the Step Check once the reply is sent.
+"""
+
+import logging
+from collections.abc import Mapping, Sequence
+from dataclasses import replace
+from datetime import datetime
+from uuid import UUID, uuid4
+
+from companion.core.casual_planner import format_knowledge_entry_for_choosing
+from companion.core.direction_rules import (
+    DriftAction,
+    describe_drift_for_planner,
+)
+from companion.core.formulation_rules import (
+    count_evidence_by_formulation,
+    counts_for,
+    ready_to_share,
+)
+from companion.core.formulation_rules import (
+    limits_from as formulation_limits_from,
+)
+from companion.core.journey_evidence import WITH_CONTEXT
+from companion.core.journey_rules import (
+    EXIT_CRITERIA_SETTINGS,
+    STEP_GOALS,
+    STEP_NAMES,
+    next_step,
+    start_step,
+)
+from companion.core.journeys import formulations_by_id, journey_names
+from companion.core.life_map import list_life_areas
+from companion.core.life_threads import RemindedThread, describe_reminded_threads
+from companion.core.memory_retrieval import SavedMemory, format_local_time
+from companion.core.models import (
+    Curiosity,
+    CuriosityState,
+    Direction,
+    Formulation,
+    Journey,
+    JourneyAsk,
+    JourneyAskRaiser,
+    JourneyStage,
+    JourneyStatus,
+    JourneyStepName,
+    JourneyStepStatus,
+    KnowledgeEntry,
+    KnowledgeType,
+    ModelStep,
+    Move,
+    StagePlan,
+    StagePlanForm,
+    Tier,
+    Understanding,
+    UserSnapshot,
+)
+from companion.core.platform_settings import (
+    UNDERSTAND_STAGE_MOVES,
+    UNDERSTAND_STAGE_PLANNER_MODEL,
+    UNDERSTAND_STAGE_PLANNER_PROMPT,
+    UNDERSTAND_STAGE_PLANNER_THINKING,
+)
+from companion.core.ports import Clock, Repositories
+from companion.core.recent_messages import RecentMessages, describe_recent_messages
+from companion.core.recognition_rules import (
+    describe_points,
+    points_counted,
+    summary_aim,
+    summary_due_journey,
+)
+from companion.core.reply_brief import ReplyBrief
+from companion.core.stage_planner import (
+    EARLIER_PLANS_SHOWN,
+    FALLBACK_AIM,
+    PlannedStage,
+    StagePlannerSettings,
+    ask_stage_planner_model,
+    describe_journey_list,
+    describe_steps_so_far,
+    format_earlier_stage_plan,
+    knowledge_lookup,
+    mood_lines,
+    plan_ask_to_go_on,
+    read_stage_plan_form,
+    stage_moves,
+)
+from companion.core.step_check_rules import explore_reached_if_ready
+from companion.core.understanding import (
+    describe_understanding,
+    newest_incoming_message_id,
+)
+from companion.core.usage import UsageRecordingChatModel
+
+logger = logging.getLogger(__name__)
+
+UNDERSTAND_KNOWLEDGE_TYPES = frozenset(
+    {KnowledgeType.CONSTRUCT, KnowledgeType.MECHANISM}
+)
+ASKED_STEPS = frozenset({JourneyStepName.SHARE, JourneyStepName.VALIDATE})
+POINT_STEPS = frozenset({JourneyStepName.VALIDATE, JourneyStepName.RECOGNISE})
+SUMMARY_STEP_AIM = (
+    "Sum up what they recognised, in their words, and say it's on their Dashboard."
+)
+EXPLORE_NOTE = (
+    "Don't say the possible reason Zeph has in mind, or hint at it: only ask "
+    "about their life."
+)
+ASK_TO_SHARE_NOTE = (
+    "Don't say the possible reason Zeph has in mind yet: only ask whether they "
+    "want to hear Zeph's theory, and accept a no or a not now warmly."
+)
+
+
+def describe_formulation_for_stage(
+    formulation: Formulation, supporting: int, contradicting: int
+) -> str:
+    """Write the Formulation as a Stage Planner reads it.
+
+    Args:
+        formulation: The Formulation.
+        supporting: How many Observations support it.
+        contradicting: How many go against it.
+
+    Returns:
+        The possible reason, its reasoning, its evidence counts, what is
+        still missing and what Zeph could ask.
+    """
+    missing = "\n".join(f"- {line}" for line in formulation.missing_evidence)
+    questions = "\n".join(f"- {line}" for line in formulation.exploration_questions)
+    return (
+        f"The possible reason: {formulation.hypothesis}\n"
+        f"How the evidence leads there: {formulation.reasoning}\n"
+        f"Observations from their own words: {supporting} support it, "
+        f"{contradicting} go against it.\n"
+        f"Still missing:\n{missing or '- Nothing listed.'}\n"
+        f"What Zeph could ask:\n{questions or '- Nothing listed.'}"
+    )
+
+
+def describe_for_understand_planner(
+    snapshot: UserSnapshot,
+    understanding: Understanding,
+    saved: SavedMemory,
+    reminded: Sequence[RemindedThread],
+    life_area_names: Sequence[str],
+    journey_list: str,
+    journey: Journey,
+    name: str,
+    formulation_section: str,
+    knowledge_entries: Mapping[int, KnowledgeEntry],
+    moves: Sequence[Move],
+    earlier: Sequence[StagePlan],
+    recent: RecentMessages,
+    points_section: str,
+    drift: DriftAction = DriftAction.NONE,
+) -> str:
+    """Write what the Understand Stage Planner is given.
+
+    Args:
+        snapshot: The User being answered.
+        understanding: The Understanding of their latest message.
+        saved: The User's saved memory, for the User Portrait.
+        reminded: The Life Threads in mind.
+        life_area_names: Every life area's name.
+        journey_list: The User's Journeys, at a high level.
+        journey: The Understand Journey being planned.
+        name: Its plain name.
+        formulation_section: The Formulation, as written for a Stage
+            Planner.
+        knowledge_entries: The Knowledge it may pick, by number.
+        moves: The Moves it may make.
+        earlier: Its earlier forms for this Journey, oldest first.
+        recent: The Recent Messages.
+        points_section: The Recognition points met and missing, at Validate
+            and Recognise; "" otherwise.
+        drift: What the reply does about a Drift; only a pull-back is
+            shown.
+
+    Returns:
+        The time, the Understanding, any pull-back note, the shared base,
+        this Journey's step, goal, Exit criteria and evidence, the
+        Recognition points, the Formulation, the Knowledge, the Moves, the
+        earlier forms and the recent messages.
+    """
+    step = next_step(journey)
+    assert step is not None
+    criteria = snapshot.settings.get(EXIT_CRITERIA_SETTINGS[step.step])
+    knowledge_lines = "\n".join(
+        format_knowledge_entry_for_choosing(number, entry)
+        for number, entry in knowledge_entries.items()
+    )
+    move_lines = "\n".join(f"- {move.name}: {move.when_it_fits}" for move in moves)
+    earlier_lines = "\n".join(format_earlier_stage_plan(plan) for plan in earlier)
+    points_block = f"{points_section}\n\n" if points_section else ""
+    return (
+        f"Time where they are: {format_local_time(snapshot.local_now)}\n\n"
+        f"The Understanding of their latest message:\n"
+        f"{describe_understanding(understanding.form)}\n\n"
+        f"{describe_drift_for_planner(drift)}"
+        f"Their User Portrait:\n{saved.portrait or 'Not written yet.'}\n\n"
+        f"Life Threads in mind:\n"
+        f"{describe_reminded_threads(reminded, snapshot.user.time_zone)}\n\n"
+        f"Life areas: {', '.join(life_area_names)}\n\n"
+        f"Their Journeys:\n{journey_list}\n\n"
+        f'This Journey: "{name}", Understand, step {STEP_NAMES[step.step]}.\n'
+        f"The step's goal: {STEP_GOALS[step.step]}\n"
+        f"The step's Exit criteria:\n{criteria}\n\n"
+        f"What they said at earlier steps, in their own words, {WITH_CONTEXT}:\n"
+        f"{describe_steps_so_far(journey)}\n\n"
+        f"{points_block}"
+        f"{formulation_section}\n\n"
+        f"Knowledge entries you may use (constructs and mechanisms):\n"
+        f"{knowledge_lines or 'None.'}\n\n"
+        f"Moves you may make:\n{move_lines or 'None.'}\n\n"
+        f"Your earlier plans for this Journey, oldest first:\n"
+        f"{earlier_lines or 'None yet.'}\n\n"
+        f"{describe_recent_messages(recent, snapshot.user.time_zone)}"
+    )
+
+
+def says_the_reason(step: JourneyStepName, form: StagePlanForm) -> bool:
+    """Say whether a reply may say the possible reason, by code's rule.
+
+    Share opens by asking permission: the reason reaches the reply only on
+    the Share reply the planner flags for the Step Check, the one that
+    shares it after their yes. From Validate on it may always be said.
+
+    Args:
+        step: The step planned for.
+        form: The Stage Planner's form.
+
+    Returns:
+        False at Explore and at Share before the sharing reply; True
+        otherwise.
+    """
+    if step == JourneyStepName.EXPLORE:
+        return False
+    if step == JourneyStepName.SHARE:
+        return form.check_step_exit
+    return True
+
+
+def understand_reply_brief(
+    name: str,
+    step: JourneyStepName,
+    form: StagePlanForm,
+    formulation: Formulation,
+    moves: Sequence[Move],
+    understanding: Understanding,
+) -> ReplyBrief:
+    """Turn an Understand Stage Planner form into a Reply Brief.
+
+    Args:
+        name: The Journey's plain name.
+        step: The step planned for.
+        form: The form.
+        formulation: The Journey's Formulation.
+        moves: The Moves it may make.
+        understanding: The Understanding, for the mood.
+
+    Returns:
+        A Brief with the Understand Direction: the Journey, step and goal,
+        the step aim, the possible reason to offer only as a possibility
+        when this reply may say it (at Explore, a note never to say it; at
+        Share before the reply that shares it, a note to only ask), the
+        Read when it may be said, the Moves and the mood.
+    """
+    lines = [
+        f'What this reply is for: the Understand Journey on "{name}", step '
+        f"{STEP_NAMES[step]}. The step's goal: {STEP_GOALS[step]}",
+        f"This reply's aim: {form.step_aim}",
+    ]
+    says_it = says_the_reason(step, form)
+    if step == JourneyStepName.EXPLORE:
+        lines.append(EXPLORE_NOTE)
+    elif not says_it:
+        lines.append(ASK_TO_SHARE_NOTE)
+    else:
+        lines.append(
+            "The possible reason, to offer only as a possibility, never as a fact "
+            f"or a diagnosis: {formulation.hypothesis}"
+        )
+    by_name = {move.name: move for move in moves}
+    return ReplyBrief(
+        direction=Direction.UNDERSTAND,
+        aim="\n".join(lines),
+        read=form.read if says_it else "",
+        lead_move=by_name.get(form.lead_move) if form.lead_move else None,
+        support_move=by_name.get(form.support_move) if form.support_move else None,
+        tone=mood_lines(understanding),
+    )
+
+
+def formulation_ready_to_share(
+    repositories: Repositories,
+    snapshot: UserSnapshot,
+    formulation: Formulation,
+    now: datetime,
+) -> bool:
+    """Say whether a Formulation is ready to share, by code's rule.
+
+    Args:
+        repositories: Where Formulations and Knowledge are stored.
+        snapshot: Its User.
+        formulation: The Formulation.
+        now: The current time.
+
+    Returns:
+        True when `ready_to_share` holds for it now.
+    """
+    store = repositories.formulations
+    users_formulations = store.list_for_user(snapshot.user.id)
+    counts_by_id = count_evidence_by_formulation(store.list_assessed(snapshot.user.id))
+    published = {
+        entry.version_id
+        for entry in repositories.knowledge_base.published(
+            [formulation.knowledge_version_id]
+        )
+    }
+    return ready_to_share(
+        formulation,
+        counts_for(formulation, counts_by_id),
+        users_formulations,
+        published,
+        formulation_limits_from(snapshot.settings),
+        now,
+    )
+
+
+def open_understand_journey(
+    journeys: Sequence[Journey],
+    formulations: Mapping[UUID, Formulation],
+    journey_id: UUID,
+) -> tuple[Journey, Formulation] | None:
+    """Find an Understand Journey still open, with its Formulation.
+
+    Args:
+        journeys: The User's Journeys.
+        formulations: Their Formulations, by ID.
+        journey_id: The Journey wanted.
+
+    Returns:
+        The Journey and its Formulation; None when the Journey is gone,
+        isn't an Understand one, has ended or has no Formulation.
+    """
+    journey = next((item for item in journeys if item.id == journey_id), None)
+    if (
+        journey is None
+        or journey.stage != JourneyStage.UNDERSTAND
+        or journey.status == JourneyStatus.ENDED
+        or journey.formulation_id is None
+    ):
+        return None
+    formulation = formulations.get(journey.formulation_id)
+    return (journey, formulation) if formulation is not None else None
+
+
+def reach_explore_if_ready(
+    repositories: Repositories,
+    snapshot: UserSnapshot,
+    journey: Journey,
+    formulation: Formulation,
+    now: datetime,
+) -> Journey:
+    """Reach Explore, and save it, once the Formulation is ready to share.
+
+    Args:
+        repositories: Where Journeys, Formulations and Knowledge are stored.
+        snapshot: The Journey's User.
+        journey: The Understand Journey.
+        formulation: Its Formulation.
+        now: The current time.
+
+    Returns:
+        The Journey as it now stands.
+    """
+    step = next_step(journey)
+    if step is None or step.step != JourneyStepName.EXPLORE:
+        return journey
+    ready = formulation_ready_to_share(repositories, snapshot, formulation, now)
+    reached = explore_reached_if_ready(journey, ready, now)
+    if reached != journey:
+        repositories.journeys.save(reached)
+    return reached
+
+
+UNDERSTAND_STAGE_PLANNER = StagePlannerSettings(
+    step=ModelStep.UNDERSTAND_STAGE_PLANNER,
+    model=UNDERSTAND_STAGE_PLANNER_MODEL,
+    thinking=UNDERSTAND_STAGE_PLANNER_THINKING,
+    prompt=UNDERSTAND_STAGE_PLANNER_PROMPT,
+)
+
+
+def ask_understand_stage_planner_model(
+    chat_model: UsageRecordingChatModel, snapshot: UserSnapshot, description: str
+) -> str:
+    """Make the Understand Stage Planner's model call, as the reply path makes it.
+
+    The reply path and the Eval both call this (`ask_stage_planner_model`).
+
+    Args:
+        chat_model: Plans the reply and records the tokens used.
+        snapshot: The User being answered.
+        description: What the planner is given.
+
+    Returns:
+        The model's answer, not yet read.
+    """
+    return ask_stage_planner_model(
+        chat_model, snapshot, description, UNDERSTAND_STAGE_PLANNER
+    )
+
+
+class UnderstandStagePlanner:
+    """Plans each reply on an Understand Journey, and keeps its form."""
+
+    def __init__(
+        self,
+        repositories: Repositories,
+        chat_model: UsageRecordingChatModel,
+        clock: Clock,
+    ) -> None:
+        """Set up the planner.
+
+        Args:
+            repositories: Where Journeys, Formulations, Moves, Knowledge and
+                Stage Planner forms are stored.
+            chat_model: Plans the reply and records the tokens used.
+            clock: Tells the current time.
+        """
+        self._repositories = repositories
+        self._chat_model = chat_model
+        self._clock = clock
+
+    def plan(
+        self,
+        snapshot: UserSnapshot,
+        understanding: Understanding,
+        recent: RecentMessages,
+        saved: SavedMemory,
+        journey_id: UUID,
+        reminded: Sequence[RemindedThread],
+        knowledge_candidates: Sequence[KnowledgeEntry],
+        drift: DriftAction = DriftAction.NONE,
+    ) -> PlannedStage | None:
+        """Plan and save the reply on an Understand Journey.
+
+        Explore is reached first, by code's "ready to share" rule, so a
+        ready Formulation is planned at Share. A Journey whose Formulation
+        was just recognised gets the summary reply, written by code with no
+        model call. A failed or unreadable call
+        falls back to a plain aim toward the step's goal, with no Moves,
+        Knowledge or Step Check.
+
+        Args:
+            snapshot: The User being answered.
+            understanding: The Understanding of their latest message.
+            recent: The Recent Messages, ending with the Message.
+            saved: The User's saved memory, read for this reply.
+            journey_id: The Understand Journey the Director picked.
+            reminded: The Life Threads in mind.
+            knowledge_candidates: The published Knowledge that matches the
+                Message, best first.
+            drift: What the reply does about a Drift: pull them back, or,
+                past the limit, ask whether to go on now or another time,
+                with no model call.
+
+        Returns:
+            The saved form and the Reply Brief; None when the Journey is
+            gone, ended or has no Formulation, so the Casual Planner plans
+            the reply.
+        """
+        user_id = snapshot.user.id
+        journeys = self._repositories.journeys.list_for_user(user_id)
+        formulations = formulations_by_id(self._repositories, user_id)
+        now = self._clock.now()
+        owed = summary_due_journey(
+            [journey for journey in journeys if journey.id == journey_id],
+            formulations,
+        )
+        if owed is not None and owed.formulation_id is not None:
+            return self._plan_summary(
+                snapshot,
+                understanding,
+                recent,
+                owed,
+                formulations[owed.formulation_id],
+                journey_names(journeys, formulations),
+                now,
+            )
+        opened = open_understand_journey(journeys, formulations, journey_id)
+        if opened is None:
+            return None
+        journey, formulation = opened
+        journey = reach_explore_if_ready(
+            self._repositories, snapshot, journey, formulation, now
+        )
+        step = next_step(journey)
+        if step is None:
+            return None
+        names = journey_names(journeys, formulations)
+        name = names.get(journey.id, formulation.plain_name)
+        if drift == DriftAction.ASK_TO_GO_ON:
+            return plan_ask_to_go_on(
+                self._repositories, understanding, recent, journey, name, now
+            )
+        moves = stage_moves(
+            self._repositories.moves.list_all(),
+            snapshot.settings.get(UNDERSTAND_STAGE_MOVES),
+        )
+        knowledge_entries = dict(
+            enumerate(self._knowledge(formulation, knowledge_candidates), start=1)
+        )
+        earlier = self._repositories.stage_plans.list_for_journey(
+            journey.id, EARLIER_PLANS_SHOWN
+        )
+        counts = counts_for(
+            formulation,
+            count_evidence_by_formulation(
+                self._repositories.formulations.list_assessed(user_id)
+            ),
+        )
+        description = describe_for_understand_planner(
+            snapshot,
+            understanding,
+            saved,
+            reminded,
+            [details.name for details in list_life_areas(self._repositories)],
+            describe_journey_list(journeys, names),
+            journey,
+            name,
+            describe_formulation_for_stage(
+                formulation, counts.supporting, counts.contradicting
+            ),
+            knowledge_entries,
+            moves,
+            earlier,
+            recent,
+            (
+                describe_points(
+                    self._repositories.recognition_points.list_for_formulation(
+                        formulation.id
+                    ),
+                    formulation,
+                )
+                if step.step in POINT_STEPS
+                else ""
+            ),
+            drift,
+        )
+        form = self._ask(snapshot, description, knowledge_entries, moves)
+        stage_plan = StagePlan(
+            id=uuid4(),
+            user_id=user_id,
+            journey_id=journey.id,
+            conversation_id=recent.conversation_id,
+            message_id=newest_incoming_message_id(recent.messages),
+            step=step.step,
+            form=form or StagePlanForm(step_aim=FALLBACK_AIM),
+            made_at=now,
+        )
+        self._repositories.stage_plans.add(stage_plan)
+        knowledge = knowledge_lookup(stage_plan.form, knowledge_entries)
+        return PlannedStage(
+            stage_plan=stage_plan,
+            brief=understand_reply_brief(
+                name, step.step, stage_plan.form, formulation, moves, understanding
+            ),
+            knowledge=knowledge,
+            journey=journey,
+        )
+
+    def record_after_reply(
+        self, snapshot: UserSnapshot, conversation_id: UUID, planned: PlannedStage
+    ) -> None:
+        """Keep the step the sent reply worked on, or the summary it gave.
+
+        A summary marks the Formulation summed up and the Reflect invitation
+        it offered raised in the Conversation, so Conversation-end Journey
+        judging applies their answer as for any invitation. Otherwise the
+        step is marked in progress. A Share or Validate step is also
+        kept as a Journey ask raised by Zeph, so it counts toward the weekly
+        cap and Journey judging applies "not now", a time, "no" and
+        brush-offs at Conversation end, as for a stage invitation. Explore
+        is quiet evidence-gathering and is not kept as an ask.
+
+        Args:
+            snapshot: The User the reply went to.
+            conversation_id: The Conversation it was sent in.
+            planned: What the planner planned for the reply.
+        """
+        now = self._clock.now()
+        if planned.summed_up is not None:
+            self._record_summary(conversation_id, planned, now)
+            return
+        journey = planned.journey
+        step = next(
+            (item for item in journey.steps if item.step == planned.stage_plan.step),
+            None,
+        )
+        if step is None:
+            return
+        if step.step in ASKED_STEPS or planned.asks_to_go_on:
+            self._repositories.journeys.record_ask(
+                snapshot.user.id,
+                JourneyAsk(
+                    journey_step_id=step.id,
+                    conversation_id=conversation_id,
+                    asked_at=now,
+                    raised_by=JourneyAskRaiser.ZEPH,
+                ),
+            )
+        if step.status == JourneyStepStatus.PENDING:
+            self._repositories.journeys.save(start_step(journey, step.id, now))
+
+    def _plan_summary(
+        self,
+        snapshot: UserSnapshot,
+        understanding: Understanding,
+        recent: RecentMessages,
+        journey: Journey,
+        formulation: Formulation,
+        names: Mapping[UUID, str],
+        now: datetime,
+    ) -> PlannedStage:
+        """Plan the reply that sums up a recognition, by code alone.
+
+        Args:
+            snapshot: The User being answered.
+            understanding: The Understanding, for the mood.
+            recent: The Recent Messages, ending with the Message.
+            journey: The recognised Formulation's Understand Journey.
+            formulation: The recognised Formulation.
+            names: Each named Journey's plain name, by ID.
+            now: The current time.
+
+        Returns:
+            The saved form, at Recognise, and a Brief to sum it up in their
+            words, say it is on their Dashboard and offer the waiting
+            Reflect invitation, if any.
+        """
+        points = points_counted(
+            self._repositories.recognition_points.list_for_formulation(formulation.id),
+            formulation.shared_at,
+        )
+        invitation = self._waiting_invitation(snapshot, formulation)
+        stage_plan = StagePlan(
+            id=uuid4(),
+            user_id=snapshot.user.id,
+            journey_id=journey.id,
+            conversation_id=recent.conversation_id,
+            message_id=newest_incoming_message_id(recent.messages),
+            step=JourneyStepName.RECOGNISE,
+            form=StagePlanForm(step_aim=SUMMARY_STEP_AIM),
+            made_at=now,
+        )
+        self._repositories.stage_plans.add(stage_plan)
+        name = names.get(journey.id, formulation.plain_name)
+        brief = ReplyBrief(
+            direction=Direction.UNDERSTAND,
+            aim=(
+                f'What this reply is for: the Understand Journey on "{name}": '
+                f"they recognised it.\n"
+                f"{summary_aim(formulation, points, invitation is not None)}"
+            ),
+            tone=mood_lines(understanding),
+        )
+        return PlannedStage(
+            stage_plan=stage_plan,
+            brief=brief,
+            knowledge=None,
+            journey=journey,
+            summed_up=formulation,
+            invitation=invitation,
+        )
+
+    def _waiting_invitation(
+        self, snapshot: UserSnapshot, formulation: Formulation
+    ) -> Curiosity | None:
+        """Find the waiting Reflect invitation on a recognised Formulation.
+
+        Args:
+            snapshot: Its User.
+            formulation: The Formulation.
+
+        Returns:
+            The invitation while it waits and their Tier includes Reflect;
+            None otherwise.
+        """
+        if not snapshot.tier.includes(Tier.REFLECT):
+            return None
+        invitations = self._repositories.curiosities.list_journey_invitations(
+            snapshot.user.id
+        )
+        return next(
+            (
+                curiosity
+                for curiosity in invitations
+                if curiosity.formulation_id == formulation.id
+                and curiosity.state == CuriosityState.WAITING
+            ),
+            None,
+        )
+
+    def _record_summary(
+        self, conversation_id: UUID, planned: PlannedStage, now: datetime
+    ) -> None:
+        """Keep that a recognition was summed up, and the invitation it offered.
+
+        Args:
+            conversation_id: The Conversation the summary was sent in.
+            planned: The summary planned.
+            now: The current time.
+        """
+        assert planned.summed_up is not None
+        self._repositories.formulations.update_statuses(
+            [replace(planned.summed_up, recognition_summed_up_at=now, updated_at=now)]
+        )
+        if planned.invitation is not None:
+            self._repositories.curiosities.mark_raised(
+                [planned.invitation.id], conversation_id, now
+            )
+
+    def _knowledge(
+        self, formulation: Formulation, candidates: Sequence[KnowledgeEntry]
+    ) -> list[KnowledgeEntry]:
+        """List the Knowledge it may pick: constructs and mechanisms only.
+
+        Args:
+            formulation: The Journey's Formulation.
+            candidates: The published Knowledge that matches the Message.
+
+        Returns:
+            The Formulation's own entry while published, then the matching
+            constructs and mechanisms, each once.
+        """
+        own = self._repositories.knowledge_base.published(
+            [formulation.knowledge_version_id]
+        )
+        found = [
+            entry for entry in candidates if entry.type in UNDERSTAND_KNOWLEDGE_TYPES
+        ]
+        return list({entry.version_id: entry for entry in [*own, *found]}.values())
+
+    def _ask(
+        self,
+        snapshot: UserSnapshot,
+        description: str,
+        knowledge_entries: Mapping[int, KnowledgeEntry],
+        moves: Sequence[Move],
+    ) -> StagePlanForm | None:
+        """Ask the model to plan the reply, with the Outlook before the prompt.
+
+        Args:
+            snapshot: The User being answered.
+            description: What it is given.
+            knowledge_entries: The Knowledge it was shown, by number.
+            moves: The Moves it was shown.
+
+        Returns:
+            The form; None if the call failed or the answer can't be read.
+        """
+        try:
+            answer = ask_understand_stage_planner_model(
+                self._chat_model, snapshot, description
+            )
+        except Exception:
+            logger.exception("The Understand Stage Planner call failed")
+            return None
+        form = read_stage_plan_form(answer, knowledge_entries, moves)
+        if form is None:
+            logger.warning("The Understand Stage Planner's form couldn't be read")
+        return form

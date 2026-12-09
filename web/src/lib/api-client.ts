@@ -444,7 +444,10 @@ export type JourneyStage = "understand" | "reflect" | "act";
 
 /** A fixed step of a Journey. */
 export type JourneyStepName =
-  | "start_understanding"
+  | "explore"
+  | "share"
+  | "validate"
+  | "recognise"
   | "meaning"
   | "origins"
   | "costs_and_gains"
@@ -629,7 +632,7 @@ export type CheckInKind = CheckInKindInput & {
 export type CheckInKindOverview = CheckInKind & { sent_last_30_days: number };
 
 /**
- * How Curiosities are treated while a Need is picked: the Reply Plan asks a
+ * How Curiosities are treated while a Need is picked: the Casual Planner asks a
  * due one or says why not, asks one light opener per Conversation, asks one
  * only if it fits, or never asks one.
  */
@@ -776,7 +779,13 @@ export type TraceKind =
 export type ModelStep =
   | "safeguard"
   | "understanding"
-  | "reply_plan"
+  | "conversation_director"
+  | "gap_match"
+  | "casual_planner"
+  | "understand_stage_planner"
+  | "reflect_stage_planner"
+  | "act_stage_planner"
+  | "step_check"
   | "reply"
   | "photo"
   | "check_in"
@@ -846,7 +855,7 @@ export type LearningAimSource =
 export type LearningAimStatus = "learning" | "learned" | "set_aside";
 
 /**
- * The shape of a Reply Plan's Learning Aim: where it came from, its status,
+ * The shape of a Casual Plan's Learning Aim: where it came from, its status,
  * whether it changed in this reply and whether because it was brushed off,
  * and how many things were learned and are still missing. Never any words.
  */
@@ -860,13 +869,13 @@ export type LearningAimShape = {
 };
 
 /**
- * The shape of a Reply Plan: the Need, Move names, counts and whether a Read
+ * The shape of a Casual Plan: the Need, Move names, counts and whether a Read
  * was formed and said, never any words. `curiosities_offered` and
  * `curiosity_asked` are missing or null on a trace saved before they were
- * recorded. `learning_aim` is null when the Reply Plan held no aim or the
+ * recorded. `learning_aim` is null when the Casual Plan held no aim or the
  * trace was saved before it was recorded.
  */
-export type ReplyPlanShape = {
+export type CasualPlanShape = {
   need: string;
   lead_move: string | null;
   support_move: string | null;
@@ -915,7 +924,7 @@ export type ModelCall = {
   content: ModelCallContent | null;
   understanding_shape: UnderstandingShape | null;
   check_in_shape: CheckInShape | null;
-  reply_plan_shape: ReplyPlanShape | null;
+  casual_plan_shape: CasualPlanShape | null;
   curiosity_keeping_shape: CuriosityKeepingShape | null;
 };
 
@@ -1006,7 +1015,12 @@ export type EvalName =
   | "day_summary"
   | "observation"
   | "formulation"
-  | "journey_judging";
+  | "journey_judging"
+  | "conversation_director"
+  | "understand_stage_planner"
+  | "step_check"
+  | "reflect_stage_planner"
+  | "act_stage_planner";
 
 /** An Eval and the cases a new run of it would run. */
 export type EvalSummary = { eval: EvalName; case_keys: string[] };

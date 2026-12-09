@@ -8,6 +8,8 @@ from uuid import UUID
 from companion.core.models import (
     AccountIdentity,
     AssessedObservation,
+    CasualPlan,
+    CasualPlanShape,
     ChangePlan,
     ChannelSticker,
     ChatLine,
@@ -28,16 +30,21 @@ from companion.core.models import (
     CuriosityKeepingShape,
     DailyUsage,
     DaySummary,
+    DirectAskRecord,
+    DirectionRecord,
     EveryoneTier,
     Feature,
     FeatureSwitch,
     Formulation,
     FormulationChanges,
+    FormulationEvidence,
+    GapNote,
     Helpline,
     HelplineDetails,
     Journey,
     JourneyAsk,
     JourneyFollowUp,
+    JourneyNudge,
     JourneyStage,
     KnowledgeEntry,
     KnowledgeLinkKind,
@@ -75,13 +82,13 @@ from companion.core.models import (
     PersonalSticker,
     PhotoImage,
     PlatformSettings,
+    RecognitionPointMet,
     Reflection,
-    ReplyPlan,
-    ReplyPlanShape,
     RiskType,
     SafeguardEvent,
     SafeguardEventOverview,
     SharedPhoto,
+    StagePlan,
     StickerImage,
     StoredSetting,
     SupportingObservation,
@@ -1087,45 +1094,218 @@ class UnderstandingRepository(Protocol):
         ...
 
 
-class ReplyPlanRepository(Protocol):
-    """Stores the Reply Plan made for each answered Message."""
+class DirectionRepository(Protocol):
+    """Stores the Direction record made for each answered Message."""
 
-    def add(self, reply_plan: ReplyPlan) -> None:
-        """Save a Reply Plan.
+    def add(self, record: DirectionRecord) -> None:
+        """Save a Direction record.
 
         Args:
-            reply_plan: The Reply Plan to save.
+            record: The record to save.
         """
         ...
 
-    def list_for_conversation(self, conversation_id: UUID) -> list[ReplyPlan]:
-        """List a Conversation's Reply Plans, oldest first.
+    def list_for_conversation(self, conversation_id: UUID) -> list[DirectionRecord]:
+        """List a Conversation's Direction records, oldest first.
 
         Args:
             conversation_id: The Conversation's ID.
 
         Returns:
-            The Reply Plans.
+            The records.
         """
         ...
 
-    def get(self, reply_plan_id: UUID) -> ReplyPlan | None:
-        """Read one Reply Plan.
+
+class DirectAskRepository(Protocol):
+    """Stores the Act Stage Planner's form for each Direct ask reply."""
+
+    def add(self, record: DirectAskRecord) -> None:
+        """Save a Direct ask record.
 
         Args:
-            reply_plan_id: The Reply Plan's ID.
+            record: The record to save.
+        """
+        ...
+
+    def list_for_conversation(self, conversation_id: UUID) -> list[DirectAskRecord]:
+        """List a Conversation's Direct ask records, oldest first.
+
+        Args:
+            conversation_id: The Conversation's ID.
 
         Returns:
-            The Reply Plan; None if there is none with that ID.
+            The records.
+        """
+        ...
+
+
+class JourneyNudgeRepository(Protocol):
+    """Stores the Journey nudges the Casual Planner makes, one per Conversation."""
+
+    def save(self, nudge: JourneyNudge) -> None:
+        """Save a Journey nudge, new or changed.
+
+        Args:
+            nudge: The nudge as it should be stored.
+        """
+        ...
+
+    def get_for_conversation(self, conversation_id: UUID) -> JourneyNudge | None:
+        """Find a Conversation's Journey nudge.
+
+        Args:
+            conversation_id: The Conversation's ID.
+
+        Returns:
+            Its nudge; None when none was made.
+        """
+        ...
+
+    def list_since(self, user_id: UUID, since: datetime) -> list[JourneyNudge]:
+        """List a User's Journey nudges offered since a time, oldest first.
+
+        Args:
+            user_id: The User's ID.
+            since: The earliest offer time to include.
+
+        Returns:
+            The nudges.
+        """
+        ...
+
+
+class GapNoteRepository(Protocol):
+    """Stores the Gap notes the Gap Match keeps."""
+
+    def add(self, note: GapNote) -> None:
+        """Save a Gap note.
+
+        Args:
+            note: The note to save.
+        """
+        ...
+
+    def list_for_conversation(self, conversation_id: UUID) -> list[GapNote]:
+        """List the Gap notes kept in a Conversation, oldest first.
+
+        Args:
+            conversation_id: The Conversation's ID.
+
+        Returns:
+            The notes.
+        """
+        ...
+
+    def list_for_journeys(self, journey_ids: Sequence[UUID]) -> list[GapNote]:
+        """List the Gap notes kept on some Journeys, oldest first.
+
+        Args:
+            journey_ids: The Journeys' IDs.
+
+        Returns:
+            The notes.
+        """
+        ...
+
+
+class RecognitionPointRepository(Protocol):
+    """Stores the Recognition points Users met, each with its context."""
+
+    def add(self, points: Sequence[RecognitionPointMet]) -> None:
+        """Save Recognition points met.
+
+        Args:
+            points: The points to save.
+        """
+        ...
+
+    def list_for_formulation(self, formulation_id: UUID) -> list[RecognitionPointMet]:
+        """List the Recognition points kept for a Formulation, oldest first.
+
+        Args:
+            formulation_id: The Formulation's ID.
+
+        Returns:
+            The points.
+        """
+        ...
+
+
+class StagePlanRepository(Protocol):
+    """Stores each Stage Planner's form, with its Journey."""
+
+    def add(self, stage_plan: StagePlan) -> None:
+        """Save a Stage Planner's form.
+
+        Args:
+            stage_plan: The form to save.
+        """
+        ...
+
+    def list_for_journey(self, journey_id: UUID, limit: int) -> list[StagePlan]:
+        """List a Journey's latest Stage Planner forms, oldest first.
+
+        Args:
+            journey_id: The Journey's ID.
+            limit: The most to list, the latest kept.
+
+        Returns:
+            The forms.
+        """
+        ...
+
+    def list_for_conversation(self, conversation_id: UUID) -> list[StagePlan]:
+        """List the Stage Planner forms made in a Conversation, oldest first.
+
+        Args:
+            conversation_id: The Conversation's ID.
+
+        Returns:
+            The forms.
+        """
+        ...
+
+
+class CasualPlanRepository(Protocol):
+    """Stores the Casual Plan made for each answered Message."""
+
+    def add(self, casual_plan: CasualPlan) -> None:
+        """Save a Casual Plan.
+
+        Args:
+            casual_plan: The Casual Plan to save.
+        """
+        ...
+
+    def list_for_conversation(self, conversation_id: UUID) -> list[CasualPlan]:
+        """List a Conversation's Casual Plans, oldest first.
+
+        Args:
+            conversation_id: The Conversation's ID.
+
+        Returns:
+            The Casual Plans.
+        """
+        ...
+
+    def get(self, casual_plan_id: UUID) -> CasualPlan | None:
+        """Read one Casual Plan.
+
+        Args:
+            casual_plan_id: The Casual Plan's ID.
+
+        Returns:
+            The Casual Plan; None if there is none with that ID.
         """
         ...
 
     def count_since(self, user_id: UUID, since: datetime) -> int:
-        """Count the Reply Plans made for a User after a time, in any Conversation.
+        """Count the Casual Plans made for a User after a time, in any Conversation.
 
         Args:
             user_id: The User's ID.
-            since: The time; Reply Plans made at it or before are left out.
+            since: The time; Casual Plans made at it or before are left out.
 
         Returns:
             How many there are.
@@ -1863,6 +2043,15 @@ class FormulationRepository(Protocol):
         """
         ...
 
+    def reassess_evidence(self, links: Sequence[FormulationEvidence]) -> None:
+        """Store each link's stance and reasoning, replacing one already kept.
+
+        Args:
+            links: The evidence links, each for one Formulation and one
+                Observation; one already kept for that pair is rewritten.
+        """
+        ...
+
     def update_statuses(self, changed: Sequence[Formulation]) -> None:
         """Store some Formulations' status, sharing and the User's reactions.
 
@@ -2050,17 +2239,6 @@ class CuriosityRepository(Protocol):
 
         Returns:
             The Curiosities.
-        """
-        ...
-
-    def list_formulation_curiosities(self, user_id: UUID) -> list[Curiosity]:
-        """List every one of a User's Curiosities that shares or explores a Formulation.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            The Curiosities, whatever their state, the first made first.
         """
         ...
 
@@ -2597,12 +2775,12 @@ class ModelCallRepository(Protocol):
         """
         ...
 
-    def set_reply_plan_shape(self, trace_id: UUID, shape: ReplyPlanShape) -> None:
-        """Save the Reply Plan's shape on a trace's newest Reply Plan call.
+    def set_casual_plan_shape(self, trace_id: UUID, shape: CasualPlanShape) -> None:
+        """Save the Casual Plan's shape on a trace's newest Casual Planner call.
 
         Args:
             trace_id: The trace's ID.
-            shape: The Reply Plan's shape.
+            shape: The Casual Plan's shape.
         """
         ...
 
@@ -3498,7 +3676,13 @@ class Repositories:
     needs: NeedRepository
     moves: MoveRepository
     understandings: UnderstandingRepository
-    reply_plans: ReplyPlanRepository
+    casual_plans: CasualPlanRepository
+    directions: DirectionRepository
+    direct_asks: DirectAskRepository
+    journey_nudges: JourneyNudgeRepository
+    gap_notes: GapNoteRepository
+    recognition_points: RecognitionPointRepository
+    stage_plans: StagePlanRepository
     user_memory: UserMemoryRepository
     life_threads: LifeThreadRepository
     life_map: LifeMapRepository

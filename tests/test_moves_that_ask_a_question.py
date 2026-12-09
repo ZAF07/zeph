@@ -23,10 +23,10 @@ UPSET_CAUSE_UNKNOWN = {"intensity": "medium", "cause_known": False, "mood": "ups
 
 
 def saved_asked_why(engine: Engine) -> list[bool]:
-    """Whether each saved Reply Plan asked why, oldest first."""
+    """Whether each saved Casual Plan asked why, oldest first."""
     with engine.connect() as connection:
         rows = connection.execute(
-            text("SELECT asked_why FROM reply_plans ORDER BY position")
+            text("SELECT asked_why FROM casual_plans ORDER BY position")
         ).all()
     return [row.asked_why for row in rows]
 
@@ -46,8 +46,8 @@ def tick_asks_a_question(
 
 
 def offered_moves(chat_model: ScriptedChatModel) -> str:
-    """The Moves the last Reply Plan was offered, one per line."""
-    asked = chat_model.reply_plan_calls[-1].history[0].text
+    """The Moves the last Casual Planner was offered, one per line."""
+    asked = chat_model.casual_planner_calls[-1].history[0].text
     return asked.split("Moves:\n")[1].split("\n\n")[0]
 
 
@@ -180,7 +180,7 @@ def test_a_move_that_doesnt_ask_is_kept_when_the_reply_asks_why(
     assert saved_moves(engine) == [("Suggest", None)]
 
 
-def test_the_reply_plan_can_ask_why_when_the_mood_does_not_stand_out(
+def test_the_casual_planner_can_ask_why_when_the_mood_does_not_stand_out(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -201,7 +201,7 @@ def test_the_reply_plan_can_ask_why_when_the_mood_does_not_stand_out(
     assert saved_asked_why(engine) == [True]
 
 
-def test_the_reply_plan_never_asks_why_when_the_cause_is_known(
+def test_the_casual_planner_never_asks_why_when_the_cause_is_known(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -222,7 +222,7 @@ def test_the_reply_plan_never_asks_why_when_the_cause_is_known(
     assert saved_asked_why(engine) == [False]
 
 
-def test_the_reply_plan_can_rule_out_asking_why_when_the_mood_stands_out(
+def test_the_casual_planner_can_rule_out_asking_why_when_the_mood_stands_out(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -239,9 +239,9 @@ def test_the_reply_plan_can_rule_out_asking_why_when_the_mood_stands_out(
     assert saved_asked_why(engine) == [False]
 
 
-def test_the_reply_plan_prompt_leaves_out_a_check_in_when_the_reply_asks(
+def test_the_casual_planner_prompt_leaves_out_a_check_in_when_the_reply_asks(
     seeded_settings: dict[str, Any],
 ) -> None:
-    prompt = seeded_settings["reply_plan_prompt"]
+    prompt = seeded_settings["casual_planner_prompt"]
 
     assert "or already being asked a question" in prompt

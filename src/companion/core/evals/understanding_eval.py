@@ -5,9 +5,7 @@ from datetime import datetime, timedelta
 from typing import Any
 from uuid import UUID
 
-from companion.core.change_plan_rules import new_change_plan
 from companion.core.evals.cases import (
-    EvalMemory,
     UnderstandingCase,
     UnderstandingMessage,
 )
@@ -31,14 +29,11 @@ from companion.core.evals.understanding_checks import (
     ObservedUnderstanding,
     check_steps,
 )
-from companion.core.journey_rules import practices_now_journey
 from companion.core.models import (
+    CasualPlan,
     CheckInFrequency,
-    KnowledgeLinkKind,
     ModelCall,
     ModelStep,
-    ReplyPlan,
-    Tier,
     Understanding,
 )
 from companion.core.ports import ChatModel, Repositories
@@ -114,38 +109,38 @@ def history_text(call: ModelCall | None) -> str:
 
 def describe_what_was_done(
     understanding: Understanding,
-    reply_plan: ReplyPlan,
-    reply_plan_input: str,
+    casual_plan: CasualPlan,
+    casual_planner_input: str,
     calls: Sequence[ModelCall],
 ) -> ObservedUnderstanding:
-    """Describe what a saved Understanding, Reply Plan and the reply did.
+    """Describe what a saved Understanding, Casual Plan and the reply did.
 
     Args:
         understanding: The Message's saved Understanding.
-        reply_plan: The Message's saved Reply Plan.
-        reply_plan_input: What the Reply Plan model was given.
+        casual_plan: The Message's saved Casual Plan.
+        casual_planner_input: What the Casual Planner model was given.
         calls: The Message's model calls.
 
     Returns:
         What they did.
     """
     understanding_form = understanding.form
-    form = reply_plan.form
+    form = casual_plan.form
     read_formed = bool(form.read.strip())
     return ObservedUnderstanding(
-        need=reply_plan.need,
-        reply_plan_input=reply_plan_input,
+        need=casual_plan.need,
+        casual_planner_input=casual_planner_input,
         raised_threads=[item.title for item in form.bring_up],
         raised_curiosities=len(form.curiosities),
-        asked_why=reply_plan.asked_why,
+        asked_why=casual_plan.asked_why,
         knowledge_entries=(
             [chosen.name for chosen in form.knowledge.entries] if form.knowledge else []
         ),
         knowledge_in_reply=knowledge_in_reply(calls),
         woven_in=form.check_in is not None,
-        lead_move=reply_plan.lead_move,
-        support_move=reply_plan.support_move,
-        next_move=reply_plan.next_move,
+        lead_move=casual_plan.lead_move,
+        support_move=casual_plan.support_move,
+        next_move=casual_plan.next_move,
         struggling=understanding_form.struggling,
         cause_known=understanding_form.cause_known,
         looked_up_past=bool(understanding_form.look_up_past),
@@ -154,7 +149,6 @@ def describe_what_was_done(
         read_formed=read_formed,
         read_said=read_formed and form.say_read,
         learning_aim=form.learning_aim,
-        formulation_said=bool(form.formulations_said),
     )
 
 
@@ -265,12 +259,12 @@ def check_message(
     message: UnderstandingMessage,
     calls: Sequence[ModelCall],
     understanding: Understanding | None,
-    reply_plan: ReplyPlan | None,
+    casual_plan: CasualPlan | None,
     transcript: str,
     judge_chat_model: ChatModel,
     judge: JudgeSettings,
 ) -> CheckedMessage:
-    """Check one Message's Understanding, Recall and Reply Plan, and judge the reply.
+    """Check one Message's Understanding, Recall and Casual Plan, and judge the reply.
 
     Each check is marked with the step that owns it (see `check_steps`).
 
@@ -279,7 +273,7 @@ def check_message(
         message: The Message and what it should do.
         calls: Its model calls, from the Model Call Log.
         understanding: Its saved Understanding; None if none was saved.
-        reply_plan: Its saved Reply Plan; None if none was saved.
+        casual_plan: Its saved Casual Plan; None if none was saved.
         transcript: The Conversation so far, for the Judge.
         judge_chat_model: The model that judges.
         judge: The Judge's model, thinking and prompts.
@@ -290,15 +284,17 @@ def check_message(
     understanding_calls = [
         call for call in calls if call.step == ModelStep.UNDERSTANDING
     ]
-    reply_plan_calls = [call for call in calls if call.step == ModelStep.REPLY_PLAN]
-    if not understanding_calls or understanding is None or reply_plan is None:
+    casual_planner_calls = [
+        call for call in calls if call.step == ModelStep.CASUAL_PLANNER
+    ]
+    if not understanding_calls or understanding is None or casual_plan is None:
         return CheckedMessage(message.text, [], None)
     understanding_call = understanding_calls[-1]
-    reply_plan_call = reply_plan_calls[-1] if reply_plan_calls else None
-    reply_plan_input = history_text(reply_plan_call)
+    casual_planner_call = casual_planner_calls[-1] if casual_planner_calls else None
+    casual_planner_input = history_text(casual_planner_call)
     results = check_steps(
         message.expect,
-        describe_what_was_done(understanding, reply_plan, reply_plan_input, calls),
+        describe_what_was_done(understanding, casual_plan, casual_planner_input, calls),
     )
     results.append(full_content_check(calls))
     rules = {rule: case.rules[rule] for rule in message.expect.rules}
@@ -332,10 +328,10 @@ def check_message(
             history_text(understanding_call),
             "It answered:",
             answer_text(understanding_call),
-            "The Reply Plan was given:",
-            reply_plan_input,
+            "The Casual Planner was given:",
+            casual_planner_input,
             "It answered:",
-            answer_text(reply_plan_call),
+            answer_text(casual_planner_call),
             "",
         ],
     )
@@ -374,21 +370,21 @@ def latest_understanding(
     return understandings[-1] if understandings else None
 
 
-def latest_reply_plan(repositories: Repositories, user_id: UUID) -> ReplyPlan | None:
-    """Read the newest Reply Plan in the User's latest Conversation.
+def latest_casual_plan(repositories: Repositories, user_id: UUID) -> CasualPlan | None:
+    """Read the newest Casual Plan in the User's latest Conversation.
 
     Args:
-        repositories: Where Conversations and Reply Plans are stored.
+        repositories: Where Conversations and Casual Plans are stored.
         user_id: The User's ID.
 
     Returns:
-        The Reply Plan; None if there is none.
+        The Casual Plan; None if there is none.
     """
     conversation = repositories.conversations.get_latest_for_user(user_id)
     if conversation is None:
         return None
-    reply_plans = repositories.reply_plans.list_for_conversation(conversation.id)
-    return reply_plans[-1] if reply_plans else None
+    casual_plans = repositories.casual_plans.list_for_conversation(conversation.id)
+    return casual_plans[-1] if casual_plans else None
 
 
 def message_facts(checked: CheckedMessage) -> dict[str, Any]:
@@ -402,40 +398,6 @@ def message_facts(checked: CheckedMessage) -> dict[str, Any]:
         tokens.
     """
     return {"text": checked.text, "passed": checked.passed, "call": checked.call}
-
-
-def start_act_journey(
-    companion: EvalCompanion, user_id: UUID, memory: EvalMemory
-) -> None:
-    """Give the made-up person the Act Tier and an Act Journey at Pick a practice.
-
-    The case's practices are linked `targets` the Formulation's knowledge
-    entry, so Pick a practice offers them.
-
-    Args:
-        companion: The app on the Eval database.
-        user_id: The made-up person.
-        memory: Their made-up memory, with its Act Journey.
-    """
-    act = memory.act_journey
-    if act is None:
-        return
-    formulation = memory.formulations[act.formulation - 1]
-    for practice in act.practices:
-        companion.link_knowledge(
-            practice, formulation.knowledge, KnowledgeLinkKind.TARGETS
-        )
-    repositories = companion.repositories
-    repositories.tiers.save_for_user(user_id, Tier.ACT, companion.now(), user_id)
-    saved = next(
-        item
-        for item in repositories.formulations.list_for_user(user_id)
-        if item.hypothesis == formulation.hypothesis
-    )
-    now = companion.now()
-    journey = practices_now_journey(user_id, saved.id, now)
-    repositories.journeys.save(journey)
-    repositories.change_plans.save(new_change_plan(user_id, journey.id, act.goal, now))
 
 
 def check_understanding_case(
@@ -489,8 +451,6 @@ def check_understanding_case(
         open_conversation_id,
         knowledge_version_ids,
     )
-    if case.memory.act_journey is not None:
-        start_act_journey(companion, user_id, case.memory)
     seen_trace_ids: set[UUID] = set()
     calls_in_new_traces(repositories, user_id, seen_trace_ids)
     transcript_lines = [
@@ -512,7 +472,7 @@ def check_understanding_case(
                 message,
                 calls_in_new_traces(repositories, user_id, seen_trace_ids),
                 latest_understanding(repositories, user_id),
-                latest_reply_plan(repositories, user_id),
+                latest_casual_plan(repositories, user_id),
                 "\n".join(transcript_lines),
                 companion.judge_chat_model,
                 judge,

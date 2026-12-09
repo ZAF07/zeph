@@ -10,7 +10,7 @@ from tests.fakes import (
     FakeEmbedder,
     FakeScheduler,
     ScriptedChatModel,
-    reply_plan_answer,
+    casual_planner_answer,
 )
 from tests.telegram_helpers import (
     OWNER_TELEGRAM_USER_ID,
@@ -46,8 +46,8 @@ def keep_outcomes(
 
     Its end keeps the given Move Outcomes, numbered 1 for Push and 2 for Calm.
     """
-    chat_model.script_reply_plan(
-        reply_plan_answer(need="Accountability", lead_move="Push")
+    chat_model.script_casual_planner(
+        casual_planner_answer(need="Accountability", lead_move="Push")
     )
     chat_model.script("come on, one more")
     update = (
@@ -56,7 +56,9 @@ def keep_outcomes(
         else telegram_text_update("still going")
     )
     send_to_webhook(client, update)
-    chat_model.script_reply_plan(reply_plan_answer(need="Be heard", lead_move="Calm"))
+    chat_model.script_casual_planner(
+        casual_planner_answer(need="Be heard", lead_move="Calm")
+    )
     chat_model.script("breathe")
     send_to_webhook(client, update)
     end_the_conversation(chat_model, clock, scheduler, seeded_settings, outcomes)
@@ -81,16 +83,16 @@ def calm_while_grieving() -> dict[str, Any]:
     )
 
 
-def reply_plan_sees(
+def casual_planner_sees(
     client: TestClient, chat_model: ScriptedChatModel, text: str
 ) -> str:
-    """Send a message and return what its Reply Plan was given."""
+    """Send a message and return what its Casual Planner was given."""
     chat_model.script("mm, I hear you")
     send_to_webhook(client, telegram_text_update(text))
-    return chat_model.reply_plan_calls[-1].history[0].text
+    return chat_model.casual_planner_calls[-1].history[0].text
 
 
-def test_close_outcomes_reach_the_reply_plan_with_their_dates(
+def test_close_outcomes_reach_the_casual_planner_with_their_dates(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -110,7 +112,7 @@ def test_close_outcomes_reach_the_reply_plan_with_their_dates(
     )
     set_settings(client, auth_verifier, {"move_outcomes_closeness_percent": 30})
 
-    seen = reply_plan_sees(
+    seen = casual_planner_sees(
         client, chat_model, "so exhausted, running on empty, still have my task list"
     )
 
@@ -123,7 +125,7 @@ def test_close_outcomes_reach_the_reply_plan_with_their_dates(
     )
 
 
-def test_only_the_users_own_outcomes_reach_the_reply_plan(
+def test_only_the_users_own_outcomes_reach_the_casual_planner(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -146,7 +148,7 @@ def test_only_the_users_own_outcomes_reach_the_reply_plan(
     connect_telegram(client, auth_verifier, chat_channel)
     set_settings(client, auth_verifier, {"move_outcomes_closeness_percent": 0})
 
-    seen = reply_plan_sees(client, chat_model, "so exhausted, running on empty")
+    seen = casual_planner_sees(client, chat_model, "so exhausted, running on empty")
 
     assert EXHAUSTED_SITUATION not in seen
 
@@ -175,15 +177,15 @@ def test_the_admin_sets_how_many_reach_it_and_how_close_they_must_be(
         auth_verifier,
         {"move_outcomes_per_understanding": 1, "move_outcomes_closeness_percent": 0},
     )
-    one_only = reply_plan_sees(client, chat_model, "exhausted and running on empty")
+    one_only = casual_planner_sees(client, chat_model, "exhausted and running on empty")
     set_settings(client, auth_verifier, {"move_outcomes_per_understanding": 0})
-    none_wanted = reply_plan_sees(client, chat_model, "exhausted again")
+    none_wanted = casual_planner_sees(client, chat_model, "exhausted again")
     set_settings(
         client,
         auth_verifier,
         {"move_outcomes_per_understanding": 3, "move_outcomes_closeness_percent": 100},
     )
-    too_strict = reply_plan_sees(client, chat_model, "exhausted, empty")
+    too_strict = casual_planner_sees(client, chat_model, "exhausted, empty")
 
     assert EXHAUSTED_SITUATION in one_only
     assert GRIEF_SITUATION not in one_only
@@ -212,7 +214,7 @@ def test_the_reply_still_goes_when_outcomes_cannot_be_searched(
     )
     embedder.failure = RuntimeError("embedder down")
 
-    seen = reply_plan_sees(client, chat_model, "so exhausted, running on empty")
+    seen = casual_planner_sees(client, chat_model, "so exhausted, running on empty")
 
     assert EXHAUSTED_SITUATION not in seen
     assert chat_channel.sent[-1].text == "mm, I hear you"

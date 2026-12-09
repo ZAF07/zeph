@@ -17,7 +17,7 @@ from tests.fakes import (
     FakeScheduler,
     ScriptedChatModel,
     ToolCall,
-    reply_plan_answer,
+    casual_planner_answer,
     without_times,
 )
 from tests.knowledge_base_helpers import BREATH_DEFINITION, publish_breath_entry
@@ -600,8 +600,8 @@ def test_with_stickers_off_admins_still_add_stickers_in_chat(
 
 
 def choose_breath_entry(chat_model: ScriptedChatModel) -> None:
-    """Have the next Reply Plan choose the first knowledge entry listed."""
-    chat_model.script_reply_plan(reply_plan_answer(knowledge=[1]))
+    """Have the next Casual Plan choose the first knowledge entry listed."""
+    chat_model.script_casual_planner(casual_planner_answer(knowledge=[1]))
 
 
 def test_with_knowledge_off_no_knowledge_goes_into_the_reply(

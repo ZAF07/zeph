@@ -89,7 +89,7 @@ A Check-in that comes due while a Conversation is open is not sent on its own. I
 
 1. `may_weave_check_in` (code): opted in, onboarded, the Understanding doesn't find them struggling, and either a Check in Now waits or they are due with the Feature on and not paused. Quiet Hours don't matter here.
 2. `kinds_to_weave_in` offers only Kinds without fixed behaviour.
-3. The Reply Plan weighs it with everything else and answers a Kind and a note, or none (`woven_check_in_from_plan` in `src/companion/core/reply_plan.py`).
+3. The Casual Planner weighs it with everything else and answers a Kind and a note, or none (`woven_check_in_from_plan` in `src/companion/core/casual_planner.py`).
 4. `WovenCheckIns.save` saves it and moves the Due Time on, before the reply is written.
 5. The Reply gets it as an optional extra, last in its priority order (`format_woven_check_in_for_reply`).
 6. `was_brought_up`: a yes/no call on `check_in_model` without thinking (unless that model always thinks), with `BROUGHT_UP_CHECK_PROMPT`. Left out, unclear or a failed reply means `take_back`, so it stays due.
@@ -162,4 +162,4 @@ Platform Settings, with seed values from `src/companion/seed/platform_settings.y
 - Photo Kind: `tests/test_look_back_check_in.py`.
 - Curiosities and Patterns: `tests/test_curiosity_check_in.py`, `test_prediction_follow_up.py`, `test_pattern_sharing.py`.
 - Dashboard: `web/src/components/CheckInKindsManager.test.tsx`, `CheckInSchedule.test.tsx`, `CheckInLog.test.tsx`, `CheckInsSettings.test.tsx`.
-- Eval: the Understanding Eval checks whether the Reply Plan weaves in a due Check-in (`check_woven_in` in `src/companion/core/evals/understanding_checks.py`; the case field is "Weaves in the Check-in" in `case_shapes.py`). There is no Eval for Check-ins sent on their own. Evals cost money.
+- Eval: the Understanding Eval checks whether the Casual Plan weaves in a due Check-in (`check_woven_in` in `src/companion/core/evals/understanding_checks.py`; the case field is "Weaves in the Check-in" in `case_shapes.py`). There is no Eval for Check-ins sent on their own. Evals cost money.

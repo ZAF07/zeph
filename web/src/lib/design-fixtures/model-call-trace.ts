@@ -9,7 +9,7 @@ const startedAt = "2026-11-19T21:14:00+08:00";
 
 /**
  * Content an Admin's own call keeps. The trace is drawn with every Content
- * closed, so only the Reply Plan's matches what `AdminModelCallTrace.html`
+ * closed, so only the Casual Plan's matches what `AdminModelCallTrace.html`
  * draws opened; the others hold placeholders.
  *
  * @param instructions - What the model was told.
@@ -54,7 +54,7 @@ function drawnCall(
     understanding_shape: null,
     check_in_shape: null,
     curiosity_keeping_shape: null,
-    reply_plan_shape: null,
+    casual_plan_shape: null,
     ...call,
   };
 }
@@ -88,8 +88,8 @@ const calls: ModelCall[] = [
     },
   }),
   drawnCall({
-    id: "call-reply-plan",
-    step: "reply_plan",
+    id: "call-casual-plan",
+    step: "casual_planner",
     model: "deepseek-reasoner",
     thinking: true,
     tokens_in: 4960,
@@ -98,7 +98,7 @@ const calls: ModelCall[] = [
     tools_called: ["past_day"],
     content: {
       ...content(
-        "[THE OUTLOOK]\n[THE REPLY PLAN PROMPT]",
+        "[THE OUTLOOK]\n[THE CASUAL PLANNER PROMPT]",
         "Where we are: venting, nearly spent\nRead: He is not tired from the work. He is tired from proving he deserves to stop.\nSay it now: no, he is still mid-vent\nNeed: Be heard",
       ),
       tool_calls: [
@@ -109,7 +109,7 @@ const calls: ModelCall[] = [
         },
       ],
     },
-    reply_plan_shape: {
+    casual_plan_shape: {
       need: "Be heard",
       lead_move: "Reflect back",
       support_move: null,

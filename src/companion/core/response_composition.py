@@ -2,7 +2,6 @@ import logging
 import re
 from collections.abc import Sequence
 from dataclasses import dataclass, replace
-from uuid import UUID
 
 from companion.core.companion_reactions import Reaction, friendly_reaction
 from companion.core.features import FeatureService
@@ -33,10 +32,13 @@ from companion.core.recent_messages import (
     split_off_latest_message,
     starts_new_conversation,
 )
+from companion.core.reply_brief import (
+    EMPTY_REPLY_BRIEF,
+    ReplyBrief,
+    guidance_from_brief,
+)
 from companion.core.reply_tools import (
-    NO_GUIDANCE,
     ReplyContext,
-    ReplyGuidance,
     ReplyOffer,
     ReplyToolProvider,
 )
@@ -463,12 +465,9 @@ class ResponseComposer:
         self,
         recent: RecentMessages,
         snapshot: UserSnapshot,
+        brief: ReplyBrief = EMPTY_REPLY_BRIEF,
         memory: str = "",
-        knowledge: str = "",
         data_deletion_note: str = "",
-        shared_photo_ids: Sequence[UUID] = (),
-        guidance: ReplyGuidance = NO_GUIDANCE,
-        optional_offers: Sequence[ReplyOffer] = (),
     ) -> ComposedReply:
         """Compose a reply to the Conversation's newest message.
 
@@ -501,15 +500,13 @@ class ResponseComposer:
             recent: The Recent Messages: the Conversation to reply in and every
                 message from the last hours, across Conversations.
             snapshot: The User being replied to, as read when the reply started.
+            brief: What the reply should do, from the Planner: the only
+                thing the reply reads of the plan. Its Woven-in Check-in and
+                Knowledge go last, as optional extras, and it says which
+                Shared Photos the reply may send.
             memory: The User Memory that matters for this message; "" if none.
-            knowledge: The Knowledge passages that may fit; "" if none.
             data_deletion_note: Tells the reply this Message cancelled the
                 User's request to delete their data, and why; "" if it didn't.
-            shared_photo_ids: The User's Shared Photos that matter for the
-                message, which the reply may send one of; empty if none.
-            guidance: What the Understanding adds, by priority.
-            optional_offers: Optional extras with their own tools, such as a
-                Woven-in Check-in, whose instructions go last.
 
         Returns:
             The reply as short messages, an optional sticker, an optional
@@ -522,9 +519,15 @@ class ResponseComposer:
                 did what it never did.
         """
         settings = snapshot.settings
+        guidance = guidance_from_brief(brief)
+        optional_offers = (
+            [ReplyOffer(instructions=brief.woven_check_in)]
+            if brief.woven_check_in
+            else []
+        )
         context = ReplyContext(
             conversation_id=recent.conversation_id,
-            shared_photo_ids=tuple(shared_photo_ids),
+            shared_photo_ids=brief.shared_photo_ids,
         )
         offers = [
             provider.offer(snapshot, context) for provider in self._tool_providers
@@ -549,7 +552,7 @@ class ResponseComposer:
             memory=remembered,
             optional_extras=(
                 *(offer.instructions for offer in optional_offers),
-                knowledge,
+                brief.knowledge,
             ),
             time_now=format_local_time(snapshot.local_now),
         )

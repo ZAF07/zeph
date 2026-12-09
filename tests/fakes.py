@@ -3,7 +3,7 @@ import json
 import math
 import re
 import time
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from typing import Any
@@ -574,7 +574,147 @@ def understanding_answer(
     )
 
 
-def reply_plan_answer(
+def director_answer(
+    direction: str = "casual",
+    journey: int | None = None,
+    reason: str = "Chatting.",
+    drift: bool = False,
+    direct_ask: bool = False,
+) -> str:
+    """Write a Conversation Director answer.
+
+    Args:
+        direction: "casual", "understand", "reflect" or "act".
+        journey: The picked Journey's number; None for Casual or a Direct
+            ask.
+        reason: The one-line reason.
+        drift: Whether the latest message drifted from the current stage.
+        direct_ask: Whether it picks an Act Tier User's Direct ask.
+
+    Returns:
+        The answer as JSON.
+    """
+    return json.dumps(
+        {
+            "direction": direction,
+            "journey": journey,
+            "direct_ask": direct_ask,
+            "reason": reason,
+            "drift": drift,
+        }
+    )
+
+
+def gap_match_answer(*filled: tuple[int, str, str]) -> str:
+    """Write a Gap Match answer.
+
+    Args:
+        filled: Each gap filled, as its number, the quote and the note.
+
+    Returns:
+        The answer as JSON; none filled when given nothing.
+    """
+    return json.dumps(
+        {
+            "filled": [
+                {"gap": number, "quote": quote, "note": note}
+                for number, quote, note in filled
+            ]
+        }
+    )
+
+
+def stage_plan_answer(
+    step_aim: str = "Ask an easy question about their week.",
+    check_step_exit: bool = False,
+    read: str = "",
+    lead_move: str | None = None,
+    knowledge: Sequence[int] = (),
+) -> str:
+    """Write an Understand Stage Planner answer.
+
+    Args:
+        step_aim: What the reply says or asks toward the step's goal.
+        check_step_exit: Whether to ask the Step Check to judge the step.
+        read: The Read about the possible reason; "" for none.
+        lead_move: The Move to lead with; None for none.
+        knowledge: The Knowledge entry numbers picked.
+
+    Returns:
+        The answer as JSON.
+    """
+    return json.dumps(
+        {
+            "step_aim": step_aim,
+            "read": read,
+            "lead_move": lead_move,
+            "support_move": None,
+            "knowledge": list(knowledge),
+            "check_step_exit": check_step_exit,
+        }
+    )
+
+
+def direct_ask_plan_answer(
+    act_ask: Mapping[str, object] | None,
+    step_aim: str = "Offer them the choice, warmly.",
+    knowledge: Sequence[int] = (),
+) -> str:
+    """Write an Act Stage Planner answer on a Direct ask.
+
+    Args:
+        act_ask: The `act_ask` field; None for none.
+        step_aim: What the reply is for.
+        knowledge: The practice numbers picked.
+
+    Returns:
+        The answer as JSON.
+    """
+    return json.dumps(
+        {
+            "step_aim": step_aim,
+            "read": "",
+            "lead_move": None,
+            "support_move": None,
+            "knowledge": list(knowledge),
+            "check_step_exit": False,
+            "act_ask": dict(act_ask) if act_ask is not None else None,
+        }
+    )
+
+
+def step_check_answer(
+    result: str = "not_reached",
+    quote: str | None = None,
+    note: str | None = None,
+    points: Sequence[tuple[str, str]] = (),
+) -> str:
+    """Write a Step Check answer.
+
+    Args:
+        result: "reached", "not_reached", "recognised", "revised" or
+            "rejected".
+        quote: The User's words it rests on; None for none.
+        note: One line on what the quote shows; None for none.
+        points: Each Recognition point met, as its name and the quote.
+
+    Returns:
+        The answer as JSON.
+    """
+    return json.dumps(
+        {
+            "result": result,
+            "quote": quote,
+            "note": note,
+            "points": [
+                {"point": point, "quote": point_quote, "note": f"shows {point}"}
+                for point, point_quote in points
+            ],
+        }
+    )
+
+
+def casual_planner_answer(
     need: str = "Just chatting",
     memory_categories: Sequence[str] = (),
     guidance: str = "Just saying hi.",
@@ -596,11 +736,9 @@ def reply_plan_answer(
     curiosity_taken: object = None,
     follow_up_curiosity: object = False,
     learning_aim: object = None,
-    formulations_said: object = None,
-    journey_step: object = None,
-    act_ask: object = None,
+    journey_nudge: object = None,
 ) -> str:
-    """Build the form the Reply Plan model answers with.
+    """Build the form the Casual Planner model answers with.
 
     Args:
         need: The Need's name.
@@ -641,15 +779,9 @@ def reply_plan_answer(
             {"aim": "...", "from": "conversation", "status": "learning"},
             or anything else a model might write there; None leaves it out
             of the answer.
-        formulations_said: The numbers of the Formulations the said Read
-            draws on, or anything else a model might write there; None
-            leaves it out of the answer.
-        journey_step: The Journey step taken, e.g. {"number": 1,
-            "raised_by_user": false}, or anything else a model might write
-            there; None leaves it out of the answer.
-        act_ask: An Act Tier User's direct ask, e.g. {"case":
-            "no_formulation", "about": "...", "understand": "now"}, or
-            anything else a model might write there; None leaves it out.
+        journey_nudge: What the reply does about a Journey nudge, e.g.
+            "offer", "list" or "not_now", or anything else a model might
+            write there; None leaves it out.
 
     Returns:
         The form as JSON.
@@ -681,25 +813,22 @@ def reply_plan_answer(
         answer["ask_why"] = ask_why
     if learning_aim is not None:
         answer["learning_aim"] = learning_aim
-    if formulations_said is not None:
-        answer["formulations_said"] = formulations_said
-    if journey_step is not None:
-        answer["journey_step"] = journey_step
-    if act_ask is not None:
-        answer["act_ask"] = act_ask
+    if journey_nudge is not None:
+        answer["journey_nudge"] = journey_nudge
     return json.dumps(answer)
 
 
 class ScriptedChatModel:
     """Chat model that returns pre-written replies and records each call.
 
-    Safeguard, memory processing, Understanding, Reply Plan, Life Thread
+    Safeguard, memory processing, Understanding, Director, Casual Plan, Life Thread
     keeping, Curiosity keeping, Move Outcome keeping, Portrait writing,
     Personal Sticker keeping and brought-up check calls are told apart by
     their instructions and kept apart from reply calls, each with its own
     script. The Safeguard defaults to "none",
-    the Understanding to `understanding_answer()`, the Reply Plan to
-    `reply_plan_answer()`, Life Thread, Pattern, Curiosity and Move Outcome
+    the Understanding to `understanding_answer()`, the Director to Casual
+    (`director_answer()`), the Casual Plan to
+    `casual_planner_answer()`, Life Thread, Pattern, Curiosity and Move Outcome
     keeping to none kept, arguing the other side to no better
     explanation, Portrait writing to an empty answer (no
     Portrait), the brought-up check to "no", the check that a reply asked
@@ -719,7 +848,8 @@ class ScriptedChatModel:
         safeguard_prompt: str = "",
         memory_processing_prompt: str = "",
         understanding_prompt: str = "",
-        reply_plan_prompt: str = "",
+        casual_planner_prompt: str = "",
+        conversation_director_prompt: str = "",
         sticker_keeping_prompt: str = "",
         thread_keeping_prompt: str = "",
         portrait_prompt: str = "",
@@ -730,8 +860,13 @@ class ScriptedChatModel:
         formulation_prompt: str = "",
         life_map_prompt: str = "",
         journey_judging_prompt: str = "",
+        gap_match_prompt: str = "",
         journey_follow_up_prompt: str = "",
         formulation_at_once_prompt: str = "",
+        understand_stage_planner_prompt: str = "",
+        reflect_stage_planner_prompt: str = "",
+        act_stage_planner_prompt: str = "",
+        step_check_prompt: str = "",
     ) -> None:
         """Start with no replies scripted, no calls and no delay.
 
@@ -741,8 +876,10 @@ class ScriptedChatModel:
                 post-conversation processing call.
             understanding_prompt: The instructions that mark an
                 Understanding call.
-            reply_plan_prompt: The prompt that ends a Reply Plan call's
+            casual_planner_prompt: The prompt that ends a Casual Planner call's
                 instructions, after the Outlook.
+            conversation_director_prompt: The instructions that mark a
+                Conversation Director call.
             sticker_keeping_prompt: The instructions that mark a Personal
                 Sticker keeping call.
             thread_keeping_prompt: The instructions that mark a Life Thread
@@ -759,18 +896,32 @@ class ScriptedChatModel:
             formulation_prompt: The instructions that mark a Formulation
                 call.
             life_map_prompt: The instructions that mark a Life Map call.
+            gap_match_prompt: The instructions that mark a Gap Match call.
             journey_judging_prompt: The instructions that mark a Journey
                 judging call.
             journey_follow_up_prompt: The prompt that ends a Journey
                 Follow-up call's instructions, after the Persona.
             formulation_at_once_prompt: The instructions that mark a
                 Formulation-made-at-once call.
+            understand_stage_planner_prompt: The prompt that ends an
+                Understand Stage Planner call's instructions, after the
+                Outlook.
+            reflect_stage_planner_prompt: The prompt that ends a Reflect
+                Stage Planner call's instructions, after the Outlook.
+            act_stage_planner_prompt: The prompt that ends an Act Stage
+                Planner call.
+            step_check_prompt: The instructions that mark a Step Check call.
         """
         self._replies: list[str | Exception | ToolCall] = []
         self._safeguard_answers: list[str | Exception] = []
         self._processing_answers: list[str | Exception] = []
         self._understanding_answers: list[str | Exception] = []
-        self._reply_plan_answers: list[str | Exception | ToolCall] = []
+        self._casual_planner_answers: list[str | Exception | ToolCall] = []
+        self._director_answers: list[str | Exception] = []
+        self._understand_stage_planner_answers: list[str | Exception] = []
+        self._reflect_stage_planner_answers: list[str | Exception] = []
+        self._act_stage_planner_answers: list[str | Exception] = []
+        self._step_check_answers: list[str | Exception] = []
         self._sticker_keeping_answers: list[str | Exception] = []
         self._thread_keeping_answers: list[str | Exception] = []
         self._portrait_answers: list[str | Exception] = []
@@ -781,6 +932,7 @@ class ScriptedChatModel:
         self._pattern_answers: list[str | Exception] = []
         self._life_map_answers: list[str | Exception] = []
         self._journey_judging_answers: list[str | Exception] = []
+        self._gap_match_answers: list[str | Exception] = []
         self._journey_follow_up_answers: list[str | Exception] = []
         self._formulation_answers: list[str | Exception | ToolCall] = []
         self._formulation_at_once_answers: list[str | Exception] = []
@@ -789,7 +941,8 @@ class ScriptedChatModel:
         self.safeguard_prompt = safeguard_prompt
         self.memory_processing_prompt = memory_processing_prompt
         self.understanding_prompt = understanding_prompt
-        self.reply_plan_prompt = reply_plan_prompt
+        self.casual_planner_prompt = casual_planner_prompt
+        self.conversation_director_prompt = conversation_director_prompt
         self.sticker_keeping_prompt = sticker_keeping_prompt
         self.thread_keeping_prompt = thread_keeping_prompt
         self.curiosity_keeping_prompt = curiosity_keeping_prompt
@@ -799,14 +952,24 @@ class ScriptedChatModel:
         self.pattern_prompt = pattern_prompt
         self.life_map_prompt = life_map_prompt
         self.journey_judging_prompt = journey_judging_prompt
+        self.gap_match_prompt = gap_match_prompt
         self.journey_follow_up_prompt = journey_follow_up_prompt
         self.formulation_prompt = formulation_prompt
         self.formulation_at_once_prompt = formulation_at_once_prompt
+        self.understand_stage_planner_prompt = understand_stage_planner_prompt
+        self.reflect_stage_planner_prompt = reflect_stage_planner_prompt
+        self.act_stage_planner_prompt = act_stage_planner_prompt
+        self.step_check_prompt = step_check_prompt
         self.calls: list[ChatModelCall] = []
         self.safeguard_calls: list[ChatModelCall] = []
         self.processing_calls: list[ChatModelCall] = []
         self.understanding_calls: list[ChatModelCall] = []
-        self.reply_plan_calls: list[ChatModelCall] = []
+        self.casual_planner_calls: list[ChatModelCall] = []
+        self.director_calls: list[ChatModelCall] = []
+        self.understand_stage_planner_calls: list[ChatModelCall] = []
+        self.reflect_stage_planner_calls: list[ChatModelCall] = []
+        self.act_stage_planner_calls: list[ChatModelCall] = []
+        self.step_check_calls: list[ChatModelCall] = []
         self.sticker_keeping_calls: list[ChatModelCall] = []
         self.thread_keeping_calls: list[ChatModelCall] = []
         self.portrait_calls: list[ChatModelCall] = []
@@ -817,6 +980,7 @@ class ScriptedChatModel:
         self.pattern_calls: list[ChatModelCall] = []
         self.life_map_calls: list[ChatModelCall] = []
         self.journey_judging_calls: list[ChatModelCall] = []
+        self.gap_match_calls: list[ChatModelCall] = []
         self.journey_follow_up_calls: list[ChatModelCall] = []
         self.formulation_calls: list[ChatModelCall] = []
         self.formulation_at_once_calls: list[ChatModelCall] = []
@@ -867,16 +1031,62 @@ class ScriptedChatModel:
         """
         self._understanding_answers.extend(answers)
 
-    def script_reply_plan(self, *answers: str | Exception | ToolCall) -> None:
-        """Queue Reply Plan answers, one per call.
+    def script_casual_planner(self, *answers: str | Exception | ToolCall) -> None:
+        """Queue Casual Plan answers, one per call.
 
         Args:
-            answers: The forms, e.g. from `reply_plan_answer()`; an exception
+            answers: The forms, e.g. from `casual_planner_answer()`; an exception
                 is raised instead of returned, to act like a failing model. A
                 tool call is run with the offered tool before the next answer
                 is returned.
         """
-        self._reply_plan_answers.extend(answers)
+        self._casual_planner_answers.extend(answers)
+
+    def script_director(self, *answers: str | Exception) -> None:
+        """Queue Conversation Director answers, one per call.
+
+        Args:
+            answers: The answers, e.g. from `director_answer()`; an exception
+                is raised instead of returned, to act like a failing model.
+        """
+        self._director_answers.extend(answers)
+
+    def script_understand_stage_planner(self, *answers: str | Exception) -> None:
+        """Queue Understand Stage Planner answers, one per call.
+
+        Args:
+            answers: The answers, e.g. from `stage_plan_answer()`; an
+                exception is raised instead of returned.
+        """
+        self._understand_stage_planner_answers.extend(answers)
+
+    def script_reflect_stage_planner(self, *answers: str | Exception) -> None:
+        """Queue Reflect Stage Planner answers, one per call.
+
+        Args:
+            answers: The answers, e.g. from `stage_plan_answer()`; an
+                exception is raised instead of returned.
+        """
+        self._reflect_stage_planner_answers.extend(answers)
+
+    def script_act_stage_planner(self, *answers: str | Exception) -> None:
+        """Queue Act Stage Planner answers, one per call.
+
+        Args:
+            answers: The answers, e.g. from `stage_plan_answer()` or
+                `direct_ask_plan_answer()`; an exception is raised instead
+                of returned.
+        """
+        self._act_stage_planner_answers.extend(answers)
+
+    def script_step_check(self, *answers: str | Exception) -> None:
+        """Queue Step Check answers, one per call.
+
+        Args:
+            answers: The answers, e.g. from `step_check_answer()`; an
+                exception is raised instead of returned.
+        """
+        self._step_check_answers.extend(answers)
 
     def script_thread_keeping(self, *answers: str | Exception) -> None:
         """Queue Life Thread keeping answers, one per call.
@@ -931,6 +1141,15 @@ class ScriptedChatModel:
                 Journey judging calls should get them.
         """
         self._journey_judging_answers.extend(answers)
+
+    def script_gap_match(self, *answers: str | Exception) -> None:
+        """Queue answers for the next Gap Match calls.
+
+        Args:
+            answers: The answers, e.g. from `gap_match_answer()`, or
+                failures to raise, in order.
+        """
+        self._gap_match_answers.extend(answers)
 
     def script_journey_follow_up(self, *answers: str | Exception) -> None:
         """Queue answers for the next Journey Follow-up calls.
@@ -1110,6 +1329,14 @@ class ScriptedChatModel:
                 if self._journey_judging_answers
                 else json.dumps({"journeys": []})
             )
+        elif self.gap_match_prompt and instructions == self.gap_match_prompt:
+            self.gap_match_calls.append(call)
+            self.call_order.append("gap_match")
+            answer = (
+                self._gap_match_answers.pop(0)
+                if self._gap_match_answers
+                else gap_match_answer()
+            )
         elif self.journey_follow_up_prompt and instructions.endswith(
             self.journey_follow_up_prompt
         ):
@@ -1175,20 +1402,71 @@ class ScriptedChatModel:
                 if self._understanding_answers
                 else understanding_answer()
             )
-        elif self.reply_plan_prompt and instructions.endswith(self.reply_plan_prompt):
-            self.reply_plan_calls.append(call)
-            self.call_order.append("reply_plan")
+        elif (
+            self.conversation_director_prompt
+            and instructions == self.conversation_director_prompt
+        ):
+            self.director_calls.append(call)
+            self.call_order.append("conversation_director")
             answer = (
-                self._reply_plan_answers.pop(0)
-                if self._reply_plan_answers
-                else reply_plan_answer()
+                self._director_answers.pop(0)
+                if self._director_answers
+                else director_answer()
+            )
+        elif self.understand_stage_planner_prompt and instructions.endswith(
+            self.understand_stage_planner_prompt
+        ):
+            self.understand_stage_planner_calls.append(call)
+            self.call_order.append("understand_stage_planner")
+            answer = (
+                self._understand_stage_planner_answers.pop(0)
+                if self._understand_stage_planner_answers
+                else stage_plan_answer()
+            )
+        elif self.reflect_stage_planner_prompt and instructions.endswith(
+            self.reflect_stage_planner_prompt
+        ):
+            self.reflect_stage_planner_calls.append(call)
+            self.call_order.append("reflect_stage_planner")
+            answer = (
+                self._reflect_stage_planner_answers.pop(0)
+                if self._reflect_stage_planner_answers
+                else stage_plan_answer()
+            )
+        elif self.act_stage_planner_prompt and instructions.endswith(
+            self.act_stage_planner_prompt
+        ):
+            self.act_stage_planner_calls.append(call)
+            self.call_order.append("act_stage_planner")
+            answer = (
+                self._act_stage_planner_answers.pop(0)
+                if self._act_stage_planner_answers
+                else stage_plan_answer()
+            )
+        elif self.step_check_prompt and instructions == self.step_check_prompt:
+            self.step_check_calls.append(call)
+            self.call_order.append("step_check")
+            answer = (
+                self._step_check_answers.pop(0)
+                if self._step_check_answers
+                else step_check_answer()
+            )
+        elif self.casual_planner_prompt and instructions.endswith(
+            self.casual_planner_prompt
+        ):
+            self.casual_planner_calls.append(call)
+            self.call_order.append("casual_planner")
+            answer = (
+                self._casual_planner_answers.pop(0)
+                if self._casual_planner_answers
+                else casual_planner_answer()
             )
             while isinstance(answer, ToolCall):
                 [tool] = [tool for tool in tools if tool.name == answer.name]
                 result = tool.run(answer.arguments)
                 call.tool_results.append(result)
                 tool_calls.append(ToolCallRecord(answer.name, answer.arguments, result))
-                answer = self._reply_plan_answers.pop(0)
+                answer = self._casual_planner_answers.pop(0)
         elif self.thread_keeping_prompt and instructions == self.thread_keeping_prompt:
             self.thread_keeping_calls.append(call)
             self.call_order.append("thread_keeping")

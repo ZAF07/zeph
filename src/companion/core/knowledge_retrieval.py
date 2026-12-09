@@ -338,7 +338,7 @@ class KnowledgeRetrieval:
     def candidates(
         self, snapshot: UserSnapshot, conversation_id: UUID, meaning: str
     ) -> list[KnowledgeEntry]:
-        """Find the knowledge entries the Reply Plan may choose from.
+        """Find the knowledge entries the Casual Planner may choose from.
 
         The search uses the same texts as Recall: what the User means and
         the Admin-set number of their latest texts in the Conversation, each
@@ -386,13 +386,13 @@ class KnowledgeRetrieval:
         return fuse_rankings([by_meaning, by_words], limit)
 
     def recall(self, snapshot: UserSnapshot, lookup: KnowledgeLookup | None) -> str:
-        """Write the knowledge entries the Reply Plan chose, in full.
+        """Write the knowledge entries the Casual Planner chose, in full.
 
         An entry no longer published since it was chosen is left out.
 
         Args:
             snapshot: The User being replied to.
-            lookup: The entries the Reply Plan chose; None for none.
+            lookup: The entries the Casual Planner chose; None for none.
 
         Returns:
             The Knowledge section for the reply instructions; "" if none.

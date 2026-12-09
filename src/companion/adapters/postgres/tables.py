@@ -299,8 +299,8 @@ understandings = Table(
     Column("made_at", DateTime(timezone=True), nullable=False),
 )
 
-reply_plans = Table(
-    "reply_plans",
+casual_plans = Table(
+    "casual_plans",
     metadata,
     Column("id", Uuid, primary_key=True),
     Column("position", BigInteger, Identity(), nullable=False, unique=True),
@@ -333,6 +333,148 @@ reply_plans = Table(
     Column("next_move_why", Text),
     Column("is_fallback", Boolean, nullable=False, server_default="false"),
     Column("asked_why", Boolean, nullable=False),
+    Column("made_at", DateTime(timezone=True), nullable=False),
+)
+
+directions = Table(
+    "directions",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("position", BigInteger, Identity(), nullable=False, unique=True),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "conversation_id",
+        Uuid,
+        ForeignKey("conversations.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "message_id",
+        Uuid,
+        ForeignKey("conversation_messages.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column("direction", Text, nullable=False),
+    Column(
+        "journey_id",
+        Uuid,
+        ForeignKey("journeys.id", ondelete="SET NULL"),
+        index=True,
+    ),
+    Column("reason", Text, nullable=False),
+    Column("turns_held", Integer, nullable=False),
+    Column("drift_count", Integer, nullable=False, server_default="0"),
+    Column("asked_director", Boolean, nullable=False),
+    Column("made_at", DateTime(timezone=True), nullable=False),
+    Column("drifted", Boolean, nullable=False, server_default="false"),
+    Column("direct_ask", Boolean, nullable=False, server_default="false"),
+)
+
+journey_nudges = Table(
+    "journey_nudges",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "conversation_id",
+        Uuid,
+        ForeignKey("conversations.id", ondelete="CASCADE"),
+        nullable=False,
+        unique=True,
+    ),
+    Column(
+        "direction_id",
+        Uuid,
+        ForeignKey("directions.id", ondelete="CASCADE"),
+        nullable=False,
+    ),
+    Column("state", Text, nullable=False),
+    Column("journey_ids", JSONB, nullable=False),
+    Column("picked_journey_id", Uuid, ForeignKey("journeys.id", ondelete="SET NULL")),
+    Column("offered_at", DateTime(timezone=True), nullable=False, index=True),
+    Column("updated_at", DateTime(timezone=True), nullable=False),
+)
+
+direct_asks = Table(
+    "direct_asks",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("position", BigInteger, Identity(), nullable=False, unique=True),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "conversation_id",
+        Uuid,
+        ForeignKey("conversations.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "message_id",
+        Uuid,
+        ForeignKey("conversation_messages.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column("act_ask", JSONB(none_as_null=True)),
+    Column("step_aim", Text, nullable=False),
+    Column("next_direction", Text),
+    Column("next_journey_id", Uuid, ForeignKey("journeys.id", ondelete="SET NULL")),
+    Column("made_at", DateTime(timezone=True), nullable=False),
+)
+
+stage_plans = Table(
+    "stage_plans",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("position", BigInteger, Identity(), nullable=False, unique=True),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "journey_id",
+        Uuid,
+        ForeignKey("journeys.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "conversation_id",
+        Uuid,
+        ForeignKey("conversations.id", ondelete="SET NULL"),
+        index=True,
+    ),
+    Column(
+        "message_id",
+        Uuid,
+        ForeignKey("conversation_messages.id", ondelete="SET NULL"),
+        index=True,
+    ),
+    Column("step", Text, nullable=False),
+    Column("form", JSONB, nullable=False),
     Column("made_at", DateTime(timezone=True), nullable=False),
 )
 
@@ -682,6 +824,10 @@ formulations = Table(
     Column("reacted_at", DateTime(timezone=True)),
     Column("brush_offs", Integer, nullable=False, server_default="0"),
     Column("brushed_off_at", DateTime(timezone=True)),
+    Column("plain_name", Text, nullable=False, server_default=""),
+    Column("revised_at", DateTime(timezone=True)),
+    Column("set_aside_revised_at", DateTime(timezone=True)),
+    Column("recognition_summed_up_at", DateTime(timezone=True)),
     Column("created_at", DateTime(timezone=True), nullable=False),
     Column("updated_at", DateTime(timezone=True), nullable=False),
     CheckConstraint(
@@ -715,6 +861,7 @@ journeys = Table(
     Column("stage", Text, nullable=False),
     Column("status", Text, nullable=False),
     Column("pause_until", DateTime(timezone=True)),
+    Column("paused_at", DateTime(timezone=True)),
     Column("no_count", Integer, nullable=False, server_default="0"),
     Column("brush_offs", Integer, nullable=False, server_default="0"),
     Column("created_at", DateTime(timezone=True), nullable=False),
@@ -752,6 +899,7 @@ journey_steps = Table(
     Column("scheduled_at", DateTime(timezone=True)),
     Column("reached_at", DateTime(timezone=True)),
     Column("outcome", Text),
+    Column("outcome_context", JSONB(none_as_null=True)),
     Column("updated_at", DateTime(timezone=True), nullable=False),
     Column("follow_up_held", Boolean, nullable=False, server_default="false"),
     Column("follow_up_retry_at", DateTime(timezone=True)),
@@ -845,6 +993,7 @@ change_plans = Table(
     ),
     Column("journey_id", Uuid, ForeignKey("journeys.id", ondelete="SET NULL")),
     Column("goal", Text, nullable=False),
+    Column("goal_context", JSONB(none_as_null=True)),
     Column(
         "practice_version_id",
         Uuid,
@@ -1352,9 +1501,9 @@ check_ins = Table(
     Column("requested_by", Uuid, ForeignKey("users.id", ondelete="SET NULL")),
     Column("woven_in", Boolean, nullable=False, server_default="false"),
     Column(
-        "learning_aim_reply_plan_id",
+        "learning_aim_casual_plan_id",
         Uuid,
-        ForeignKey("reply_plans.id", ondelete="SET NULL"),
+        ForeignKey("casual_plans.id", ondelete="SET NULL"),
     ),
     Column(
         "replied_in_conversation_id",
@@ -1449,7 +1598,7 @@ model_calls = Table(
     Column("content", JSONB(none_as_null=True)),
     Column("understanding_shape", JSONB(none_as_null=True)),
     Column("check_in_shape", JSONB(none_as_null=True)),
-    Column("reply_plan_shape", JSONB(none_as_null=True)),
+    Column("casual_plan_shape", JSONB(none_as_null=True)),
     Column("curiosity_keeping_shape", JSONB(none_as_null=True)),
 )
 
@@ -1583,6 +1732,77 @@ eval_model_calls = Table(
     Column("content", JSONB(none_as_null=True)),
     Column("understanding_shape", JSONB(none_as_null=True)),
     Column("check_in_shape", JSONB(none_as_null=True)),
-    Column("reply_plan_shape", JSONB(none_as_null=True)),
+    Column("casual_plan_shape", JSONB(none_as_null=True)),
     Column("curiosity_keeping_shape", JSONB(none_as_null=True)),
+)
+
+gap_notes = Table(
+    "gap_notes",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("position", BigInteger, Identity(), nullable=False, unique=True),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "journey_id",
+        Uuid,
+        ForeignKey("journeys.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column("journey_step_id", Uuid),
+    Column(
+        "conversation_id",
+        Uuid,
+        ForeignKey("conversations.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "direction_id",
+        Uuid,
+        ForeignKey("directions.id", ondelete="SET NULL"),
+        index=True,
+    ),
+    Column("kind", Text, nullable=False),
+    Column("gap", Text, nullable=False),
+    Column("quote", Text, nullable=False),
+    Column("context", JSONB, nullable=False),
+    Column("made_at", DateTime(timezone=True), nullable=False),
+)
+
+recognition_points = Table(
+    "recognition_points",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("position", BigInteger, Identity(), nullable=False, unique=True),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "formulation_id",
+        Uuid,
+        ForeignKey("formulations.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "conversation_id",
+        Uuid,
+        ForeignKey("conversations.id", ondelete="SET NULL"),
+        index=True,
+    ),
+    Column("point", Text, nullable=False),
+    Column("quote", Text, nullable=False),
+    Column("context", JSONB, nullable=False),
+    Column("met_at", DateTime(timezone=True), nullable=False),
 )

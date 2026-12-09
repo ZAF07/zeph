@@ -52,7 +52,7 @@ Where things live, how they connect, and how to add to them. For what Zeph does,
 
 | Area | Files | What they do |
 |---|---|---|
-| Reply path | `incoming_messages.py`, `message_wait.py`, `typing_keeper.py`, `reply_gate.py`, `reply_attempt.py`, `reply_service.py`, `recent_messages.py`, `understanding.py`, `memory_retrieval.py`, `knowledge_retrieval.py`, `reply_plan.py`, `past_day.py`, `response_composition.py`, `reply_tools.py`, `conversations.py`, `transcripts.py` | A text arrives, is checked, Zeph waits for the User to pause, then Understanding → Recall → Reply Plan → Reply, and the reply is sent. |
+| Reply path | `incoming_messages.py`, `message_wait.py`, `typing_keeper.py`, `reply_gate.py`, `reply_attempt.py`, `reply_service.py`, `recent_messages.py`, `understanding.py`, `memory_retrieval.py`, `knowledge_retrieval.py`, `casual_plan.py`, `past_day.py`, `response_composition.py`, `reply_tools.py`, `conversations.py`, `transcripts.py` | A text arrives, is checked, Zeph waits for the User to pause, then Understanding → Recall → Casual Plan → Reply, and the reply is sent. |
 | Reply tools | `chat_settings.py`, `web_search.py`, `stickers.py`, `sticker_adding.py`, `personal_stickers.py`, `photos.py` | Tools a reply may call: change settings in chat, search the web, send stickers and photos. Also the Sticker Library and Personal Stickers. |
 | Conversation end and scheduled work | `scheduled_work.py`, `post_conversation.py`, `familiarity.py`, `user_portrait.py`, `move_outcomes.py`, `message_retention.py` | Each scheduler tick ends quiet Conversations and runs their end steps (Day Summary, User Memory, Life Threads, Patterns, Curiosities, Move Outcomes, Familiarity, the User Portrait, …), sends due Check-ins and deletes old messages. |
 | User Memory | `user_memory.py`, `life_threads.py`, `memory_categories.py`, `user_data.py` | Memory Items, Day Summaries, Life Threads and Memory Categories; what the User sees and deletes; Delete My Data and Account Deletion. |
@@ -112,7 +112,7 @@ with self._repositories.transaction() as transaction:
 2. `handle` (`core/incoming_messages.py`) finds the Telegram Connection and adds the work to the User's line on the `UserWorkQueue`.
 3. Each text is saved and checked for crisis (`ReplyGate.screen`, which calls the `Safeguard`). Then the `Timer` waits for the User to pause (`message_wait`).
 4. When the wait ends, a `UserSnapshot` is read and `ReplyService.handle` runs (`core/reply_service.py`).
-5. `ReplyGate.check` applies the house rules (Delete My Data, the Daily Message Limit). Then the steps run in order: Recent Messages, Understanding, Life Threads, Patterns, Curiosities, Move Outcomes, Reply Plan, Recall (memory and Knowledge), Reply (`ResponseComposer.compose`).
+5. `ReplyGate.check` applies the house rules (Delete My Data, the Daily Message Limit). Then the steps run in order: Recent Messages, Understanding, Life Threads, Patterns, Curiosities, Move Outcomes, Casual Plan, Recall (memory and Knowledge), Reply (`ResponseComposer.compose`).
 6. Each model call goes through the `ChatModel` port (OpenRouter adapter). Each read and write goes through `Repositories` (Postgres adapter).
 7. `ConversationService.deliver_reply` sends the reply through the `ChatChannel` port (Telegram adapter).
 8. Later, a scheduler tick (`ScheduledWork.tick`) ends the quiet Conversation and runs `PostConversationProcessor.process`.

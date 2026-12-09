@@ -1,9 +1,9 @@
 """The Learning Aims Zeph held in a Conversation, each as it last stood (ADR-0037).
 
-Each Reply Plan writes the aim it holds, so one aim runs across several
-Reply Plans. A Reply Plan can only name a Curiosity or Life Thread from the
+Each Casual Plan writes the aim it holds, so one aim runs across several
+Casual Plans. A Casual Planner can only name a Curiosity or Life Thread from the
 lists it was shown, and a Curiosity once asked leaves the due list, so a
-later Reply Plan may hold the same aim without naming it: the pointer is
+later Casual Planner may hold the same aim without naming it: the pointer is
 carried on from earlier in the run.
 """
 
@@ -11,7 +11,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from uuid import UUID
 
-from companion.core.models import LearningAim, LearningAimStatus, ReplyPlan
+from companion.core.models import CasualPlan, LearningAim, LearningAimStatus
 
 BRUSHED_OFF = "brushed_off"
 
@@ -22,7 +22,7 @@ class AimAsItLastStood:
 
     Attributes:
         aim: Its last state, pointing at the Curiosity or Life Thread it came
-            from if any Reply Plan of its run named one.
+            from if any Casual Plan of its run named one.
         brushed_off: Whether the User brushed it off: it was set aside as
             brushed off, or the aim after it says it changed because of one.
     """
@@ -66,8 +66,8 @@ def drops_a_pointer(earlier: LearningAim, later: LearningAim) -> bool:
     """Check a later aim names nothing where the earlier one named something.
 
     Args:
-        earlier: The aim of the Reply Plan before.
-        later: The aim of this Reply Plan.
+        earlier: The aim of the Casual Plan before.
+        later: The aim of this Casual Plan.
 
     Returns:
         True when the earlier aim points at a Curiosity or Life Thread and
@@ -79,7 +79,7 @@ def drops_a_pointer(earlier: LearningAim, later: LearningAim) -> bool:
 
 
 def continues(earlier: LearningAim, later: LearningAim) -> bool:
-    """Check a later Reply Plan's aim is the same aim as the one before it.
+    """Check a later Casual Plan's aim is the same aim as the one before it.
 
     It is when it comes from the same place, points at nothing else, and
     keeps the same words. In other words it still is when it names what
@@ -89,8 +89,8 @@ def continues(earlier: LearningAim, later: LearningAim) -> bool:
     moved on to a Curiosity already asked, which the list no longer shows.
 
     Args:
-        earlier: The aim of the Reply Plan before.
-        later: The aim of this Reply Plan.
+        earlier: The aim of the Casual Plan before.
+        later: The aim of this Casual Plan.
 
     Returns:
         Whether it continues the earlier aim.
@@ -114,7 +114,7 @@ def with_pointer_from_same_words(
     """Give an aim that names nothing the pointer of an earlier aim in the same words.
 
     Args:
-        aim: The aim, as this Reply Plan wrote it.
+        aim: The aim, as this Casual Plan wrote it.
         held: The aims held before it, oldest first.
 
     Returns:
@@ -132,7 +132,7 @@ def carry_pointer(earlier: LearningAim, later: LearningAim) -> LearningAim:
 
     Args:
         earlier: The aim as it stood before.
-        later: The same aim, as this Reply Plan wrote it.
+        later: The same aim, as this Casual Plan wrote it.
 
     Returns:
         The later aim, pointing where the earlier one did when it names
@@ -166,23 +166,23 @@ def same_aim_key(aim: LearningAim) -> tuple[object, ...]:
     return (aim.source, aim.thread_id, aim.aim)
 
 
-def aims_held_in(reply_plans: Sequence[ReplyPlan]) -> list[AimAsItLastStood]:
+def aims_held_in(casual_plans: Sequence[CasualPlan]) -> list[AimAsItLastStood]:
     """List the Learning Aims Zeph held in a Conversation, each as it last stood.
 
     An aim Zeph came back to after another one is listed once, where it
     last stood.
 
     Args:
-        reply_plans: The Conversation's Reply Plans, oldest first; the
+        casual_plans: The Conversation's Casual Plans, oldest first; the
             fallback ones and those with no aim are skipped.
 
     Returns:
         The aims, in the order they were last held.
     """
     held: list[AimAsItLastStood] = []
-    for reply_plan in reply_plans:
-        aim = reply_plan.form.learning_aim
-        if reply_plan.is_fallback or aim is None:
+    for casual_plan in casual_plans:
+        aim = casual_plan.form.learning_aim
+        if casual_plan.is_fallback or aim is None:
             continue
         brushed_off_now = aim.changed_because == BRUSHED_OFF
         previous = held[-1] if held else None
@@ -204,18 +204,18 @@ def aims_held_in(reply_plans: Sequence[ReplyPlan]) -> list[AimAsItLastStood]:
     return [item for item in held if last_of_each[same_aim_key(item.aim)] is item]
 
 
-def learned_curiosity_ids(reply_plans: Sequence[ReplyPlan]) -> set[UUID]:
+def learned_curiosity_ids(casual_plans: Sequence[CasualPlan]) -> set[UUID]:
     """Find the Curiosities a Learning Aim of the Conversation marked learned.
 
     Args:
-        reply_plans: The Conversation's Reply Plans, oldest first.
+        casual_plans: The Conversation's Casual Plans, oldest first.
 
     Returns:
         The IDs of the Curiosities whose aim last stood as learned.
     """
     return {
         item.aim.curiosity_id
-        for item in aims_held_in(reply_plans)
+        for item in aims_held_in(casual_plans)
         if item.aim.curiosity_id is not None
         and item.aim.status == LearningAimStatus.LEARNED
     }

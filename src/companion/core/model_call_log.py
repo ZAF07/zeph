@@ -7,6 +7,7 @@ from uuid import UUID, uuid4
 
 from companion.core.errors import NotFoundError
 from companion.core.models import (
+    CasualPlanShape,
     ChatLine,
     CheckInShape,
     CuriosityKeepingShape,
@@ -18,7 +19,6 @@ from companion.core.models import (
     ModelCallTraceOverview,
     ModelStep,
     OfferedTool,
-    ReplyPlanShape,
     TraceKind,
     UnderstandingShape,
     UserRole,
@@ -180,25 +180,25 @@ class ModelCallLog:
         except Exception:
             logger.exception("Could not save an Understanding's shape")
 
-    def record_reply_plan_shape(
-        self, snapshot: UserSnapshot, shape: ReplyPlanShape
+    def record_casual_plan_shape(
+        self, snapshot: UserSnapshot, shape: CasualPlanShape
     ) -> None:
-        """Record the shape of the Reply Plan its trace's call just made.
+        """Record the shape of the Casual Plan its trace's call just made.
 
-        The shape lands on the trace's newest Reply Plan call, so it must
+        The shape lands on the trace's newest Casual Planner call, so it must
         come after that call is recorded. Saving never raises: a failure is
         logged and the reply goes on.
 
         Args:
-            snapshot: The User the Reply Plan was for, with its trace.
-            shape: The Reply Plan's shape.
+            snapshot: The User the Casual Planner was for, with its trace.
+            shape: The Casual Plan's shape.
         """
         try:
-            self._repositories.model_calls.set_reply_plan_shape(
+            self._repositories.model_calls.set_casual_plan_shape(
                 snapshot.trace.id, shape
             )
         except Exception:
-            logger.exception("Could not save a Reply Plan's shape")
+            logger.exception("Could not save a Casual Plan's shape")
 
     def record_check_in_shape(
         self, snapshot: UserSnapshot, shape: CheckInShape

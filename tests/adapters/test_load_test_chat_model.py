@@ -14,6 +14,7 @@ from companion.adapters.load_test.chat_model import (
     shape_of,
 )
 from companion.adapters.postgres.repositories import build_postgres_repositories
+from companion.core.casual_planner import read_casual_plan_form
 from companion.core.chat_settings import CLAIM_CHECK_PROMPT
 from companion.core.check_ins import read_check_in_decision
 from companion.core.curiosities import (
@@ -21,13 +22,19 @@ from companion.core.curiosities import (
     NO_DUE_CURIOSITIES,
     read_curiosity_keeping_answer,
 )
+from companion.core.direction_rules import DirectionChoice, read_director_choice
+from companion.core.gap_rules import read_gap_match_answer
 from companion.core.life_threads import read_thread_keeping_answer
-from companion.core.models import ChatLine, ChatRole, PhotoImage
+from companion.core.models import ChatLine, ChatRole, Direction, PhotoImage
 from companion.core.move_outcomes import read_move_outcome_keeping_answer
 from companion.core.personal_stickers import read_stickers_to_keep
 from companion.core.platform_settings import (
+    ACT_STAGE_PLANNER_PROMPT,
+    CASUAL_PLANNER_PROMPT,
     CHECK_IN_PROMPT,
+    CONVERSATION_DIRECTOR_PROMPT,
     CURIOSITY_KEEPING_PROMPT,
+    GAP_MATCH_PROMPT,
     LIFE_THREAD_KEEPING_PROMPT,
     MEMORY_PROCESSING_PROMPT,
     MOVE_OUTCOME_KEEPING_PROMPT,
@@ -35,12 +42,13 @@ from companion.core.platform_settings import (
     PERSONA_OUTLOOK,
     PERSONAL_STICKER_KEEPING_PROMPT,
     PORTRAIT_PROMPT,
-    REPLY_PLAN_PROMPT,
+    REFLECT_STAGE_PLANNER_PROMPT,
     SAFEGUARD_PROMPT,
+    STEP_CHECK_PROMPT,
+    UNDERSTAND_STAGE_PLANNER_PROMPT,
     UNDERSTANDING_PROMPT,
 )
 from companion.core.post_conversation import read_processing_answer
-from companion.core.reply_plan import read_reply_plan_form
 from companion.core.safeguard import read_risk_type
 from companion.core.understanding import read_understanding_form
 from companion.core.woven_check_ins import BROUGHT_UP_CHECK_PROMPT
@@ -95,9 +103,29 @@ def test_every_call_shape_is_told_apart_by_its_instructions(engine: Engine) -> N
         == CallShape.UNDERSTANDING
     )
     assert (
-        shape_of(f"{outlook}\n\n{settings.get(REPLY_PLAN_PROMPT)}", settings)
-        == CallShape.REPLY_PLAN
+        shape_of(settings.get(CONVERSATION_DIRECTOR_PROMPT), settings)
+        == CallShape.CONVERSATION_DIRECTOR
     )
+    assert shape_of(settings.get(GAP_MATCH_PROMPT), settings) == CallShape.GAP_MATCH
+    assert (
+        shape_of(f"{outlook}\n\n{settings.get(CASUAL_PLANNER_PROMPT)}", settings)
+        == CallShape.CASUAL_PLANNER
+    )
+    assert (
+        shape_of(
+            f"{outlook}\n\n{settings.get(UNDERSTAND_STAGE_PLANNER_PROMPT)}", settings
+        )
+        == CallShape.UNDERSTAND_STAGE_PLANNER
+    )
+    assert (
+        shape_of(f"{outlook}\n\n{settings.get(REFLECT_STAGE_PLANNER_PROMPT)}", settings)
+        == CallShape.REFLECT_STAGE_PLANNER
+    )
+    assert (
+        shape_of(f"{outlook}\n\n{settings.get(ACT_STAGE_PLANNER_PROMPT)}", settings)
+        == CallShape.ACT_STAGE_PLANNER
+    )
+    assert shape_of(settings.get(STEP_CHECK_PROMPT), settings) == CallShape.STEP_CHECK
     assert (
         shape_of(f"{persona}\n\n{settings.get(CHECK_IN_PROMPT)}", settings)
         == CallShape.CHECK_IN
@@ -146,8 +174,12 @@ def test_each_canned_answer_is_read_by_the_app_as_a_real_answer(
 
     assert read_risk_type(keeping(SAFEGUARD_PROMPT)) is not None
     assert read_understanding_form(keeping(UNDERSTANDING_PROMPT)) is not None
-    plan = ask(chat_model, f"{outlook}\n\n{settings.get(REPLY_PLAN_PROMPT)}")
-    assert read_reply_plan_form(plan, [], NO_DUE_CURIOSITIES, {}) is not None
+    assert read_director_choice(keeping(CONVERSATION_DIRECTOR_PROMPT), []) == (
+        DirectionChoice(Direction.CASUAL, None, "Load test.")
+    )
+    assert read_gap_match_answer(keeping(GAP_MATCH_PROMPT), [], []) == []
+    plan = ask(chat_model, f"{outlook}\n\n{settings.get(CASUAL_PLANNER_PROMPT)}")
+    assert read_casual_plan_form(plan, [], NO_DUE_CURIOSITIES, {}) is not None
     decision = read_check_in_decision(
         ask(
             chat_model,

@@ -22,17 +22,54 @@ describe("eval case addresses", () => {
 });
 
 describe("the Journey judging Eval", () => {
-  it("is listed last, by name, with its article and page address", () => {
-    expect(evalOrder.at(-1)).toBe("journey_judging");
+  it("is listed by name, with its article and page address", () => {
+    expect(evalOrder.at(-6)).toBe("journey_judging");
     expect(describeEvals(["journey_judging"])).toBe("Journey judging");
     expect(caseOf("journey_judging")).toBe("A Journey judging case");
     expect(toEvalName("journey_judging")).toBe("journey_judging");
   });
 });
 
+describe("the Conversation Director Eval", () => {
+  it("is listed by name, with its article and page address", () => {
+    expect(evalOrder.at(-5)).toBe("conversation_director");
+    expect(describeEvals(["conversation_director"])).toBe(
+      "Conversation Director",
+    );
+    expect(caseOf("conversation_director")).toBe(
+      "A Conversation Director case",
+    );
+    expect(toEvalName("conversation_director")).toBe("conversation_director");
+  });
+});
+
+describe("the Stage Planner and Step Check Evals", () => {
+  it("are listed last, by name, with their articles and page addresses", () => {
+    expect(evalOrder.slice(-4)).toEqual([
+      "understand_stage_planner",
+      "step_check",
+      "reflect_stage_planner",
+      "act_stage_planner",
+    ]);
+    expect(caseOf("act_stage_planner")).toBe("An Act Stage Planner case");
+    expect(caseOf("reflect_stage_planner")).toBe(
+      "A Reflect Stage Planner case",
+    );
+    expect(toEvalName("reflect_stage_planner")).toBe("reflect_stage_planner");
+    expect(describeEvals(["understand_stage_planner", "step_check"])).toBe(
+      "Understand Stage Planner, Step Check",
+    );
+    expect(caseOf("understand_stage_planner")).toBe(
+      "An Understand Stage Planner case",
+    );
+    expect(caseOf("step_check")).toBe("A Step Check case");
+    expect(toEvalName("step_check")).toBe("step_check");
+  });
+});
+
 describe("the Observation and Formulation Evals", () => {
   it("are listed after the others, by name", () => {
-    expect(evalOrder.slice(-3, -1)).toEqual(["observation", "formulation"]);
+    expect(evalOrder.slice(-8, -6)).toEqual(["observation", "formulation"]);
     expect(describeEvals(["observation", "formulation"])).toBe(
       "Observation, Formulation",
     );

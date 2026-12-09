@@ -41,9 +41,9 @@ CARRIED_BY_THE_CHECK_IN = "The Check-in they are replying to opened with this ai
 SHOWN_TO_THE_CHECK_IN = "What you were trying to understand about them"
 
 
-def reply_plan_saw(chat_model: ScriptedChatModel) -> str:
-    """What the newest Reply Plan call was given."""
-    return chat_model.reply_plan_calls[-1].history[0].text
+def casual_planner_saw(chat_model: ScriptedChatModel) -> str:
+    """What the newest Casual Planner call was given."""
+    return chat_model.casual_planner_calls[-1].history[0].text
 
 
 def talk_about_money_then_end(
@@ -54,7 +54,7 @@ def talk_about_money_then_end(
     seeded_settings: dict[str, Any],
     learning_aim: dict[str, Any],
 ) -> None:
-    """Have a Conversation whose Reply Plan holds an aim, then let it end."""
+    """Have a Conversation whose Casual Planner holds an aim, then let it end."""
     reply_to(client, chat_model, "they cut my salary by 30%", learning_aim=learning_aim)
     end_current_conversation(chat_model, clock, scheduler, seeded_settings, [])
 
@@ -86,19 +86,19 @@ def set_up_due_check_in_after_money_talk(
 
 
 def carried_aim_ids(engine: Engine) -> list[object]:
-    """The Reply Plan each sent Check-in carried the aim of, oldest first."""
+    """The Casual Plan each sent Check-in carried the aim of, oldest first."""
     with engine.connect() as connection:
         return list(
             connection.execute(
                 text(
-                    "SELECT learning_aim_reply_plan_id FROM check_ins "
+                    "SELECT learning_aim_casual_plan_id FROM check_ins "
                     "WHERE outcome = 'sent' ORDER BY decided_at"
                 )
             ).scalars()
         )
 
 
-def test_the_first_reply_plan_after_a_break_sees_the_previous_aim(
+def test_the_first_casual_planner_after_a_break_sees_the_previous_aim(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -115,7 +115,7 @@ def test_the_first_reply_plan_after_a_break_sees_the_previous_aim(
 
     reply_to(client, chat_model, "ok back, where were we")
 
-    assert f"{CARRIED_OVER_A_BREAK}{MONEY_AIM_LINE}" in reply_plan_saw(chat_model)
+    assert f"{CARRIED_OVER_A_BREAK}{MONEY_AIM_LINE}" in casual_planner_saw(chat_model)
 
 
 def test_the_previous_aim_is_not_shown_once_out_of_recent_messages(
@@ -136,7 +136,7 @@ def test_the_previous_aim_is_not_shown_once_out_of_recent_messages(
 
     reply_to(client, chat_model, "morning!")
 
-    assert CARRIED_OVER_A_BREAK not in reply_plan_saw(chat_model)
+    assert CARRIED_OVER_A_BREAK not in casual_planner_saw(chat_model)
 
 
 @pytest.mark.parametrize(
@@ -239,13 +239,13 @@ def test_a_reply_to_a_check_in_that_carried_the_aim_picks_it_back_up(
 
     reply_to(client, chat_model, "honestly still stressing about it")
 
-    first = reply_plan_saw(chat_model)
+    first = casual_planner_saw(chat_model)
     assert f"{CARRIED_BY_THE_CHECK_IN}, to pick back up: {MONEY_AIM_LINE}" in first
     assert CARRIED_OVER_A_BREAK not in first
 
     reply_to(client, chat_model, "mum said she'd help a bit")
 
-    assert CARRIED_BY_THE_CHECK_IN not in reply_plan_saw(chat_model)
+    assert CARRIED_BY_THE_CHECK_IN not in casual_planner_saw(chat_model)
 
 
 @pytest.mark.parametrize("aim", [False, None, "yes"])
@@ -277,7 +277,7 @@ def test_a_check_in_that_did_not_carry_the_aim_links_none(
     reply_to(client, chat_model, "pretty chill")
 
     assert carried_aim_ids(engine) == [None]
-    assert CARRIED_BY_THE_CHECK_IN not in reply_plan_saw(chat_model)
+    assert CARRIED_BY_THE_CHECK_IN not in casual_planner_saw(chat_model)
 
 
 def test_the_seeded_check_in_prompt_may_open_with_an_unfinished_aim(
@@ -327,7 +327,7 @@ def test_the_migration_keeps_a_check_in_prompt_an_admin_edited(
     assert stored_setting(engine, "check_in_prompt") == "Our own Check-in prompt."
 
 
-def test_an_aim_the_last_reply_plan_dropped_is_not_carried_over(
+def test_an_aim_the_last_casual_planner_dropped_is_not_carried_over(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -344,4 +344,4 @@ def test_an_aim_the_last_reply_plan_dropped_is_not_carried_over(
 
     reply_to(client, chat_model, "back")
 
-    assert CARRIED_OVER_A_BREAK not in reply_plan_saw(chat_model)
+    assert CARRIED_OVER_A_BREAK not in casual_planner_saw(chat_model)

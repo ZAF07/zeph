@@ -14,13 +14,18 @@ from companion.core.models import (
     ChangePlan,
     ChangePlanStatus,
     ChangePlanTry,
+    EvidenceContext,
     KnowledgeEntry,
     ReviewResult,
 )
 
 
 def new_change_plan(
-    user_id: UUID, journey_id: UUID, goal: str, now: datetime
+    user_id: UUID,
+    journey_id: UUID,
+    goal: str,
+    now: datetime,
+    goal_context: EvidenceContext | None = None,
 ) -> ChangePlan:
     """Make the Change Plan of an Act Journey.
 
@@ -29,9 +34,11 @@ def new_change_plan(
         journey_id: The Act Journey.
         goal: What they want to be different, in their own words.
         now: When it is made.
+        goal_context: The exchange around the goal and a note on what it
+            shows; None for none.
 
     Returns:
-        An active Change Plan with only its goal.
+        An active Change Plan with only its goal and its context.
     """
     return ChangePlan(
         id=uuid4(),
@@ -40,6 +47,7 @@ def new_change_plan(
         goal=goal,
         created_at=now,
         updated_at=now,
+        goal_context=goal_context,
     )
 
 
@@ -98,20 +106,30 @@ def with_plan(
     )
 
 
-def with_try(change_plan: ChangePlan, how_it_went: str, now: datetime) -> ChangePlan:
-    """Keep how a try went.
+def with_try(
+    change_plan: ChangePlan,
+    how_it_went: str,
+    now: datetime,
+    context: EvidenceContext | None = None,
+) -> ChangePlan:
+    """Keep how a try went, with the exchange it was said in.
 
     Args:
         change_plan: The Change Plan.
         how_it_went: What the User said, in their words; "" for nothing.
         now: When they said it.
+        context: The exchange around what they said and a note on what it
+            shows; None for none.
 
     Returns:
         The Change Plan with that try added last.
     """
     return replace(
         change_plan,
-        tries=(*change_plan.tries, ChangePlanTry(at=now, how_it_went=how_it_went)),
+        tries=(
+            *change_plan.tries,
+            ChangePlanTry(at=now, how_it_went=how_it_went, context=context),
+        ),
         updated_at=now,
     )
 

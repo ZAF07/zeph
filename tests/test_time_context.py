@@ -200,7 +200,7 @@ def test_a_check_in_sees_when_each_curiosity_was_saved() -> None:
     )
 
 
-def test_the_reply_plan_sees_the_day_and_time_each_curiosity_was_saved() -> None:
+def test_the_casual_planner_sees_the_day_and_time_each_curiosity_was_saved() -> None:
     due = DueCuriosities(
         offered=(NumberedCuriosity(1, a_curiosity()),),
         raised_here=0,

@@ -185,7 +185,7 @@ describe("NeedsManager", () => {
     expect(card.getByLabelText("Curiosities")).toHaveValue("never");
     expect(
       card.getByText(
-        "Whether the Reply Plan asks a due Curiosity while this Need is picked. Ask by default means it asks one or says why not.",
+        "Whether the Casual Planner asks a due Curiosity while this Need is picked. Ask by default means it asks one or says why not.",
       ),
     ).toBeVisible();
     expect(

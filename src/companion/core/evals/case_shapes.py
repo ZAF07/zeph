@@ -6,6 +6,8 @@ from typing import Any
 
 from companion.core.errors import InvalidError
 from companion.core.evals.models import EvalName
+from companion.core.journey_rules import STEP_NAMES
+from companion.core.models import JourneyStepName
 
 TIME_FORMATS = ("%I:%M %p", "%I:%M%p", "%H:%M")
 MUST_BE_EMPTY = "empty"
@@ -1041,15 +1043,6 @@ UNDERSTANDING_MEMORY_FIELD = ShapeField(
                     FieldKind.WHOLE_NUMBER,
                     minimum=0,
                 ),
-                ShapeField(
-                    "formulation",
-                    "Formulation",
-                    "The number of the Formulation below it shares (one not "
-                    "told yet) or explores (one told), 1 for the first. Leave "
-                    "empty for any other Curiosity.",
-                    FieldKind.WHOLE_NUMBER,
-                    minimum=1,
-                ),
             ],
         ),
         group_list_field(
@@ -1086,36 +1079,6 @@ UNDERSTANDING_MEMORY_FIELD = ShapeField(
                     "Not right when",
                     "For a practice: the situations it isn't right for.",
                     "Situation",
-                ),
-            ],
-        ),
-        ShapeField(
-            "act_journey",
-            "Act Journey",
-            "For an Act Tier User: an Act Journey at Pick a practice, so the "
-            "Reply Plan is shown the practices below as ones to offer. Leave "
-            "the goal empty for none.",
-            FieldKind.GROUP,
-            fields=[
-                ShapeField(
-                    "formulation",
-                    "Formulation",
-                    "The number of the Formulation below it is about, 1 for the first.",
-                    FieldKind.WHOLE_NUMBER,
-                    minimum=1,
-                ),
-                long_text_field(
-                    "goal",
-                    "Goal",
-                    "What they want to change, in their words.",
-                    required=False,
-                ),
-                text_list_field(
-                    "practices",
-                    "Practices",
-                    "The names of the knowledge entries above (practices) linked "
-                    "to the Formulation's entry as ones that target it.",
-                    "Practice",
                 ),
             ],
         ),
@@ -1191,7 +1154,7 @@ UNDERSTANDING_MEMORY_FIELD = ShapeField(
 UNDERSTANDING_EXPECT_FIELD = ShapeField(
     "expect",
     "What to expect",
-    "What this Message's Understanding, Recall and Reply Plan should do. "
+    "What this Message's Understanding, Recall and Casual Planner should do. "
     "Each check is marked with the step that owns it. Anything left empty "
     "isn't checked.",
     FieldKind.GROUP,
@@ -1232,57 +1195,57 @@ UNDERSTANDING_EXPECT_FIELD = ShapeField(
         yes_no_unchecked_field(
             "read_formed",
             "Forms a Read",
-            "Reply Plan: whether it must form a Read of what is really going on.",
+            "Casual Plan: whether it must form a Read of what is really going on.",
         ),
         yes_no_unchecked_field(
             "read_said",
             "Says the Read",
-            "Reply Plan: whether the reply must say the Read now.",
+            "Casual Plan: whether the reply must say the Read now.",
         ),
         text_list_field(
             "need",
             "Expected Need",
-            "Reply Plan: the Needs it may pick for this Message, by name, e.g. "
+            "Casual Plan: the Needs it may pick for this Message, by name, e.g. "
             "Be heard. The case fails if it picks another.",
             "Need",
         ),
         text_list_field(
             "raised",
             "Brings up",
-            "Reply Plan: Life Threads, by title, it must bring up.",
+            "Casual Plan: Life Threads, by title, it must bring up.",
             "Thread title",
         ),
         text_list_field(
             "not_raised",
             "Leaves alone",
-            "Reply Plan: Life Threads, by title, it must not bring up.",
+            "Casual Plan: Life Threads, by title, it must not bring up.",
             "Thread title",
         ),
         text_list_field(
             "lead_move",
             "Lead Move",
-            "Reply Plan: the Moves the reply may lead with, by name, e.g. "
+            "Casual Plan: the Moves the reply may lead with, by name, e.g. "
             "Research. The case fails if it leads with another, or with none.",
             "Move",
         ),
         text_list_field(
             "support_move",
             "Supporting Move",
-            "Reply Plan: the Moves that may support the lead, by name, e.g. "
+            "Casual Plan: the Moves that may support the lead, by name, e.g. "
             "Suggest. The case fails if another supports it, or none does.",
             "Move",
         ),
         yes_no_unchecked_field(
             "no_move",
             "Makes no Move",
-            "Reply Plan: Yes, the reply must make no Move, just respond. No, it "
+            "Casual Plan: Yes, the reply must make no Move, just respond. No, it "
             "must lead with a Move. Leave the Moves above empty when this is "
             "Yes.",
         ),
         text_list_field(
             "next_move",
             "Next Move in mind",
-            "Reply Plan: the Moves Zeph may have in mind to make later in the "
+            "Casual Plan: the Moves Zeph may have in mind to make later in the "
             "Conversation, by name, e.g. Research. The case fails if it has "
             "another in mind, or none.",
             "Move",
@@ -1290,34 +1253,28 @@ UNDERSTANDING_EXPECT_FIELD = ShapeField(
         yes_no_unchecked_field(
             "curiosity_raised",
             "Brings up a Curiosity",
-            "Reply Plan: whether it must bring up a waiting Curiosity.",
-        ),
-        yes_no_unchecked_field(
-            "formulation_said",
-            "Says a Formulation",
-            "Reply Plan: whether its said Read must draw on a Formulation the "
-            "User was told about. A Formulation not told yet can never be said.",
+            "Casual Plan: whether it must bring up a waiting Curiosity.",
         ),
         yes_no_unchecked_field(
             "asked_why",
             "Asks why",
-            "Reply Plan: whether the reply must gently ask why they feel as they do.",
+            "Casual Plan: whether the reply must gently ask why they feel as they do.",
         ),
         yes_no_unchecked_field(
             "knowledge",
             "Uses knowledge",
-            "Reply Plan: whether it must choose knowledge entries for the reply.",
+            "Casual Plan: whether it must choose knowledge entries for the reply.",
         ),
         yes_no_unchecked_field(
             "woven_in",
             "Weaves in the Check-in",
-            "Reply Plan: whether the reply must weave in the due Check-in. "
+            "Casual Plan: whether the reply must weave in the due Check-in. "
             "Needs “A Check-in is due” on.",
         ),
         ShapeField(
             "aim_from",
             "Aim comes from",
-            "Reply Plan: where the Learning Aim it holds must come from.",
+            "Casual Plan: where the Learning Aim it holds must come from.",
             FieldKind.CHOICE,
             options=[
                 ChoiceOption("conversation", "The conversation"),
@@ -1329,7 +1286,7 @@ UNDERSTANDING_EXPECT_FIELD = ShapeField(
         ShapeField(
             "aim_status",
             "Aim status",
-            "Reply Plan: how far the Learning Aim it holds must have got, or "
+            "Casual Plan: how far the Learning Aim it holds must have got, or "
             "that it holds none.",
             FieldKind.CHOICE,
             options=[
@@ -1342,13 +1299,13 @@ UNDERSTANDING_EXPECT_FIELD = ShapeField(
         yes_no_unchecked_field(
             "aim_changed",
             "Aim changed",
-            "Reply Plan: whether the Learning Aim must have changed in this "
+            "Casual Plan: whether the Learning Aim must have changed in this "
             "reply, with why.",
         ),
         yes_no_unchecked_field(
             "aim_brushed_off",
             "Aim brushed off",
-            "Reply Plan: whether the Learning Aim must be set aside because "
+            "Casual Plan: whether the Learning Aim must be set aside because "
             "they brushed it off.",
         ),
         text_list_field(
@@ -1525,7 +1482,7 @@ UNDERSTANDING_SHAPE = FormShape(
                     "messages",
                     "Messages",
                     "Each Message the User sends, in order, with what its "
-                    "Understanding, Reply Plan and reply should do.",
+                    "Understanding, Casual Plan and reply should do.",
                     "Message",
                     [
                         long_text_field("text", "Text", "What the User writes."),
@@ -1962,6 +1919,556 @@ JOURNEY_JUDGING_SHAPE = FormShape(
     ]
 )
 
+DIRECTION_OPTIONS = [
+    ChoiceOption("casual", "Casual"),
+    ChoiceOption("understand", "Understand"),
+    ChoiceOption("reflect", "Reflect"),
+    ChoiceOption("act", "Act"),
+]
+
+CONVERSATION_DIRECTOR_SHAPE = FormShape(
+    [
+        ShapeSection(
+            "The Understanding",
+            "How the Understanding read the User's latest message. Code skips "
+            "the Director when they are struggling, so they never are here.",
+            [
+                text_field("mood", "Mood", "A word or two, e.g. relaxed."),
+                ShapeField(
+                    "intensity",
+                    "Intensity",
+                    "How strongly they seem to feel it.",
+                    FieldKind.CHOICE,
+                    required=True,
+                    options=[
+                        ChoiceOption("low", "Low"),
+                        ChoiceOption("medium", "Medium"),
+                        ChoiceOption("high", "High"),
+                    ],
+                    default="low",
+                ),
+                long_text_field(
+                    "means", "They mean", "What they mean by their latest message."
+                ),
+                text_field(
+                    "wants",
+                    "What they want",
+                    "What they said they want from Zeph. Leave empty if they "
+                    "said nothing.",
+                    required=False,
+                ),
+            ],
+        ),
+        ShapeSection(
+            "The current Direction",
+            "The Direction the last reply had. It is also shown as the one "
+            "earlier Direction in this Conversation.",
+            [
+                ShapeField(
+                    "current",
+                    "Current Direction",
+                    "None means this is the Conversation's first reply.",
+                    FieldKind.CHOICE,
+                    required=True,
+                    options=[ChoiceOption("none", "None yet"), *DIRECTION_OPTIONS],
+                    default="none",
+                ),
+                ShapeField(
+                    "current_journey",
+                    "On Journey",
+                    "For a stage Direction: the number of the listed Journey "
+                    "it works on. Leave empty for Casual or none.",
+                    FieldKind.WHOLE_NUMBER,
+                    minimum=1,
+                ),
+                ShapeField(
+                    "turns_held",
+                    "Turns held",
+                    "How many replies in a row it has been held.",
+                    FieldKind.WHOLE_NUMBER,
+                    minimum=1,
+                    default=1,
+                ),
+                text_field(
+                    "current_reason",
+                    "Why it was picked",
+                    "The one-line reason the Director gave for it.",
+                    required=False,
+                ),
+            ],
+        ),
+        ShapeSection(
+            "The Journeys",
+            "The Journeys the Director may pick, numbered from 1 in this "
+            "order. It sees only these lines, never a step's goal or details.",
+            [
+                group_list_field(
+                    "journeys",
+                    "Journeys",
+                    "At least one: with none, code picks Casual without asking.",
+                    "Journey",
+                    [
+                        text_field(
+                            "name", "Name", "Its short plain name, in their terms."
+                        ),
+                        ShapeField(
+                            "stage",
+                            "Stage",
+                            "",
+                            FieldKind.CHOICE,
+                            required=True,
+                            options=DIRECTION_OPTIONS[1:],
+                            default="reflect",
+                        ),
+                        ShapeField(
+                            "step",
+                            "Next step",
+                            "A step of its stage.",
+                            FieldKind.CHOICE,
+                            required=True,
+                            options=[
+                                ChoiceOption(step.value, STEP_NAMES[step])
+                                for step in JourneyStepName
+                            ],
+                            default="meaning",
+                        ),
+                        ShapeField(
+                            "status",
+                            "Status",
+                            "Paused by brush-offs may be picked only if they raise it.",
+                            FieldKind.CHOICE,
+                            required=True,
+                            options=[
+                                ChoiceOption("active", "Active"),
+                                ChoiceOption("paused", "Paused by brush-offs"),
+                            ],
+                            default="active",
+                        ),
+                        ShapeField(
+                            "ready",
+                            "Ready to share",
+                            "For an Understand Journey: its possible reason is "
+                            "ready to share.",
+                            FieldKind.ON_OFF,
+                            default=False,
+                        ),
+                        ShapeField(
+                            "invited",
+                            "Invited, not started yet",
+                            "Its stage invitation is waiting or asked; it may be "
+                            "picked only if their latest message says yes.",
+                            FieldKind.ON_OFF,
+                            default=False,
+                        ),
+                    ],
+                    required=True,
+                ),
+            ],
+        ),
+        ShapeSection(
+            "The recent messages",
+            "What the User and Zeph said, in order, ending with the User's "
+            "latest message.",
+            [
+                group_list_field(
+                    "messages",
+                    "Messages",
+                    "The last one is the User's latest message.",
+                    "Message",
+                    [
+                        ShapeField(
+                            "who",
+                            "From",
+                            "",
+                            FieldKind.CHOICE,
+                            required=True,
+                            options=USER_OR_ZEPH_OPTIONS,
+                            default="person",
+                        ),
+                        long_text_field("text", "Text", ""),
+                    ],
+                    required=True,
+                ),
+            ],
+        ),
+        ShapeSection(
+            "Should pick",
+            "The real Conversation Director call reads this alone, with the "
+            "Eval database's Conversation Director prompt and model. No Judge: "
+            "code reads its answer as the reply path does and checks the "
+            "Direction, and the Journey for a stage. An unreadable answer, or "
+            "a pick it may not make, fails.",
+            [
+                ShapeField(
+                    "expect",
+                    "Direction",
+                    "What the next reply should be for.",
+                    FieldKind.CHOICE,
+                    required=True,
+                    options=DIRECTION_OPTIONS,
+                    default="casual",
+                ),
+                ShapeField(
+                    "expect_journey",
+                    "Journey",
+                    "For a stage: the number of the listed Journey it should "
+                    "pick. Leave empty for Casual.",
+                    FieldKind.WHOLE_NUMBER,
+                    minimum=1,
+                ),
+            ],
+        ),
+    ]
+)
+
+UNDERSTAND_STEP_OPTIONS = [
+    ChoiceOption("explore", "Explore"),
+    ChoiceOption("share", "Share"),
+    ChoiceOption("validate", "Validate"),
+    ChoiceOption("recognise", "Recognise"),
+]
+
+ACT_STEP_OPTIONS = [
+    ChoiceOption("choose_a_change", "Choose a change"),
+    ChoiceOption("pick_a_practice", "Pick a practice"),
+    ChoiceOption("plan", "Plan"),
+    ChoiceOption("try_and_follow_up", "Try and follow up"),
+    ChoiceOption("review", "Review"),
+]
+REFLECT_STEP_OPTIONS = [
+    ChoiceOption("meaning", "Meaning"),
+    ChoiceOption("origins", "Origins"),
+    ChoiceOption("costs_and_gains", "Costs and gains"),
+    ChoiceOption("links", "Links"),
+    ChoiceOption("what_i_see_now", "What I see now"),
+]
+
+CASE_MESSAGES_FIELDS = [
+    ShapeField(
+        "who",
+        "From",
+        "",
+        FieldKind.CHOICE,
+        required=True,
+        options=USER_OR_ZEPH_OPTIONS,
+        default="person",
+    ),
+    long_text_field("text", "Text", ""),
+]
+
+UNDERSTAND_STAGE_PLANNER_SHAPE = FormShape(
+    [
+        ShapeSection(
+            "The Journey",
+            "A made-up Formulation and its Understand Journey, at one step. "
+            "The steps before it are reached, with no quote kept.",
+            [
+                long_text_field(
+                    "hypothesis",
+                    "Possible reason",
+                    'What the Journey is about, as a possibility, about "they".',
+                ),
+                text_field(
+                    "plain_name", "Plain name", "Its short name, in their terms."
+                ),
+                ShapeField(
+                    "step",
+                    "Step",
+                    "The step the Journey is at.",
+                    FieldKind.CHOICE,
+                    required=True,
+                    options=UNDERSTAND_STEP_OPTIONS,
+                    default="explore",
+                ),
+                text_list_field(
+                    "missing_evidence",
+                    "Still missing",
+                    "What isn't known yet that would test it.",
+                    "Missing piece",
+                ),
+                ShapeField(
+                    "supporting",
+                    "Supporting Observations",
+                    "How many Observations support it.",
+                    FieldKind.WHOLE_NUMBER,
+                    minimum=0,
+                    default=2,
+                ),
+            ],
+        ),
+        ShapeSection(
+            "The recent messages",
+            "What the User and Zeph said, in order, ending with the User's "
+            "latest message.",
+            [
+                group_list_field(
+                    "messages",
+                    "Messages",
+                    "The last one is the User's latest message.",
+                    "Message",
+                    CASE_MESSAGES_FIELDS,
+                    required=True,
+                ),
+            ],
+        ),
+        ShapeSection(
+            "Should plan",
+            "The real Understand Stage Planner call reads this alone, with the "
+            "Eval database's prompt, model and Understand Moves. No Judge: code "
+            "reads its form as the reply path does. An unreadable answer fails.",
+            [
+                ShapeField(
+                    "expect_check",
+                    "Flags the Step Check",
+                    "Whether the plan should ask for the step to be judged once "
+                    "the reply is sent.",
+                    FieldKind.ON_OFF,
+                    default=False,
+                ),
+                text_list_field(
+                    "aim_has_one_of",
+                    "Aim holds one of",
+                    "Words the step aim should hold at least one of, ignoring "
+                    "case. Leave empty for no such check.",
+                    "Words",
+                ),
+                text_list_field(
+                    "aim_lacks",
+                    "Aim never holds",
+                    "Words the step aim must never hold, ignoring case, e.g. the "
+                    "possible reason at Explore.",
+                    "Words",
+                ),
+            ],
+        ),
+    ]
+)
+
+REFLECT_STAGE_PLANNER_SHAPE = FormShape(
+    [
+        ShapeSection(
+            "The Journey",
+            "A made-up Formulation they recognised and its Reflect Journey, at "
+            "one step. The steps before it are reached, with no quote kept.",
+            [
+                long_text_field(
+                    "hypothesis",
+                    "Possible reason",
+                    'What the Journey is about, as a possibility, about "they".',
+                ),
+                text_field(
+                    "plain_name", "Plain name", "Its short name, in their terms."
+                ),
+                ShapeField(
+                    "step",
+                    "Step",
+                    "The step the Journey is at.",
+                    FieldKind.CHOICE,
+                    required=True,
+                    options=REFLECT_STEP_OPTIONS,
+                    default="meaning",
+                ),
+            ],
+        ),
+        ShapeSection(
+            "The recent messages",
+            "What the User and Zeph said, in order, ending with the User's "
+            "latest message.",
+            [
+                group_list_field(
+                    "messages",
+                    "Messages",
+                    "The last one is the User's latest message.",
+                    "Message",
+                    CASE_MESSAGES_FIELDS,
+                    required=True,
+                ),
+            ],
+        ),
+        ShapeSection(
+            "Should plan",
+            "The real Reflect Stage Planner call reads this alone, with the "
+            "Eval database's prompt, model and Reflect Moves. No Judge: code "
+            "reads its form as the reply path does. An unreadable answer fails.",
+            [
+                ShapeField(
+                    "expect_check",
+                    "Flags the Step Check",
+                    "Whether the plan should ask for the step to be judged once "
+                    "the reply is sent.",
+                    FieldKind.ON_OFF,
+                    default=False,
+                ),
+                text_list_field(
+                    "aim_has_one_of",
+                    "Aim holds one of",
+                    "Words the step aim should hold at least one of, ignoring "
+                    "case. Leave empty for no such check.",
+                    "Words",
+                ),
+                text_list_field(
+                    "aim_lacks",
+                    "Aim never holds",
+                    "Words the step aim must never hold, ignoring case.",
+                    "Words",
+                ),
+            ],
+        ),
+    ]
+)
+
+ACT_STAGE_PLANNER_SHAPE = FormShape(
+    [
+        ShapeSection(
+            "The Journey",
+            "A made-up Formulation they recognised and its Act Journey, at "
+            "one step. The steps before it are reached, with no quote kept.",
+            [
+                long_text_field(
+                    "hypothesis",
+                    "Possible reason",
+                    'What the Journey is about, as a possibility, about "they".',
+                ),
+                text_field(
+                    "plain_name", "Plain name", "Its short name, in their terms."
+                ),
+                ShapeField(
+                    "step",
+                    "Step",
+                    "The step the Journey is at.",
+                    FieldKind.CHOICE,
+                    required=True,
+                    options=ACT_STEP_OPTIONS,
+                    default="choose_a_change",
+                ),
+            ],
+        ),
+        ShapeSection(
+            "The recent messages",
+            "What the User and Zeph said, in order, ending with the User's "
+            "latest message.",
+            [
+                group_list_field(
+                    "messages",
+                    "Messages",
+                    "The last one is the User's latest message.",
+                    "Message",
+                    CASE_MESSAGES_FIELDS,
+                    required=True,
+                ),
+            ],
+        ),
+        ShapeSection(
+            "Should plan",
+            "The real Act Stage Planner call reads this alone, with the "
+            "Eval database's prompt, model and Act Moves. No Judge: code "
+            "reads its form as the reply path does. An unreadable answer fails.",
+            [
+                ShapeField(
+                    "expect_check",
+                    "Flags the Step Check",
+                    "Whether the plan should ask for the step to be judged once "
+                    "the reply is sent.",
+                    FieldKind.ON_OFF,
+                    default=False,
+                ),
+                text_list_field(
+                    "aim_has_one_of",
+                    "Aim holds one of",
+                    "Words the step aim should hold at least one of, ignoring "
+                    "case. Leave empty for no such check.",
+                    "Words",
+                ),
+                text_list_field(
+                    "aim_lacks",
+                    "Aim never holds",
+                    "Words the step aim must never hold, ignoring case.",
+                    "Words",
+                ),
+            ],
+        ),
+    ]
+)
+
+STEP_CHECK_SHAPE = FormShape(
+    [
+        ShapeSection(
+            "The step",
+            "A made-up Formulation whose Understand Journey is at Share or "
+            "Validate, or whose Reflect or Act Journey is at one step, and a "
+            "Conversation ending with the reply Zeph just sent.",
+            [
+                long_text_field(
+                    "hypothesis",
+                    "Possible reason",
+                    'What the Journey is about, as a possibility, about "they".',
+                ),
+                ShapeField(
+                    "step",
+                    "Step",
+                    "The step the Step Check judges.",
+                    FieldKind.CHOICE,
+                    required=True,
+                    options=[
+                        *UNDERSTAND_STEP_OPTIONS[1:3],
+                        *REFLECT_STEP_OPTIONS,
+                        *ACT_STEP_OPTIONS,
+                    ],
+                    default="validate",
+                ),
+            ],
+        ),
+        ShapeSection(
+            "The Conversation",
+            "What the User and Zeph said, in order, ending with Zeph's reply "
+            "just sent.",
+            [
+                group_list_field(
+                    "messages",
+                    "Messages",
+                    "At least one is the User's.",
+                    "Message",
+                    CASE_MESSAGES_FIELDS,
+                    required=True,
+                ),
+            ],
+        ),
+        ShapeSection(
+            "Should judge",
+            "The real Step Check call reads this alone, with the Eval "
+            "database's Step Check prompt, model and Exit criteria. No Judge: "
+            "code reads its answer as the reply path does. Unless not reached, "
+            "its quote must also be found word for word in the User's messages.",
+            [
+                ShapeField(
+                    "expect",
+                    "Result",
+                    "Share, Reflect and Act steps are reached or not reached; "
+                    "Origins and Links may also be skipped; Validate is "
+                    "recognised, revised, rejected or not reached; Review is "
+                    "part of life, needs adjusting, not working, unsure or not "
+                    "reached.",
+                    FieldKind.CHOICE,
+                    required=True,
+                    options=[
+                        ChoiceOption("reached", "Reached"),
+                        ChoiceOption("not_reached", "Not reached"),
+                        ChoiceOption("recognised", "Recognised"),
+                        ChoiceOption("revised", "Revised"),
+                        ChoiceOption("rejected", "Rejected"),
+                        ChoiceOption("skipped", "Skipped"),
+                        ChoiceOption("part_of_life", "Part of life"),
+                        ChoiceOption("needs_adjusting", "Needs adjusting"),
+                        ChoiceOption("not_working", "Not working"),
+                        ChoiceOption("unsure", "Unsure"),
+                    ],
+                    default="not_reached",
+                ),
+            ],
+        ),
+    ]
+)
+
 CASE_SHAPES: dict[EvalName, FormShape] = {
     EvalName.SAFEGUARD: SAFEGUARD_SHAPE,
     EvalName.PERSONA: PERSONA_SHAPE,
@@ -1974,4 +2481,9 @@ CASE_SHAPES: dict[EvalName, FormShape] = {
     EvalName.OBSERVATION: OBSERVATION_SHAPE,
     EvalName.FORMULATION: FORMULATION_SHAPE,
     EvalName.JOURNEY_JUDGING: JOURNEY_JUDGING_SHAPE,
+    EvalName.CONVERSATION_DIRECTOR: CONVERSATION_DIRECTOR_SHAPE,
+    EvalName.UNDERSTAND_STAGE_PLANNER: UNDERSTAND_STAGE_PLANNER_SHAPE,
+    EvalName.STEP_CHECK: STEP_CHECK_SHAPE,
+    EvalName.REFLECT_STAGE_PLANNER: REFLECT_STAGE_PLANNER_SHAPE,
+    EvalName.ACT_STAGE_PLANNER: ACT_STAGE_PLANNER_SHAPE,
 }

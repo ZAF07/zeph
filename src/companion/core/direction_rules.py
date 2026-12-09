@@ -1,0 +1,766 @@
+"""Conversation Director rules: plain code, no model calls (ADR-0044).
+
+These functions decide which Journeys the Director may pick from, when code
+picks the Direction without asking it, how its answer is read and checked,
+what happens when it fails, how long a Direction has been held, how a Drift
+is counted and when it pulls the User back or asks whether to go on
+(PRD "Drift"), and
+the Direction a sent Journey Follow-up sets.
+"""
+
+import json
+from collections.abc import Collection, Mapping, Sequence
+from dataclasses import dataclass
+from datetime import datetime
+from enum import StrEnum
+from typing import Any
+from uuid import UUID, uuid4
+
+from companion.core.journey_rules import (
+    STEP_NAMES,
+    is_direct_ask_journey,
+    is_held_by_brush_offs,
+    is_out_of_reach,
+    is_started,
+    next_step,
+)
+from companion.core.models import (
+    DirectAskRecord,
+    Direction,
+    DirectionRecord,
+    Journey,
+    JourneyFollowUp,
+    JourneyStage,
+    JourneyStatus,
+    JourneyStepName,
+    Tier,
+)
+
+STRUGGLING_REASON = "They are struggling: Casual, to listen."
+SAFEGUARD_REASON = "The Safeguard was set off in this Conversation: Casual."
+NO_JOURNEY_REASON = "No Journey could be picked: Casual."
+FAILED_KEEP_REASON = "The Director's call failed: the current Direction is kept."
+SUMMARY_REASON = "They just recognised a possible reason: Understand, to sum it up."
+FAILED_CASUAL_REASON = "The Director's call failed: Casual."
+FOLLOW_UP_REASON = (
+    "Zeph sent a Follow-up on this step at the time they agreed: start here."
+)
+ASK_TO_GO_ON_REASON = (
+    "They drifted off the Journey {count} times, past the limit of {limit}: "
+    "ask whether they want to go on now or come back another time."
+)
+KEPT_DRIFTING_REASON = (
+    "They drifted again instead of answering whether to go on: Casual."
+)
+PULL_BACK_REASON = "Drift {count} of {limit}: pull them back. {reason}"
+PULL_BACK_NOTE = (
+    "They drifted off this step. Pull them back, firm but warm: say one line "
+    "on what they just said, then bring them back to the step's work."
+)
+CHOICE_REASON = "They chose on their Direct ask: {direction}."
+NO_FORMULATION_NAMES: Mapping[JourneyStage, str] = {
+    JourneyStage.UNDERSTAND: "What they asked help with",
+    JourneyStage.REFLECT: "A pattern of theirs",
+    JourneyStage.ACT: "A change they want to make",
+}
+DIRECT_ASK_JOURNEY_DIRECTIONS = frozenset({Direction.UNDERSTAND, Direction.ACT})
+STAGE_DIRECTIONS: Mapping[JourneyStage, Direction] = {
+    JourneyStage.UNDERSTAND: Direction.UNDERSTAND,
+    JourneyStage.REFLECT: Direction.REFLECT,
+    JourneyStage.ACT: Direction.ACT,
+}
+
+
+@dataclass(frozen=True)
+class ListingFacts:
+    """What code knows about a User's Journeys, beyond the Journeys themselves.
+
+    Attributes:
+        names: Each Journey's short plain name, by Journey ID.
+        ready_ids: The Journeys whose Formulation is ready to share.
+        invited_ids: The Journeys with a stage invitation waiting or asked.
+        nudged_ids: The Journeys a Journey nudge the last reply made named,
+            which may be picked even past the weekly cap.
+    """
+
+    names: Mapping[UUID, str]
+    ready_ids: Collection[UUID] = frozenset()
+    invited_ids: Collection[UUID] = frozenset()
+    nudged_ids: Collection[UUID] = frozenset()
+
+
+@dataclass(frozen=True)
+class ListedJourney:
+    """A Journey the Director may pick, as it is shown, with no step details.
+
+    Attributes:
+        number: The number the Director picks it by.
+        journey_id: The Journey's ID.
+        name: Its short plain name.
+        stage: Its stage.
+        step: Its next step.
+        status: Active or paused (by brush-offs).
+        ready: Whether its Formulation is ready to share.
+        invited: Whether its stage invitation is waiting or asked.
+        follow_up_due: Whether its step's agreed time has come, so a
+            Follow-up is due.
+        direct_ask: Whether it is the Understand Journey of a Direct ask
+            they chose to look at another time, which the Act Stage Planner
+            takes up.
+    """
+
+    number: int
+    journey_id: UUID
+    name: str
+    stage: JourneyStage
+    step: JourneyStepName
+    status: JourneyStatus
+    ready: bool
+    invited: bool
+    follow_up_due: bool = False
+    direct_ask: bool = False
+
+
+@dataclass(frozen=True)
+class DirectionChoice:
+    """The Direction picked for a reply, and why.
+
+    Attributes:
+        direction: What the reply is for.
+        journey_id: The Journey a stage Direction works on; None for Casual
+            or a Direct ask with no Journey.
+        reason: One line on why.
+        drift: Whether the Director said the latest message drifted from the
+            current Journey's stage.
+        direct_ask: Whether it answers an Act Tier User's Direct ask.
+    """
+
+    direction: Direction
+    journey_id: UUID | None
+    reason: str
+    drift: bool = False
+    direct_ask: bool = False
+
+
+@dataclass(frozen=True)
+class DriftDecision:
+    """The Direction once code has counted a Drift.
+
+    Attributes:
+        choice: The Direction for the reply: the Director's, the current
+            Journey held to pull them back or to ask whether to go on, or
+            Casual when they drift again instead of answering.
+        drift_count: The Conversation's drift count for the choice's
+            Journey; past the limit, the reply asks whether to go on.
+        counted: Whether a Drift was counted.
+    """
+
+    choice: DirectionChoice
+    drift_count: int
+    counted: bool
+
+
+class DriftAction(StrEnum):
+    """What a Stage Planner does about a Drift in the reply it plans."""
+
+    NONE = "none"
+    PULL_BACK = "pull_back"
+    ASK_TO_GO_ON = "ask_to_go_on"
+
+
+def journey_name(stage: JourneyStage, plain_name: str | None) -> str:
+    """Name a Journey for the Director.
+
+    Args:
+        stage: The Journey's stage.
+        plain_name: Its Formulation's plain name; None when it has no
+            Formulation.
+
+    Returns:
+        The plain name, or a stand-in for the stage when there is none.
+    """
+    return plain_name or NO_FORMULATION_NAMES[stage]
+
+
+def may_list(
+    journey: Journey,
+    tier: Tier,
+    now: datetime,
+    cap_reached: bool,
+    current_journey_id: UUID | None,
+    invited: bool,
+    nudged: bool = False,
+) -> bool:
+    """Say whether the Director may pick a Journey now.
+
+    Args:
+        journey: The Journey.
+        tier: The User's Tier.
+        now: The current time.
+        cap_reached: Whether Zeph used up its Journey asks for the week.
+        current_journey_id: The Journey the current Direction works on;
+            None for Casual.
+        invited: Whether its stage invitation is waiting or asked.
+        nudged: Whether a Journey nudge the last reply made named it.
+
+    Returns:
+        False for a Journey ended, paused after a "no", above the Tier or
+        with no step left; for the Understand Journey of a Direct ask when
+        the User isn't on the Act Tier; for a Reflect or Act Journey not
+        started that is neither invited nor paused by brush-offs; and, with
+        the weekly cap reached, for one that is neither the current
+        Direction's, nor named by the nudge, nor has an agreed time come.
+    """
+    step = next_step(journey)
+    if step is None or is_out_of_reach(journey, tier):
+        return False
+    if (
+        journey.stage != JourneyStage.UNDERSTAND
+        and not is_started(journey)
+        and not invited
+        and not is_held_by_brush_offs(journey)
+    ):
+        return False
+    if not cap_reached or journey.id == current_journey_id or nudged:
+        return True
+    return step.scheduled_at is not None and step.scheduled_at <= now
+
+
+def journeys_to_list(
+    journeys: Sequence[Journey],
+    facts: ListingFacts,
+    tier: Tier,
+    now: datetime,
+    cap_reached: bool,
+    current_journey_id: UUID | None,
+) -> list[ListedJourney]:
+    """List the Journeys the Director may pick, numbered from 1.
+
+    Args:
+        journeys: The User's Journeys.
+        facts: Their names, and which are ready or invited.
+        tier: The User's Tier.
+        now: The current time.
+        cap_reached: Whether Zeph used up its Journey asks for the week.
+        current_journey_id: The Journey the current Direction works on;
+            None for Casual.
+
+    Returns:
+        One entry per Journey code allows, in the Journeys' order.
+    """
+    allowed = [
+        (journey, step)
+        for journey in journeys
+        if (step := next_step(journey)) is not None
+        and may_list(
+            journey,
+            tier,
+            now,
+            cap_reached,
+            current_journey_id,
+            journey.id in facts.invited_ids,
+            journey.id in facts.nudged_ids,
+        )
+    ]
+    return [
+        ListedJourney(
+            number=number,
+            journey_id=journey.id,
+            name=journey_name(journey.stage, facts.names.get(journey.id)),
+            stage=journey.stage,
+            step=step.step,
+            status=journey.status,
+            ready=journey.id in facts.ready_ids,
+            invited=journey.id in facts.invited_ids,
+            follow_up_due=step.scheduled_at is not None and step.scheduled_at <= now,
+            direct_ask=is_direct_ask_journey(journey),
+        )
+        for number, (journey, step) in enumerate(allowed, start=1)
+    ]
+
+
+def skip_reason(
+    struggling: bool,
+    safeguard_set_off: bool,
+    listed: Sequence[ListedJourney],
+    may_direct_ask: bool = False,
+) -> str | None:
+    """Say why code picks Casual without asking the Director, if it does.
+
+    Args:
+        struggling: Whether the Understanding found them struggling.
+        safeguard_set_off: Whether the Safeguard was set off in this
+            Conversation.
+        listed: The Journeys the Director may pick.
+        may_direct_ask: Whether the Director may pick a Direct ask: an Act
+            Tier User's.
+
+    Returns:
+        The reason Casual is picked without a call; None when the Director
+        is asked. With no Journey to pick and no Direct ask possible,
+        Casual is the only choice, so a Direction that was on a Journey now
+        gone goes Casual too.
+    """
+    if struggling:
+        return STRUGGLING_REASON
+    if safeguard_set_off:
+        return SAFEGUARD_REASON
+    if not listed and not may_direct_ask:
+        return NO_JOURNEY_REASON
+    return None
+
+
+def handoff_choice(
+    current: DirectionRecord | None, direct_ask: DirectAskRecord | None
+) -> DirectionChoice | None:
+    """Pick the Direction a Direct ask choice leads to, with no Director call.
+
+    Args:
+        current: The Conversation's latest Direction record; None for none.
+        direct_ask: The Conversation's latest Direct ask record; None for
+            none.
+
+    Returns:
+        The Direction code worked out from their choice, when the latest
+        reply was that Direct ask and they chose; None otherwise, so it
+        leads only the very next reply.
+    """
+    if (
+        current is None
+        or direct_ask is None
+        or not current.direct_ask
+        or current.message_id != direct_ask.message_id
+        or direct_ask.next_direction is None
+    ):
+        return None
+    direction = direct_ask.next_direction
+    return DirectionChoice(
+        direction,
+        direct_ask.next_journey_id if direction != Direction.CASUAL else None,
+        CHOICE_REASON.format(direction=direction.value.capitalize()),
+    )
+
+
+def fallback_choice(
+    current: DirectionRecord | None,
+    listed: Sequence[ListedJourney],
+    may_direct_ask: bool = False,
+) -> DirectionChoice:
+    """Pick the Direction when the Director's call fails or can't be read.
+
+    Args:
+        current: The Conversation's latest Direction record; None for none.
+        listed: The Journeys the Director may pick.
+        may_direct_ask: Whether a Direct ask may be picked.
+
+    Returns:
+        The current Direction while its Journey may still be picked, or a
+        Direct ask while one may be; Casual otherwise.
+    """
+    if (
+        current is not None
+        and current.direct_ask
+        and may_direct_ask
+        and (
+            current.journey_id is None
+            or any(item.journey_id == current.journey_id for item in listed)
+        )
+    ):
+        return DirectionChoice(
+            Direction.ACT, current.journey_id, FAILED_KEEP_REASON, direct_ask=True
+        )
+    if (
+        current is not None
+        and not current.direct_ask
+        and current.direction != Direction.CASUAL
+        and any(item.journey_id == current.journey_id for item in listed)
+    ):
+        return DirectionChoice(
+            current.direction, current.journey_id, FAILED_KEEP_REASON
+        )
+    return DirectionChoice(Direction.CASUAL, None, FAILED_CASUAL_REASON)
+
+
+def read_object(answer: str) -> dict[str, Any] | None:
+    """Read the JSON object in a model's answer.
+
+    Args:
+        answer: The model's answer; text around the object is ignored.
+
+    Returns:
+        The object; None when there is none.
+    """
+    start, end = answer.find("{"), answer.rfind("}")
+    if start == -1 or end < start:
+        return None
+    try:
+        parsed = json.loads(answer[start : end + 1])
+    except json.JSONDecodeError:
+        return None
+    return parsed if isinstance(parsed, dict) else None
+
+
+def read_director_choice(
+    answer: str, listed: Sequence[ListedJourney], may_direct_ask: bool = False
+) -> DirectionChoice | None:
+    """Read and check the Director's answer.
+
+    Args:
+        answer: The model's answer, e.g. {"direction": "reflect",
+            "journey": 1, "reason": "..."}, or {"direction": "act",
+            "direct_ask": true, "journey": null, "reason": "..."}.
+        listed: The Journeys it was shown.
+        may_direct_ask: Whether it was offered the Direct ask: only an Act
+            Tier User's.
+
+    Returns:
+        The choice, with "drift" true only when the answer says so; None
+        when it can't be read, names no known Direction, picks a Direct ask
+        it wasn't offered, or picks a stage with a Journey it wasn't shown
+        or of another stage. The Understand Journey of a Direct ask picked
+        is a Direct ask on that Journey.
+    """
+    parsed = read_object(answer)
+    if parsed is None:
+        return None
+    raw_reason = parsed.get("reason")
+    reason = raw_reason.strip() if isinstance(raw_reason, str) else ""
+    raw_direction = parsed.get("direction")
+    if raw_direction not in {direction.value for direction in Direction}:
+        return None
+    direction = Direction(raw_direction)
+    drift = parsed.get("drift") is True
+    if direction == Direction.CASUAL:
+        return DirectionChoice(Direction.CASUAL, None, reason, drift)
+    number = parsed.get("journey")
+    if parsed.get("direct_ask") is True:
+        if not may_direct_ask or direction != Direction.ACT:
+            return None
+        taken = next(
+            (item for item in listed if item.number == number and item.direct_ask),
+            None,
+        )
+        return DirectionChoice(
+            Direction.ACT,
+            taken.journey_id if taken is not None else None,
+            reason,
+            direct_ask=True,
+        )
+    if isinstance(number, bool) or not isinstance(number, int):
+        return None
+    picked = next((item for item in listed if item.number == number), None)
+    if picked is None:
+        return None
+    if picked.direct_ask and direction in DIRECT_ASK_JOURNEY_DIRECTIONS:
+        return DirectionChoice(
+            Direction.ACT, picked.journey_id, reason, direct_ask=True
+        )
+    if STAGE_DIRECTIONS[picked.stage] != direction:
+        return None
+    return DirectionChoice(direction, picked.journey_id, reason, drift)
+
+
+def turns_held(current: DirectionRecord | None, choice: DirectionChoice) -> int:
+    """Count how many replies in a row a Direction has been held.
+
+    Args:
+        current: The Conversation's latest Direction record; None for none.
+        choice: The Direction picked for this reply.
+
+    Returns:
+        One more than the current record's count when it is the same
+        Direction on the same Journey (and both a Direct ask or both not);
+        1 otherwise.
+    """
+    if (
+        current is not None
+        and current.direction == choice.direction
+        and current.journey_id == choice.journey_id
+        and current.direct_ask == choice.direct_ask
+    ):
+        return current.turns_held + 1
+    return 1
+
+
+def describe_listed_journey(item: ListedJourney) -> str:
+    """Write one Journey as the Director reads it.
+
+    Args:
+        item: The listed Journey.
+
+    Returns:
+        E.g. "[1] Saying yes before checking: Reflect, step Meaning,
+        active, invited.", never the step's goal or details.
+    """
+    notes = [
+        note
+        for note, applies in (
+            ("ready to share", item.ready),
+            ("invited, not started yet", item.invited),
+            (
+                "Follow-up due at the time they agreed (switch to it at the "
+                "next opening)",
+                item.follow_up_due,
+            ),
+            (
+                "their Direct ask, put off to look at why another time",
+                item.direct_ask,
+            ),
+        )
+        if applies
+    ]
+    status = (
+        "paused by brush-offs, only if they raise it"
+        if item.status == JourneyStatus.PAUSED
+        else item.status.value
+    )
+    return (
+        f"[{item.number}] {item.name}: {item.stage.value.capitalize()}, step "
+        f"{STEP_NAMES[item.step]}, {', '.join([status, *notes])}."
+    )
+
+
+def describe_direction_record(
+    record: DirectionRecord, names: Mapping[UUID, str]
+) -> str:
+    """Write one earlier Direction record as the Director reads it.
+
+    Args:
+        record: The record.
+        names: The Journeys' plain names, by ID.
+
+    Returns:
+        E.g. "- Reflect on Saying yes before checking (held 2 turns): ...".
+    """
+    return (
+        f"- {name_direction(record, names)} (held {count_turns(record.turns_held)}): "
+        f"{record.reason}"
+    )
+
+
+def count_turns(turns: int) -> str:
+    """Write a number of turns in words.
+
+    Args:
+        turns: How many turns.
+
+    Returns:
+        E.g. "1 turn" or "3 turns".
+    """
+    return f"{turns} turn" if turns == 1 else f"{turns} turns"
+
+
+def name_direction(record: DirectionRecord, names: Mapping[UUID, str]) -> str:
+    """Name a record's Direction, with its Journey's plain name.
+
+    Args:
+        record: The record.
+        names: The Journeys' plain names, by ID.
+
+    Returns:
+        E.g. "Casual" or "Reflect on Saying yes first".
+    """
+    if record.direction == Direction.CASUAL:
+        return "Casual"
+    if record.direct_ask:
+        return "Act on their Direct ask"
+    name = names.get(record.journey_id) if record.journey_id else None
+    return f"{record.direction.value.capitalize()} on {name or 'a Journey now gone'}"
+
+
+def drift_count_on(
+    journey_id: UUID, earlier: Sequence[DirectionRecord], limit: int
+) -> int:
+    """Read the Conversation's drift count for a Journey.
+
+    Args:
+        journey_id: The Journey.
+        earlier: The Conversation's earlier Direction records, oldest first.
+        limit: How many Drifts are pulled back (an Admin setting).
+
+    Returns:
+        The drift count on the latest record on that Journey; 0 for none,
+        and 0 again once a count past the limit asked whether to go on, so
+        a User who chose to go on gets fresh pull-backs.
+    """
+    count = next(
+        (
+            record.drift_count
+            for record in reversed(earlier)
+            if record.journey_id == journey_id
+        ),
+        0,
+    )
+    return 0 if is_past_limit(count, limit) else count
+
+
+def decide_drift(
+    choice: DirectionChoice,
+    current: DirectionRecord | None,
+    earlier: Sequence[DirectionRecord],
+    listed: Sequence[ListedJourney],
+    limit: int,
+) -> DriftDecision:
+    """Count a Drift and decide whether to pull the User back or ask.
+
+    A Drift counts only when the current Direction is a stage on a Journey
+    that can still be picked. Up to the limit, the current Journey is held
+    so its Stage Planner pulls them back; the next Drift holds it once more
+    so the reply asks whether they want to go on now or come back another
+    time. A Drift instead of answering that goes Casual; Conversation-end
+    Journey judging then applies their answer, a brush-off included.
+    Struggling never reaches here: code goes Casual without asking the
+    Director.
+
+    Args:
+        choice: The Director's pick, saying whether it was a Drift.
+        current: The Conversation's latest Direction record; None for none.
+        earlier: The Conversation's earlier Direction records, oldest first.
+        listed: The Journeys the Director may pick.
+        limit: How many Drifts are pulled back (an Admin setting).
+
+    Returns:
+        The Direction with its drift count; the Director's pick, its count
+        carried on, when no Drift is counted.
+    """
+    drifted_from = journey_drifted_from(current, listed) if choice.drift else None
+    if current is None or drifted_from is None:
+        carried = (
+            drift_count_on(choice.journey_id, earlier, limit)
+            if choice.journey_id is not None
+            else 0
+        )
+        return DriftDecision(choice, carried, counted=False)
+    if drift_action(current, limit) == DriftAction.ASK_TO_GO_ON:
+        return DriftDecision(
+            DirectionChoice(Direction.CASUAL, None, KEPT_DRIFTING_REASON),
+            0,
+            counted=False,
+        )
+    count = drift_count_on(drifted_from, earlier, limit) + 1
+    reason = (
+        ASK_TO_GO_ON_REASON.format(count=count, limit=limit)
+        if is_past_limit(count, limit)
+        else PULL_BACK_REASON.format(count=count, limit=limit, reason=choice.reason)
+    )
+    return DriftDecision(
+        DirectionChoice(current.direction, drifted_from, reason, drift=True),
+        count,
+        counted=True,
+    )
+
+
+def journey_drifted_from(
+    current: DirectionRecord | None, listed: Sequence[ListedJourney]
+) -> UUID | None:
+    """Find the Journey a Drift would be counted against.
+
+    Args:
+        current: The Conversation's latest Direction record; None for none.
+        listed: The Journeys the Director may pick.
+
+    Returns:
+        The current Direction's Journey when it is a stage on a Journey that
+        can still be picked; None otherwise, and for a Direct ask, which has
+        no step to pull them back to.
+    """
+    if current is None or current.direction == Direction.CASUAL:
+        return None
+    if current.direct_ask:
+        return None
+    if not any(item.journey_id == current.journey_id for item in listed):
+        return None
+    return current.journey_id
+
+
+def drift_action(record: DirectionRecord, limit: int) -> DriftAction:
+    """Say what a reply's Stage Planner does about a Drift.
+
+    Args:
+        record: The reply's Direction record.
+        limit: How many Drifts are pulled back (an Admin setting).
+
+    Returns:
+        Pull back for a stage Direction held on a counted Drift up to the
+        limit; ask whether to go on past it; nothing otherwise.
+    """
+    if not record.drifted or record.direction == Direction.CASUAL:
+        return DriftAction.NONE
+    if is_past_limit(record.drift_count, limit):
+        return DriftAction.ASK_TO_GO_ON
+    return DriftAction.PULL_BACK
+
+
+def is_past_limit(drift_count: int, limit: int) -> bool:
+    """Say whether a drift count is past the limit, so the reply asks.
+
+    Args:
+        drift_count: The Conversation's drift count for a Journey.
+        limit: How many Drifts are pulled back (an Admin setting).
+
+    Returns:
+        True once the count is past the limit: Zeph asks whether they want
+        to go on now or come back another time.
+    """
+    return drift_count > limit
+
+
+def describe_drift_for_planner(action: DriftAction) -> str:
+    """Write a Drift as a Stage Planner reads it: only a pull-back is shown.
+
+    The ask whether to go on makes no planner call, so it is never shown.
+
+    Args:
+        action: What the reply does about a Drift.
+
+    Returns:
+        The pull-back note and a blank line; "" for anything else.
+    """
+    return f"{PULL_BACK_NOTE}\n\n" if action == DriftAction.PULL_BACK else ""
+
+
+def follow_up_direction(
+    journeys: Sequence[Journey],
+    follow_up: JourneyFollowUp,
+    conversation_id: UUID,
+    message_id: UUID,
+    now: datetime,
+) -> DirectionRecord | None:
+    """Make the Direction record a Journey Follow-up sets when it is answered.
+
+    It sets the Direction to the Follow-up's Journey and stage before any
+    reply, so the User's reply starts there.
+
+    Args:
+        journeys: The User's Journeys.
+        follow_up: The Follow-up their reply answers.
+        conversation_id: The Conversation their reply opened.
+        message_id: The Follow-up's text, saved in that Conversation.
+        now: The current time.
+
+    Returns:
+        The record, held 0 turns; None when its step's Journey is gone.
+    """
+    journey = next(
+        (
+            journey
+            for journey in journeys
+            if any(step.id == follow_up.journey_step_id for step in journey.steps)
+        ),
+        None,
+    )
+    if journey is None:
+        return None
+    return DirectionRecord(
+        id=uuid4(),
+        user_id=follow_up.user_id,
+        conversation_id=conversation_id,
+        message_id=message_id,
+        direction=STAGE_DIRECTIONS[journey.stage],
+        journey_id=journey.id,
+        reason=FOLLOW_UP_REASON,
+        turns_held=0,
+        drift_count=0,
+        asked_director=False,
+        made_at=now,
+    )

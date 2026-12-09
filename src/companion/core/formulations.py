@@ -20,6 +20,9 @@ from companion.core.formulation_rules import (
     plan_statuses,
     strength_of,
 )
+from companion.core.gap_notes import describe_gap_notes_for
+from companion.core.journey_evidence import WITH_CONTEXT
+from companion.core.journey_rules import missing_understand_journeys, plain_name_from
 from companion.core.knowledge_retrieval import format_knowledge_entry, fuse_rankings
 from companion.core.life_threads import describe_thread, read_text
 from companion.core.memory_retrieval import format_calendar_day, format_day
@@ -64,6 +67,19 @@ MOST_OBSERVATIONS_SHOWN = 20
 MOST_LINES_PER_LIST = 5
 CLOSEST_LIFE_THREADS = 5
 CLOSEST_DAY_SUMMARIES = 5
+MOST_GAP_NOTES_SHOWN = 10
+GAP_NOTES_ON_FORMULATION = (
+    "Gap notes on this Formulation: their words in casual chat that filled its "
+    f"missing evidence or exploration questions, {WITH_CONTEXT}"
+)
+REVISE_SECTION = (
+    "They said this possible reason doesn't fit as it stands. Rewrite the "
+    "Formulation to update so it fits what they said. Keep its knowledge "
+    "entry if that still explains it, and change only what doesn't fit; link "
+    "another entry only if a different explanation fits better. What they "
+    "said, in their own words, with what it shows and the exchange it was "
+    "said in:"
+)
 NOT_ASSESSED_REASONING = "The Formulation step gave no assessment of it."
 STATUS_WORDS = {
     FormulationStatus.HYPOTHESISED: "hypothesised, not shared yet",
@@ -96,6 +112,7 @@ class Proposal:
         knowledge: The knowledge entry it links; None if it named none.
         names_unshown_knowledge: Whether it named an entry it wasn't shown.
         hypothesis: Why the Pattern might happen; None if not given.
+        plain_name: Its short name in the User's terms; None if not given.
         reasoning: How the evidence and knowledge lead there; None if not
             given.
         missing_evidence: What isn't known yet.
@@ -107,6 +124,7 @@ class Proposal:
     knowledge: KnowledgeEntry | None
     names_unshown_knowledge: bool
     hypothesis: str | None
+    plain_name: str | None
     reasoning: str | None
     missing_evidence: tuple[str, ...]
     exploration_questions: tuple[str, ...]
@@ -141,6 +159,22 @@ class PersonalEvidence:
     categories: Sequence[MemoryCategory]
     life_threads: Sequence[LifeThread]
     day_summaries: Sequence[DaySummary]
+
+
+@dataclass(frozen=True)
+class FormulationRevision:
+    """A Formulation rewritten because the User said it doesn't fit.
+
+    Attributes:
+        formulation: The same Formulation rewritten, or a new one.
+        evidence: The evidence links to add to it.
+        same_knowledge: Whether it keeps the same knowledge entry, so the
+            same Formulation was rewritten.
+    """
+
+    formulation: Formulation
+    evidence: tuple[FormulationEvidence, ...]
+    same_knowledge: bool
 
 
 @dataclass(frozen=True)
@@ -268,6 +302,7 @@ def read_proposal(
         knowledge=knowledge,
         names_unshown_knowledge=named is not None and knowledge is None,
         hypothesis=read_text(entry, "hypothesis"),
+        plain_name=read_text(entry, "plain_name"),
         reasoning=read_text(entry, "reasoning"),
         missing_evidence=read_text_list(entry, "missing_evidence"),
         exploration_questions=read_text_list(entry, "exploration_questions"),
@@ -363,7 +398,8 @@ def plan_new_formulation(
         now: When it is written.
 
     Returns:
-        The new Formulation, Hypothesised; None when it links no knowledge
+        The new Formulation, Hypothesised, named by the model or else by
+        code from its hypothesis; None when it links no knowledge
         entry or one the model wasn't shown, has no hypothesis or
         reasoning, has no supporting Observation, or more Observations
         contradict it than support it.
@@ -391,6 +427,7 @@ def plan_new_formulation(
         status=FormulationStatus.HYPOTHESISED,
         created_at=now,
         updated_at=now,
+        plain_name=proposal.plain_name or plain_name_from(proposal.hypothesis),
     )
 
 
@@ -402,8 +439,8 @@ def plan_update(
 ) -> tuple[Formulation, list[FormulationEvidence]]:
     """Turn the model's update of a Formulation into changes safe to save.
 
-    The knowledge link, hypothesis and reasoning stay as they were where
-    the model gave none. Only Observations not assessed before get an
+    The knowledge link, hypothesis, plain name and reasoning stay as they
+    were where the model gave none. Only Observations not assessed before get an
     evidence link; one the model was shown and didn't assess is stored as
     unclear, so the same call isn't made again at every Conversation end.
 
@@ -430,6 +467,7 @@ def plan_update(
             else formulation.knowledge_version_id
         ),
         hypothesis=proposal.hypothesis or formulation.hypothesis,
+        plain_name=proposal.plain_name or formulation.plain_name,
         reasoning=proposal.reasoning or formulation.reasoning,
         missing_evidence=proposal.missing_evidence,
         exploration_questions=proposal.exploration_questions,
@@ -780,6 +818,7 @@ def describe_formulation_call(
     personal: PersonalEvidence,
     time_zone: str | None,
     tier: Tier,
+    gap_notes: str = "",
 ) -> str:
     """Write what the Formulation model is given for one call.
 
@@ -794,12 +833,14 @@ def describe_formulation_call(
         personal: What else Zeph knows about the User.
         time_zone: The User's IANA time zone, for the days.
         tier: The User's Tier.
+        gap_notes: The Gap notes on the Formulation's Journeys, written
+            out; "" for none.
 
     Returns:
         The Pattern, its Observations, the Formulation so far (or that
         there is none), the Pattern's other Formulations, the knowledge
         entries that may be linked, the frameworks they come from, each
-        once, and the personal evidence.
+        once, the personal evidence and any Gap notes.
     """
     work = call.work
     so_far = (
@@ -813,6 +854,7 @@ def describe_formulation_call(
         f"[{number}] {format_knowledge_entry(entry, tier, step_reads=Tier.UNDERSTAND)}"
         for number, entry in call.knowledge_by_number.items()
     )
+    gaps_section = f"\n\n{gap_notes}" if gap_notes else ""
     return (
         f"The Pattern:\n{describe_pattern(work.pattern)}\n\n"
         f"Their Observations linked to this Pattern:\n"
@@ -824,6 +866,7 @@ def describe_formulation_call(
         f"The frameworks these entries come from:\n"
         f"{describe_frameworks(list(call.knowledge_by_number.values()))}\n\n"
         f"{describe_personal_evidence(personal, time_zone)}"
+        f"{gaps_section}"
     )
 
 
@@ -856,8 +899,9 @@ class FormulationKeeper:
     the published knowledge entries closest to the Pattern. One model call
     per Formulation then weighs competing explanations, assesses each
     Observation and updates the hypothesis, what is missing and what to
-    ask. Code refuses a link to an entry the model wasn't shown, and sets
-    every status and limit.
+    ask. Code refuses a link to an entry the model wasn't shown, sets
+    every status and limit, and makes each new Formulation's Understand
+    Journey (ADR-0045).
     """
 
     def __init__(
@@ -913,7 +957,8 @@ class FormulationKeeper:
     def _keep(self, snapshot: UserSnapshot, most_calls: int | None) -> None:
         """Make the Formulation calls asked for, then set every status.
 
-        A call that fails is logged and the others still run.
+        A call that fails is logged and the others still run. Each open
+        Formulation with no Understand Journey then gets one.
 
         Args:
             snapshot: The User whose Formulations to keep.
@@ -949,6 +994,7 @@ class FormulationKeeper:
             except Exception:
                 logger.exception("A Formulation call failed")
         self._set_statuses(snapshot)
+        self._make_understand_journeys(snapshot)
 
     def _work_on(
         self,
@@ -968,6 +1014,118 @@ class FormulationKeeper:
             work: The Formulation to update, or the Pattern to explain.
             linked: The Observations linked to the Pattern.
             remembered: The User's Memory Items and their categories.
+        """
+        call, description = self._prepare_call(snapshot, work, linked, remembered)
+        answer = self._ask(snapshot, description)
+        if answer is None:
+            logger.warning("The Formulation step gave no readable answer")
+            return
+        now = self._clock.now()
+        self._repositories.formulations.save_changes(plan_changes(answer, call, now))
+        if work.formulation is None:
+            self._repositories.patterns.mark_formulation_checked([work.pattern.id], now)
+
+    def revise(
+        self, snapshot: UserSnapshot, formulation: Formulation, doesnt_fit: str
+    ) -> FormulationRevision | None:
+        """Rewrite a Formulation the User said doesn't fit, mid-Conversation.
+
+        The Formulation call is made at once, shown what doesn't fit in
+        their own words with its context. Keeping the same knowledge entry
+        rewrites the same Formulation; linking another writes a new one.
+        Nothing is saved here: the Step Check saves it with the Journey.
+
+        Args:
+            snapshot: The User whose Formulation it is.
+            formulation: The Formulation, of a Pattern.
+            doesnt_fit: What doesn't fit, in their words with the exchange
+                and note, as written for a model.
+
+        Returns:
+            The rewritten or new Formulation with an evidence link for every
+            Observation shown (so a rewritten one's evidence is reassessed,
+            not only its new Observations); None when it explains no
+            Pattern, the call failed, or its answer gave no usable
+            Formulation.
+        """
+        user_id = snapshot.user.id
+        pattern = next(
+            (
+                pattern
+                for pattern in self._repositories.patterns.list_for_user(user_id)
+                if pattern.id == formulation.pattern_id
+            ),
+            None,
+        )
+        if pattern is None:
+            return None
+        linked = [
+            shown
+            for shown in self._repositories.patterns.list_observations(user_id)
+            if shown.pattern_id == pattern.id
+        ]
+        remembered = RememberedFacts(
+            memory_items=self._repositories.user_memory.list_items(user_id),
+            categories=self._repositories.memory_categories.list_all(),
+        )
+        call, description = self._prepare_call(
+            snapshot,
+            FormulationWork(pattern=pattern, formulation=formulation, new_evidence=0),
+            linked,
+            remembered,
+        )
+        try:
+            answer = self._ask(
+                snapshot,
+                f"{description}\n\n{REVISE_SECTION}\n{doesnt_fit}",
+            )
+        except Exception:
+            logger.exception("The Formulation call to revise failed")
+            return None
+        accepted = read_accepted_proposal(answer, call) if answer else None
+        if accepted is None or accepted.hypothesis is None:
+            return None
+        now = self._clock.now()
+        shown_ids = [
+            shown.observation.id for shown in call.observations_by_number.values()
+        ]
+        if (
+            accepted.knowledge is None
+            or accepted.knowledge.version_id == formulation.knowledge_version_id
+        ):
+            updated, _ = plan_update(formulation, accepted, (), now)
+            links = to_evidence(
+                formulation.id,
+                with_unassessed_as_unclear(accepted.assessments, shown_ids),
+                now,
+            )
+            return FormulationRevision(updated, tuple(links), same_knowledge=True)
+        new = plan_new_formulation(accepted, pattern, now)
+        if new is None:
+            return None
+        links = to_evidence(
+            new.id, with_unassessed_as_unclear(accepted.assessments, shown_ids), now
+        )
+        return FormulationRevision(new, tuple(links), same_knowledge=False)
+
+    def _prepare_call(
+        self,
+        snapshot: UserSnapshot,
+        work: FormulationWork,
+        linked: Sequence[PatternObservation],
+        remembered: RememberedFacts,
+    ) -> tuple[FormulationCall, str]:
+        """Gather what one Formulation call is shown, and write it.
+
+        Args:
+            snapshot: The User whose Formulation it is.
+            work: The Formulation to update, or the Pattern to explain.
+            linked: The Observations linked to the Pattern.
+            remembered: The User's Memory Items and their categories.
+
+        Returns:
+            The call, to check the answer against, and what the model is
+            given.
         """
         user_id = snapshot.user.id
         formulations = self._repositories.formulations.list_for_user(user_id)
@@ -1003,23 +1161,43 @@ class FormulationKeeper:
             counts_by_id=count_evidence_by_formulation(assessed),
             limits=limits_from(snapshot.settings),
         )
-        answer = self._ask(
-            snapshot,
-            describe_formulation_call(
-                call,
-                stances_by_observation,
-                self._gather_personal_evidence(user_id, remembered, embedding),
-                snapshot.user.time_zone,
-                snapshot.tier,
-            ),
+        return call, describe_formulation_call(
+            call,
+            stances_by_observation,
+            self._gather_personal_evidence(user_id, remembered, embedding),
+            snapshot.user.time_zone,
+            snapshot.tier,
+            self._describe_gap_notes(snapshot, work.formulation),
         )
-        if answer is None:
-            logger.warning("The Formulation step gave no readable answer")
-            return
-        now = self._clock.now()
-        self._repositories.formulations.save_changes(plan_changes(answer, call, now))
-        if work.formulation is None:
-            self._repositories.patterns.mark_formulation_checked([work.pattern.id], now)
+
+    def _describe_gap_notes(
+        self, snapshot: UserSnapshot, formulation: Formulation | None
+    ) -> str:
+        """Write the newest Gap notes on a Formulation's Journeys.
+
+        Args:
+            snapshot: The User whose Formulation it is.
+            formulation: The Formulation being updated; None for a first one.
+
+        Returns:
+            Up to `MOST_GAP_NOTES_SHOWN` of the newest notes, oldest first,
+            each with its context; "" for none.
+        """
+        if formulation is None:
+            return ""
+        repositories = self._repositories
+        journey_ids = [
+            journey.id
+            for journey in repositories.journeys.list_for_user(snapshot.user.id)
+            if journey.formulation_id == formulation.id
+        ]
+        notes = repositories.gap_notes.list_for_journeys(journey_ids)
+        return describe_gap_notes_for(
+            repositories,
+            snapshot.user.id,
+            GAP_NOTES_ON_FORMULATION,
+            notes[-MOST_GAP_NOTES_SHOWN:],
+        )
 
     def _find_knowledge(
         self,
@@ -1127,6 +1305,21 @@ class FormulationKeeper:
         )
         if changed:
             formulations.update_statuses(changed)
+
+    def _make_understand_journeys(self, snapshot: UserSnapshot) -> None:
+        """Make the Understand Journey of each open Formulation that has none.
+
+        Args:
+            snapshot: The User whose Formulations they are.
+        """
+        user_id = snapshot.user.id
+        journeys = self._repositories.journeys
+        for journey in missing_understand_journeys(
+            self._repositories.formulations.list_for_user(user_id),
+            journeys.list_for_user(user_id),
+            self._clock.now(),
+        ):
+            journeys.save(journey)
 
     def _ask(
         self, snapshot: UserSnapshot, description: str

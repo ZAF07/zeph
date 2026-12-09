@@ -19,7 +19,7 @@ from tests.fakes import (
     FakeEmbedder,
     FakeScheduler,
     ScriptedChatModel,
-    reply_plan_answer,
+    casual_planner_answer,
 )
 from tests.knowledge_base_helpers import publish_breath_entry
 from tests.telegram_helpers import (
@@ -76,8 +76,8 @@ def set_up_user_with_every_kind_of_data(
         json={"on": True},
         headers=owner_headers(client, auth_verifier),
     )
-    chat_model.script_reply_plan(
-        reply_plan_answer(need="Accountability", lead_move="Push")
+    chat_model.script_casual_planner(
+        casual_planner_answer(need="Accountability", lead_move="Push")
     )
     chat_model.script("what a lovely desk", "haha")
     send_to_webhook(client, telegram_photo_update(caption="my new desk"))
@@ -260,7 +260,8 @@ def add_journey(
     connection: Connection, user_id: str, formulation_id: UUID, clock: FakeClock
 ) -> None:
     """Give a User a Journey with a step raised once and followed up, a
-    Reflection, and a stage they declined."""
+    Gap note, a Recognition point, a Reflection, a Journey nudge, and a
+    stage they declined."""
     journey_id, step_id = uuid4(), uuid4()
     conversation_id = connection.execute(
         text("SELECT id FROM conversations WHERE user_id = :user_id LIMIT 1"),
@@ -322,11 +323,65 @@ def add_journey(
     )
     connection.execute(
         text(
-            "INSERT INTO change_plans (id, user_id, journey_id, goal, status, "
-            "created_at, updated_at) VALUES (gen_random_uuid(), :user_id, "
-            ":journey_id, 'say no more', 'active', :now, :now)"
+            "INSERT INTO gap_notes (id, user_id, journey_id, journey_step_id, "
+            "conversation_id, kind, gap, quote, context, made_at) VALUES "
+            "(gen_random_uuid(), :user_id, :journey_id, :step_id, "
+            ":conversation_id, 'step_goal', 'Where it shows up.', 'with my mates "
+            "too', CAST(:context AS jsonb), :now)"
+        ),
+        values | {"context": '{"note": "friends too", "exchange": []}'},
+    )
+    connection.execute(
+        text(
+            "INSERT INTO recognition_points (id, user_id, formulation_id, "
+            "conversation_id, point, quote, context, met_at) VALUES "
+            "(gen_random_uuid(), :user_id, :formulation_id, :conversation_id, "
+            "'recognises', 'with my mates too', CAST(:context AS jsonb), :now)"
+        ),
+        values | {"context": '{"note": "a real moment", "exchange": []}'},
+    )
+    connection.execute(
+        text(
+            "INSERT INTO stage_plans (id, user_id, journey_id, conversation_id, "
+            "message_id, step, form, made_at) VALUES (gen_random_uuid(), :user_id, "
+            ":journey_id, :conversation_id, (SELECT id FROM conversation_messages "
+            "WHERE conversation_id = :conversation_id LIMIT 1), 'meaning', "
+            '\'{"step_aim": "Ask where it shows up."}\', :now)'
         ),
         values,
+    )
+    connection.execute(
+        text(
+            "INSERT INTO change_plans (id, user_id, journey_id, goal, goal_context, "
+            "tries, status, created_at, updated_at) VALUES (gen_random_uuid(), "
+            ":user_id, :journey_id, 'say no more', CAST(:context AS jsonb), "
+            "CAST(:tries AS jsonb), 'active', :now, :now)"
+        ),
+        values
+        | {
+            "context": '{"note": "the change", "exchange": []}',
+            "tries": '[{"at": "2026-11-20T10:00:00+00:00", "how_it_went": "ok", '
+            '"context": {"note": "a try", "exchange": []}}]',
+        },
+    )
+    connection.execute(
+        text(
+            "INSERT INTO direct_asks (id, user_id, conversation_id, message_id, "
+            "step_aim, made_at) VALUES (gen_random_uuid(), :user_id, "
+            ":conversation_id, (SELECT id FROM conversation_messages "
+            "WHERE conversation_id = :conversation_id LIMIT 1), 'Offer.', :now)"
+        ),
+        values,
+    )
+    connection.execute(
+        text(
+            "INSERT INTO journey_nudges (id, user_id, conversation_id, "
+            "direction_id, state, journey_ids, offered_at, updated_at) VALUES "
+            "(gen_random_uuid(), :user_id, :conversation_id, (SELECT id FROM "
+            "directions WHERE conversation_id = :conversation_id LIMIT 1), "
+            "'offered', CAST(:journey_ids AS jsonb), :now, :now)"
+        ),
+        values | {"journey_ids": f'["{journey_id}"]'},
     )
 
 

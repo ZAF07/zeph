@@ -252,9 +252,35 @@ MEMORY_PROCESSING_PROMPT = Setting("memory_processing_prompt", read_text)
 UNDERSTANDING_MODEL = Setting("understanding_model", read_text)
 UNDERSTANDING_THINKING = Setting("understanding_thinking", read_on_off)
 UNDERSTANDING_PROMPT = Setting("understanding_prompt", read_text)
-REPLY_PLAN_MODEL = Setting("reply_plan_model", read_text)
-REPLY_PLAN_THINKING = Setting("reply_plan_thinking", read_on_off)
-REPLY_PLAN_PROMPT = Setting("reply_plan_prompt", read_text)
+CONVERSATION_DIRECTOR_MODEL = Setting("conversation_director_model", read_text)
+CONVERSATION_DIRECTOR_THINKING = Setting("conversation_director_thinking", read_on_off)
+CONVERSATION_DIRECTOR_PROMPT = Setting("conversation_director_prompt", read_text)
+GAP_MATCH_MODEL = Setting("gap_match_model", read_text)
+GAP_MATCH_THINKING = Setting("gap_match_thinking", read_on_off)
+GAP_MATCH_PROMPT = Setting("gap_match_prompt", read_text)
+GAP_MATCH_CLOSENESS_PERCENT = Setting("gap_match_closeness_percent", read_whole_number)
+JOURNEY_DRIFT_LIMIT = Setting("journey_drift_limit", read_whole_number)
+JOURNEY_NUDGE_WAIT = Setting("journey_nudge_wait_days", read_days)
+CASUAL_PLANNER_MODEL = Setting("casual_planner_model", read_text)
+CASUAL_PLANNER_THINKING = Setting("casual_planner_thinking", read_on_off)
+CASUAL_PLANNER_PROMPT = Setting("casual_planner_prompt", read_text)
+UNDERSTAND_STAGE_PLANNER_MODEL = Setting("understand_stage_planner_model", read_text)
+UNDERSTAND_STAGE_PLANNER_THINKING = Setting(
+    "understand_stage_planner_thinking", read_on_off
+)
+UNDERSTAND_STAGE_PLANNER_PROMPT = Setting("understand_stage_planner_prompt", read_text)
+UNDERSTAND_STAGE_MOVES = Setting("understand_stage_moves", read_text_list)
+REFLECT_STAGE_PLANNER_MODEL = Setting("reflect_stage_planner_model", read_text)
+REFLECT_STAGE_PLANNER_THINKING = Setting("reflect_stage_planner_thinking", read_on_off)
+REFLECT_STAGE_PLANNER_PROMPT = Setting("reflect_stage_planner_prompt", read_text)
+REFLECT_STAGE_MOVES = Setting("reflect_stage_moves", read_text_list)
+ACT_STAGE_PLANNER_MODEL = Setting("act_stage_planner_model", read_text)
+ACT_STAGE_PLANNER_THINKING = Setting("act_stage_planner_thinking", read_on_off)
+ACT_STAGE_PLANNER_PROMPT = Setting("act_stage_planner_prompt", read_text)
+ACT_STAGE_MOVES = Setting("act_stage_moves", read_text_list)
+STEP_CHECK_MODEL = Setting("step_check_model", read_text)
+STEP_CHECK_THINKING = Setting("step_check_thinking", read_on_off)
+STEP_CHECK_PROMPT = Setting("step_check_prompt", read_text)
 REPLY_ASK_WHY_NOTE = Setting("reply_ask_why_note", read_text)
 SHARED_PHOTOS_MEMORY_DESCRIPTION = Setting(
     "shared_photos_memory_description", read_text
@@ -356,16 +382,29 @@ JOURNEY_ORIGINS_CLOSENESS_PERCENT = Setting(
     "journey_origins_closeness_percent", read_whole_number
 )
 JOURNEY_REVIEW_AFTER = Setting("journey_review_after_days", read_days)
+JOURNEY_EVIDENCE_CONTEXT_MESSAGES = Setting(
+    "journey_evidence_context_messages", read_whole_number
+)
+EXIT_CRITERIA_EXPLORE = Setting("exit_criteria_explore", read_text)
+EXIT_CRITERIA_SHARE = Setting("exit_criteria_share", read_text)
+EXIT_CRITERIA_VALIDATE = Setting("exit_criteria_validate", read_text)
+EXIT_CRITERIA_RECOGNISE = Setting("exit_criteria_recognise", read_text)
+EXIT_CRITERIA_MEANING = Setting("exit_criteria_meaning", read_text)
+EXIT_CRITERIA_ORIGINS = Setting("exit_criteria_origins", read_text)
+EXIT_CRITERIA_COSTS_AND_GAINS = Setting("exit_criteria_costs_and_gains", read_text)
+EXIT_CRITERIA_LINKS = Setting("exit_criteria_links", read_text)
+EXIT_CRITERIA_WHAT_I_SEE_NOW = Setting("exit_criteria_what_i_see_now", read_text)
+EXIT_CRITERIA_CHOOSE_A_CHANGE = Setting("exit_criteria_choose_a_change", read_text)
+EXIT_CRITERIA_PICK_A_PRACTICE = Setting("exit_criteria_pick_a_practice", read_text)
+EXIT_CRITERIA_PLAN = Setting("exit_criteria_plan", read_text)
+EXIT_CRITERIA_TRY_AND_FOLLOW_UP = Setting("exit_criteria_try_and_follow_up", read_text)
+EXIT_CRITERIA_REVIEW = Setting("exit_criteria_review", read_text)
 INVITATION_LINES_ACT_NO_FORMULATION = Setting(
     "invitation_lines_act_no_formulation", read_text_list
 )
 INVITATION_LINES_ACT_OPEN_FORMULATIONS = Setting(
     "invitation_lines_act_open_formulations", read_text_list
 )
-INVITATION_LINES_START_REFLECT = Setting(
-    "invitation_lines_start_reflect", read_text_list
-)
-INVITATION_LINES_START_ACT = Setting("invitation_lines_start_act", read_text_list)
 INVITATION_LINES_FOLLOW_UP_TIME = Setting(
     "invitation_lines_follow_up_time", read_text_list
 )
@@ -805,7 +844,7 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         SettingKind.TEXT,
         hint=(
             "What the Understanding is told to read. It runs first on every Message, "
-            "and its answer goes to the Reply Plan."
+            "and its answer goes to the Casual Planner."
         ),
     ),
     EditableSetting(
@@ -821,24 +860,162 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         hint=THINKING_HINT,
     ),
     EditableSetting(
-        REPLY_PLAN_PROMPT.key,
-        "Reply Plan prompt",
+        CONVERSATION_DIRECTOR_PROMPT.key,
+        "Conversation Director prompt",
         SettingKind.TEXT,
         hint=(
-            "How the Reply Plan weighs what a reply could do. It runs after the "
+            "How the Conversation Director picks what the next reply is for: "
+            "Casual, or one Journey's stage. It runs after the Understanding, "
+            "only when the User has a Journey it could pick."
+        ),
+        max_length=20_000,
+    ),
+    EditableSetting(
+        CONVERSATION_DIRECTOR_MODEL.key,
+        "Conversation Director model",
+        SettingKind.MODEL,
+        hint=MODEL_HINT,
+    ),
+    EditableSetting(
+        CONVERSATION_DIRECTOR_THINKING.key,
+        "Conversation Director thinking",
+        SettingKind.ON_OFF,
+        hint=THINKING_HINT,
+    ),
+    EditableSetting(
+        GAP_MATCH_PROMPT.key,
+        "Gap Match prompt",
+        SettingKind.TEXT,
+        hint=(
+            "How the Gap Match decides whether what the User just said fills "
+            "a gap in one of their Journeys. It runs after a reply is sent, "
+            "only when their words pass the Gap Match closeness bar."
+        ),
+        max_length=20_000,
+    ),
+    EditableSetting(
+        GAP_MATCH_MODEL.key,
+        "Gap Match model",
+        SettingKind.MODEL,
+        hint=MODEL_HINT,
+    ),
+    EditableSetting(
+        GAP_MATCH_THINKING.key,
+        "Gap Match thinking",
+        SettingKind.ON_OFF,
+        hint=THINKING_HINT,
+    ),
+    EditableSetting(
+        CASUAL_PLANNER_PROMPT.key,
+        "Casual Planner prompt",
+        SettingKind.TEXT,
+        hint=(
+            "How the Casual Planner weighs what a reply could do. It runs after the "
             "Understanding, and the Reply follows what it picks."
         ),
         max_length=40_000,
     ),
     EditableSetting(
-        REPLY_PLAN_MODEL.key,
-        "Reply Plan model",
+        CASUAL_PLANNER_MODEL.key,
+        "Casual Planner model",
         SettingKind.MODEL,
         hint=MODEL_HINT,
     ),
     EditableSetting(
-        REPLY_PLAN_THINKING.key,
-        "Reply Plan thinking",
+        CASUAL_PLANNER_THINKING.key,
+        "Casual Planner thinking",
+        SettingKind.ON_OFF,
+        hint=THINKING_HINT,
+    ),
+    EditableSetting(
+        UNDERSTAND_STAGE_PLANNER_PROMPT.key,
+        "Understand Stage Planner prompt",
+        SettingKind.TEXT,
+        hint=(
+            "How the Understand Stage Planner plans a reply on one Understand "
+            "Journey: the step aim, the Read about the possible reason, the Moves "
+            "and Knowledge, and whether to check the step once the reply is sent."
+        ),
+        max_length=20_000,
+    ),
+    EditableSetting(
+        UNDERSTAND_STAGE_PLANNER_MODEL.key,
+        "Understand Stage Planner model",
+        SettingKind.MODEL,
+        hint=MODEL_HINT,
+    ),
+    EditableSetting(
+        UNDERSTAND_STAGE_PLANNER_THINKING.key,
+        "Understand Stage Planner thinking",
+        SettingKind.ON_OFF,
+        hint=THINKING_HINT,
+    ),
+    EditableSetting(
+        REFLECT_STAGE_PLANNER_PROMPT.key,
+        "Reflect Stage Planner prompt",
+        SettingKind.TEXT,
+        hint=(
+            "How the Reflect Stage Planner plans a reply on one Reflect Journey: "
+            "the step aim, the Read, the Moves and concept Knowledge, and whether "
+            "to check the step once the reply is sent."
+        ),
+        max_length=20_000,
+    ),
+    EditableSetting(
+        REFLECT_STAGE_PLANNER_MODEL.key,
+        "Reflect Stage Planner model",
+        SettingKind.MODEL,
+        hint=MODEL_HINT,
+    ),
+    EditableSetting(
+        REFLECT_STAGE_PLANNER_THINKING.key,
+        "Reflect Stage Planner thinking",
+        SettingKind.ON_OFF,
+        hint=THINKING_HINT,
+    ),
+    EditableSetting(
+        ACT_STAGE_PLANNER_PROMPT.key,
+        "Act Stage Planner prompt",
+        SettingKind.TEXT,
+        hint=(
+            "How the Act Stage Planner plans a reply on one Act Journey, or on "
+            "an Act Tier User's Direct ask: the step aim, the Read, the Moves "
+            "and practice Knowledge, the Direct ask offer and choice, and "
+            "whether to check the step once the reply is sent."
+        ),
+        max_length=20_000,
+    ),
+    EditableSetting(
+        ACT_STAGE_PLANNER_MODEL.key,
+        "Act Stage Planner model",
+        SettingKind.MODEL,
+        hint=MODEL_HINT,
+    ),
+    EditableSetting(
+        ACT_STAGE_PLANNER_THINKING.key,
+        "Act Stage Planner thinking",
+        SettingKind.ON_OFF,
+        hint=THINKING_HINT,
+    ),
+    EditableSetting(
+        STEP_CHECK_PROMPT.key,
+        "Step Check prompt",
+        SettingKind.TEXT,
+        hint=(
+            "How the Step Check judges a Journey step against its Exit criteria, "
+            "after a reply the Stage Planner flagged is sent."
+        ),
+        max_length=20_000,
+    ),
+    EditableSetting(
+        STEP_CHECK_MODEL.key,
+        "Step Check model",
+        SettingKind.MODEL,
+        hint=MODEL_HINT,
+    ),
+    EditableSetting(
+        STEP_CHECK_THINKING.key,
+        "Step Check thinking",
         SettingKind.ON_OFF,
         hint=THINKING_HINT,
     ),
@@ -848,18 +1025,20 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         SettingKind.TEXT,
         max_length=2_000,
         hint=(
-            "Added when the Reply Plan says to gently ask why the User feels as they "
-            "do and Zeph doesn’t know why, unless the previous reply already asked."
+            "Added when the Casual Planner says to gently ask why the User feels as "
+            "they do and Zeph doesn’t know why, unless the previous reply already "
+            "asked."
         ),
     ),
     EditableSetting(
         SHARED_PHOTOS_MEMORY_DESCRIPTION.key,
-        "Shared Photos description for the Reply Plan",
+        "Shared Photos description for the Casual Planner",
         SettingKind.TEXT,
         max_length=2_000,
         hint=(
-            "Describes the User’s Shared Photos to the Reply Plan, which picks them "
-            "like a Memory Category before each reply. When picked, the Reply can send "
+            "Describes the User’s Shared Photos to the Casual Planner, which picks "
+            "them like a Memory Category before each reply. When picked, the Reply can "
+            "send "
             "one back."
         ),
     ),
@@ -901,7 +1080,7 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         max_length=4_000,
         hint=(
             "Tells the Reply when to use the send_photo tool to send back one of the "
-            "User’s Shared Photos. Offered when the Reply Plan picked Shared "
+            "User’s Shared Photos. Offered when the Casual Planner picked Shared "
             "Photos."
         ),
     ),
@@ -1110,7 +1289,7 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         SettingKind.TEXT,
         hint=(
             "Tells the User Portrait step how to write a short picture of the User, "
-            "which every Understanding, Reply Plan and reply sees. Runs last when "
+            "which every Understanding, Casual Plan and reply sees. Runs last when "
             "a Conversation ends, and after the User deletes something."
         ),
     ),
@@ -1265,14 +1444,211 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         ),
     ),
     EditableSetting(
-        INVITATION_LINES_START_REFLECT.key,
-        "Invitation lines: start Reflect",
+        JOURNEY_EVIDENCE_CONTEXT_MESSAGES.key,
+        "Messages kept around Journey evidence",
+        SettingKind.WHOLE_NUMBER,
+        minimum=1,
+        maximum=20,
+        hint=(
+            "How many messages, both sides, are kept with each quote a Journey "
+            "keeps as evidence: the message it answered and the ones just before "
+            "and after. Later steps read them with the quote."
+        ),
+    ),
+    EditableSetting(
+        GAP_MATCH_CLOSENESS_PERCENT.key,
+        "Gap Match closeness bar",
+        SettingKind.WHOLE_NUMBER,
+        minimum=0,
+        maximum=100,
+        hint=(
+            "How close in meaning, as a percent, the User’s latest texts must "
+            "be to a gap in one of their Journeys (missing evidence, an "
+            "exploration question or a step’s goal) for the Gap Match model to "
+            "be asked whether they filled it. Higher means fewer calls."
+        ),
+    ),
+    EditableSetting(
+        JOURNEY_DRIFT_LIMIT.key,
+        "Drift pull-backs",
+        SettingKind.WHOLE_NUMBER,
+        minimum=0,
+        maximum=10,
+        hint=(
+            "How many times in a Conversation Zeph pulls a User back to a "
+            "Journey when they drift off it. On the next drift Zeph asks whether "
+            "they want to go on now or come back another time."
+        ),
+    ),
+    EditableSetting(
+        JOURNEY_NUDGE_WAIT.key,
+        "Days before a nudge on a paused Journey",
+        SettingKind.WHOLE_NUMBER,
+        minimum=0,
+        maximum=365,
+        hint=(
+            "A Journey paused by two brush-offs can be nudged in casual chat "
+            '("want to carry on with it?") only once it has rested this many '
+            "days. Active Journeys and waiting invitations can be nudged any time."
+        ),
+    ),
+    EditableSetting(
+        EXIT_CRITERIA_EXPLORE.key,
+        "Exit criteria: Understand, Explore",
+        SettingKind.TEXT,
+        hint=(
+            "What counts as the Understand step Explore being reached, in plain "
+            "words. The model judging the step reads it, never its own idea."
+        ),
+    ),
+    EditableSetting(
+        EXIT_CRITERIA_SHARE.key,
+        "Exit criteria: Understand, Share",
+        SettingKind.TEXT,
+        hint=(
+            "What counts as the Understand step Share being reached, in plain "
+            "words. The model judging the step reads it, never its own idea."
+        ),
+    ),
+    EditableSetting(
+        EXIT_CRITERIA_VALIDATE.key,
+        "Exit criteria: Understand, Validate",
+        SettingKind.TEXT,
+        hint=(
+            "What counts as the Understand step Validate being reached, in plain "
+            "words. The model judging the step reads it, never its own idea."
+        ),
+    ),
+    EditableSetting(
+        EXIT_CRITERIA_RECOGNISE.key,
+        "Exit criteria: Understand, Recognise",
+        SettingKind.TEXT,
+        hint=(
+            "What counts as the Understand step Recognise being reached, in plain "
+            "words. The model judging the step reads it, never its own idea."
+        ),
+    ),
+    EditableSetting(
+        EXIT_CRITERIA_MEANING.key,
+        "Exit criteria: Reflect, Meaning",
+        SettingKind.TEXT,
+        hint=(
+            "What counts as the Reflect step Meaning being reached, in plain "
+            "words. The model judging the step reads it, never its own idea."
+        ),
+    ),
+    EditableSetting(
+        EXIT_CRITERIA_ORIGINS.key,
+        "Exit criteria: Reflect, Origins",
+        SettingKind.TEXT,
+        hint=(
+            "What counts as the Reflect step Origins being reached, in plain "
+            "words. The model judging the step reads it, never its own idea."
+        ),
+    ),
+    EditableSetting(
+        EXIT_CRITERIA_COSTS_AND_GAINS.key,
+        "Exit criteria: Reflect, Costs and gains",
+        SettingKind.TEXT,
+        hint=(
+            "What counts as the Reflect step Costs and gains being reached, in plain "
+            "words. The model judging the step reads it, never its own idea."
+        ),
+    ),
+    EditableSetting(
+        EXIT_CRITERIA_LINKS.key,
+        "Exit criteria: Reflect, Links",
+        SettingKind.TEXT,
+        hint=(
+            "What counts as the Reflect step Links being reached, in plain "
+            "words. The model judging the step reads it, never its own idea."
+        ),
+    ),
+    EditableSetting(
+        EXIT_CRITERIA_WHAT_I_SEE_NOW.key,
+        "Exit criteria: Reflect, What I see now",
+        SettingKind.TEXT,
+        hint=(
+            "What counts as the Reflect step What I see now being reached, in plain "
+            "words. The model judging the step reads it, never its own idea."
+        ),
+    ),
+    EditableSetting(
+        EXIT_CRITERIA_CHOOSE_A_CHANGE.key,
+        "Exit criteria: Act, Choose a change",
+        SettingKind.TEXT,
+        hint=(
+            "What counts as the Act step Choose a change being reached, in plain "
+            "words. The model judging the step reads it, never its own idea."
+        ),
+    ),
+    EditableSetting(
+        EXIT_CRITERIA_PICK_A_PRACTICE.key,
+        "Exit criteria: Act, Pick a practice",
+        SettingKind.TEXT,
+        hint=(
+            "What counts as the Act step Pick a practice being reached, in plain "
+            "words. The model judging the step reads it, never its own idea."
+        ),
+    ),
+    EditableSetting(
+        EXIT_CRITERIA_PLAN.key,
+        "Exit criteria: Act, Plan",
+        SettingKind.TEXT,
+        hint=(
+            "What counts as the Act step Plan being reached, in plain "
+            "words. The model judging the step reads it, never its own idea."
+        ),
+    ),
+    EditableSetting(
+        EXIT_CRITERIA_TRY_AND_FOLLOW_UP.key,
+        "Exit criteria: Act, Try and follow up",
+        SettingKind.TEXT,
+        hint=(
+            "What counts as the Act step Try and follow up being reached, in plain "
+            "words. The model judging the step reads it, never its own idea."
+        ),
+    ),
+    EditableSetting(
+        EXIT_CRITERIA_REVIEW.key,
+        "Exit criteria: Act, Review",
+        SettingKind.TEXT,
+        hint=(
+            "What counts as the Act step Review being reached, in plain "
+            "words. The model judging the step reads it, never its own idea."
+        ),
+    ),
+    EditableSetting(
+        UNDERSTAND_STAGE_MOVES.key,
+        "Moves for the Understand stage",
         SettingKind.TEXT_LINES,
         max_length=500,
         hint=(
-            "Examples, one per line, of how Zeph invites a User to look at what a "
-            "recognised possible reason means for their life. Zeph words it in its "
-            "own voice, in their spirit."
+            "The Moves the Understand Stage Planner may make, one Move name per "
+            "line, as named on the Moves page. Other Moves are never offered on "
+            "an Understand Journey."
+        ),
+    ),
+    EditableSetting(
+        REFLECT_STAGE_MOVES.key,
+        "Moves for the Reflect stage",
+        SettingKind.TEXT_LINES,
+        max_length=500,
+        hint=(
+            "The Moves the Reflect Stage Planner may make, one Move name per "
+            "line, as named on the Moves page. Other Moves are never offered on "
+            "a Reflect Journey."
+        ),
+    ),
+    EditableSetting(
+        ACT_STAGE_MOVES.key,
+        "Moves for the Act stage",
+        SettingKind.TEXT_LINES,
+        max_length=500,
+        hint=(
+            "The Moves the Act Stage Planner may make, one Move name per line, "
+            "as named on the Moves page. Other Moves are never offered on an "
+            "Act Journey or a Direct ask."
         ),
     ),
     EditableSetting(
@@ -1283,17 +1659,6 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         hint=(
             "Examples of how Zeph asks when to come back to it, after a User says "
             "not now. One per line."
-        ),
-    ),
-    EditableSetting(
-        INVITATION_LINES_START_ACT.key,
-        "Invitation lines: start Act",
-        SettingKind.TEXT_LINES,
-        max_length=500,
-        hint=(
-            "Examples of how Zeph invites a User to act on what they now see, "
-            "after a Reflection, one per line. Zeph words it in its own voice, in "
-            "their spirit."
         ),
     ),
     EditableSetting(
@@ -1467,7 +1832,7 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         minimum=0,
         maximum=30,
         hint=(
-            "How many Life Threads the Reply Plan can have in mind at once: those "
+            "How many Life Threads the Casual Planner can have in mind at once: those "
             "the message brings to mind first, then earlier ones in the "
             "Conversation. Set high; it is only there to protect cost."
         ),
@@ -1497,13 +1862,13 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
     ),
     EditableSetting(
         MOVE_OUTCOMES_PER_UNDERSTANDING.key,
-        "Most Move Outcomes per Reply Plan",
+        "Most Move Outcomes per Casual Plan",
         SettingKind.WHOLE_NUMBER,
         minimum=0,
         maximum=10,
         hint=(
             "How many of the User’s past Move Outcomes, closest first, the "
-            "Reply Plan sees before each reply."
+            "Casual Planner sees before each reply."
         ),
     ),
     EditableSetting(
@@ -1514,7 +1879,7 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         maximum=100,
         hint=(
             "How close in meaning a Move Outcome must be to the User’s last few texts "
-            "for the Reply Plan to see it. Real matches score about 75–85; "
+            "for the Casual Planner to see it. Real matches score about 75–85; "
             "unrelated ones up to about 62."
         ),
     ),
@@ -1525,7 +1890,7 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         minimum=1,
         maximum=365,
         hint=(
-            "Days before the Reply Plan may bring up a Life Thread again after the "
+            "Days before the Casual Planner may bring up a Life Thread again after the "
             "User brushed it off. One they asked to drop is never brought up again."
         ),
     ),
@@ -1657,7 +2022,7 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         maximum=5,
         hint=(
             "How many Curiosities can be raised in one Conversation; until then, due "
-            "ones are offered to the Reply Plan before each reply. 0 means none."
+            "ones are offered to the Casual Plan before each reply. 0 means none."
         ),
     ),
     EditableSetting(
@@ -1668,7 +2033,7 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         maximum=5,
         hint=(
             "A quiet safety cap on how many Curiosities one reply may ask; the "
-            "Reply Plan isn't told it. Most Curiosities raised per Conversation "
+            "Casual Planner isn't told it. Most Curiosities raised per Conversation "
             "still caps it."
         ),
     ),
@@ -1712,7 +2077,7 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         maximum=50,
         hint=(
             "How many replies must pass after a Curiosity is raised, in any "
-            "Conversation, before another is offered to the Reply Plan. For a "
+            "Conversation, before another is offered to the Casual Planner. For a "
             "User set to balanced; gentle and direct have their own."
         ),
     ),
@@ -1793,7 +2158,7 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         maximum=100,
         hint=(
             "How close in meaning a knowledge entry must be to the User’s message "
-            "for the Reply Plan to be shown it; ones sharing two words with it are "
+            "for the Casual Planner to be shown it; ones sharing two words with it are "
             "shown too. Fitting entries score about 65–80, unrelated ones about 50."
         ),
     ),
@@ -1804,7 +2169,7 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         minimum=0,
         maximum=10,
         hint=(
-            "The most knowledge entries, best match first, the Reply Plan is "
+            "The most knowledge entries, best match first, the Casual Planner is "
             "shown to choose from for each reply; 0 means none."
         ),
     ),
@@ -2019,16 +2384,85 @@ CORE_SERVICES: tuple[CoreService, ...] = (
         thinking_key=UNDERSTANDING_THINKING.key,
     ),
     CoreService(
-        name="Reply Plan",
+        name="Conversation Director",
+        runs_when="Every Message with a Journey to pick · after the Understanding",
+        description=(
+            "Picks what the reply is for: Casual, or one Journey’s stage "
+            "(Understand, Reflect or Act), with a one-line reason. It sees "
+            "only a short list of Journeys, never their step details. Code "
+            "goes Casual without asking it when the User is struggling or "
+            "has no Journey to pick."
+        ),
+        prompt_key=CONVERSATION_DIRECTOR_PROMPT.key,
+        model_key=CONVERSATION_DIRECTOR_MODEL.key,
+        thinking_key=CONVERSATION_DIRECTOR_THINKING.key,
+    ),
+    CoreService(
+        name="Casual Planner",
         runs_when="Every Message · after the Understanding",
         description=(
             "Decides what the reply should do: the Need, the Moves, which "
             "Threads to bring up, whether a Check-in fits, and Zeph’s Read."
         ),
-        prompt_key=REPLY_PLAN_PROMPT.key,
-        model_key=REPLY_PLAN_MODEL.key,
-        thinking_key=REPLY_PLAN_THINKING.key,
+        prompt_key=CASUAL_PLANNER_PROMPT.key,
+        model_key=CASUAL_PLANNER_MODEL.key,
+        thinking_key=CASUAL_PLANNER_THINKING.key,
         extra_prompt_keys=(SHARED_PHOTOS_MEMORY_DESCRIPTION.key,),
+    ),
+    CoreService(
+        name="Understand Stage Planner",
+        runs_when="Every Message on an Understand Journey · after the Director",
+        description=(
+            "Plans a reply on one Understand Journey (Explore, Share, Validate, "
+            "Recognise): the step aim, the Read about the possible reason, the "
+            "Moves and Knowledge. It sees the Journey's step, Exit criteria and "
+            "evidence, never Curiosities or Learning Aims, and flags when the "
+            "step should be checked."
+        ),
+        prompt_key=UNDERSTAND_STAGE_PLANNER_PROMPT.key,
+        model_key=UNDERSTAND_STAGE_PLANNER_MODEL.key,
+        thinking_key=UNDERSTAND_STAGE_PLANNER_THINKING.key,
+    ),
+    CoreService(
+        name="Reflect Stage Planner",
+        runs_when="Every Message on a Reflect Journey · after the Director",
+        description=(
+            "Plans a reply on one Reflect Journey (Meaning, Origins, Costs and "
+            "gains, Links, What I see now): the step aim, the Read, the Moves "
+            "and concept Knowledge. It sees the Journey's step, Exit criteria, "
+            "earlier outcomes and Gap notes, never Curiosities or Learning "
+            "Aims, and flags when the step should be checked."
+        ),
+        prompt_key=REFLECT_STAGE_PLANNER_PROMPT.key,
+        model_key=REFLECT_STAGE_PLANNER_MODEL.key,
+        thinking_key=REFLECT_STAGE_PLANNER_THINKING.key,
+    ),
+    CoreService(
+        name="Act Stage Planner",
+        runs_when="Every Message on an Act Journey or Direct ask · after the Director",
+        description=(
+            "Plans a reply on one Act Journey (Choose a change, Pick a practice, "
+            "Plan, Try and follow up, Review): the step aim, the Read, the Moves "
+            "and practice Knowledge from published Knowledge only. On an Act "
+            "Tier User's Direct ask it offers the choice from the Admin-edited "
+            "lines and reads what they chose. It never sees Curiosities or "
+            "Learning Aims, and flags when the step should be checked."
+        ),
+        prompt_key=ACT_STAGE_PLANNER_PROMPT.key,
+        model_key=ACT_STAGE_PLANNER_MODEL.key,
+        thinking_key=ACT_STAGE_PLANNER_THINKING.key,
+    ),
+    CoreService(
+        name="Step Check",
+        runs_when="After a flagged reply is sent · before the next Message",
+        description=(
+            "Judges whether a Journey step was reached, against its Exit "
+            "criteria, with the User's own words as evidence. Code applies it, "
+            "and refuses a quote not found word for word in their messages."
+        ),
+        prompt_key=STEP_CHECK_PROMPT.key,
+        model_key=STEP_CHECK_MODEL.key,
+        thinking_key=STEP_CHECK_THINKING.key,
     ),
     CoreService(
         name="Response composition",
@@ -2065,10 +2499,26 @@ CORE_SERVICES: tuple[CoreService, ...] = (
                 "Memory and Knowledge",
                 (REPLY_MEMORY_INTRO.key, REPLY_KNOWLEDGE_INTRO.key),
             ),
-            ExtraPromptGroup("Reply Plan", (REPLY_ASK_WHY_NOTE.key,)),
+            ExtraPromptGroup("Casual Planner", (REPLY_ASK_WHY_NOTE.key,)),
             ExtraPromptGroup("Features", (REPLY_FEATURES_UNAVAILABLE_NOTE.key,)),
             ExtraPromptGroup("Stickers", (STICKER_TOOL_DESCRIPTION.key,)),
         ),
+    ),
+    CoreService(
+        name="Gap Match",
+        runs_when=(
+            "After a reply · only when the User’s words come close to a gap in "
+            "a Journey the reply wasn’t on"
+        ),
+        description=(
+            "Decides whether what the User just said fills a gap in one of "
+            "their Journeys, and keeps their words with the exchange around "
+            "them as a Gap note. It never moves a step. The next Understanding "
+            "and Conversation Director are shown it."
+        ),
+        prompt_key=GAP_MATCH_PROMPT.key,
+        model_key=GAP_MATCH_MODEL.key,
+        thinking_key=GAP_MATCH_THINKING.key,
     ),
     CoreService(
         name="Post-conversation processing",
@@ -2208,6 +2658,37 @@ CORE_SERVICES: tuple[CoreService, ...] = (
         prompt_key=JOURNEY_JUDGING_PROMPT.key,
         model_key=JOURNEY_JUDGING_MODEL.key,
         thinking_key=JOURNEY_JUDGING_THINKING.key,
+        extra_prompt_groups=(
+            ExtraPromptGroup(
+                "Exit criteria: Understand",
+                (
+                    EXIT_CRITERIA_EXPLORE.key,
+                    EXIT_CRITERIA_SHARE.key,
+                    EXIT_CRITERIA_VALIDATE.key,
+                    EXIT_CRITERIA_RECOGNISE.key,
+                ),
+            ),
+            ExtraPromptGroup(
+                "Exit criteria: Reflect",
+                (
+                    EXIT_CRITERIA_MEANING.key,
+                    EXIT_CRITERIA_ORIGINS.key,
+                    EXIT_CRITERIA_COSTS_AND_GAINS.key,
+                    EXIT_CRITERIA_LINKS.key,
+                    EXIT_CRITERIA_WHAT_I_SEE_NOW.key,
+                ),
+            ),
+            ExtraPromptGroup(
+                "Exit criteria: Act",
+                (
+                    EXIT_CRITERIA_CHOOSE_A_CHANGE.key,
+                    EXIT_CRITERIA_PICK_A_PRACTICE.key,
+                    EXIT_CRITERIA_PLAN.key,
+                    EXIT_CRITERIA_TRY_AND_FOLLOW_UP.key,
+                    EXIT_CRITERIA_REVIEW.key,
+                ),
+            ),
+        ),
     ),
     CoreService(
         name="Journey Follow-up",
@@ -2229,7 +2710,7 @@ CORE_SERVICES: tuple[CoreService, ...] = (
         description=(
             "Writes what Zeph learned about each Move it made: the situation, "
             "how the User felt, whether it helped, didn’t or was mixed, and "
-            "why. Runs only when the Conversation’s Reply Plans made a "
+            "why. Runs only when the Conversation’s Casual Plans made a "
             "Move. Users see these under “What helps you”."
         ),
         prompt_key=MOVE_OUTCOME_KEEPING_PROMPT.key,
@@ -2244,7 +2725,7 @@ CORE_SERVICES: tuple[CoreService, ...] = (
             "Threads, Move Outcomes and newest Day Summaries: who "
             "they are, what’s going on now, recurring themes, what helps and "
             "what doesn’t, and where they stand on their Goals. Every "
-            "Understanding, Reply Plan and reply sees it. When the User deletes "
+            "Understanding, Casual Plan and reply sees it. When the User deletes "
             "a Memory Item, Life Thread, Move Outcome or Summary, it is written "
             "again without it."
         ),
@@ -2274,7 +2755,7 @@ CORE_SERVICES: tuple[CoreService, ...] = (
             "Decides whether to reach out to a User who opted in, which "
             "Check-in Kind to use and what to say, or to skip and give space, "
             "from their recent Day Summaries and Memory Items. When one "
-            "comes due mid-Conversation, the Reply Plan weighs it instead; "
+            "comes due mid-Conversation, the Casual Planner weighs it instead; "
             "this model, without thinking, then checks whether the reply "
             "brought it up, so it is logged only when sent."
         ),

@@ -14,16 +14,18 @@ from tests.telegram_helpers import (
     owner_headers,
 )
 from tests.test_check_in_sending import send_answer
-from tests.test_curiosities import reply_plan_sees
+from tests.test_curiosities import casual_planner_sees
 from tests.test_curiosity_pace_in_replies import send
 from tests.test_formulation_sharing import PLEASING_HYPOTHESIS
 from tests.test_journeys import (
+    MEANING_AIM,
     World,
     ask_invitation,
     end_now,
     invited,
     journey_steps,
     rows,
+    take_step,
     world,
 )
 
@@ -163,13 +165,7 @@ def test_during_a_check_in_pause_it_is_held_and_the_next_reply_asks_a_new_time(
     world.scheduler.tick()
     assert DEFAULT_FOLLOW_UP_MESSAGE not in sent_texts(chat_channel)
 
-    shown = send(
-        world.client,
-        world.chat_model,
-        world.clock,
-        "hey, back again",
-        journey_step={"number": 1, "raised_by_user": False},
-    )
+    shown = take_step(world, "hey, back again")
     send(world.client, world.chat_model, world.clock, "how about Sunday 10am?")
     sunday = singapore(6, 10)
     end_now(
@@ -205,20 +201,12 @@ def test_mid_conversation_it_is_woven_into_the_reply_not_sent_separately(
     world.scheduler.tick()
     assert follow_ups(world) == []
 
-    shown = send(
-        world.client,
-        world.chat_model,
-        world.clock,
-        "just got home",
-        journey_step={"number": 1, "raised_by_user": False},
-    )
+    shown = take_step(world, "just got home")
     end_now(world)
     world.scheduler.tick()
 
     assert FOLLOW_UP_DUE in shown
-    assert "Move a Journey forward in this reply" in (
-        world.chat_model.calls[-1].instructions
-    )
+    assert MEANING_AIM in world.chat_model.calls[-1].instructions
     [follow_up] = follow_ups(world)
     assert follow_up["woven_in"]
     assert follow_up["message"] is None
@@ -256,13 +244,7 @@ def test_a_reply_to_it_starts_a_conversation_with_it_and_is_judged(
     world.scheduler.tick()
     world.clock.advance(timedelta(hours=1))
 
-    shown = send(
-        world.client,
-        world.chat_model,
-        world.clock,
-        "yeah ok, it's mostly with my boss",
-        journey_step={"number": 1, "raised_by_user": False},
-    )
+    shown = take_step(world, "yeah ok, it's mostly with my boss")
     end_now(world)
 
     assert DEFAULT_FOLLOW_UP_MESSAGE in shown
@@ -351,13 +333,7 @@ def test_a_moved_time_is_stored_and_the_follow_up_goes_at_the_new_time(
     agreed_for(world, thursday)
     world.clock.advance(timedelta(days=1))
 
-    shown = send(
-        world.client,
-        world.chat_model,
-        world.clock,
-        "hey, can we make that Friday instead?",
-        journey_step={"number": 1, "raised_by_user": True},
-    )
+    shown = take_step(world, "hey, can we make that Friday instead?")
     friday = singapore(4, 19)
     end_now(
         world,
@@ -370,7 +346,6 @@ def test_a_moved_time_is_stored_and_the_follow_up_goes_at_the_new_time(
     )
 
     assert "They agreed to come back to this on Thursday 3 Dec 2026, 19:00" in shown
-    assert "even only to put it off, pick a day and time or move one" in shown
     judged = world.chat_model.journey_judging_calls[-1].history[0].text
     assert "They agreed to come back to it on Thursday 3 Dec 2026, 19:00" in judged
     assert journey_steps(world)["meaning"]["scheduled_at"] == friday
@@ -390,13 +365,7 @@ def test_taking_an_upcoming_step_without_moving_it_keeps_the_time(
     agreed_for(world, thursday)
     world.clock.advance(timedelta(days=1))
 
-    send(
-        world.client,
-        world.chat_model,
-        world.clock,
-        "still on for Thursday right?",
-        journey_step={"number": 1, "raised_by_user": True},
-    )
+    take_step(world, "still on for Thursday right?")
 
     assert journey_steps(world)["meaning"]["scheduled_at"] == thursday
 
@@ -444,7 +413,7 @@ def test_a_follow_up_to_a_user_who_blocked_the_companion_is_dropped(
     assert journey_steps(world)["meaning"]["scheduled_at"] is None
 
 
-def test_a_reply_plan_wont_take_a_held_step_twice_after_it_was_sent(
+def test_a_casual_planner_wont_take_a_held_step_twice_after_it_was_sent(
     world: World, chat_channel: FakeChatChannel
 ) -> None:
     onboard(world)
@@ -454,7 +423,7 @@ def test_a_reply_plan_wont_take_a_held_step_twice_after_it_was_sent(
     world.scheduler.tick()
     world.clock.advance(timedelta(days=2))
 
-    shown = reply_plan_sees(world.client, world.chat_model, "hi")
+    shown = casual_planner_sees(world.client, world.chat_model, "hi")
 
     assert FOLLOW_UP_DUE not in shown
 
@@ -487,13 +456,7 @@ def test_a_follow_up_sent_while_a_reply_is_planned_is_not_woven_in_too(
 
     world.chat_model.before_next_reply = the_job_sends_it_meanwhile
 
-    send(
-        world.client,
-        world.chat_model,
-        world.clock,
-        "back again",
-        journey_step={"number": 1, "raised_by_user": False},
-    )
+    take_step(world, "back again")
 
     [follow_up] = follow_ups(world)
     assert not follow_up["woven_in"]

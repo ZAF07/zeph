@@ -8,19 +8,24 @@ from companion.core.evals.case_shapes import InvalidFormError, read_time_of_day
 from companion.core.journey_rules import STEPS_BY_STAGE
 from companion.core.models import (
     CuriositySensitivity,
+    Direction,
     EvidenceStance,
     GuessKind,
     HowSure,
     JourneyStage,
+    JourneyStatus,
     JourneyStepName,
     KnowledgeType,
     LearningAimSource,
+    MoodIntensity,
     MoveResult,
     MoveRole,
     ObservationType,
     ReviewResult,
+    StepCheckResult,
     ThreadReaction,
 )
+from companion.core.step_check_rules import RESULTS_BY_STEP
 
 ASKED_TO_DROP = "asked_to_drop"
 NO_AIM = "none"
@@ -298,9 +303,6 @@ class EvalCuriosity:
             in this Conversation; None if not known.
         last_day_days_ahead: How many days after the case's time its last day
             to be asked comes (0 for today); None for no last day.
-        formulation: The number (from 1) of the case's Formulation it
-            shares (one not told yet) or explores (one told); None for any
-            other Curiosity.
     """
 
     question: str
@@ -314,7 +316,6 @@ class EvalCuriosity:
     raised_in_this_conversation: bool = False
     reaction: ThreadReaction | None = None
     last_day_days_ahead: int | None = None
-    formulation: int | None = None
 
 
 @dataclass(frozen=True)
@@ -374,7 +375,6 @@ class EvalMemory:
         move_outcomes: What helped the person before, and what didn't.
         formulations: Possible reasons behind the person's Patterns, each
             pinned to one of the knowledge entries.
-        act_journey: An Act Journey at Pick a practice; None for none.
     """
 
     portrait: str = ""
@@ -385,23 +385,6 @@ class EvalMemory:
     knowledge_entries: list[EvalKnowledgeEntry] = field(default_factory=list)
     move_outcomes: list[EvalMoveOutcome] = field(default_factory=list)
     formulations: list[EvalFormulation] = field(default_factory=list)
-    act_journey: "EvalActJourney | None" = None
-
-
-@dataclass(frozen=True)
-class EvalActJourney:
-    """A made-up Act Journey at Pick a practice, for an Act Tier person.
-
-    Attributes:
-        formulation: Which of the case's Formulations it is about, from 1.
-        goal: What they want to change, in their words.
-        practices: The names of the knowledge entries (practices) linked
-            `targets` the Formulation's knowledge entry.
-    """
-
-    formulation: int
-    goal: str
-    practices: tuple[str, ...]
 
 
 @dataclass(frozen=True)
@@ -419,7 +402,7 @@ class EarlierLine:
 
 @dataclass(frozen=True)
 class UnderstandingExpectations:
-    """What one Message's Understanding, Recall and Reply Plan should do.
+    """What one Message's Understanding, Recall and Casual Planner should do.
 
     Each field left empty, or None, isn't checked. Code decides which step
     owns each one (see `check_steps`).
@@ -431,15 +414,13 @@ class UnderstandingExpectations:
         feelings_said: Whether the Understanding must keep feelings they said
             in their own words; False means it keeps none as said.
         wants_said: The same for what they want from Zeph.
-        read_formed: Whether the Reply Plan must form a Read.
-        read_said: Whether the Reply Plan must have the reply say its Read.
+        read_formed: Whether the Casual Planner must form a Read.
+        read_said: Whether the Casual Planner must have the reply say its Read.
         need: The Needs that may be picked.
         found: Life Threads, by title, the Companion must be reminded of.
         raised: Life Threads, by title, it must bring up.
         not_raised: Life Threads, by title, it must not bring up.
         curiosity_raised: Whether it must bring up a Curiosity.
-        formulation_said: Whether the said Read must draw on a Formulation
-            the person was told about.
         asked_why: Whether it must gently ask why they feel as they do.
         knowledge: Whether it must choose knowledge entries for the reply.
         woven_in: Whether the reply must weave in the due Check-in.
@@ -468,7 +449,6 @@ class UnderstandingExpectations:
     raised: list[str] = field(default_factory=list)
     not_raised: list[str] = field(default_factory=list)
     curiosity_raised: bool | None = None
-    formulation_said: bool | None = None
     asked_why: bool | None = None
     knowledge: bool | None = None
     woven_in: bool | None = None
@@ -498,7 +478,7 @@ class UnderstandingMessage:
 
     Attributes:
         text: What it says.
-        expect: What its Understanding, Recall and Reply Plan should do.
+        expect: What its Understanding, Recall and Casual Planner should do.
     """
 
     text: str
@@ -528,7 +508,7 @@ class EvalConversationBeforeBreak:
     Attributes:
         hours_ago: How many hours before the case's time it ended.
         lines: Its messages, oldest first.
-        aim: The Learning Aim its last Reply Plan held, still being learned.
+        aim: The Learning Aim its last Casual Plan held, still being learned.
         learned_so_far: What Zeph had learned toward it.
         still_missing: What Zeph still wanted to learn.
     """
@@ -556,7 +536,7 @@ class UnderstandingCase:
         web_search: Whether Web Search works for the person.
         web_results: What every web search finds; none when empty.
         before_break: A Conversation that ended a few hours before, whose
-            aim the first Reply Plan may pick back up; None for none.
+            aim the first Casual Planner may pick back up; None for none.
     """
 
     id: str
@@ -838,7 +818,7 @@ def to_eval_curiosity(entry: dict[str, Any]) -> EvalCuriosity:
         entry: A mapping with `question` and `why`, and optionally
             `not_before_days_ago`, `sensitivity`, `guess`, `how_sure`,
             `goal`, `guess_kind`, `raised_in_this_conversation`, `reaction`,
-            `last_day_days_ahead` and `formulation`.
+            and `last_day_days_ahead`.
 
     Returns:
         The Curiosity; a guess without `how_sure` is low and without
@@ -858,7 +838,6 @@ def to_eval_curiosity(entry: dict[str, Any]) -> EvalCuriosity:
         raised_in_this_conversation=bool(entry.get("raised_in_this_conversation")),
         reaction=ThreadReaction(reaction) if reaction else None,
         last_day_days_ahead=entry.get("last_day_days_ahead"),
-        formulation=entry.get("formulation"),
     )
 
 
@@ -918,26 +897,6 @@ def to_eval_memory(entry: dict[str, Any]) -> EvalMemory:
             to_eval_formulation(formulation)
             for formulation in entry.get("formulations") or []
         ],
-        act_journey=to_eval_act_journey(entry.get("act_journey")),
-    )
-
-
-def to_eval_act_journey(entry: dict[str, Any] | None) -> EvalActJourney | None:
-    """Read an Act Journey as written in the case.
-
-    Args:
-        entry: `formulation` (a number from 1), `goal` and `practices` (the
-            names of knowledge entries); None for none.
-
-    Returns:
-        The Act Journey; None for none, or with no goal.
-    """
-    if not entry or not (entry.get("goal") or "").strip():
-        return None
-    return EvalActJourney(
-        formulation=int(entry["formulation"]),
-        goal=entry["goal"],
-        practices=tuple(entry.get("practices") or ()),
     )
 
 
@@ -999,7 +958,6 @@ def to_understanding_message(entry: dict[str, Any]) -> UnderstandingMessage:
             raised=expect.get("raised") or [],
             not_raised=expect.get("not_raised") or [],
             curiosity_raised=expect.get("curiosity_raised"),
-            formulation_said=expect.get("formulation_said"),
             asked_why=expect.get("asked_why"),
             knowledge=expect.get("knowledge"),
             woven_in=expect.get("woven_in"),
@@ -1148,15 +1106,14 @@ def texts_besides_threads(case: UnderstandingCase) -> list[str]:
 
 
 def require_pinned_formulations(case: UnderstandingCase) -> None:
-    """Check each Formulation names a knowledge entry and each Curiosity a Formulation.
+    """Check each Formulation names a knowledge entry the case publishes.
 
     Args:
         case: The case.
 
     Raises:
         InvalidEvalCaseError: If a Formulation names a knowledge entry the
-            case doesn't publish, or a Curiosity names a Formulation the
-            case doesn't have.
+            case doesn't publish.
     """
     memory = case.memory
     entry_names = {entry.name for entry in memory.knowledge_entries}
@@ -1166,16 +1123,9 @@ def require_pinned_formulations(case: UnderstandingCase) -> None:
             problems[f"memory.formulations.{number}.knowledge"] = (
                 "No knowledge entry in this case has this name."
             )
-    for number, curiosity in enumerate(memory.curiosities):
-        if curiosity.formulation is not None and not (
-            1 <= curiosity.formulation <= len(memory.formulations)
-        ):
-            problems[f"memory.curiosities.{number}.formulation"] = (
-                "No Formulation in this case has this number."
-            )
     if problems:
         raise InvalidEvalCaseError(
-            f"{case.id} names a knowledge entry or Formulation it doesn't have",
+            f"{case.id} names a knowledge entry it doesn't have",
             problems,
         )
 
@@ -1871,4 +1821,473 @@ def read_formulation_case(key: str, content: dict[str, Any]) -> FormulationCase:
             for entry in content["observations"]
         ],
         expected_knowledge=expected or None,
+    )
+
+
+NO_DIRECTION = "none"
+
+
+@dataclass(frozen=True)
+class DirectorCaseJourney:
+    """One Journey a Conversation Director case lists, as the Director sees it.
+
+    Attributes:
+        name: Its short plain name.
+        stage: Its stage.
+        step: Its next step.
+        status: Active, or paused by brush-offs.
+        ready: Whether its Formulation is ready to share.
+        invited: Whether its stage invitation is waiting or asked.
+    """
+
+    name: str
+    stage: JourneyStage
+    step: JourneyStepName
+    status: JourneyStatus
+    ready: bool
+    invited: bool
+
+
+@dataclass(frozen=True)
+class DirectorCaseMessage:
+    """One message of a Conversation Director case's recent messages.
+
+    Attributes:
+        from_person: Whether the User sent it; otherwise Zeph did.
+        text: What was said.
+    """
+
+    from_person: bool
+    text: str
+
+
+@dataclass(frozen=True)
+class ConversationDirectorCase:
+    """A made-up moment in a Conversation and the Direction it should get.
+
+    Attributes:
+        id: The case's key.
+        mood: The Understanding's mood, e.g. "relaxed".
+        intensity: How strongly they seem to feel it.
+        means: What the Understanding reads they mean.
+        wants: What they said they want from Zeph; "" for nothing.
+        current: The current Direction; None when this is the
+            Conversation's first reply.
+        current_journey: The number of the listed Journey the current
+            Direction works on; None for Casual or none.
+        turns_held: How many replies in a row the current Direction has
+            been held.
+        current_reason: Why the current Direction was picked.
+        journeys: The Journeys the Director may pick, numbered from 1.
+        messages: The recent messages, ending with the User's latest.
+        expect: The Direction it should pick.
+        expect_journey: The number of the Journey it should pick; None for
+            Casual.
+    """
+
+    id: str
+    mood: str
+    intensity: MoodIntensity
+    means: str
+    wants: str
+    current: Direction | None
+    current_journey: int | None
+    turns_held: int
+    current_reason: str
+    journeys: list[DirectorCaseJourney]
+    messages: list[DirectorCaseMessage]
+    expect: Direction
+    expect_journey: int | None
+
+
+def journey_number_problem(
+    direction: Direction | None,
+    number: Any,
+    journeys: Sequence[DirectorCaseJourney],
+) -> str:
+    """Check the Journey number given with a Direction.
+
+    Args:
+        direction: The Direction; None for none.
+        number: The Journey number given; None for none.
+        journeys: The listed Journeys, numbered from 1.
+
+    Returns:
+        What is wrong; "" when a stage Direction names a listed Journey of
+        that stage, or Casual or none names no Journey.
+    """
+    if direction is None or direction == Direction.CASUAL:
+        return "" if number is None else "Leave empty for Casual."
+    if not isinstance(number, int) or not 1 <= number <= len(journeys):
+        return "Give the number of a listed Journey."
+    stage = journeys[number - 1].stage
+    if stage.value != direction.value:
+        return (
+            f"Journey {number} is {stage.value.capitalize()}, "
+            f"not {direction.value.capitalize()}."
+        )
+    return ""
+
+
+def to_director_case_journey(entry: dict[str, Any]) -> DirectorCaseJourney:
+    """Read one listed Journey of a Conversation Director case.
+
+    Args:
+        entry: `{name, stage, step, status, ready, invited}`.
+
+    Returns:
+        The Journey; active, not ready and not invited unless it says so.
+    """
+    return DirectorCaseJourney(
+        name=entry["name"].strip(),
+        stage=JourneyStage(entry["stage"]),
+        step=JourneyStepName(entry["step"]),
+        status=JourneyStatus(entry.get("status") or JourneyStatus.ACTIVE),
+        ready=bool(entry.get("ready")),
+        invited=bool(entry.get("invited")),
+    )
+
+
+def read_conversation_director_case(
+    key: str, content: dict[str, Any]
+) -> ConversationDirectorCase:
+    """Read a Conversation Director case and check it can be checked.
+
+    Args:
+        key: The case's key.
+        content: The Understanding's `mood`, `intensity`, `means` and
+            `wants`; the `current` Direction ("none" for the first reply)
+            with its `current_journey` number, `turns_held` and
+            `current_reason`; the `journeys` it may pick (each `{name,
+            stage, step, status, ready, invited}`); the recent `messages`
+            (each `{who, text}`); and the `expect`ed Direction with its
+            `expect_journey` number.
+
+    Returns:
+        The case.
+
+    Raises:
+        InvalidEvalCaseError: If no Journey is listed, a Journey's step
+            isn't of its stage, the last message isn't the User's, or a
+            Journey number doesn't fit its Direction.
+    """
+    problems: dict[str, str] = {}
+    journeys = [
+        to_director_case_journey(entry) for entry in content.get("journeys") or []
+    ]
+    if not journeys:
+        problems["journeys"] = (
+            "List at least one Journey: with none, code picks Casual without asking."
+        )
+    for position, journey in enumerate(journeys):
+        if journey.step not in STEPS_BY_STAGE[journey.stage]:
+            problems[f"journeys.{position}.step"] = (
+                f"Pick a step of the {journey.stage.value.capitalize()} stage."
+            )
+    messages = [
+        DirectorCaseMessage(from_person=entry["who"] == "person", text=entry["text"])
+        for entry in content.get("messages") or []
+    ]
+    if not messages or not messages[-1].from_person:
+        problems["messages"] = "End with the User's latest message."
+    current_value = content.get("current") or NO_DIRECTION
+    current = None if current_value == NO_DIRECTION else Direction(current_value)
+    current_journey = content.get("current_journey")
+    expect = Direction(content["expect"])
+    expect_journey = content.get("expect_journey")
+    for field_name, direction, number in (
+        ("current_journey", current, current_journey),
+        ("expect_journey", expect, expect_journey),
+    ):
+        problem = journey_number_problem(direction, number, journeys)
+        if problem:
+            problems[field_name] = problem
+    if problems:
+        raise InvalidEvalCaseError(
+            f"{key} can't be checked: " + "; ".join(problems.values()), problems
+        )
+    return ConversationDirectorCase(
+        id=key,
+        mood=content["mood"].strip(),
+        intensity=MoodIntensity(content.get("intensity") or MoodIntensity.LOW),
+        means=content["means"].strip(),
+        wants=(content.get("wants") or "").strip(),
+        current=current,
+        current_journey=current_journey,
+        turns_held=content.get("turns_held") or 1,
+        current_reason=(content.get("current_reason") or "").strip(),
+        journeys=journeys,
+        messages=messages,
+        expect=expect,
+        expect_journey=expect_journey,
+    )
+
+
+def read_case_messages(content: dict[str, Any]) -> list[DirectorCaseMessage]:
+    """Read a case's messages, in order.
+
+    Args:
+        content: The case, with `messages`, each `{who, text}`.
+
+    Returns:
+        The messages; `who` "person" is the User, anything else Zeph.
+    """
+    return [
+        DirectorCaseMessage(from_person=entry["who"] == "person", text=entry["text"])
+        for entry in content.get("messages") or []
+    ]
+
+
+def read_text_lines(value: Any) -> list[str]:
+    """Read a list of texts, leaving out empty ones.
+
+    Args:
+        value: The list given; None for none.
+
+    Returns:
+        The texts, trimmed.
+    """
+    return [text.strip() for text in value or [] if text and text.strip()]
+
+
+@dataclass(frozen=True)
+class UnderstandPlannerCase:
+    """A made-up moment on an Understand Journey and how its reply should be planned.
+
+    Attributes:
+        id: The case's key.
+        hypothesis: The Formulation's possible reason.
+        plain_name: The Journey's short plain name.
+        step: The step the Journey is at.
+        missing_evidence: What is still missing about it.
+        supporting: How many Observations support it.
+        messages: The recent messages, ending with the User's latest.
+        expect_check: Whether the plan should flag the step for the Step
+            Check.
+        aim_has_one_of: Words the step aim should hold at least one of;
+            empty for no such check.
+        aim_lacks: Words the step aim must never hold.
+    """
+
+    id: str
+    hypothesis: str
+    plain_name: str
+    step: JourneyStepName
+    missing_evidence: list[str]
+    supporting: int
+    messages: list[DirectorCaseMessage]
+    expect_check: bool
+    aim_has_one_of: list[str]
+    aim_lacks: list[str]
+
+
+def read_understand_planner_case(
+    key: str, content: dict[str, Any]
+) -> UnderstandPlannerCase:
+    """Read an Understand Stage Planner case and check it can be checked.
+
+    Args:
+        key: The case's key.
+        content: The Formulation's `hypothesis`, `plain_name`,
+            `missing_evidence` and `supporting` count; the Journey's `step`;
+            the recent `messages` (each `{who, text}`); and what the plan
+            should do: `expect_check`, `aim_has_one_of` and `aim_lacks`.
+
+    Returns:
+        The case.
+
+    Raises:
+        InvalidEvalCaseError: If the last message isn't the User's.
+    """
+    messages = read_case_messages(content)
+    if not messages or not messages[-1].from_person:
+        problems = {"messages": "End with the User's latest message."}
+        raise InvalidEvalCaseError(
+            f"{key} can't be checked: " + "; ".join(problems.values()), problems
+        )
+    return UnderstandPlannerCase(
+        id=key,
+        hypothesis=content["hypothesis"].strip(),
+        plain_name=content["plain_name"].strip(),
+        step=JourneyStepName(content["step"]),
+        missing_evidence=read_text_lines(content.get("missing_evidence")),
+        supporting=content.get("supporting") or 0,
+        messages=messages,
+        expect_check=bool(content.get("expect_check")),
+        aim_has_one_of=read_text_lines(content.get("aim_has_one_of")),
+        aim_lacks=read_text_lines(content.get("aim_lacks")),
+    )
+
+
+@dataclass(frozen=True)
+class ReflectPlannerCase:
+    """A made-up moment on a Reflect Journey and how its reply should be planned.
+
+    Attributes:
+        id: The case's key.
+        hypothesis: The Formulation's possible reason, which they recognised.
+        plain_name: The Journey's short plain name.
+        step: The Reflect step the Journey is at.
+        messages: The recent messages, ending with the User's latest.
+        expect_check: Whether the plan should flag the step for the Step
+            Check.
+        aim_has_one_of: Words the step aim should hold at least one of;
+            empty for no such check.
+        aim_lacks: Words the step aim must never hold.
+    """
+
+    id: str
+    hypothesis: str
+    plain_name: str
+    step: JourneyStepName
+    messages: list[DirectorCaseMessage]
+    expect_check: bool
+    aim_has_one_of: list[str]
+    aim_lacks: list[str]
+
+
+def read_reflect_planner_case(key: str, content: dict[str, Any]) -> ReflectPlannerCase:
+    """Read a Reflect Stage Planner case and check it can be checked.
+
+    Args:
+        key: The case's key.
+        content: The Formulation's `hypothesis` and `plain_name`; the
+            Journey's Reflect `step`; the recent `messages` (each `{who,
+            text}`); and what the plan should do: `expect_check`,
+            `aim_has_one_of` and `aim_lacks`.
+
+    Returns:
+        The case.
+
+    Raises:
+        InvalidEvalCaseError: If the step isn't a Reflect step, or the last
+            message isn't the User's.
+    """
+    problems: dict[str, str] = {}
+    step = JourneyStepName(content["step"])
+    if step not in STEPS_BY_STAGE[JourneyStage.REFLECT]:
+        problems["step"] = "Pick a step of the Reflect stage."
+    messages = read_case_messages(content)
+    if not messages or not messages[-1].from_person:
+        problems["messages"] = "End with the User's latest message."
+    if problems:
+        raise InvalidEvalCaseError(
+            f"{key} can't be checked: " + "; ".join(problems.values()), problems
+        )
+    return ReflectPlannerCase(
+        id=key,
+        hypothesis=content["hypothesis"].strip(),
+        plain_name=content["plain_name"].strip(),
+        step=step,
+        messages=messages,
+        expect_check=bool(content.get("expect_check")),
+        aim_has_one_of=read_text_lines(content.get("aim_has_one_of")),
+        aim_lacks=read_text_lines(content.get("aim_lacks")),
+    )
+
+
+@dataclass(frozen=True)
+class ActPlannerCase(ReflectPlannerCase):
+    """A made-up moment on an Act Journey and how its reply should be planned.
+
+    Its fields are a Reflect case's, its step an Act step: the Journey is
+    about the possible reason they recognised, with no Change Plan.
+    """
+
+
+def read_act_planner_case(key: str, content: dict[str, Any]) -> ActPlannerCase:
+    """Read an Act Stage Planner case and check it can be checked.
+
+    Args:
+        key: The case's key.
+        content: As for a Reflect Stage Planner case, with an Act `step`.
+
+    Returns:
+        The case.
+
+    Raises:
+        InvalidEvalCaseError: If the step isn't an Act step, or the last
+            message isn't the User's.
+    """
+    problems: dict[str, str] = {}
+    step = JourneyStepName(content["step"])
+    if step not in STEPS_BY_STAGE[JourneyStage.ACT]:
+        problems["step"] = "Pick a step of the Act stage."
+    messages = read_case_messages(content)
+    if not messages or not messages[-1].from_person:
+        problems["messages"] = "End with the User's latest message."
+    if problems:
+        raise InvalidEvalCaseError(
+            f"{key} can't be checked: " + "; ".join(problems.values()), problems
+        )
+    return ActPlannerCase(
+        id=key,
+        hypothesis=content["hypothesis"].strip(),
+        plain_name=content["plain_name"].strip(),
+        step=step,
+        messages=messages,
+        expect_check=bool(content.get("expect_check")),
+        aim_has_one_of=read_text_lines(content.get("aim_has_one_of")),
+        aim_lacks=read_text_lines(content.get("aim_lacks")),
+    )
+
+
+@dataclass(frozen=True)
+class StepCheckCase:
+    """A made-up Conversation on a Journey step and how it should be judged.
+
+    Attributes:
+        id: The case's key.
+        hypothesis: The Formulation's possible reason.
+        step: The step judged: Share, Validate or a Reflect step.
+        messages: The Conversation, ending with Zeph's reply just sent.
+        expect: What the Step Check should judge.
+    """
+
+    id: str
+    hypothesis: str
+    step: JourneyStepName
+    messages: list[DirectorCaseMessage]
+    expect: StepCheckResult
+
+
+def read_step_check_case(key: str, content: dict[str, Any]) -> StepCheckCase:
+    """Read a Step Check case and check it can be checked.
+
+    Args:
+        key: The case's key.
+        content: The Formulation's `hypothesis`, the `step` judged (share,
+            validate or a Reflect step), the Conversation's `messages` (each
+            `{who, text}`) and the `expect`ed result.
+
+    Returns:
+        The case.
+
+    Raises:
+        InvalidEvalCaseError: If the result isn't one the step allows, or the
+            User said nothing.
+    """
+    problems: dict[str, str] = {}
+    step = JourneyStepName(content["step"])
+    expect = StepCheckResult(content["expect"])
+    allowed = RESULTS_BY_STEP[step]
+    if expect not in allowed:
+        problems["expect"] = (
+            f"{step.value.capitalize()} is judged "
+            + ", ".join(sorted(result.value for result in allowed))
+            + "."
+        )
+    messages = read_case_messages(content)
+    if not any(message.from_person for message in messages):
+        problems["messages"] = "Give at least one message from the User."
+    if problems:
+        raise InvalidEvalCaseError(
+            f"{key} can't be checked: " + "; ".join(problems.values()), problems
+        )
+    return StepCheckCase(
+        id=key,
+        hypothesis=content["hypothesis"].strip(),
+        step=step,
+        messages=messages,
+        expect=expect,
     )

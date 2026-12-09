@@ -11,7 +11,7 @@ from tests.fakes import (
     FakeAuthVerifier,
     FakeChatChannel,
     ScriptedChatModel,
-    reply_plan_answer,
+    casual_planner_answer,
 )
 from tests.telegram_helpers import (
     OWNER_TELEGRAM_USER_ID,
@@ -24,23 +24,23 @@ from tests.telegram_helpers import (
 )
 from tests.test_model_call_log import newest_call
 from tests.test_photo_viewing import stored_setting
-from tests.test_understanding import saved_reply_plans
+from tests.test_understanding import saved_casual_plans
 from tests.test_understanding_migrations import downgrade_to
 
 READ = "They aren't tired of the work; they're tired of proving they may stop."
-OLD_REPLY_PLAN_PROMPT = "Pick a Need. Answer with JSON only."
+OLD_CASUAL_PLANNER_PROMPT = "Pick a Need. Answer with JSON only."
 
 
 def level_three(instructions: str) -> str:
-    """The Reply's level 3 section: the Reply Plan's guidance."""
+    """The Reply's level 3 section: the Casual Plan's guidance."""
     after_heading = instructions.split(GUIDANCE_HEADING, 1)[1]
     return after_heading.split(MEMORY_HEADING, 1)[0]
 
 
-def test_the_seeded_reply_plan_prompt_asks_for_a_read_and_says_when_to_give_it(
+def test_the_seeded_casual_planner_prompt_asks_for_a_read_and_says_when_to_give_it(
     seeded_settings: dict[str, Any],
 ) -> None:
-    prompt = seeded_settings["reply_plan_prompt"]
+    prompt = seeded_settings["casual_planner_prompt"]
 
     for field in ('"where_we_are"', '"read"', '"say_read"'):
         assert field in prompt
@@ -56,7 +56,7 @@ def test_the_seeded_reply_plan_prompt_asks_for_a_read_and_says_when_to_give_it(
     assert seeded_settings["persona_outlook"].strip()
 
 
-def test_only_the_reply_plan_gets_the_outlook_and_the_reply_keeps_the_voice(
+def test_only_the_casual_planner_gets_the_outlook_and_the_reply_keeps_the_voice(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -69,9 +69,9 @@ def test_only_the_reply_plan_gets_the_outlook_and_the_reply_keeps_the_voice(
     send_to_webhook(client, telegram_text_update("hello"))
 
     outlook = seeded_settings["persona_outlook"]
-    [reply_plan_call] = chat_model.reply_plan_calls
-    assert reply_plan_call.instructions == (
-        f"{outlook}\n\n{seeded_settings['reply_plan_prompt']}"
+    [casual_planner_call] = chat_model.casual_planner_calls
+    assert casual_planner_call.instructions == (
+        f"{outlook}\n\n{seeded_settings['casual_planner_prompt']}"
     )
     [reply_call] = chat_model.calls
     assert seeded_settings["persona"] in reply_call.instructions
@@ -101,8 +101,8 @@ def test_a_changed_outlook_is_used_from_the_next_reply(
 
     send_to_webhook(client, telegram_text_update("hello"))
 
-    [reply_plan_call] = chat_model.reply_plan_calls
-    assert reply_plan_call.instructions.startswith("People grow by being seen.\n\n")
+    [casual_planner_call] = chat_model.casual_planner_calls
+    assert casual_planner_call.instructions.startswith("People grow by being seen.\n\n")
 
 
 def test_the_outlook_is_an_admin_setting_with_a_hint(
@@ -125,8 +125,8 @@ def test_a_read_to_be_said_reaches_the_reply_at_level_three_as_zephs_view(
     engine: Engine,
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
-    chat_model.script_reply_plan(
-        reply_plan_answer(
+    chat_model.script_casual_planner(
+        casual_planner_answer(
             need="Think it through",
             where_we_are="asking for a view",
             read=READ,
@@ -141,7 +141,7 @@ def test_a_read_to_be_said_reaches_the_reply_at_level_three_as_zephs_view(
     plan_section = level_three(reply_call.instructions)
     assert READ in plan_section
     assert "your view" in plan_section
-    [saved] = saved_reply_plans(engine)
+    [saved] = saved_casual_plans(engine)
     assert saved["form"]["read"] == READ
     assert saved["form"]["say_read"] is True
     assert saved["form"]["where_we_are"] == "asking for a view"
@@ -155,8 +155,8 @@ def test_a_read_not_to_be_said_never_reaches_the_reply(
     engine: Engine,
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
-    chat_model.script_reply_plan(
-        reply_plan_answer(
+    chat_model.script_casual_planner(
+        casual_planner_answer(
             need="Be heard",
             where_we_are="venting, just started",
             read=READ,
@@ -169,7 +169,7 @@ def test_a_read_not_to_be_said_never_reaches_the_reply(
 
     [reply_call] = chat_model.calls
     assert READ not in reply_call.instructions
-    [saved] = saved_reply_plans(engine)
+    [saved] = saved_casual_plans(engine)
     assert saved["form"]["read"] == READ
     assert saved["form"]["say_read"] is False
 
@@ -182,37 +182,37 @@ def test_saying_no_read_or_an_odd_say_read_says_nothing(
     engine: Engine,
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
-    chat_model.script_reply_plan(
-        reply_plan_answer(read="", say_read=True),
-        reply_plan_answer(read=READ, say_read="yes"),
+    chat_model.script_casual_planner(
+        casual_planner_answer(read="", say_read=True),
+        casual_planner_answer(read=READ, say_read="yes"),
     )
     chat_model.script("hi", "hey")
 
     send_to_webhook(client, telegram_text_update("hello"))
     send_to_webhook(client, telegram_text_update("hello again"))
 
-    first, second = saved_reply_plans(engine)
+    first, second = saved_casual_plans(engine)
     assert (first["form"]["read"], first["form"]["say_read"]) == ("", False)
     assert (second["form"]["read"], second["form"]["say_read"]) == (READ, False)
     for reply_call in chat_model.calls:
         assert READ not in reply_call.instructions
 
 
-def test_the_next_reply_plan_sees_where_we_were_and_the_reads_already_formed(
+def test_the_next_casual_planner_sees_where_we_were_and_the_reads_already_formed(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
     chat_model: ScriptedChatModel,
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
-    chat_model.script_reply_plan(
-        reply_plan_answer(
+    chat_model.script_casual_planner(
+        casual_planner_answer(
             need="Be heard",
             where_we_are="venting, nearly spent",
             read=READ,
             say_read=False,
         ),
-        reply_plan_answer(
+        casual_planner_answer(
             need="Think it through",
             where_we_are="asking for a view",
             read=READ,
@@ -224,9 +224,9 @@ def test_the_next_reply_plan_sees_where_we_were_and_the_reads_already_formed(
     send_to_webhook(client, telegram_text_update("and then they called again"))
     send_to_webhook(client, telegram_text_update("what do you make of it?"))
 
-    first_plan, second_plan = chat_model.reply_plan_calls
+    first_plan, second_plan = chat_model.casual_planner_calls
     assert "venting, nearly spent" not in first_plan.history[0].text
-    earlier_plans = second_plan.history[0].text.split("Earlier Reply Plans")[1]
+    earlier_plans = second_plan.history[0].text.split("Earlier Casual Plans")[1]
     assert "Where we were: venting, nearly spent" in earlier_plans
     assert f"Read (not said): {READ}" in earlier_plans
 
@@ -238,19 +238,19 @@ def test_the_log_records_whether_a_read_was_formed_and_said_never_its_words(
     chat_model: ScriptedChatModel,
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
-    chat_model.script_reply_plan(
-        reply_plan_answer(read=READ, say_read=False, where_we_are="venting")
+    chat_model.script_casual_planner(
+        casual_planner_answer(read=READ, say_read=False, where_we_are="venting")
     )
     chat_model.script("that sounds a lot")
 
     send_to_webhook(client, telegram_text_update("ugh"))
 
     admin = owner_headers(client, auth_verifier)
-    reply_plan = newest_call(client, admin, "reply_plan")
-    shape = reply_plan["reply_plan_shape"]
+    casual_plan = newest_call(client, admin, "casual_planner")
+    shape = casual_plan["casual_plan_shape"]
     assert (shape["read_formed"], shape["read_said"]) == (True, False)
-    assert reply_plan["content"] is None
-    assert READ not in json.dumps(reply_plan)
+    assert casual_plan["content"] is None
+    assert READ not in json.dumps(casual_plan)
 
 
 def test_an_admins_own_trace_shows_the_read_in_full(
@@ -260,8 +260,10 @@ def test_an_admins_own_trace_shows_the_read_in_full(
     chat_model: ScriptedChatModel,
 ) -> None:
     admin = connect_owner_telegram(client, auth_verifier, chat_channel)
-    chat_model.script_reply_plan(
-        reply_plan_answer(read=READ, say_read=True, where_we_are="asking for a view")
+    chat_model.script_casual_planner(
+        casual_planner_answer(
+            read=READ, say_read=True, where_we_are="asking for a view"
+        )
     )
     chat_model.script("here's what I notice")
 
@@ -269,34 +271,34 @@ def test_an_admins_own_trace_shows_the_read_in_full(
         client, telegram_text_update("what do you think?", OWNER_TELEGRAM_USER_ID)
     )
 
-    reply_plan = newest_call(client, admin, "reply_plan")
+    casual_plan = newest_call(client, admin, "casual_planner")
     assert (
-        reply_plan["reply_plan_shape"]["read_formed"],
-        reply_plan["reply_plan_shape"]["read_said"],
+        casual_plan["casual_plan_shape"]["read_formed"],
+        casual_plan["casual_plan_shape"]["read_said"],
     ) == (True, True)
-    assert READ in reply_plan["content"]["response"]
-    assert "asking for a view" in reply_plan["content"]["response"]
+    assert READ in casual_plan["content"]["response"]
+    assert "asking for a view" in casual_plan["content"]["response"]
 
 
-def test_a_failed_reply_plan_forms_no_read(
+def test_a_failed_casual_planner_forms_no_read(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
     chat_model: ScriptedChatModel,
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
-    chat_model.script_reply_plan(TimeoutError("DeepSeek timed out"))
+    chat_model.script_casual_planner(TimeoutError("DeepSeek timed out"))
     chat_model.script("I'm here")
 
     send_to_webhook(client, telegram_text_update("meh"))
 
-    shape = newest_call(client, owner_headers(client, auth_verifier), "reply_plan")[
-        "reply_plan_shape"
+    shape = newest_call(client, owner_headers(client, auth_verifier), "casual_planner")[
+        "casual_plan_shape"
     ]
     assert (shape["read_formed"], shape["read_said"]) == (False, False)
 
 
-def test_an_existing_install_gets_the_reply_plan_prompt_that_asks_for_a_read(
+def test_an_existing_install_gets_the_casual_planner_prompt_that_asks_for_a_read(
     engine: Engine, database_url: str, seeded_settings: dict[str, Any]
 ) -> None:
     downgrade_to(database_url, "0069")
@@ -307,15 +309,15 @@ def test_an_existing_install_gets_the_reply_plan_prompt_that_asks_for_a_read(
                     "UPDATE platform_settings SET value = :old "
                     "WHERE key = 'reply_plan_prompt'"
                 ),
-                {"old": json.dumps(OLD_REPLY_PLAN_PROMPT)},
+                {"old": json.dumps(OLD_CASUAL_PLANNER_PROMPT)},
             )
     finally:
         migrate(database_url)
     seed_platform_settings(engine, SEED_FILE)
 
     assert (
-        stored_setting(engine, "reply_plan_prompt")
-        == seeded_settings["reply_plan_prompt"]
+        stored_setting(engine, "casual_planner_prompt")
+        == seeded_settings["casual_planner_prompt"]
     )
 
 

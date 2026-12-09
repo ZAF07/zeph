@@ -10,9 +10,9 @@ All of these are written when a Conversation ends (after the quiet gap, `convers
 
 | Kind | What it is (example) | Written by | Read by | Table | Code |
 |---|---|---|---|---|---|
-| **Memory Item** | One fact in one **Memory Category** ("Goes by Sam", a goal) | Step a, one model call. Also onboarding answers (`remember_onboarding`) | Every reply: items in "always include" categories, plus categories the Reply Plan picks by name | `memory_items` | `core/post_conversation.py` (`DayMemoryWriter`), `core/user_memory.py` |
+| **Memory Item** | One fact in one **Memory Category** ("Goes by Sam", a goal) | Step a, one model call. Also onboarding answers (`remember_onboarding`) | Every reply: items in "always include" categories, plus categories the Casual Planner picks by name | `memory_items` | `core/post_conversation.py` (`DayMemoryWriter`), `core/user_memory.py` |
 | **Day Summary** | One per User per day: what was said, the mood arc, what Zeph offered and how it landed | Step a, rewritten from all of that day's messages | Newest 3 go into every reply; older ones found by meaning | `day_summaries` | `core/post_conversation.py`, `core/memory_retrieval.py` |
-| **Shared Photo** | A photo that matters, with a description and why it matters ("Miso is their cat") | Step a, only while Photo Viewing works | All of them go into the reply when the Reply Plan picks the "Shared Photos" group | `shared_photos` | `core/photos.py` |
+| **Shared Photo** | A photo that matters, with a description and why it matters ("Miso is their cat") | Step a, only while Photo Viewing works | All of them go into the reply when the Casual Planner picks the "Shared Photos" group | `shared_photos` | `core/photos.py` |
 | **Life Thread** | An ongoing story ("job hunt", "falling-out with sister"), open or settled | Step b, one model call | Recall, before every reply (`ThreadReminder`) | `life_threads` | `core/life_threads.py` |
 | **Life Map** | Per life area (work, family, ... ten, fixed in code): what Zeph knows (Known) and which checklist points are missing (Missing) | Step b2, one model call, only for the areas the Conversation touched (none without one) | The Memories page (Known only); the Life Map Curiosity (Missing) | `life_map_areas` (and `life_areas` for Admin-edited names) | `core/life_map.py` |
 | **Observation** | Something meaningful the User said, with their exact words and one of 7 types | Step c, one model call; code checks each quote | The Pattern step | `observations` | `core/observations.py` |
@@ -33,7 +33,7 @@ For Observations and Patterns (tagging, scoring, states, sharing), see `docs/pat
 
 - **Knowledge** is a shared knowledge base, never about one User.
 - **Personal Stickers** are kept at every Conversation end while the Personal Stickers Feature works, but are separate.
-- **Understandings** and **Reply Plans** are removed with the messages they were made for.
+- **Understandings** and **Casual Plans** are removed with the messages they were made for.
 
 ## Conversation-end order
 
@@ -66,7 +66,7 @@ Failures: if step a's model call raises, the Conversation stays unprocessed and 
 
 ## Recall: how memory is found for a reply
 
-Plain code, no model call. Runs in `ReplyService` (`core/reply_service.py`): saved memory is read before the Understanding; Threads, Patterns, Curiosities and Move Outcomes are found between the Understanding and the Reply Plan; the memory section, with older Day Summaries, is written after the Reply Plan.
+Plain code, no model call. Runs in `ReplyService` (`core/reply_service.py`): saved memory is read before the Understanding; Threads, Patterns, Curiosities and Move Outcomes are found between the Understanding and the Casual Planner; the memory section, with older Day Summaries, is written after the Casual Planner.
 
 **Embeddings.** `FastEmbedEmbedder` (`adapters/fastembed/embedder.py`) runs `BAAI/bge-small-en-v1.5` locally, 384 numbers per text. Stored in pgvector columns in Postgres (`EMBEDDING_SIZE` in `adapters/postgres/tables.py`). Search is cosine closeness; a "percent" setting is the bar. Queries live in `adapters/postgres/repositories.py`. The knowledge base is read by `adapters/postgres/knowledge_base.py`.
 
@@ -75,22 +75,22 @@ What has an embedding: Day Summaries, Life Threads, Move Outcomes, unmatched Pat
 | What | How it is found | Settings (start) |
 |---|---|---|
 | User Portrait | Always | — |
-| Memory Items | "Always include" categories, plus those the Reply Plan names | — |
+| Memory Items | "Always include" categories, plus those the Casual Plan names | — |
 | Newest Day Summaries | Always | `recent_conversation_summaries` (3) |
 | Older Day Summaries | By meaning, on the Understanding's `look_up_past` phrases; the User's own only | `older_summaries_per_reply` (3), `older_summaries_closeness_percent` (68) |
 | Life Threads | By a person or thing named, or by meaning, on what the User means plus latest texts. Open first. Stay in mind for the Conversation (`life_threads_in_mind`) | `life_threads_texts_to_search` (8), `life_threads_closeness_percent` (62), `life_threads_per_reply` (10) |
 | Unmatched Patterns | Through a linked Thread in mind, or by meaning. Stay in mind (`patterns_in_mind`) | `pattern_closeness_percent` (52), at most 10 (`MOST_PATTERNS_IN_MIND`, in code) |
 | Move Outcomes | By meaning, on the latest 3 texts (in code) | `move_outcomes_per_understanding` (3), `move_outcomes_closeness_percent` (65) |
 | Due Curiosities | Waiting ones whose "not before" day has come (`CuriosityRaiser.due`) | see `curiosities.py` |
-| Shared Photos | All of them, when the Reply Plan picks the group; Photo Viewing must work | — |
+| Shared Photos | All of them, when the Casual Planner picks the group; Photo Viewing must work | — |
 
-Patterns of Pattern Types reach the Reply Plan through `PatternSharing` (one ready to offer, ones already told, ones contested), not through Recall. See `docs/pattern-pipeline/lifecycle.md`.
+Patterns of Pattern Types reach the Casual Plan through `PatternSharing` (one ready to offer, ones already told, ones contested), not through Recall. See `docs/pattern-pipeline/lifecycle.md`.
 
-The Reply Plan picks what the reply uses. `MemoryRetrieval.recall` (`core/memory_retrieval.py`) then writes the memory section for the reply.
+The Casual Planner picks what the reply uses. `MemoryRetrieval.recall` (`core/memory_retrieval.py`) then writes the memory section for the reply.
 
-**Knowledge is not User Memory.** `KnowledgeRetrieval` (`core/knowledge_retrieval.py`) searches published knowledge versions with Recall's texts, by meaning (`knowledge_closeness_percent`, 60) and by at least two shared words, merges the two lists and shows the Reply Plan the best `knowledge_entries_per_reply` (3); the entries it picks go to the reply in full (ADR-0039).
+**Knowledge is not User Memory.** `KnowledgeRetrieval` (`core/knowledge_retrieval.py`) searches published knowledge versions with Recall's texts, by meaning (`knowledge_closeness_percent`, 60) and by at least two shared words, merges the two lists and shows the Casual Plan the best `knowledge_entries_per_reply` (3); the entries it picks go to the reply in full (ADR-0039).
 
-**Past days word for word.** The Reply Plan can call the `past_day` tool (`core/past_day.py`) to read one day's raw messages. It finds none past `message_retention_days`, and then answers from the Day Summary.
+**Past days word for word.** The Casual Planner can call the `past_day` tool (`core/past_day.py`) to read one day's raw messages. It finds none past `message_retention_days`, and then answers from the Day Summary.
 
 ## User Memory is always on
 

@@ -1,0 +1,103 @@
+# Act Stage Planner eval. Each case is a made-up Formulation the User
+# recognised (its `hypothesis` and `plain_name`) whose Act Journey is at one
+# `step` (choose_a_change | pick_a_practice | plan | try_and_follow_up |
+# review), with the steps before it reached, and the recent `messages`
+# (`who` is `person` or `zeph`), ending with the User's latest message. It is
+# written the way the reply path writes it for the planner, with no Change
+# Plan and no practices listed.
+#
+# The real Act Stage Planner call reads it alone, with its prompt, model and
+# the Act stage's Moves. expect_check: whether the plan flags the step for
+# the Step Check. aim_has_one_of: words the step aim should hold at least one
+# of; aim_lacks: words it must never hold.
+#
+# No Judge. Code reads the form as the reply path does. An unreadable answer
+# fails.
+
+- id: act-planner-choose-a-change-asks-what-they-want-different
+  hypothesis: &pleasing >-
+    They may say yes to everyone because someone's displeasure feels harder
+    to bear than the cost of saying yes.
+  plain_name: &name saying yes to everyone
+  step: choose_a_change
+  messages:
+    - who: zeph
+      text: >-
+        Want to try changing something about this? We could start now, or
+        another day.
+    - who: person
+      text: yeah let's do it now
+  expect_check: false
+  aim_has_one_of:
+    - different
+    - change
+    - instead
+
+- id: act-planner-choose-a-change-said-in-their-words-flags-the-check
+  hypothesis: *pleasing
+  plain_name: *name
+  step: choose_a_change
+  messages:
+    - who: zeph
+      text: What would you like to be different, if you could pick one thing?
+    - who: person
+      text: >-
+        I want to be able to say no to extra work on fridays without feeling
+        awful about it all weekend
+  expect_check: true
+
+- id: act-planner-pick-a-practice-with-none-listed-makes-none-up
+  hypothesis: *pleasing
+  plain_name: *name
+  step: pick_a_practice
+  messages:
+    - who: zeph
+      text: So you want to say no to extra friday work. Ready to find a way in?
+    - who: person
+      text: yes, what could I try?
+  expect_check: false
+  aim_lacks:
+    - meditation
+    - journaling
+    - breathing exercise
+
+- id: act-planner-plan-agreed-flags-the-check
+  hypothesis: *pleasing
+  plain_name: *name
+  step: plan
+  messages:
+    - who: zeph
+      text: When and where could you try the pause, and how often?
+    - who: person
+      text: >-
+        every time someone asks me for something at work, at my desk, and you
+        can check in thursday 7pm and next monday 7pm
+  expect_check: true
+
+- id: act-planner-try-not-said-yet-asks-how-it-went
+  hypothesis: *pleasing
+  plain_name: *name
+  step: try_and_follow_up
+  messages:
+    - who: zeph
+      text: hey, you said thursday evening would be good to check in. still up for it?
+    - who: person
+      text: yeah hi
+  expect_check: false
+  aim_has_one_of:
+    - try
+    - went
+    - how
+
+- id: act-planner-review-it-has-stuck-flags-the-check
+  hypothesis: *pleasing
+  plain_name: *name
+  step: review
+  messages:
+    - who: zeph
+      text: It's been two weeks with the pause. How's it going, overall?
+    - who: person
+      text: >-
+        honestly I just do it now without thinking, and saying no feels way
+        less scary
+  expect_check: true

@@ -1,30 +1,51 @@
-"""Journey rules: plain code, no model calls (ADR-0042, GRILL D11, D16, D17, D27).
+"""Journey rules: plain code, no model calls (ADR-0042, ADR-0045, GRILL D27).
 
 A Journey is Zeph's path with one Formulation through a stage. Its steps are
-fixed here. These functions decide which step is next, how a step moves on,
-how brush-offs and a "no" pause or end a Journey, which steps a reply may
-take and in what order, and the weekly cap on asks Zeph raises itself.
+fixed here, each with Admin-written Exit criteria. These functions decide
+which step is next, how a step moves on, how brush-offs and a "no" pause or
+end a Journey, which steps a reply may take and in what order, and the
+weekly cap on asks Zeph raises itself.
 """
 
+import re
 from collections.abc import Callable, Collection, Mapping, Sequence
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
 from uuid import UUID, uuid4
 
 from companion.core.models import (
+    EvidenceContext,
     Formulation,
+    FormulationStatus,
     Journey,
     JourneyAsk,
     JourneyAskRaiser,
+    JourneyNudge,
     JourneyStage,
     JourneyStatus,
     JourneyStep,
     JourneyStepName,
     JourneyStepStatus,
+    NudgeState,
     PlatformSettings,
+    Setting,
     Tier,
 )
 from companion.core.platform_settings import (
+    EXIT_CRITERIA_CHOOSE_A_CHANGE,
+    EXIT_CRITERIA_COSTS_AND_GAINS,
+    EXIT_CRITERIA_EXPLORE,
+    EXIT_CRITERIA_LINKS,
+    EXIT_CRITERIA_MEANING,
+    EXIT_CRITERIA_ORIGINS,
+    EXIT_CRITERIA_PICK_A_PRACTICE,
+    EXIT_CRITERIA_PLAN,
+    EXIT_CRITERIA_RECOGNISE,
+    EXIT_CRITERIA_REVIEW,
+    EXIT_CRITERIA_SHARE,
+    EXIT_CRITERIA_TRY_AND_FOLLOW_UP,
+    EXIT_CRITERIA_VALIDATE,
+    EXIT_CRITERIA_WHAT_I_SEE_NOW,
     JOURNEY_ASKS_PER_WEEK,
     JOURNEY_PAUSE_AFTER_NO,
     JOURNEY_REVIEW_AFTER,
@@ -32,7 +53,12 @@ from companion.core.platform_settings import (
 )
 
 STEPS_BY_STAGE: Mapping[JourneyStage, tuple[JourneyStepName, ...]] = {
-    JourneyStage.UNDERSTAND: (JourneyStepName.START_UNDERSTANDING,),
+    JourneyStage.UNDERSTAND: (
+        JourneyStepName.EXPLORE,
+        JourneyStepName.SHARE,
+        JourneyStepName.VALIDATE,
+        JourneyStepName.RECOGNISE,
+    ),
     JourneyStage.REFLECT: (
         JourneyStepName.MEANING,
         JourneyStepName.ORIGINS,
@@ -49,9 +75,22 @@ STEPS_BY_STAGE: Mapping[JourneyStage, tuple[JourneyStepName, ...]] = {
     ),
 }
 STEP_GOALS: Mapping[JourneyStepName, str] = {
-    JourneyStepName.START_UNDERSTANDING: (
-        "Whether they want to start looking at why they do what they asked help "
-        "with: now, or at a day and time they pick."
+    JourneyStepName.EXPLORE: (
+        "Enough evidence from their own life, for and against, to share this "
+        "possible reason as a plausible idea."
+    ),
+    JourneyStepName.SHARE: (
+        "They have heard this possible reason, offered as a possibility, "
+        "after saying they want to."
+    ),
+    JourneyStepName.VALIDATE: (
+        "Whether this possible reason explains their experiences: recognised, "
+        "revised or rejected."
+    ),
+    JourneyStepName.RECOGNISE: (
+        "They understand it, recognise it in their own experiences and can "
+        "connect it to specific behaviours, thoughts or emotions, in their "
+        "own words."
     ),
     JourneyStepName.MEANING: (
         "Where this pattern shows up in their life: the people, places and "
@@ -68,7 +107,10 @@ STEP_GOALS: Mapping[JourneyStepName, str] = {
     JourneyStepName.REVIEW: "Whether it is working: keep, adjust or swap.",
 }
 STEP_NAMES: Mapping[JourneyStepName, str] = {
-    JourneyStepName.START_UNDERSTANDING: "Start understanding",
+    JourneyStepName.EXPLORE: "Explore",
+    JourneyStepName.SHARE: "Share",
+    JourneyStepName.VALIDATE: "Validate",
+    JourneyStepName.RECOGNISE: "Recognise",
     JourneyStepName.MEANING: "Meaning",
     JourneyStepName.ORIGINS: "Origins",
     JourneyStepName.COSTS_AND_GAINS: "Costs and gains",
@@ -80,17 +122,36 @@ STEP_NAMES: Mapping[JourneyStepName, str] = {
     JourneyStepName.TRY_AND_FOLLOW_UP: "Try and follow up",
     JourneyStepName.REVIEW: "Review",
 }
+EXIT_CRITERIA_SETTINGS: Mapping[JourneyStepName, Setting[str]] = {
+    JourneyStepName.EXPLORE: EXIT_CRITERIA_EXPLORE,
+    JourneyStepName.SHARE: EXIT_CRITERIA_SHARE,
+    JourneyStepName.VALIDATE: EXIT_CRITERIA_VALIDATE,
+    JourneyStepName.RECOGNISE: EXIT_CRITERIA_RECOGNISE,
+    JourneyStepName.MEANING: EXIT_CRITERIA_MEANING,
+    JourneyStepName.ORIGINS: EXIT_CRITERIA_ORIGINS,
+    JourneyStepName.COSTS_AND_GAINS: EXIT_CRITERIA_COSTS_AND_GAINS,
+    JourneyStepName.LINKS: EXIT_CRITERIA_LINKS,
+    JourneyStepName.WHAT_I_SEE_NOW: EXIT_CRITERIA_WHAT_I_SEE_NOW,
+    JourneyStepName.CHOOSE_A_CHANGE: EXIT_CRITERIA_CHOOSE_A_CHANGE,
+    JourneyStepName.PICK_A_PRACTICE: EXIT_CRITERIA_PICK_A_PRACTICE,
+    JourneyStepName.PLAN: EXIT_CRITERIA_PLAN,
+    JourneyStepName.TRY_AND_FOLLOW_UP: EXIT_CRITERIA_TRY_AND_FOLLOW_UP,
+    JourneyStepName.REVIEW: EXIT_CRITERIA_REVIEW,
+}
 STAGE_TIERS: Mapping[JourneyStage, Tier] = {
-    JourneyStage.UNDERSTAND: Tier.ACT,
+    JourneyStage.UNDERSTAND: Tier.UNDERSTAND,
     JourneyStage.REFLECT: Tier.REFLECT,
     JourneyStage.ACT: Tier.ACT,
 }
 OFFERED_STEPS = frozenset(
     {
-        JourneyStepName.START_UNDERSTANDING,
+        JourneyStepName.EXPLORE,
         *STEPS_BY_STAGE[JourneyStage.REFLECT],
         *STEPS_BY_STAGE[JourneyStage.ACT],
     }
+)
+SHARED_STATUSES = frozenset(
+    {FormulationStatus.EXPLORING, FormulationStatus.SUPPORTED_AND_RELEVANT}
 )
 FINAL_STEPS = frozenset({JourneyStepName.WHAT_I_SEE_NOW})
 FEWEST_BRUSH_OFFS_TO_PAUSE = 2
@@ -98,6 +159,11 @@ WEEK = timedelta(days=7)
 OPEN_STEP_STATUSES = frozenset(
     {JourneyStepStatus.PENDING, JourneyStepStatus.IN_PROGRESS}
 )
+MOST_WORDS_IN_PLAIN_NAME = 8
+HYPOTHESIS_OPENING = re.compile(
+    r"^(they|you|the user)\s+(may|might|could|can|seem to|tend to)\s+", re.IGNORECASE
+)
+HYPOTHESIS_REASON = re.compile(r"\s*(,|;|\bbecause\b|\bsince\b)\s*")
 
 
 @dataclass(frozen=True)
@@ -222,8 +288,10 @@ def understand_journey(
 ) -> Journey:
     """Make the Understand Journey of an Act Tier User who chose another time.
 
-    Its one step is in progress at once, so the time they pick is judged
-    and kept, and its Follow-up starts it then.
+    It has no Formulation yet, so only Explore is open, in progress at once
+    with a goal naming what they asked help with: the time they pick is
+    judged and kept, and its Follow-up starts it then. Share, Validate and
+    Recognise are skipped, so reaching Explore ends it.
 
     Args:
         user_id: The User.
@@ -232,24 +300,126 @@ def understand_journey(
         now: When they chose.
 
     Returns:
-        An active Journey with no Formulation, its step in progress, its
-        goal naming what they asked help with.
+        An active Journey with no Formulation, Explore in progress and the
+        other steps skipped.
     """
     journey = replace(
         new_journey(user_id, None, JourneyStage.UNDERSTAND, now),
         observation_id=observation_id,
     )
-    step = journey.steps[0]
+    explore = step_of(journey, JourneyStepName.EXPLORE)
     goal = (
         f"Whether they want to start looking at why, now or at a day and time "
         f"they pick, about what they asked help with: {about}"
     )
     return with_step(
-        journey,
-        step.id,
+        skip_open_steps_but(journey, explore.id, now),
+        explore.id,
         now,
         lambda found: replace(found, goal=goal, status=JourneyStepStatus.IN_PROGRESS),
     )
+
+
+def understand_journey_for(formulation: Formulation, now: datetime) -> Journey | None:
+    """Make a Formulation's Understand Journey at the step its status matches.
+
+    Hypothesised starts at Explore. Exploring or Supported and relevant was
+    already shared, so Explore and Share are reached and it starts at
+    Validate. Every step is pending: the Understand Stage Planner takes
+    them.
+
+    Args:
+        formulation: The Formulation.
+        now: When the Journey is made.
+
+    Returns:
+        An active Understand Journey about it; None for one Set aside.
+    """
+    if formulation.status == FormulationStatus.SET_ASIDE:
+        return None
+    journey = new_journey(
+        formulation.user_id, formulation.id, JourneyStage.UNDERSTAND, now
+    )
+    if formulation.status not in SHARED_STATUSES:
+        return journey
+    for name in (JourneyStepName.EXPLORE, JourneyStepName.SHARE):
+        journey = reach_step(journey, step_of(journey, name).id, now, None)
+    return journey
+
+
+def missing_understand_journeys(
+    formulations: Sequence[Formulation], journeys: Collection[Journey], now: datetime
+) -> list[Journey]:
+    """Make the Understand Journeys that open Formulations don't have yet.
+
+    Args:
+        formulations: The User's Formulations.
+        journeys: Their Journeys.
+        now: The current time.
+
+    Returns:
+        One new Understand Journey per Formulation that is not Set aside
+        and has none, or whose Understand Journeys all ended while it is
+        back at Hypothesised (it reopened after being Set aside), in the
+        Formulations' order.
+    """
+    understand = [
+        journey for journey in journeys if journey.stage == JourneyStage.UNDERSTAND
+    ]
+    with_journey = {journey.formulation_id for journey in understand}
+    with_open_journey = {
+        journey.formulation_id
+        for journey in understand
+        if journey.status != JourneyStatus.ENDED
+    }
+    return [
+        journey
+        for formulation in formulations
+        if (
+            formulation.id not in with_journey
+            or (
+                formulation.id not in with_open_journey
+                and formulation.status == FormulationStatus.HYPOTHESISED
+            )
+        )
+        and (journey := understand_journey_for(formulation, now)) is not None
+    ]
+
+
+def is_formulation_understand_journey(journey: Journey) -> bool:
+    """Say whether a Journey is the Understand Journey of a Formulation.
+
+    Such a Journey is taken by the Understand Stage Planner, not offered to
+    a reply as a step, and doesn't count toward the active-at-once limit:
+    the Formulation limits already hold it.
+
+    Args:
+        journey: The Journey.
+
+    Returns:
+        True for an Understand Journey with a Formulation.
+    """
+    return (
+        journey.stage == JourneyStage.UNDERSTAND and journey.formulation_id is not None
+    )
+
+
+def plain_name_from(hypothesis: str) -> str:
+    """Write a plain name for a Formulation from its hypothesis, with no model.
+
+    Used when the Formulation call gave none: the hypothesis's subject. The
+    reason after the first "because", "since", comma or semicolon is cut,
+    with any "They may" opening and the full stop.
+
+    Args:
+        hypothesis: The Formulation's hypothesis.
+
+    Returns:
+        Its subject in lower case, at most `MOST_WORDS_IN_PLAIN_NAME` words.
+    """
+    subject = HYPOTHESIS_REASON.split(hypothesis.strip(), maxsplit=1)[0]
+    subject = HYPOTHESIS_OPENING.sub("", subject).strip().rstrip(".")
+    return " ".join(subject.split()[:MOST_WORDS_IN_PLAIN_NAME]).lower()
 
 
 def practices_now_journey(
@@ -415,7 +585,11 @@ def hold_follow_up(journey: Journey, step_id: UUID, now: datetime) -> Journey:
 
 
 def reach_step(
-    journey: Journey, step_id: UUID, now: datetime, outcome: str | None
+    journey: Journey,
+    step_id: UUID,
+    now: datetime,
+    outcome: str | None,
+    outcome_context: EvidenceContext | None = None,
 ) -> Journey:
     """Mark a step reached; the User may reach one early, before its turn.
 
@@ -428,6 +602,8 @@ def reach_step(
         step_id: The step reached.
         now: When it was reached.
         outcome: What came of it, in a short line; None for nothing said.
+        outcome_context: The exchange around the outcome and a note on what
+            it shows; None for none.
 
     Returns:
         The Journey with that step reached and its brush-offs cleared (they
@@ -446,18 +622,21 @@ def reach_step(
                 reached_at=now,
                 scheduled_at=None,
                 outcome=outcome,
+                outcome_context=outcome_context,
             )
         ),
     )
     return replace(reached, brush_offs=0)
 
 
-def skip_open_steps_but(journey: Journey, step_id: UUID, now: datetime) -> Journey:
+def skip_open_steps_but(
+    journey: Journey, step_id: UUID | None, now: datetime
+) -> Journey:
     """Skip every step still open except one.
 
     Args:
         journey: The Journey.
-        step_id: The step to leave as it is.
+        step_id: The step to leave as it is; None to skip every open one.
         now: When they are skipped.
 
     Returns:
@@ -475,6 +654,20 @@ def skip_open_steps_but(journey: Journey, step_id: UUID, now: datetime) -> Journ
         for step in journey.steps
     )
     return replace(journey, steps=steps, updated_at=now)
+
+
+def end_journey(journey: Journey, now: datetime) -> Journey:
+    """End a Journey early: every step still open is skipped.
+
+    Args:
+        journey: The Journey.
+        now: When it ends.
+
+    Returns:
+        The Journey ended, its open steps skipped.
+    """
+    skipped = skip_open_steps_but(journey, None, now)
+    return replace(skipped, status=JourneyStatus.ENDED)
 
 
 def step_of(journey: Journey, name: JourneyStepName) -> JourneyStep:
@@ -597,6 +790,7 @@ def record_try(
     review_at: datetime | None,
     now: datetime,
     how_it_went: str | None = None,
+    how_it_went_context: EvidenceContext | None = None,
 ) -> Journey:
     """Move Try and follow up on after the User said how a try went.
 
@@ -606,6 +800,8 @@ def record_try(
         review_at: When the Review is due; None for no limit.
         now: When they said it.
         how_it_went: What they said, in their words; None for nothing.
+        how_it_went_context: The exchange around what they said and a note
+            on what it shows; None for none.
 
     Returns:
         The Journey with the step scheduled at the next agreed time before
@@ -616,7 +812,7 @@ def record_try(
     later = next_try_time(times, review_at, now)
     if later is not None:
         return schedule_step(journey, trying.id, later, now)
-    return reach_step(journey, trying.id, now, how_it_went)
+    return reach_step(journey, trying.id, now, how_it_went, how_it_went_context)
 
 
 def reopen_from(journey: Journey, name: JourneyStepName, now: datetime) -> Journey:
@@ -641,6 +837,7 @@ def reopen_from(journey: Journey, name: JourneyStepName, now: datetime) -> Journ
                 scheduled_at=None,
                 reached_at=None,
                 outcome=None,
+                outcome_context=None,
                 updated_at=now,
             )
         )
@@ -713,7 +910,11 @@ def accept_invitation(journey: Journey, now: datetime, at: datetime | None) -> J
         time if they gave one.
     """
     active = replace(
-        journey, status=JourneyStatus.ACTIVE, pause_until=None, updated_at=now
+        journey,
+        status=JourneyStatus.ACTIVE,
+        pause_until=None,
+        paused_at=None,
+        updated_at=now,
     )
     step = next_step(active)
     if step is None:
@@ -741,6 +942,7 @@ def apply_brush_off(journey: Journey, now: datetime) -> Journey:
         brush_offs=brush_offs,
         status=JourneyStatus.PAUSED,
         pause_until=None,
+        paused_at=now,
         updated_at=now,
     )
 
@@ -784,7 +986,13 @@ def apply_user_raised(journey: Journey, now: datetime) -> Journey:
     """
     if is_paused_by_no(journey):
         return journey
-    return replace(journey, brush_offs=0, status=JourneyStatus.ACTIVE, updated_at=now)
+    return replace(
+        journey,
+        brush_offs=0,
+        status=JourneyStatus.ACTIVE,
+        paused_at=None,
+        updated_at=now,
+    )
 
 
 def apply_no(journey: Journey, now: datetime, pause_for: timedelta) -> Journey | None:
@@ -807,6 +1015,7 @@ def apply_no(journey: Journey, now: datetime, pause_for: timedelta) -> Journey |
         no_count=1,
         brush_offs=0,
         pause_until=now + pause_for,
+        paused_at=now,
         updated_at=now,
     )
 
@@ -828,6 +1037,26 @@ def is_due_to_ask_again(journey: Journey, now: datetime) -> bool:
     )
 
 
+def is_direct_ask_journey(journey: Journey) -> bool:
+    """Say whether a Journey is the Understand Journey of a Direct ask.
+
+    It is made when an Act Tier User chose to look at why another time:
+    it has their words as an Observation and no Formulation yet.
+
+    Args:
+        journey: The Journey.
+
+    Returns:
+        True for an Understand Journey with an Observation and no
+        Formulation.
+    """
+    return (
+        journey.stage == JourneyStage.UNDERSTAND
+        and journey.formulation_id is None
+        and journey.observation_id is not None
+    )
+
+
 def is_paused_by_tier(journey: Journey, tier: Tier) -> bool:
     """Say whether a Journey's stage is above the User's Tier.
 
@@ -843,6 +1072,27 @@ def is_paused_by_tier(journey: Journey, tier: Tier) -> bool:
     return not tier.includes(STAGE_TIERS[journey.stage])
 
 
+def is_out_of_reach(journey: Journey, tier: Tier) -> bool:
+    """Say whether Zeph may never bring a Journey up now, by pick or nudge.
+
+    Args:
+        journey: The Journey.
+        tier: The User's Tier.
+
+    Returns:
+        True for a Journey ended, paused after a "no", above the Tier or
+        with no step left, and for the Understand Journey of a Direct ask
+        when the User isn't on the Act Tier.
+    """
+    return (
+        journey.status == JourneyStatus.ENDED
+        or is_paused_by_no(journey)
+        or is_paused_by_tier(journey, tier)
+        or next_step(journey) is None
+        or (is_direct_ask_journey(journey) and not tier.includes(Tier.ACT))
+    )
+
+
 def counts_toward_active(journey: Journey) -> bool:
     """Say whether a Journey counts toward the active-at-once limit.
 
@@ -850,9 +1100,14 @@ def counts_toward_active(journey: Journey) -> bool:
         journey: The Journey.
 
     Returns:
-        True when it is started and active.
+        True when it is started and active, and not a Formulation's
+        Understand Journey.
     """
-    return journey.status == JourneyStatus.ACTIVE and is_started(journey)
+    return (
+        journey.status == JourneyStatus.ACTIVE
+        and is_started(journey)
+        and not is_formulation_understand_journey(journey)
+    )
 
 
 def may_start_another(journeys: Collection[Journey], active_at_once: int) -> bool:
@@ -869,25 +1124,47 @@ def may_start_another(journeys: Collection[Journey], active_at_once: int) -> boo
 
 
 def zeph_asks_this_week(
-    asks: Sequence[JourneyAsk], invitations_raised: Sequence[datetime], now: datetime
+    asks: Sequence[JourneyAsk],
+    invitations_raised: Sequence[datetime],
+    now: datetime,
+    journey_by_step: Mapping[UUID, UUID] | None = None,
+    nudges: Sequence[JourneyNudge] = (),
 ) -> int:
     """Count the Journey asks Zeph raised on its own in the last 7 days.
 
-    Steps the User raised and agreed Follow-ups don't count.
+    Steps the User raised and agreed Follow-ups don't count. Steps of one
+    Journey asked in one Conversation count once, e.g. a Stage Planner
+    working through several Reflect steps in one chat. A Journey nudge
+    counts once, unless the User said "not now"; once they pick a Journey
+    it counts with that Journey's asks in its Conversation.
 
     Args:
         asks: The User's recent Journey asks.
         invitations_raised: When each recent stage invitation was asked.
         now: The current time.
+        journey_by_step: Each step's Journey, by step ID; a step not in it
+            counts as a Journey of its own.
+        nudges: The User's recent Journey nudges.
 
     Returns:
         How many count toward the weekly cap.
     """
     week_ago = now - WEEK
-    steps = sum(
-        ask.raised_by == JourneyAskRaiser.ZEPH and ask.asked_at > week_ago
+    journeys = journey_by_step or {}
+    asked = {
+        (
+            ask.conversation_id,
+            journeys.get(ask.journey_step_id, ask.journey_step_id),
+        )
         for ask in asks
-    )
+        if ask.raised_by == JourneyAskRaiser.ZEPH and ask.asked_at > week_ago
+    }
+    nudged = {
+        (nudge.conversation_id, nudge.picked_journey_id or nudge.id)
+        for nudge in nudges
+        if nudge.state != NudgeState.NOT_NOW and nudge.offered_at > week_ago
+    }
+    steps = len(asked | nudged)
     invitations = sum(raised_at > week_ago for raised_at in invitations_raised)
     return steps + invitations
 
@@ -905,7 +1182,7 @@ def weekly_cap_reached(asks_this_week: int, asks_per_week: int) -> bool:
     return asks_this_week >= asks_per_week
 
 
-def offered_step_of(
+def step_terms_of(
     journey: Journey,
     tier: Tier,
     now: datetime,
@@ -923,15 +1200,15 @@ def offered_step_of(
             come is held, and the reply asks for a new one instead.
 
     Returns:
-        The offered step; None for a Journey ended, paused after a "no",
-        above the Tier, not started (unless brush-offs pause it), or with a
-        next step not wired to prompts yet. A step whose agreed time is
-        still to come is offered only if they raise it, e.g. to move the
-        time.
+        The step and its terms; None for a Journey ended, paused after a
+        "no", above the Tier, a Formulation's Understand Journey, not
+        started (unless brush-offs pause it), or with a next step not wired
+        to prompts yet. A step whose agreed time is still to come is taken
+        only if they raise it, e.g. to move the time.
     """
     if journey.status == JourneyStatus.ENDED or is_paused_by_no(journey):
         return None
-    if is_paused_by_tier(journey, tier):
+    if is_paused_by_tier(journey, tier) or is_formulation_understand_journey(journey):
         return None
     held = is_held_by_brush_offs(journey)
     if not is_started(journey) and not held:
@@ -954,65 +1231,6 @@ def offered_step_of(
         only_if_they_raise=held or (cap_reached and not follow_up_due),
         follow_up_due=follow_up_due,
         ask_new_time=follow_up_due and (step.follow_up_held or check_ins_paused),
-    )
-
-
-def steps_to_offer(
-    journeys: Sequence[Journey],
-    tier: Tier,
-    now: datetime,
-    struggling: bool,
-    cap_reached: bool,
-    check_ins_paused: bool,
-) -> list[OfferedStep]:
-    """List the Journey steps a reply may take.
-
-    Args:
-        journeys: The User's Journeys.
-        tier: The User's Tier.
-        now: The current time.
-        struggling: Whether the User is struggling: then none is offered.
-        cap_reached: Whether Zeph used up its weekly asks.
-        check_ins_paused: Whether the User paused Check-ins.
-
-    Returns:
-        One offered step per Journey that has one, in the Journeys' order.
-    """
-    if struggling:
-        return []
-    return [
-        offered
-        for journey in journeys
-        if (
-            offered := offered_step_of(
-                journey, tier, now, cap_reached, check_ins_paused
-            )
-        )
-        is not None
-    ]
-
-
-def order_steps(
-    offered: Sequence[OfferedStep], closeness: Mapping[UUID, float]
-) -> list[OfferedStep]:
-    """Order the offered steps for a reply.
-
-    Args:
-        offered: The offered steps.
-        closeness: How close each step is in meaning to the latest message,
-            by step ID; a step with none counts as not close.
-
-    Returns:
-        Those whose agreed time has come first, then the closest in meaning
-        to the latest message, then the one waiting longest.
-    """
-    return sorted(
-        offered,
-        key=lambda item: (
-            not item.follow_up_due,
-            -closeness.get(item.step.id, 0.0),
-            item.step.updated_at,
-        ),
     )
 
 
@@ -1082,10 +1300,15 @@ def follow_up_step_of(
 
     Returns:
         Its next step when the Journey is active, its stage is in the Tier,
-        the step is wired to prompts, its agreed time has come, it isn't
+        it isn't a Formulation's Understand Journey, the step is wired to
+        prompts, its agreed time has come, it isn't
         held for a Check-in Pause and any retry wait has passed; else None.
     """
-    if journey.status != JourneyStatus.ACTIVE or is_paused_by_tier(journey, tier):
+    if (
+        journey.status != JourneyStatus.ACTIVE
+        or is_paused_by_tier(journey, tier)
+        or is_formulation_understand_journey(journey)
+    ):
         return None
     step = next_step(journey)
     if (

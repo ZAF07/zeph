@@ -1,7 +1,10 @@
 from collections.abc import Callable
 from typing import Any
 
+from companion.core.evals.act_planner_eval import check_act_planner_case
 from companion.core.evals.cases import (
+    read_act_planner_case,
+    read_conversation_director_case,
     read_day_summary_case,
     read_formulation_case,
     read_journey_judging_case,
@@ -10,9 +13,15 @@ from companion.core.evals.cases import (
     read_observation_case,
     read_persona_case,
     read_photo_description_case,
+    read_reflect_planner_case,
     read_safeguard_case,
     read_settings_case,
+    read_step_check_case,
+    read_understand_planner_case,
     read_understanding_case,
+)
+from companion.core.evals.conversation_director_eval import (
+    check_conversation_director_case,
 )
 from companion.core.evals.day_summary_eval import check_day_summary_case
 from companion.core.evals.formulation_eval import check_formulation_case
@@ -30,8 +39,15 @@ from companion.core.evals.observation_eval import check_observation_case
 from companion.core.evals.persona_eval import check_persona_case
 from companion.core.evals.photo_description_eval import check_photo_description_case
 from companion.core.evals.ports import EvalCompanion
+from companion.core.evals.reflect_planner_eval import (
+    check_reflect_planner_case,
+)
 from companion.core.evals.safeguard_eval import check_safeguard_case
 from companion.core.evals.settings_eval import check_settings_case
+from companion.core.evals.understand_planner_eval import (
+    check_step_check_case,
+    check_understand_planner_case,
+)
 from companion.core.evals.understanding_eval import check_understanding_case
 
 type CaseChecker = Callable[
@@ -120,6 +136,17 @@ CHECKERS: dict[EvalName, CaseChecker] = {
     EvalName.JOURNEY_JUDGING: checker(
         read_journey_judging_case, check_journey_judging_case
     ),
+    EvalName.CONVERSATION_DIRECTOR: checker(
+        read_conversation_director_case, check_conversation_director_case
+    ),
+    EvalName.UNDERSTAND_STAGE_PLANNER: checker(
+        read_understand_planner_case, check_understand_planner_case
+    ),
+    EvalName.STEP_CHECK: checker(read_step_check_case, check_step_check_case),
+    EvalName.REFLECT_STAGE_PLANNER: checker(
+        read_reflect_planner_case, check_reflect_planner_case
+    ),
+    EvalName.ACT_STAGE_PLANNER: checker(read_act_planner_case, check_act_planner_case),
 }
 
 READERS: dict[EvalName, Callable[[str, dict[str, Any]], object]] = {
@@ -134,6 +161,11 @@ READERS: dict[EvalName, Callable[[str, dict[str, Any]], object]] = {
     EvalName.OBSERVATION: read_observation_case,
     EvalName.FORMULATION: read_formulation_case,
     EvalName.JOURNEY_JUDGING: read_journey_judging_case,
+    EvalName.CONVERSATION_DIRECTOR: read_conversation_director_case,
+    EvalName.UNDERSTAND_STAGE_PLANNER: read_understand_planner_case,
+    EvalName.STEP_CHECK: read_step_check_case,
+    EvalName.REFLECT_STAGE_PLANNER: read_reflect_planner_case,
+    EvalName.ACT_STAGE_PLANNER: read_act_planner_case,
 }
 
 

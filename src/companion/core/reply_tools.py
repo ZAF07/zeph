@@ -54,7 +54,7 @@ class ReplyOffer:
 
 @dataclass(frozen=True)
 class ReplyGuidance:
-    """What the Reply Plan adds to the reply's instructions, by priority.
+    """What the Casual Plan adds to the reply's instructions, by priority.
 
     Attributes:
         boundaries: The Life Threads to leave alone, each with why, and

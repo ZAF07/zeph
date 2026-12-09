@@ -1,8 +1,8 @@
 from datetime import UTC, datetime
 from uuid import uuid4
 
-from companion.core.models import Move, ReplyPlan, ReplyPlanForm
-from companion.core.reply_plan import follow_ups_made, moves_within_follow_up_cap
+from companion.core.casual_planner import follow_ups_made, moves_within_follow_up_cap
+from companion.core.models import CasualPlan, CasualPlanForm, Move
 
 GET_CURIOUS = Move(
     id=uuid4(),
@@ -23,14 +23,14 @@ MIRROR = Move(
 )
 
 
-def earlier_plan(lead: str | None, support: str | None = None) -> ReplyPlan:
-    """An earlier Reply Plan in the Conversation, with its Moves."""
-    return ReplyPlan(
+def earlier_plan(lead: str | None, support: str | None = None) -> CasualPlan:
+    """An earlier Casual Plan in the Conversation, with its Moves."""
+    return CasualPlan(
         id=uuid4(),
         user_id=uuid4(),
         conversation_id=uuid4(),
         message_id=uuid4(),
-        form=ReplyPlanForm(need="Just chatting"),
+        form=CasualPlanForm(need="Just chatting"),
         need="Just chatting",
         asked_why=False,
         made_at=datetime(2026, 11, 24, tzinfo=UTC),

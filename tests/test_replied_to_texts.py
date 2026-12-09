@@ -30,9 +30,9 @@ from tests.telegram_helpers import (
     telegram_text_update,
 )
 from tests.test_life_threads import (
+    casual_planner_sees,
     end_conversation,
     new_thread,
-    reply_plan_sees,
     thread_keeping_answer,
 )
 from tests.test_model_call_log import newest_call
@@ -60,7 +60,7 @@ def replied_to_texts_kept(engine: Engine) -> int:
     return count
 
 
-def test_a_reply_to_zephs_text_reaches_the_understanding_reply_plan_and_reply(
+def test_a_reply_to_zephs_text_reaches_the_understanding_casual_planner_and_reply(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -71,8 +71,8 @@ def test_a_reply_to_zephs_text_reaches_the_understanding_reply_plan_and_reply(
 
     send_to_webhook(client, telegram_reply_update(ANSWER, {"text": QUESTION}))
 
-    understanding, reply_plan, reply = newest_reply_steps(chat_model)
-    for call in (understanding, reply_plan):
+    understanding, casual_plan, reply = newest_reply_steps(chat_model)
+    for call in (understanding, casual_plan):
         assert f"Person: {SEEN_AS_REPLY} {ANSWER}" in given_text(call)
     assert without_times(reply.history[-1].text) == REPLY_SEES
 
@@ -202,8 +202,8 @@ def test_later_replies_in_the_conversation_still_see_the_link(
 
     send_to_webhook(client, telegram_text_update("maybe this weekend"))
 
-    understanding, reply_plan, reply = newest_reply_steps(chat_model)
-    for call in (understanding, reply_plan):
+    understanding, casual_plan, reply = newest_reply_steps(chat_model)
+    for call in (understanding, casual_plan):
         assert f"Person: {SEEN_AS_REPLY} {ANSWER}" in given_text(call)
     assert without_times(reply.history[0].text) == REPLY_SEES
 
@@ -227,8 +227,8 @@ def test_a_new_conversation_still_sees_the_link_in_the_recent_messages(
 
     send_to_webhook(client, telegram_text_update("morning"))
 
-    understanding, reply_plan, reply = newest_reply_steps(chat_model)
-    for call in (understanding, reply_plan):
+    understanding, casual_plan, reply = newest_reply_steps(chat_model)
+    for call in (understanding, casual_plan):
         assert "New Conversation" in given_text(call)
         assert f"Person: {SEEN_AS_REPLY} {ANSWER}" in given_text(call)
     assert without_times(reply.history[0].text) == REPLY_SEES
@@ -387,7 +387,7 @@ def test_a_thread_close_only_to_the_replied_to_text_comes_to_mind(
     hurts = understanding_answer(means="It hurts.")
     chat_model.script_understanding(hurts, hurts)
 
-    plain = reply_plan_sees(client, chat_model, "ugh")
+    plain = casual_planner_sees(client, chat_model, "ugh")
     chat_model.script("oh no")
     send_to_webhook(
         client,
@@ -395,7 +395,7 @@ def test_a_thread_close_only_to_the_replied_to_text_comes_to_mind(
             "ugh", {"text": "how's the knee pain during long runs?"}, message_id=12
         ),
     )
-    replied = without_times(chat_model.reply_plan_calls[-1].history[0].text)
+    replied = without_times(chat_model.casual_planner_calls[-1].history[0].text)
 
     assert "Marathon training" not in plain
     assert "Marathon training" in replied

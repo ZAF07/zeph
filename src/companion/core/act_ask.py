@@ -1,9 +1,12 @@
-"""An Act Tier User asking for help directly (ADR-0042, GRILL D2, D3, D4, D24).
+"""An Act Tier User asking for help directly (ADR-0042, ADR-0044, GRILL D2, Q10).
 
-When an Act Tier User asks for help with something, the Reply Plan is shown
-which case applies (no possible reason on the topic, or open ones none
-Supported yet) with that moment's example lines, and says what they chose:
-look at why now or another time, practices now, or hear Zeph's theory.
+When the Conversation Director picks an Act Tier User's Direct ask, the Act
+Stage Planner is shown which case applies (no possible reason on the topic,
+or open ones none Supported yet) with that moment's example lines, and says
+what they chose: look at why now or another time, practices now, or hear
+Zeph's theory. Once the reply is sent, code turns their choice into the
+next Direction: Understand on the Formulation made at once or the theory
+told, Act on the practices Journey, or Casual for another time.
 
 Looking at why now makes a Formulation at once: their words are kept as an
 Observation right then, one model call writes a possible reason grounded in
@@ -21,13 +24,12 @@ from typing import Any
 from uuid import UUID, uuid4
 
 from companion.core.change_plan_rules import new_change_plan
-from companion.core.formulation_curiosities import mark_shared
-from companion.core.formulation_read import is_whole_number
 from companion.core.formulation_rules import (
     EvidenceCounts,
     counts_for,
     is_held_back,
     is_open,
+    mark_shared,
     strength_of,
 )
 from companion.core.formulations import (
@@ -38,11 +40,16 @@ from companion.core.formulations import (
     read_formulation_answer,
     read_text_list,
 )
+from companion.core.journey_evidence import evidence_context_for
 from companion.core.journey_rules import (
+    OPEN_STEP_STATUSES,
     next_step,
+    plain_name_from,
     practices_now_journey,
     reach_step,
+    step_of,
     understand_journey,
+    understand_journey_for,
 )
 from companion.core.knowledge_retrieval import format_knowledge_entry, fuse_rankings
 from companion.core.life_threads import read_text
@@ -54,6 +61,8 @@ from companion.core.models import (
     ChatLine,
     ChatRole,
     ConversationMessage,
+    Direction,
+    EvidenceContext,
     EvidenceStance,
     Formulation,
     FormulationChanges,
@@ -85,10 +94,12 @@ from companion.core.platform_settings import (
     INVITATION_LINES_ACT_NO_FORMULATION,
     INVITATION_LINES_ACT_OPEN_FORMULATIONS,
     INVITATION_LINES_FOLLOW_UP_TIME,
+    JOURNEY_EVIDENCE_CONTEXT_MESSAGES,
     thinking_to_use,
 )
 from companion.core.ports import Clock, Embedder, Repositories
 from companion.core.recent_messages import RecentMessages, describe_recent_messages
+from companion.core.understanding import is_whole_number
 from companion.core.usage import UsageRecordingChatModel
 
 logger = logging.getLogger(__name__)
@@ -120,16 +131,15 @@ THEORIES_HEADER = (
     "topic):"
 )
 CHOICES_NOTE = (
-    "When an earlier Reply Plan in this Conversation offered them the choice "
+    "When your earlier plans in this Conversation offered them the choice "
     'and their latest message answers it, always fill "act_ask" again with '
     "their choice: that is the only way a possible reason is made, a time is "
     'kept or practices are started. "understand": "now" to look at why now (a '
     'possible reason is made at once from their words), "another_time" to look '
     'at it another day (then ask when); "practices_now": true for practices now '
     '(also with "understand" when they want both); "theory": the number of the '
-    "theory they asked to hear. A Journey step [n] Understand, Start "
-    'understanding, that they say yes to now: "understand": "now" with that '
-    'step as "journey_step". "quote" is their exact words describing what they '
+    "theory they asked to hear. "
+    '"quote" is their exact words describing what they '
     "want help with, copied character for character from one of their own "
     'texts; "about" says it in one plain sentence about them; '
     '"observation_type" is one of experience, behaviour, emotion, belief, '
@@ -171,9 +181,10 @@ ANOTHER_TIME = (
 )
 PRACTICES_NOW = (
     "They want practices now. Suggest one or two that fit what they described, "
-    'from the knowledge you have, each as "want to try…?", with how to do it, '
-    'and let them choose. Check each one\'s "not when" first and leave out any '
-    "that doesn't suit them."
+    'only from the practices in the knowledge given, each as "want to try…?", '
+    'with how to do it, and let them choose. Check each one\'s "not when" '
+    "first and leave out any that doesn't suit them. If none is given or none "
+    "fits, say so honestly; never make one up."
 )
 SHARE_THEORY = (
     "They asked to hear your theory. Tell it now, in plain words, as a "
@@ -201,7 +212,7 @@ class PreparedAsk:
     """What a reply does about a direct ask, worked out before it is written.
 
     Attributes:
-        act_ask: The ask, as the Reply Plan read it.
+        act_ask: The ask, as the Casual Planner read it.
         reply_section: What the reply is told to do about it.
         new_observation: The Observation to keep once the reply is sent;
             None for none.
@@ -214,6 +225,12 @@ class PreparedAsk:
             none.
         practices_formulation_id: The Formulation an Act Journey started for
             practices now is about; None for none.
+        goal_context: The exchange around their words and a note on what
+            they show, kept with the goal of the practices Journey; None
+            when their words aren't in their texts.
+        their_yes: Their words asking to hear the theory, kept as Share's
+            outcome; None for none.
+        their_yes_context: The exchange around their yes; None for none.
     """
 
     act_ask: ActAsk
@@ -223,6 +240,26 @@ class PreparedAsk:
     understand_journey: Journey | None = None
     theory: Formulation | None = None
     practices_formulation_id: UUID | None = None
+    goal_context: EvidenceContext | None = None
+    their_yes: str | None = None
+    their_yes_context: EvidenceContext | None = None
+
+
+@dataclass(frozen=True)
+class NextDirection:
+    """The Direction a Direct ask choice leads the next reply to.
+
+    Attributes:
+        direction: What the next reply is for.
+        journey_id: The Journey it works on; None for Casual.
+    """
+
+    direction: Direction
+    journey_id: UUID | None = None
+
+
+CASUAL_NEXT = NextDirection(Direction.CASUAL)
+THEIR_YES_NOTE = "They asked to hear Zeph's theory."
 
 
 @dataclass(frozen=True)
@@ -254,7 +291,7 @@ class AskContext:
 
     Attributes:
         recent: The Recent Messages, where their quote must be found.
-        theories: The theories the Reply Plan was shown, by number.
+        theories: The theories the Casual Planner was shown, by number.
         taken_step_id: The Journey Step the reply takes; None for none.
     """
 
@@ -311,7 +348,7 @@ def describe_act_ask(
     no_formulation_lines: Sequence[str],
     open_formulations_lines: Sequence[str],
 ) -> str:
-    """Write the direct-ask section of the Reply Plan's input.
+    """Write the direct-ask section of the Casual Plan's input.
 
     Args:
         theories: The User's theories that could be shared, by number.
@@ -346,7 +383,7 @@ def describe_act_ask(
 
 
 def describe_earlier_act_ask(act_ask: ActAsk) -> str:
-    """Write a direct ask an earlier Reply Plan read, for the next one.
+    """Write a direct ask an earlier Casual Planner read, for the next one.
 
     Args:
         act_ask: The ask.
@@ -423,7 +460,7 @@ def find_quoted_message(
     """Find the User's own text a quote comes from, word for word.
 
     Args:
-        quote: Their words, as the Reply Plan copied them.
+        quote: Their words, as the Casual Plan copied them.
         messages: The messages to look in, oldest first.
 
     Returns:
@@ -482,7 +519,8 @@ def plan_formulation_at_once(
 
     Returns:
         A Formulation with no Pattern, tied to the Observation, Exploring
-        and shared now, since the User asked; None when it links no entry
+        and shared now, since the User asked, named by the model or else by
+        code from its hypothesis; None when it links no entry
         or one it wasn't shown, or has no hypothesis or reasoning.
     """
     knowledge = call.knowledge_by_number.get(read_number(entry, "knowledge") or 0)
@@ -506,6 +544,7 @@ def plan_formulation_at_once(
         created_at=now,
         updated_at=now,
         shared_at=now,
+        plain_name=read_text(entry, "plain_name") or plain_name_from(hypothesis),
     )
 
 
@@ -652,27 +691,104 @@ def conversation_start(recent: RecentMessages) -> datetime | None:
     )
 
 
-def has_practices_journey(
+def open_practices_journey(
     journeys: Sequence[Journey], formulation_id: UUID | None
-) -> bool:
-    """Say whether a User already has an Act Journey open at "pick a practice".
+) -> Journey | None:
+    """Find a User's Act Journey still open at "pick a practice", if any.
 
     Args:
         journeys: The User's Journeys.
         formulation_id: The Formulation it would be about; None for none.
 
     Returns:
-        True when an active Act Journey about the same Formulation (or
-        none) has not got past "pick a practice".
+        The active Act Journey about the same Formulation (or none) that has
+        not got past "pick a practice"; None when there is none.
     """
-    return any(
-        journey.stage == JourneyStage.ACT
-        and journey.status == JourneyStatus.ACTIVE
-        and journey.formulation_id == formulation_id
-        and (step := next_step(journey)) is not None
-        and step.step in BEFORE_PLAN
-        for journey in journeys
+    return next(
+        (
+            journey
+            for journey in journeys
+            if journey.stage == JourneyStage.ACT
+            and journey.status == JourneyStatus.ACTIVE
+            and journey.formulation_id == formulation_id
+            and (step := next_step(journey)) is not None
+            and step.step in BEFORE_PLAN
+        ),
+        None,
     )
+
+
+def theory_told(
+    journey: Journey,
+    now: datetime,
+    their_yes: str | None = None,
+    their_yes_context: EvidenceContext | None = None,
+) -> Journey:
+    """Move a theory's Understand Journey on once the reply told it.
+
+    They asked to hear it, so Explore and Share are done: Validate is next.
+    Share keeps their yes in their words, with its context.
+
+    Args:
+        journey: The theory's Understand Journey.
+        now: When it was told.
+        their_yes: Their words asking to hear it; None for none found.
+        their_yes_context: The exchange around their yes and a note; None
+            for none.
+
+    Returns:
+        The Journey with Explore and Share reached where still open.
+    """
+    explore = step_of(journey, JourneyStepName.EXPLORE)
+    if explore.status in OPEN_STEP_STATUSES:
+        journey = reach_step(journey, explore.id, now, None)
+    share = step_of(journey, JourneyStepName.SHARE)
+    if share.status in OPEN_STEP_STATUSES:
+        journey = reach_step(journey, share.id, now, their_yes, their_yes_context)
+    return journey
+
+
+def latest_text_of_theirs(messages: Sequence[ConversationMessage]) -> str | None:
+    """Find the User's latest text.
+
+    Args:
+        messages: The messages, oldest first.
+
+    Returns:
+        Its words; None when they sent none.
+    """
+    return next(
+        (
+            message.content
+            for message in reversed(messages)
+            if message.direction == MessageDirection.INCOMING
+            and message.kind == MessageKind.TEXT
+        ),
+        None,
+    )
+
+
+def next_direction_of(
+    understand_journey_id: UUID | None,
+    practices_journey_id: UUID | None,
+) -> NextDirection:
+    """Say which Direction a Direct ask choice leads the next reply to.
+
+    Args:
+        understand_journey_id: The Understand Journey of the Formulation
+            made at once or the theory told; None for none.
+        practices_journey_id: The Act Journey of practices now; None for
+            none.
+
+    Returns:
+        Understand on a Formulation made or told, else Act at Pick a
+        practice, else Casual (another time, or none fits).
+    """
+    if understand_journey_id is not None:
+        return NextDirection(Direction.UNDERSTAND, understand_journey_id)
+    if practices_journey_id is not None:
+        return NextDirection(Direction.ACT, practices_journey_id)
+    return CASUAL_NEXT
 
 
 def made_since(journeys: Sequence[Journey], since: datetime | None) -> bool:
@@ -730,7 +846,7 @@ class DirectAsk:
 
         Args:
             snapshot: The User being answered.
-            act_ask: The ask the Reply Plan read; None for none.
+            act_ask: The ask the Casual Planner read; None for none.
             context: The Recent Messages, theories and step taken.
 
         Returns:
@@ -767,6 +883,15 @@ class DirectAsk:
         about_id = made.formulation.id if made.formulation else None
         if about_id is None and theory is not None:
             about_id = theory.id
+        size = snapshot.settings.get(JOURNEY_EVIDENCE_CONTEXT_MESSAGES)
+        goal_context = (
+            evidence_context_for(
+                context.recent.messages, act_ask.quote, act_ask.about, size
+            )
+            if act_ask.practices_now
+            else None
+        )
+        their_yes = latest_text_of_theirs(context.recent.messages) if theory else None
         return PreparedAsk(
             act_ask=act_ask,
             reply_section="\n\n".join(section for section in sections if section),
@@ -775,6 +900,11 @@ class DirectAsk:
             understand_journey=journey if made.settled else None,
             theory=theory,
             practices_formulation_id=about_id,
+            goal_context=goal_context,
+            their_yes=their_yes,
+            their_yes_context=evidence_context_for(
+                context.recent.messages, their_yes, THEIR_YES_NOTE, size
+            ),
         )
 
     def record(
@@ -782,21 +912,26 @@ class DirectAsk:
         snapshot: UserSnapshot,
         conversation_id: UUID,
         prepared: PreparedAsk | None,
-    ) -> None:
+    ) -> NextDirection | None:
         """Keep what a sent reply did about a direct ask.
 
         Args:
             snapshot: The User the reply went to.
             conversation_id: The Conversation it was sent in.
             prepared: What the reply did; None for no ask.
+
+        Returns:
+            The Direction their choice leads the next reply to; None when
+            they chose nothing yet.
         """
         if prepared is None or not prepared.act_ask.chose:
-            return
+            return None
         now = self._clock.now()
+        understand_journey_id: UUID | None = None
         if prepared.new_observation is not None:
             self._keep_observation(prepared.new_observation)
         if prepared.formulation is not None:
-            self._keep_formulation(prepared.formulation, now)
+            understand_journey_id = self._keep_formulation(prepared.formulation, now)
         if prepared.understand_journey is not None:
             self._end_understand_journey(prepared.understand_journey.id, snapshot, now)
         elif (
@@ -809,13 +944,59 @@ class DirectAsk:
         shared = mark_shared(prepared.theory, now) if prepared.theory else None
         if shared is not None:
             self._repositories.formulations.update_statuses([shared])
-        if prepared.act_ask.practices_now:
+        if prepared.theory is not None and understand_journey_id is None:
+            understand_journey_id = self._tell_theory(snapshot, prepared, now)
+        practices_journey_id = (
             self._start_practices_journey(
                 snapshot,
                 prepared.practices_formulation_id,
                 prepared.act_ask.quote or prepared.act_ask.about,
+                prepared.goal_context,
                 now,
             )
+            if prepared.act_ask.practices_now
+            else None
+        )
+        return next_direction_of(understand_journey_id, practices_journey_id)
+
+    def _tell_theory(
+        self, snapshot: UserSnapshot, prepared: PreparedAsk, now: datetime
+    ) -> UUID | None:
+        """Move the told theory's Understand Journey on to Validate.
+
+        A theory with no Understand Journey open gets one, at Validate.
+
+        Args:
+            snapshot: The User.
+            prepared: What the reply did, with the theory it told and their
+                yes.
+            now: When it was told.
+
+        Returns:
+            Its Understand Journey's ID; None when none could be made.
+        """
+        theory = prepared.theory
+        if theory is None:
+            return None
+        store = self._repositories.journeys
+        journey = next(
+            (
+                item
+                for item in store.list_for_user(snapshot.user.id)
+                if item.stage == JourneyStage.UNDERSTAND
+                and item.formulation_id == theory.id
+                and item.status != JourneyStatus.ENDED
+            ),
+            None,
+        )
+        if journey is None:
+            journey = understand_journey_for(theory, now)
+            if journey is None:
+                return None
+        store.save(
+            theory_told(journey, now, prepared.their_yes, prepared.their_yes_context)
+        )
+        return journey.id
 
     def _keep_observation(self, observation: Observation) -> None:
         """Save the Observation of what they asked help with, embedded.
@@ -828,12 +1009,18 @@ class DirectAsk:
             [ObservationToSave(observation=observation, embedding=embedding)]
         )
 
-    def _keep_formulation(self, formulation: Formulation, now: datetime) -> None:
+    def _keep_formulation(self, formulation: Formulation, now: datetime) -> UUID | None:
         """Save a Formulation made at once, its Observation as its evidence.
+
+        It was told in the reply, so its Understand Journey starts at
+        Validate.
 
         Args:
             formulation: The Formulation, tied to its Observation.
             now: When it is saved.
+
+        Returns:
+            Its Understand Journey's ID; None when none was made.
         """
         evidence = (
             (supporting_evidence(formulation.id, formulation.observation_id, now),)
@@ -843,11 +1030,16 @@ class DirectAsk:
         self._repositories.formulations.save_changes(
             FormulationChanges(added=(formulation,), evidence=evidence)
         )
+        journey = understand_journey_for(formulation, now)
+        if journey is None:
+            return None
+        self._repositories.journeys.save(journey)
+        return journey.id
 
     def _end_understand_journey(
         self, journey_id: UUID, snapshot: UserSnapshot, now: datetime
     ) -> None:
-        """Reach the Understand step once they looked at why: the Journey ends.
+        """Reach Explore once they looked at why: the Journey ends.
 
         The Journey is read again, so what the reply's step taking saved
         just before is kept.
@@ -867,7 +1059,8 @@ class DirectAsk:
             None,
         )
         if journey is not None:
-            store.save(reach_step(journey, journey.steps[0].id, now, None))
+            explore = step_of(journey, JourneyStepName.EXPLORE)
+            store.save(reach_step(journey, explore.id, now, None))
 
     def _start_understand_journey(
         self,
@@ -909,8 +1102,9 @@ class DirectAsk:
         snapshot: UserSnapshot,
         formulation_id: UUID | None,
         goal: str,
+        goal_context: EvidenceContext | None,
         now: datetime,
-    ) -> None:
+    ) -> UUID:
         """Start the Act Journey of "practices now", unless one is open already.
 
         It is saved with its Change Plan in one transaction, so Pick a
@@ -921,19 +1115,26 @@ class DirectAsk:
             snapshot: The User.
             formulation_id: The Formulation it is about; None for none.
             goal: What they want help with, in their words.
+            goal_context: The exchange around their words and a note on
+                what they show; None for none.
             now: When they chose.
+
+        Returns:
+            The Act Journey's ID: the one open already, or the new one.
         """
         user_id = snapshot.user.id
-        if has_practices_journey(
+        open_already = open_practices_journey(
             self._repositories.journeys.list_for_user(user_id), formulation_id
-        ):
-            return
+        )
+        if open_already is not None:
+            return open_already.id
         journey = practices_now_journey(user_id, formulation_id, now)
         with self._repositories.transaction() as transaction:
             transaction.repositories.journeys.save(journey)
             transaction.repositories.change_plans.save(
-                new_change_plan(user_id, journey.id, goal, now)
+                new_change_plan(user_id, journey.id, goal, now, goal_context)
             )
+        return journey.id
 
     def _understand_journey_taken(
         self, user_id: UUID, taken_step_id: UUID | None

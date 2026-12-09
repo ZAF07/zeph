@@ -181,7 +181,7 @@ def test_old_settings_go_the_wait_is_renamed_and_prompts_reload_unless_edited(
     }
     assert keys & removed == set()
     assert stored_setting(engine, "curiosity_wait_again_days") == 4
-    for key in ("reply_plan_prompt", "curiosity_keeping_prompt"):
+    for key in ("casual_planner_prompt", "curiosity_keeping_prompt"):
         assert stored_setting(engine, key) == seeded_settings[key]
     assert stored_setting(engine, "portrait_prompt") == ADMIN_PORTRAIT_PROMPT
     assert "Kept the stored portrait_prompt" in caplog.text

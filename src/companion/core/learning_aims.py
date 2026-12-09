@@ -1,12 +1,12 @@
 """Learning Aims: what Zeph is trying to understand about the User (ADR-0037).
 
-The Reply Plan model writes a Learning Aim in its form, and each later Reply
+The Casual Planner model writes a Learning Aim in its form, and each later Reply
 Plan of the Conversation is shown it, so Zeph holds one aim across replies
 instead of deciding fresh each time. The last aim carries over a break and
 into a Check-in.
 """
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any
 from uuid import UUID
@@ -16,13 +16,12 @@ from companion.core.held_learning_aims import BRUSHED_OFF, describe_progress
 from companion.core.life_map import read_life_area
 from companion.core.life_threads import RemindedThread
 from companion.core.models import (
-    Formulation,
+    CasualPlan,
     LearningAim,
     LearningAimPurpose,
     LearningAimShape,
     LearningAimSource,
     LearningAimStatus,
-    ReplyPlan,
 )
 from companion.core.understanding import read_form_text, read_text_list
 
@@ -34,7 +33,6 @@ SOURCE_WORDS = {
 }
 PURPOSE_WORDS = {
     LearningAimPurpose.LIFE_MAP: "for the Life Map",
-    LearningAimPurpose.JOURNEY: "for a Journey",
     LearningAimPurpose.NATURAL_CHAT: "for natural chat",
 }
 
@@ -87,15 +85,14 @@ def read_learning_aim(
     value: Any,
     curiosities_by_number: dict[int, NumberedCuriosity],
     threads_by_number: dict[int, RemindedThread],
-    formulations_by_number: Mapping[int, Formulation] | None = None,
 ) -> LearningAim | None:
     """Read the form's `learning_aim` field.
 
     An aim points at a due Curiosity only when it comes from one, and at a
     reminded Life Thread only when it comes from one, so at most one is
     set; a number not in the list shown is dropped and the aim kept. Its
-    purpose's target is kept only for that purpose: a life area for Life
-    Map, a sayable Formulation for Journey.
+    life area is kept only for a Life Map aim. A purpose other than Life Map
+    or Natural chat, such as the retired Journey, reads as none.
 
     Args:
         value: The field's value, e.g. {"aim": "...", "from":
@@ -104,8 +101,6 @@ def read_learning_aim(
         curiosities_by_number: The due Curiosities the model was shown, by
             number.
         threads_by_number: The Life Threads the model was shown, by number.
-        formulations_by_number: The sayable Formulations the model was
-            shown, by number; None for none.
 
     Returns:
         The aim; None if the value isn't an object with an aim, a known
@@ -137,11 +132,6 @@ def read_learning_aim(
     purpose = read_learning_aim_purpose(value.get("purpose"))
     area = read_life_area(value.get("area"))
     life_area = area if purpose == LearningAimPurpose.LIFE_MAP else None
-    formulation = (
-        find_listed(value.get("formulation"), dict(formulations_by_number or {}))
-        if purpose == LearningAimPurpose.JOURNEY
-        else None
-    )
     return LearningAim(
         aim=aim,
         source=source,
@@ -155,12 +145,11 @@ def read_learning_aim(
         changed_because=read_changed_because(value.get("changed_because")),
         purpose=purpose,
         life_area=life_area,
-        formulation_id=formulation.id if formulation else None,
     )
 
 
 def describe_source(aim: LearningAim) -> str:
-    """Say where a Learning Aim came from, as the next Reply Plan reads it.
+    """Say where a Learning Aim came from, as the next Casual Planner reads it.
 
     Args:
         aim: The Learning Aim.
@@ -176,7 +165,7 @@ def describe_source(aim: LearningAim) -> str:
 
 
 def describe_purpose(aim: LearningAim) -> str:
-    """Say why Zeph holds a Learning Aim, as the next Reply Plan reads it.
+    """Say why Zeph holds a Learning Aim, as the next Casual Planner reads it.
 
     Args:
         aim: The Learning Aim.
@@ -191,7 +180,7 @@ def describe_purpose(aim: LearningAim) -> str:
 
 
 def format_learning_aim(aim: LearningAim) -> str:
-    """Write a Learning Aim as a later Reply Plan of the Conversation reads it.
+    """Write a Learning Aim as a later Casual Plan of the Conversation reads it.
 
     Args:
         aim: The Learning Aim.
@@ -238,30 +227,30 @@ def describe_learning_aim_shape(aim: LearningAim) -> LearningAimShape:
 
 @dataclass(frozen=True)
 class HeldAim:
-    """A Learning Aim with the Reply Plan that held it.
+    """A Learning Aim with the Casual Plan that held it.
 
     Attributes:
-        reply_plan_id: The Reply Plan whose form holds the aim.
+        casual_plan_id: The Casual Plan whose form holds the aim.
         aim: The Learning Aim.
     """
 
-    reply_plan_id: UUID
+    casual_plan_id: UUID
     aim: LearningAim
 
 
-def last_held_aim(reply_plans: Sequence[ReplyPlan]) -> HeldAim | None:
+def last_held_aim(casual_plans: Sequence[CasualPlan]) -> HeldAim | None:
     """Find a Conversation's last Learning Aim.
 
     Args:
-        reply_plans: The Conversation's Reply Plans, oldest first.
+        casual_plans: The Conversation's Casual Plans, oldest first.
 
     Returns:
-        The aim of its last Reply Plan; None if it has no Reply Plan or the
+        The aim of its last Casual Plan; None if it has no Casual Plan or the
         last one holds no aim, so an aim dropped since never comes back.
     """
-    if not reply_plans or reply_plans[-1].form.learning_aim is None:
+    if not casual_plans or casual_plans[-1].form.learning_aim is None:
         return None
-    return HeldAim(reply_plans[-1].id, reply_plans[-1].form.learning_aim)
+    return HeldAim(casual_plans[-1].id, casual_plans[-1].form.learning_aim)
 
 
 def is_worth_picking_back_up(aim: LearningAim) -> bool:
@@ -284,7 +273,7 @@ def is_worth_picking_back_up(aim: LearningAim) -> bool:
 def describe_carried_aim(
     previous_conversation_aim: LearningAim | None, check_in_aim: LearningAim | None
 ) -> str:
-    """Write the Learning Aim carried into a Conversation, as its Reply Plan reads it.
+    """Write the Learning Aim carried into a Conversation, for the Casual Planner.
 
     The aim a replied-to Check-in carried comes from the same last
     Conversation, so it is shown instead of that Conversation's aim.
@@ -293,7 +282,7 @@ def describe_carried_aim(
         previous_conversation_aim: The last aim of the previous Conversation
             among the Recent Messages; None for none.
         check_in_aim: The aim the Check-in they are replying to carried;
-            None unless this is the Conversation's first Reply Plan.
+            None unless this is the Conversation's first Casual Plan.
 
     Returns:
         One line ending in a blank line, e.g. "Your last learning aim in the

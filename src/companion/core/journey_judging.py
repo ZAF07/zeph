@@ -25,7 +25,9 @@ from companion.core.change_plan_rules import (
     with_review,
     with_try,
 )
-from companion.core.formulation_read import is_whole_number
+from companion.core.formulation_rules import mark_shared
+from companion.core.gap_notes import describe_gap_notes_for
+from companion.core.journey_evidence import WITH_CONTEXT, evidence_context_for
 from companion.core.journey_rules import (
     STEP_NAMES,
     JourneyLimits,
@@ -43,6 +45,7 @@ from companion.core.journey_rules import (
     reopen_from,
     schedule_step,
     skip_step,
+    step_of,
 )
 from companion.core.memory_retrieval import format_local_time
 from companion.core.models import (
@@ -54,12 +57,14 @@ from companion.core.models import (
     CuriosityAim,
     CuriosityChanges,
     CuriosityState,
+    EvidenceContext,
     Formulation,
     Journey,
     JourneyStage,
     JourneyStatus,
     JourneyStep,
     JourneyStepName,
+    JourneyStepStatus,
     KnowledgeEntry,
     MessageDirection,
     ModelStep,
@@ -69,6 +74,7 @@ from companion.core.models import (
     UserSnapshot,
 )
 from companion.core.platform_settings import (
+    JOURNEY_EVIDENCE_CONTEXT_MESSAGES,
     JOURNEY_JUDGING_MODEL,
     JOURNEY_JUDGING_PROMPT,
     JOURNEY_JUDGING_THINKING,
@@ -77,11 +83,17 @@ from companion.core.platform_settings import (
 from companion.core.ports import Clock, Embedder, Repositories
 from companion.core.timing import local_now
 from companion.core.transcripts import to_transcript_lines
+from companion.core.understanding import is_whole_number
 from companion.core.usage import UsageRecordingChatModel
 
 logger = logging.getLogger(__name__)
 
 TIME_FORMAT = "%Y-%m-%d %H:%M"
+
+GAP_NOTES_TO_JUDGE = (
+    "Gap notes: their words in casual chat in this Conversation that filled a "
+    f"gap in one of these Journeys, {WITH_CONTEXT}"
+)
 
 
 class JourneyAnswer(StrEnum):
@@ -165,6 +177,9 @@ class Judgement:
         practice: The name of the practice they chose at Pick a practice;
             None for none.
         plan: The plan they agreed at the Plan step; None for none.
+        note: One line on what the outcome shows; None for none given.
+        outcome_context: The exchange around the outcome and the note, kept
+            once the outcome is found in their messages; None until then.
     """
 
     answer: JourneyAnswer
@@ -172,6 +187,8 @@ class Judgement:
     outcome: str | None = None
     practice: str | None = None
     plan: AgreedPlan | None = None
+    note: str | None = None
+    outcome_context: EvidenceContext | None = None
 
 
 @dataclass(frozen=True)
@@ -211,7 +228,9 @@ def list_items_raised(
     Returns:
         The items by number from 1, a Journey's invitation before its step;
         an invitation or step whose Journey is gone or ended is left out,
-        e.g. an Understand Journey ended when its Formulation was made.
+        e.g. an Understand Journey ended when its Formulation was made, and
+        so is a step already reached or skipped, e.g. by a Step Check
+        mid-Conversation.
     """
     by_step: dict[UUID, Journey] = {
         step.id: journey
@@ -233,7 +252,10 @@ def list_items_raised(
                 )
             )
     for step_id in dict.fromkeys(steps_asked):
-        if step_id in by_step:
+        if step_id in by_step and steps[step_id].status not in (
+            JourneyStepStatus.REACHED,
+            JourneyStepStatus.SKIPPED,
+        ):
             journey = by_step[step_id]
             items.append(
                 JourneyItem(
@@ -324,6 +346,7 @@ def describe_items_to_judge(
     messages: list[ConversationMessage],
     snapshot: UserSnapshot,
     now: datetime,
+    gap_notes: str = "",
 ) -> str:
     """Write what the judging call is given.
 
@@ -332,17 +355,22 @@ def describe_items_to_judge(
         messages: The Conversation's messages, oldest first.
         snapshot: The User.
         now: The current time.
+        gap_notes: The Gap notes kept in the Conversation on the items'
+            Journeys, written out; "" for none.
 
     Returns:
-        The time where they are, the items, then the Conversation.
+        The time where they are, the items, any Gap notes, then the
+        Conversation.
     """
     time_zone = snapshot.user.time_zone
     item_lines = "\n".join(
         describe_item(number, item, time_zone) for number, item in items.items()
     )
+    gaps_section = f"{gap_notes}\n\n" if gap_notes else ""
     return (
         f"Time where they are: {format_local_time(local_now(time_zone, now))}\n\n"
         f"Journey items Zeph raised:\n{item_lines}\n\n"
+        f"{gaps_section}"
         f"The Conversation:\n{to_transcript_lines(messages, time_zone)}"
     )
 
@@ -416,6 +444,7 @@ def read_judgements(
             outcome=read_text(entry.get("outcome")),
             practice=read_text(entry.get("practice")),
             plan=read_plan(entry.get("plan"), time_zone),
+            note=read_text(entry.get("note")),
         )
     return judgements
 
@@ -567,11 +596,12 @@ def apply_to_step(
     """
     answer = judgement.answer if judgement else None
     outcome = judgement.outcome if judgement else None
+    context = judgement.outcome_context if judgement else None
     if answer == JourneyAnswer.REACHED and step.step == JourneyStepName.WHAT_I_SEE_NOW:
         if outcome is None:
             return AppliedJudgement(journey=journey)
         return AppliedJudgement(
-            journey=reach_step(journey, step.id, now, outcome),
+            journey=reach_step(journey, step.id, now, outcome, context),
             reflection=Reflection(
                 id=uuid4(),
                 user_id=journey.user_id,
@@ -581,7 +611,9 @@ def apply_to_step(
             ),
         )
     if answer == JourneyAnswer.REACHED:
-        return AppliedJudgement(journey=reach_step(journey, step.id, now, outcome))
+        return AppliedJudgement(
+            journey=reach_step(journey, step.id, now, outcome, context)
+        )
     if step.step == JourneyStepName.ORIGINS and answer in (
         JourneyAnswer.AVOIDED,
         JourneyAnswer.BRUSHED_OFF,
@@ -649,16 +681,21 @@ def apply_to_act_step(
     step = item.step
     answer = judgement.answer if judgement else None
     outcome = judgement.outcome if judgement else None
+    context = judgement.outcome_context if judgement else None
     change_plan = item.change_plan
     reached = answer == JourneyAnswer.REACHED
     if step.step == JourneyStepName.CHOOSE_A_CHANGE and reached:
         if outcome is None:
             return AppliedJudgement(journey=journey)
         return AppliedJudgement(
-            journey=reach_step(journey, step.id, now, outcome),
-            change_plan=new_change_plan(journey.user_id, journey.id, outcome, now)
+            journey=reach_step(journey, step.id, now, outcome, context),
+            change_plan=new_change_plan(
+                journey.user_id, journey.id, outcome, now, context
+            )
             if change_plan is None
-            else replace(change_plan, goal=outcome, updated_at=now),
+            else replace(
+                change_plan, goal=outcome, goal_context=context, updated_at=now
+            ),
         )
     if step.step == JourneyStepName.PICK_A_PRACTICE and reached:
         practice = chosen_practice(
@@ -667,7 +704,7 @@ def apply_to_act_step(
         if practice is None or change_plan is None:
             return AppliedJudgement(journey=journey)
         return AppliedJudgement(
-            journey=reach_step(journey, step.id, now, outcome),
+            journey=reach_step(journey, step.id, now, outcome, context),
             change_plan=with_practice(change_plan, practice, now),
         )
     if step.step == JourneyStepName.PLAN and reached:
@@ -695,8 +732,9 @@ def apply_to_act_step(
                 change_plan.review_at,
                 now,
                 outcome,
+                context,
             ),
-            change_plan=with_try(change_plan, outcome or "", now),
+            change_plan=with_try(change_plan, outcome or "", now, context),
         )
     result = REVIEW_ANSWERS.get(answer) if answer is not None else None
     if step.step == JourneyStepName.REVIEW and reached:
@@ -743,24 +781,105 @@ def reaction_for(judgement: Judgement | None) -> ThreadReaction:
     return ThreadReaction.ENGAGED
 
 
+def left_to_the_step_check(item: JourneyItem, judgement: Judgement | None) -> bool:
+    """Say whether a judged "reached" is left for the Step Check to decide.
+
+    Validate ends recognised, revised or rejected, which only the Step Check
+    tells apart; the final sweep still applies a time, "no" and brush-offs.
+
+    Args:
+        item: The step item judged.
+        judgement: How it was judged; None when it wasn't.
+
+    Returns:
+        True for an Understand Journey's Validate judged reached.
+    """
+    return (
+        judgement is not None
+        and judgement.answer == JourneyAnswer.REACHED
+        and item.journey.stage == JourneyStage.UNDERSTAND
+        and item.step.step == JourneyStepName.VALIDATE
+    )
+
+
+def judged_by_step_check(item: JourneyItem, last_said_at: datetime) -> bool:
+    """Say whether the Step Check already applied an Act step to all they said.
+
+    A try or a Review result it kept leaves the step open (the next try
+    time, or Plan or Pick a practice again), so the final sweep must not
+    keep it a second time; a try they told after it is still judged.
+
+    Args:
+        item: The item, with its Change Plan.
+        last_said_at: When the User's latest message in the Conversation
+            was sent.
+
+    Returns:
+        True for Try and follow up whose latest try was kept after their
+        latest message, and for Review whose result was kept after it.
+    """
+    change_plan = item.change_plan
+    if change_plan is None or item.invitation is not None:
+        return False
+    if item.step.step == JourneyStepName.TRY_AND_FOLLOW_UP:
+        return bool(change_plan.tries) and change_plan.tries[-1].at >= last_said_at
+    if item.step.step == JourneyStepName.REVIEW:
+        return (
+            change_plan.review_result is not None
+            and change_plan.updated_at >= last_said_at
+        )
+    return False
+
+
+def shared_by_step(
+    item: JourneyItem, journey: Journey | None, now: datetime
+) -> Formulation | None:
+    """Mark a Formulation shared when its Understand Journey's Share was reached.
+
+    Args:
+        item: The step item judged.
+        journey: Its Journey once the judgement is applied; None if deleted.
+        now: The current time.
+
+    Returns:
+        The Formulation shared and Exploring; None for any other step, or
+        one already shared.
+    """
+    if journey is None or item.formulation is None:
+        return None
+    if item.step.step != JourneyStepName.SHARE:
+        return None
+    share = step_of(journey, JourneyStepName.SHARE)
+    if share.status != JourneyStepStatus.REACHED:
+        return None
+    return mark_shared(item.formulation, now)
+
+
 def keep_outcome_in_their_words(
-    judgement: Judgement, their_texts: Sequence[str]
+    judgement: Judgement,
+    messages: Sequence[ConversationMessage],
+    context_size: int,
 ) -> Judgement:
-    """Keep a step's outcome only when it is the User's own words.
+    """Keep a step's outcome only when it is the User's own words, in context.
 
     Args:
         judgement: How the judging call judged the item.
-        their_texts: What the User wrote in the Conversation.
+        messages: The Conversation's messages, oldest first.
+        context_size: The most messages kept around the outcome (Admin-set).
 
     Returns:
-        The judgement as it was when its outcome appears word for word in
-        one of their texts, or has none; otherwise the same judgement with
-        no outcome, so a step can still be reached.
+        The judgement with its outcome's context (the exchange around it and
+        the note) when the outcome appears word for word in one of their
+        messages; as it was when it has none; otherwise the same judgement
+        with no outcome, so a step can still be reached.
     """
     outcome = judgement.outcome
-    if outcome is None or any(outcome in text for text in their_texts):
+    if outcome is None:
         return judgement
-    return replace(judgement, outcome=None)
+    context = evidence_context_for(messages, outcome, judgement.note, context_size)
+    if context is None:
+        return replace(judgement, outcome=None)
+    return replace(judgement, outcome_context=context)
 
 
 class JourneyJudge:
@@ -799,7 +918,10 @@ class JourneyJudge:
         No call is made when none was raised. An unreadable answer is asked
         again once; if it is still unreadable, invitations wait to be asked
         again and steps stay as they are. A step's outcome is kept only
-        when it is the User's words, word for word from their messages.
+        when it is the User's words, word for word from their messages, and
+        is kept with the exchange around it and the note on what it shows.
+        The Gap notes kept in the Conversation on the Journeys judged are
+        shown as evidence; they never make a step judged on their own.
 
         Args:
             snapshot: The User whose Conversation it was.
@@ -827,24 +949,49 @@ class JourneyJudge:
         )
         if not items:
             return
-        items = {number: self._with_act_details(item) for number, item in items.items()}
         now = self._clock.now()
+        last_said_at = max(
+            (
+                message.sent_at
+                for message in messages
+                if message.direction == MessageDirection.INCOMING
+            ),
+            default=now,
+        )
+        detailed = [self._with_act_details(item) for item in items.values()]
+        left = [
+            item for item in detailed if not judged_by_step_check(item, last_said_at)
+        ]
+        items = dict(enumerate(left, start=1))
+        if not items:
+            return
+        judged_journey_ids = {item.journey.id for item in items.values()}
+        gap_notes = describe_gap_notes_for(
+            repositories,
+            user_id,
+            GAP_NOTES_TO_JUDGE,
+            [
+                note
+                for note in repositories.gap_notes.list_for_conversation(
+                    conversation_id
+                )
+                if note.journey_id in judged_journey_ids
+            ],
+        )
         judgements = self._ask(
-            snapshot, describe_items_to_judge(items, messages, snapshot, now), items
+            snapshot,
+            describe_items_to_judge(items, messages, snapshot, now, gap_notes),
+            items,
         )
         if judgements is None:
             logger.warning("Journey judging gave no readable answer")
             judgements = {}
-        their_texts = [
-            message.content
-            for message in messages
-            if message.direction == MessageDirection.INCOMING
-        ]
+        context_size = snapshot.settings.get(JOURNEY_EVIDENCE_CONTEXT_MESSAGES)
         self._apply(
             snapshot,
             items,
             {
-                number: keep_outcome_in_their_words(judgement, their_texts)
+                number: keep_outcome_in_their_words(judgement, messages, context_size)
                 for number, judgement in judgements.items()
             },
             now,
@@ -896,6 +1043,7 @@ class JourneyJudge:
         reactions: dict[UUID, ThreadReaction] = {}
         reflections: list[Reflection] = []
         change_plans: dict[UUID, ChangePlan] = {}
+        formulations_shared: list[Formulation] = []
         for number, item in items.items():
             journey_id = item.journey.id
             journey = current.get(journey_id, item.journey)
@@ -922,10 +1070,15 @@ class JourneyJudge:
                 if applied.invitation is not None:
                     invitations.append(applied.invitation)
                     reactions[applied.invitation.id] = reaction_for(judgement)
+            elif left_to_the_step_check(item, judgement):
+                applied = AppliedJudgement(journey=journey)
             else:
                 applied = apply_to_step(journey, item.step, judgement, now, limits)
                 if applied.reflection is not None:
                     reflections.append(applied.reflection)
+                shared = shared_by_step(item, applied.journey, now)
+                if shared is not None:
+                    formulations_shared.append(shared)
             current[journey_id] = applied.journey
         originals = {item.journey.id: item.journey for item in items.values()}
         with self._repositories.transaction() as transaction:
@@ -947,6 +1100,8 @@ class JourneyJudge:
                 repositories.reflections.add(reflection)
             for change_plan in change_plans.values():
                 repositories.change_plans.save(change_plan)
+            if formulations_shared:
+                repositories.formulations.update_statuses(formulations_shared)
 
     def _ask(
         self,
