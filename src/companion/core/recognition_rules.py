@@ -211,7 +211,8 @@ def summary_aim(
         it is on their Dashboard; then offer Reflect when it waits.
     """
     words = "\n".join(
-        f'- {POINT_NAMES[point.point]}: "{point.quote}"' for point in points
+        describe_evidence(POINT_NAMES[point.point], point.quote, point.context)
+        for point in points
     )
     lines = [
         "They have just come to see this about themselves, in their own words. "
@@ -221,7 +222,7 @@ def summary_aim(
         "is, where it shows up in their life and what it does to what they do, "
         "think or feel.",
         f"The possible reason it is about: {formulation.hypothesis}",
-        f"Their words:\n{words}",
+        f"Their words, {WITH_CONTEXT}:\n{words}",
         "Tell them it is now on their Dashboard, on Home, so they can come back to it.",
     ]
     if offers_reflect:

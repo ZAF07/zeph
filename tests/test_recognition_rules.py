@@ -204,3 +204,11 @@ def recognised_journey(item: Formulation) -> Journey:
     for name in (JourneyStepName.VALIDATE, JourneyStepName.RECOGNISE):
         journey = reach_step(journey, step_of(journey, name).id, NOW, None)
     return journey
+
+
+def test_the_summary_aim_shows_each_point_with_its_context() -> None:
+    supported = formulation(status=SUPPORTED, recognised_at=NOW)
+
+    aim = summary_aim(supported, ALL_THREE, offers_reflect=False)
+
+    assert aim.count("What it shows: a note") == len(ALL_THREE)
