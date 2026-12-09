@@ -385,6 +385,11 @@ const fieldSections: {
         label: "Drift pull-backs",
         unit: "times",
       },
+      {
+        key: "journey_nudge_wait_days",
+        label: "Days before a nudge on a paused Journey",
+        unit: "days",
+      },
     ],
   },
   {

@@ -739,6 +739,7 @@ def casual_planner_answer(
     formulations_said: object = None,
     journey_step: object = None,
     act_ask: object = None,
+    journey_nudge: object = None,
 ) -> str:
     """Build the form the Casual Planner model answers with.
 
@@ -790,6 +791,9 @@ def casual_planner_answer(
         act_ask: An Act Tier User's direct ask, e.g. {"case":
             "no_formulation", "about": "...", "understand": "now"}, or
             anything else a model might write there; None leaves it out.
+        journey_nudge: What the reply does about a Journey nudge, e.g.
+            "offer", "list" or "not_now", or anything else a model might
+            write there; None leaves it out.
 
     Returns:
         The form as JSON.
@@ -827,6 +831,8 @@ def casual_planner_answer(
         answer["journey_step"] = journey_step
     if act_ask is not None:
         answer["act_ask"] = act_ask
+    if journey_nudge is not None:
+        answer["journey_nudge"] = journey_nudge
     return json.dumps(answer)
 
 

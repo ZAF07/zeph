@@ -20,11 +20,13 @@ from companion.core.models import (
     Journey,
     JourneyAsk,
     JourneyAskRaiser,
+    JourneyNudge,
     JourneyStage,
     JourneyStatus,
     JourneyStep,
     JourneyStepName,
     JourneyStepStatus,
+    NudgeState,
     PlatformSettings,
     Setting,
     Tier,
@@ -909,7 +911,11 @@ def accept_invitation(journey: Journey, now: datetime, at: datetime | None) -> J
         time if they gave one.
     """
     active = replace(
-        journey, status=JourneyStatus.ACTIVE, pause_until=None, updated_at=now
+        journey,
+        status=JourneyStatus.ACTIVE,
+        pause_until=None,
+        paused_at=None,
+        updated_at=now,
     )
     step = next_step(active)
     if step is None:
@@ -937,6 +943,7 @@ def apply_brush_off(journey: Journey, now: datetime) -> Journey:
         brush_offs=brush_offs,
         status=JourneyStatus.PAUSED,
         pause_until=None,
+        paused_at=now,
         updated_at=now,
     )
 
@@ -980,7 +987,13 @@ def apply_user_raised(journey: Journey, now: datetime) -> Journey:
     """
     if is_paused_by_no(journey):
         return journey
-    return replace(journey, brush_offs=0, status=JourneyStatus.ACTIVE, updated_at=now)
+    return replace(
+        journey,
+        brush_offs=0,
+        status=JourneyStatus.ACTIVE,
+        paused_at=None,
+        updated_at=now,
+    )
 
 
 def apply_no(journey: Journey, now: datetime, pause_for: timedelta) -> Journey | None:
@@ -1003,6 +1016,7 @@ def apply_no(journey: Journey, now: datetime, pause_for: timedelta) -> Journey |
         no_count=1,
         brush_offs=0,
         pause_until=now + pause_for,
+        paused_at=now,
         updated_at=now,
     )
 
@@ -1094,12 +1108,15 @@ def zeph_asks_this_week(
     invitations_raised: Sequence[datetime],
     now: datetime,
     journey_by_step: Mapping[UUID, UUID] | None = None,
+    nudges: Sequence[JourneyNudge] = (),
 ) -> int:
     """Count the Journey asks Zeph raised on its own in the last 7 days.
 
     Steps the User raised and agreed Follow-ups don't count. Steps of one
     Journey asked in one Conversation count once, e.g. a Stage Planner
-    working through several Reflect steps in one chat.
+    working through several Reflect steps in one chat. A Journey nudge
+    counts once, unless the User said "not now"; once they pick a Journey
+    it counts with that Journey's asks in its Conversation.
 
     Args:
         asks: The User's recent Journey asks.
@@ -1107,22 +1124,27 @@ def zeph_asks_this_week(
         now: The current time.
         journey_by_step: Each step's Journey, by step ID; a step not in it
             counts as a Journey of its own.
+        nudges: The User's recent Journey nudges.
 
     Returns:
         How many count toward the weekly cap.
     """
     week_ago = now - WEEK
     journeys = journey_by_step or {}
-    steps = len(
-        {
-            (
-                ask.conversation_id,
-                journeys.get(ask.journey_step_id, ask.journey_step_id),
-            )
-            for ask in asks
-            if ask.raised_by == JourneyAskRaiser.ZEPH and ask.asked_at > week_ago
-        }
-    )
+    asked = {
+        (
+            ask.conversation_id,
+            journeys.get(ask.journey_step_id, ask.journey_step_id),
+        )
+        for ask in asks
+        if ask.raised_by == JourneyAskRaiser.ZEPH and ask.asked_at > week_ago
+    }
+    nudged = {
+        (nudge.conversation_id, nudge.picked_journey_id or nudge.id)
+        for nudge in nudges
+        if nudge.state != NudgeState.NOT_NOW and nudge.offered_at > week_ago
+    }
+    steps = len(asked | nudged)
     invitations = sum(raised_at > week_ago for raised_at in invitations_raised)
     return steps + invitations
 

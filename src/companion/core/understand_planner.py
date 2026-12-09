@@ -19,7 +19,6 @@ from typing import Any
 from uuid import UUID, uuid4
 
 from companion.core.casual_planner import format_knowledge_entry_for_choosing
-from companion.core.conversation_director import journey_names
 from companion.core.direction_rules import (
     STAGE_DIRECTIONS,
     DriftAction,
@@ -43,7 +42,7 @@ from companion.core.journey_rules import (
     next_step,
     start_step,
 )
-from companion.core.journeys import formulations_by_id
+from companion.core.journeys import formulations_by_id, journey_names
 from companion.core.life_map import list_life_areas
 from companion.core.life_threads import RemindedThread, describe_reminded_threads
 from companion.core.memory_retrieval import SavedMemory, format_local_time

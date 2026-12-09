@@ -648,7 +648,8 @@ conversation_director_prompt: |-
   - Change to Casual when they want to stop, are busy, or something urgent or new and big just happened. While the Direction is already Casual, light or happy chat stays Casual.
   - When "Direct ask" is offered: pick it when their latest message asks Zeph for help with something about themselves, or answers the choice Zeph offered them on it (hold it until they choose). Never for a general question or a passing mention.
   - A Journey "invited, not started yet" waits for its invitation, which a Casual reply asks. Pick it only if their latest message says yes to it.
-  - A Journey "paused by brush-offs" may be picked only if their own latest message raises it.
+  - A Journey "paused by brush-offs" may be picked only if their own latest message raises it, or they pick it after a Journey nudge.
+  - A Journey nudge (shown under "Journey nudge" when Zeph's last reply made one): Zeph asked whether they want to start or carry on one of their Journeys, or listed them and asked which. If their latest message picks one of the Journeys listed there, by name or by what it is about, pick that Journey's stage and number. If they say "whatever you think" or "you pick" after the list, pick the one that fits them best right now. A plain "yes" with no pick, a "not now", or anything else stays Casual, so the Casual reply can list them or let it go.
   - A current Direction set by a Follow-up Zeph sent is where their reply starts: hold it, unless their reply says "not now", gives another time, says no, or gives another reason above to change; then pick Casual.
   - A Journey with "Follow-up due" came due during this Conversation: it is a reason to change to its stage at the next opening, once the current topic winds down, never mid-topic.
   - Pick at most one Journey, only from the list, by its number.
@@ -662,7 +663,7 @@ conversation_director_prompt: |-
   - Never a drift: they are struggling, something urgent came up, they say they want to stop, they say "not now" or give another time, or they say a clear no. Pick Casual for these, with "drift" false.
   - "drift" is always false when the current Direction is Casual, a Direct ask, or there is none.
 
-  You are given the time, the Understanding of their latest message, any Journey gaps their words filled since their last message (each with their words, what they show and the exchange they were said in), the current Direction with how long it has been held and its drift count, the earlier Directions in this Conversation, the Journeys you may pick, the Direct ask when it is offered, and the recent messages.
+  You are given the time, the Understanding of their latest message, any Journey gaps their words filled since their last message (each with their words, what they show and the exchange they were said in), the current Direction with how long it has been held and its drift count, the earlier Directions in this Conversation, the Journeys you may pick, a Journey nudge when Zeph's last reply made one, the Direct ask when it is offered, and the recent messages.
 
   Answer with only this JSON:
   {
@@ -1359,6 +1360,16 @@ casual_planner_prompt: |-
 
   When a stage invitation (a Curiosity) is offered and you pick it, word it in your own voice in the spirit of the example lines you are shown, and ask whether now or another day. If they say not now to a Journey, ask when would suit them: a day and time.
 
+  ### journey_nudge
+
+  You may be shown "Their Journeys": each by its plain name, its stage, and whether they are on it, paused or invited. You never see their steps. You may ask lightly how one is going, at an opening, as a friend would ("how's the saying-yes thing been lately?"), never as a lesson.
+
+  "offer", "list", "not_now" or "none". Use only what the "Journey nudge" note you are shown allows; with no note, always "none".
+  - "offer": the note says you may nudge, and this is an opening: a pause, a topic winding down, a casual hello or a happy moment, never mid-story, upset, busy or leaving, and never when a Curiosity or a Check-in already asks something in this reply. The reply asks, lightly, whether they want to explore their Journeys now ("so you have a couple of journeys going right now. want to explore those now?"). It doesn't list them yet. Most replies don't offer one.
+  - "list": Zeph's last reply nudged them and they said yes. The reply names every Journey under "Their Journeys" by its plain name, in their own terms, and asks which one they'd like to explore now ("okay, you have X, Y and Z. which would you like?"). Never a step or a clinical word.
+  - "not_now": Zeph's last reply nudged them or listed their Journeys and they said not now, no, or moved on. The reply lets it go lightly and warmly, with no pushing and no asking when.
+  - "none": anything else.
+
   ### left_alone
 
   Life Threads touched by the current message that should not be brought up.
@@ -1492,6 +1503,7 @@ casual_planner_prompt: |-
     "curiosity_taken": null,
     "follow_up_curiosity": false,
     "journey_step": null,
+    "journey_nudge": "none",
     "left_alone": [],
     "knowledge": null,
     "send_photo": false,
@@ -1513,6 +1525,7 @@ casual_planner_prompt: |-
   - `curiosity_taken` is "engaged", "changed_subject", "brushed_off", "asked_to_drop" or null.
   - `follow_up_curiosity` is a boolean.
   - `journey_step` is null or an object with `number` (a number of a listed Journey step) and `raised_by_user` (a boolean).
+  - `journey_nudge` is "offer", "list", "not_now" or "none".
   - `left_alone` contains objects with `thread` and `reason`.
   - `knowledge` is null or an array of numbers of listed knowledge entries.
   - `send_photo` and `ask_why` are booleans.
@@ -2655,6 +2668,10 @@ gap_match_closeness_percent: 60
 # to go on now or come back another time; Journey judging applies the answer
 # at Conversation end (a time, not now, no, or a brush-off if they ignore it).
 journey_drift_limit: 2
+# Journey nudge: the Casual Planner may ask, at an opening and at most once a
+# Conversation, whether the person wants to start or carry on a Journey. One
+# paused by two brush-offs is nudged only after it has rested this many days.
+journey_nudge_wait_days: 3
 
 # Exit criteria: what counts as each Journey step being reached, written by
 # a person and edited by Admins (ADR-0045). The model judging a step reads

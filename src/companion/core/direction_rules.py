@@ -80,11 +80,14 @@ class ListingFacts:
         names: Each Journey's short plain name, by Journey ID.
         ready_ids: The Journeys whose Formulation is ready to share.
         invited_ids: The Journeys with a stage invitation waiting or asked.
+        nudged_ids: The Journeys a Journey nudge the last reply made named,
+            which may be picked even past the weekly cap.
     """
 
     names: Mapping[UUID, str]
     ready_ids: Collection[UUID] = frozenset()
     invited_ids: Collection[UUID] = frozenset()
+    nudged_ids: Collection[UUID] = frozenset()
 
 
 @dataclass(frozen=True)
@@ -187,6 +190,7 @@ def may_list(
     cap_reached: bool,
     current_journey_id: UUID | None,
     invited: bool,
+    nudged: bool = False,
 ) -> bool:
     """Say whether the Director may pick a Journey now.
 
@@ -198,6 +202,7 @@ def may_list(
         current_journey_id: The Journey the current Direction works on;
             None for Casual.
         invited: Whether its stage invitation is waiting or asked.
+        nudged: Whether a Journey nudge the last reply made named it.
 
     Returns:
         False for a Journey ended, paused after a "no", above the Tier or
@@ -205,7 +210,7 @@ def may_list(
         the User isn't on the Act Tier; for a Reflect or Act Journey not
         started that is neither invited nor paused by brush-offs; and, with
         the weekly cap reached, for one that is neither the current
-        Direction's nor has an agreed time come.
+        Direction's, nor named by the nudge, nor has an agreed time come.
     """
     if journey.status == JourneyStatus.ENDED or is_paused_by_no(journey):
         return False
@@ -223,7 +228,7 @@ def may_list(
         and not is_held_by_brush_offs(journey)
     ):
         return False
-    if not cap_reached or journey.id == current_journey_id:
+    if not cap_reached or journey.id == current_journey_id or nudged:
         return True
     return step.scheduled_at is not None and step.scheduled_at <= now
 
@@ -261,6 +266,7 @@ def journeys_to_list(
             cap_reached,
             current_journey_id,
             journey.id in facts.invited_ids,
+            journey.id in facts.nudged_ids,
         )
     ]
     return [

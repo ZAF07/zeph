@@ -36,7 +36,6 @@ from companion.core.act_ask import (
 )
 from companion.core.act_steps import ActStepReader
 from companion.core.casual_planner import format_knowledge_entry_for_choosing
-from companion.core.conversation_director import journey_names
 from companion.core.direction_rules import (
     DriftAction,
     describe_drift_for_planner,
@@ -60,6 +59,7 @@ from companion.core.journeys import (
     JourneySteps,
     formulations_by_id,
     journey_cap_reached,
+    journey_names,
 )
 from companion.core.life_map import list_life_areas
 from companion.core.life_threads import RemindedThread, describe_reminded_threads

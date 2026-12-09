@@ -2133,6 +2133,15 @@ class ActAsk:
         )
 
 
+class NudgeAction(StrEnum):
+    """What a Casual reply does about a Journey nudge."""
+
+    NONE = "none"
+    OFFER = "offer"
+    LIST = "list"
+    NOT_NOW = "not_now"
+
+
 @dataclass(frozen=True)
 class CasualPlanForm:
     """The form the Casual Planner model fills in: what the reply does.
@@ -2182,6 +2191,9 @@ class CasualPlanForm:
         journey_step: The Journey Step the reply takes; None for none.
         act_ask: An Act Tier User asking for help directly, and what they
             chose; None when they didn't ask.
+        journey_nudge: What the reply does about a Journey nudge: offers
+            one, lists the Journeys after a yes, lets it go after a "not
+            now", or nothing.
     """
 
     need: str
@@ -2211,6 +2223,7 @@ class CasualPlanForm:
     formulations_said: tuple[UUID, ...] = ()
     journey_step: TakenJourneyStep | None = None
     act_ask: ActAsk | None = None
+    journey_nudge: NudgeAction = NudgeAction.NONE
 
 
 @dataclass(frozen=True)
@@ -3269,6 +3282,7 @@ class Journey:
         observation_id: The Observation an Understand Journey starts from:
             what the User asked help with, kept when they chose another
             time; None for other Journeys.
+        paused_at: When it was last paused; None while it isn't paused.
     """
 
     id: UUID
@@ -3283,6 +3297,47 @@ class Journey:
     no_count: int = 0
     brush_offs: int = 0
     observation_id: UUID | None = None
+    paused_at: datetime | None = None
+
+
+class NudgeState(StrEnum):
+    """Where a Journey nudge stands in its Conversation."""
+
+    OFFERED = "offered"
+    LISTED = "listed"
+    ACCEPTED = "accepted"
+    NOT_NOW = "not_now"
+
+
+@dataclass(frozen=True)
+class JourneyNudge:
+    """The Casual Planner inviting the User to start or carry on a Journey.
+
+    At most one per Conversation. It counts toward the weekly cap on
+    Journey asks Zeph starts itself, unless the User said "not now".
+
+    Attributes:
+        id: Our ID for the nudge.
+        user_id: The User nudged.
+        conversation_id: The Conversation it was made in.
+        direction_id: The Direction record of the reply that last offered
+            or listed it, so only the User's next message answers it.
+        state: Offered, listed, accepted or "not now".
+        journey_ids: The Journeys it could start or carry on.
+        picked_journey_id: The Journey the User picked; None until then.
+        offered_at: When it was offered.
+        updated_at: When it last changed.
+    """
+
+    id: UUID
+    user_id: UUID
+    conversation_id: UUID
+    direction_id: UUID
+    state: NudgeState
+    journey_ids: tuple[UUID, ...]
+    picked_journey_id: UUID | None
+    offered_at: datetime
+    updated_at: datetime
 
 
 class Direction(StrEnum):

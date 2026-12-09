@@ -148,6 +148,10 @@ const settings: AdminSettings = {
     2,
     "How many times in a Conversation Zeph pulls a User back to a Journey when they drift off it.",
   ),
+  journey_nudge_wait_days: seeded(
+    3,
+    "A Journey paused by two brush-offs can be nudged in casual chat only once it has rested this many days.",
+  ),
   understand_stage_moves: seeded(
     ["Get curious", "Mirror", "Reframe"],
     "The Moves the Understand Stage Planner may make, one Move name per line.",
@@ -611,6 +615,29 @@ describe("PlatformSettingsForm", () => {
 
     expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
       journey_drift_limit: 3,
+    });
+  });
+
+  it("shows and saves the nudge wait, with its hint", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<PlatformSettingsForm />);
+    await expandAllGroups(user);
+    const wait = await screen.findByLabelText(
+      "Days before a nudge on a paused Journey",
+    );
+    expect(wait).toHaveValue(3);
+    expect(
+      screen.getByText(
+        "A Journey paused by two brush-offs can be nudged in casual chat only once it has rested this many days.",
+      ),
+    ).toBeInTheDocument();
+
+    await user.clear(wait);
+    await user.type(wait, "5");
+    await user.click(screen.getByRole("button", { name: "Save settings" }));
+
+    expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
+      journey_nudge_wait_days: 5,
     });
   });
 

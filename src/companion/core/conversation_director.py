@@ -10,6 +10,8 @@ message drifted from the current Journey's stage: code counts it and holds
 the Journey, so its Stage Planner pulls the User back up to the Admin-set
 limit, and on the next Drift the reply asks whether they want to go on now
 or come back another time.
+A Journey nudge the last Casual reply made is shown too, and the Journey the
+User picks from it is carried on (`journey_nudges`).
 Every reply gets a Direction record. The rules are in `direction_rules`.
 """
 
@@ -43,17 +45,22 @@ from companion.core.formulation_rules import (
 from companion.core.formulation_rules import (
     limits_from as formulation_limits_from,
 )
-from companion.core.journey_rules import plain_name_from
-from companion.core.journeys import formulations_by_id, journey_cap_reached
+from companion.core.journey_nudges import JourneyNudger, describe_nudge_for_director
+from companion.core.journeys import (
+    formulations_by_id,
+    invited_journey_ids,
+    journey_cap_reached,
+    journey_names,
+)
 from companion.core.memory_retrieval import format_local_time
 from companion.core.models import (
     ChatLine,
     ChatRole,
-    CuriosityState,
     Direction,
     DirectionRecord,
     Formulation,
     Journey,
+    JourneyNudge,
     JourneyStage,
     ModelStep,
     Tier,
@@ -86,30 +93,6 @@ DIRECT_ASK_OPTION = (
     '{"direction": "act", "direct_ask": true, "journey": null}. A general '
     "question or a passing mention is not an ask."
 )
-
-
-def journey_names(
-    journeys: Sequence[Journey], formulations: Mapping[UUID, Formulation]
-) -> dict[UUID, str]:
-    """Name each Journey that has a Formulation, in the User's terms.
-
-    Args:
-        journeys: The User's Journeys.
-        formulations: Their Formulations, by ID.
-
-    Returns:
-        Each named Journey's plain name, by Journey ID.
-    """
-    names = {}
-    for journey in journeys:
-        formulation = (
-            formulations.get(journey.formulation_id) if journey.formulation_id else None
-        )
-        if formulation is not None:
-            names[journey.id] = formulation.plain_name or plain_name_from(
-                formulation.hypothesis
-            )
-    return names
 
 
 def describe_current_direction(
@@ -147,6 +130,7 @@ def describe_for_director(
     recent: RecentMessages,
     gaps_filled: str = "",
     may_direct_ask: bool = False,
+    nudge_section: str = "",
 ) -> str:
     """Write what the Director is given.
 
@@ -165,12 +149,14 @@ def describe_for_director(
             message, written out; "" for none.
         may_direct_ask: Whether it may pick a Direct ask (an Act Tier
             User's).
+        nudge_section: The Journey nudge the last reply made, written out;
+            "" for none.
 
     Returns:
         The time, the Understanding, any Journey gaps filled since their
         last message, the current Direction, the earlier Directions, the
-        Journeys it may pick, the Direct ask when it may pick one and the
-        recent messages.
+        Journeys it may pick, a Journey nudge the last reply made, the
+        Direct ask when it may pick one and the recent messages.
     """
     earlier_lines = "\n".join(
         describe_direction_record(record, names) for record in earlier
@@ -187,6 +173,7 @@ def describe_for_director(
         f"Earlier Directions in this Conversation, oldest first:\n"
         f"{earlier_lines or 'None yet.'}\n\n"
         f"Journeys you may pick:\n{journey_lines or 'None.'}\n\n"
+        f"{nudge_section}"
         f"{direct_ask_section}"
         f"{describe_recent_messages(recent, snapshot.user.time_zone)}"
     )
@@ -228,6 +215,7 @@ class ConversationDirector:
         repositories: Repositories,
         chat_model: UsageRecordingChatModel,
         clock: Clock,
+        nudger: JourneyNudger,
     ) -> None:
         """Set up the Director.
 
@@ -236,10 +224,13 @@ class ConversationDirector:
                 Events and Direction records are stored.
             chat_model: Picks the Direction and records the tokens used.
             clock: Tells the current time.
+            nudger: Finds a Journey nudge the last reply made, and keeps the
+                Journey the User picked from it.
         """
         self._repositories = repositories
         self._chat_model = chat_model
         self._clock = clock
+        self._nudger = nudger
 
     def direct(
         self,
@@ -258,7 +249,9 @@ class ConversationDirector:
         the Director as a reason to change to that Journey's stage. An Act
         Tier User's Director may also pick a Direct ask, so it is asked
         even when no Journey could be picked. A Drift the Director names is
-        counted by `decide_drift`.
+        counted by `decide_drift`. A Journey nudge the last Casual reply
+        made is shown to the Director, its Journeys may be picked past the
+        weekly cap, and a pick of one accepts the nudge and un-pauses it.
 
         Args:
             snapshot: The User being answered.
@@ -292,6 +285,11 @@ class ConversationDirector:
             if struggling or safeguard_set_off
             else summary_due_journey(journeys, formulations)
         )
+        nudge = (
+            None
+            if struggling or safeguard_set_off
+            else self._nudger.pending_for_director(conversation_id, current)
+        )
         listed = (
             []
             if struggling
@@ -299,7 +297,9 @@ class ConversationDirector:
             or not journeys
             or owed_summary
             or handoff
-            else self._list(snapshot, journeys, formulations, names, current, now)
+            else self._list(
+                snapshot, journeys, formulations, names, current, now, nudge
+            )
         )
         reason = skip_reason(struggling, safeguard_set_off, listed, may_direct_ask)
         if owed_summary is not None:
@@ -320,6 +320,7 @@ class ConversationDirector:
                 recent,
                 gaps_filled,
                 may_direct_ask,
+                describe_nudge_for_director(nudge, listed),
             )
             asked = self._ask(snapshot, description, listed, may_direct_ask)
             choice = (
@@ -335,6 +336,12 @@ class ConversationDirector:
             snapshot.settings.get(JOURNEY_DRIFT_LIMIT),
         )
         choice = drift.choice
+        if (
+            nudge is not None
+            and choice.journey_id is not None
+            and choice.journey_id in nudge.journey_ids
+        ):
+            self._nudger.accept_pick(nudge, choice.journey_id)
         record = DirectionRecord(
             id=uuid4(),
             user_id=snapshot.user.id,
@@ -405,6 +412,7 @@ class ConversationDirector:
         names: Mapping[UUID, str],
         current: DirectionRecord | None,
         now: datetime,
+        nudge: JourneyNudge | None,
     ) -> list[ListedJourney]:
         """List the Journeys the Director may pick now.
 
@@ -415,6 +423,8 @@ class ConversationDirector:
             names: The Journeys' plain names, by ID.
             current: The Conversation's latest Direction record; None for none.
             now: The current time.
+            nudge: The Journey nudge the last reply made; None for none.
+                Its Journeys may be picked past the weekly cap.
 
         Returns:
             The Journeys code allows, numbered from 1.
@@ -424,7 +434,10 @@ class ConversationDirector:
             ListingFacts(
                 names=names,
                 ready_ids=self._ready_ids(snapshot, journeys, formulations, now),
-                invited_ids=self._invited_ids(snapshot, journeys),
+                invited_ids=invited_journey_ids(
+                    self._repositories, snapshot.user.id, journeys
+                ),
+                nudged_ids=nudge.journey_ids if nudge is not None else (),
             ),
             snapshot.tier,
             now,
@@ -486,30 +499,6 @@ class ConversationDirector:
                 limits,
                 now,
             )
-        }
-
-    def _invited_ids(
-        self, snapshot: UserSnapshot, journeys: Sequence[Journey]
-    ) -> set[UUID]:
-        """Find the Journeys whose stage invitation is waiting or asked.
-
-        Args:
-            snapshot: The User being answered.
-            journeys: Their Journeys.
-
-        Returns:
-            Those Journeys' IDs.
-        """
-        journey_by_step = {
-            step.id: journey.id for journey in journeys for step in journey.steps
-        }
-        return {
-            journey_by_step[curiosity.journey_step_id]
-            for curiosity in self._repositories.curiosities.list_journey_invitations(
-                snapshot.user.id
-            )
-            if curiosity.state != CuriosityState.CLOSED
-            and curiosity.journey_step_id in journey_by_step
         }
 
     def _ask(

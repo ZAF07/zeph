@@ -378,6 +378,37 @@ directions = Table(
     Column("direct_ask", Boolean, nullable=False, server_default="false"),
 )
 
+journey_nudges = Table(
+    "journey_nudges",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "conversation_id",
+        Uuid,
+        ForeignKey("conversations.id", ondelete="CASCADE"),
+        nullable=False,
+        unique=True,
+    ),
+    Column(
+        "direction_id",
+        Uuid,
+        ForeignKey("directions.id", ondelete="CASCADE"),
+        nullable=False,
+    ),
+    Column("state", Text, nullable=False),
+    Column("journey_ids", JSONB, nullable=False),
+    Column("picked_journey_id", Uuid, ForeignKey("journeys.id", ondelete="SET NULL")),
+    Column("offered_at", DateTime(timezone=True), nullable=False, index=True),
+    Column("updated_at", DateTime(timezone=True), nullable=False),
+)
+
 direct_asks = Table(
     "direct_asks",
     metadata,
@@ -830,6 +861,7 @@ journeys = Table(
     Column("stage", Text, nullable=False),
     Column("status", Text, nullable=False),
     Column("pause_until", DateTime(timezone=True)),
+    Column("paused_at", DateTime(timezone=True)),
     Column("no_count", Integer, nullable=False, server_default="0"),
     Column("brush_offs", Integer, nullable=False, server_default="0"),
     Column("created_at", DateTime(timezone=True), nullable=False),

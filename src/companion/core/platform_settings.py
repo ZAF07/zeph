@@ -260,6 +260,7 @@ GAP_MATCH_THINKING = Setting("gap_match_thinking", read_on_off)
 GAP_MATCH_PROMPT = Setting("gap_match_prompt", read_text)
 GAP_MATCH_CLOSENESS_PERCENT = Setting("gap_match_closeness_percent", read_whole_number)
 JOURNEY_DRIFT_LIMIT = Setting("journey_drift_limit", read_whole_number)
+JOURNEY_NUDGE_WAIT = Setting("journey_nudge_wait_days", read_days)
 CASUAL_PLANNER_MODEL = Setting("casual_planner_model", read_text)
 CASUAL_PLANNER_THINKING = Setting("casual_planner_thinking", read_on_off)
 CASUAL_PLANNER_PROMPT = Setting("casual_planner_prompt", read_text)
@@ -1481,6 +1482,18 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
             "How many times in a Conversation Zeph pulls a User back to a "
             "Journey when they drift off it. On the next drift Zeph asks whether "
             "they want to go on now or come back another time."
+        ),
+    ),
+    EditableSetting(
+        JOURNEY_NUDGE_WAIT.key,
+        "Days before a nudge on a paused Journey",
+        SettingKind.WHOLE_NUMBER,
+        minimum=0,
+        maximum=365,
+        hint=(
+            "A Journey paused by two brush-offs can be nudged in casual chat "
+            '("want to carry on with it?") only once it has rested this many '
+            "days. Active Journeys and waiting invitations can be nudged any time."
         ),
     ),
     EditableSetting(

@@ -37,6 +37,7 @@ from companion.core.journey_rules import (
     new_journey,
     next_step,
     order_steps,
+    plain_name_from,
     raiser_for,
     skip_links_when_alone,
     start_step,
@@ -733,7 +734,7 @@ def journey_cap_reached(
     """Say whether Zeph has used up its Journey asks for the week.
 
     Args:
-        repositories: Where Journey asks and invitations are stored.
+        repositories: Where Journey asks, invitations and nudges are stored.
         snapshot: The User.
         now: The current time.
 
@@ -754,6 +755,7 @@ def journey_cap_reached(
                 for journey in store.list_for_user(snapshot.user.id)
                 for step in journey.steps
             },
+            repositories.journey_nudges.list_since(snapshot.user.id, since),
         ),
         limits_from(snapshot.settings).asks_per_week,
     )
@@ -985,3 +987,51 @@ class JourneySteering:
                 self._repositories.journeys.save(changed)
             updated.append(changed)
         return updated
+
+
+def journey_names(
+    journeys: Sequence[Journey], formulations: Mapping[UUID, Formulation]
+) -> dict[UUID, str]:
+    """Name each Journey that has a Formulation, in the User's terms.
+
+    Args:
+        journeys: The User's Journeys.
+        formulations: Their Formulations, by ID.
+
+    Returns:
+        Each named Journey's plain name, by Journey ID.
+    """
+    names = {}
+    for journey in journeys:
+        formulation = (
+            formulations.get(journey.formulation_id) if journey.formulation_id else None
+        )
+        if formulation is not None:
+            names[journey.id] = formulation.plain_name or plain_name_from(
+                formulation.hypothesis
+            )
+    return names
+
+
+def invited_journey_ids(
+    repositories: Repositories, user_id: UUID, journeys: Sequence[Journey]
+) -> set[UUID]:
+    """Find the Journeys whose stage invitation is waiting or asked.
+
+    Args:
+        repositories: Where Curiosities are stored.
+        user_id: The User.
+        journeys: Their Journeys.
+
+    Returns:
+        Those Journeys' IDs.
+    """
+    journey_by_step = {
+        step.id: journey.id for journey in journeys for step in journey.steps
+    }
+    return {
+        journey_by_step[curiosity.journey_step_id]
+        for curiosity in repositories.curiosities.list_journey_invitations(user_id)
+        if curiosity.state != CuriosityState.CLOSED
+        and curiosity.journey_step_id in journey_by_step
+    }

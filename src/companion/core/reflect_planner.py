@@ -18,7 +18,6 @@ from datetime import datetime
 from uuid import UUID, uuid4
 
 from companion.core.casual_planner import format_knowledge_entry_for_choosing
-from companion.core.conversation_director import journey_names
 from companion.core.direction_rules import DriftAction, describe_drift_for_planner
 from companion.core.gap_notes import describe_gap_notes_for
 from companion.core.journey_evidence import WITH_CONTEXT
@@ -37,6 +36,7 @@ from companion.core.journeys import (
     JourneySteps,
     formulations_by_id,
     journey_cap_reached,
+    journey_names,
     step_notes,
 )
 from companion.core.life_map import list_life_areas
