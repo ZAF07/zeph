@@ -373,6 +373,7 @@ _Avoid_: Brush-off (dodging a question), tangent
 
 **Journey nudge**:
 The Casual Planner inviting the User, at an opening, to start or carry on one of their Journeys, each named in plain words in their own terms.
+*(Built 9 Dec 2026, conversation-director issue 11: at most one per Conversation, never while struggling, and only under the weekly cap on Journey asks, which it counts toward. It can nudge a started or invited Journey that is active, or paused by brush-offs for an Admin-set wait (`journey_nudge_wait_days`, 3); never one paused by a "no", declined or above the Tier. On a yes the next reply names them and asks which; the Director picks the one they name (or the best fit for "whatever you think"), and a paused one un-pauses. "Not now" lets it go and counts nothing: no brush-off, no "no", and not toward the cap. The Casual Planner sees Journeys only by plain name and stage, so it can also ask lightly how one is going.)*
 _Avoid_: Upsell, reminder
 
 ### Knowledge

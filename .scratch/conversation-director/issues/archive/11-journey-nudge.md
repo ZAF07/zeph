@@ -1,6 +1,6 @@
 # 11 — Journey nudge
 
-Status: in-progress
+Status: completed
 Track: A
 Blocked by: 03, 05
 
@@ -19,12 +19,12 @@ The Casual Planner can invite the User to start or carry on a Journey, so none s
 
 ## Acceptance criteria
 
-- [ ] Seam 2: who can be nudged (active, brush-off paused after the wait, invitations) and who can't (paused by "no", declined) (tests).
-- [ ] Seam 1: the owner's example: nudge → "oh yeah sure!" → list by plain names → pick → the next reply is planned by that stage; a paused pick un-pauses.
-- [ ] At most one nudge per Conversation; none while struggling; it counts toward the weekly cap (tests).
-- [ ] "Not now" counts nothing (test).
-- [ ] The nudge wait is a Platform Setting.
-- [ ] `/run`: with a paused Journey past the wait, casual chat nudges it, and picking it carries it on.
+- [x] Seam 2: who can be nudged (active, brush-off paused after the wait, invitations) and who can't (paused by "no", declined) (tests).
+- [x] Seam 1: the owner's example: nudge → "oh yeah sure!" → list by plain names → pick → the next reply is planned by that stage; a paused pick un-pauses.
+- [x] At most one nudge per Conversation; none while struggling; it counts toward the weekly cap (tests).
+- [x] "Not now" counts nothing (test).
+- [x] The nudge wait is a Platform Setting.
+- [x] `/run`: with a paused Journey past the wait, casual chat nudges it, and picking it carries it on.
 
 ## Blocked by
 
@@ -75,3 +75,8 @@ The Casual Planner can invite the User to start or carry on a Journey, so none s
   - A Direct ask Journey has no Formulation, so it is named "What they asked help with", the Director's existing stand-in.
 - **After the review fixes:** full `uv run pytest` **3237 passed** (6 min 3 s); ruff, ruff format and mypy clean; web `pnpm lint`, `format:check`, `typecheck` clean and `PlatformSettingsForm` Vitest 52 passed. `/run` of the "whatever you think" change on the rebuilt stack: the last reply marked as having offered a nudge, then "hmm idk, maybe one of those journeys? whatever you think" → the Director picked a Journey itself with no list turn ("They left the pick to Zeph after the nudge…") and the nudge was `accepted` with it. In two more openings that afternoon the planner chose not to nudge, since this User had said "not now" earlier the same day.
 - **Owner to OK:** the prompt now leans toward offering at an opening ("rather than waiting for a better moment"); the `/run` showed it still holds back when it would feel pushy, and the cap limits it.
+
+## Completion
+
+- Completed: 2026-12-09
+- Commit: <to be filled in after merge>
