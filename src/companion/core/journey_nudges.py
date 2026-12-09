@@ -48,14 +48,15 @@ JOURNEYS_HEADER = (
     "may ask lightly how one is going, at an opening, as a friend would:"
 )
 OFFER_NOTE = (
-    "Journey nudge: you may nudge them once in this Conversation. At an opening, "
-    "ask lightly whether they want to explore their Journeys now, without "
-    'listing them yet: "offer".'
+    "Journey nudge: you may nudge them once in this Conversation, so none of "
+    "these sits forgotten. If this is an opening, ask lightly whether they want "
+    'to explore their Journeys now, without listing them yet: "offer".'
 )
 OFFERED_NOTE = (
-    "Journey nudge: Zeph's last reply asked whether they want to explore their "
-    "Journeys. If they said yes, name them all by the plain names above and "
-    'ask which one: "list". If they said not now, let it go lightly: "not_now".'
+    "Journey nudge: Zeph's last reply was to ask whether they want to explore "
+    "their Journeys. If it did and they said yes, name them all by the plain "
+    'names above and ask which one: "list". If they said not now, let it go '
+    'lightly: "not_now". If the last reply never asked, "none".'
 )
 LISTED_NOTE = (
     "Journey nudge: Zeph's last reply listed their Journeys and asked which "
@@ -63,25 +64,31 @@ LISTED_NOTE = (
     'they still seem keen but unsure, list them again: "list".'
 )
 OFFER_BRIEF = (
-    "Journey nudge: at this opening, ask lightly whether they'd like to explore "
-    "their Journeys now (they have {count} going). Don't name them yet: one "
-    "easy question, never pushy."
+    "Journey nudge, the one question this reply asks: say a line on what they "
+    "said, then ask lightly whether they'd like to explore their Journeys now "
+    "(they have {count} going). Don't name them yet, never pushy, and ask no "
+    "other question."
 )
 LIST_BRIEF = (
-    "Journey nudge: they said yes. Name their Journeys in their own terms, "
-    "{names}, and ask which one they'd like to explore now."
+    "Journey nudge, the one question this reply asks: they said yes. Name "
+    "their Journeys in their own terms, {names}, and ask which one they'd like "
+    "to explore now. Ask no other question."
 )
 NOT_NOW_BRIEF = (
     "Journey nudge: they said not now. Let it go lightly and warmly: don't "
     "push, and don't ask when."
 )
 DIRECTOR_OFFERED = (
-    "Journey nudge: Zeph's last reply asked whether they want to start or carry "
-    "on one of their Journeys:"
+    "Journey nudge: Zeph's last reply asked whether they want to explore their "
+    'Journeys, without naming them yet. A yes alone ("sure!", "ok") is not '
+    "a pick: answer Casual, so the next reply names them and asks which. Pick "
+    "one of these only if their message names it or what it is about:"
 )
 DIRECTOR_LISTED = (
-    "Journey nudge: Zeph's last reply listed these Journeys and asked which one "
-    "they'd like to explore now:"
+    "Journey nudge: Zeph's last reply named these Journeys and asked which one "
+    "they'd like to explore now. Pick the one their message picks; for "
+    '"whatever you think" or "you pick", pick the one that fits them best '
+    "now. If they say not now or move on, answer Casual:"
 )
 
 
