@@ -79,4 +79,4 @@ The Casual Planner can invite the User to start or carry on a Journey, so none s
 ## Completion
 
 - Completed: 2026-12-09
-- Commit: <to be filled in after merge>
+- Commit: a125caa3 (merged to main by fast-forward and pushed, 9 Dec 2026). Work commits: 670e1e27 "Journey nudge: Casual Planner offers, lists and lets go; Director carries on the pick (conversation-director issue 11)", 13af2d27 "Issue 11 run fixes: nudge note and brief say when to offer and that the nudge is the reply's one question; Director told a plain yes isn't a pick", 486a4fb5 "Issue 11 review fixes: is_out_of_reach shared guard, never-started brush-off pause not nudged, whatever-you-think after the offer, accept_if_picked; evidence", a125caa3 "Issue 11 done: evidence, archive, CONTEXT and message pipeline built notes, handover note on issue 12".
