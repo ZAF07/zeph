@@ -142,4 +142,4 @@ How it's built:
 ## Completion
 
 - Completed: 2026-12-09
-- Commit: <filled in after the merge>
+- Commit: aacf07eb (merged to main by fast-forward and pushed, 9 Dec 2026). Work commits: fe27ab10 "Drift, and Follow-ups set the Direction (conversation-director issue 10)", cace1fd6 "Issue 10 review fixes: counted flag, journey_drifted_from, Understand pull-back and other-pick tests; evidence", 5f39c0f0 "Issue 10 change: past the drift limit Zeph asks whether to go on now or another time; judging applies the answer; Director prompt counts everyday topics as Drift", 0e32019c "Issue 10 review fixes: is_past_limit, describe_drift_for_planner, review notes", aacf07eb "Issue 10 done: evidence, archive, CONTEXT and message pipeline built notes".
