@@ -133,14 +133,14 @@ class DriftDecision:
             Journey held to pull them back, or Casual on a drift-out.
         drift_count: The Conversation's drift count for the choice's
             Journey; on a drift-out, the count that went over the limit.
-        drifted: Whether a Drift was counted.
+        counted: Whether a Drift was counted.
         drifted_out_of: The Journey drifted out of, which gets a brush-off;
             None for no drift-out.
     """
 
     choice: DirectionChoice
     drift_count: int
-    drifted: bool
+    counted: bool
     drifted_out_of: UUID | None = None
 
 
@@ -506,31 +506,25 @@ def decide_drift(
         The Direction with its drift count; the Director's pick, its count
         carried on, when no Drift is counted.
     """
-    on_journey = (
-        current is not None
-        and current.direction != Direction.CASUAL
-        and current.journey_id is not None
-        and any(item.journey_id == current.journey_id for item in listed)
-    )
-    if not choice.drift or current is None or not on_journey:
+    drifted_from = journey_drifted_from(current, listed) if choice.drift else None
+    if current is None or drifted_from is None:
         carried = (
             drift_count_on(choice.journey_id, earlier)
             if choice.journey_id is not None
             else 0
         )
-        return DriftDecision(choice, carried, drifted=False)
-    assert current.journey_id is not None
-    count = drift_count_on(current.journey_id, earlier) + 1
+        return DriftDecision(choice, carried, counted=False)
+    count = drift_count_on(drifted_from, earlier) + 1
     if count <= limit:
         return DriftDecision(
             DirectionChoice(
                 current.direction,
-                current.journey_id,
+                drifted_from,
                 PULL_BACK_REASON.format(count=count, limit=limit, reason=choice.reason),
                 drift=True,
             ),
             count,
-            drifted=True,
+            counted=True,
         )
     return DriftDecision(
         DirectionChoice(
@@ -540,9 +534,29 @@ def decide_drift(
             drift=True,
         ),
         count,
-        drifted=True,
-        drifted_out_of=current.journey_id,
+        counted=True,
+        drifted_out_of=drifted_from,
     )
+
+
+def journey_drifted_from(
+    current: DirectionRecord | None, listed: Sequence[ListedJourney]
+) -> UUID | None:
+    """Find the Journey a Drift would be counted against.
+
+    Args:
+        current: The Conversation's latest Direction record; None for none.
+        listed: The Journeys the Director may pick.
+
+    Returns:
+        The current Direction's Journey when it is a stage on a Journey that
+        can still be picked; None otherwise.
+    """
+    if current is None or current.direction == Direction.CASUAL:
+        return None
+    if not any(item.journey_id == current.journey_id for item in listed):
+        return None
+    return current.journey_id
 
 
 def is_pull_back(record: DirectionRecord) -> bool:

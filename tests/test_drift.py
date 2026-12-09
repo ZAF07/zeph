@@ -23,6 +23,7 @@ from tests.test_conversation_director import (
 )
 from tests.test_journey_follow_ups import agreed_for, move_clock_to, onboard, singapore
 from tests.test_journeys import MEANING_AIM, World, end_now, rows, world
+from tests.test_understand_stage_planner import planner_sees, say, understand_journey
 
 __all__ = ["world"]
 
@@ -100,6 +101,24 @@ def test_two_drifts_are_pulled_back_then_the_third_goes_casual_as_a_brush_off(
     )
     assert step["status"] == "in_progress"
     assert "drift count 2" in director_sees(world)
+
+
+def test_the_understand_stage_planner_is_told_to_pull_them_back(
+    world: World,
+) -> None:
+    understand_journey(world)
+    say(world, "my manager dumped another project on me", stage_plan_answer())
+    assert PULL_BACK_NOTE not in planner_sees(world)
+
+    say(
+        world,
+        "anyway did you see the match?",
+        stage_plan_answer(),
+        director=director_answer("understand", 1, DRIFTED, drift=True),
+    )
+
+    assert PULL_BACK_NOTE in planner_sees(world)
+    assert records(world)[-1] == ("understand", 1, True)
 
 
 def test_two_drift_outs_on_a_step_pause_it(world: World) -> None:

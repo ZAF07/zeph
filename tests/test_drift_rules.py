@@ -83,7 +83,7 @@ def test_a_drift_under_the_limit_holds_the_journey_and_pulls_back() -> None:
     assert decision.choice.direction == Direction.REFLECT
     assert decision.choice.journey_id == journey_id
     assert decision.drift_count == 2
-    assert decision.drifted
+    assert decision.counted
     assert decision.drifted_out_of is None
 
 
@@ -97,7 +97,7 @@ def test_the_drift_past_the_limit_goes_casual_and_drifts_out() -> None:
     assert decision.choice.direction == Direction.CASUAL
     assert decision.choice.journey_id is None
     assert decision.drift_count == 3
-    assert decision.drifted
+    assert decision.counted
     assert decision.drifted_out_of == journey_id
 
 
@@ -112,7 +112,7 @@ def test_a_message_on_the_step_carries_the_count_without_adding_to_it() -> None:
 
     assert decision.choice == held(journey_id, False)
     assert decision.drift_count == 1
-    assert not decision.drifted
+    assert not decision.counted
 
 
 def test_a_drift_is_never_counted_off_a_stage_direction() -> None:
@@ -126,8 +126,20 @@ def test_a_drift_is_never_counted_off_a_stage_direction() -> None:
         decision = decide_drift(pick, current, [], journeys, LIMIT)
         assert decision.choice == pick
         assert decision.drift_count == 0
-        assert not decision.drifted
+        assert not decision.counted
         assert decision.drifted_out_of is None
+
+
+def test_a_drift_holds_the_current_journey_even_when_another_is_picked() -> None:
+    journeys = listed(JourneyStage.REFLECT, JourneyStage.REFLECT)
+    current = on_journey(journeys[0].journey_id)
+    other_pick = held(journeys[1].journey_id, True)
+
+    decision = decide_drift(other_pick, current, [current], journeys, LIMIT)
+
+    assert decision.choice.journey_id == journeys[0].journey_id
+    assert decision.drift_count == 1
+    assert decision.counted
 
 
 def test_a_limit_of_zero_drifts_out_at_the_first_drift() -> None:

@@ -304,7 +304,7 @@ class ConversationDirector:
             drift_count=drift.drift_count,
             asked_director=reason is None,
             made_at=now,
-            drifted=drift.drifted,
+            drifted=drift.counted,
         )
         self._save(record, drift, journeys, now)
         return record
