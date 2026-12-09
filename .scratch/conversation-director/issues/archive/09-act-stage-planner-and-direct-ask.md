@@ -142,4 +142,4 @@ Covered by this issue's design, not by prompt wording: the Direct ask no longer 
 ## Completion
 
 - Completed: 2026-12-09
-- Commit: <to be filled in after merge>
+- Commit: ba61d4df (merged to main by fast-forward and pushed, 9 Dec 2026). Work commits: 73ddaa17 "Act Stage Planner and Direct ask through the Director; Act Step Check; Change Plan evidence context (conversation-director issue 09)" (the branch squashed and rebased onto issue 10), ba61d4df "Act Stage Planner pulls back a Drift (test); rebase notes and post-rebase run evidence".
