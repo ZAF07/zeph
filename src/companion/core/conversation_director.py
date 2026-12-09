@@ -336,12 +336,8 @@ class ConversationDirector:
             snapshot.settings.get(JOURNEY_DRIFT_LIMIT),
         )
         choice = drift.choice
-        if (
-            nudge is not None
-            and choice.journey_id is not None
-            and choice.journey_id in nudge.journey_ids
-        ):
-            self._nudger.accept_pick(nudge, choice.journey_id)
+        if nudge is not None:
+            self._nudger.accept_if_picked(nudge, choice.journey_id)
         record = DirectionRecord(
             id=uuid4(),
             user_id=snapshot.user.id,

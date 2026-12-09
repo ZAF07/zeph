@@ -266,3 +266,12 @@ def test_the_director_may_pick_a_nudged_journey_past_the_weekly_cap() -> None:
 
     assert past_cap == []
     assert [item.journey_id for item in nudged] == [journey.id]
+
+
+def test_a_journey_never_started_is_not_nudged_even_paused_by_brush_offs() -> None:
+    when = NOW - timedelta(days=10)
+    journey = new_journey(USER_ID, uuid4(), JourneyStage.REFLECT, when)
+    paused = apply_brush_off(apply_brush_off(journey, when), when)
+
+    assert not can_nudge(paused)
+    assert can_nudge(paused, invited=True)

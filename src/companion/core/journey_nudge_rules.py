@@ -14,17 +14,13 @@ from uuid import UUID, uuid4
 
 from companion.core.journey_rules import (
     apply_user_raised,
-    is_direct_ask_journey,
     is_held_by_brush_offs,
-    is_paused_by_no,
-    is_paused_by_tier,
+    is_out_of_reach,
     is_started,
-    next_step,
 )
 from companion.core.models import (
     Journey,
     JourneyNudge,
-    JourneyStatus,
     NudgeAction,
     NudgeState,
     Tier,
@@ -52,21 +48,16 @@ def may_nudge(
             nudged (an Admin setting).
 
     Returns:
-        True for a started Journey that is active, or paused by brush-offs
-        at least `wait` ago, and for a waiting invitation; never for one
-        ended, paused by a "no", above the Tier, with no step left, or the
-        Understand Journey of a Direct ask when they aren't on the Act Tier.
+        True for a started or invited Journey that is active, or paused by
+        brush-offs at least `wait` ago; never for one `is_out_of_reach`
+        names, nor one neither started nor invited.
     """
-    if journey.status == JourneyStatus.ENDED or is_paused_by_no(journey):
-        return False
-    if is_paused_by_tier(journey, tier) or next_step(journey) is None:
-        return False
-    if is_direct_ask_journey(journey) and not tier.includes(Tier.ACT):
+    if is_out_of_reach(journey, tier) or not (invited or is_started(journey)):
         return False
     if is_held_by_brush_offs(journey):
         paused_at = journey.paused_at or journey.updated_at
         return paused_at + wait <= now
-    return invited or is_started(journey)
+    return True
 
 
 def nudgeable_journeys(

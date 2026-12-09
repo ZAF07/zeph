@@ -1073,6 +1073,27 @@ def is_paused_by_tier(journey: Journey, tier: Tier) -> bool:
     return not tier.includes(STAGE_TIERS[journey.stage])
 
 
+def is_out_of_reach(journey: Journey, tier: Tier) -> bool:
+    """Say whether Zeph may never bring a Journey up now, by pick or nudge.
+
+    Args:
+        journey: The Journey.
+        tier: The User's Tier.
+
+    Returns:
+        True for a Journey ended, paused after a "no", above the Tier or
+        with no step left, and for the Understand Journey of a Direct ask
+        when the User isn't on the Act Tier.
+    """
+    return (
+        journey.status == JourneyStatus.ENDED
+        or is_paused_by_no(journey)
+        or is_paused_by_tier(journey, tier)
+        or next_step(journey) is None
+        or (is_direct_ask_journey(journey) and not tier.includes(Tier.ACT))
+    )
+
+
 def counts_toward_active(journey: Journey) -> bool:
     """Say whether a Journey counts toward the active-at-once limit.
 

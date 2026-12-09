@@ -82,7 +82,9 @@ DIRECTOR_OFFERED = (
     "Journey nudge: Zeph's last reply asked whether they want to explore their "
     'Journeys, without naming them yet. A yes alone ("sure!", "ok") is not '
     "a pick: answer Casual, so the next reply names them and asks which. Pick "
-    "one of these only if their message names it or what it is about:"
+    "one of these only if their message names it or what it is about, or "
+    'leaves it to Zeph ("whatever you think", "you pick"): then pick the one '
+    "that fits them best now:"
 )
 DIRECTOR_LISTED = (
     "Journey nudge: Zeph's last reply named these Journeys and asked which one "
@@ -347,13 +349,16 @@ class JourneyNudger:
             current.id,
         )
 
-    def accept_pick(self, nudge: JourneyNudge, journey_id: UUID) -> None:
+    def accept_if_picked(self, nudge: JourneyNudge, journey_id: UUID | None) -> None:
         """Keep the Journey the User picked after a nudge, un-pausing it.
 
         Args:
             nudge: The nudge their latest message answers.
-            journey_id: The Journey the Director picked from it.
+            journey_id: The Journey the Director picked; None for Casual.
+                Nothing is kept unless the nudge named it.
         """
+        if journey_id is None or journey_id not in nudge.journey_ids:
+            return
         now = self._clock.now()
         self._repositories.journey_nudges.save(accept_nudge(nudge, journey_id, now))
         journey = next(

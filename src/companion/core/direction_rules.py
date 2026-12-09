@@ -20,8 +20,7 @@ from companion.core.journey_rules import (
     STEP_NAMES,
     is_direct_ask_journey,
     is_held_by_brush_offs,
-    is_paused_by_no,
-    is_paused_by_tier,
+    is_out_of_reach,
     is_started,
     next_step,
 )
@@ -212,14 +211,8 @@ def may_list(
         the weekly cap reached, for one that is neither the current
         Direction's, nor named by the nudge, nor has an agreed time come.
     """
-    if journey.status == JourneyStatus.ENDED or is_paused_by_no(journey):
-        return False
-    if is_paused_by_tier(journey, tier):
-        return False
-    if is_direct_ask_journey(journey) and not tier.includes(Tier.ACT):
-        return False
     step = next_step(journey)
-    if step is None:
+    if step is None or is_out_of_reach(journey, tier):
         return False
     if (
         journey.stage != JourneyStage.UNDERSTAND
