@@ -626,7 +626,9 @@ understanding_prompt: |-
 # After the Understanding, the Conversation Director picks what the next reply
 # is for: Casual, or one Journey's stage. Code skips it when the person is
 # struggling, the Safeguard was set off, or no Journey could be picked. It sees
-# a short Journey list, never step details, Curiosities or Learning Aims.
+# a short Journey list, never step details, Curiosities or Learning Aims. It
+# also says whether the latest message drifts off the current Journey's stage;
+# code counts drifts (journey_drift_limit).
 conversation_director_model: deepseek/deepseek-v4.1-flash-1017
 conversation_director_thinking: false
 
@@ -643,19 +645,27 @@ conversation_director_prompt: |-
   - Hold the current Direction unless the latest message gives a reason to change. A Journey needs a few turns in a row to get anywhere.
   - Change to a Journey's stage when they raise what it is about themselves, when what they say fits the step it is at, or when they ask for help with it.
   - A Journey gap their words filled since their last message (listed under "Journey gaps their words filled since their last message") is a reason to change to that Journey's stage, so Zeph can pick it up from what they said, unless the moment calls for Casual.
-  - Change to Casual when they want to stop, change the topic firmly, are busy, are sharing something light or happy that needs company more than work, or something new and big just happened.
+  - Change to Casual when they want to stop, are busy, are sharing something light or happy that needs company more than work, or something urgent or new and big just happened.
   - A Journey "invited, not started yet" waits for its invitation, which a Casual reply asks. Pick it only if their latest message says yes to it.
   - A Journey "paused by brush-offs" may be picked only if their own latest message raises it.
+  - A current Direction set by a Follow-up Zeph sent is where their reply starts: hold it, unless their reply says "not now", gives another time, says no, or gives another reason above to change; then pick Casual.
+  - A Journey with "Follow-up due" came due during this Conversation: it is a reason to change to its stage at the next opening, once the current topic winds down, never mid-topic.
   - Pick at most one Journey, only from the list, by its number.
   - When unsure, pick Casual.
 
-  You are given the time, the Understanding of their latest message, any Journey gaps their words filled since their last message (each with their words, what they show and the exchange they were said in), the current Direction and how long it has been held, the earlier Directions in this Conversation, the Journeys you may pick, and the recent messages.
+  Drift:
+  - While the current Direction is a Journey's stage, say whether their latest message drifts off it: they move to another topic that isn't about the Journey (e.g. the football, while Zeph was asking about saying yes at work). Set "drift" true and keep the current Direction; code counts drifts and decides whether Zeph pulls them back, firm but warm, or lets it go.
+  - Never a drift: they are struggling, something urgent came up, they say they want to stop, they say "not now" or give another time, or they say a clear no. Pick Casual for these, with "drift" false.
+  - "drift" is always false when the current Direction is Casual or there is none.
+
+  You are given the time, the Understanding of their latest message, any Journey gaps their words filled since their last message (each with their words, what they show and the exchange they were said in), the current Direction with how long it has been held and its drift count, the earlier Directions in this Conversation, the Journeys you may pick, and the recent messages.
 
   Answer with only this JSON:
   {
     "direction": "casual" | "understand" | "reflect" | "act",
     "journey": <the Journey's number, or null for casual>,
-    "reason": "<one short line on why>"
+    "reason": "<one short line on why>",
+    "drift": true | false
   }
 
 # After a reply is sent, the Gap Match checks whether what the person said
@@ -712,10 +722,11 @@ understand_stage_planner_prompt: |-
   - Work toward the step's goal in this one reply. One clear aim, at most one question.
   - Carry on from your earlier plans for this Journey; don't ask what was already answered.
   - Answer what they just said first, in a line, before the step's work.
+  - If you are told they drifted off this step, pull them back, firm but warm: one line on what they just said, then back to the step's work (e.g. "ha, hold that thought, I want to finish this first: what went through your head right before you said yes?"). Don't follow the new topic.
   - The Read is your view about the possible reason in this moment, only from Share on; leave it "" at Explore.
   - Pick Moves only from the Moves you may make, and Knowledge only from the entries listed, by number. Knowledge explains what a construct or mechanism is; never make one up.
 
-  You are given the time, the Understanding of their latest message, their User Portrait, their Life Threads and life areas, their Journeys, this Journey's step with its goal, Exit criteria and the evidence so far (each quote with the exchange it was said in), at Validate and Recognise the Recognition points met and missing, the possible reason with what is still missing, the Knowledge entries you may use, the Moves you may make, your earlier plans for this Journey, and the recent messages.
+  You are given the time, the Understanding of their latest message, whether they drifted off this step, their User Portrait, their Life Threads and life areas, their Journeys, this Journey's step with its goal, Exit criteria and the evidence so far (each quote with the exchange it was said in), at Validate and Recognise the Recognition points met and missing, the possible reason with what is still missing, the Knowledge entries you may use, the Moves you may make, your earlier plans for this Journey, and the recent messages.
 
   Answer with only this JSON:
   {
@@ -753,10 +764,11 @@ reflect_stage_planner_prompt: |-
   - Work toward the step's goal in this one reply. One clear aim, at most one question.
   - Carry on from your earlier plans for this Journey and what they said at earlier steps; don't ask what was already answered.
   - Answer what they just said first, in a line, before the step's work.
+  - If you are told they drifted off this step, pull them back, firm but warm: one line on what they just said, then back to the step's work (e.g. "ha, hold that thought, I want to finish this first: what went through your head right before you said yes?"). Don't follow the new topic.
   - The Read is your view about the pattern in this moment, or "".
   - Pick Moves only from the Moves you may make, and Knowledge only from the concepts listed, by number: a concept is a way of seeing it, shared as a way of seeing, never preached. Never make one up.
 
-  You are given the time, the Understanding of their latest message, their User Portrait, their Life Threads and life areas, their Journeys, this Journey's step with its goal and Exit criteria, what they said at earlier steps (each quote with the exchange it was said in), the Gap notes on this Journey, the possible reason they recognised, what this step reads (the knowledge it rests on, a lens and what Zeph knows of their life), the concepts you may use, the Moves you may make, your earlier plans for this Journey, and the recent messages.
+  You are given the time, the Understanding of their latest message, whether they drifted off this step, their User Portrait, their Life Threads and life areas, their Journeys, this Journey's step with its goal and Exit criteria, what they said at earlier steps (each quote with the exchange it was said in), the Gap notes on this Journey, the possible reason they recognised, what this step reads (the knowledge it rests on, a lens and what Zeph knows of their life), the concepts you may use, the Moves you may make, your earlier plans for this Journey, and the recent messages.
 
   Answer with only this JSON:
   {
@@ -2593,6 +2605,10 @@ journey_evidence_context_messages: 6
 # be to a gap in a Journey the reply wasn't on for the Gap Match model to be
 # asked whether they filled it. Below it, no call is made.
 gap_match_closeness_percent: 60
+# Drift: how many times in a Conversation Zeph pulls the person back to a
+# Journey when they drift off it. The next drift goes Casual and counts as one
+# brush-off on the step, so two drift-outs pause it.
+journey_drift_limit: 2
 
 # Exit criteria: what counts as each Journey step being reached, written by
 # a person and edited by Admins (ADR-0045). The model judging a step reads

@@ -4,6 +4,7 @@ from datetime import datetime
 from uuid import UUID, uuid4
 
 from companion.core.companion_reactions import Reaction, reaction_message_text
+from companion.core.direction_rules import follow_up_direction
 from companion.core.models import (
     ChannelPhoto,
     ChannelSticker,
@@ -392,22 +393,36 @@ class ConversationService:
         """Save a Journey Follow-up to the new Conversation that answers it.
 
         Its step counts as raised in this Conversation by the Follow-up, so
-        the Journey is judged when it ends.
+        the Journey is judged when it ends. Its text gets a Direction record
+        for its Journey and stage, so the User's reply starts there.
 
         Args:
             conversation_id: The Conversation that answers it.
             follow_up: The Follow-up it answers.
             now: When the User replied.
         """
-        if follow_up.message is not None:
+        message_id = (
             self._save(
                 conversation_id,
                 MessageDirection.OUTGOING,
                 follow_up.message,
                 sent_at=follow_up.decided_at,
             )
+            if follow_up.message is not None
+            else None
+        )
         if follow_up.journey_step_id is None:
             return
+        if message_id is not None:
+            record = follow_up_direction(
+                self._repositories.journeys.list_for_user(follow_up.user_id),
+                follow_up,
+                conversation_id,
+                message_id,
+                now,
+            )
+            if record is not None:
+                self._repositories.directions.add(record)
         self._repositories.journeys.record_ask(
             follow_up.user_id,
             JourneyAsk(
@@ -462,7 +477,7 @@ class ConversationService:
         sent_at: datetime | None = None,
         photos: tuple[ChannelPhoto, ...] = (),
         chat_message_id: int | None = None,
-    ) -> None:
+    ) -> UUID:
         """Save one message to a Conversation.
 
         Args:
@@ -473,10 +488,14 @@ class ConversationService:
             sent_at: When it was sent; now if not given.
             photos: The photos it came with.
             chat_message_id: The chat channel's ID for it, if known.
+
+        Returns:
+            The saved message's ID.
         """
+        message_id = uuid4()
         self._repositories.conversations.add_message(
             ConversationMessage(
-                id=uuid4(),
+                id=message_id,
                 conversation_id=conversation_id,
                 direction=direction,
                 kind=kind,
@@ -486,3 +505,4 @@ class ConversationService:
                 chat_message_id=chat_message_id,
             )
         )
+        return message_id

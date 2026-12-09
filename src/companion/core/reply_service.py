@@ -7,6 +7,7 @@ from companion.core.casual_planner import CasualPlanner
 from companion.core.conversation_director import ConversationDirector
 from companion.core.conversations import ConversationService, ReplyPartlySentError
 from companion.core.curiosities import CuriosityRaiser
+from companion.core.direction_rules import is_pull_back
 from companion.core.gap_match import GapMatcher
 from companion.core.journeys import JourneySteering
 from companion.core.knowledge_retrieval import KnowledgeRetrieval
@@ -49,7 +50,8 @@ class ReplyService:
     Journey gaps the User filled since their last message); then the
     Conversation Director picks what the reply is for and keeps a
     Direction record. An Understand or Reflect Direction is planned by that
-    stage's Stage Planner, its reply composed and sent, and, when its form
+    stage's Stage Planner (told to pull the User back when the Director
+    counted a Drift), its reply composed and sent, and, when its form
     flagged the step, the Step Check judges the step before the next Message
     is handled; every other Direction goes on as follows. The Companion is
     reminded of the User's
@@ -212,6 +214,7 @@ class ReplyService:
                 self._knowledge_retrieval.candidates(
                     snapshot, message.conversation_id, understanding.form.means
                 ),
+                pull_back=is_pull_back(direction),
             )
             if planned_stage is not None:
                 self._reply_on_stage(

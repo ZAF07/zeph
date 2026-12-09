@@ -20,6 +20,7 @@ from uuid import UUID, uuid4
 
 from companion.core.casual_planner import format_knowledge_entry_for_choosing
 from companion.core.conversation_director import journey_names
+from companion.core.direction_rules import describe_pull_back
 from companion.core.formulation_read import is_whole_number
 from companion.core.formulation_rules import (
     count_evidence_by_formulation,
@@ -254,6 +255,7 @@ def describe_for_understand_planner(
     earlier: Sequence[StagePlan],
     recent: RecentMessages,
     points_section: str,
+    pull_back: bool = False,
 ) -> str:
     """Write what the Understand Stage Planner is given.
 
@@ -274,12 +276,14 @@ def describe_for_understand_planner(
         recent: The Recent Messages.
         points_section: The Recognition points met and missing, at Validate
             and Recognise; "" otherwise.
+        pull_back: Whether they drifted off the step and the reply should
+            pull them back.
 
     Returns:
-        The time, the Understanding, the shared base, this Journey's step,
-        goal, Exit criteria and evidence, the Recognition points, the
-        Formulation, the Knowledge, the Moves, the earlier forms and the
-        recent messages.
+        The time, the Understanding, any pull-back note, the shared base,
+        this Journey's step, goal, Exit criteria and evidence, the
+        Recognition points, the Formulation, the Knowledge, the Moves, the
+        earlier forms and the recent messages.
     """
     step = next_step(journey)
     assert step is not None
@@ -295,6 +299,7 @@ def describe_for_understand_planner(
         f"Time where they are: {format_local_time(snapshot.local_now)}\n\n"
         f"The Understanding of their latest message:\n"
         f"{describe_understanding(understanding.form)}\n\n"
+        f"{describe_pull_back(pull_back)}"
         f"Their User Portrait:\n{saved.portrait or 'Not written yet.'}\n\n"
         f"Life Threads in mind:\n"
         f"{describe_reminded_threads(reminded, snapshot.user.time_zone)}\n\n"
@@ -613,6 +618,7 @@ class UnderstandStagePlanner:
         journey_id: UUID,
         reminded: Sequence[RemindedThread],
         knowledge_candidates: Sequence[KnowledgeEntry],
+        pull_back: bool = False,
     ) -> PlannedStage | None:
         """Plan and save the reply on an Understand Journey.
 
@@ -632,6 +638,8 @@ class UnderstandStagePlanner:
             reminded: The Life Threads in mind.
             knowledge_candidates: The published Knowledge that matches the
                 Message, best first.
+            pull_back: Whether they drifted off the step, so the reply
+                pulls them back to it.
 
         Returns:
             The saved form and the Reply Brief; None when the Journey is
@@ -710,6 +718,7 @@ class UnderstandStagePlanner:
                 if step.step in POINT_STEPS
                 else ""
             ),
+            pull_back,
         )
         form = self._ask(snapshot, description, knowledge_entries, moves)
         stage_plan = StagePlan(

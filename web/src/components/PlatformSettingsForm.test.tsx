@@ -144,6 +144,10 @@ const settings: AdminSettings = {
     60,
     "How close in meaning the User’s latest texts must be to a Journey gap for the Gap Match model to be asked.",
   ),
+  journey_drift_limit: seeded(
+    2,
+    "How many times in a Conversation Zeph pulls a User back to a Journey when they drift off it.",
+  ),
   understand_stage_moves: seeded(
     ["Get curious", "Mirror", "Reframe"],
     "The Moves the Understand Stage Planner may make, one Move name per line.",
@@ -561,6 +565,27 @@ describe("PlatformSettingsForm", () => {
 
     expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
       gap_match_closeness_percent: 70,
+    });
+  });
+
+  it("shows and saves the drift pull-backs, with its hint", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<PlatformSettingsForm />);
+    await expandAllGroups(user);
+    const limit = await screen.findByLabelText("Drift pull-backs");
+    expect(limit).toHaveValue(2);
+    expect(
+      screen.getByText(
+        "How many times in a Conversation Zeph pulls a User back to a Journey when they drift off it.",
+      ),
+    ).toBeInTheDocument();
+
+    await user.clear(limit);
+    await user.type(limit, "3");
+    await user.click(screen.getByRole("button", { name: "Save settings" }));
+
+    expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
+      journey_drift_limit: 3,
     });
   });
 

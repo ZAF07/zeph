@@ -330,7 +330,7 @@ _Avoid_: Router, orchestrator, mode switch
 
 **Direction**:
 What a reply is for: **Casual** (getting to know the User, filling their Life Map, keeping them company) or one Journey stage for one Journey (**Understand**, **Reflect** or **Act**).
-Each reply's Direction is kept as a **Direction record**: the Direction, its Journey, the reason, how many replies in a row it was held, the drift count and whether the Director was asked. *(Built 8 Dec 2026, issue 03.)*
+Each reply's Direction is kept as a **Direction record**: the Direction, its Journey, the reason, how many replies in a row it was held, the drift count and whether the Director was asked. *(Built 8 Dec 2026, issue 03.)* *(Built 9 Dec 2026, issue 10: it also says whether the Message drifted. A Journey Follow-up sent on its own gets one too, for its Journey and stage, when the User's reply opens a Conversation with it, so their reply starts there; the Director holds it unless they say "not now", give a time or say no. A Follow-up that comes due mid-Conversation is shown in the Director's Journey list as a reason to switch at the next opening.)*
 _Avoid_: Mode, track, intent
 
 **Planner**:
@@ -368,6 +368,7 @@ _Avoid_: Observation (made at Conversation end), match
 
 **Drift**:
 The User moving to another topic while the Direction is a Journey stage; the Stage Planner pulls them back firmly a few times (Admin-set), then the Director goes Casual. Struggling, something urgent, or wanting to stop is never a Drift.
+*(Built 9 Dec 2026, conversation-director issue 10: the Director says whether the latest message is a Drift, and code counts it per Journey per Conversation on the Direction record. Up to the Admin-set limit (`journey_drift_limit`, 2) code holds the Journey and its Stage Planner is told to pull them back: a line on what they said, then back to the step. The next Drift goes Casual: the step stays as it is, with what is known and missing kept, and the drift-out counts as one brush-off, so two pause the Journey. Conversation-end Journey judging doesn't count the same brush-off again. Struggling skips the Director, so it is never counted.)*
 _Avoid_: Brush-off (dodging a question), tangent
 
 **Journey nudge**:

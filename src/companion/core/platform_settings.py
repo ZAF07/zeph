@@ -259,6 +259,7 @@ GAP_MATCH_MODEL = Setting("gap_match_model", read_text)
 GAP_MATCH_THINKING = Setting("gap_match_thinking", read_on_off)
 GAP_MATCH_PROMPT = Setting("gap_match_prompt", read_text)
 GAP_MATCH_CLOSENESS_PERCENT = Setting("gap_match_closeness_percent", read_whole_number)
+JOURNEY_DRIFT_LIMIT = Setting("journey_drift_limit", read_whole_number)
 CASUAL_PLANNER_MODEL = Setting("casual_planner_model", read_text)
 CASUAL_PLANNER_THINKING = Setting("casual_planner_thinking", read_on_off)
 CASUAL_PLANNER_PROMPT = Setting("casual_planner_prompt", read_text)
@@ -1440,6 +1441,18 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
             "be to a gap in one of their Journeys (missing evidence, an "
             "exploration question or a step’s goal) for the Gap Match model to "
             "be asked whether they filled it. Higher means fewer calls."
+        ),
+    ),
+    EditableSetting(
+        JOURNEY_DRIFT_LIMIT.key,
+        "Drift pull-backs",
+        SettingKind.WHOLE_NUMBER,
+        minimum=0,
+        maximum=10,
+        hint=(
+            "How many times in a Conversation Zeph pulls a User back to a "
+            "Journey when they drift off it. On the next drift Zeph lets it go "
+            "and chats casually, and it counts as one brush-off on the step."
         ),
     ),
     EditableSetting(

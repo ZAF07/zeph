@@ -575,7 +575,10 @@ def understanding_answer(
 
 
 def director_answer(
-    direction: str = "casual", journey: int | None = None, reason: str = "Chatting."
+    direction: str = "casual",
+    journey: int | None = None,
+    reason: str = "Chatting.",
+    drift: bool = False,
 ) -> str:
     """Write a Conversation Director answer.
 
@@ -583,11 +586,14 @@ def director_answer(
         direction: "casual", "understand", "reflect" or "act".
         journey: The picked Journey's number; None for Casual.
         reason: The one-line reason.
+        drift: Whether the latest message drifted from the current stage.
 
     Returns:
         The answer as JSON.
     """
-    return json.dumps({"direction": direction, "journey": journey, "reason": reason})
+    return json.dumps(
+        {"direction": direction, "journey": journey, "reason": reason, "drift": drift}
+    )
 
 
 def gap_match_answer(*filled: tuple[int, str, str]) -> str:

@@ -374,6 +374,7 @@ directions = Table(
     Column("drift_count", Integer, nullable=False, server_default="0"),
     Column("asked_director", Boolean, nullable=False),
     Column("made_at", DateTime(timezone=True), nullable=False),
+    Column("drifted", Boolean, nullable=False, server_default="false"),
 )
 
 stage_plans = Table(

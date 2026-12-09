@@ -2679,6 +2679,7 @@ class PostgresDirectionRepository:
                     drift_count=record.drift_count,
                     asked_director=record.asked_director,
                     made_at=record.made_at,
+                    drifted=record.drifted,
                 )
             )
 
@@ -2710,6 +2711,7 @@ class PostgresDirectionRepository:
                 drift_count=row.drift_count,
                 asked_director=row.asked_director,
                 made_at=row.made_at,
+                drifted=row.drifted,
             )
             for row in rows
         ]

@@ -3304,25 +3304,31 @@ class DirectionRecord:
     """The Direction the Conversation Director set for one reply.
 
     Saved for every answered Message, whether the Director's call ran or
-    code chose without it. The next Director call sees the Conversation's
-    earlier ones.
+    code chose without it, and for a Journey Follow-up sent on its own once
+    the User's reply opens a Conversation with it. The next Director call
+    sees the Conversation's earlier ones.
 
     Attributes:
         id: Our ID for the record.
         user_id: The User who sent the Message.
         conversation_id: The Conversation the Message is in.
-        message_id: The Message's newest text, which it is removed with.
+        message_id: The Message's newest text, or the Follow-up's text, which
+            it is removed with.
         direction: What the reply is for.
         journey_id: The Journey a stage Direction works on; None for Casual
             or once the Journey is deleted.
         reason: One line on why, from the Director or from code.
         turns_held: How many replies in a row this Direction has been held,
-            this one included.
-        drift_count: How many times in a row the User drifted from a stage
-            Direction; 0 until Drift is built.
+            this one included; 0 for one a sent Follow-up set, before any
+            reply.
+        drift_count: How many times the User drifted from this record's
+            Journey in this Conversation; on a drift-out, the count that went
+            over the limit; 0 for other Casual records.
         asked_director: Whether the Director's call ran; False when code
             chose without it.
         made_at: When it was made.
+        drifted: Whether the Director said the Message drifted from the
+            current Journey's stage and code counted it.
     """
 
     id: UUID
@@ -3336,6 +3342,7 @@ class DirectionRecord:
     drift_count: int
     asked_director: bool
     made_at: datetime
+    drifted: bool = False
 
 
 @dataclass(frozen=True)

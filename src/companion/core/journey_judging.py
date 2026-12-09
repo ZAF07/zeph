@@ -10,7 +10,7 @@ the Journey and Change Plan rules. With no Journey raised it makes no call.
 
 import json
 import logging
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass, replace
 from datetime import date, datetime, timedelta
 from enum import StrEnum
@@ -25,6 +25,7 @@ from companion.core.change_plan_rules import (
     with_review,
     with_try,
 )
+from companion.core.direction_rules import drifted_out_journey_ids
 from companion.core.formulation_read import is_whole_number
 from companion.core.formulation_rules import mark_shared
 from companion.core.gap_notes import describe_gap_notes_for
@@ -797,6 +798,31 @@ def left_to_the_step_check(item: JourneyItem, judgement: Judgement | None) -> bo
     )
 
 
+def counted_at_drift_out(
+    item: JourneyItem, judgement: Judgement | None, drifted_out_ids: Collection[UUID]
+) -> bool:
+    """Say whether a judged brush-off on a step was already counted.
+
+    A drift-out counts as one brush-off when it happens, so the same
+    Conversation's brush-off is not counted again at its end.
+
+    Args:
+        item: The item judged.
+        judgement: How it was judged; None when it wasn't.
+        drifted_out_ids: The Journeys the Conversation drifted out of.
+
+    Returns:
+        True for a step, not an invitation, judged brushed off on a Journey
+        drifted out of.
+    """
+    return (
+        item.invitation is None
+        and judgement is not None
+        and judgement.answer == JourneyAnswer.BRUSHED_OFF
+        and item.journey.id in drifted_out_ids
+    )
+
+
 def shared_by_step(
     item: JourneyItem, journey: Journey | None, now: datetime
 ) -> Formulation | None:
@@ -947,6 +973,9 @@ class JourneyJudge:
                 for number, judgement in judgements.items()
             },
             now,
+            drifted_out_journey_ids(
+                repositories.directions.list_for_conversation(conversation_id)
+            ),
         )
 
     def _with_act_details(self, item: JourneyItem) -> JourneyItem:
@@ -975,18 +1004,21 @@ class JourneyJudge:
         items: Mapping[int, JourneyItem],
         judgements: Mapping[int, Judgement],
         now: datetime,
+        drifted_out_ids: Collection[UUID] = frozenset(),
     ) -> None:
         """Apply each judgement, a Journey's items in order, and save the result.
 
         Everything is saved in one transaction, so a Journey ended by "What
         I see now" is never saved without its Reflection, nor an Act step
-        moved on without its Change Plan.
+        moved on without its Change Plan. A brush-off a drift-out already
+        counted is left as it is.
 
         Args:
             snapshot: The User.
             items: The items judged, by number.
             judgements: How each was judged, by number.
             now: The current time.
+            drifted_out_ids: The Journeys the Conversation drifted out of.
         """
         limits = limits_from(snapshot.settings)
         ask_again_from = snapshot.today + timedelta(days=1)
@@ -1002,7 +1034,9 @@ class JourneyJudge:
             if journey is None:
                 continue
             judgement = judgements.get(number)
-            if item.journey.stage == JourneyStage.ACT and item.invitation is None:
+            if counted_at_drift_out(item, judgement, drifted_out_ids):
+                applied = AppliedJudgement(journey=journey)
+            elif item.journey.stage == JourneyStage.ACT and item.invitation is None:
                 applied = apply_to_act_step(
                     replace(
                         item,

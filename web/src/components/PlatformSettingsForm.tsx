@@ -379,6 +379,11 @@ const fieldSections: {
         label: "Gap Match closeness bar",
         unit: "%",
       },
+      {
+        key: "journey_drift_limit",
+        label: "Drift pull-backs",
+        unit: "times",
+      },
     ],
   },
   {
