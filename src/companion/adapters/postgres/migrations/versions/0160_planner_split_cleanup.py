@@ -5,8 +5,9 @@ purpose Journey: a held one in a saved Casual Plan is cleared (a Stage
 Planner holds its step's aim on the Journey, and its words, written toward a
 step or a Formulation, must never be carried into a Casual Plan), and every
 saved form drops its Journey Step, Formulation and direct ask fields. The
-only Journey Curiosities left are the Reflect and Act invitations: Share and Explore ones, and any other Curiosity with purpose
-Journey, are deleted. The "start Reflect" and "start Act" invitation lines
+only Journey Curiosities left are the Reflect and Act invitations: Share
+and Explore ones, and any other Curiosity with purpose Journey, are
+deleted. The "start Reflect" and "start Act" invitation lines
 are no longer read, so their settings are deleted. The Casual Planner's and
 Curiosity keeping's prompts are reloaded where no Admin edited them. Four
 Understanding Eval cases tested what the Casual Planner no longer does
