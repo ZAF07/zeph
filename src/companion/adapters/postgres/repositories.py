@@ -32,6 +32,7 @@ from sqlalchemy.dialects.postgresql import (
 )
 from sqlalchemy.exc import IntegrityError
 
+from companion.adapters.postgres.direct_asks import PostgresDirectAskRepository
 from companion.adapters.postgres.gap_notes import PostgresGapNoteRepository
 from companion.adapters.postgres.journeys import (
     PostgresChangePlanRepository,
@@ -2680,6 +2681,7 @@ class PostgresDirectionRepository:
                     asked_director=record.asked_director,
                     made_at=record.made_at,
                     drifted=record.drifted,
+                    direct_ask=record.direct_ask,
                 )
             )
 
@@ -2712,6 +2714,7 @@ class PostgresDirectionRepository:
                 asked_director=row.asked_director,
                 made_at=row.made_at,
                 drifted=row.drifted,
+                direct_ask=row.direct_ask,
             )
             for row in rows
         ]
@@ -7753,6 +7756,7 @@ def _build_repositories(
         understandings=PostgresUnderstandingRepository(database),
         casual_plans=PostgresCasualPlanRepository(database),
         directions=PostgresDirectionRepository(database),
+        direct_asks=PostgresDirectAskRepository(database),
         gap_notes=PostgresGapNoteRepository(database),
         recognition_points=PostgresRecognitionPointRepository(database),
         stage_plans=PostgresStagePlanRepository(database),

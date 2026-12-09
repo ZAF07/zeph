@@ -30,6 +30,7 @@ from companion.core.models import (
     CuriosityKeepingShape,
     DailyUsage,
     DaySummary,
+    DirectAskRecord,
     DirectionRecord,
     EveryoneTier,
     Feature,
@@ -1105,6 +1106,29 @@ class DirectionRepository(Protocol):
 
     def list_for_conversation(self, conversation_id: UUID) -> list[DirectionRecord]:
         """List a Conversation's Direction records, oldest first.
+
+        Args:
+            conversation_id: The Conversation's ID.
+
+        Returns:
+            The records.
+        """
+        ...
+
+
+class DirectAskRepository(Protocol):
+    """Stores the Act Stage Planner's form for each Direct ask reply."""
+
+    def add(self, record: DirectAskRecord) -> None:
+        """Save a Direct ask record.
+
+        Args:
+            record: The record to save.
+        """
+        ...
+
+    def list_for_conversation(self, conversation_id: UUID) -> list[DirectAskRecord]:
+        """List a Conversation's Direct ask records, oldest first.
 
         Args:
             conversation_id: The Conversation's ID.
@@ -3629,6 +3653,7 @@ class Repositories:
     understandings: UnderstandingRepository
     casual_plans: CasualPlanRepository
     directions: DirectionRepository
+    direct_asks: DirectAskRepository
     gap_notes: GapNoteRepository
     recognition_points: RecognitionPointRepository
     stage_plans: StagePlanRepository

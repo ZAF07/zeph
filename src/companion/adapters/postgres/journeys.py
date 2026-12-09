@@ -773,6 +773,7 @@ def change_plan_from_row(row: Any) -> ChangePlan:
         user_id=row.user_id,
         journey_id=row.journey_id,
         goal=row.goal,
+        goal_context=context_from_json(row.goal_context),
         created_at=row.created_at,
         updated_at=row.updated_at,
         practice_version_id=row.practice_version_id,
@@ -786,6 +787,7 @@ def change_plan_from_row(row: Any) -> ChangePlan:
             ChangePlanTry(
                 at=datetime.fromisoformat(item["at"]),
                 how_it_went=item["how_it_went"],
+                context=context_from_json(item.get("context")),
             )
             for item in row.tries
         ),
@@ -807,6 +809,7 @@ def change_plan_values(change_plan: ChangePlan) -> dict[str, Any]:
         "user_id": change_plan.user_id,
         "journey_id": change_plan.journey_id,
         "goal": change_plan.goal,
+        "goal_context": context_to_json(change_plan.goal_context),
         "practice_version_id": change_plan.practice_version_id,
         "practice_name": change_plan.practice_name,
         "plan_when": change_plan.plan_when,
@@ -815,7 +818,11 @@ def change_plan_values(change_plan: ChangePlan) -> dict[str, Any]:
         "follow_up_times": list(change_plan.follow_up_times),
         "review_at": change_plan.review_at,
         "tries": [
-            {"at": item.at.isoformat(), "how_it_went": item.how_it_went}
+            {
+                "at": item.at.isoformat(),
+                "how_it_went": item.how_it_went,
+                "context": context_to_json(item.context),
+            }
             for item in change_plan.tries
         ],
         "review_result": change_plan.review_result,

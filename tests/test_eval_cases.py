@@ -192,6 +192,18 @@ VALID_CONTENT: dict[EvalName, dict[str, Any]] = {
         "aim_has_one_of": [],
         "aim_lacks": [],
     },
+    EvalName.ACT_STAGE_PLANNER: {
+        "hypothesis": "They may say yes because a no feels unsafe.",
+        "plain_name": "saying yes to everyone",
+        "step": "choose_a_change",
+        "messages": [
+            {"who": "zeph", "text": "What would you like to be different?"},
+            {"who": "person", "text": "saying no to friday work"},
+        ],
+        "expect_check": True,
+        "aim_has_one_of": [],
+        "aim_lacks": [],
+    },
 }
 
 
@@ -220,6 +232,7 @@ EDITS: dict[EvalName, dict[str, Any]] = {
     EvalName.UNDERSTAND_STAGE_PLANNER: {"expect_check": False},
     EvalName.STEP_CHECK: {"expect": "not_reached"},
     EvalName.REFLECT_STAGE_PLANNER: {"expect_check": False},
+    EvalName.ACT_STAGE_PLANNER: {"expect_check": False},
 }
 
 

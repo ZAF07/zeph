@@ -784,6 +784,7 @@ export type ModelStep =
   | "casual_planner"
   | "understand_stage_planner"
   | "reflect_stage_planner"
+  | "act_stage_planner"
   | "step_check"
   | "reply"
   | "photo"
@@ -1018,7 +1019,8 @@ export type EvalName =
   | "conversation_director"
   | "understand_stage_planner"
   | "step_check"
-  | "reflect_stage_planner";
+  | "reflect_stage_planner"
+  | "act_stage_planner";
 
 /** An Eval and the cases a new run of it would run. */
 export type EvalSummary = { eval: EvalName; case_keys: string[] };

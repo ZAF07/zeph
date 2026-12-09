@@ -74,7 +74,6 @@ def test_the_migration_reloads_both_prompts_where_unedited(
             stored_setting(engine, key_after_rename(key))
             == seeded_settings[key_after_rename(key)]
         )
-    assert "### act_ask" in seeded_settings["casual_planner_prompt"]
     assert "asked help with" in seeded_settings["journey_follow_up_prompt"]
 
 

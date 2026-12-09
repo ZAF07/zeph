@@ -31,6 +31,7 @@ from companion.core.journey_rules import (
     skip_links_when_alone,
     skip_step,
     start_step,
+    step_terms_of,
     steps_to_offer,
     weekly_cap_reached,
     zeph_asks_this_week,
@@ -316,10 +317,18 @@ def offer(
     cap_reached: bool = False,
     check_ins_paused: bool = False,
 ) -> list[OfferedStep]:
-    """The steps a reply may take, as the rules give them."""
-    return steps_to_offer(
-        journeys, tier, NOW, struggling, cap_reached, check_ins_paused
-    )
+    """The Act steps a Stage Planner reply may take, as the rules give them."""
+    if struggling:
+        return []
+    return [
+        terms
+        for journey in journeys
+        if (terms := step_terms_of(journey, tier, NOW, cap_reached, check_ins_paused))
+    ]
+
+
+def test_the_casual_planner_is_offered_no_act_step() -> None:
+    assert steps_to_offer([started_act()], Tier.ACT, NOW, False, False, False) == []
 
 
 def test_a_started_journeys_next_step_is_offered() -> None:
@@ -417,7 +426,7 @@ def test_every_act_step_is_offered_in_turn() -> None:
 def test_a_reflect_step_is_never_offered_to_the_casual_planner() -> None:
     due = accept_invitation(reflect_journey(), NOW, NOW - timedelta(minutes=5))
 
-    assert offer([started(), due]) == []
+    assert steps_to_offer([started(), due], Tier.ACT, NOW, False, False, False) == []
 
 
 def test_reaching_what_i_see_now_ends_the_journey_and_skips_the_steps_left() -> None:

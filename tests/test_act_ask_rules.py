@@ -4,23 +4,32 @@ from uuid import uuid4
 
 from companion.core.act_ask import (
     AtOnceCall,
+    NextDirection,
     describe_act_ask,
     find_quoted_message,
-    has_practices_journey,
     made_at_once_in,
+    next_direction_of,
+    open_practices_journey,
     open_theories,
     plan_formulation_at_once,
     read_act_ask,
+    theory_told,
 )
 from companion.core.formulation_rules import EvidenceCounts
-from companion.core.journey_rules import new_journey, practices_now_journey
+from companion.core.journey_rules import (
+    new_journey,
+    next_step,
+    practices_now_journey,
+)
 from companion.core.models import (
     ActAskCase,
     ActAskUnderstand,
     ConversationMessage,
+    Direction,
     Formulation,
     FormulationStatus,
     JourneyStage,
+    JourneyStepName,
     KnowledgeEntry,
     KnowledgeType,
     MessageDirection,
@@ -259,8 +268,31 @@ def test_only_one_formulation_is_made_at_once_per_conversation() -> None:
 def test_practices_now_is_not_started_twice() -> None:
     open_one = practices_now_journey(USER_ID, None, NOW)
 
-    assert has_practices_journey([open_one], None)
-    assert not has_practices_journey([open_one], uuid4())
-    assert not has_practices_journey(
-        [new_journey(USER_ID, None, JourneyStage.REFLECT, NOW)], None
+    assert open_practices_journey([open_one], None) == open_one
+    assert open_practices_journey([open_one], uuid4()) is None
+    assert (
+        open_practices_journey(
+            [new_journey(USER_ID, None, JourneyStage.REFLECT, NOW)], None
+        )
+        is None
     )
+
+
+def test_each_choice_leads_to_its_next_direction() -> None:
+    understand_id, act_id = uuid4(), uuid4()
+
+    assert next_direction_of(understand_id, act_id) == NextDirection(
+        Direction.UNDERSTAND, understand_id
+    )
+    assert next_direction_of(None, act_id) == NextDirection(Direction.ACT, act_id)
+    assert next_direction_of(None, None) == NextDirection(Direction.CASUAL)
+
+
+def test_a_theory_told_moves_its_journey_on_to_validate() -> None:
+    journey = new_journey(USER_ID, uuid4(), JourneyStage.UNDERSTAND, NOW)
+
+    told = theory_told(journey, NOW)
+
+    step = next_step(told)
+    assert step is not None
+    assert step.step == JourneyStepName.VALIDATE

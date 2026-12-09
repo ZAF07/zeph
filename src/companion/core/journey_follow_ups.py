@@ -10,7 +10,7 @@ is sent, so it is never sent twice.
 import logging
 from datetime import datetime
 
-from companion.core.act_steps import describe_plan
+from companion.core.act_steps import describe_goal, describe_plan
 from companion.core.journey_evidence import WITH_CONTEXT, describe_evidence
 from companion.core.journey_follow_up_rules import (
     HoldForPause,
@@ -36,6 +36,7 @@ from companion.core.models import (
     Formulation,
     Journey,
     JourneyStep,
+    JourneyStepName,
     JourneyStepStatus,
     ModelStep,
     PlatformSettings,
@@ -63,6 +64,10 @@ from companion.core.user_snapshot import UserSnapshotLoader
 
 logger = logging.getLogger(__name__)
 
+CHANGE_PLAN_STEPS = frozenset(
+    {JourneyStepName.CHOOSE_A_CHANGE, JourneyStepName.TRY_AND_FOLLOW_UP}
+)
+
 
 class InvalidFollowUpAnswerError(Exception):
     """The Journey Follow-up call gave no message."""
@@ -89,7 +94,9 @@ def describe_follow_up(
         back to it, the possible reason, the step and its goal, what they
         said at earlier steps, in their own words with its context, then for
         an Act step the goal, the practice they chose, the plan and their
-        tries.
+        tries. The goal and the tries are shown once, from the Change Plan
+        with their context, so Choose a change's and Try and follow up's
+        outcomes are left out of the earlier steps.
     """
     user = snapshot.user
     agreed = (
@@ -108,6 +115,7 @@ def describe_follow_up(
         f"The step: {journey.stage.value.capitalize()}, {STEP_NAMES[step.step]}. "
         f"Its goal: {step.goal}"
     )
+    kept_in_change_plan = CHANGE_PLAN_STEPS if change_plan is not None else ()
     earlier = [
         describe_evidence(
             STEP_NAMES[earlier_step.step],
@@ -115,7 +123,9 @@ def describe_follow_up(
             earlier_step.outcome_context,
         )
         for earlier_step in journey.steps
-        if earlier_step.status == JourneyStepStatus.REACHED and earlier_step.outcome
+        if earlier_step.status == JourneyStepStatus.REACHED
+        and earlier_step.outcome
+        and earlier_step.step not in kept_in_change_plan
     ]
     if earlier:
         lines.append(
@@ -123,7 +133,7 @@ def describe_follow_up(
             + "\n".join(earlier)
         )
     if change_plan is not None:
-        lines.append(f'Their goal, in their words: "{change_plan.goal}"')
+        lines.append(describe_goal(change_plan))
         if change_plan.practice_name:
             lines.append(f"The practice they chose: {change_plan.practice_name}")
         plan = describe_plan(change_plan, user.time_zone)

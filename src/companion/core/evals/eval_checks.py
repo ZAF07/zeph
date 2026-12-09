@@ -1,7 +1,9 @@
 from collections.abc import Callable
 from typing import Any
 
+from companion.core.evals.act_planner_eval import check_act_planner_case
 from companion.core.evals.cases import (
+    read_act_planner_case,
     read_conversation_director_case,
     read_day_summary_case,
     read_formulation_case,
@@ -144,6 +146,7 @@ CHECKERS: dict[EvalName, CaseChecker] = {
     EvalName.REFLECT_STAGE_PLANNER: checker(
         read_reflect_planner_case, check_reflect_planner_case
     ),
+    EvalName.ACT_STAGE_PLANNER: checker(read_act_planner_case, check_act_planner_case),
 }
 
 READERS: dict[EvalName, Callable[[str, dict[str, Any]], object]] = {
@@ -162,6 +165,7 @@ READERS: dict[EvalName, Callable[[str, dict[str, Any]], object]] = {
     EvalName.UNDERSTAND_STAGE_PLANNER: read_understand_planner_case,
     EvalName.STEP_CHECK: read_step_check_case,
     EvalName.REFLECT_STAGE_PLANNER: read_reflect_planner_case,
+    EvalName.ACT_STAGE_PLANNER: read_act_planner_case,
 }
 
 

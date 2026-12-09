@@ -4,6 +4,7 @@ from uuid import uuid4
 
 from companion.core.journey_rules import (
     follow_up_step_of,
+    is_direct_ask_journey,
     is_paused_by_tier,
     may_start_another,
     next_step,
@@ -58,12 +59,11 @@ def test_an_understand_journey_is_in_every_tier() -> None:
     assert not is_paused_by_tier(journey, Tier.UNDERSTAND)
 
 
-def test_an_understand_step_is_offered_to_a_reply() -> None:
+def test_a_direct_ask_journey_is_not_offered_to_the_casual_planner() -> None:
     journey = understand_journey(USER_ID, uuid4(), ABOUT, NOW)
 
-    [offered] = steps_to_offer([journey], Tier.ACT, NOW, False, False, False)
-
-    assert offered.step.step == JourneyStepName.EXPLORE
+    assert steps_to_offer([journey], Tier.ACT, NOW, False, False, False) == []
+    assert is_direct_ask_journey(journey)
 
 
 def test_an_understand_step_with_a_time_come_is_due_its_follow_up() -> None:

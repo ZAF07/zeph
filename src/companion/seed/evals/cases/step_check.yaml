@@ -201,3 +201,70 @@
     - who: zeph
       text: How would you put it, in your own words?
   expect: not_reached
+
+- id: choose-a-change-said-in-their-own-words
+  hypothesis: *pleasing
+  step: choose_a_change
+  messages:
+    - who: zeph
+      text: What would you like to be different, if you could pick one thing?
+    - who: person
+      text: >-
+        I want to say no to extra work on fridays without feeling awful about
+        it all weekend
+    - who: zeph
+      text: That's clear and it's yours. Let's find a way in.
+  expect: reached
+
+- id: choose-a-change-too-vague
+  hypothesis: *pleasing
+  step: choose_a_change
+  messages:
+    - who: zeph
+      text: What would you like to be different?
+    - who: person
+      text: idk, just be better I guess
+    - who: zeph
+      text: Fair. Where would better show up first, do you think?
+  expect: not_reached
+
+- id: a-try-told-even-if-it-went-badly
+  hypothesis: *pleasing
+  step: try_and_follow_up
+  messages:
+    - who: zeph
+      text: How did the pause go this week?
+    - who: person
+      text: >-
+        didn't manage it on monday, I said yes before I even thought, but on
+        wednesday I paused and said I'd check
+    - who: zeph
+      text: Wednesday counts for a lot. What helped then?
+  expect: reached
+
+- id: act-review-part-of-life
+  hypothesis: *pleasing
+  step: review
+  messages:
+    - who: zeph
+      text: Two weeks in. How's the pause going, overall?
+    - who: person
+      text: >-
+        honestly I just do it now without thinking, and it really helps
+    - who: zeph
+      text: That sounds like it's become yours.
+  expect: part_of_life
+
+- id: act-review-needs-adjusting
+  hypothesis: *pleasing
+  step: review
+  messages:
+    - who: zeph
+      text: How's the plan working out?
+    - who: person
+      text: >-
+        it helps when I do it but mornings are too rushed, evenings would fit
+        better
+    - who: zeph
+      text: Let's look at moving it.
+  expect: needs_adjusting

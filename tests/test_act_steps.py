@@ -15,6 +15,8 @@ from tests.fakes import (
     FakeEmbedder,
     FakeScheduler,
     ScriptedChatModel,
+    director_answer,
+    stage_plan_answer,
     understanding_answer,
 )
 from tests.knowledge_base_helpers import add_knowledge, knowledge_version
@@ -23,10 +25,12 @@ from tests.telegram_helpers import (
     auth_headers,
     connect_telegram,
     owner_headers,
+    send_to_webhook,
+    telegram_text_update,
 )
 from tests.test_act_tier_direct_ask import ASK as DIRECT_ASK
 from tests.test_act_tier_direct_ask import QUOTE as DIRECT_ASK_QUOTE
-from tests.test_act_tier_direct_ask import act_ask
+from tests.test_act_tier_direct_ask import act_ask, on_direct_ask
 from tests.test_conversation import set_platform_setting
 from tests.test_curiosities import casual_planner_sees
 from tests.test_curiosity_pace_in_replies import send
@@ -38,7 +42,6 @@ from tests.test_journeys import (
     invitations,
     number_of,
     rows,
-    take_casual_step,
 )
 from tests.test_reflect_steps import (
     EDIT_PUBLISHED,
@@ -145,6 +148,32 @@ def act_steps(world: World) -> dict[str, dict[str, Any]]:
     }
 
 
+def take_act_step(
+    world: World,
+    message: str = "hello again",
+    plan: str | None = None,
+    check: str | None = None,
+    journey: int = 1,
+) -> str:
+    """Send a message the Director puts on the Act Journey, a minute later.
+
+    Returns:
+        What the Act Stage Planner was shown; "" when it wasn't called.
+    """
+    world.clock.advance(timedelta(minutes=1))
+    planner_calls = world.chat_model.act_stage_planner_calls
+    calls_before = len(planner_calls)
+    world.chat_model.script_director(director_answer("act", journey, "On it."))
+    world.chat_model.script_act_stage_planner(plan or stage_plan_answer("Ask on."))
+    if check is not None:
+        world.chat_model.script_step_check(check)
+    world.chat_model.script("mm, tell me more")
+    send_to_webhook(world.client, telegram_text_update(message))
+    if len(planner_calls) == calls_before:
+        return ""
+    return planner_calls[-1].history[0].text
+
+
 def the_change_plan(world: World) -> dict[str, Any]:
     """The one stored Change Plan."""
     [change_plan] = rows(world, "SELECT * FROM change_plans")
@@ -180,7 +209,7 @@ def test_a_reflection_for_a_reflect_user_leads_to_no_act_invitation(
     assert [row for row in invitations(world) if row["state"] == "waiting"] == []
 
 
-def test_the_act_invitation_shows_the_start_act_lines_and_yes_starts_choose_a_change(
+def test_the_act_invitation_shows_no_start_act_lines_and_yes_starts_choose_a_change(
     world: World,
 ) -> None:
     reflected(world)
@@ -189,7 +218,8 @@ def test_the_act_invitation_shows_the_start_act_lines_and_yes_starts_choose_a_ch
     shown = ask_act_invitation(world)
     end_now(world, {"item": 1, "answer": "now", "time": None, "outcome": None})
 
-    assert world.seeded_settings["invitation_lines_start_act"][0] in shown
+    assert "Invite them to turn what they now see" in shown
+    assert world.seeded_settings["invitation_lines_start_act"][0] not in shown
     assert world.seeded_settings["invitation_lines_start_reflect"][0] not in shown
     judged_text = world.chat_model.journey_judging_calls[-1].history[0].text
     assert "[1] Stage invitation: start Act" in judged_text
@@ -333,9 +363,9 @@ def at_act_step(
 def test_choose_a_change_reads_no_knowledge(world: World) -> None:
     acting(world)
 
-    shown = take_casual_step(world)
+    shown = take_act_step(world)
 
-    assert "[1] Act, step Choose a change" in shown
+    assert "Act, step Choose a change." in shown
     assert "in their own words, what they want to be different" in shown
     assert "The knowledge it rests on" not in shown
     assert not any(heading in shown for heading in ACT_HEADINGS)
@@ -351,15 +381,15 @@ def test_pick_a_practice_is_shown_linked_practices_with_steps_dose_and_not_when(
     )
     at_act_step(world, "pick_a_practice")
 
-    shown = take_casual_step(world)
+    shown = take_act_step(world)
 
-    assert "[1] Act, step Pick a practice" in shown
+    assert "Act, step Pick a practice." in shown
     assert f"{PRACTICE} (practice" in shown
     assert f"{PRACTICE}: {PRACTICE_STEP}" in shown
     assert "Dose: a few seconds, every request; try it for two weeks" in shown
     assert f"{PRACTICE}: {PRACTICE_NOT_WHEN}" in shown
     assert "never offer a practice whose situation fits theirs" in shown
-    assert f'Their goal, in their words: "{GOAL_SAID}"' in shown
+    assert f'- Goal: "{GOAL_SAID}" (no context' in shown
     assert OTHER_PRACTICE not in shown
     assert "Obstacles:" not in shown
     assert "Signs it's working:" not in shown
@@ -372,7 +402,7 @@ def test_pick_a_practice_reads_the_reflection_and_the_origins_outcome(
     publish_practice(world, targets=item_id)
     at_act_step(world, "pick_a_practice")
 
-    shown = take_casual_step(world)
+    shown = take_act_step(world)
 
     assert f'- What they now see: "{SEE_NOW}"' in shown
     assert f'- Where they said it may have started: "{ORIGINS_SAID}"' in shown
@@ -386,7 +416,7 @@ def test_with_no_linked_practice_one_found_by_meaning_is_shown(world: World) -> 
     )
     at_act_step(world, "pick_a_practice")
 
-    shown = take_casual_step(world)
+    shown = take_act_step(world)
 
     assert f"{PRACTICE} (practice" in shown
 
@@ -400,22 +430,16 @@ def test_practices_now_with_no_formulation_finds_practices_from_the_goal(
         definition=DIRECT_ASK_QUOTE,
         explanation=DIRECT_ASK_QUOTE,
     )
-    send(world.client, world.chat_model, world.clock, DIRECT_ASK, act_ask=act_ask())
-    send(
-        world.client,
-        world.chat_model,
-        world.clock,
-        "just practices please",
-        act_ask=act_ask(practices_now=True),
-    )
+    on_direct_ask(world, DIRECT_ASK, act_ask())
+    on_direct_ask(world, "just practices please", act_ask(practices_now=True))
     end_now(world)
     world.clock.advance(timedelta(days=1))
 
-    shown = take_casual_step(world)
+    shown = take_act_step(world)
 
-    assert "[1] Act, step Pick a practice." in shown
+    assert "Act, step Pick a practice." in shown
     assert f"{PRACTICE} (practice" in shown
-    assert f'Their goal, in their words: "{DIRECT_ASK_QUOTE}"' in shown
+    assert f'- Goal: "{DIRECT_ASK_QUOTE}"' in shown
     assert "What they found when they reflected" not in shown
     steps = act_steps(world)
     assert (steps["choose_a_change"]["status"], steps["pick_a_practice"]["status"]) == (
@@ -428,9 +452,9 @@ def test_plan_reads_only_the_chosen_practices_dose(world: World) -> None:
     item_id = acting(world)
     at_act_step(world, "plan", practice=publish_practice(world, targets=item_id))
 
-    shown = take_casual_step(world)
+    shown = take_act_step(world)
 
-    assert "[1] Act, step Plan" in shown
+    assert "Act, step Plan." in shown
     assert "The practice they chose:" in shown
     assert "Dose: a few seconds, every request" in shown
     assert "Steps:" not in shown
@@ -448,9 +472,9 @@ def test_try_and_follow_up_reads_the_obstacles_and_the_plan(world: World) -> Non
         how_often="every request",
     )
 
-    shown = take_casual_step(world)
+    shown = take_act_step(world)
 
-    assert "[1] Act, step Try and follow up" in shown
+    assert "Act, step Try and follow up." in shown
     assert f"- {OBSTACLE}: You only remember after. Way through:" in shown
     assert "The plan they agreed: when: before replying to requests" in shown
     assert "Dose:" not in shown
@@ -466,9 +490,9 @@ def test_review_reads_the_signs_and_after_unsure_asks_plainly(world: World) -> N
         review_result="unsure",
     )
 
-    shown = take_casual_step(world)
+    shown = take_act_step(world)
 
-    assert "[1] Act, step Review" in shown
+    assert "Act, step Review." in shown
     assert f"- {SIGN}" in shown
     assert "Last time it wasn't clear how it's going" in shown
     assert "Obstacles:" not in shown
@@ -488,7 +512,7 @@ def test_choose_a_change_reached_in_their_words_makes_the_change_plan(
     world: World,
 ) -> None:
     acting(world)
-    take_casual_step(world)
+    take_act_step(world)
     send(world.client, world.chat_model, world.clock, f"honestly {GOAL_SAID}")
 
     judge_act(world, "reached", outcome=GOAL_SAID)
@@ -501,7 +525,7 @@ def test_choose_a_change_reached_in_their_words_makes_the_change_plan(
 
 def test_choose_a_change_not_in_their_words_makes_no_change_plan(world: World) -> None:
     acting(world)
-    take_casual_step(world)
+    take_act_step(world)
     send(world.client, world.chat_model, world.clock, "dunno, maybe something")
 
     judge_act(world, "reached", outcome="They want to be more assertive")
@@ -516,7 +540,7 @@ def test_pick_a_practice_keeps_the_practice_they_chose_among_those_shown(
     item_id = acting(world)
     version_id = publish_practice(world, targets=item_id)
     at_act_step(world, "pick_a_practice")
-    take_casual_step(world)
+    take_act_step(world)
     send(world.client, world.chat_model, world.clock, "the pause one sounds good")
 
     judge_act(world, "reached", outcome=None, practice=PRACTICE.upper())
@@ -535,7 +559,7 @@ def test_a_practice_not_shown_is_not_kept(world: World) -> None:
     item_id = acting(world)
     publish_practice(world, targets=item_id)
     at_act_step(world, "pick_a_practice")
-    take_casual_step(world)
+    take_act_step(world)
     send(world.client, world.chat_model, world.clock, "maybe yoga?")
 
     judge_act(world, "reached", outcome=None, practice="Yoga")
@@ -552,7 +576,7 @@ def planned(world: World, *days_ahead: float) -> list[datetime]:
     """
     item_id = acting(world)
     at_act_step(world, "plan", practice=publish_practice(world, targets=item_id))
-    take_casual_step(world)
+    take_act_step(world)
     send(world.client, world.chat_model, world.clock, "mornings at my desk, daily")
     now = world.clock.now().replace(second=0, microsecond=0)
     times = [now + timedelta(days=days) for days in days_ahead]
@@ -610,7 +634,7 @@ def test_08_sends_the_follow_up_at_the_first_try_time(
 def test_a_try_is_kept_and_the_step_moves_to_the_next_time(world: World) -> None:
     first, second = planned(world, 3, 5)
     world.clock.advance(first - world.clock.now())
-    take_casual_step(world)
+    take_act_step(world)
     send(world.client, world.chat_model, world.clock, f"so {TRIED_SAID}")
 
     judge_act(world, "reached", outcome=TRIED_SAID)
@@ -624,7 +648,7 @@ def test_a_try_is_kept_and_the_step_moves_to_the_next_time(world: World) -> None
 def test_a_missed_try_still_moves_the_follow_up_to_the_next_time(world: World) -> None:
     first, second = planned(world, 3, 5)
     world.clock.advance(first - world.clock.now())
-    take_casual_step(world)
+    take_act_step(world)
     send(world.client, world.chat_model, world.clock, "anyway what's new with you")
 
     judge_act(world, "brushed_off", outcome=None)
@@ -637,12 +661,12 @@ def at_review(world: World) -> None:
     """Get to the Review: one try, then its time comes and Zeph takes it."""
     [first] = planned(world, 3)
     world.clock.advance(first - world.clock.now())
-    take_casual_step(world)
+    take_act_step(world)
     send(world.client, world.chat_model, world.clock, f"so {TRIED_SAID}")
     judge_act(world, "reached", outcome=TRIED_SAID)
     review_at = the_change_plan(world)["review_at"]
     world.clock.advance(review_at - world.clock.now() + timedelta(minutes=1))
-    take_casual_step(world)
+    take_act_step(world)
 
 
 @pytest.mark.parametrize(
@@ -686,12 +710,12 @@ def test_after_unsure_zeph_asks_and_after_not_working_the_practice_is_left_out(
     judge_act(world, "unsure", outcome=None)
     world.clock.advance(timedelta(days=1))
 
-    assert "Last time it wasn't clear how it's going" in take_casual_step(world)
+    assert "Last time it wasn't clear how it's going" in take_act_step(world)
 
     judge_act(world, "not_working", outcome=None)
     world.clock.advance(timedelta(days=1))
-    shown = take_casual_step(world)
-    assert "[1] Act, step Pick a practice" in shown
+    shown = take_act_step(world)
+    assert "Act, step Pick a practice." in shown
     assert f"{PRACTICE} (practice" not in shown
 
 
@@ -765,7 +789,7 @@ def test_a_missed_last_try_closes_the_step_so_the_review_comes_at_its_time(
 ) -> None:
     [first] = planned(world, 3)
     world.clock.advance(first - world.clock.now())
-    take_casual_step(world)
+    take_act_step(world)
     send(world.client, world.chat_model, world.clock, "anyway what's new with you")
     judge_act(world, "brushed_off", outcome=None)
 
@@ -794,7 +818,7 @@ def test_a_review_judged_only_reached_keeps_it_open_with_no_result(
     assert act_journey(world)["status"] == "active"
 
 
-def test_an_act_invitation_followed_up_while_struggling_keeps_the_start_act_lines(
+def test_an_act_invitation_followed_up_while_struggling_shows_no_stage_lines(
     world: World,
 ) -> None:
     reflected(world)
@@ -804,6 +828,7 @@ def test_an_act_invitation_followed_up_while_struggling_keeps_the_start_act_line
 
     shown = send(world.client, world.chat_model, world.clock, "ugh, awful day")
 
+    assert world.seeded_settings["invitation_lines_start_act"][0] not in shown
     assert world.seeded_settings["invitation_lines_start_reflect"][0] not in shown
 
 
@@ -816,7 +841,7 @@ def test_with_no_linked_practice_one_is_found_even_when_not_close_in_meaning(
     )
     at_act_step(world, "pick_a_practice")
 
-    shown = take_casual_step(world)
+    shown = take_act_step(world)
 
     assert f"{PRACTICE} (practice" in shown
     assert "No practice in the knowledge base fits yet" not in shown

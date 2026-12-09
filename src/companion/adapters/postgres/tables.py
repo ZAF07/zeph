@@ -375,6 +375,40 @@ directions = Table(
     Column("asked_director", Boolean, nullable=False),
     Column("made_at", DateTime(timezone=True), nullable=False),
     Column("drifted", Boolean, nullable=False, server_default="false"),
+    Column("direct_ask", Boolean, nullable=False, server_default="false"),
+)
+
+direct_asks = Table(
+    "direct_asks",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("position", BigInteger, Identity(), nullable=False, unique=True),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "conversation_id",
+        Uuid,
+        ForeignKey("conversations.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "message_id",
+        Uuid,
+        ForeignKey("conversation_messages.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column("act_ask", JSONB(none_as_null=True)),
+    Column("step_aim", Text, nullable=False),
+    Column("next_direction", Text),
+    Column("next_journey_id", Uuid, ForeignKey("journeys.id", ondelete="SET NULL")),
+    Column("made_at", DateTime(timezone=True), nullable=False),
 )
 
 stage_plans = Table(
@@ -927,6 +961,7 @@ change_plans = Table(
     ),
     Column("journey_id", Uuid, ForeignKey("journeys.id", ondelete="SET NULL")),
     Column("goal", Text, nullable=False),
+    Column("goal_context", JSONB(none_as_null=True)),
     Column(
         "practice_version_id",
         Uuid,

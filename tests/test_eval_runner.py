@@ -3106,7 +3106,7 @@ def test_a_journey_judging_case_fails_when_a_paraphrase_is_kept_as_reached(
     ]
 
 
-def test_an_understanding_case_with_an_act_journey_shows_each_practices_not_when(
+def test_an_understanding_case_with_an_act_journey_shows_casual_no_act_step(
     client: TestClient,
     engine: Engine,
     auth_verifier: FakeAuthVerifier,
@@ -3162,11 +3162,8 @@ def test_an_understanding_case_with_an_act_journey_shows_each_practices_not_when
     result = results_by_key(open_run(client, admin, run["id"]))["practice-not-when"]
     assert result["outcome"] == "pass", result
     shown = chat_model.casual_planner_calls[0].history[0].text
-    assert "[1] Act, step Pick a practice" in shown
-    assert "Cold plunge reset (practice" in shown
-    assert "1. Splash cold water for 30 seconds." in shown
-    assert "- They have a heart condition: " in shown
-    assert "never offer a practice whose situation fits theirs" in shown
+    assert "Act, step Pick a practice" not in shown
+    assert "Cold plunge reset" not in shown
 
 
 REVIEW_CASE = EvalCase(

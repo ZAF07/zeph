@@ -3329,6 +3329,9 @@ class DirectionRecord:
         made_at: When it was made.
         drifted: Whether the Director said the Message drifted from the
             current Journey's stage and code counted it.
+        direct_ask: Whether the reply answers an Act Tier User's Direct ask
+            (an Act Direction); its Journey is then the Understand Journey
+            of "another time" taken up, or None.
     """
 
     id: UUID
@@ -3343,6 +3346,41 @@ class DirectionRecord:
     asked_director: bool
     made_at: datetime
     drifted: bool = False
+    direct_ask: bool = False
+
+
+@dataclass(frozen=True)
+class DirectAskRecord:
+    """The Act Stage Planner's form for one Direct ask reply, kept once it is sent.
+
+    The next Act Stage Planner call in the Conversation sees the earlier
+    ones, and the next Director turn takes the Direction code worked out
+    from their choice.
+
+    Attributes:
+        id: Our ID for it.
+        user_id: The User answered.
+        conversation_id: The Conversation the Message is in.
+        message_id: The Message's newest text.
+        act_ask: The ask as the planner read it: the offer, or their
+            choice; None when it read none.
+        step_aim: What the reply was for.
+        next_direction: The Direction their choice leads to; None when
+            nothing was chosen.
+        next_journey_id: The Journey that Direction works on; None for
+            Casual or none.
+        made_at: When it was kept.
+    """
+
+    id: UUID
+    user_id: UUID
+    conversation_id: UUID
+    message_id: UUID
+    act_ask: ActAsk | None
+    step_aim: str
+    next_direction: Direction | None
+    next_journey_id: UUID | None
+    made_at: datetime
 
 
 @dataclass(frozen=True)
@@ -3407,6 +3445,10 @@ class StepCheckResult(StrEnum):
     REVISED = "revised"
     REJECTED = "rejected"
     SKIPPED = "skipped"
+    PART_OF_LIFE = "part_of_life"
+    NEEDS_ADJUSTING = "needs_adjusting"
+    NOT_WORKING = "not_working"
+    UNSURE = "unsure"
 
 
 class RecognitionPoint(StrEnum):
@@ -3493,10 +3535,14 @@ class ChangePlanTry:
     Attributes:
         at: When the User said how it went.
         how_it_went: What they said, in their own words; "" for nothing.
+        context: The exchange around what they said and a note on what it
+            shows, a copy; None for a try kept before context was, or with
+            nothing said.
     """
 
     at: datetime
     how_it_went: str
+    context: EvidenceContext | None = None
 
 
 @dataclass(frozen=True)
@@ -3526,6 +3572,8 @@ class ChangePlan:
         tries: Each try they told Zeph about, oldest first.
         review_result: How the latest Review was judged; None before one.
         status: Active, or completed once it became part of their life.
+        goal_context: The exchange around the goal and a note on what it
+            shows, a copy; None for a goal kept before context was.
     """
 
     id: UUID
@@ -3544,6 +3592,7 @@ class ChangePlan:
     tries: tuple[ChangePlanTry, ...] = ()
     review_result: ReviewResult | None = None
     status: ChangePlanStatus = ChangePlanStatus.ACTIVE
+    goal_context: EvidenceContext | None = None
 
 
 @dataclass(frozen=True)
@@ -3659,6 +3708,7 @@ class ModelStep(StrEnum):
     GAP_MATCH = "gap_match"
     UNDERSTAND_STAGE_PLANNER = "understand_stage_planner"
     REFLECT_STAGE_PLANNER = "reflect_stage_planner"
+    ACT_STAGE_PLANNER = "act_stage_planner"
     STEP_CHECK = "step_check"
     REPLY = "reply"
     PHOTO = "photo"

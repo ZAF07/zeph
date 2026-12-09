@@ -6,7 +6,9 @@ own words, and apply it: Explore by code's "ready to share" rule, Share once
 the possible reason was sent, Validate as recognised, revised or rejected,
 and each Reflect step reached or, for Origins and Links, skipped. At
 Validate recognised and at Recognise it also reads the Recognition points
-met, each with its own quote.
+met, each with its own quote. An Act step is reached or not (Pick a
+practice with the practice chosen, Plan with the plan agreed), and a Review
+gives its result; Conversation-end judging's own rules apply it.
 """
 
 import json
@@ -18,7 +20,13 @@ from uuid import uuid4
 
 from companion.core.formulation_rules import mark_shared
 from companion.core.journey_evidence import evidence_context_for
-from companion.core.journey_judging import read_text
+from companion.core.journey_judging import (
+    AgreedPlan,
+    JourneyAnswer,
+    Judgement,
+    read_plan,
+    read_text,
+)
 from companion.core.journey_rules import (
     end_journey,
     reach_step,
@@ -28,6 +36,7 @@ from companion.core.journey_rules import (
     understand_journey_for,
 )
 from companion.core.models import (
+    ChangePlan,
     ConversationMessage,
     EvidenceContext,
     Formulation,
@@ -42,6 +51,22 @@ from companion.core.models import (
 
 REACHED_OR_NOT = frozenset({StepCheckResult.REACHED, StepCheckResult.NOT_REACHED})
 REACHED_SKIPPED_OR_NOT = frozenset({*REACHED_OR_NOT, StepCheckResult.SKIPPED})
+REVIEW_RESULTS = frozenset(
+    {
+        StepCheckResult.PART_OF_LIFE,
+        StepCheckResult.NEEDS_ADJUSTING,
+        StepCheckResult.NOT_WORKING,
+        StepCheckResult.UNSURE,
+        StepCheckResult.NOT_REACHED,
+    }
+)
+ACT_ANSWERS: Mapping[StepCheckResult, JourneyAnswer] = {
+    StepCheckResult.REACHED: JourneyAnswer.REACHED,
+    StepCheckResult.PART_OF_LIFE: JourneyAnswer.PART_OF_LIFE,
+    StepCheckResult.NEEDS_ADJUSTING: JourneyAnswer.NEEDS_ADJUSTING,
+    StepCheckResult.NOT_WORKING: JourneyAnswer.NOT_WORKING,
+    StepCheckResult.UNSURE: JourneyAnswer.UNSURE,
+}
 RESULTS_BY_STEP: Mapping[JourneyStepName, frozenset[StepCheckResult]] = {
     JourneyStepName.SHARE: frozenset(
         {StepCheckResult.REACHED, StepCheckResult.NOT_REACHED}
@@ -60,6 +85,11 @@ RESULTS_BY_STEP: Mapping[JourneyStepName, frozenset[StepCheckResult]] = {
     JourneyStepName.COSTS_AND_GAINS: REACHED_OR_NOT,
     JourneyStepName.LINKS: REACHED_SKIPPED_OR_NOT,
     JourneyStepName.WHAT_I_SEE_NOW: REACHED_OR_NOT,
+    JourneyStepName.CHOOSE_A_CHANGE: REACHED_OR_NOT,
+    JourneyStepName.PICK_A_PRACTICE: REACHED_OR_NOT,
+    JourneyStepName.PLAN: REACHED_OR_NOT,
+    JourneyStepName.TRY_AND_FOLLOW_UP: REACHED_OR_NOT,
+    JourneyStepName.REVIEW: REVIEW_RESULTS,
 }
 
 
@@ -88,12 +118,17 @@ class StepVerdict:
         note: One line on what the quote shows; None for none given.
         points: The Recognition points it judged met in this
             Conversation; read only at Validate recognised and at Recognise.
+        practice: The name of the practice chosen, at Pick a practice; None
+            for none.
+        plan: The plan agreed, at Plan; None for none.
     """
 
     result: StepCheckResult
     quote: str | None
     note: str | None
     points: tuple[PointVerdict, ...] = ()
+    practice: str | None = None
+    plan: AgreedPlan | None = None
 
 
 @dataclass(frozen=True)
@@ -122,26 +157,30 @@ def needs_model_call(step: JourneyStepName) -> bool:
         step: The step.
 
     Returns:
-        True for Share, Validate, Recognise and every Reflect step.
+        True for Share, Validate, Recognise and every Reflect and Act step.
     """
     return step in RESULTS_BY_STEP
 
 
-def read_step_verdict(answer: str, step: JourneyStepName) -> StepVerdict | None:
+def read_step_verdict(
+    answer: str, step: JourneyStepName, time_zone: str | None = None
+) -> StepVerdict | None:
     """Read the Step Check model's answer.
 
     At Recognise the result isn't read: the points alone decide it, so it
     is always "not reached".
 
     Args:
-        answer: The model's answer, JSON with "result", "quote", "note" and
-            "points".
+        answer: The model's answer, JSON with "result", "quote", "note",
+            "points" and, for Act steps, "practice" and "plan".
         step: The step it judged.
+        time_zone: The User's IANA time zone, for the plan's times.
 
     Returns:
         The verdict, with the points read at Validate recognised and at
-        Recognise; None when it can't be read or gives a result the step
-        doesn't allow.
+        Recognise, the practice at Pick a practice and the plan at Plan;
+        None when it can't be read or gives a result the step doesn't
+        allow.
     """
     try:
         parsed: Any = json.loads(answer)
@@ -166,6 +205,64 @@ def read_step_verdict(answer: str, step: JourneyStepName) -> StepVerdict | None:
         quote=read_text(parsed.get("quote")),
         note=read_text(parsed.get("note")),
         points=read_points(parsed.get("points")) if reads_points else (),
+        practice=(
+            read_text(parsed.get("practice"))
+            if step == JourneyStepName.PICK_A_PRACTICE
+            else None
+        ),
+        plan=(
+            read_plan(parsed.get("plan"), time_zone)
+            if step == JourneyStepName.PLAN
+            else None
+        ),
+    )
+
+
+def try_already_kept(
+    step: JourneyStepName, quote: str | None, change_plan: ChangePlan | None
+) -> bool:
+    """Say whether a try the Step Check found is one the Change Plan holds already.
+
+    The Step Check reads the whole Conversation, so it may find a try told
+    earlier in it again; that one is never kept twice.
+
+    Args:
+        step: The step judged.
+        quote: The verdict's quote; None for none.
+        change_plan: The Journey's Change Plan; None for none.
+
+    Returns:
+        True at Try and follow up when a kept try has the same words.
+    """
+    return (
+        step == JourneyStepName.TRY_AND_FOLLOW_UP
+        and quote is not None
+        and change_plan is not None
+        and any(item.how_it_went == quote for item in change_plan.tries)
+    )
+
+
+def act_judgement(verdict: StepVerdict, context: EvidenceContext | None) -> Judgement:
+    """Turn a checked verdict on an Act step into a Conversation-end judgement.
+
+    Code applies it with Conversation-end judging's own rules, so an Act
+    step moves the same way whichever judged it.
+
+    Args:
+        verdict: The verdict, its quote found in their messages.
+        context: The quote's exchange and note.
+
+    Returns:
+        The judgement: the result as the answer, their words as the
+        outcome, with the practice, the plan, the note and the context.
+    """
+    return Judgement(
+        answer=ACT_ANSWERS[verdict.result],
+        outcome=verdict.quote,
+        practice=verdict.practice,
+        plan=verdict.plan,
+        note=verdict.note,
+        outcome_context=context,
     )
 
 

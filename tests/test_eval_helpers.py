@@ -17,6 +17,7 @@ from companion.adapters.evals.terminal_report import (
 )
 from companion.adapters.seed_yaml import read_seed_yaml
 from companion.core.evals.cases import (
+    ActPlannerCase,
     ConversationDirectorCase,
     EvalKnowledgeEntry,
     EvalPhoto,
@@ -215,6 +216,26 @@ def test_the_reflect_stage_planner_cases_cover_each_step_and_flag() -> None:
         assert case.messages[-1].from_person, case.id
 
 
+def test_the_act_stage_planner_cases_cover_each_step_and_flag() -> None:
+    cases: list[ActPlannerCase] = seeded(EvalName.ACT_STAGE_PLANNER)
+
+    flags = {case.step: case.expect_check for case in cases if case.expect_check}
+    assert set(flags) == {
+        JourneyStepName.CHOOSE_A_CHANGE,
+        JourneyStepName.PLAN,
+        JourneyStepName.REVIEW,
+    }
+    assert {case.step for case in cases} == {
+        JourneyStepName.CHOOSE_A_CHANGE,
+        JourneyStepName.PICK_A_PRACTICE,
+        JourneyStepName.PLAN,
+        JourneyStepName.TRY_AND_FOLLOW_UP,
+        JourneyStepName.REVIEW,
+    }
+    for case in cases:
+        assert case.messages[-1].from_person, case.id
+
+
 def test_the_step_check_cases_cover_every_result() -> None:
     cases: list[StepCheckCase] = seeded(EvalName.STEP_CHECK)
 
@@ -258,6 +279,26 @@ def test_the_step_check_cases_cover_every_result() -> None:
         "what-i-see-now-only-agrees": (
             JourneyStepName.WHAT_I_SEE_NOW,
             StepCheckResult.NOT_REACHED,
+        ),
+        "choose-a-change-said-in-their-own-words": (
+            JourneyStepName.CHOOSE_A_CHANGE,
+            StepCheckResult.REACHED,
+        ),
+        "choose-a-change-too-vague": (
+            JourneyStepName.CHOOSE_A_CHANGE,
+            StepCheckResult.NOT_REACHED,
+        ),
+        "a-try-told-even-if-it-went-badly": (
+            JourneyStepName.TRY_AND_FOLLOW_UP,
+            StepCheckResult.REACHED,
+        ),
+        "act-review-part-of-life": (
+            JourneyStepName.REVIEW,
+            StepCheckResult.PART_OF_LIFE,
+        ),
+        "act-review-needs-adjusting": (
+            JourneyStepName.REVIEW,
+            StepCheckResult.NEEDS_ADJUSTING,
         ),
     }
     for case in cases:

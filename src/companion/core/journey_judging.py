@@ -67,6 +67,7 @@ from companion.core.models import (
     JourneyStepName,
     JourneyStepStatus,
     KnowledgeEntry,
+    MessageDirection,
     ModelStep,
     Reflection,
     ReviewResult,
@@ -688,9 +689,13 @@ def apply_to_act_step(
             return AppliedJudgement(journey=journey)
         return AppliedJudgement(
             journey=reach_step(journey, step.id, now, outcome, context),
-            change_plan=new_change_plan(journey.user_id, journey.id, outcome, now)
+            change_plan=new_change_plan(
+                journey.user_id, journey.id, outcome, now, context
+            )
             if change_plan is None
-            else replace(change_plan, goal=outcome, updated_at=now),
+            else replace(
+                change_plan, goal=outcome, goal_context=context, updated_at=now
+            ),
         )
     if step.step == JourneyStepName.PICK_A_PRACTICE and reached:
         practice = chosen_practice(
@@ -729,7 +734,7 @@ def apply_to_act_step(
                 outcome,
                 context,
             ),
-            change_plan=with_try(change_plan, outcome or "", now),
+            change_plan=with_try(change_plan, outcome or "", now, context),
         )
     result = REVIEW_ANSWERS.get(answer) if answer is not None else None
     if step.step == JourneyStepName.REVIEW and reached:
@@ -795,6 +800,35 @@ def left_to_the_step_check(item: JourneyItem, judgement: Judgement | None) -> bo
         and item.journey.stage == JourneyStage.UNDERSTAND
         and item.step.step == JourneyStepName.VALIDATE
     )
+
+
+def judged_by_step_check(item: JourneyItem, last_said_at: datetime) -> bool:
+    """Say whether the Step Check already applied an Act step to all they said.
+
+    A try or a Review result it kept leaves the step open (the next try
+    time, or Plan or Pick a practice again), so the final sweep must not
+    keep it a second time; a try they told after it is still judged.
+
+    Args:
+        item: The item, with its Change Plan.
+        last_said_at: When the User's latest message in the Conversation
+            was sent.
+
+    Returns:
+        True for Try and follow up whose latest try was kept after their
+        latest message, and for Review whose result was kept after it.
+    """
+    change_plan = item.change_plan
+    if change_plan is None or item.invitation is not None:
+        return False
+    if item.step.step == JourneyStepName.TRY_AND_FOLLOW_UP:
+        return bool(change_plan.tries) and change_plan.tries[-1].at >= last_said_at
+    if item.step.step == JourneyStepName.REVIEW:
+        return (
+            change_plan.review_result is not None
+            and change_plan.updated_at >= last_said_at
+        )
+    return False
 
 
 def shared_by_step(
@@ -915,8 +949,22 @@ class JourneyJudge:
         )
         if not items:
             return
-        items = {number: self._with_act_details(item) for number, item in items.items()}
         now = self._clock.now()
+        last_said_at = max(
+            (
+                message.sent_at
+                for message in messages
+                if message.direction == MessageDirection.INCOMING
+            ),
+            default=now,
+        )
+        detailed = [self._with_act_details(item) for item in items.values()]
+        left = [
+            item for item in detailed if not judged_by_step_check(item, last_said_at)
+        ]
+        items = dict(enumerate(left, start=1))
+        if not items:
+            return
         judged_journey_ids = {item.journey.id for item in items.values()}
         gap_notes = describe_gap_notes_for(
             repositories,

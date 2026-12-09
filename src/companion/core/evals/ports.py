@@ -362,6 +362,27 @@ class EvalCompanion(Protocol):
         """
         ...
 
+    def ask_act_stage_planner(
+        self, describe: Callable[[UserSnapshot, Sequence[Move]], str]
+    ) -> tuple[str, list[Move]]:
+        """Make the Act Stage Planner's model call alone, on a described moment.
+
+        It is made as the reply path makes it, with the Act stage's Moves, in
+        its own Message trace, with the Eval database's Platform Settings.
+        Nothing is saved.
+
+        Args:
+            describe: Writes what the planner is given, from the made-up User
+                as the reply path reads them and the Moves it may make.
+
+        Returns:
+            The model's answer, not yet read, and the Moves it was shown.
+
+        Raises:
+            EvalSetupError: If no User is connected.
+        """
+        ...
+
     def ask_step_check(self, describe: Callable[[UserSnapshot], str]) -> str:
         """Make the Step Check's model call alone, on a described Conversation.
 

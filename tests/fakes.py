@@ -3,7 +3,7 @@ import json
 import math
 import re
 import time
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from typing import Any
@@ -579,20 +579,29 @@ def director_answer(
     journey: int | None = None,
     reason: str = "Chatting.",
     drift: bool = False,
+    direct_ask: bool = False,
 ) -> str:
     """Write a Conversation Director answer.
 
     Args:
         direction: "casual", "understand", "reflect" or "act".
-        journey: The picked Journey's number; None for Casual.
+        journey: The picked Journey's number; None for Casual or a Direct
+            ask.
         reason: The one-line reason.
         drift: Whether the latest message drifted from the current stage.
+        direct_ask: Whether it picks an Act Tier User's Direct ask.
 
     Returns:
         The answer as JSON.
     """
     return json.dumps(
-        {"direction": direction, "journey": journey, "reason": reason, "drift": drift}
+        {
+            "direction": direction,
+            "journey": journey,
+            "direct_ask": direct_ask,
+            "reason": reason,
+            "drift": drift,
+        }
     )
 
 
@@ -642,6 +651,34 @@ def stage_plan_answer(
             "support_move": None,
             "knowledge": list(knowledge),
             "check_step_exit": check_step_exit,
+        }
+    )
+
+
+def direct_ask_plan_answer(
+    act_ask: Mapping[str, object] | None,
+    step_aim: str = "Offer them the choice, warmly.",
+    knowledge: Sequence[int] = (),
+) -> str:
+    """Write an Act Stage Planner answer on a Direct ask.
+
+    Args:
+        act_ask: The `act_ask` field; None for none.
+        step_aim: What the reply is for.
+        knowledge: The practice numbers picked.
+
+    Returns:
+        The answer as JSON.
+    """
+    return json.dumps(
+        {
+            "step_aim": step_aim,
+            "read": "",
+            "lead_move": None,
+            "support_move": None,
+            "knowledge": list(knowledge),
+            "check_step_exit": False,
+            "act_ask": dict(act_ask) if act_ask is not None else None,
         }
     )
 
@@ -840,6 +877,7 @@ class ScriptedChatModel:
         formulation_at_once_prompt: str = "",
         understand_stage_planner_prompt: str = "",
         reflect_stage_planner_prompt: str = "",
+        act_stage_planner_prompt: str = "",
         step_check_prompt: str = "",
     ) -> None:
         """Start with no replies scripted, no calls and no delay.
@@ -882,6 +920,8 @@ class ScriptedChatModel:
                 Outlook.
             reflect_stage_planner_prompt: The prompt that ends a Reflect
                 Stage Planner call's instructions, after the Outlook.
+            act_stage_planner_prompt: The prompt that ends an Act Stage
+                Planner call.
             step_check_prompt: The instructions that mark a Step Check call.
         """
         self._replies: list[str | Exception | ToolCall] = []
@@ -892,6 +932,7 @@ class ScriptedChatModel:
         self._director_answers: list[str | Exception] = []
         self._understand_stage_planner_answers: list[str | Exception] = []
         self._reflect_stage_planner_answers: list[str | Exception] = []
+        self._act_stage_planner_answers: list[str | Exception] = []
         self._step_check_answers: list[str | Exception] = []
         self._sticker_keeping_answers: list[str | Exception] = []
         self._thread_keeping_answers: list[str | Exception] = []
@@ -929,6 +970,7 @@ class ScriptedChatModel:
         self.formulation_at_once_prompt = formulation_at_once_prompt
         self.understand_stage_planner_prompt = understand_stage_planner_prompt
         self.reflect_stage_planner_prompt = reflect_stage_planner_prompt
+        self.act_stage_planner_prompt = act_stage_planner_prompt
         self.step_check_prompt = step_check_prompt
         self.calls: list[ChatModelCall] = []
         self.safeguard_calls: list[ChatModelCall] = []
@@ -938,6 +980,7 @@ class ScriptedChatModel:
         self.director_calls: list[ChatModelCall] = []
         self.understand_stage_planner_calls: list[ChatModelCall] = []
         self.reflect_stage_planner_calls: list[ChatModelCall] = []
+        self.act_stage_planner_calls: list[ChatModelCall] = []
         self.step_check_calls: list[ChatModelCall] = []
         self.sticker_keeping_calls: list[ChatModelCall] = []
         self.thread_keeping_calls: list[ChatModelCall] = []
@@ -1037,6 +1080,16 @@ class ScriptedChatModel:
                 exception is raised instead of returned.
         """
         self._reflect_stage_planner_answers.extend(answers)
+
+    def script_act_stage_planner(self, *answers: str | Exception) -> None:
+        """Queue Act Stage Planner answers, one per call.
+
+        Args:
+            answers: The answers, e.g. from `stage_plan_answer()` or
+                `direct_ask_plan_answer()`; an exception is raised instead
+                of returned.
+        """
+        self._act_stage_planner_answers.extend(answers)
 
     def script_step_check(self, *answers: str | Exception) -> None:
         """Queue Step Check answers, one per call.
@@ -1390,6 +1443,16 @@ class ScriptedChatModel:
             answer = (
                 self._reflect_stage_planner_answers.pop(0)
                 if self._reflect_stage_planner_answers
+                else stage_plan_answer()
+            )
+        elif self.act_stage_planner_prompt and instructions.endswith(
+            self.act_stage_planner_prompt
+        ):
+            self.act_stage_planner_calls.append(call)
+            self.call_order.append("act_stage_planner")
+            answer = (
+                self._act_stage_planner_answers.pop(0)
+                if self._act_stage_planner_answers
                 else stage_plan_answer()
             )
         elif self.step_check_prompt and instructions == self.step_check_prompt:

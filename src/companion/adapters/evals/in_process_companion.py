@@ -34,6 +34,7 @@ from companion.adapters.postgres.knowledge_base_seed import (
 )
 from companion.adapters.postgres.repositories import build_postgres_repositories
 from companion.app import AppDependencies, create_app
+from companion.core.act_planner import act_moves, ask_act_stage_planner_model
 from companion.core.conversation_director import ask_director_model
 from companion.core.evals.cases import EvalKnowledgeEntry, EvalWebResult
 from companion.core.evals.models import EvalImage, ModelTokens, Replies
@@ -814,6 +815,32 @@ class InProcessCompanion:
         snapshot = self._snapshot_in_trace(TraceKind.MESSAGE)
         moves = reflect_moves(snapshot, self._repositories.moves.list_all())
         answer = ask_reflect_stage_planner_model(
+            self._logged_chat_model(), snapshot, describe(snapshot, moves)
+        )
+        return answer, moves
+
+    def ask_act_stage_planner(
+        self, describe: Callable[[UserSnapshot, Sequence[Move]], str]
+    ) -> tuple[str, list[Move]]:
+        """Make the Act Stage Planner's model call alone, on a described moment.
+
+        It is made by the reply path's own call, with the Act stage's Moves,
+        the Model Call Log keeping full content, in its own Message trace.
+        Nothing is saved.
+
+        Args:
+            describe: Writes what the planner is given, from the made-up User
+                as the reply path reads them and the Moves it may make.
+
+        Returns:
+            The model's answer, not yet read, and the Moves it was shown.
+
+        Raises:
+            EvalSetupError: If no User is connected.
+        """
+        snapshot = self._snapshot_in_trace(TraceKind.MESSAGE)
+        moves = act_moves(snapshot, self._repositories.moves.list_all())
+        answer = ask_act_stage_planner_model(
             self._logged_chat_model(), snapshot, describe(snapshot, moves)
         )
         return answer, moves

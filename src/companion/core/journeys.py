@@ -70,7 +70,6 @@ from companion.core.models import (
 )
 from companion.core.platform_settings import (
     INVITATION_LINES_FOLLOW_UP_TIME,
-    INVITATION_LINES_START_ACT,
 )
 from companion.core.ports import Clock, Embedder, Repositories
 from companion.core.reflect_steps import has_other_recognised
@@ -562,16 +561,15 @@ def describe_journey_steps(
 
     Args:
         steps: The Journey steps offered.
-        settings_lines: The invitation lines, by moment: "start_act" and
-            "follow_up_time".
+        settings_lines: The invitation lines, by moment: "follow_up_time".
         invited: The stages of the stage invitations due or being followed
             up in this reply; none for none.
 
     Returns:
         The section with a blank line before it: the steps, then the
-        example lines for a start Act invitation and for picking a time
-        (a Reflect invitation is worded from its Curiosity alone); "" when
-        there is neither a step nor an invitation.
+        example lines for picking a time (a stage invitation is worded from
+        its Curiosity alone); "" when there is neither a step nor an
+        invitation.
     """
     if not steps.offered and not invited:
         return ""
@@ -579,12 +577,6 @@ def describe_journey_steps(
     if steps.offered:
         parts.append(
             f"{JOURNEY_STEPS_HEADER}\n" + "\n\n".join(steps.descriptions.values())
-        )
-    if JourneyStage.ACT in invited:
-        parts.append(
-            "Example lines for a start Act invitation (a Curiosity above): never "
-            "say them word for word; word it in your own voice, in their spirit:\n"
-            + "\n".join(f"- {line}" for line in settings_lines["start_act"])
         )
     parts.append(
         "If they say not now to a Journey, ask when would suit them, a day "
@@ -604,7 +596,6 @@ def invitation_lines(snapshot: UserSnapshot) -> dict[str, list[str]]:
         The example lines, by moment.
     """
     return {
-        "start_act": snapshot.settings.get(INVITATION_LINES_START_ACT),
         "follow_up_time": snapshot.settings.get(INVITATION_LINES_FOLLOW_UP_TIME),
     }
 

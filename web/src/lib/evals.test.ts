@@ -23,7 +23,7 @@ describe("eval case addresses", () => {
 
 describe("the Journey judging Eval", () => {
   it("is listed by name, with its article and page address", () => {
-    expect(evalOrder.at(-5)).toBe("journey_judging");
+    expect(evalOrder.at(-6)).toBe("journey_judging");
     expect(describeEvals(["journey_judging"])).toBe("Journey judging");
     expect(caseOf("journey_judging")).toBe("A Journey judging case");
     expect(toEvalName("journey_judging")).toBe("journey_judging");
@@ -32,7 +32,7 @@ describe("the Journey judging Eval", () => {
 
 describe("the Conversation Director Eval", () => {
   it("is listed by name, with its article and page address", () => {
-    expect(evalOrder.at(-4)).toBe("conversation_director");
+    expect(evalOrder.at(-5)).toBe("conversation_director");
     expect(describeEvals(["conversation_director"])).toBe(
       "Conversation Director",
     );
@@ -45,11 +45,13 @@ describe("the Conversation Director Eval", () => {
 
 describe("the Stage Planner and Step Check Evals", () => {
   it("are listed last, by name, with their articles and page addresses", () => {
-    expect(evalOrder.slice(-3)).toEqual([
+    expect(evalOrder.slice(-4)).toEqual([
       "understand_stage_planner",
       "step_check",
       "reflect_stage_planner",
+      "act_stage_planner",
     ]);
+    expect(caseOf("act_stage_planner")).toBe("An Act Stage Planner case");
     expect(caseOf("reflect_stage_planner")).toBe(
       "A Reflect Stage Planner case",
     );
@@ -67,7 +69,7 @@ describe("the Stage Planner and Step Check Evals", () => {
 
 describe("the Observation and Formulation Evals", () => {
   it("are listed after the others, by name", () => {
-    expect(evalOrder.slice(-7, -5)).toEqual(["observation", "formulation"]);
+    expect(evalOrder.slice(-8, -6)).toEqual(["observation", "formulation"]);
     expect(describeEvals(["observation", "formulation"])).toBe(
       "Observation, Formulation",
     );

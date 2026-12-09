@@ -156,6 +156,10 @@ const settings: AdminSettings = {
     ["Get curious", "Mirror", "Reframe"],
     "The Moves the Reflect Stage Planner may make, one Move name per line.",
   ),
+  act_stage_moves: seeded(
+    ["Get curious", "Mirror", "Suggest", "Plan steps"],
+    "The Moves the Act Stage Planner may make, one Move name per line.",
+  ),
   invitation_lines_start_reflect: seeded([
     "Want to look at what this means for you? Now, or another day?",
     "Fancy exploring where it shows up for you?",
@@ -521,6 +525,27 @@ describe("PlatformSettingsForm", () => {
 
     expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
       reflect_stage_moves: ["Get curious", "Mirror", "Reframe", "Ground"],
+    });
+  });
+
+  it("shows and saves the Moves for the Act stage, one per line", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<PlatformSettingsForm />);
+    await expandAllGroups(user);
+    const moves = await screen.findByLabelText(/Moves for the Act stage/);
+    expect(moves).toHaveValue("Get curious\nMirror\nSuggest\nPlan steps");
+
+    await user.type(moves, "{Enter}Ground");
+    await user.click(screen.getByRole("button", { name: "Save settings" }));
+
+    expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
+      act_stage_moves: [
+        "Get curious",
+        "Mirror",
+        "Suggest",
+        "Plan steps",
+        "Ground",
+      ],
     });
   });
 

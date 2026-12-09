@@ -273,6 +273,10 @@ REFLECT_STAGE_PLANNER_MODEL = Setting("reflect_stage_planner_model", read_text)
 REFLECT_STAGE_PLANNER_THINKING = Setting("reflect_stage_planner_thinking", read_on_off)
 REFLECT_STAGE_PLANNER_PROMPT = Setting("reflect_stage_planner_prompt", read_text)
 REFLECT_STAGE_MOVES = Setting("reflect_stage_moves", read_text_list)
+ACT_STAGE_PLANNER_MODEL = Setting("act_stage_planner_model", read_text)
+ACT_STAGE_PLANNER_THINKING = Setting("act_stage_planner_thinking", read_on_off)
+ACT_STAGE_PLANNER_PROMPT = Setting("act_stage_planner_prompt", read_text)
+ACT_STAGE_MOVES = Setting("act_stage_moves", read_text_list)
 STEP_CHECK_MODEL = Setting("step_check_model", read_text)
 STEP_CHECK_THINKING = Setting("step_check_thinking", read_on_off)
 STEP_CHECK_PROMPT = Setting("step_check_prompt", read_text)
@@ -973,6 +977,30 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         hint=THINKING_HINT,
     ),
     EditableSetting(
+        ACT_STAGE_PLANNER_PROMPT.key,
+        "Act Stage Planner prompt",
+        SettingKind.TEXT,
+        hint=(
+            "How the Act Stage Planner plans a reply on one Act Journey, or on "
+            "an Act Tier User's Direct ask: the step aim, the Read, the Moves "
+            "and practice Knowledge, the Direct ask offer and choice, and "
+            "whether to check the step once the reply is sent."
+        ),
+        max_length=20_000,
+    ),
+    EditableSetting(
+        ACT_STAGE_PLANNER_MODEL.key,
+        "Act Stage Planner model",
+        SettingKind.MODEL,
+        hint=MODEL_HINT,
+    ),
+    EditableSetting(
+        ACT_STAGE_PLANNER_THINKING.key,
+        "Act Stage Planner thinking",
+        SettingKind.ON_OFF,
+        hint=THINKING_HINT,
+    ),
+    EditableSetting(
         STEP_CHECK_PROMPT.key,
         "Step Check prompt",
         SettingKind.TEXT,
@@ -1601,6 +1629,17 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
             "The Moves the Reflect Stage Planner may make, one Move name per "
             "line, as named on the Moves page. Other Moves are never offered on "
             "a Reflect Journey."
+        ),
+    ),
+    EditableSetting(
+        ACT_STAGE_MOVES.key,
+        "Moves for the Act stage",
+        SettingKind.TEXT_LINES,
+        max_length=500,
+        hint=(
+            "The Moves the Act Stage Planner may make, one Move name per line, "
+            "as named on the Moves page. Other Moves are never offered on an "
+            "Act Journey or a Direct ask."
         ),
     ),
     EditableSetting(
@@ -2410,6 +2449,21 @@ CORE_SERVICES: tuple[CoreService, ...] = (
         prompt_key=REFLECT_STAGE_PLANNER_PROMPT.key,
         model_key=REFLECT_STAGE_PLANNER_MODEL.key,
         thinking_key=REFLECT_STAGE_PLANNER_THINKING.key,
+    ),
+    CoreService(
+        name="Act Stage Planner",
+        runs_when="Every Message on an Act Journey or Direct ask · after the Director",
+        description=(
+            "Plans a reply on one Act Journey (Choose a change, Pick a practice, "
+            "Plan, Try and follow up, Review): the step aim, the Read, the Moves "
+            "and practice Knowledge from published Knowledge only. On an Act "
+            "Tier User's Direct ask it offers the choice from the Admin-edited "
+            "lines and reads what they chose. It never sees Curiosities or "
+            "Learning Aims, and flags when the step should be checked."
+        ),
+        prompt_key=ACT_STAGE_PLANNER_PROMPT.key,
+        model_key=ACT_STAGE_PLANNER_MODEL.key,
+        thinking_key=ACT_STAGE_PLANNER_THINKING.key,
     ),
     CoreService(
         name="Step Check",

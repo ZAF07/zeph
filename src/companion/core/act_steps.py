@@ -157,7 +157,8 @@ def describe_plan(change_plan: ChangePlan, time_zone: str | None) -> str:
         time_zone: The User's IANA time zone, for the Follow-up times.
 
     Returns:
-        The plan and each try, under headings; "" before a plan is agreed.
+        The plan and each try with the exchange it was told in, under
+        headings; "" before a plan is agreed.
     """
     parts: list[str] = []
     plan = [
@@ -180,14 +181,33 @@ def describe_plan(change_plan: ChangePlan, time_zone: str | None) -> str:
         )
     if change_plan.tries:
         parts.append(
-            "How their tries went, in their words:\n"
+            f"How their tries went, in their words, {WITH_CONTEXT}:\n"
             + "\n".join(
-                f"- {format_local_time(local_now(time_zone, item.at))}: "
-                f'"{item.how_it_went}"'
+                describe_evidence(
+                    f"Try told {format_local_time(local_now(time_zone, item.at))}",
+                    item.how_it_went,
+                    item.context,
+                )
                 for item in change_plan.tries
             )
         )
     return "\n".join(parts)
+
+
+def describe_goal(change_plan: ChangePlan) -> str:
+    """Write a Change Plan's goal with the exchange it was said in.
+
+    Args:
+        change_plan: The Change Plan.
+
+    Returns:
+        The goal in their words with its note and exchange, or marked "no
+        context" for a goal kept before context was.
+    """
+    return (
+        f"Their goal, in their words, {WITH_CONTEXT}:\n"
+        f"{describe_evidence('Goal', change_plan.goal, change_plan.goal_context)}"
+    )
 
 
 def describe_act_step_input(
@@ -220,7 +240,7 @@ def describe_act_step_input(
     if step == JourneyStepName.PICK_A_PRACTICE:
         parts.append(PICK_GUIDANCE)
     if change_plan is not None and change_plan.goal:
-        parts.append(f'Their goal, in their words: "{change_plan.goal}"')
+        parts.append(describe_goal(change_plan))
     if step == JourneyStepName.PICK_A_PRACTICE:
         found = describe_findings(findings)
         if found:
@@ -306,6 +326,29 @@ class ActStepReader:
             snapshot.user.time_zone,
         )
 
+    def practices_for(
+        self,
+        journey: Journey,
+        step: JourneyStepName,
+        formulations: Mapping[UUID, Formulation],
+    ) -> list[KnowledgeEntry]:
+        """List the practices an Act step reads.
+
+        Args:
+            journey: The Act Journey.
+            step: Its next step.
+            formulations: The User's Formulations, by ID.
+
+        Returns:
+            At Pick a practice the practices it may offer; at a later step
+            the practice they chose, if still published; none otherwise.
+        """
+        change_plan = self._repositories.change_plans.get_for_journey(journey.id)
+        if step == JourneyStepName.PICK_A_PRACTICE:
+            return self.candidates(formulation_of(journey, formulations), change_plan)
+        chosen = self._chosen(change_plan)
+        return [chosen] if chosen is not None and step in CHOSEN_FIELDS else []
+
     def candidates(
         self,
         formulation: Formulation | None,
@@ -346,6 +389,18 @@ class ActStepReader:
             ]
         return found[:PRACTICES_SHOWN]
 
+    def practices_about(self, about: str) -> list[KnowledgeEntry]:
+        """Find the practices closest to what a User asked help with.
+
+        Args:
+            about: What they asked help with, in their words or a sentence.
+
+        Returns:
+            Up to `PRACTICES_SHOWN` practices, best first, by meaning and by
+            words; none when there is nothing to search with.
+        """
+        return self._practices_closest_to(about)[:PRACTICES_SHOWN]
+
     def _closest_practices(
         self,
         formulation: Formulation | None,
@@ -376,6 +431,18 @@ class ActStepReader:
             )
         else:
             about = change_plan.goal if change_plan is not None else ""
+        return self._practices_closest_to(about)
+
+    def _practices_closest_to(self, about: str) -> list[KnowledgeEntry]:
+        """Find the practices closest to a text, by meaning and by words.
+
+        Args:
+            about: The text to search with.
+
+        Returns:
+            The best practices, best first; none when the text is empty or
+            the search fails.
+        """
         if not about.strip():
             return []
         knowledge_base = self._repositories.knowledge_base

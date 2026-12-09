@@ -99,6 +99,7 @@ const invitationLineFields: TextField[] = [
 const stageMoveFields: TextField[] = [
   { key: "understand_stage_moves", label: "Moves for the Understand stage" },
   { key: "reflect_stage_moves", label: "Moves for the Reflect stage" },
+  { key: "act_stage_moves", label: "Moves for the Act stage" },
 ];
 
 /** The settings kept as a list of texts and edited one text per line. */

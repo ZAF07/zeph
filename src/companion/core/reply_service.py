@@ -2,7 +2,7 @@ import logging
 from dataclasses import replace
 from uuid import UUID
 
-from companion.core.act_ask import AskContext, DirectAsk
+from companion.core.act_planner import ActStagePlanner, PlannedDirectAsk
 from companion.core.casual_planner import CasualPlanner
 from companion.core.conversation_director import ConversationDirector
 from companion.core.conversations import ConversationService, ReplyPartlySentError
@@ -30,7 +30,10 @@ from companion.core.reply_gate import ReplyGate, ReplyNeeded, Stopped
 from companion.core.response_composition import ResponseComposer
 from companion.core.step_check import StepCheck
 from companion.core.understand_planner import PlannedStage, UnderstandStagePlanner
-from companion.core.understanding import UnderstandingService
+from companion.core.understanding import (
+    UnderstandingService,
+    newest_incoming_message_id,
+)
 from companion.core.woven_check_ins import (
     WovenCheckIns,
     format_woven_check_in_for_reply,
@@ -50,12 +53,16 @@ class ReplyService:
     feels and wants, deciding nothing (it and the Director are shown the
     Journey gaps the User filled since their last message); then the
     Conversation Director picks what the reply is for and keeps a
-    Direction record. An Understand or Reflect Direction is planned by that
-    stage's Stage Planner (told to pull the User back when the Director
+    Direction record. An Understand, Reflect or Act Direction is planned by
+    that stage's Stage Planner (told to pull the User back when the Director
     counted a Drift, or, past the limit, asking whether they want to go on
-    now or another time), its reply composed and sent, and, when its form
-    flagged the step, the Step Check judges the step before the next Message
-    is handled; every other Direction goes on as follows. The Companion is
+    now or another time), its reply composed and sent, and, when its
+    form flagged the step, the Step Check judges the step before the next
+    Message is handled. An Act Tier User's Direct ask is planned by the Act
+    Stage Planner: what their choice does (a Formulation made at once, its
+    Observation, a Journey) is worked out before the reply is written and
+    kept once it is sent, with the Direction it leads the next reply to.
+    Every other Direction goes on as follows. The Companion is
     reminded of the User's
     Life Threads the Message touches, lists the Curiosities whose day has
     come, finds the User's past Move Outcomes closest to the Message and
@@ -70,10 +77,7 @@ class ReplyService:
     is composed, in its strict priority order, a small check asks whether
     it brought up the Check-in it was offered, and it is delivered, and the
     Threads and Curiosities it brought up are marked raised and the Journey
-    step it took is kept. When an Act Tier User asks for help directly,
-    what the reply does about it (a Formulation made at once, its
-    Observation, a Journey) is worked out before the reply is written and
-    kept once it is sent. Once the reply is sent, the Gap Match keeps a Gap
+    step it took is kept. Once the reply is sent, the Gap Match keeps a Gap
     note for each gap in a Journey the reply wasn't on that the User's
     latest texts filled. A struggling
     User is offered none of their Shared Photos back unless they asked for
@@ -98,10 +102,10 @@ class ReplyService:
         recent_messages: RecentMessagesReader,
         model_call_log: ModelCallLog,
         journey_steering: JourneySteering,
-        direct_ask: DirectAsk,
         gap_matcher: GapMatcher,
         understand_planner: UnderstandStagePlanner,
         reflect_planner: ReflectStagePlanner,
+        act_planner: ActStagePlanner,
         step_check: StepCheck,
     ) -> None:
         """Set up the service.
@@ -130,13 +134,12 @@ class ReplyService:
                 on the Casual Plan's shape.
             journey_steering: Lists the Journey steps each reply may take,
                 and keeps the one it took.
-            direct_ask: Works out what a reply does when an Act Tier User
-                asks for help, before it is written, and keeps it once sent.
             gap_matcher: Shows the Understanding and Director the Journey
                 gaps the User filled since their last message, and keeps
                 Gap notes once each reply is sent.
             understand_planner: Plans each reply on an Understand Journey.
             reflect_planner: Plans each reply on a Reflect Journey.
+            act_planner: Plans each reply on an Act Journey or a Direct ask.
             step_check: Judges a flagged step once its reply is sent.
         """
         self._reply_gate = reply_gate
@@ -154,10 +157,10 @@ class ReplyService:
         self._recent_messages = recent_messages
         self._model_call_log = model_call_log
         self._journey_steering = journey_steering
-        self._direct_ask = direct_ask
         self._gap_matcher = gap_matcher
         self._understand_planner = understand_planner
         self._reflect_planner = reflect_planner
+        self._act_planner = act_planner
         self._step_check = step_check
 
     def handle(
@@ -204,6 +207,29 @@ class ReplyService:
         reminded = self._thread_reminder.remind(
             snapshot, message.conversation_id, understanding.form.means
         )
+        if direction.direct_ask:
+            planned_ask = self._act_planner.plan_direct_ask(
+                snapshot,
+                understanding,
+                recent,
+                saved_memory,
+                direction.journey_id,
+                reminded,
+                self._knowledge_retrieval.candidates(
+                    snapshot, message.conversation_id, understanding.form.means
+                ),
+            )
+            self._reply_on_direct_ask(
+                message,
+                snapshot,
+                attempt,
+                gate_result,
+                recent,
+                saved_memory,
+                understanding,
+                planned_ask,
+            )
+            return
         stage_planner = self._stage_planners().get(direction.direction)
         if stage_planner is not None and direction.journey_id is not None:
             planned_stage = stage_planner.plan(
@@ -266,17 +292,6 @@ class ReplyService:
             understanding.form.look_up_past,
         )
         knowledge = self._knowledge_retrieval.recall(snapshot, plan.knowledge)
-        asked = self._direct_ask.prepare(
-            snapshot,
-            plan.act_ask,
-            AskContext(
-                recent=recent,
-                theories=planned.theories or {},
-                taken_step_id=(
-                    plan.journey_step.journey_step_id if plan.journey_step else None
-                ),
-            ),
-        )
         offered = (
             self._woven_check_ins.save(snapshot, planned.check_in)
             if planned.check_in is not None
@@ -285,11 +300,6 @@ class ReplyService:
         brief = replace(
             planned.brief,
             knowledge=knowledge,
-            journey=(
-                (*planned.brief.journey, asked.reply_section)
-                if asked is not None and asked.reply_section
-                else planned.brief.journey
-            ),
             woven_check_in=(
                 format_woven_check_in_for_reply(offered.woven)
                 if offered is not None
@@ -334,7 +344,6 @@ class ReplyService:
         self._journey_steering.record_taken(
             snapshot, message.conversation_id, plan.journey_step, journey_steps
         )
-        self._direct_ask.record(snapshot, message.conversation_id, asked)
         self._curiosity_raiser.record_reaction(due, plan.curiosity_taken)
         curiosities_asked = self._curiosity_raiser.mark_asked(
             snapshot, message.conversation_id, plan.curiosities, reply.texts
@@ -419,9 +428,72 @@ class ReplyService:
         self._check_step(snapshot, message.conversation_id, planned.stage_plan)
         self._match_gaps(snapshot, message.conversation_id)
 
+    def _reply_on_direct_ask(
+        self,
+        message: MessageToAnswer,
+        snapshot: UserSnapshot,
+        attempt: ReplyAttempt,
+        gate_result: ReplyNeeded,
+        recent: RecentMessages,
+        saved_memory: SavedMemory,
+        understanding: Understanding,
+        planned: PlannedDirectAsk,
+    ) -> None:
+        """Compose and send a reply on a Direct ask, then keep what it did.
+
+        Args:
+            message: The Message being answered.
+            snapshot: The User who sent it.
+            attempt: This try at the Message.
+            gate_result: What the house rules let through.
+            recent: The Recent Messages.
+            saved_memory: The User's saved memory.
+            understanding: The Understanding of the Message.
+            planned: What the Act Stage Planner planned.
+
+        Raises:
+            ReplyDroppedError: If a new text dropped the try before any of
+                the reply was sent.
+        """
+        memory = self._memory_retrieval.recall(
+            snapshot, saved_memory, [], understanding.form.look_up_past
+        )
+        brief = replace(
+            planned.brief,
+            knowledge=self._knowledge_retrieval.recall(snapshot, planned.knowledge),
+        )
+        attempt.raise_if_dropped()
+        reply = self._response_composer.compose(
+            recent,
+            snapshot,
+            brief,
+            memory=memory.text,
+            data_deletion_note=gate_result.data_deletion_note,
+        )
+        self._conversations.deliver_reply(
+            message.user_id,
+            message.conversation_id,
+            message.chat_id,
+            reply.parts,
+            snapshot.settings,
+            reply.sticker.id if reply.sticker else None,
+            None,
+            before_sending=attempt.start_sending,
+            reaction=reply.reaction,
+        )
+        self._act_planner.record_direct_ask(
+            snapshot,
+            message.conversation_id,
+            newest_incoming_message_id(recent.messages),
+            planned,
+        )
+        self._match_gaps(snapshot, message.conversation_id)
+
     def _stage_planners(
         self,
-    ) -> dict[Direction, UnderstandStagePlanner | ReflectStagePlanner]:
+    ) -> dict[
+        Direction, UnderstandStagePlanner | ReflectStagePlanner | ActStagePlanner
+    ]:
         """List the Stage Planner that plans each stage Direction.
 
         Returns:
@@ -430,6 +502,7 @@ class ReplyService:
         return {
             Direction.UNDERSTAND: self._understand_planner,
             Direction.REFLECT: self._reflect_planner,
+            Direction.ACT: self._act_planner,
         }
 
     def _check_step(

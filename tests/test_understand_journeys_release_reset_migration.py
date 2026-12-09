@@ -302,7 +302,6 @@ def test_the_migration_reloads_the_prompts_where_unedited(
         )
     assert '"plain_name"' in seeded_settings["formulation_prompt"]
     assert '"plain_name"' in seeded_settings["formulation_at_once_prompt"]
-    assert "Understand, step Explore" in seeded_settings["casual_planner_prompt"]
 
 
 def test_the_migration_keeps_prompts_an_admin_edited(

@@ -136,6 +136,7 @@ EXIT_CRITERIA_SETTINGS: Mapping[JourneyStepName, Setting[str]] = {
     JourneyStepName.TRY_AND_FOLLOW_UP: EXIT_CRITERIA_TRY_AND_FOLLOW_UP,
     JourneyStepName.REVIEW: EXIT_CRITERIA_REVIEW,
 }
+STAGE_PLANNED = frozenset({JourneyStage.REFLECT, JourneyStage.ACT})
 STAGE_TIERS: Mapping[JourneyStage, Tier] = {
     JourneyStage.UNDERSTAND: Tier.UNDERSTAND,
     JourneyStage.REFLECT: Tier.REFLECT,
@@ -1023,6 +1024,26 @@ def is_due_to_ask_again(journey: Journey, now: datetime) -> bool:
     )
 
 
+def is_direct_ask_journey(journey: Journey) -> bool:
+    """Say whether a Journey is the Understand Journey of a Direct ask.
+
+    It is made when an Act Tier User chose to look at why another time:
+    it has their words as an Observation and no Formulation yet.
+
+    Args:
+        journey: The Journey.
+
+    Returns:
+        True for an Understand Journey with an Observation and no
+        Formulation.
+    """
+    return (
+        journey.stage == JourneyStage.UNDERSTAND
+        and journey.formulation_id is None
+        and journey.observation_id is not None
+    )
+
+
 def is_paused_by_tier(journey: Journey, tier: Tier) -> bool:
     """Say whether a Journey's stage is above the User's Tier.
 
@@ -1136,11 +1157,12 @@ def offered_step_of(
         check_ins_paused: Whether the User paused Check-ins.
 
     Returns:
-        The step on the terms `step_terms_of` gives; None for a Reflect
-        Journey, which its Stage Planner plans, and wherever
-        `step_terms_of` gives none.
+        The step on the terms `step_terms_of` gives; None for a Reflect or
+        Act Journey, which its Stage Planner plans, for the Understand
+        Journey of a Direct ask, which the Act Stage Planner takes up, and
+        wherever `step_terms_of` gives none.
     """
-    if journey.stage == JourneyStage.REFLECT:
+    if journey.stage in STAGE_PLANNED or is_direct_ask_journey(journey):
         return None
     return step_terms_of(journey, tier, now, cap_reached, check_ins_paused)
 

@@ -9,6 +9,7 @@ from companion.core.chat_settings import CLAIM_CHECK_PROMPT
 from companion.core.curiosities import ASKED_CHECK_PROMPT
 from companion.core.models import ChatLine, ModelAnswer, PhotoImage, PlatformSettings
 from companion.core.platform_settings import (
+    ACT_STAGE_PLANNER_PROMPT,
     CASUAL_PLANNER_PROMPT,
     CHECK_IN_PROMPT,
     CONVERSATION_DIRECTOR_PROMPT,
@@ -60,6 +61,7 @@ class CallShape(StrEnum):
     CASUAL_PLANNER = "casual plan"
     UNDERSTAND_STAGE_PLANNER = "understand stage plan"
     REFLECT_STAGE_PLANNER = "reflect stage plan"
+    ACT_STAGE_PLANNER = "act stage plan"
     STEP_CHECK = "step check"
     REPLY = "reply"
     CHECK_IN = "check-in"
@@ -132,6 +134,9 @@ def shape_of(instructions: str, settings: PlatformSettings) -> CallShape:
     reflect_planner_prompt = settings.get(REFLECT_STAGE_PLANNER_PROMPT)
     if reflect_planner_prompt and instructions.endswith(reflect_planner_prompt):
         return CallShape.REFLECT_STAGE_PLANNER
+    act_planner_prompt = settings.get(ACT_STAGE_PLANNER_PROMPT)
+    if act_planner_prompt and instructions.endswith(act_planner_prompt):
+        return CallShape.ACT_STAGE_PLANNER
     casual_planner_prompt = settings.get(CASUAL_PLANNER_PROMPT)
     if casual_planner_prompt and instructions.endswith(casual_planner_prompt):
         return CallShape.CASUAL_PLANNER
@@ -298,7 +303,11 @@ class LoadTestChatModel:
                 )
             case CallShape.GAP_MATCH:
                 return json.dumps({"filled": []})
-            case CallShape.UNDERSTAND_STAGE_PLANNER | CallShape.REFLECT_STAGE_PLANNER:
+            case (
+                CallShape.UNDERSTAND_STAGE_PLANNER
+                | CallShape.REFLECT_STAGE_PLANNER
+                | CallShape.ACT_STAGE_PLANNER
+            ):
                 return json.dumps(
                     {"step_aim": "Ask about their day.", "check_step_exit": False}
                 )

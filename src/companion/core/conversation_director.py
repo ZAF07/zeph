@@ -28,6 +28,7 @@ from companion.core.direction_rules import (
     describe_direction_record,
     describe_listed_journey,
     fallback_choice,
+    handoff_choice,
     journeys_to_list,
     name_direction,
     read_director_choice,
@@ -55,6 +56,7 @@ from companion.core.models import (
     Journey,
     JourneyStage,
     ModelStep,
+    Tier,
     Understanding,
     UserSnapshot,
 )
@@ -75,6 +77,15 @@ from companion.core.understanding import (
 from companion.core.usage import UsageRecordingChatModel
 
 logger = logging.getLogger(__name__)
+
+DIRECT_ASK_OPTION = (
+    "Direct ask: they are on the Act Tier, so they may ask Zeph for help with "
+    "something about themselves. Pick it when their latest message asks for "
+    'help ("what can I do about always saying yes?", "how do I stop putting '
+    'things off?") or answers the choice Zeph offered them on it: answer '
+    '{"direction": "act", "direct_ask": true, "journey": null}. A general '
+    "question or a passing mention is not an ask."
+)
 
 
 def journey_names(
@@ -135,6 +146,7 @@ def describe_for_director(
     names: Mapping[UUID, str],
     recent: RecentMessages,
     gaps_filled: str = "",
+    may_direct_ask: bool = False,
 ) -> str:
     """Write what the Director is given.
 
@@ -151,17 +163,21 @@ def describe_for_director(
         recent: The Recent Messages.
         gaps_filled: The Journey gaps their words filled since their last
             message, written out; "" for none.
+        may_direct_ask: Whether it may pick a Direct ask (an Act Tier
+            User's).
 
     Returns:
         The time, the Understanding, any Journey gaps filled since their
         last message, the current Direction, the earlier Directions, the
-        Journeys it may pick and the recent messages.
+        Journeys it may pick, the Direct ask when it may pick one and the
+        recent messages.
     """
     earlier_lines = "\n".join(
         describe_direction_record(record, names) for record in earlier
     )
     journey_lines = "\n".join(describe_listed_journey(item) for item in listed)
     gaps_section = f"{gaps_filled}\n\n" if gaps_filled else ""
+    direct_ask_section = f"{DIRECT_ASK_OPTION}\n\n" if may_direct_ask else ""
     return (
         f"Time where they are: {format_local_time(snapshot.local_now)}\n\n"
         f"The Understanding of their latest message:\n"
@@ -170,7 +186,8 @@ def describe_for_director(
         f"{describe_current_direction(earlier[-1] if earlier else None, names)}\n\n"
         f"Earlier Directions in this Conversation, oldest first:\n"
         f"{earlier_lines or 'None yet.'}\n\n"
-        f"Journeys you may pick:\n{journey_lines}\n\n"
+        f"Journeys you may pick:\n{journey_lines or 'None.'}\n\n"
+        f"{direct_ask_section}"
         f"{describe_recent_messages(recent, snapshot.user.time_zone)}"
     )
 
@@ -235,10 +252,13 @@ class ConversationDirector:
 
         While a recognised Formulation is owed its summary, code picks its
         Understand Journey with no call (unless they are struggling or the
-        Safeguard was set off), so the reply sums it up. A Journey gap
-        their words filled since their last message is shown to the
-        Director as a reason to change to that Journey's stage. A Drift the
-        Director names is counted by `decide_drift`.
+        Safeguard was set off), so the reply sums it up; so too the
+        Direction their choice on a Direct ask leads to, right after it. A
+        Journey gap their words filled since their last message is shown to
+        the Director as a reason to change to that Journey's stage. An Act
+        Tier User's Director may also pick a Direct ask, so it is asked
+        even when no Journey could be picked. A Drift the Director names is
+        counted by `decide_drift`.
 
         Args:
             snapshot: The User being answered.
@@ -256,6 +276,12 @@ class ConversationDirector:
         now = self._clock.now()
         struggling = understanding.form.struggling
         safeguard_set_off = self._safeguard_set_off(snapshot, conversation_id)
+        may_direct_ask = snapshot.tier.includes(Tier.ACT)
+        handoff = (
+            None
+            if struggling or safeguard_set_off
+            else self._handoff(current, conversation_id)
+        )
         journeys = self._repositories.journeys.list_for_user(snapshot.user.id)
         formulations = (
             formulations_by_id(self._repositories, snapshot.user.id) if journeys else {}
@@ -268,21 +294,39 @@ class ConversationDirector:
         )
         listed = (
             []
-            if struggling or safeguard_set_off or not journeys or owed_summary
+            if struggling
+            or safeguard_set_off
+            or not journeys
+            or owed_summary
+            or handoff
             else self._list(snapshot, journeys, formulations, names, current, now)
         )
-        reason = skip_reason(struggling, safeguard_set_off, listed)
+        reason = skip_reason(struggling, safeguard_set_off, listed, may_direct_ask)
         if owed_summary is not None:
             reason = SUMMARY_REASON
             choice = DirectionChoice(Direction.UNDERSTAND, owed_summary.id, reason)
+        elif handoff is not None:
+            reason = handoff.reason
+            choice = handoff
         elif reason is not None:
             choice = DirectionChoice(Direction.CASUAL, None, reason)
         else:
             description = describe_for_director(
-                snapshot, understanding, earlier, listed, names, recent, gaps_filled
+                snapshot,
+                understanding,
+                earlier,
+                listed,
+                names,
+                recent,
+                gaps_filled,
+                may_direct_ask,
             )
-            asked = self._ask(snapshot, description, listed)
-            choice = asked if asked is not None else fallback_choice(current, listed)
+            asked = self._ask(snapshot, description, listed, may_direct_ask)
+            choice = (
+                asked
+                if asked is not None
+                else fallback_choice(current, listed, may_direct_ask)
+            )
         drift = decide_drift(
             choice,
             current,
@@ -304,9 +348,35 @@ class ConversationDirector:
             asked_director=reason is None,
             made_at=now,
             drifted=drift.counted,
+            direct_ask=choice.direct_ask,
         )
         self._repositories.directions.add(record)
         return record
+
+    def _handoff(
+        self, current: DirectionRecord | None, conversation_id: UUID
+    ) -> DirectionChoice | None:
+        """Find the Direction a Direct ask choice just made leads to.
+
+        Args:
+            current: The Conversation's latest Direction record; None for none.
+            conversation_id: The Conversation being replied in.
+
+        Returns:
+            That Direction; None when the latest reply wasn't a Direct ask
+            they chose on, or its Journey is gone.
+        """
+        if current is None or not current.direct_ask:
+            return None
+        records = self._repositories.direct_asks.list_for_conversation(conversation_id)
+        choice = handoff_choice(current, records[-1] if records else None)
+        if (
+            choice is not None
+            and choice.direction != Direction.CASUAL
+            and choice.journey_id is None
+        ):
+            return None
+        return choice
 
     def _safeguard_set_off(self, snapshot: UserSnapshot, conversation_id: UUID) -> bool:
         """Say whether the Safeguard was set off in this Conversation.
@@ -447,6 +517,7 @@ class ConversationDirector:
         snapshot: UserSnapshot,
         description: str,
         listed: Sequence[ListedJourney],
+        may_direct_ask: bool,
     ) -> DirectionChoice | None:
         """Ask the model to pick the Direction.
 
@@ -454,6 +525,7 @@ class ConversationDirector:
             snapshot: The User being answered.
             description: What the Director is given.
             listed: The Journeys it may pick.
+            may_direct_ask: Whether it may pick a Direct ask.
 
         Returns:
             The checked choice; None if the call failed or the answer can't
@@ -464,7 +536,7 @@ class ConversationDirector:
         except Exception:
             logger.exception("The Director's call failed; using the fallback Direction")
             return None
-        choice = read_director_choice(answer, listed)
+        choice = read_director_choice(answer, listed, may_direct_ask)
         if choice is None:
             logger.warning(
                 "The Director's answer couldn't be read or picked what it may not; "

@@ -17,6 +17,7 @@ from companion.adapters.http.eval_api import build_eval_api_router
 from companion.adapters.http.eval_case_api import build_eval_case_api_router
 from companion.adapters.telegram.webhook import build_telegram_webhook_router
 from companion.core.act_ask import DirectAsk
+from companion.core.act_planner import ActStagePlanner
 from companion.core.admin_users import AdminUserService
 from companion.core.casual_planner import CasualPlanner
 from companion.core.chat_settings import SettingsTools
@@ -292,6 +293,7 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             clock=dependencies.clock,
             journey_inviter=journey_inviter,
         ),
+        embedder=dependencies.embedder,
     )
     reply_service = ReplyService(
         reply_gate=reply_gate,
@@ -309,12 +311,6 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
         model_call_log=model_call_log,
         journey_steering=JourneySteering(
             repositories=dependencies.repositories,
-            embedder=dependencies.embedder,
-            clock=dependencies.clock,
-        ),
-        direct_ask=DirectAsk(
-            repositories=dependencies.repositories,
-            chat_model=chat_model,
             embedder=dependencies.embedder,
             clock=dependencies.clock,
         ),
@@ -348,6 +344,18 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             chat_model=chat_model,
             embedder=dependencies.embedder,
             clock=dependencies.clock,
+        ),
+        act_planner=ActStagePlanner(
+            repositories=dependencies.repositories,
+            chat_model=chat_model,
+            embedder=dependencies.embedder,
+            clock=dependencies.clock,
+            direct_ask=DirectAsk(
+                repositories=dependencies.repositories,
+                chat_model=chat_model,
+                embedder=dependencies.embedder,
+                clock=dependencies.clock,
+            ),
         ),
         step_check=step_check,
         casual_planner=CasualPlanner(

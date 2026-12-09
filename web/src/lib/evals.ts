@@ -72,12 +72,17 @@ export const evalDetails: Record<EvalName, { label: string; checks: string }> =
     step_check: {
       label: "Step Check",
       checks:
-        "Runs the Step Check call alone on a made-up Conversation at Share, Validate or a Reflect step, ending with Zeph’s reply. It judges the expected result, and its quote is word for word from the User’s messages; an unreadable answer fails.",
+        "Runs the Step Check call alone on a made-up Conversation at Share, Validate, a Reflect step or an Act step, ending with Zeph’s reply. It judges the expected result, and its quote is word for word from the User’s messages; an unreadable answer fails.",
     },
     reflect_stage_planner: {
       label: "Reflect Stage Planner",
       checks:
         "Runs the Reflect Stage Planner call alone on a made-up Reflect Journey at one step and the recent messages. It flags the step for the Step Check as expected, and its step aim holds the words asked for and none it must not; an unreadable answer fails.",
+    },
+    act_stage_planner: {
+      label: "Act Stage Planner",
+      checks:
+        "Runs the Act Stage Planner call alone on a made-up Act Journey at one step and the recent messages. It flags the step for the Step Check as expected, and its step aim holds the words asked for and none it must not; an unreadable answer fails.",
     },
   };
 

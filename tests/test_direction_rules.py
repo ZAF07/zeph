@@ -14,6 +14,7 @@ from companion.core.direction_rules import (
     ListingFacts,
     describe_listed_journey,
     fallback_choice,
+    handoff_choice,
     journeys_to_list,
     read_director_choice,
     skip_reason,
@@ -27,8 +28,10 @@ from companion.core.journey_rules import (
     reach_step,
     schedule_step,
     start_step,
+    understand_journey,
 )
 from companion.core.models import (
+    DirectAskRecord,
     Direction,
     DirectionRecord,
     Journey,
@@ -281,3 +284,79 @@ def test_turns_held_counts_on_while_the_direction_and_journey_stay() -> None:
     assert turns_held(current, DirectionChoice(Direction.REFLECT, uuid4(), "")) == 1
     assert turns_held(current, DirectionChoice(Direction.CASUAL, None, "")) == 1
     assert turns_held(None, DirectionChoice(Direction.CASUAL, None, "")) == 1
+
+
+DIRECT_ASK_ANSWER = json.dumps(
+    {"direction": "act", "direct_ask": True, "journey": None, "reason": "Help."}
+)
+
+
+def test_an_act_tier_users_director_is_asked_with_no_journey() -> None:
+    assert skip_reason(False, False, [], may_direct_ask=True) is None
+    assert skip_reason(True, False, [], may_direct_ask=True) == STRUGGLING_REASON
+
+
+def test_a_direct_ask_is_read_only_when_offered() -> None:
+    assert read_director_choice(DIRECT_ASK_ANSWER, [], may_direct_ask=True) == (
+        DirectionChoice(Direction.ACT, None, "Help.", direct_ask=True)
+    )
+    assert read_director_choice(DIRECT_ASK_ANSWER, [], may_direct_ask=False) is None
+
+
+def test_the_another_time_journey_picked_is_a_direct_ask_on_it() -> None:
+    another = replace(listed(JourneyStage.UNDERSTAND)[0], direct_ask=True)
+    for direction in ("act", "understand"):
+        answer = json.dumps({"direction": direction, "journey": 1, "reason": "Yes."})
+        assert read_director_choice(answer, [another], may_direct_ask=True) == (
+            DirectionChoice(Direction.ACT, another.journey_id, "Yes.", True)
+        )
+
+
+def test_the_another_time_journey_is_listed_only_for_the_act_tier() -> None:
+    journey = understand_journey(USER_ID, uuid4(), "They say yes.", NOW)
+
+    assert listed_ids([journey], tier=Tier.ACT) == [journey.id]
+    assert listed_ids([journey], tier=Tier.REFLECT) == []
+
+
+def test_a_failed_call_keeps_a_direct_ask_while_one_may_be_picked() -> None:
+    current = replace(record(Direction.ACT, None), direct_ask=True)
+
+    assert fallback_choice(current, [], may_direct_ask=True) == DirectionChoice(
+        Direction.ACT, None, FAILED_KEEP_REASON, direct_ask=True
+    )
+    assert fallback_choice(current, [], may_direct_ask=False).direction == (
+        Direction.CASUAL
+    )
+
+
+def ask_record(
+    current: DirectionRecord, direction: Direction | None, journey_id: UUID | None
+) -> DirectAskRecord:
+    """A Direct ask record for the current reply."""
+    return DirectAskRecord(
+        id=uuid4(),
+        user_id=USER_ID,
+        conversation_id=current.conversation_id,
+        message_id=current.message_id,
+        act_ask=None,
+        step_aim="Offer.",
+        next_direction=direction,
+        next_journey_id=journey_id,
+        made_at=NOW,
+    )
+
+
+def test_the_choice_leads_only_the_very_next_reply() -> None:
+    journey_id = uuid4()
+    current = replace(record(Direction.ACT, None), direct_ask=True)
+    chosen = ask_record(current, Direction.ACT, journey_id)
+
+    choice = handoff_choice(current, chosen)
+
+    assert choice is not None
+    assert (choice.direction, choice.journey_id) == (Direction.ACT, journey_id)
+    assert handoff_choice(current, ask_record(current, None, None)) is None
+    later = replace(current, message_id=uuid4())
+    assert handoff_choice(later, chosen) is None
+    assert handoff_choice(replace(current, direct_ask=False), chosen) is None

@@ -386,6 +386,7 @@ def test_core_services_list_their_prompt_and_model_settings(
         "Casual Planner",
         "Understand Stage Planner",
         "Reflect Stage Planner",
+        "Act Stage Planner",
         "Step Check",
         "Response composition",
         "Gap Match",
@@ -405,7 +406,7 @@ def test_core_services_list_their_prompt_and_model_settings(
         "Personal Sticker keeping",
         "Check-ins",
     ]
-    service = response["services"][7]
+    service = response["services"][8]
     assert service["prompt_key"] == "response_prompt"
     assert service["model_key"] == "response_model"
     assert service["thinking_key"] == "response_thinking"

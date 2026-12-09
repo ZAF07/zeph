@@ -1,16 +1,10 @@
 import json
 import logging
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
 from typing import Any
 from uuid import UUID, uuid4
 
-from companion.core.act_ask import (
-    describe_act_ask,
-    describe_earlier_act_ask,
-    open_theories,
-    read_act_ask,
-)
 from companion.core.curiosities import (
     DueCuriosities,
     NumberedCuriosity,
@@ -29,7 +23,6 @@ from companion.core.formulation_read import (
     describe_formulations_for_casual_planner,
     read_formulations_said,
 )
-from companion.core.formulation_rules import count_evidence_by_formulation
 from companion.core.journeys import (
     NO_JOURNEY_STEPS,
     JourneySteps,
@@ -75,7 +68,6 @@ from companion.core.models import (
     Direction,
     Directness,
     Feature,
-    Formulation,
     JourneyStage,
     KnowledgeEntry,
     KnowledgeLookup,
@@ -89,7 +81,6 @@ from companion.core.models import (
     ThreadLeftAlone,
     ThreadReaction,
     ThreadToBringUp,
-    Tier,
     Understanding,
     UnderstandingForm,
     UserSnapshot,
@@ -103,8 +94,6 @@ from companion.core.platform_settings import (
     CURIOSITY_HELD_WHEN_ASKING_WHY,
     FOLLOW_UPS_PER_CONVERSATION,
     HOME_GOALS_MEMORY_CATEGORY,
-    INVITATION_LINES_ACT_NO_FORMULATION,
-    INVITATION_LINES_ACT_OPEN_FORMULATIONS,
     PERSONA_OUTLOOK,
     REPLY_ASK_WHY_NOTE,
     thinking_to_use,
@@ -181,8 +170,6 @@ class PlannedReply:
             none.
         shape: Its shape as recorded in the Model Call Log; None when not
             kept.
-        theories: The theories it was shown for a direct ask, by number;
-            None when it wasn't shown the direct-ask section.
     """
 
     casual_plan: CasualPlan
@@ -191,7 +178,6 @@ class PlannedReply:
     may_send_photo: bool = True
     check_in: WovenCheckIn | None = None
     shape: CasualPlanShape | None = None
-    theories: Mapping[int, Formulation] | None = None
 
 
 def format_earlier_casual_plan(casual_plan: CasualPlan) -> str:
@@ -206,7 +192,7 @@ def format_earlier_casual_plan(casual_plan: CasualPlan) -> str:
         supporting Move: none; asked why: no. Let them vent. Next Move in
         mind: Plan steps, once they've let it out. Learning aim (learning,
         from the conversation): understand what set it off. Still missing:
-        who was there.", then a direct ask for help it read, if any."
+        who was there."
     """
     asked_why = "yes" if casual_plan.asked_why else "no"
     form = casual_plan.form
@@ -228,8 +214,6 @@ def format_earlier_casual_plan(casual_plan: CasualPlan) -> str:
         parts.append(f"Next Move in mind: {casual_plan.next_move}{why}.")
     if form.learning_aim:
         parts.append(format_learning_aim(form.learning_aim))
-    if form.act_ask:
-        parts.append(describe_earlier_act_ask(form.act_ask))
     return " ".join(parts)
 
 
@@ -859,7 +843,6 @@ def read_casual_plan_form(
     check_in_kinds: Sequence[CheckInKind] = (),
     formulations: FormulationsInMind = NO_FORMULATIONS_IN_MIND,
     journey_steps: JourneySteps = NO_JOURNEY_STEPS,
-    theories: Mapping[int, Formulation] | None = None,
 ) -> CasualPlanForm | None:
     """Read the Casual Planner model's JSON form.
 
@@ -876,9 +859,7 @@ def read_casual_plan_form(
     sayable ones, and kept only when the Read is said. The Journey Step
     taken is named by its number among those shown; one it may take only
     if the User raised it is dropped when they didn't, and a step taken
-    becomes the Learning Aim. A direct ask for help is read only when the
-    direct-ask section was shown (`theories` given), its theory named by
-    number among those shown.
+    becomes the Learning Aim.
 
     Args:
         answer: The model's answer.
@@ -890,8 +871,6 @@ def read_casual_plan_form(
             Check-in was due.
         formulations: The Formulations it was shown.
         journey_steps: The Journey steps it was shown, by number.
-        theories: The theories it was shown for a direct ask, by number;
-            None when it wasn't shown the direct-ask section.
 
     Returns:
         The form, or None if it has no JSON object naming a Need.
@@ -948,11 +927,6 @@ def read_casual_plan_form(
             formulations.sayable,
         ),
         journey_step=read_taken_step(parsed.get("journey_step"), journey_steps),
-        act_ask=(
-            read_act_ask(parsed.get("act_ask"), theories)
-            if theories is not None
-            else None
-        ),
     )
     return keep_held_back_threads_alone(apply_taken_step(form, journey_steps), reminded)
 
@@ -1307,20 +1281,6 @@ def describe_casual_plan_shape(
     )
 
 
-def may_ask_directly(snapshot: UserSnapshot, understanding: UnderstandingForm) -> bool:
-    """Say whether the Casual Planner is shown how to answer a direct ask for help.
-
-    Args:
-        snapshot: The User being answered.
-        understanding: How the Companion understood the Message.
-
-    Returns:
-        True for an Act Tier User who isn't struggling: a struggling User
-        is listened to first, and other Tiers get today's reply.
-    """
-    return snapshot.tier.includes(Tier.ACT) and not understanding.struggling
-
-
 def invited_stages(
     due: DueCuriosities, journey_steps: JourneySteps
 ) -> frozenset[JourneyStage]:
@@ -1456,11 +1416,6 @@ class CasualPlanner:
             earlier,
             snapshot.settings.get(FOLLOW_UPS_PER_CONVERSATION),
         )
-        theories = (
-            self._theories(snapshot)
-            if may_ask_directly(snapshot, understanding.form)
-            else None
-        )
         knowledge_entries = number_knowledge_entries(knowledge_candidates)
         previous_plans = self._previous_conversation_plans(recent)
         previous_where = previous_plans[-1].form.where_we_are if previous_plans else ""
@@ -1492,15 +1447,6 @@ class CasualPlanner:
                     journey_steps,
                     invitation_lines(snapshot),
                     invited_stages(due, journey_steps),
-                )
-                + (
-                    describe_act_ask(
-                        theories,
-                        snapshot.settings.get(INVITATION_LINES_ACT_NO_FORMULATION),
-                        snapshot.settings.get(INVITATION_LINES_ACT_OPEN_FORMULATIONS),
-                    )
-                    if theories is not None
-                    else ""
                 ),
             ),
             reminded,
@@ -1509,7 +1455,6 @@ class CasualPlanner:
             check_in_kinds,
             past_days.append,
             journey_steps=journey_steps,
-            theories=theories,
         )
         if model_form is None:
             need = fallback_need(needs)
@@ -1533,7 +1478,6 @@ class CasualPlanner:
             or bool(form.curiosities)
             or form.follow_up_curiosity
             or form.journey_step is not None
-            or form.act_ask is not None
         )
         picked = pick_moves(need, needs, moves, form)
         if asks_another_question:
@@ -1588,23 +1532,6 @@ class CasualPlanner:
             may_send_photo=may_send_photo(understanding.form, form),
             check_in=woven_check_in_from_plan(snapshot, form, check_in_kinds),
             shape=shape,
-            theories=theories,
-        )
-
-    def _theories(self, snapshot: UserSnapshot) -> dict[int, Formulation]:
-        """Number the theories an Act Tier User could hear when they ask directly.
-
-        Args:
-            snapshot: The User being answered.
-
-        Returns:
-            Their open theories, by number.
-        """
-        store = self._repositories.formulations
-        user_id = snapshot.user.id
-        return open_theories(
-            store.list_for_user(user_id),
-            count_evidence_by_formulation(store.list_assessed(user_id)),
         )
 
     def _previous_conversation_plans(self, recent: RecentMessages) -> list[CasualPlan]:
@@ -1675,7 +1602,6 @@ class CasualPlanner:
         on_past_day_read: Callable[[str], None],
         formulations: FormulationsInMind = NO_FORMULATIONS_IN_MIND,
         journey_steps: JourneySteps = NO_JOURNEY_STEPS,
-        theories: Mapping[int, Formulation] | None = None,
     ) -> CasualPlanForm | None:
         """Ask the model to fill in the form, with the Outlook before the prompt.
 
@@ -1693,8 +1619,6 @@ class CasualPlanner:
                 tool read.
             formulations: The Formulations it was shown.
             journey_steps: The Journey steps it was shown.
-            theories: The theories it was shown for a direct ask; None when
-                it wasn't shown the direct-ask section.
 
         Returns:
             The form; None if the call failed or the answer can't be read.
@@ -1726,7 +1650,6 @@ class CasualPlanner:
             check_in_kinds,
             formulations,
             journey_steps,
-            theories,
         )
         if form is None:
             logger.warning(

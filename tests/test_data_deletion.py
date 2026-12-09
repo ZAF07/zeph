@@ -351,9 +351,24 @@ def add_journey(
     )
     connection.execute(
         text(
-            "INSERT INTO change_plans (id, user_id, journey_id, goal, status, "
-            "created_at, updated_at) VALUES (gen_random_uuid(), :user_id, "
-            ":journey_id, 'say no more', 'active', :now, :now)"
+            "INSERT INTO change_plans (id, user_id, journey_id, goal, goal_context, "
+            "tries, status, created_at, updated_at) VALUES (gen_random_uuid(), "
+            ":user_id, :journey_id, 'say no more', CAST(:context AS jsonb), "
+            "CAST(:tries AS jsonb), 'active', :now, :now)"
+        ),
+        values
+        | {
+            "context": '{"note": "the change", "exchange": []}',
+            "tries": '[{"at": "2026-11-20T10:00:00+00:00", "how_it_went": "ok", '
+            '"context": {"note": "a try", "exchange": []}}]',
+        },
+    )
+    connection.execute(
+        text(
+            "INSERT INTO direct_asks (id, user_id, conversation_id, message_id, "
+            "step_aim, made_at) VALUES (gen_random_uuid(), :user_id, "
+            ":conversation_id, (SELECT id FROM conversation_messages "
+            "WHERE conversation_id = :conversation_id LIMIT 1), 'Offer.', :now)"
         ),
         values,
     )

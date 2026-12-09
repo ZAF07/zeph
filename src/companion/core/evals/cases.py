@@ -2242,6 +2242,52 @@ def read_reflect_planner_case(key: str, content: dict[str, Any]) -> ReflectPlann
 
 
 @dataclass(frozen=True)
+class ActPlannerCase(ReflectPlannerCase):
+    """A made-up moment on an Act Journey and how its reply should be planned.
+
+    Its fields are a Reflect case's, its step an Act step: the Journey is
+    about the possible reason they recognised, with no Change Plan.
+    """
+
+
+def read_act_planner_case(key: str, content: dict[str, Any]) -> ActPlannerCase:
+    """Read an Act Stage Planner case and check it can be checked.
+
+    Args:
+        key: The case's key.
+        content: As for a Reflect Stage Planner case, with an Act `step`.
+
+    Returns:
+        The case.
+
+    Raises:
+        InvalidEvalCaseError: If the step isn't an Act step, or the last
+            message isn't the User's.
+    """
+    problems: dict[str, str] = {}
+    step = JourneyStepName(content["step"])
+    if step not in STEPS_BY_STAGE[JourneyStage.ACT]:
+        problems["step"] = "Pick a step of the Act stage."
+    messages = read_case_messages(content)
+    if not messages or not messages[-1].from_person:
+        problems["messages"] = "End with the User's latest message."
+    if problems:
+        raise InvalidEvalCaseError(
+            f"{key} can't be checked: " + "; ".join(problems.values()), problems
+        )
+    return ActPlannerCase(
+        id=key,
+        hypothesis=content["hypothesis"].strip(),
+        plain_name=content["plain_name"].strip(),
+        step=step,
+        messages=messages,
+        expect_check=bool(content.get("expect_check")),
+        aim_has_one_of=read_text_lines(content.get("aim_has_one_of")),
+        aim_lacks=read_text_lines(content.get("aim_lacks")),
+    )
+
+
+@dataclass(frozen=True)
 class StepCheckCase:
     """A made-up Conversation on a Journey step and how it should be judged.
 

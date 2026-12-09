@@ -29,6 +29,7 @@ from companion.core.models import ChatLine, ChatRole, Direction, PhotoImage
 from companion.core.move_outcomes import read_move_outcome_keeping_answer
 from companion.core.personal_stickers import read_stickers_to_keep
 from companion.core.platform_settings import (
+    ACT_STAGE_PLANNER_PROMPT,
     CASUAL_PLANNER_PROMPT,
     CHECK_IN_PROMPT,
     CONVERSATION_DIRECTOR_PROMPT,
@@ -119,6 +120,10 @@ def test_every_call_shape_is_told_apart_by_its_instructions(engine: Engine) -> N
     assert (
         shape_of(f"{outlook}\n\n{settings.get(REFLECT_STAGE_PLANNER_PROMPT)}", settings)
         == CallShape.REFLECT_STAGE_PLANNER
+    )
+    assert (
+        shape_of(f"{outlook}\n\n{settings.get(ACT_STAGE_PLANNER_PROMPT)}", settings)
+        == CallShape.ACT_STAGE_PLANNER
     )
     assert shape_of(settings.get(STEP_CHECK_PROMPT), settings) == CallShape.STEP_CHECK
     assert (

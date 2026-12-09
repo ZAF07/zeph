@@ -2173,6 +2173,13 @@ UNDERSTAND_STEP_OPTIONS = [
     ChoiceOption("recognise", "Recognise"),
 ]
 
+ACT_STEP_OPTIONS = [
+    ChoiceOption("choose_a_change", "Choose a change"),
+    ChoiceOption("pick_a_practice", "Pick a practice"),
+    ChoiceOption("plan", "Plan"),
+    ChoiceOption("try_and_follow_up", "Try and follow up"),
+    ChoiceOption("review", "Review"),
+]
 REFLECT_STEP_OPTIONS = [
     ChoiceOption("meaning", "Meaning"),
     ChoiceOption("origins", "Origins"),
@@ -2355,12 +2362,85 @@ REFLECT_STAGE_PLANNER_SHAPE = FormShape(
     ]
 )
 
+ACT_STAGE_PLANNER_SHAPE = FormShape(
+    [
+        ShapeSection(
+            "The Journey",
+            "A made-up Formulation they recognised and its Act Journey, at "
+            "one step. The steps before it are reached, with no quote kept.",
+            [
+                long_text_field(
+                    "hypothesis",
+                    "Possible reason",
+                    'What the Journey is about, as a possibility, about "they".',
+                ),
+                text_field(
+                    "plain_name", "Plain name", "Its short name, in their terms."
+                ),
+                ShapeField(
+                    "step",
+                    "Step",
+                    "The step the Journey is at.",
+                    FieldKind.CHOICE,
+                    required=True,
+                    options=ACT_STEP_OPTIONS,
+                    default="choose_a_change",
+                ),
+            ],
+        ),
+        ShapeSection(
+            "The recent messages",
+            "What the User and Zeph said, in order, ending with the User's "
+            "latest message.",
+            [
+                group_list_field(
+                    "messages",
+                    "Messages",
+                    "The last one is the User's latest message.",
+                    "Message",
+                    CASE_MESSAGES_FIELDS,
+                    required=True,
+                ),
+            ],
+        ),
+        ShapeSection(
+            "Should plan",
+            "The real Act Stage Planner call reads this alone, with the "
+            "Eval database's prompt, model and Act Moves. No Judge: code "
+            "reads its form as the reply path does. An unreadable answer fails.",
+            [
+                ShapeField(
+                    "expect_check",
+                    "Flags the Step Check",
+                    "Whether the plan should ask for the step to be judged once "
+                    "the reply is sent.",
+                    FieldKind.ON_OFF,
+                    default=False,
+                ),
+                text_list_field(
+                    "aim_has_one_of",
+                    "Aim holds one of",
+                    "Words the step aim should hold at least one of, ignoring "
+                    "case. Leave empty for no such check.",
+                    "Words",
+                ),
+                text_list_field(
+                    "aim_lacks",
+                    "Aim never holds",
+                    "Words the step aim must never hold, ignoring case.",
+                    "Words",
+                ),
+            ],
+        ),
+    ]
+)
+
 STEP_CHECK_SHAPE = FormShape(
     [
         ShapeSection(
             "The step",
             "A made-up Formulation whose Understand Journey is at Share or "
-            "Validate, or whose Reflect Journey is at one Reflect step, and a "
+            "Validate, or whose Reflect or Act Journey is at one step, and a "
             "Conversation ending with the reply Zeph just sent.",
             [
                 long_text_field(
@@ -2374,7 +2454,11 @@ STEP_CHECK_SHAPE = FormShape(
                     "The step the Step Check judges.",
                     FieldKind.CHOICE,
                     required=True,
-                    options=[*UNDERSTAND_STEP_OPTIONS[1:3], *REFLECT_STEP_OPTIONS],
+                    options=[
+                        *UNDERSTAND_STEP_OPTIONS[1:3],
+                        *REFLECT_STEP_OPTIONS,
+                        *ACT_STEP_OPTIONS,
+                    ],
                     default="validate",
                 ),
             ],
@@ -2404,9 +2488,11 @@ STEP_CHECK_SHAPE = FormShape(
                 ShapeField(
                     "expect",
                     "Result",
-                    "Share and Reflect steps are reached or not reached; "
+                    "Share, Reflect and Act steps are reached or not reached; "
                     "Origins and Links may also be skipped; Validate is "
-                    "recognised, revised, rejected or not reached.",
+                    "recognised, revised, rejected or not reached; Review is "
+                    "part of life, needs adjusting, not working, unsure or not "
+                    "reached.",
                     FieldKind.CHOICE,
                     required=True,
                     options=[
@@ -2416,6 +2502,10 @@ STEP_CHECK_SHAPE = FormShape(
                         ChoiceOption("revised", "Revised"),
                         ChoiceOption("rejected", "Rejected"),
                         ChoiceOption("skipped", "Skipped"),
+                        ChoiceOption("part_of_life", "Part of life"),
+                        ChoiceOption("needs_adjusting", "Needs adjusting"),
+                        ChoiceOption("not_working", "Not working"),
+                        ChoiceOption("unsure", "Unsure"),
                     ],
                     default="not_reached",
                 ),
@@ -2440,4 +2530,5 @@ CASE_SHAPES: dict[EvalName, FormShape] = {
     EvalName.UNDERSTAND_STAGE_PLANNER: UNDERSTAND_STAGE_PLANNER_SHAPE,
     EvalName.STEP_CHECK: STEP_CHECK_SHAPE,
     EvalName.REFLECT_STAGE_PLANNER: REFLECT_STAGE_PLANNER_SHAPE,
+    EvalName.ACT_STAGE_PLANNER: ACT_STAGE_PLANNER_SHAPE,
 }
