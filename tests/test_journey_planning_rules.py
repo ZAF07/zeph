@@ -1,5 +1,4 @@
 from collections.abc import Sequence
-from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
@@ -14,22 +13,17 @@ from companion.core.journey_judging import (
 )
 from companion.core.journey_rules import (
     JourneyLimits,
-    OfferedStep,
     accept_invitation,
     apply_brush_off,
     apply_no,
     new_journey,
 )
 from companion.core.journeys import (
-    JourneySteps,
     PlannedInvitation,
-    apply_taken_step,
     invitation_curiosity,
     plan_invitation,
-    read_taken_step,
 )
 from companion.core.models import (
-    CasualPlanForm,
     Curiosity,
     CuriosityAim,
     CuriosityState,
@@ -38,8 +32,6 @@ from companion.core.models import (
     JourneyStage,
     JourneyStatus,
     JourneyStepStatus,
-    LearningAimPurpose,
-    TakenJourneyStep,
     Tier,
 )
 from tests.test_formulation_rules import EXPLORING, SUPPORTED, formulation
@@ -269,55 +261,6 @@ def test_applying_a_step_answer() -> None:
     assert scheduled is not None and scheduled.steps[0].scheduled_at == later
     assert brushed is not None and brushed.brush_offs == 1
     assert not_reached == journey
-
-
-def steps_offering(journey: Journey) -> JourneySteps:
-    """The Journey steps shown to a Casual Plan: one, not held back."""
-    offered = OfferedStep(
-        journey=journey,
-        step=journey.steps[0],
-        only_if_they_raise=False,
-        follow_up_due=False,
-    )
-    return JourneySteps(offered={1: offered}, descriptions={1: ""})
-
-
-def test_the_form_keeps_only_a_step_it_was_shown_and_makes_it_the_learning_aim() -> (
-    None
-):
-    journey = accept_invitation(a_journey(), NOW, None)
-    steps = steps_offering(journey)
-
-    taken = read_taken_step({"number": 1, "raised_by_user": False}, steps)
-    assert taken == TakenJourneyStep(journey.steps[0].id, raised_by_user=False)
-    assert read_taken_step({"number": 2}, steps) is None
-    assert read_taken_step({"number": True}, steps) is None
-    assert read_taken_step("1", steps) is None
-
-    form = apply_taken_step(
-        CasualPlanForm(need="Just chatting", journey_step=taken), steps
-    )
-    assert form.learning_aim is not None
-    assert form.learning_aim.purpose == LearningAimPurpose.JOURNEY
-    assert form.learning_aim.journey_step_id == journey.steps[0].id
-    assert form.learning_aim.aim == journey.steps[0].goal
-
-
-def test_a_step_offered_only_if_they_raise_it_is_dropped_when_zeph_raises_it() -> None:
-    journey = accept_invitation(a_journey(), NOW, None)
-    steps = steps_offering(journey)
-    held = JourneySteps(
-        offered={1: replace(steps.offered[1], only_if_they_raise=True)},
-        descriptions=steps.descriptions,
-    )
-    taken = TakenJourneyStep(journey.steps[0].id, raised_by_user=False)
-
-    form = apply_taken_step(
-        CasualPlanForm(need="Just chatting", journey_step=taken), held
-    )
-
-    assert form.journey_step is None
-    assert form.learning_aim is None
 
 
 def test_a_second_brush_off_on_an_ask_once_more_invitation_closes_it() -> None:

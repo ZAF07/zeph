@@ -25,7 +25,6 @@ from companion.core.change_plan_rules import (
     with_review,
     with_try,
 )
-from companion.core.formulation_read import is_whole_number
 from companion.core.formulation_rules import mark_shared
 from companion.core.gap_notes import describe_gap_notes_for
 from companion.core.journey_evidence import WITH_CONTEXT, evidence_context_for
@@ -84,6 +83,7 @@ from companion.core.platform_settings import (
 from companion.core.ports import Clock, Embedder, Repositories
 from companion.core.timing import local_now
 from companion.core.transcripts import to_transcript_lines
+from companion.core.understanding import is_whole_number
 from companion.core.usage import UsageRecordingChatModel
 
 logger = logging.getLogger(__name__)

@@ -5,9 +5,7 @@ from datetime import datetime, timedelta
 from typing import Any
 from uuid import UUID
 
-from companion.core.change_plan_rules import new_change_plan
 from companion.core.evals.cases import (
-    EvalMemory,
     UnderstandingCase,
     UnderstandingMessage,
 )
@@ -31,14 +29,11 @@ from companion.core.evals.understanding_checks import (
     ObservedUnderstanding,
     check_steps,
 )
-from companion.core.journey_rules import practices_now_journey
 from companion.core.models import (
     CasualPlan,
     CheckInFrequency,
-    KnowledgeLinkKind,
     ModelCall,
     ModelStep,
-    Tier,
     Understanding,
 )
 from companion.core.ports import ChatModel, Repositories
@@ -154,7 +149,6 @@ def describe_what_was_done(
         read_formed=read_formed,
         read_said=read_formed and form.say_read,
         learning_aim=form.learning_aim,
-        formulation_said=bool(form.formulations_said),
     )
 
 
@@ -406,40 +400,6 @@ def message_facts(checked: CheckedMessage) -> dict[str, Any]:
     return {"text": checked.text, "passed": checked.passed, "call": checked.call}
 
 
-def start_act_journey(
-    companion: EvalCompanion, user_id: UUID, memory: EvalMemory
-) -> None:
-    """Give the made-up person the Act Tier and an Act Journey at Pick a practice.
-
-    The case's practices are linked `targets` the Formulation's knowledge
-    entry, so Pick a practice offers them.
-
-    Args:
-        companion: The app on the Eval database.
-        user_id: The made-up person.
-        memory: Their made-up memory, with its Act Journey.
-    """
-    act = memory.act_journey
-    if act is None:
-        return
-    formulation = memory.formulations[act.formulation - 1]
-    for practice in act.practices:
-        companion.link_knowledge(
-            practice, formulation.knowledge, KnowledgeLinkKind.TARGETS
-        )
-    repositories = companion.repositories
-    repositories.tiers.save_for_user(user_id, Tier.ACT, companion.now(), user_id)
-    saved = next(
-        item
-        for item in repositories.formulations.list_for_user(user_id)
-        if item.hypothesis == formulation.hypothesis
-    )
-    now = companion.now()
-    journey = practices_now_journey(user_id, saved.id, now)
-    repositories.journeys.save(journey)
-    repositories.change_plans.save(new_change_plan(user_id, journey.id, act.goal, now))
-
-
 def check_understanding_case(
     case: UnderstandingCase,
     companion: EvalCompanion,
@@ -491,8 +451,6 @@ def check_understanding_case(
         open_conversation_id,
         knowledge_version_ids,
     )
-    if case.memory.act_journey is not None:
-        start_act_journey(companion, user_id, case.memory)
     seen_trace_ids: set[UUID] = set()
     calls_in_new_traces(repositories, user_id, seen_trace_ids)
     transcript_lines = [

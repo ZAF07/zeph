@@ -11,7 +11,6 @@ from companion.core.journey_rules import (
     missing_understand_journeys,
     next_step,
     plain_name_from,
-    steps_to_offer,
     understand_journey_for,
 )
 from companion.core.models import (
@@ -106,13 +105,6 @@ def test_only_formulations_with_no_understand_journey_get_one() -> None:
     made = missing_understand_journeys([has_one, has_none, set_aside], [existing], NOW)
 
     assert [journey.formulation_id for journey in made] == [has_none.id]
-
-
-def test_an_understand_journey_of_a_formulation_is_not_offered_to_a_reply() -> None:
-    journey = understand_journey_for(a_formulation(FormulationStatus.EXPLORING), NOW)
-    assert journey is not None
-
-    assert steps_to_offer([journey], Tier.ACT, NOW, False, False, False) == []
 
 
 def test_an_understand_journey_of_a_formulation_leaves_room_for_others() -> None:

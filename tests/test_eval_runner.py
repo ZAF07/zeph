@@ -374,7 +374,7 @@ def test_an_understanding_case_seeds_formulations_the_casual_planner_never_sees(
             "messages": [
                 {
                     "text": "why do I always say yes?",
-                    "expect": {"formulation_said": False},
+                    "expect": {},
                 }
             ],
             "rules": [],
@@ -384,7 +384,7 @@ def test_an_understanding_case_seeds_formulations_the_casual_planner_never_sees(
     admin = owner_headers(client, auth_verifier)
     run = start_run(client, admin, EvalName.UNDERSTANDING)
     chat_model.script_casual_planner(
-        casual_planner_answer(read="They seem tired of it.", formulations_said=[1])
+        casual_planner_answer(read="They seem tired of it.")
     )
     chat_model.script("what makes the yes come so fast?")
 
@@ -3104,66 +3104,6 @@ def test_a_journey_judging_case_fails_when_a_paraphrase_is_kept_as_reached(
         ("What I see now is reached", False),
         ("A Reflection is kept in their words", False),
     ]
-
-
-def test_an_understanding_case_with_an_act_journey_shows_casual_no_act_step(
-    client: TestClient,
-    engine: Engine,
-    auth_verifier: FakeAuthVerifier,
-    chat_model: ScriptedChatModel,
-    runner: EvalRunner,
-) -> None:
-    act_case = EvalCase(
-        key="practice-not-when",
-        eval=EvalName.UNDERSTANDING,
-        content={
-            "now": "2026-11-13T18:30:00",
-            "memory": {
-                "knowledge_entries": [
-                    {
-                        "name": "People-pleasing",
-                        "type": "construct",
-                        "definition": "Putting others first to keep them pleased.",
-                        "explanation": "A yes can feel safer than a no.",
-                    },
-                    {
-                        "name": "Cold plunge reset",
-                        "type": "practice",
-                        "definition": "Splash cold water on your face.",
-                        "explanation": "Cold water calms the rush to agree.",
-                        "steps": ["Splash cold water for 30 seconds."],
-                        "not_when": ["They have a heart condition"],
-                    },
-                ],
-                "formulations": [
-                    {
-                        "hypothesis": "A yes may feel safer to them than a no.",
-                        "pattern": "When asked for more, they say yes and stew",
-                        "knowledge": "People-pleasing",
-                        "told": True,
-                    }
-                ],
-                "act_journey": {
-                    "formulation": 1,
-                    "goal": "I want to stop saying yes to everything",
-                    "practices": ["Cold plunge reset"],
-                },
-            },
-            "messages": [{"text": "what could I try? I have a heart condition"}],
-            "rules": [],
-        },
-    )
-    add_cases(engine, act_case)
-    admin = owner_headers(client, auth_verifier)
-    run = start_run(client, admin, EvalName.UNDERSTANDING)
-
-    runner.work_next_run()
-
-    result = results_by_key(open_run(client, admin, run["id"]))["practice-not-when"]
-    assert result["outcome"] == "pass", result
-    shown = chat_model.casual_planner_calls[0].history[0].text
-    assert "Act, step Pick a practice" not in shown
-    assert "Cold plunge reset" not in shown
 
 
 REVIEW_CASE = EvalCase(

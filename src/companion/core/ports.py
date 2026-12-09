@@ -2242,17 +2242,6 @@ class CuriosityRepository(Protocol):
         """
         ...
 
-    def list_formulation_curiosities(self, user_id: UUID) -> list[Curiosity]:
-        """List every one of a User's Curiosities that shares or explores a Formulation.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            The Curiosities, whatever their state, the first made first.
-        """
-        ...
-
     def list_invitations_raised_since(
         self, user_id: UUID, since: datetime
     ) -> list[datetime]:

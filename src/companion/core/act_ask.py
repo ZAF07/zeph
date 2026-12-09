@@ -24,7 +24,6 @@ from typing import Any
 from uuid import UUID, uuid4
 
 from companion.core.change_plan_rules import new_change_plan
-from companion.core.formulation_read import is_whole_number
 from companion.core.formulation_rules import (
     EvidenceCounts,
     counts_for,
@@ -100,6 +99,7 @@ from companion.core.platform_settings import (
 )
 from companion.core.ports import Clock, Embedder, Repositories
 from companion.core.recent_messages import RecentMessages, describe_recent_messages
+from companion.core.understanding import is_whole_number
 from companion.core.usage import UsageRecordingChatModel
 
 logger = logging.getLogger(__name__)

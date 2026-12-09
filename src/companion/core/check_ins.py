@@ -26,7 +26,6 @@ from companion.core.curiosities import (
     due_curiosities,
 )
 from companion.core.features import FeatureService
-from companion.core.formulation_curiosities import record_formulations_shared
 from companion.core.learning_aims import (
     HeldAim,
     describe_unfinished_aim_for_check_in,
@@ -1174,7 +1173,6 @@ class CheckInService:
         )
         if was_sent and curiosity is not None:
             self._repositories.curiosities.mark_raised([curiosity.id], None, now)
-            record_formulations_shared(self._repositories, user.id, {curiosity.id}, now)
         if (
             was_sent
             and shared_photo is not None

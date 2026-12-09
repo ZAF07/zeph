@@ -51,7 +51,7 @@ from companion.core.intelligence_backfill import IntelligenceBackfill
 from companion.core.journey_follow_ups import JourneyFollowUps
 from companion.core.journey_judging import JourneyJudge
 from companion.core.journey_nudges import JourneyNudger
-from companion.core.journeys import JourneyInviter, JourneySteering
+from companion.core.journeys import JourneyInviter
 from companion.core.knowledge_retrieval import KnowledgeRetrieval
 from companion.core.life_map import LifeMapKeeper, LifeMapService
 from companion.core.life_threads import LifeThreadKeeper, ThreadReminder
@@ -313,11 +313,6 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             clock=dependencies.clock,
         ),
         model_call_log=model_call_log,
-        journey_steering=JourneySteering(
-            repositories=dependencies.repositories,
-            embedder=dependencies.embedder,
-            clock=dependencies.clock,
-        ),
         move_outcome_finder=MoveOutcomeFinder(
             repositories=dependencies.repositories, embedder=dependencies.embedder
         ),

@@ -1627,10 +1627,7 @@ class CuriosityAim(StrEnum):
     still asked only when the User's own message opens the topic.
     Learning aim is what a Learning Aim still missed when its Conversation
     ended (ADR-0037): code writes it, and the keeping step judges it like
-    the ones the model writes. Share a Formulation and Explore a
-    Formulation are written by code from the User's Formulations: sharing
-    one offers a possible reason as a question, exploring one asks one of
-    its exploration questions or what it is missing. A Journey invitation
+    the ones the model writes. A Journey invitation
     asks whether the User wants to start a Journey's stage, or, after a
     pause for a first "no", whether they want to go on: code writes it, the
     Journey judging step judges it, and it is never asked in a Check-in.
@@ -1643,16 +1640,15 @@ class CuriosityAim(StrEnum):
     FILL_A_GAP = "fill_a_gap"
     LIFE_MAP = "life_map"
     LEARNING_AIM = "learning_aim"
-    SHARE_FORMULATION = "share_formulation"
-    EXPLORE_FORMULATION = "explore_formulation"
     JOURNEY_INVITATION = "journey_invitation"
 
 
 class CuriosityPurpose(StrEnum):
-    """Why a Curiosity is asked: fill a Life Map gap, or move a Journey forward.
+    """Why a Curiosity is asked: fill a Life Map gap, or invite to a Journey stage.
 
     Every Curiosity saved since Curiosity purposes has one, with a Goal and
     a target; one saved before has none and still works until it closes.
+    The only Journey ones are the Reflect and Act invitations (ADR-0044).
     """
 
     LIFE_MAP = "life_map"
@@ -1865,15 +1861,15 @@ class LearningAimSource(StrEnum):
 
 
 class LearningAimPurpose(StrEnum):
-    """Why Zeph holds a Learning Aim.
+    """Why Zeph holds a Learning Aim; Learning Aims are Casual only (ADR-0044).
 
-    Life Map and Journey ones not learned by the Conversation's end become
-    Curiosities; a Natural chat one only keeps the chat flowing so the User
-    opens up, and is never saved as a Curiosity.
+    A Life Map one not learned by the Conversation's end becomes a
+    Curiosity; a Natural chat one only keeps the chat flowing so the User
+    opens up, and is never saved as a Curiosity. A Stage Planner holds its
+    step's aim on the Journey instead.
     """
 
     LIFE_MAP = "life_map"
-    JOURNEY = "journey"
     NATURAL_CHAT = "natural_chat"
 
 
@@ -1907,11 +1903,6 @@ class LearningAim:
         purpose: Why Zeph holds it; None for one held before purposes.
         life_area: The life area a Life Map one fills a gap in; None
             otherwise.
-        formulation_id: The Formulation a Journey one moves forward; None
-            otherwise.
-        journey_step_id: The Journey Step a Journey one moves forward, when
-            the Casual Plan took that step; None otherwise. Such an aim
-            writes no Curiosity: the step itself carries over.
     """
 
     aim: str
@@ -1926,8 +1917,6 @@ class LearningAim:
     changed_because: str = ""
     purpose: LearningAimPurpose | None = None
     life_area: LifeArea | None = None
-    formulation_id: UUID | None = None
-    journey_step_id: UUID | None = None
 
 
 @dataclass(frozen=True)
@@ -2065,20 +2054,6 @@ class ChosenCheckIn:
     note: str
 
 
-@dataclass(frozen=True)
-class TakenJourneyStep:
-    """The Journey Step a Casual Plan takes in its reply.
-
-    Attributes:
-        journey_step_id: The step, one of those the Casual Planner was shown.
-        raised_by_user: Whether the User's own latest message raised it, so
-            it doesn't count toward the weekly cap.
-    """
-
-    journey_step_id: UUID
-    raised_by_user: bool
-
-
 class ActAskCase(StrEnum):
     """Which case of an Act Tier User's direct ask applies.
 
@@ -2185,12 +2160,6 @@ class CasualPlanForm:
             answer, or circling back after a change of subject.
         learning_aim: What Zeph is trying to understand about them,
             carried across the Conversation's replies; None for none.
-        formulations_said: The Formulations the said Read draws on, by ID;
-            only ones the User was told about, and only when the Read is
-            said.
-        journey_step: The Journey Step the reply takes; None for none.
-        act_ask: An Act Tier User asking for help directly, and what they
-            chose; None when they didn't ask.
         journey_nudge: What the reply does about a Journey nudge: offers
             one, lists the Journeys after a yes, lets it go after a "not
             now", or nothing.
@@ -2220,9 +2189,6 @@ class CasualPlanForm:
     curiosity_taken: ThreadReaction | None = None
     follow_up_curiosity: bool = False
     learning_aim: LearningAim | None = None
-    formulations_said: tuple[UUID, ...] = ()
-    journey_step: TakenJourneyStep | None = None
-    act_ask: ActAsk | None = None
     journey_nudge: NudgeAction = NudgeAction.NONE
 
 

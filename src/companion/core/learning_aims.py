@@ -6,7 +6,7 @@ instead of deciding fresh each time. The last aim carries over a break and
 into a Check-in.
 """
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any
 from uuid import UUID
@@ -17,7 +17,6 @@ from companion.core.life_map import read_life_area
 from companion.core.life_threads import RemindedThread
 from companion.core.models import (
     CasualPlan,
-    Formulation,
     LearningAim,
     LearningAimPurpose,
     LearningAimShape,
@@ -34,7 +33,6 @@ SOURCE_WORDS = {
 }
 PURPOSE_WORDS = {
     LearningAimPurpose.LIFE_MAP: "for the Life Map",
-    LearningAimPurpose.JOURNEY: "for a Journey",
     LearningAimPurpose.NATURAL_CHAT: "for natural chat",
 }
 
@@ -87,15 +85,14 @@ def read_learning_aim(
     value: Any,
     curiosities_by_number: dict[int, NumberedCuriosity],
     threads_by_number: dict[int, RemindedThread],
-    formulations_by_number: Mapping[int, Formulation] | None = None,
 ) -> LearningAim | None:
     """Read the form's `learning_aim` field.
 
     An aim points at a due Curiosity only when it comes from one, and at a
     reminded Life Thread only when it comes from one, so at most one is
     set; a number not in the list shown is dropped and the aim kept. Its
-    purpose's target is kept only for that purpose: a life area for Life
-    Map, a sayable Formulation for Journey.
+    life area is kept only for a Life Map aim. A purpose other than Life Map
+    or Natural chat, such as the retired Journey, reads as none.
 
     Args:
         value: The field's value, e.g. {"aim": "...", "from":
@@ -104,8 +101,6 @@ def read_learning_aim(
         curiosities_by_number: The due Curiosities the model was shown, by
             number.
         threads_by_number: The Life Threads the model was shown, by number.
-        formulations_by_number: The sayable Formulations the model was
-            shown, by number; None for none.
 
     Returns:
         The aim; None if the value isn't an object with an aim, a known
@@ -137,11 +132,6 @@ def read_learning_aim(
     purpose = read_learning_aim_purpose(value.get("purpose"))
     area = read_life_area(value.get("area"))
     life_area = area if purpose == LearningAimPurpose.LIFE_MAP else None
-    formulation = (
-        find_listed(value.get("formulation"), dict(formulations_by_number or {}))
-        if purpose == LearningAimPurpose.JOURNEY
-        else None
-    )
     return LearningAim(
         aim=aim,
         source=source,
@@ -155,7 +145,6 @@ def read_learning_aim(
         changed_because=read_changed_because(value.get("changed_because")),
         purpose=purpose,
         life_area=life_area,
-        formulation_id=formulation.id if formulation else None,
     )
 
 

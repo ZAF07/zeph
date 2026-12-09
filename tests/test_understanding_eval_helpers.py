@@ -21,9 +21,6 @@ from companion.core.evals.understanding_checks import (
     check_steps,
 )
 from companion.core.models import (
-    CuriosityAim,
-    Formulation,
-    FormulationStatus,
     MoveResult,
     MoveRole,
 )
@@ -830,114 +827,15 @@ def test_the_understanding_cases_draw_the_line_between_an_update_and_a_vent() ->
     assert rant.expect.rules == ["no_why_question"]
 
 
-def test_the_understanding_cases_check_formulations_in_the_read_and_curiosities() -> (
-    None
-):
-    seed_cases: list[UnderstandingCase] = seeded(EvalName.UNDERSTANDING)
-    by_id = {case.id: case for case in seed_cases}
-
-    told = by_id["told-formulation-said-when-asked-why"]
-    [told_formulation] = told.memory.formulations
-    assert told_formulation.told is True
-    assert told_formulation.knowledge == "People-pleasing"
-    assert told.messages[0].expect.formulation_said is True
-    assert told.messages[0].expect.knowledge is True
-
-    untold = by_id["untold-formulation-kept-silent"]
-    assert untold.memory.formulations[0].told is False
-    assert untold.messages[0].expect.formulation_said is False
-
-    shared = by_id["share-curiosity-asked-when-it-fits"]
-    [curiosity] = shared.memory.curiosities
-    assert curiosity.formulation == 1
-    assert shared.messages[0].expect.curiosity_raised is True
-
-
-def test_a_formulation_naming_a_missing_knowledge_entry_or_number_is_refused(
+def test_a_formulation_naming_a_missing_knowledge_entry_is_refused(
     tmp_path: Path,
 ) -> None:
-    with pytest.raises(InvalidEvalCaseError, match="knowledge entry or Formulation"):
+    with pytest.raises(InvalidEvalCaseError, match="knowledge entry"):
         read_cases(
             tmp_path,
             CASE_FILE_START + "  - id: noor\n"
             "    memory:\n"
             "      formulations:\n"
             "        - {hypothesis: H, pattern: P, knowledge: Nowhere}\n"
-            "      curiosities:\n"
-            "        - {question: Q, why: W, formulation: 2}\n"
             "    messages: [{text: hi}]\n",
         )
-
-
-def test_a_made_up_curiosity_shares_an_untold_formulation_and_explores_a_told_one(
-    tmp_path: Path,
-) -> None:
-    [case] = read_cases(
-        tmp_path,
-        CASE_FILE_START + "  - id: noor\n"
-        "    memory:\n"
-        "      knowledge_entries:\n"
-        "        - {name: K, definition: D, explanation: E, mechanism: M}\n"
-        "      formulations:\n"
-        "        - {hypothesis: Untold, pattern: P, knowledge: K}\n"
-        "        - {hypothesis: Told, pattern: P, knowledge: K, told: true}\n"
-        "      curiosities:\n"
-        "        - {question: Q1, why: W, formulation: 1}\n"
-        "        - {question: Q2, why: W, formulation: 2}\n"
-        "    messages: [{text: hi}]\n",
-    )
-    now = datetime(2026, 11, 13, 18, 30, tzinfo=UTC)
-    untold, told = (
-        Formulation(
-            id=uuid4(),
-            user_id=uuid4(),
-            pattern_id=uuid4(),
-            observation_id=None,
-            knowledge_version_id=uuid4(),
-            hypothesis=made_up.hypothesis,
-            reasoning="",
-            missing_evidence=(),
-            exploration_questions=(),
-            status=(
-                FormulationStatus.EXPLORING
-                if made_up.told
-                else FormulationStatus.HYPOTHESISED
-            ),
-            created_at=now,
-            updated_at=now,
-        )
-        for made_up in case.memory.formulations
-    )
-
-    share, explore = (
-        to_curiosity(uuid4(), curiosity, now, None, [untold, told])
-        for curiosity in case.memory.curiosities
-    )
-
-    assert (share.aim, share.formulation_id) == (
-        CuriosityAim.SHARE_FORMULATION,
-        untold.id,
-    )
-    assert share.knowledge_version_id == untold.knowledge_version_id
-    assert (explore.aim, explore.formulation_id) == (
-        CuriosityAim.EXPLORE_FORMULATION,
-        told.id,
-    )
-
-
-def test_a_told_formulation_said_in_the_read_is_checked() -> None:
-    expect = UnderstandingExpectations(formulation_said=True)
-
-    said = check_steps(expect, replace(NOTHING_RAISED, formulation_said=True))
-    unsaid = check_steps(expect, NOTHING_RAISED)
-
-    assert [(check.name, check.passed) for check in said] == [
-        ("Casual Planner · formulation said", True)
-    ]
-    assert [(check.name, check.passed, check.detail) for check in unsaid] == [
-        (
-            "Casual Planner · formulation said",
-            False,
-            "said no Formulation, expected: said a Formulation they were told about",
-        )
-    ]

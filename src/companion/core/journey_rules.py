@@ -138,7 +138,6 @@ EXIT_CRITERIA_SETTINGS: Mapping[JourneyStepName, Setting[str]] = {
     JourneyStepName.TRY_AND_FOLLOW_UP: EXIT_CRITERIA_TRY_AND_FOLLOW_UP,
     JourneyStepName.REVIEW: EXIT_CRITERIA_REVIEW,
 }
-STAGE_PLANNED = frozenset({JourneyStage.REFLECT, JourneyStage.ACT})
 STAGE_TIERS: Mapping[JourneyStage, Tier] = {
     JourneyStage.UNDERSTAND: Tier.UNDERSTAND,
     JourneyStage.REFLECT: Tier.REFLECT,
@@ -1183,33 +1182,6 @@ def weekly_cap_reached(asks_this_week: int, asks_per_week: int) -> bool:
     return asks_this_week >= asks_per_week
 
 
-def offered_step_of(
-    journey: Journey,
-    tier: Tier,
-    now: datetime,
-    cap_reached: bool,
-    check_ins_paused: bool,
-) -> OfferedStep | None:
-    """Say whether the Casual Planner may take a Journey's next step, and how.
-
-    Args:
-        journey: The Journey.
-        tier: The User's Tier.
-        now: The current time.
-        cap_reached: Whether Zeph used up its weekly asks.
-        check_ins_paused: Whether the User paused Check-ins.
-
-    Returns:
-        The step on the terms `step_terms_of` gives; None for a Reflect or
-        Act Journey, which its Stage Planner plans, for the Understand
-        Journey of a Direct ask, which the Act Stage Planner takes up, and
-        wherever `step_terms_of` gives none.
-    """
-    if journey.stage in STAGE_PLANNED or is_direct_ask_journey(journey):
-        return None
-    return step_terms_of(journey, tier, now, cap_reached, check_ins_paused)
-
-
 def step_terms_of(
     journey: Journey,
     tier: Tier,
@@ -1259,65 +1231,6 @@ def step_terms_of(
         only_if_they_raise=held or (cap_reached and not follow_up_due),
         follow_up_due=follow_up_due,
         ask_new_time=follow_up_due and (step.follow_up_held or check_ins_paused),
-    )
-
-
-def steps_to_offer(
-    journeys: Sequence[Journey],
-    tier: Tier,
-    now: datetime,
-    struggling: bool,
-    cap_reached: bool,
-    check_ins_paused: bool,
-) -> list[OfferedStep]:
-    """List the Journey steps a reply may take.
-
-    Args:
-        journeys: The User's Journeys.
-        tier: The User's Tier.
-        now: The current time.
-        struggling: Whether the User is struggling: then none is offered.
-        cap_reached: Whether Zeph used up its weekly asks.
-        check_ins_paused: Whether the User paused Check-ins.
-
-    Returns:
-        One offered step per Journey that has one, in the Journeys' order.
-    """
-    if struggling:
-        return []
-    return [
-        offered
-        for journey in journeys
-        if (
-            offered := offered_step_of(
-                journey, tier, now, cap_reached, check_ins_paused
-            )
-        )
-        is not None
-    ]
-
-
-def order_steps(
-    offered: Sequence[OfferedStep], closeness: Mapping[UUID, float]
-) -> list[OfferedStep]:
-    """Order the offered steps for a reply.
-
-    Args:
-        offered: The offered steps.
-        closeness: How close each step is in meaning to the latest message,
-            by step ID; a step with none counts as not close.
-
-    Returns:
-        Those whose agreed time has come first, then the closest in meaning
-        to the latest message, then the one waiting longest.
-    """
-    return sorted(
-        offered,
-        key=lambda item: (
-            not item.follow_up_due,
-            -closeness.get(item.step.id, 0.0),
-            item.step.updated_at,
-        ),
     )
 
 

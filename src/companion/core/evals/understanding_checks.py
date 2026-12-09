@@ -43,8 +43,6 @@ class ObservedUnderstanding:
         read_formed: Whether the Casual Plan formed a Read.
         read_said: Whether the Casual Planner had the reply say its Read.
         learning_aim: The Learning Aim the Casual Plan held; None for none.
-        formulation_said: Whether the said Read drew on a Formulation the
-            User was told about.
     """
 
     need: str
@@ -66,7 +64,6 @@ class ObservedUnderstanding:
     read_formed: bool = False
     read_said: bool = False
     learning_aim: LearningAim | None = None
-    formulation_said: bool = False
 
 
 @dataclass(frozen=True)
@@ -593,16 +590,6 @@ def check_casual_plan(
     if expect.curiosity_raised is not None:
         checks.append(
             check_curiosity(expect.curiosity_raised, observed.raised_curiosities)
-        )
-    if expect.formulation_said is not None:
-        checks.append(
-            check_yes_no(
-                "formulation said",
-                expect.formulation_said,
-                observed.formulation_said,
-                "said a Formulation they were told about",
-                "said no Formulation",
-            )
         )
     if expect.asked_why is not None:
         checks.append(check_asked_why(expect.asked_why, observed.asked_why))

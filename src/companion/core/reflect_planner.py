@@ -33,7 +33,6 @@ from companion.core.journey_rules import (
 )
 from companion.core.journeys import (
     JourneySteering,
-    JourneySteps,
     formulations_by_id,
     journey_cap_reached,
     journey_names,
@@ -58,7 +57,6 @@ from companion.core.models import (
     Move,
     StagePlan,
     StagePlanForm,
-    TakenJourneyStep,
     Understanding,
     UserSnapshot,
 )
@@ -378,7 +376,7 @@ class ReflectStagePlanner:
         self._chat_model = chat_model
         self._clock = clock
         self._step_reader = ReflectStepReader(repositories, embedder)
-        self._steering = JourneySteering(repositories, embedder, clock)
+        self._steering = JourneySteering(repositories, clock)
 
     def plan(
         self,
@@ -520,11 +518,8 @@ class ReflectStagePlanner:
         self._steering.record_taken(
             snapshot,
             conversation_id,
-            TakenJourneyStep(
-                journey_step_id=terms.step.id,
-                raised_by_user=terms.only_if_they_raise,
-            ),
-            JourneySteps(offered={1: terms}),
+            terms,
+            raised_by_user=terms.only_if_they_raise,
         )
 
     def _skip_links_when_alone(

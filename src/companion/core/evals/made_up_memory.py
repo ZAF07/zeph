@@ -254,7 +254,7 @@ def give_made_up_memory(
         ],
         changed=[],
     )
-    formulations = save_formulations(
+    save_formulations(
         repositories,
         embedder,
         user_id,
@@ -265,9 +265,7 @@ def give_made_up_memory(
     repositories.curiosities.save_changes(
         CuriosityChanges(
             added=[
-                to_curiosity(
-                    user_id, curiosity, now, open_conversation_id, formulations
-                )
+                to_curiosity(user_id, curiosity, now, open_conversation_id)
                 for curiosity in memory.curiosities
             ],
             updated=[],
@@ -525,7 +523,6 @@ def to_curiosity(
     curiosity: EvalCuriosity,
     now: datetime,
     open_conversation_id: UUID | None = None,
-    formulations: Sequence[Formulation] = (),
 ) -> Curiosity:
     """Make a Curiosity to save: waiting, or raised in the open Conversation.
 
@@ -535,21 +532,12 @@ def to_curiosity(
         now: When the case's first Message is sent.
         open_conversation_id: The open Conversation, for one already raised
             there.
-        formulations: The case's saved Formulations, in order, for one
-            that shares or explores a Formulation.
 
     Returns:
         The Curiosity, written `CURIOSITIES_DAYS_AGO` days before `now`;
         one raised in this Conversation was raised a few minutes before
-        `now`, with how the person has taken it so far. One naming a
-        Formulation shares it when it wasn't told and explores it when it
-        was.
+        `now`, with how the person has taken it so far.
     """
-    formulation = (
-        formulations[curiosity.formulation - 1]
-        if curiosity.formulation is not None
-        else None
-    )
     raised_here = (
         curiosity.raised_in_this_conversation and open_conversation_id is not None
     )
@@ -566,7 +554,7 @@ def to_curiosity(
         not_before=not_before,
         sensitivity=curiosity.sensitivity,
         state=CuriosityState.RAISED if raised_here else CuriosityState.WAITING,
-        aim=curiosity_aim(curiosity, formulation),
+        aim=CuriosityAim.GUESS if curiosity.guess else CuriosityAim.LOOK_BACK,
         guess=curiosity.guess,
         how_sure=curiosity.how_sure,
         created_at=now - timedelta(days=CURIOSITIES_DAYS_AGO),
@@ -584,30 +572,4 @@ def to_curiosity(
             if curiosity.last_day_days_ahead is None
             else (now + timedelta(days=curiosity.last_day_days_ahead)).date()
         ),
-        formulation_id=formulation.id if formulation is not None else None,
-        knowledge_version_id=(
-            formulation.knowledge_version_id if formulation is not None else None
-        ),
     )
-
-
-def curiosity_aim(
-    curiosity: EvalCuriosity, formulation: Formulation | None
-) -> CuriosityAim:
-    """Give a made-up Curiosity its aim.
-
-    Args:
-        curiosity: The made-up Curiosity.
-        formulation: The Formulation it names; None for none.
-
-    Returns:
-        Share a Formulation not told yet, explore one told, check a guess,
-        or else look back.
-    """
-    if formulation is not None:
-        return (
-            CuriosityAim.SHARE_FORMULATION
-            if formulation.status == FormulationStatus.HYPOTHESISED
-            else CuriosityAim.EXPLORE_FORMULATION
-        )
-    return CuriosityAim.GUESS if curiosity.guess else CuriosityAim.LOOK_BACK

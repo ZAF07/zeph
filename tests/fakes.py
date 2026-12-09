@@ -736,9 +736,6 @@ def casual_planner_answer(
     curiosity_taken: object = None,
     follow_up_curiosity: object = False,
     learning_aim: object = None,
-    formulations_said: object = None,
-    journey_step: object = None,
-    act_ask: object = None,
     journey_nudge: object = None,
 ) -> str:
     """Build the form the Casual Planner model answers with.
@@ -782,15 +779,6 @@ def casual_planner_answer(
             {"aim": "...", "from": "conversation", "status": "learning"},
             or anything else a model might write there; None leaves it out
             of the answer.
-        formulations_said: The numbers of the Formulations the said Read
-            draws on, or anything else a model might write there; None
-            leaves it out of the answer.
-        journey_step: The Journey step taken, e.g. {"number": 1,
-            "raised_by_user": false}, or anything else a model might write
-            there; None leaves it out of the answer.
-        act_ask: An Act Tier User's direct ask, e.g. {"case":
-            "no_formulation", "about": "...", "understand": "now"}, or
-            anything else a model might write there; None leaves it out.
         journey_nudge: What the reply does about a Journey nudge, e.g.
             "offer", "list" or "not_now", or anything else a model might
             write there; None leaves it out.
@@ -825,12 +813,6 @@ def casual_planner_answer(
         answer["ask_why"] = ask_why
     if learning_aim is not None:
         answer["learning_aim"] = learning_aim
-    if formulations_said is not None:
-        answer["formulations_said"] = formulations_said
-    if journey_step is not None:
-        answer["journey_step"] = journey_step
-    if act_ask is not None:
-        answer["act_ask"] = act_ask
     if journey_nudge is not None:
         answer["journey_nudge"] = journey_nudge
     return json.dumps(answer)

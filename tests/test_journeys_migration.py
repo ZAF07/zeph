@@ -63,8 +63,6 @@ def test_the_new_journey_settings_load_with_their_starting_values(
     for key in (
         "invitation_lines_act_no_formulation",
         "invitation_lines_act_open_formulations",
-        "invitation_lines_start_reflect",
-        "invitation_lines_start_act",
         "invitation_lines_follow_up_time",
     ):
         assert 3 <= len(seeded_settings[key]) <= 5, key

@@ -12,14 +12,12 @@ from tests.fakes import (
     FakeEmbedder,
     FakeScheduler,
     ScriptedChatModel,
-    casual_planner_answer,
 )
 from tests.knowledge_base_helpers import add_knowledge, knowledge_version
 from tests.telegram_helpers import (
     connect_telegram,
 )
 from tests.test_curiosities import (
-    casual_planner_sees,
     end_conversation,
     stored_curiosities,
 )
@@ -204,34 +202,3 @@ def test_a_formulation_that_is_not_ready_gets_no_share_curiosity(
     )
 
     assert formulation_curiosities(engine) == []
-
-
-def test_a_read_held_back_names_no_formulation(
-    client: TestClient,
-    engine: Engine,
-    auth_verifier: FakeAuthVerifier,
-    chat_channel: FakeChatChannel,
-    chat_model: ScriptedChatModel,
-    embedder: FakeEmbedder,
-    clock: FakeClock,
-) -> None:
-    connect_telegram(client, auth_verifier, chat_channel)
-    version_id = publish_pleasing(engine, embedder)
-    seed_formulation(
-        engine,
-        clock,
-        version_id,
-        status="exploring",
-        shared_at=shared_days_ago(clock, 3),
-    )
-
-    chat_model.script_casual_planner(
-        casual_planner_answer(read="It keeps the peace.", formulations_said=[1])
-    )
-    casual_planner_sees(client, chat_model, "i said yes to everything again")
-
-    with engine.connect() as connection:
-        said = connection.execute(
-            text("SELECT form -> 'formulations_said' FROM casual_plans")
-        ).scalar_one()
-    assert said == []

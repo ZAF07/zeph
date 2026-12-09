@@ -95,9 +95,6 @@ from companion.adapters.postgres.tables import (
 )
 from companion.core.features import feature_details
 from companion.core.models import (
-    ActAsk,
-    ActAskCase,
-    ActAskUnderstand,
     AssessedObservation,
     BringUpWay,
     CasualPlan,
@@ -218,7 +215,6 @@ from companion.core.models import (
     StagePlanForm,
     StoredSetting,
     SupportingObservation,
-    TakenJourneyStep,
     TelegramConnection,
     ThreadLeftAlone,
     ThreadReaction,
@@ -2864,9 +2860,6 @@ def _casual_plan_form_values(form: CasualPlanForm) -> dict[str, Any]:
         Formulation's ID as text, the Learning Aim's too.
     """
     values = asdict(form)
-    values["formulations_said"] = [
-        str(formulation_id) for formulation_id in form.formulations_said
-    ]
     for field_name in ("bring_up", "left_alone"):
         values[field_name] = [
             {**item, "thread_id": str(item["thread_id"])} for item in values[field_name]
@@ -2882,19 +2875,8 @@ def _casual_plan_form_values(form: CasualPlanForm) -> dict[str, Any]:
         ]
     if values["learning_aim"] is not None:
         aim = values["learning_aim"]
-        for id_name in (
-            "curiosity_id",
-            "thread_id",
-            "formulation_id",
-            "journey_step_id",
-        ):
+        for id_name in ("curiosity_id", "thread_id"):
             aim[id_name] = str(aim[id_name]) if aim[id_name] else None
-    if values["journey_step"] is not None:
-        values["journey_step"]["journey_step_id"] = str(
-            values["journey_step"]["journey_step_id"]
-        )
-    if values["act_ask"] is not None and values["act_ask"]["theory_id"] is not None:
-        values["act_ask"]["theory_id"] = str(values["act_ask"]["theory_id"])
     return values
 
 
@@ -2926,9 +2908,8 @@ def _to_casual_plan_form(stored: dict[str, Any]) -> CasualPlanForm:
     """Turn a saved form back into a Casual Plan form.
 
     A form saved before Casual Plans formed a Read, weighed a Check-in,
-    said why no Curiosity was asked, held a Learning Aim, named the
-    Formulations its Read drew on, took a Journey Step or read a direct
-    ask for help, reads as having none.
+    said why no Curiosity was asked or held a Learning Aim reads as having
+    none.
 
     Args:
         stored: The form as saved.
@@ -2997,56 +2978,7 @@ def _to_casual_plan_form(stored: dict[str, Any]) -> CasualPlanForm:
         ),
         follow_up_curiosity=stored.get("follow_up_curiosity", False),
         learning_aim=_to_learning_aim(stored.get("learning_aim")),
-        formulations_said=tuple(
-            UUID(formulation_id)
-            for formulation_id in stored.get("formulations_said") or []
-        ),
-        journey_step=_to_taken_journey_step(stored.get("journey_step")),
-        act_ask=_to_act_ask(stored.get("act_ask")),
         journey_nudge=NudgeAction(stored.get("journey_nudge", NudgeAction.NONE)),
-    )
-
-
-def _to_act_ask(stored: dict[str, Any] | None) -> ActAsk | None:
-    """Turn a saved direct ask for help back into one.
-
-    Args:
-        stored: The ask as saved; None for a form with none, or one saved
-            before direct asks.
-
-    Returns:
-        The ask; None if none was saved.
-    """
-    if stored is None:
-        return None
-    return ActAsk(
-        case=ActAskCase(stored["case"]),
-        about=stored["about"],
-        quote=stored["quote"],
-        observation_type=ObservationType(stored["observation_type"]),
-        understand=(
-            ActAskUnderstand(stored["understand"]) if stored["understand"] else None
-        ),
-        practices_now=stored["practices_now"],
-        theory_id=UUID(stored["theory_id"]) if stored["theory_id"] else None,
-    )
-
-
-def _to_taken_journey_step(stored: dict[str, Any] | None) -> TakenJourneyStep | None:
-    """Turn a saved taken Journey Step back into one.
-
-    Args:
-        stored: The step as saved; None for a form that took none, or one
-            saved before Journeys.
-
-    Returns:
-        The taken step; None if none was saved.
-    """
-    if stored is None:
-        return None
-    return TakenJourneyStep(
-        journey_step_id=UUID(stored["journey_step_id"]),
-        raised_by_user=stored["raised_by_user"],
     )
 
 
@@ -3076,12 +3008,6 @@ def _to_learning_aim(stored: dict[str, Any] | None) -> LearningAim | None:
         if stored.get("purpose")
         else None,
         life_area=LifeArea(stored["life_area"]) if stored.get("life_area") else None,
-        formulation_id=(
-            UUID(stored["formulation_id"]) if stored.get("formulation_id") else None
-        ),
-        journey_step_id=(
-            UUID(stored["journey_step_id"]) if stored.get("journey_step_id") else None
-        ),
     )
 
 
@@ -3961,31 +3887,6 @@ class PostgresCuriosityRepository:
                 select(curiosities)
                 .where(curiosities.c.raised_conversation_id == conversation_id)
                 .order_by(curiosities.c.raised_at, curiosities.c.position)
-            ).all()
-        return [_to_curiosity(row) for row in rows]
-
-    def list_formulation_curiosities(self, user_id: UUID) -> list[Curiosity]:
-        """List every one of a User's Curiosities that shares or explores a Formulation.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            The Curiosities, whatever their state, the first made first.
-        """
-        with self._database.connect() as connection:
-            rows = connection.execute(
-                select(curiosities)
-                .where(
-                    curiosities.c.user_id == user_id,
-                    curiosities.c.aim.in_(
-                        [
-                            CuriosityAim.SHARE_FORMULATION,
-                            CuriosityAim.EXPLORE_FORMULATION,
-                        ]
-                    ),
-                )
-                .order_by(curiosities.c.created_at, curiosities.c.position)
             ).all()
         return [_to_curiosity(row) for row in rows]
 

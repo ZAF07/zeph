@@ -254,7 +254,6 @@ def test_the_invitation_is_shown_without_reflect_lines_and_never_to_the_keeper(
 
     assert "Invite them to look at what this possible reason means" in shown
     assert "start Reflect invitation" not in shown
-    assert world.seeded_settings["invitation_lines_start_reflect"][0] not in shown
     assert world.seeded_settings["invitation_lines_follow_up_time"][0] in shown
     keeper_saw = world.chat_model.curiosity_keeping_calls[-1].history[0].text
     assert "Invite them to look at" not in keeper_saw
@@ -401,25 +400,6 @@ def take_step(
     if len(planner_calls) == calls_before:
         return ""
     return planner_calls[-1].history[0].text
-
-
-def take_casual_step(
-    world: World, raised_by_user: bool = False, message: str = "hello again"
-) -> str:
-    """Send a message whose Casual Plan takes the first Journey step offered.
-
-    Act steps are still taken this way; Reflect steps go through `take_step`.
-
-    Returns:
-        What the Casual Planner was shown.
-    """
-    return send(
-        world.client,
-        world.chat_model,
-        world.clock,
-        message,
-        journey_step={"number": 1, "raised_by_user": raised_by_user},
-    )
 
 
 def test_the_weekly_cap_keeps_the_director_off_a_reflect_journey_in_a_new_chat(

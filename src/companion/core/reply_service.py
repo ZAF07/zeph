@@ -10,7 +10,6 @@ from companion.core.curiosities import CuriosityRaiser
 from companion.core.direction_rules import drift_action
 from companion.core.gap_match import GapMatcher
 from companion.core.journey_nudges import JourneyNudger
-from companion.core.journeys import JourneySteering
 from companion.core.knowledge_retrieval import KnowledgeRetrieval
 from companion.core.life_threads import ThreadReminder
 from companion.core.memory_retrieval import MemoryRetrieval, SavedMemory
@@ -102,7 +101,6 @@ class ReplyService:
         woven_check_ins: WovenCheckIns,
         recent_messages: RecentMessagesReader,
         model_call_log: ModelCallLog,
-        journey_steering: JourneySteering,
         gap_matcher: GapMatcher,
         understand_planner: UnderstandStagePlanner,
         reflect_planner: ReflectStagePlanner,
@@ -134,8 +132,6 @@ class ReplyService:
             recent_messages: Reads the messages every step of the reply sees.
             model_call_log: Records whether the Curiosity was really asked,
                 on the Casual Plan's shape.
-            journey_steering: Lists the Journey steps each reply may take,
-                and keeps the one it took.
             gap_matcher: Shows the Understanding and Director the Journey
                 gaps the User filled since their last message, and keeps
                 Gap notes once each reply is sent.
@@ -160,7 +156,6 @@ class ReplyService:
         self._woven_check_ins = woven_check_ins
         self._recent_messages = recent_messages
         self._model_call_log = model_call_log
-        self._journey_steering = journey_steering
         self._gap_matcher = gap_matcher
         self._understand_planner = understand_planner
         self._reflect_planner = reflect_planner
@@ -271,9 +266,6 @@ class ReplyService:
         move_outcomes = self._move_outcome_finder.find(
             snapshot, message.conversation_id
         )
-        journey_steps = self._journey_steering.next_steps(
-            snapshot, understanding.form.struggling, understanding.form.means
-        )
         nudge = self._journey_nudger.options(
             snapshot,
             message.conversation_id,
@@ -292,7 +284,6 @@ class ReplyService:
             knowledge_candidates=self._knowledge_retrieval.candidates(
                 snapshot, message.conversation_id, understanding.form.means
             ),
-            journey_steps=journey_steps,
             nudge=nudge,
         )
         plan = planned.casual_plan.form
@@ -353,9 +344,6 @@ class ReplyService:
                 self._woven_check_ins.take_back(snapshot, offered)
             raise
         self._thread_reminder.mark_raised(message.conversation_id, plan.bring_up)
-        self._journey_steering.record_taken(
-            snapshot, message.conversation_id, plan.journey_step, journey_steps
-        )
         self._journey_nudger.record(
             snapshot, message.conversation_id, direction.id, plan.journey_nudge, nudge
         )

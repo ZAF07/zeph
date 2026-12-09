@@ -21,7 +21,6 @@ from companion.core.journey_rules import (
     may_start_another,
     new_journey,
     next_step,
-    order_steps,
     plan_follow_ups,
     raiser_for,
     reach_step,
@@ -32,7 +31,6 @@ from companion.core.journey_rules import (
     skip_step,
     start_step,
     step_terms_of,
-    steps_to_offer,
     weekly_cap_reached,
     zeph_asks_this_week,
 )
@@ -327,10 +325,6 @@ def offer(
     ]
 
 
-def test_the_casual_planner_is_offered_no_act_step() -> None:
-    assert steps_to_offer([started_act()], Tier.ACT, NOW, False, False, False) == []
-
-
 def test_a_started_journeys_next_step_is_offered() -> None:
     journey = started_act()
 
@@ -423,12 +417,6 @@ def test_every_act_step_is_offered_in_turn() -> None:
     assert offered_names == list(STEPS_BY_STAGE[JourneyStage.ACT])
 
 
-def test_a_reflect_step_is_never_offered_to_the_casual_planner() -> None:
-    due = accept_invitation(reflect_journey(), NOW, NOW - timedelta(minutes=5))
-
-    assert steps_to_offer([started(), due], Tier.ACT, NOW, False, False, False) == []
-
-
 def test_reaching_what_i_see_now_ends_the_journey_and_skips_the_steps_left() -> None:
     journey = started()
     last = step_named(journey, JourneyStepName.WHAT_I_SEE_NOW)
@@ -492,23 +480,6 @@ def offered_step(
         only_if_they_raise=False,
         follow_up_due=scheduled_minutes_ago is not None,
     )
-
-
-def test_steps_are_ordered_by_time_come_then_closeness_then_waiting_longest() -> None:
-    newest_far = offered_step(1)
-    oldest_far = offered_step(5)
-    close = offered_step(0)
-    time_come = offered_step(0, scheduled_minutes_ago=10)
-    closeness = {
-        newest_far.step.id: 0.2,
-        oldest_far.step.id: 0.2,
-        close.step.id: 0.9,
-        time_come.step.id: 0.1,
-    }
-
-    ordered = order_steps([newest_far, oldest_far, close, time_come], closeness)
-
-    assert ordered == [time_come, close, oldest_far, newest_far]
 
 
 @pytest.mark.parametrize(

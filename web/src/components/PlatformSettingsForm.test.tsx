@@ -164,12 +164,10 @@ const settings: AdminSettings = {
     ["Get curious", "Mirror", "Suggest", "Plan steps"],
     "The Moves the Act Stage Planner may make, one Move name per line.",
   ),
-  invitation_lines_start_reflect: seeded([
-    "Want to look at what this means for you? Now, or another day?",
-    "Fancy exploring where it shows up for you?",
+  invitation_lines_follow_up_time: seeded([
+    "When would suit you?",
+    "Which day works for you?",
   ]),
-  invitation_lines_follow_up_time: seeded(["When would suit you?"]),
-  invitation_lines_start_act: seeded(["Want to try something about this?"]),
   invitation_lines_act_no_formulation: seeded([
     "I could suggest some practices now.",
   ]),
@@ -462,15 +460,15 @@ describe("PlatformSettingsForm", () => {
     const followUpWindow = screen.getByLabelText(
       "Hours a Check-in waits after a Follow-up",
     );
-    const startReflect = screen.getByLabelText(
-      /Invitation lines: start Reflect/,
+    const followUpTime = screen.getByLabelText(
+      /Invitation lines: pick a Follow-up time/,
     );
     for (const field of [
       active,
       perWeek,
       pause,
       followUpWindow,
-      startReflect,
+      followUpTime,
     ]) {
       expect(journeys).toContainElement(field);
     }
@@ -478,24 +476,21 @@ describe("PlatformSettingsForm", () => {
     expect(perWeek).toHaveValue(3);
     expect(pause).toHaveValue(30);
     expect(followUpWindow).toHaveValue(24);
-    expect(startReflect).toHaveValue(
-      "Want to look at what this means for you? Now, or another day?\nFancy exploring where it shows up for you?",
+    expect(followUpTime).toHaveValue(
+      "When would suit you?\nWhich day works for you?",
     );
-    expect(
-      screen.getByLabelText(/Invitation lines: pick a Follow-up time/),
-    ).toHaveValue("When would suit you?");
 
     await user.clear(perWeek);
     await user.type(perWeek, "5");
-    await user.type(startReflect, "{Enter}Shall we look at it together?");
+    await user.type(followUpTime, "{Enter}Shall we pick a time?");
     await user.click(screen.getByRole("button", { name: "Save settings" }));
 
     expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
       journey_asks_per_week: 5,
-      invitation_lines_start_reflect: [
-        "Want to look at what this means for you? Now, or another day?",
-        "Fancy exploring where it shows up for you?",
-        "Shall we look at it together?",
+      invitation_lines_follow_up_time: [
+        "When would suit you?",
+        "Which day works for you?",
+        "Shall we pick a time?",
       ],
     });
   });

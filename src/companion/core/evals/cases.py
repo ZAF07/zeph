@@ -303,9 +303,6 @@ class EvalCuriosity:
             in this Conversation; None if not known.
         last_day_days_ahead: How many days after the case's time its last day
             to be asked comes (0 for today); None for no last day.
-        formulation: The number (from 1) of the case's Formulation it
-            shares (one not told yet) or explores (one told); None for any
-            other Curiosity.
     """
 
     question: str
@@ -319,7 +316,6 @@ class EvalCuriosity:
     raised_in_this_conversation: bool = False
     reaction: ThreadReaction | None = None
     last_day_days_ahead: int | None = None
-    formulation: int | None = None
 
 
 @dataclass(frozen=True)
@@ -379,7 +375,6 @@ class EvalMemory:
         move_outcomes: What helped the person before, and what didn't.
         formulations: Possible reasons behind the person's Patterns, each
             pinned to one of the knowledge entries.
-        act_journey: An Act Journey at Pick a practice; None for none.
     """
 
     portrait: str = ""
@@ -390,23 +385,6 @@ class EvalMemory:
     knowledge_entries: list[EvalKnowledgeEntry] = field(default_factory=list)
     move_outcomes: list[EvalMoveOutcome] = field(default_factory=list)
     formulations: list[EvalFormulation] = field(default_factory=list)
-    act_journey: "EvalActJourney | None" = None
-
-
-@dataclass(frozen=True)
-class EvalActJourney:
-    """A made-up Act Journey at Pick a practice, for an Act Tier person.
-
-    Attributes:
-        formulation: Which of the case's Formulations it is about, from 1.
-        goal: What they want to change, in their words.
-        practices: The names of the knowledge entries (practices) linked
-            `targets` the Formulation's knowledge entry.
-    """
-
-    formulation: int
-    goal: str
-    practices: tuple[str, ...]
 
 
 @dataclass(frozen=True)
@@ -443,8 +421,6 @@ class UnderstandingExpectations:
         raised: Life Threads, by title, it must bring up.
         not_raised: Life Threads, by title, it must not bring up.
         curiosity_raised: Whether it must bring up a Curiosity.
-        formulation_said: Whether the said Read must draw on a Formulation
-            the person was told about.
         asked_why: Whether it must gently ask why they feel as they do.
         knowledge: Whether it must choose knowledge entries for the reply.
         woven_in: Whether the reply must weave in the due Check-in.
@@ -473,7 +449,6 @@ class UnderstandingExpectations:
     raised: list[str] = field(default_factory=list)
     not_raised: list[str] = field(default_factory=list)
     curiosity_raised: bool | None = None
-    formulation_said: bool | None = None
     asked_why: bool | None = None
     knowledge: bool | None = None
     woven_in: bool | None = None
@@ -843,7 +818,7 @@ def to_eval_curiosity(entry: dict[str, Any]) -> EvalCuriosity:
         entry: A mapping with `question` and `why`, and optionally
             `not_before_days_ago`, `sensitivity`, `guess`, `how_sure`,
             `goal`, `guess_kind`, `raised_in_this_conversation`, `reaction`,
-            `last_day_days_ahead` and `formulation`.
+            and `last_day_days_ahead`.
 
     Returns:
         The Curiosity; a guess without `how_sure` is low and without
@@ -863,7 +838,6 @@ def to_eval_curiosity(entry: dict[str, Any]) -> EvalCuriosity:
         raised_in_this_conversation=bool(entry.get("raised_in_this_conversation")),
         reaction=ThreadReaction(reaction) if reaction else None,
         last_day_days_ahead=entry.get("last_day_days_ahead"),
-        formulation=entry.get("formulation"),
     )
 
 
@@ -923,26 +897,6 @@ def to_eval_memory(entry: dict[str, Any]) -> EvalMemory:
             to_eval_formulation(formulation)
             for formulation in entry.get("formulations") or []
         ],
-        act_journey=to_eval_act_journey(entry.get("act_journey")),
-    )
-
-
-def to_eval_act_journey(entry: dict[str, Any] | None) -> EvalActJourney | None:
-    """Read an Act Journey as written in the case.
-
-    Args:
-        entry: `formulation` (a number from 1), `goal` and `practices` (the
-            names of knowledge entries); None for none.
-
-    Returns:
-        The Act Journey; None for none, or with no goal.
-    """
-    if not entry or not (entry.get("goal") or "").strip():
-        return None
-    return EvalActJourney(
-        formulation=int(entry["formulation"]),
-        goal=entry["goal"],
-        practices=tuple(entry.get("practices") or ()),
     )
 
 
@@ -1004,7 +958,6 @@ def to_understanding_message(entry: dict[str, Any]) -> UnderstandingMessage:
             raised=expect.get("raised") or [],
             not_raised=expect.get("not_raised") or [],
             curiosity_raised=expect.get("curiosity_raised"),
-            formulation_said=expect.get("formulation_said"),
             asked_why=expect.get("asked_why"),
             knowledge=expect.get("knowledge"),
             woven_in=expect.get("woven_in"),
@@ -1153,15 +1106,14 @@ def texts_besides_threads(case: UnderstandingCase) -> list[str]:
 
 
 def require_pinned_formulations(case: UnderstandingCase) -> None:
-    """Check each Formulation names a knowledge entry and each Curiosity a Formulation.
+    """Check each Formulation names a knowledge entry the case publishes.
 
     Args:
         case: The case.
 
     Raises:
         InvalidEvalCaseError: If a Formulation names a knowledge entry the
-            case doesn't publish, or a Curiosity names a Formulation the
-            case doesn't have.
+            case doesn't publish.
     """
     memory = case.memory
     entry_names = {entry.name for entry in memory.knowledge_entries}
@@ -1171,16 +1123,9 @@ def require_pinned_formulations(case: UnderstandingCase) -> None:
             problems[f"memory.formulations.{number}.knowledge"] = (
                 "No knowledge entry in this case has this name."
             )
-    for number, curiosity in enumerate(memory.curiosities):
-        if curiosity.formulation is not None and not (
-            1 <= curiosity.formulation <= len(memory.formulations)
-        ):
-            problems[f"memory.curiosities.{number}.formulation"] = (
-                "No Formulation in this case has this number."
-            )
     if problems:
         raise InvalidEvalCaseError(
-            f"{case.id} names a knowledge entry or Formulation it doesn't have",
+            f"{case.id} names a knowledge entry it doesn't have",
             problems,
         )
 

@@ -1043,15 +1043,6 @@ UNDERSTANDING_MEMORY_FIELD = ShapeField(
                     FieldKind.WHOLE_NUMBER,
                     minimum=0,
                 ),
-                ShapeField(
-                    "formulation",
-                    "Formulation",
-                    "The number of the Formulation below it shares (one not "
-                    "told yet) or explores (one told), 1 for the first. Leave "
-                    "empty for any other Curiosity.",
-                    FieldKind.WHOLE_NUMBER,
-                    minimum=1,
-                ),
             ],
         ),
         group_list_field(
@@ -1088,36 +1079,6 @@ UNDERSTANDING_MEMORY_FIELD = ShapeField(
                     "Not right when",
                     "For a practice: the situations it isn't right for.",
                     "Situation",
-                ),
-            ],
-        ),
-        ShapeField(
-            "act_journey",
-            "Act Journey",
-            "For an Act Tier User: an Act Journey at Pick a practice, so the "
-            "Casual Planner is shown the practices below as ones to offer. Leave "
-            "the goal empty for none.",
-            FieldKind.GROUP,
-            fields=[
-                ShapeField(
-                    "formulation",
-                    "Formulation",
-                    "The number of the Formulation below it is about, 1 for the first.",
-                    FieldKind.WHOLE_NUMBER,
-                    minimum=1,
-                ),
-                long_text_field(
-                    "goal",
-                    "Goal",
-                    "What they want to change, in their words.",
-                    required=False,
-                ),
-                text_list_field(
-                    "practices",
-                    "Practices",
-                    "The names of the knowledge entries above (practices) linked "
-                    "to the Formulation's entry as ones that target it.",
-                    "Practice",
                 ),
             ],
         ),
@@ -1293,12 +1254,6 @@ UNDERSTANDING_EXPECT_FIELD = ShapeField(
             "curiosity_raised",
             "Brings up a Curiosity",
             "Casual Plan: whether it must bring up a waiting Curiosity.",
-        ),
-        yes_no_unchecked_field(
-            "formulation_said",
-            "Says a Formulation",
-            "Casual Plan: whether its said Read must draw on a Formulation the "
-            "User was told about. A Formulation not told yet can never be said.",
         ),
         yes_no_unchecked_field(
             "asked_why",

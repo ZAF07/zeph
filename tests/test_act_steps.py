@@ -219,8 +219,6 @@ def test_the_act_invitation_shows_no_start_act_lines_and_yes_starts_choose_a_cha
     end_now(world, {"item": 1, "answer": "now", "time": None, "outcome": None})
 
     assert "Invite them to turn what they now see" in shown
-    assert world.seeded_settings["invitation_lines_start_act"][0] not in shown
-    assert world.seeded_settings["invitation_lines_start_reflect"][0] not in shown
     judged_text = world.chat_model.journey_judging_calls[-1].history[0].text
     assert "[1] Stage invitation: start Act" in judged_text
     assert act_steps(world)["choose_a_change"]["status"] == "in_progress"
@@ -828,8 +826,7 @@ def test_an_act_invitation_followed_up_while_struggling_shows_no_stage_lines(
 
     shown = send(world.client, world.chat_model, world.clock, "ugh, awful day")
 
-    assert world.seeded_settings["invitation_lines_start_act"][0] not in shown
-    assert world.seeded_settings["invitation_lines_start_reflect"][0] not in shown
+    assert world.seeded_settings["invitation_lines_follow_up_time"][0] not in shown
 
 
 def test_with_no_linked_practice_one_is_found_even_when_not_close_in_meaning(

@@ -9,7 +9,7 @@ from companion.core.act_ask import (
 )
 from companion.core.act_planner import DIRECT_ASK_AIM
 from companion.core.conversation_director import DIRECT_ASK_OPTION
-from companion.core.formulation_curiosities import MADE_AT_ONCE_NOTE
+from companion.core.formulation_reactions import MADE_AT_ONCE_NOTE
 from tests.fakes import (
     DEFAULT_FOLLOW_UP_MESSAGE,
     FakeChatChannel,

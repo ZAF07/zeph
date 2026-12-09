@@ -24,7 +24,6 @@ from companion.core.direction_rules import (
     DriftAction,
     describe_drift_for_planner,
 )
-from companion.core.formulation_read import is_whole_number
 from companion.core.formulation_rules import (
     count_evidence_by_formulation,
     counts_for,
@@ -92,6 +91,7 @@ from companion.core.reply_brief import ReplyBrief
 from companion.core.step_check_rules import explore_reached_if_ready
 from companion.core.understanding import (
     describe_understanding,
+    is_whole_number,
     newest_incoming_message_id,
 )
 from companion.core.usage import UsageRecordingChatModel

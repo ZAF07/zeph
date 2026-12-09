@@ -10,7 +10,6 @@ from companion.core.journey_rules import (
     next_step,
     practices_now_journey,
     reach_step,
-    steps_to_offer,
     understand_journey,
 )
 from companion.core.models import (
@@ -59,10 +58,9 @@ def test_an_understand_journey_is_in_every_tier() -> None:
     assert not is_paused_by_tier(journey, Tier.UNDERSTAND)
 
 
-def test_a_direct_ask_journey_is_not_offered_to_the_casual_planner() -> None:
+def test_a_direct_ask_journey_is_known_as_one() -> None:
     journey = understand_journey(USER_ID, uuid4(), ABOUT, NOW)
 
-    assert steps_to_offer([journey], Tier.ACT, NOW, False, False, False) == []
     assert is_direct_ask_journey(journey)
 
 

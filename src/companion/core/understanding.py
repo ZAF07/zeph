@@ -1,7 +1,7 @@
 import json
 import logging
 from collections.abc import Sequence
-from typing import Any
+from typing import Any, TypeGuard
 from uuid import UUID, uuid4
 
 from companion.core.memory_retrieval import format_local_time
@@ -141,6 +141,18 @@ def describe_message_for_understanding(
         f"{gaps_section}"
         f"{describe_recent_messages(recent, snapshot.user.time_zone)}"
     )
+
+
+def is_whole_number(value: Any) -> TypeGuard[int]:
+    """Say whether a value a model wrote is a whole number, not true or false.
+
+    Args:
+        value: The value.
+
+    Returns:
+        True for an int that isn't a bool.
+    """
+    return isinstance(value, int) and not isinstance(value, bool)
 
 
 def read_text_list(value: Any) -> tuple[str, ...]:

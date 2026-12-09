@@ -77,14 +77,9 @@ const replyFailedMessagesField: TextField = {
 /** The example lines Zeph words a Journey moment from, edited one per line. */
 const invitationLineFields: TextField[] = [
   {
-    key: "invitation_lines_start_reflect",
-    label: "Invitation lines: start Reflect",
-  },
-  {
     key: "invitation_lines_follow_up_time",
     label: "Invitation lines: pick a Follow-up time",
   },
-  { key: "invitation_lines_start_act", label: "Invitation lines: start Act" },
   {
     key: "invitation_lines_act_no_formulation",
     label: "Invitation lines: Act ask, no possible reason yet",

@@ -405,10 +405,6 @@ INVITATION_LINES_ACT_NO_FORMULATION = Setting(
 INVITATION_LINES_ACT_OPEN_FORMULATIONS = Setting(
     "invitation_lines_act_open_formulations", read_text_list
 )
-INVITATION_LINES_START_REFLECT = Setting(
-    "invitation_lines_start_reflect", read_text_list
-)
-INVITATION_LINES_START_ACT = Setting("invitation_lines_start_act", read_text_list)
 INVITATION_LINES_FOLLOW_UP_TIME = Setting(
     "invitation_lines_follow_up_time", read_text_list
 )
@@ -1656,17 +1652,6 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         ),
     ),
     EditableSetting(
-        INVITATION_LINES_START_REFLECT.key,
-        "Invitation lines: start Reflect",
-        SettingKind.TEXT_LINES,
-        max_length=500,
-        hint=(
-            "Examples, one per line, of how Zeph invites a User to look at what a "
-            "recognised possible reason means for their life. Zeph words it in its "
-            "own voice, in their spirit."
-        ),
-    ),
-    EditableSetting(
         INVITATION_LINES_FOLLOW_UP_TIME.key,
         "Invitation lines: pick a Follow-up time",
         SettingKind.TEXT_LINES,
@@ -1674,17 +1659,6 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         hint=(
             "Examples of how Zeph asks when to come back to it, after a User says "
             "not now. One per line."
-        ),
-    ),
-    EditableSetting(
-        INVITATION_LINES_START_ACT.key,
-        "Invitation lines: start Act",
-        SettingKind.TEXT_LINES,
-        max_length=500,
-        hint=(
-            "Examples of how Zeph invites a User to act on what they now see, "
-            "after a Reflection, one per line. Zeph words it in its own voice, in "
-            "their spirit."
         ),
     ),
     EditableSetting(
