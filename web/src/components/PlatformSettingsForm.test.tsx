@@ -641,7 +641,9 @@ describe("PlatformSettingsForm", () => {
     renderWithQueries(<PlatformSettingsForm />);
     await expandAllGroups(user);
 
-    await user.clear(screen.getByLabelText(/Invitation lines: start Act/));
+    await user.clear(
+      screen.getByLabelText(/Invitation lines: pick a Follow-up time/),
+    );
 
     expect(
       screen.getByRole("button", { name: "Save settings" }),
