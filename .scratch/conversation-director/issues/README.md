@@ -18,6 +18,7 @@ Two agents work in parallel, one per **Track**. Read this file, then your issue,
 | 10 | Drift, and Follow-ups set the Direction | A | 05 |
 | 11 | Journey nudge | A | 03, 05 |
 | 12 | Cleanup and docs | A | 01–11 |
+| 13 | Direct ask: Eval cases and a reliability check | B | — |
 
 Track A: 01 → 03 → 05 → 07 → 10 → 11 → 12. Track B: 02 → 04 → 06 → (wait for 05) → 08 → 09.
 An issue is unblocked only when every issue it lists is `Status: completed`. If yours is blocked, stop and say so.
