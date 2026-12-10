@@ -73,4 +73,4 @@ Example (imagined): Rejection sensitivity → Self-compassion (linked). Goal "te
 ## Completion
 
 - Completed: 2026-12-10
-- Commit: <to be filled in after the merge>
+- Commit: 483a5021 (merge into main; branch commits fcf220ce implementation, 688fdc0c test scope, 98ff7c6d review fixes, 75b4b3c1 close-out)
