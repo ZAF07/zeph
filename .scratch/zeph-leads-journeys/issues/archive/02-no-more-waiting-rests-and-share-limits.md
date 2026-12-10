@@ -90,4 +90,4 @@ Evals: no Eval case added or run (the issue asks for none).
 ## Completion
 
 - Completed: 2026-12-10
-- Commit: <to be filled in after the merge>
+- Commit: a7bf53f3 (merge "Merge zeph-leads-journeys issue 02: Journeys rest instead of waiting, no share limits, the weekly cap counts only starts")
