@@ -60,6 +60,7 @@ def listed_journeys(case: ConversationDirectorCase) -> list[ListedJourney]:
             ready=journey.ready,
             invited=journey.invited,
             due=journey.due,
+            overdue=journey.overdue,
         )
         for number, journey in enumerate(case.journeys, start=1)
     ]

@@ -14,7 +14,9 @@ A Journey nudge the last Casual reply made is shown too, and the Journey the
 User picks from it is carried on (`journey_nudges`). Code marks at most one
 listed Journey as the Due Journey, which Zeph should start or carry on at the
 next Opening; once a Journey reaches a natural stop in the Conversation, none
-is due for the rest of it.
+is due for the rest of it. One due for 2 Conversations without being taken is
+overdue: the Director takes it at the first calm message. While a commitment
+follow-up to ask by today is still waiting, it goes first and none is due.
 Every reply gets a Direction record. The rules are in `direction_rules`.
 """
 
@@ -30,6 +32,7 @@ from companion.core.direction_rules import (
     DueFacts,
     ListedJourney,
     ListingFacts,
+    commitment_goes_first,
     count_turns,
     decide_drift,
     describe_direction_record,
@@ -37,6 +40,7 @@ from companion.core.direction_rules import (
     due_journey,
     fallback_choice,
     handoff_choice,
+    is_overdue,
     journeys_to_list,
     mark_due,
     name_direction,
@@ -65,6 +69,7 @@ from companion.core.models import (
     ChatRole,
     Direction,
     DirectionRecord,
+    Feature,
     Formulation,
     Journey,
     JourneyNudge,
@@ -78,6 +83,7 @@ from companion.core.platform_settings import (
     CONVERSATION_DIRECTOR_MODEL,
     CONVERSATION_DIRECTOR_PROMPT,
     CONVERSATION_DIRECTOR_THINKING,
+    CURIOSITIES_PER_CONVERSATION,
     JOURNEY_DRIFT_LIMIT,
     thinking_to_use,
 )
@@ -266,7 +272,10 @@ class ConversationDirector:
         made is shown to the Director, its Journeys may be picked past the
         weekly cap, and a pick of one accepts the nudge and un-pauses it.
         The Due Journey is marked in the list, so the Director starts or
-        carries it on at an Opening; none after a natural stop.
+        carries it on at an Opening; none after a natural stop, nor while a
+        commitment follow-up goes first. An overdue one is marked so, and
+        the record keeps which Journey was due, so the Conversation-end step
+        can count it.
 
         Args:
             snapshot: The User being answered.
@@ -323,6 +332,7 @@ class ConversationDirector:
                 now,
                 nudge,
                 natural_stop,
+                conversation_id,
             )
         )
         reason = skip_reason(struggling, safeguard_set_off, listed, may_direct_ask)
@@ -371,6 +381,7 @@ class ConversationDirector:
             made_at=now,
             drifted=drift.counted,
             direct_ask=choice.direct_ask,
+            due_journey_id=next((item.journey_id for item in listed if item.due), None),
         )
         self._repositories.directions.add(record)
         return record
@@ -429,6 +440,7 @@ class ConversationDirector:
         now: datetime,
         nudge: JourneyNudge | None,
         natural_stop: bool,
+        conversation_id: UUID,
     ) -> list[ListedJourney]:
         """List the Journeys the Director may pick now, the Due Journey marked.
 
@@ -443,10 +455,11 @@ class ConversationDirector:
                 Its Journeys may be picked past the weekly cap.
             natural_stop: Whether a Journey reached a natural stop in this
                 Conversation, so none is due.
+            conversation_id: The Conversation being replied in.
 
         Returns:
             The Journeys code allows, numbered from 1, with the Due Journey
-            marked.
+            marked, and marked overdue when it is.
         """
         counts_by_id = count_evidence_by_formulation(
             self._repositories.formulations.list_assessed(snapshot.user.id)
@@ -483,10 +496,41 @@ class ConversationDirector:
                 supporting,
                 journey_limits_from(snapshot.settings).active_at_once,
                 natural_stop,
+                self._commitment_goes_first(snapshot, conversation_id),
             ),
             now,
         )
-        return mark_due(listed, due_id)
+        overdue = any(
+            journey.id == due_id and is_overdue(journey) for journey in journeys
+        )
+        return mark_due(listed, due_id, overdue)
+
+    def _commitment_goes_first(
+        self, snapshot: UserSnapshot, conversation_id: UUID
+    ) -> bool:
+        """Say whether a commitment follow-up goes before the Due Journey now.
+
+        Only while the Casual reply may still ask it: Curiosities work for
+        the User and the Conversation hasn't raised as many as it may.
+
+        Args:
+            snapshot: The User being answered.
+            conversation_id: The Conversation being replied in.
+
+        Returns:
+            True when a waiting commitment follow-up's "ask by" day is
+            today in their time zone.
+        """
+        if not snapshot.works(Feature.CURIOSITIES):
+            return False
+        store = self._repositories.curiosities
+        if len(store.list_raised_in(conversation_id)) >= snapshot.settings.get(
+            CURIOSITIES_PER_CONVERSATION
+        ):
+            return False
+        return commitment_goes_first(
+            store.list_waiting(snapshot.user.id), snapshot.today
+        )
 
     def _ready_ids(
         self,

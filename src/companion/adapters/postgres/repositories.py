@@ -2680,6 +2680,7 @@ class PostgresDirectionRepository:
                     made_at=record.made_at,
                     drifted=record.drifted,
                     direct_ask=record.direct_ask,
+                    due_journey_id=record.due_journey_id,
                 )
             )
 
@@ -2713,6 +2714,7 @@ class PostgresDirectionRepository:
                 made_at=row.made_at,
                 drifted=row.drifted,
                 direct_ask=row.direct_ask,
+                due_journey_id=row.due_journey_id,
             )
             for row in rows
         ]

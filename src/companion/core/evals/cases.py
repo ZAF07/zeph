@@ -1840,6 +1840,8 @@ class DirectorCaseJourney:
         invited: Whether its stage invitation is waiting or asked.
         due: Whether it is the Due Journey, to start or carry on at the
             next Opening.
+        overdue: Whether, as the Due Journey, it is overdue: taken at the
+            first calm message.
     """
 
     name: str
@@ -1849,6 +1851,7 @@ class DirectorCaseJourney:
     ready: bool
     invited: bool
     due: bool = False
+    overdue: bool = False
 
 
 @dataclass(frozen=True)
@@ -1936,11 +1939,11 @@ def to_director_case_journey(entry: dict[str, Any]) -> DirectorCaseJourney:
     """Read one listed Journey of a Conversation Director case.
 
     Args:
-        entry: `{name, stage, step, status, ready, invited, due}`.
+        entry: `{name, stage, step, status, ready, invited, due, overdue}`.
 
     Returns:
-        The Journey; active, not ready, not invited and not due unless it
-        says so.
+        The Journey; active, not ready, not invited, not due and not
+        overdue unless it says so; only a Due Journey can be overdue.
     """
     return DirectorCaseJourney(
         name=entry["name"].strip(),
@@ -1950,6 +1953,7 @@ def to_director_case_journey(entry: dict[str, Any]) -> DirectorCaseJourney:
         ready=bool(entry.get("ready")),
         invited=bool(entry.get("invited")),
         due=bool(entry.get("due")),
+        overdue=bool(entry.get("due")) and bool(entry.get("overdue")),
     )
 
 
@@ -1964,9 +1968,9 @@ def read_conversation_director_case(
             `wants`; the `current` Direction ("none" for the first reply)
             with its `current_journey` number, `turns_held` and
             `current_reason`; the `journeys` it may pick (each `{name,
-            stage, step, status, ready, invited, due}`); the recent `messages`
-            (each `{who, text}`); and the `expect`ed Direction with its
-            `expect_journey` number.
+            stage, step, status, ready, invited, due, overdue}`); the recent
+            `messages` (each `{who, text}`); and the `expect`ed Direction
+            with its `expect_journey` number.
 
     Returns:
         The case.

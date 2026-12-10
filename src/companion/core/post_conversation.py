@@ -9,7 +9,7 @@ from uuid import UUID, uuid4
 from companion.core.curiosities import CuriosityKeeper
 from companion.core.formulations import FormulationKeeper
 from companion.core.journey_judging import JourneyJudge
-from companion.core.journeys import JourneyInviter
+from companion.core.journeys import JourneyInviter, count_due_conversations
 from companion.core.life_map import (
     LifeMapKeeper,
     describe_life_areas_to_tag,
@@ -992,12 +992,14 @@ class PostConversationProcessor:
         conversation_id: UUID,
         messages: list[ConversationMessage],
     ) -> None:
-        """Judge the Journeys raised, sweep Recognise, then write any invitation due.
+        """Judge the Journeys raised, sweep Recognise, count due ones, then invite.
 
         The final sweep checks the Recognition points once more and reaches
-        Recognise for a Formulation now Supported and relevant. A failure in
-        any of them is logged, not raised. The invitation is a Curiosity, so
-        none is written while Curiosities don't work for the User.
+        Recognise for a Formulation now Supported and relevant. Then each
+        Journey's due count is kept, after judging, so a Journey that rests
+        now goes back to 0. A failure in any of them is logged, not raised.
+        The invitation is a Curiosity, so none is written while Curiosities
+        don't work for the User.
 
         Args:
             snapshot: The User whose Conversation it was.
@@ -1012,6 +1014,12 @@ class PostConversationProcessor:
             self._step_check.final_sweep(snapshot, conversation_id)
         except Exception:
             logger.exception("Could not sweep Recognise")
+        try:
+            count_due_conversations(
+                self._repositories, snapshot.user.id, conversation_id
+            )
+        except Exception:
+            logger.exception("Could not count the Conversations Journeys were due in")
         if not snapshot.works(Feature.CURIOSITIES):
             return
         try:

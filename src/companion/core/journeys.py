@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from uuid import UUID, uuid4
 
+from companion.core.direction_rules import next_due_count
 from companion.core.formulation_rules import (
     count_evidence_by_formulation,
     is_held_back,
@@ -472,6 +473,29 @@ def formulations_by_id(
         formulation.id: formulation
         for formulation in repositories.formulations.list_for_user(user_id)
     }
+
+
+def count_due_conversations(
+    repositories: Repositories, user_id: UUID, conversation_id: UUID
+) -> None:
+    """Keep each Journey's due count once a Conversation has ended.
+
+    A Journey due in the Conversation and not worked on counts one more; one
+    worked on or resting goes back to 0 (`next_due_count`). Only changed
+    counts are saved.
+
+    Args:
+        repositories: Where Journeys and Direction records are stored.
+        user_id: The User whose Conversation it was.
+        conversation_id: The ended Conversation.
+    """
+    records = repositories.directions.list_for_conversation(conversation_id)
+    changed = {
+        journey.id: count
+        for journey in repositories.journeys.list_for_user(user_id)
+        if (count := next_due_count(journey, records)) != journey.due_conversations
+    }
+    repositories.journeys.set_due_conversations(changed)
 
 
 def journey_cap_reached(

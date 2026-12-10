@@ -1,10 +1,10 @@
 from collections import defaultdict
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from datetime import datetime
 from typing import TYPE_CHECKING, Any
 from uuid import UUID
 
-from sqlalchemy import Connection, delete, select, update
+from sqlalchemy import Connection, bindparam, delete, select, update
 from sqlalchemy.dialects.postgresql import insert
 
 from companion.adapters.postgres.tables import (
@@ -139,6 +139,7 @@ def journey_from_row(row: Any, steps: list[JourneyStep]) -> Journey:
         no_count=row.no_count,
         brush_offs=row.brush_offs,
         observation_id=row.observation_id,
+        due_conversations=row.due_conversations,
     )
 
 
@@ -221,6 +222,7 @@ def save_journey(connection: Connection, journey: Journey) -> None:
         "paused_at": journey.paused_at,
         "no_count": journey.no_count,
         "brush_offs": journey.brush_offs,
+        "due_conversations": journey.due_conversations,
         "observation_id": journey.observation_id,
         "created_at": journey.created_at,
         "updated_at": journey.updated_at,
@@ -352,6 +354,26 @@ class PostgresJourneyRepository:
         """
         with self._database.begin() as connection:
             save_journey(connection, journey)
+
+    def set_due_conversations(self, counts: Mapping[UUID, int]) -> None:
+        """Save how many Conversations each Journey was due in, and nothing else.
+
+        Args:
+            counts: Each Journey's new count, by its ID; a Journey gone is
+                skipped.
+        """
+        if not counts:
+            return
+        with self._database.begin() as connection:
+            connection.execute(
+                update(journeys)
+                .where(journeys.c.id == bindparam("journey_id"))
+                .values(due_conversations=bindparam("count")),
+                [
+                    {"journey_id": journey_id, "count": count}
+                    for journey_id, count in counts.items()
+                ],
+            )
 
     def delete_and_remember_decline(
         self, journey: Journey, declined_at: datetime

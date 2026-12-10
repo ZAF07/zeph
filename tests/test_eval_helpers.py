@@ -16,6 +16,7 @@ from companion.adapters.evals.terminal_report import (
     report_lines,
 )
 from companion.adapters.seed_yaml import read_seed_yaml
+from companion.core.direction_rules import OVERDUE_NOTE, describe_listed_journey
 from companion.core.evals.cases import (
     ActPlannerCase,
     ConversationDirectorCase,
@@ -35,6 +36,7 @@ from companion.core.evals.cases import (
     StepCheckCase,
     UnderstandPlannerCase,
 )
+from companion.core.evals.conversation_director_eval import listed_journeys
 from companion.core.evals.eval_checks import read_case
 from companion.core.evals.judge import (
     RuleVerdict,
@@ -172,8 +174,13 @@ def test_the_conversation_director_cases_cover_each_listing_rule() -> None:
         "due-journey-not-upset": (Direction.CASUAL, None),
         "due-journey-not-leaving": (Direction.CASUAL, None),
         "due-journey-carry-on-before-start": (Direction.REFLECT, 1),
+        "overdue-journey-topic-winding-down": (Direction.UNDERSTAND, 1),
+        "overdue-journey-not-upset": (Direction.CASUAL, None),
+        "overdue-journey-not-mid-story": (Direction.CASUAL, None),
+        "overdue-journey-not-leaving": (Direction.CASUAL, None),
     }
     journeys = [journey for case in cases for journey in case.journeys]
+    assert any(journey.overdue for journey in journeys)
     assert any(journey.ready for journey in journeys)
     assert any(journey.invited for journey in journeys)
     assert any(journey.status == JourneyStatus.PAUSED for journey in journeys)
@@ -748,3 +755,15 @@ def test_the_report_prints_the_runs_cost_and_models_with_no_price() -> None:
         "Cost: S$0.0500, at the prices the run started with; "
         "deepseek-x has no price set, so its tokens aren't counted"
     ) in unpriced
+
+
+def test_an_overdue_case_journey_is_shown_to_the_director_as_overdue() -> None:
+    cases: list[ConversationDirectorCase] = seeded(EvalName.CONVERSATION_DIRECTOR)
+    case = next(
+        case for case in cases if case.id == "overdue-journey-topic-winding-down"
+    )
+
+    [listed] = listed_journeys(case)
+
+    assert listed.due and listed.overdue
+    assert OVERDUE_NOTE in describe_listed_journey(listed)

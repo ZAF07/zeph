@@ -2068,6 +2068,15 @@ CONVERSATION_DIRECTOR_SHAPE = FormShape(
                             FieldKind.ON_OFF,
                             default=False,
                         ),
+                        ShapeField(
+                            "overdue",
+                            "Overdue",
+                            "For the Due Journey: it was due for 2 Conversations "
+                            "and not taken, so Zeph takes it at the first calm "
+                            "message.",
+                            FieldKind.ON_OFF,
+                            default=False,
+                        ),
                     ],
                     required=True,
                 ),

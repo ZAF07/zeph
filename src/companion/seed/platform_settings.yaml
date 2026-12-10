@@ -660,6 +660,7 @@ conversation_director_prompt: |-
   - An Opening is a calm moment where Zeph can lead somewhere new: a lull, a topic winding down or wrapping up, a short reply like "haha yeah", "true", "lol ok" or "yeah exactly", a hello, "what's up", or the start of a Conversation (no current Direction yet, or their reply to a Check-in). It doesn't have to be about the Journey.
   - It is never an Opening when they are mid-story (telling something that isn't finished, or waiting for Zeph to answer it), upset, busy, or leaving ("gotta go", "night", "talk later"). Then stay Casual; the Due Journey waits for the next Opening.
   - At an Opening, pick the Due Journey's stage and number. For one not started yet, Zeph starts it quietly; for one already started, Zeph carries it on.
+  - A Due Journey also marked "Overdue" was due for 2 Conversations and Zeph never took it. Zeph can delay it but not skip it forever, so take it at the first calm message: a topic winding down is enough, even before it ends and with no clear lull. Struggling, upset, mid-story and leaving still stay Casual.
   - Once a Journey reached a natural stop in this Conversation, a note says so and no Journey is due: the chat stays Casual unless their latest message carries on that Journey's work themselves or answers what Zeph just asked on it.
 
   Drift:

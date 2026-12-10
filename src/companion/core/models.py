@@ -3251,6 +3251,9 @@ class Journey:
             what the User asked help with, kept when they chose another
             time; None for other Journeys.
         paused_at: When it was last paused; None while it isn't paused.
+        due_conversations: How many ended Conversations it was the Due
+            Journey in without being started or carried on, since it was
+            last worked on or rested; at 2 it is overdue.
     """
 
     id: UUID
@@ -3266,6 +3269,7 @@ class Journey:
     brush_offs: int = 0
     observation_id: UUID | None = None
     paused_at: datetime | None = None
+    due_conversations: int = 0
 
 
 class NudgeState(StrEnum):
@@ -3355,6 +3359,8 @@ class DirectionRecord:
         direct_ask: Whether the reply answers an Act Tier User's Direct ask
             (an Act Direction); its Journey is then the Understand Journey
             of "another time" taken up, or None.
+        due_journey_id: The Due Journey code marked for this reply; None
+            for none, or once that Journey is deleted.
     """
 
     id: UUID
@@ -3370,6 +3376,7 @@ class DirectionRecord:
     made_at: datetime
     drifted: bool = False
     direct_ask: bool = False
+    due_journey_id: UUID | None = None
 
 
 @dataclass(frozen=True)
