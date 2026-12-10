@@ -631,6 +631,9 @@ def stage_plan_answer(
     lead_move: str | None = None,
     knowledge: Sequence[int] = (),
     starts_now: bool = False,
+    knowledge_point: str | None = None,
+    point_names_idea: bool = False,
+    knowledge_claims: Sequence[str] = (),
 ) -> str:
     """Write a Stage Planner answer.
 
@@ -642,6 +645,9 @@ def stage_plan_answer(
         knowledge: The Knowledge entry numbers picked.
         starts_now: Whether they said yes to starting a Journey not started
             yet, so the reply goes straight into its first step.
+        knowledge_point: The point to make with the Knowledge; None for none.
+        point_names_idea: Whether the point names an idea.
+        knowledge_claims: The claims to state, e.g. ["1.2"].
 
     Returns:
         The answer as JSON.
@@ -653,6 +659,9 @@ def stage_plan_answer(
             "lead_move": lead_move,
             "support_move": None,
             "knowledge": list(knowledge),
+            "knowledge_point": knowledge_point,
+            "point_names_idea": point_names_idea,
+            "knowledge_claims": list(knowledge_claims),
             "check_step_exit": check_step_exit,
             "starts_now": starts_now,
         }

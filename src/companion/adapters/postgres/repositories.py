@@ -2757,6 +2757,15 @@ class PostgresStagePlanRepository:
                         "support_move": form.support_move,
                         "check_step_exit": form.check_step_exit,
                         "starts_now": form.starts_now,
+                        "knowledge_point": form.knowledge_point,
+                        "point_names_idea": form.point_names_idea,
+                        "knowledge_claims": [
+                            {
+                                "version_id": str(claim.version_id),
+                                "number": claim.number,
+                            }
+                            for claim in form.knowledge_claims
+                        ],
                     },
                     made_at=stage_plan.made_at,
                 )
@@ -2824,6 +2833,13 @@ def _to_stage_plan(row: Row[Any]) -> StagePlan:
             support_move=form.get("support_move"),
             check_step_exit=bool(form.get("check_step_exit", False)),
             starts_now=bool(form.get("starts_now", False)),
+            knowledge_point=form.get("knowledge_point") or "",
+            point_names_idea=form.get("point_names_idea") is True,
+            knowledge_claims=tuple(
+                ChosenClaim(version_id=UUID(item["version_id"]), number=item["number"])
+                for item in form.get("knowledge_claims") or []
+                if isinstance(item, dict)
+            ),
         ),
         made_at=row.made_at,
     )

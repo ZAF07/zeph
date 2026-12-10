@@ -47,6 +47,8 @@ from companion.core.woven_check_ins import (
 
 logger = logging.getLogger(__name__)
 
+STAGES_WITH_OWN_KNOWLEDGE = frozenset({Direction.REFLECT})
+
 
 class ReplyService:
     """Answers a connected User's Message, one step after another (ADR-0009).
@@ -241,7 +243,9 @@ class ReplyService:
                 saved_memory,
                 direction.journey_id,
                 reminded,
-                self._knowledge_retrieval.candidates(
+                []
+                if direction.direction in STAGES_WITH_OWN_KNOWLEDGE
+                else self._knowledge_retrieval.candidates(
                     snapshot, message.conversation_id, understanding.form.means
                 ),
                 drift=drift_action(
@@ -471,6 +475,10 @@ class ReplyService:
     ) -> None:
         """Recall what a Stage Planner's reply uses, then compose and send it.
 
+        A stage in `STAGES_WITH_OWN_KNOWLEDGE` gives the reply its planner's
+        knowledge point; the others still give raw entries, until
+        knowledge-steering issues 05 and 06.
+
         Args:
             message: The Message being answered.
             snapshot: The User who sent it.
@@ -489,9 +497,17 @@ class ReplyService:
         memory = self._memory_retrieval.recall(
             snapshot, saved_memory, [], understanding.form.look_up_past
         )
-        brief = replace(
-            brief, knowledge=self._knowledge_retrieval.recall(snapshot, knowledge)
-        )
+        if brief.direction in STAGES_WITH_OWN_KNOWLEDGE:
+            brief = replace(
+                brief,
+                knowledge_point=self._knowledge_retrieval.recall_point(
+                    snapshot, knowledge, understanding.form.struggling
+                ),
+            )
+        else:
+            brief = replace(
+                brief, knowledge=self._knowledge_retrieval.recall(snapshot, knowledge)
+            )
         attempt.raise_if_dropped()
         reply = self._response_composer.compose(
             recent,

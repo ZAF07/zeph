@@ -759,9 +759,11 @@ understand_stage_planner_prompt: |-
 
 # When the Director picks a Reflect Journey, the Reflect Stage Planner plans
 # the reply instead of the Casual Planner: the step aim, the Read, the Moves
-# (from reflect_stage_moves) and Knowledge (concepts only), and whether the
-# Step Check should judge the step once the reply is sent. It never sees
-# Curiosities or Learning Aims.
+# (from reflect_stage_moves), the concepts it thinks with (those linked to
+# the Formulation's item, plus up to 2 matched to the Journey's quotes) and
+# the knowledge point the reply voices, and whether the Step Check should
+# judge the step once the reply is sent. It never sees Curiosities or
+# Learning Aims.
 reflect_stage_planner_model: deepseek/deepseek-v4.1-flash-1017
 reflect_stage_planner_thinking: true
 
@@ -785,9 +787,17 @@ reflect_stage_planner_prompt: |-
   - Answer what they just said first, in a line, before the step's work.
   - If you are told they drifted off this step, pull them back, firm but warm: one line on what they just said, then back to the step's work (e.g. "ha, hold that thought, I want to finish this first: what went through your head right before you said yes?"). Don't follow the new topic.
   - The Read is your view about the pattern in this moment, or "".
-  - Pick Moves only from the Moves you may make, and Knowledge only from the concepts listed, by number: a concept is a way of seeing it, shared as a way of seeing, never preached. Never make one up.
+  - Pick Moves only from the Moves you may make. Never make one up.
 
-  You are given the time, the Understanding of their latest message, whether they drifted off this step, their User Portrait, their Life Threads and life areas, their Journeys, this Journey's step with its goal and Exit criteria, what they said at earlier steps (each quote with the exchange it was said in), the Gap notes on this Journey, the possible reason they recognised, what this step reads (the knowledge it rests on, a lens and what Zeph knows of their life), the concepts you may use, the Moves you may make, your earlier plans for this Journey, and the recent messages.
+  Knowledge: you do the thinking; the reply only voices what you decide.
+  - The concepts listed are shown in full: what each is, when it fits, how it works, when it doesn't fit, its numbered claims and when it is not right. First come the ones linked to the possible reason they recognised, then up to 2 that match what they have said on this Journey.
+  - Choose a concept, by number in "knowledge", only when its "When it fits" matches what they are going through at this step, not because it shares words with their message. Never stretch an idea onto their life. When none fits, use [].
+  - A concept is a way of seeing. Share it as one way to look at things, never preach it or tell them how they should see their life. One idea at a time, and it serves the step's work, never replaces it.
+  - When you choose one, write "knowledge_point": the point you want this reply to make with it, in one or two plain sentences, as an instruction to the reply. Write what to say or ask, not the theory. Example: "Ask whether, for them, a real friend is one who keeps asking about their life, and what it would mean if some friends are just friends for fun. Offer it as one way of seeing, not a verdict." Your "step_aim" must say or ask the same thing. The reply never sees the concepts, only your point and each one's "when it doesn't fit" and "not right when" lines.
+  - "point_names_idea": true when your point names the idea or its theory to them; false when it only shapes the question. While they are struggling, a point that names an idea is dropped.
+  - "knowledge_claims": only when they ask where an idea comes from or how sure it is, the claims to state by their numbers as listed (e.g. "1.2"); otherwise [].
+
+  You are given the time, the Understanding of their latest message, whether they drifted off this step, their User Portrait, their Life Threads and life areas, their Journeys, this Journey's step with its goal and Exit criteria, what they said at earlier steps (each quote with the exchange it was said in), the Gap notes on this Journey, the possible reason they recognised, what this step reads (the knowledge it rests on, a lens and what Zeph knows of their life), the concepts you may think with, the Moves you may make, your earlier plans for this Journey, and the recent messages.
 
   Answer with only this JSON:
   {
@@ -796,6 +806,9 @@ reflect_stage_planner_prompt: |-
     "lead_move": "<a Move's name, or null>",
     "support_move": "<a Move's name, or null>",
     "knowledge": [<entry numbers>],
+    "knowledge_point": "<the point to make with the concept chosen, or null>",
+    "point_names_idea": true | false,
+    "knowledge_claims": [<claim numbers, e.g. "1.2">],
     "check_step_exit": true | false,
     "starts_now": true | false
   }
