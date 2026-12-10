@@ -1462,6 +1462,8 @@ class Formulation:
             supporting evidence newer than that.
         recognition_summed_up_at: When Zeph summed it up in chat after it
             was recognised; None if not yet.
+        revised_because: What didn't fit when it was last revised (or made
+            from a revision), in the User's own words; "" if never.
     """
 
     id: UUID
@@ -1486,6 +1488,7 @@ class Formulation:
     revised_at: datetime | None = None
     set_aside_revised_at: datetime | None = None
     recognition_summed_up_at: datetime | None = None
+    revised_because: str = ""
 
 
 class FormulationReaction(StrEnum):

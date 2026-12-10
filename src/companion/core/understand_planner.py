@@ -120,6 +120,44 @@ ASK_TO_SHARE_NOTE = (
     "Don't say the possible reason Zeph has in mind yet: only ask whether they "
     "want to hear Zeph's theory, and accept a no or a not now warmly."
 )
+JUST_REVISED_NOTE = (
+    "Part of the possible reason just didn't fit them. In this reply, say "
+    "plainly, in one or two short lines, which part didn't fit, in their own "
+    "words. Don't say a new possible reason, and don't ask for another example."
+)
+
+
+def just_revised(
+    formulation: Formulation, earlier: Sequence[StagePlan], recent: RecentMessages
+) -> str:
+    """Say what didn't fit, for the first reply on a Journey after a revise.
+
+    Args:
+        formulation: The Journey's Formulation.
+        earlier: The planner's earlier forms for this Journey, oldest first.
+        recent: The Recent Messages, for the Conversation being replied in.
+
+    Returns:
+        Their words saying what didn't fit, when the Formulation was revised
+        in this Conversation and no reply on this Journey was planned since;
+        "" otherwise.
+    """
+    revised_at = formulation.revised_at
+    if revised_at is None or not formulation.revised_because:
+        return ""
+    started_at = next(
+        (
+            message.sent_at
+            for message in recent.messages
+            if message.conversation_id == recent.conversation_id
+        ),
+        None,
+    )
+    if started_at is None or revised_at < started_at:
+        return ""
+    if earlier and earlier[-1].made_at > revised_at:
+        return ""
+    return formulation.revised_because
 
 
 def describe_formulation_for_stage(
@@ -164,6 +202,7 @@ def describe_for_understand_planner(
     recent: RecentMessages,
     points_section: str,
     drift: DriftAction = DriftAction.NONE,
+    revised_because: str = "",
 ) -> str:
     """Write what the Understand Stage Planner is given.
 
@@ -186,9 +225,12 @@ def describe_for_understand_planner(
             and Recognise; "" otherwise.
         drift: What the reply does about a Drift; only a pull-back is
             shown.
+        revised_because: What didn't fit, in their words, when the
+            possible reason was just revised (`just_revised`); "" otherwise.
 
     Returns:
-        The time, the Understanding, any pull-back note, the shared base,
+        The time, the Understanding, any pull-back note, any "just
+        revised" line, the shared base,
         this Journey's step, goal, Exit criteria and evidence, the
         Recognition points, the Formulation, the Knowledge, the Moves, the
         earlier forms and the recent messages.
@@ -203,11 +245,17 @@ def describe_for_understand_planner(
     move_lines = "\n".join(f"- {move.name}: {move.when_it_fits}" for move in moves)
     earlier_lines = "\n".join(format_earlier_stage_plan(plan) for plan in earlier)
     points_block = f"{points_section}\n\n" if points_section else ""
+    revised_line = (
+        f'Just revised: what didn\'t fit, in their words: "{revised_because}"\n\n'
+        if revised_because
+        else ""
+    )
     return (
         f"Time where they are: {format_local_time(snapshot.local_now)}\n\n"
         f"The Understanding of their latest message:\n"
         f"{describe_understanding(understanding.form)}\n\n"
         f"{describe_drift_for_planner(drift)}"
+        f"{revised_line}"
         f"Their User Portrait:\n{saved.portrait or 'Not written yet.'}\n\n"
         f"Life Threads in mind:\n"
         f"{describe_reminded_threads(reminded, snapshot.user.time_zone)}\n\n"
@@ -258,6 +306,7 @@ def understand_reply_brief(
     formulation: Formulation,
     moves: Sequence[Move],
     understanding: Understanding,
+    revised_because: str = "",
 ) -> ReplyBrief:
     """Turn an Understand Stage Planner form into a Reply Brief.
 
@@ -268,10 +317,13 @@ def understand_reply_brief(
         formulation: The Journey's Formulation.
         moves: The Moves it may make.
         understanding: The Understanding, for the mood.
+        revised_because: What didn't fit, in their words, when the
+            possible reason was just revised; "" otherwise.
 
     Returns:
         A Brief with the Understand Direction: the Journey, step and goal,
-        the step aim, the possible reason to offer only as a possibility
+        the step aim, right after a revise what didn't fit with a note to
+        name it and ask nothing new, the possible reason to offer only as a possibility
         when this reply may say it (at Explore, a note never to say it; at
         Share before the reply that shares it, a note to only ask), the
         Read when it may be said, the Moves and the mood.
@@ -281,6 +333,10 @@ def understand_reply_brief(
         f"{STEP_NAMES[step]}. The step's goal: {STEP_GOALS[step]}",
         f"This reply's aim: {form.step_aim}",
     ]
+    if revised_because:
+        lines.append(
+            f'{JUST_REVISED_NOTE} What didn\'t fit, in their words: "{revised_because}"'
+        )
     says_it = says_the_reason(step, form)
     if step == JourneyStepName.EXPLORE:
         lines.append(EXPLORE_NOTE)
@@ -557,6 +613,7 @@ class UnderstandStagePlanner:
         earlier = self._repositories.stage_plans.list_for_journey(
             journey.id, EARLIER_PLANS_SHOWN
         )
+        revised_because = just_revised(formulation, earlier, recent)
         counts = counts_for(
             formulation,
             count_evidence_by_formulation(
@@ -590,6 +647,7 @@ class UnderstandStagePlanner:
                 else ""
             ),
             drift,
+            revised_because,
         )
         form = self._ask(snapshot, description, knowledge_entries, moves)
         stage_plan = StagePlan(
@@ -607,7 +665,13 @@ class UnderstandStagePlanner:
         return PlannedStage(
             stage_plan=stage_plan,
             brief=understand_reply_brief(
-                name, step.step, stage_plan.form, formulation, moves, understanding
+                name,
+                step.step,
+                stage_plan.form,
+                formulation,
+                moves,
+                understanding,
+                revised_because,
             ),
             knowledge=knowledge,
             journey=journey,

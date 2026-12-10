@@ -10,7 +10,11 @@ from companion.core.models import (
     JourneyStepName,
     JourneyStepStatus,
 )
-from companion.core.understand_planner import ASK_TO_SHARE_NOTE, EXPLORE_NOTE
+from companion.core.understand_planner import (
+    ASK_TO_SHARE_NOTE,
+    EXPLORE_NOTE,
+    JUST_REVISED_NOTE,
+)
 from tests.fakes import (
     director_answer,
     stage_plan_answer,
@@ -406,6 +410,86 @@ def test_revised_with_other_knowledge_makes_a_new_one_and_sets_the_old_aside(
     assert step_status(new_journey, JourneyStepName.EXPLORE) == (
         JourneyStepStatus.PENDING
     )
+
+
+def test_the_reply_right_after_a_revise_names_what_did_not_fit_once(
+    world: World,
+) -> None:
+    at_validate(world)
+    world.chat_model.script_formulations(
+        formulation_answer(proposed(knowledge=1, hypothesis=REVISED_HYPOTHESIS))
+    )
+    say(
+        world,
+        NOT_QUITE,
+        stage_plan_answer("Ask what part doesn't fit.", True),
+        step_check_answer("revised", NOT_QUITE, "the fight, not pleasing them"),
+    )
+
+    say(world, "yeah", stage_plan_answer("Say which part didn't fit."))
+
+    assert f'Just revised: what didn\'t fit, in their words: "{NOT_QUITE}"' in (
+        planner_sees(world)
+    )
+    told = reply_told(world)
+    assert NOT_QUITE in told
+    assert JUST_REVISED_NOTE in told
+    assert REVISED_HYPOTHESIS not in told
+
+    say(world, "so what now", stage_plan_answer("Ask about their week."))
+
+    assert "Just revised" not in planner_sees(world)
+    assert JUST_REVISED_NOTE not in reply_told(world)
+
+
+def test_the_new_journey_after_a_revise_into_new_names_what_did_not_fit(
+    world: World,
+) -> None:
+    at_validate(world)
+    add_knowledge(
+        world.engine,
+        world.embedder,
+        knowledge_version(
+            "Conflict avoidance",
+            "Giving in to stop an argument before it starts.",
+            type="mechanism",
+        ),
+    )
+    world.chat_model.script_formulations(
+        formulation_answer(proposed(knowledge=2, hypothesis=REVISED_HYPOTHESIS))
+    )
+    say(
+        world,
+        NOT_QUITE,
+        stage_plan_answer("Ask what part doesn't fit.", True),
+        step_check_answer("revised", NOT_QUITE, "the fight, not pleasing them"),
+    )
+
+    say(world, "yeah", stage_plan_answer("Say which part didn't fit."))
+
+    assert f'"{NOT_QUITE}"' in planner_sees(world)
+    assert JUST_REVISED_NOTE in reply_told(world)
+
+
+def test_a_revise_in_an_earlier_conversation_is_not_named(world: World) -> None:
+    at_validate(world)
+    world.chat_model.script_formulations(
+        formulation_answer(proposed(knowledge=1, hypothesis=REVISED_HYPOTHESIS))
+    )
+    say(
+        world,
+        NOT_QUITE,
+        stage_plan_answer("Ask what part doesn't fit.", True),
+        step_check_answer("revised", NOT_QUITE, "the fight, not pleasing them"),
+    )
+    end_current_conversation(
+        world.chat_model, world.clock, world.scheduler, world.seeded_settings, []
+    )
+    world.clock.advance(timedelta(days=1))
+
+    say(world, "morning", stage_plan_answer("Ask about their week."))
+
+    assert "Just revised" not in planner_sees(world)
 
 
 def test_no_share_or_explore_curiosity_is_written_for_a_ready_formulation(

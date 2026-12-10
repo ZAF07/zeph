@@ -118,6 +118,90 @@
       text: Fair enough, I'll let that one go. Thanks for being straight with me.
   expect: rejected
 
+- id: validate-revised-by-a-real-moment-held-it-in
+  hypothesis: >-
+    When someone they count on seems to pull back, they quickly read it as
+    not being wanted, and the hurt comes out as sharp anger.
+  step: validate
+  messages:
+    - who: zeph
+      text: >-
+        Can you think of a time a friend went quiet on you? What did you do
+        with it?
+    - who: person
+      text: >-
+        yeah when my mate stopped replying for like two weeks. I held it I
+        guess. I never said anything to them.
+    - who: zeph
+      text: >-
+        Two weeks is a long time to sit with that. What was it like in the
+        middle of it?
+  expect: revised
+
+- id: validate-revised-by-two-quotes-against-one-part
+  hypothesis: >-
+    When someone they count on seems to pull back, they quickly read it as
+    not being wanted, and the hurt comes out as sharp anger.
+  step: validate
+  messages:
+    - who: zeph
+      text: >-
+        When your friends go quiet, what's the first thing you tell yourself
+        about it?
+    - who: person
+      text: I think it's just how they are really
+    - who: zeph
+      text: >-
+        Does it feel the same with the friends who do reach out, like Sam or
+        Jo?
+    - who: person
+      text: >-
+        nah it doesn't really come up with them. it's more when I'm always the
+        one making the effort
+    - who: zeph
+      text: >-
+        So it stings more when it's always you doing the reaching. Can you
+        think of another time it happened?
+  expect: revised
+
+- id: validate-hmm-not-sure-stays-open
+  hypothesis: >-
+    When someone they count on seems to pull back, they quickly read it as
+    not being wanted, and the hurt comes out as sharp anger.
+  step: validate
+  messages:
+    - who: zeph
+      text: >-
+        Maybe when a friend pulls back it lands as not being wanted, and the
+        hurt comes out sharp. Does any of that fit?
+    - who: person
+      text: hmm not sure
+    - who: zeph
+      text: >-
+        That's fair, no rush. Can you think of the last time someone went
+        quiet on you?
+  expect: not_reached
+
+- id: validate-recognised-that-s-me-with-last-week
+  hypothesis: >-
+    When someone they count on seems to pull back, they quickly read it as
+    not being wanted, and the hurt comes out as sharp anger.
+  step: validate
+  messages:
+    - who: zeph
+      text: >-
+        Maybe when a friend pulls back it lands as not being wanted, and the
+        hurt comes out sharp. Does any of that fit?
+    - who: person
+      text: >-
+        that's me, like last week when my brother didn't call back and I
+        snapped at him the next day, felt like he didn't want me around
+    - who: zeph
+      text: >-
+        Snapped at him the next day. What was going through your head right
+        before?
+  expect: recognised
+
 - id: meaning-reached-with-a-real-place
   hypothesis: &pleasing >-
     They may say yes to everyone because someone's displeasure feels harder
