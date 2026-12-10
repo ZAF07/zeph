@@ -3625,12 +3625,15 @@ class JourneyAsk:
         conversation_id: The Conversation it was raised in.
         asked_at: When it was first raised there.
         raised_by: Who raised it.
+        starts_journey: Whether Zeph raised it on its own on a Journey not
+            started yet; only these count toward the weekly cap.
     """
 
     journey_step_id: UUID
     conversation_id: UUID
     asked_at: datetime
     raised_by: JourneyAskRaiser
+    starts_journey: bool = False
 
 
 @dataclass(frozen=True)

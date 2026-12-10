@@ -8,14 +8,15 @@ give, how a nudge moves on, and what a pick does to its Journey.
 
 from collections.abc import Collection, Sequence
 from dataclasses import replace
-from datetime import datetime, timedelta
+from datetime import datetime
 from typing import Any
 from uuid import UUID, uuid4
 
 from companion.core.journey_rules import (
     apply_user_raised,
-    is_held_by_brush_offs,
     is_out_of_reach,
+    is_resting,
+    is_resting_after_brush_offs,
     is_started,
 )
 from companion.core.models import (
@@ -34,9 +35,7 @@ NEXT_STATES = {
 }
 
 
-def may_nudge(
-    journey: Journey, invited: bool, tier: Tier, now: datetime, wait: timedelta
-) -> bool:
+def may_nudge(journey: Journey, invited: bool, tier: Tier, now: datetime) -> bool:
     """Say whether the Casual Planner may nudge a Journey now.
 
     Args:
@@ -44,20 +43,15 @@ def may_nudge(
         invited: Whether its stage invitation is waiting or asked.
         tier: The User's Tier.
         now: The current time.
-        wait: How long a Journey paused by brush-offs rests before it can be
-            nudged (an Admin setting).
 
     Returns:
-        True for a started or invited Journey that is active, or paused by
-        brush-offs at least `wait` ago; never for one `is_out_of_reach`
-        names, nor one neither started nor invited.
+        True for a started or invited Journey that isn't resting; never
+        for one `is_out_of_reach` names, nor one neither started nor
+        invited.
     """
     if is_out_of_reach(journey, tier) or not (invited or is_started(journey)):
         return False
-    if is_held_by_brush_offs(journey):
-        paused_at = journey.paused_at or journey.updated_at
-        return paused_at + wait <= now
-    return True
+    return not is_resting(journey, now)
 
 
 def nudgeable_journeys(
@@ -65,7 +59,6 @@ def nudgeable_journeys(
     invited_ids: Collection[UUID],
     tier: Tier,
     now: datetime,
-    wait: timedelta,
 ) -> list[Journey]:
     """List the Journeys the Casual Planner may nudge now.
 
@@ -74,7 +67,6 @@ def nudgeable_journeys(
         invited_ids: The Journeys with a stage invitation waiting or asked.
         tier: The User's Tier.
         now: The current time.
-        wait: How long a Journey paused by brush-offs rests first.
 
     Returns:
         Those `may_nudge` allows, in the Journeys' order.
@@ -82,7 +74,7 @@ def nudgeable_journeys(
     return [
         journey
         for journey in journeys
-        if may_nudge(journey, journey.id in invited_ids, tier, now, wait)
+        if may_nudge(journey, journey.id in invited_ids, tier, now)
     ]
 
 
@@ -248,8 +240,8 @@ def unpause_picked(journey: Journey, now: datetime) -> Journey:
 
     Returns:
         The Journey active again with its brush-offs forgiven when
-        brush-offs paused it; unchanged otherwise.
+        brush-offs rested it; unchanged otherwise.
     """
-    if not is_held_by_brush_offs(journey):
+    if not is_resting_after_brush_offs(journey):
         return journey
     return apply_user_raised(journey, now)

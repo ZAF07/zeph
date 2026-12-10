@@ -36,7 +36,7 @@ from companion.core.journey_rules import (
     apply_no,
     finish_change,
     formulation_of,
-    is_held_by_brush_offs,
+    is_resting_after_brush_offs,
     keep_next_try,
     limits_from,
     plan_follow_ups,
@@ -536,8 +536,8 @@ def apply_to_invitation(
 
     Returns:
         Yes now or at a time starts the Journey (or carries it on after a
-        pause) and closes the invitation; "no" pauses it, or a second time
-        deletes it; a brush-off counts, and two pause it and close the
+        pause) and closes the invitation; "no" rests it, or a second time
+        deletes it; a brush-off counts, and two rest it and close the
         invitation; "not now" without a time, or no answer, asks again
         later.
     """
@@ -557,11 +557,11 @@ def apply_to_invitation(
             invitation=invitation_after(invitation, True, ask_again_from),
         )
     if answer == JourneyAnswer.BRUSHED_OFF:
-        brushed = apply_brush_off(journey, now)
+        brushed = apply_brush_off(journey, now, limits.rest_after_brush_offs)
         return AppliedJudgement(
             journey=brushed,
             invitation=invitation_after(
-                invitation, is_held_by_brush_offs(brushed), ask_again_from
+                invitation, is_resting_after_brush_offs(brushed), ask_again_from
             ),
         )
     return AppliedJudgement(
@@ -591,7 +591,7 @@ def apply_to_step(
         words also keeps their Reflection and ends the Journey, and with no
         words of theirs it stays as it is. At Origins, avoiding it or
         brushing it off skips it. Elsewhere a time stores it on the step, a
-        brush-off counts (two pause the Journey) and "no" pauses it, or a
+        brush-off counts (two rest the Journey) and "no" rests it, or a
         second time deletes it; anything else leaves it as it is.
     """
     answer = judgement.answer if judgement else None
@@ -624,7 +624,9 @@ def apply_to_step(
             journey=schedule_step(journey, step.id, judgement.time, now)
         )
     if answer in (JourneyAnswer.BRUSHED_OFF, JourneyAnswer.AVOIDED):
-        return AppliedJudgement(journey=apply_brush_off(journey, now))
+        return AppliedJudgement(
+            journey=apply_brush_off(journey, now, limits.rest_after_brush_offs)
+        )
     if answer == JourneyAnswer.NO:
         return AppliedJudgement(journey=apply_no(journey, now, limits.pause_after_no))
     return AppliedJudgement(journey=journey)
@@ -782,22 +784,28 @@ def reaction_for(judgement: Judgement | None) -> ThreadReaction:
 
 
 def left_to_the_step_check(item: JourneyItem, judgement: Judgement | None) -> bool:
-    """Say whether a judged "reached" is left for the Step Check to decide.
+    """Say whether a judgement is left for the Step Check or code to decide.
 
     Validate ends recognised, revised or rejected, which only the Step Check
     tells apart; the final sweep still applies a time, "no" and brush-offs.
+    Explore is quiet: the User doesn't know about the Journey, so only a
+    clear "I don't want to talk about this" counts, as a "no"; code reaches
+    it once the Formulation is ready to share.
 
     Args:
         item: The step item judged.
         judgement: How it was judged; None when it wasn't.
 
     Returns:
-        True for an Understand Journey's Validate judged reached.
+        True for an Understand Journey's Validate judged reached, and for
+        its Explore judged anything but "no".
     """
+    if judgement is None or item.journey.stage != JourneyStage.UNDERSTAND:
+        return False
+    if item.step.step == JourneyStepName.EXPLORE:
+        return judgement.answer != JourneyAnswer.NO
     return (
-        judgement is not None
-        and judgement.answer == JourneyAnswer.REACHED
-        and item.journey.stage == JourneyStage.UNDERSTAND
+        judgement.answer == JourneyAnswer.REACHED
         and item.step.step == JourneyStepName.VALIDATE
     )
 

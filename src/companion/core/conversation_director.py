@@ -51,9 +51,6 @@ from companion.core.formulation_rules import (
     counts_for,
     ready_to_share,
 )
-from companion.core.formulation_rules import (
-    limits_from as formulation_limits_from,
-)
 from companion.core.journey_nudges import JourneyNudger, describe_nudge_for_director
 from companion.core.journey_rules import limits_from as journey_limits_from
 from companion.core.journeys import (
@@ -459,7 +456,7 @@ class ConversationDirector:
             ListingFacts(
                 names=names,
                 ready_ids=self._ready_ids(
-                    snapshot, journeys, formulations, counts_by_id, now
+                    snapshot, journeys, formulations, counts_by_id
                 ),
                 invited_ids=invited_journey_ids(
                     self._repositories, snapshot.user.id, journeys
@@ -497,7 +494,6 @@ class ConversationDirector:
         journeys: Sequence[Journey],
         formulations: Mapping[UUID, Formulation],
         counts_by_id: Mapping[UUID, EvidenceCounts],
-        now: datetime,
     ) -> set[UUID]:
         """Find the Understand Journeys whose Formulation is ready to share.
 
@@ -506,7 +502,6 @@ class ConversationDirector:
             journeys: Their Journeys.
             formulations: Their Formulations, by ID.
             counts_by_id: Each Formulation's evidence counts, by its ID.
-            now: The current time.
 
         Returns:
             Those Journeys' IDs.
@@ -532,17 +527,11 @@ class ConversationDirector:
                 )
             )
         }
-        limits = formulation_limits_from(snapshot.settings)
         return {
             journey_id
             for journey_id, formulation in understand.items()
             if ready_to_share(
-                formulation,
-                counts_for(formulation, counts_by_id),
-                users_formulations,
-                published,
-                limits,
-                now,
+                formulation, counts_for(formulation, counts_by_id), published
             )
         }
 

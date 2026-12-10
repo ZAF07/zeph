@@ -19,8 +19,8 @@ from uuid import UUID, uuid4
 from companion.core.journey_rules import (
     STEP_NAMES,
     is_direct_ask_journey,
-    is_held_by_brush_offs,
     is_out_of_reach,
+    is_resting_after_brush_offs,
     is_started,
     may_start_another,
     next_step,
@@ -232,10 +232,10 @@ def may_list(
         nudged: Whether a Journey nudge the last reply made named it.
 
     Returns:
-        False for a Journey ended, paused after a "no", above the Tier or
+        False for a Journey ended, resting after a "no", above the Tier or
         with no step left; for the Understand Journey of a Direct ask when
         the User isn't on the Act Tier; for a Reflect or Act Journey not
-        started that is neither invited nor paused by brush-offs; and, with
+        started that is neither invited nor resting after brush-offs; and, with
         the weekly cap reached, for one that is neither the current
         Direction's, nor named by the nudge, nor has an agreed time come.
     """
@@ -246,7 +246,7 @@ def may_list(
         journey.stage != JourneyStage.UNDERSTAND
         and not is_started(journey)
         and not invited
-        and not is_held_by_brush_offs(journey)
+        and not is_resting_after_brush_offs(journey)
     ):
         return False
     if not cap_reached or journey.id == current_journey_id or nudged:
@@ -688,7 +688,7 @@ def describe_listed_journey(item: ListedJourney) -> str:
         if applies
     ]
     status = (
-        "paused by brush-offs, only if they raise it"
+        "resting after brush-offs, only if they raise it"
         if item.status == JourneyStatus.PAUSED
         else item.status.value
     )

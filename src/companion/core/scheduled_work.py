@@ -56,7 +56,7 @@ class ScheduledWork:
         self._journey_follow_ups = journey_follow_ups
 
     def tick(self) -> None:
-        """End quiet Conversations, rewrite Portraits, send Follow-ups, Check-ins.
+        """End quiet Conversations and rests, rewrite Portraits, send Follow-ups.
 
         Before the ended Conversations are processed, the one-time
         Intelligence backfill of each User awaiting it is queued, to run in the
@@ -67,9 +67,11 @@ class ScheduledWork:
         A Conversation whose processing fails, or an auth account whose
         deletion fails, is tried again on the next tick; the others still go
         ahead. Journey Follow-ups go before Check-ins: they come first, and a
-        Check-in due soon after one is skipped. The platform settings are
-        read once, at the start, for the whole tick; old data is tidied up
-        last.
+        Check-in due soon after one is skipped. Journeys whose rest after a
+        "no" or two brush-offs is over are made active again before the
+        ended Conversations are processed, so Zeph never waits for the User
+        to raise them. The platform settings are read once, at the start,
+        for the whole tick; old data is tidied up last.
         """
         settings = self._repositories.platform_settings.load()
         conversations = self._repositories.conversations
@@ -77,6 +79,7 @@ class ScheduledWork:
         conversations.end_quiet(
             quiet_since=now - settings.get(CONVERSATION_QUIET_GAP), ended_at=now
         )
+        self._repositories.journeys.end_rests_over(now)
         awaiting_backfill = self._intelligence_backfill.start(settings)
         for conversation in conversations.list_ended_unprocessed():
             if conversation.user_id in awaiting_backfill:

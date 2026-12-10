@@ -25,7 +25,7 @@ from companion.core.journey_nudge_rules import (
     record_nudge_action,
     unpause_picked,
 )
-from companion.core.journey_rules import is_held_by_brush_offs, is_started
+from companion.core.journey_rules import is_resting_after_brush_offs, is_started
 from companion.core.journeys import (
     formulations_by_id,
     invited_journey_ids,
@@ -40,7 +40,6 @@ from companion.core.models import (
     NudgeState,
     UserSnapshot,
 )
-from companion.core.platform_settings import JOURNEY_NUDGE_WAIT
 from companion.core.ports import Clock, Repositories
 
 JOURNEYS_HEADER = (
@@ -128,7 +127,7 @@ def describe_journey_for_casual(journey: Journey, name: str, invited: bool) -> s
     Returns:
         E.g. "- Saying yes before checking: Reflect, they're on it."
     """
-    if is_held_by_brush_offs(journey):
+    if is_resting_after_brush_offs(journey):
         where = "paused for a while"
     elif invited and not is_started(journey):
         where = "invited, not started yet"
@@ -262,7 +261,6 @@ class JourneyNudger:
             invited,
             snapshot.tier,
             now,
-            snapshot.settings.get(JOURNEY_NUDGE_WAIT),
         )
         if not nudgeable:
             return NO_NUDGE_OPTIONS

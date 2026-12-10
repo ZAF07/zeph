@@ -1,6 +1,6 @@
 # 02 — No more waiting: rests and share limits
 
-Status: ready-for-agent
+Status: in-progress
 Type: feature
 Track: B
 Blocked by: —

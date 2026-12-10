@@ -18,7 +18,6 @@ from tests.fakes import (
     ScriptedChatModel,
     director_answer,
     stage_plan_answer,
-    step_check_answer,
     understanding_answer,
 )
 from tests.telegram_helpers import (
@@ -332,17 +331,28 @@ def test_not_now_without_a_time_asks_again_later_and_isnt_a_brush_off(
     assert the_journey(world)["brush_offs"] == 0
 
 
-def test_a_first_no_pauses_the_journey_and_a_second_deletes_it(world: World) -> None:
+def end_rests(world: World, days: float) -> None:
+    """Move the clock on, then run a scheduler tick, which ends rests that are over."""
+    world.clock.advance(timedelta(days=days))
+    world.scheduler.tick()
+
+
+def test_a_first_no_to_the_invitation_rests_it_7_days_then_zeph_asks_again(
+    world: World,
+) -> None:
     set_platform_setting(world.engine, "curiosity_replies_between", 1)
-    started(world)
-    take_step(world, "hey")
+    invited(world)
+    ask_invitation(world)
 
     end_now(world, {"item": 1, "answer": "no", "time": None, "outcome": None})
 
     journey = the_journey(world)
     assert (journey["status"], journey["no_count"]) == ("paused", 1)
-    assert journey["pause_until"] == world.clock.now() + timedelta(days=30)
-    world.clock.advance(timedelta(days=31))
+    assert journey["pause_until"] == world.clock.now() + timedelta(days=7)
+    end_rests(world, 6)
+    assert the_journey(world)["status"] == "paused"
+    end_rests(world, 1)
+    assert the_journey(world)["status"] == "active"
     chat_then_end(world)
     [_, ask_again] = invitations(world)
     assert ask_again["state"] == "waiting"
@@ -358,6 +368,27 @@ def test_a_first_no_pauses_the_journey_and_a_second_deletes_it(world: World) -> 
     chat_then_end(world)
     assert rows(world, "SELECT * FROM journeys") == []
     assert invitations(world) == []
+
+
+def test_a_first_no_at_a_step_rests_it_then_a_second_no_ends_it(world: World) -> None:
+    set_platform_setting(world.engine, "journey_asks_per_week", 10)
+    started(world)
+    take_step(world, "hey")
+
+    end_now(world, {"item": 1, "answer": "no", "time": None, "outcome": None})
+
+    journey = the_journey(world)
+    assert (journey["status"], journey["no_count"]) == ("paused", 1)
+    assert journey["pause_until"] == world.clock.now() + timedelta(days=7)
+    end_rests(world, 7)
+    journey = the_journey(world)
+    assert (journey["status"], journey["no_count"]) == ("active", 1)
+    assert journey["pause_until"] is None
+    assert "Reflect, step Meaning." in take_step(world, "hey again")
+
+    end_now(world, {"item": 1, "answer": "no", "time": None, "outcome": None})
+
+    assert rows(world, "SELECT * FROM journeys") == []
 
 
 def ask_invitation_once_more(world: World) -> None:
@@ -402,40 +433,21 @@ def take_step(
     return planner_calls[-1].history[0].text
 
 
-def test_the_weekly_cap_keeps_the_director_off_a_reflect_journey_in_a_new_chat(
+def test_carrying_on_a_started_journey_doesnt_count_toward_the_weekly_cap(
     world: World,
 ) -> None:
-    set_platform_setting(world.engine, "journey_asks_per_week", 3)
+    set_platform_setting(world.engine, "journey_asks_per_week", 2)
     started(world)
-    for _ in range(2):
+    for _ in range(3):
         assert take_step(world)
         end_now(world)
         world.clock.advance(timedelta(hours=6))
-    asks_before = rows(world, "SELECT raised_by FROM journey_asks")
-    assert [ask["raised_by"] for ask in asks_before] == ["zeph", "zeph"]
 
-    assert take_step(world) == ""
-
-    assert len(rows(world, "SELECT * FROM journey_asks")) == 2
-
-
-def test_steps_of_one_journey_in_one_chat_count_once_toward_the_weekly_cap(
-    world: World,
-) -> None:
-    set_platform_setting(world.engine, "journey_asks_per_week", 3)
-    started(world)
-    take_step(
-        world,
-        f"hmm, {OUTCOME}",
-        plan=stage_plan_answer(MEANING_AIM, check_step_exit=True),
-        check=step_check_answer("reached", OUTCOME, "names who"),
-    )
-    take_step(world, "where it started? no idea")
-    end_now(world)
-    world.clock.advance(timedelta(hours=6))
-    assert len(rows(world, "SELECT * FROM journey_asks")) == 2
-
-    assert "Reflect, step Origins." in take_step(world, "hey again")
+    asks = rows(world, "SELECT raised_by, starts_journey FROM journey_asks")
+    assert [(ask["raised_by"], ask["starts_journey"]) for ask in asks] == [
+        ("zeph", False)
+    ] * 3
+    assert take_step(world)
 
 
 def test_the_invitation_counts_toward_the_weekly_cap(world: World) -> None:
@@ -456,7 +468,7 @@ def test_no_journey_step_is_shown_while_the_user_is_struggling(world: World) -> 
     assert rows(world, "SELECT * FROM journey_asks") == []
 
 
-def test_two_brush_offs_pause_the_journey_until_the_user_raises_it(
+def test_two_brush_offs_rest_the_journey_and_the_user_raising_it_ends_the_rest(
     world: World,
 ) -> None:
     set_platform_setting(world.engine, "journey_asks_per_week", 10)
@@ -468,6 +480,7 @@ def test_two_brush_offs_pause_the_journey_until_the_user_raises_it(
         )
         world.clock.advance(timedelta(days=1))
     assert the_journey(world)["status"] == "paused"
+    assert the_journey(world)["pause_until"] is not None
 
     shown = take_step(world, "actually, about saying yes to everyone, again")
 
@@ -476,6 +489,29 @@ def test_two_brush_offs_pause_the_journey_until_the_user_raises_it(
     assert (journey["status"], journey["brush_offs"]) == ("active", 0)
     [*_, ask] = rows(world, "SELECT raised_by FROM journey_asks ORDER BY asked_at")
     assert ask["raised_by"] == "user"
+
+
+def test_two_brush_offs_rest_the_journey_then_it_is_active_again(
+    world: World,
+) -> None:
+    set_platform_setting(world.engine, "journey_asks_per_week", 10)
+    started(world)
+    for _ in range(2):
+        take_step(world)
+        end_now(
+            world, {"item": 1, "answer": "brushed_off", "time": None, "outcome": None}
+        )
+    rested_at = world.clock.now()
+
+    journey = the_journey(world)
+    assert (journey["status"], journey["brush_offs"]) == ("paused", 2)
+    assert journey["pause_until"] == rested_at + timedelta(days=3)
+    end_rests(world, 2)
+    assert the_journey(world)["status"] == "paused"
+    end_rests(world, 1)
+    journey = the_journey(world)
+    assert (journey["status"], journey["brush_offs"]) == ("active", 0)
+    assert (journey["pause_until"], journey["paused_at"]) == (None, None)
 
 
 def test_a_downgrade_pauses_steps_above_the_tier(world: World) -> None:

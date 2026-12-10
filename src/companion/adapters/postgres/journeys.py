@@ -200,6 +200,7 @@ def ask_from_row(row: Any) -> JourneyAsk:
         conversation_id=row.conversation_id,
         asked_at=row.asked_at,
         raised_by=JourneyAskRaiser(row.raised_by),
+        starts_journey=row.starts_journey,
     )
 
 
@@ -411,6 +412,7 @@ class PostgresJourneyRepository:
                     user_id=user_id,
                     asked_at=ask.asked_at,
                     raised_by=ask.raised_by.value,
+                    starts_journey=ask.starts_journey,
                 )
                 .on_conflict_do_nothing()
             )
@@ -469,6 +471,36 @@ class PostgresJourneyRepository:
                 )
             )
             connection.execute(delete(journeys).where(journeys.c.user_id == user_id))
+
+    def end_rests_over(self, now: datetime) -> int:
+        """Make every Journey whose rest is over active again, in one update.
+
+        A rest follows a first "no" or two brush-offs. The Journey loses
+        its rest times and brush-offs and keeps its "no" count, so a
+        second "no" still ends it.
+
+        Args:
+            now: The current time.
+
+        Returns:
+            How many Journeys it made active.
+        """
+        with self._database.begin() as connection:
+            result = connection.execute(
+                update(journeys)
+                .where(
+                    journeys.c.status == JourneyStatus.PAUSED.value,
+                    journeys.c.pause_until <= now,
+                )
+                .values(
+                    status=JourneyStatus.ACTIVE.value,
+                    pause_until=None,
+                    paused_at=None,
+                    brush_offs=0,
+                    updated_at=now,
+                )
+            )
+        return result.rowcount
 
     def list_with_due_follow_ups(self, now: datetime) -> list[Journey]:
         """List the active Journeys with a step whose agreed time has come.

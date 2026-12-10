@@ -1,4 +1,5 @@
 from collections.abc import Sequence
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
@@ -41,8 +42,9 @@ TODAY = NOW.date()
 LIMITS = JourneyLimits(
     active_at_once=1,
     asks_per_week=3,
-    pause_after_no=timedelta(days=30),
+    pause_after_no=timedelta(days=7),
     review_after=timedelta(days=14),
+    rest_after_brush_offs=timedelta(days=3),
 )
 
 
@@ -136,19 +138,37 @@ def test_no_new_journey_once_the_active_limit_is_full() -> None:
     )
 
 
-def test_a_journey_whose_pause_after_a_no_ended_is_asked_about_once_more() -> None:
+def test_a_journey_whose_rest_after_a_no_is_over_is_asked_about_once_more() -> None:
     the_formulation = supported()
     journey = new_journey(
         the_formulation.user_id, the_formulation.id, JourneyStage.REFLECT, NOW
     )
-    paused = apply_no(journey, NOW - timedelta(days=31), LIMITS.pause_after_no)
-    assert paused is not None
+    resting = apply_no(journey, NOW - timedelta(days=8), LIMITS.pause_after_no)
+    assert resting is not None
+    rest_over = replace(
+        resting, status=JourneyStatus.ACTIVE, pause_until=None, paused_at=None
+    )
 
-    planned = plan(the_formulation=the_formulation, journeys=[paused])
+    planned = plan(the_formulation=the_formulation, journeys=[rest_over])
 
+    assert plan(the_formulation=the_formulation, journeys=[resting]) is None
     assert planned is not None
     assert not planned.is_new_journey
     assert "Ask once more" in planned.curiosity.question
+
+
+def test_a_journey_whose_rest_after_brush_offs_is_over_is_invited_again() -> None:
+    the_formulation = supported()
+    journey = new_journey(
+        the_formulation.user_id, the_formulation.id, JourneyStage.REFLECT, NOW
+    )
+    rest_over = replace(journey, brush_offs=0)
+
+    planned = plan(the_formulation=the_formulation, journeys=[rest_over])
+
+    assert planned is not None
+    assert not planned.is_new_journey
+    assert "Ask once more" not in planned.curiosity.question
 
 
 def item(journey: Journey, invited: bool = True) -> JourneyItem:
@@ -228,7 +248,10 @@ def test_applying_an_invitation_answer() -> None:
     once = applied(JourneyAnswer.BRUSHED_OFF)
     assert once.invitation is not None
     assert once.invitation.state == CuriosityState.WAITING
-    twice = applied(JourneyAnswer.BRUSHED_OFF, on=apply_brush_off(journey, NOW))
+    twice = applied(
+        JourneyAnswer.BRUSHED_OFF,
+        on=apply_brush_off(journey, NOW, LIMITS.rest_after_brush_offs),
+    )
     assert twice.journey is not None
     assert twice.journey.status == JourneyStatus.PAUSED
     assert twice.invitation is not None
@@ -266,7 +289,7 @@ def test_applying_a_step_answer() -> None:
 def test_a_second_brush_off_on_an_ask_once_more_invitation_closes_it() -> None:
     paused = apply_no(a_journey(), NOW, LIMITS.pause_after_no)
     assert paused is not None
-    once = apply_brush_off(paused, NOW)
+    once = apply_brush_off(paused, NOW, LIMITS.rest_after_brush_offs)
     invitation = invitation_curiosity(once, supported(), NOW, ask_again=True)
     assert invitation is not None
 
@@ -281,6 +304,6 @@ def test_a_second_brush_off_on_an_ask_once_more_invitation_closes_it() -> None:
 
     assert applied.journey is not None
     assert applied.journey.status == JourneyStatus.PAUSED
-    assert applied.journey.pause_until is None
+    assert applied.journey.pause_until == NOW + LIMITS.rest_after_brush_offs
     assert applied.invitation is not None
     assert applied.invitation.state == CuriosityState.CLOSED

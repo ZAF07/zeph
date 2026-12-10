@@ -12,10 +12,12 @@ from companion.core.journey_rules import (
     apply_brush_off,
     apply_no,
     apply_user_raised,
+    ask_for,
     finish_change,
     follow_up_step_of,
     hold_follow_up,
-    is_due_to_ask_again,
+    is_due_to_invite_again,
+    is_resting,
     is_started,
     is_woven_follow_up,
     may_start_another,
@@ -51,9 +53,11 @@ USER_ID = uuid4()
 LIMITS = JourneyLimits(
     active_at_once=2,
     asks_per_week=3,
-    pause_after_no=timedelta(days=30),
+    pause_after_no=timedelta(days=7),
     review_after=timedelta(days=14),
+    rest_after_brush_offs=timedelta(days=3),
 )
+REST = LIMITS.rest_after_brush_offs
 
 
 def reflect_journey() -> Journey:
@@ -190,21 +194,24 @@ def test_starting_and_scheduling_a_step() -> None:
     assert scheduled.steps[1].scheduled_at == later
 
 
-def test_one_brush_off_counts_and_two_pause_the_journey_until_they_raise_it() -> None:
-    once = apply_brush_off(started(), NOW)
-    twice = apply_brush_off(once, NOW)
+def test_one_brush_off_counts_and_two_rest_the_journey_for_the_set_time() -> None:
+    once = apply_brush_off(started(), NOW, REST)
+    twice = apply_brush_off(once, NOW, REST)
 
     assert (once.status, once.brush_offs) == (JourneyStatus.ACTIVE, 1)
     assert (twice.status, twice.brush_offs) == (JourneyStatus.PAUSED, 2)
-    assert twice.pause_until is None
+    assert twice.pause_until == NOW + timedelta(days=3)
+    assert is_resting(twice, NOW + timedelta(days=2, hours=23))
+    assert not is_resting(twice, NOW + timedelta(days=3))
 
 
 def test_the_user_raising_it_resumes_a_journey_paused_by_brush_offs() -> None:
-    paused = apply_brush_off(apply_brush_off(started(), NOW), NOW)
+    paused = apply_brush_off(apply_brush_off(started(), NOW, REST), NOW, REST)
 
     resumed = apply_user_raised(paused, NOW)
 
     assert (resumed.status, resumed.brush_offs) == (JourneyStatus.ACTIVE, 0)
+    assert resumed.pause_until is None
 
 
 def test_the_user_raising_it_doesnt_lift_a_pause_after_a_no() -> None:
@@ -220,7 +227,9 @@ def test_a_first_no_pauses_for_the_set_time_and_a_second_ends_it() -> None:
     assert first is not None
     assert first.status == JourneyStatus.PAUSED
     assert first.no_count == 1
-    assert first.pause_until == NOW + timedelta(days=30)
+    assert first.pause_until == NOW + timedelta(days=7)
+    assert is_resting(first, NOW + timedelta(days=6))
+    assert not is_resting(first, NOW + timedelta(days=7))
     assert apply_no(first, NOW, LIMITS.pause_after_no) is None
 
 
@@ -232,14 +241,38 @@ def test_a_no_to_the_first_invitation_pauses_a_journey_not_yet_started() -> None
     assert not is_started(first)
 
 
-def test_zeph_asks_once_more_only_after_a_first_no_pause_ends() -> None:
-    paused = apply_no(started(), NOW, LIMITS.pause_after_no)
-    assert paused is not None
+def rest_over(journey: Journey) -> Journey:
+    """A Journey as the scheduler leaves it once its rest is over: active again."""
+    return replace(
+        journey,
+        status=JourneyStatus.ACTIVE,
+        pause_until=None,
+        paused_at=None,
+        brush_offs=0,
+    )
 
-    assert not is_due_to_ask_again(paused, NOW + timedelta(days=29))
-    assert is_due_to_ask_again(paused, NOW + timedelta(days=30))
-    by_brush_offs = apply_brush_off(apply_brush_off(started(), NOW), NOW)
-    assert not is_due_to_ask_again(by_brush_offs, NOW + timedelta(days=90))
+
+def test_an_unstarted_reflect_journey_is_invited_again_once_its_rest_is_over() -> None:
+    after_no = apply_no(reflect_journey(), NOW, LIMITS.pause_after_no)
+    after_brush_offs = apply_brush_off(
+        apply_brush_off(reflect_journey(), NOW, REST), NOW, REST
+    )
+    assert after_no is not None
+
+    assert not is_due_to_invite_again(after_no)
+    assert not is_due_to_invite_again(after_brush_offs)
+    assert is_due_to_invite_again(rest_over(after_no))
+    assert is_due_to_invite_again(rest_over(after_brush_offs))
+
+
+def test_a_started_or_understand_journey_is_never_invited_again() -> None:
+    understand = new_journey(USER_ID, uuid4(), JourneyStage.UNDERSTAND, NOW)
+
+    assert not is_due_to_invite_again(started())
+    assert not is_due_to_invite_again(understand)
+    assert not is_due_to_invite_again(
+        replace(reflect_journey(), status=JourneyStatus.ENDED)
+    )
 
 
 def test_saying_yes_when_asked_once_more_resumes_the_journey() -> None:
@@ -264,21 +297,24 @@ def test_only_started_active_journeys_count_toward_the_active_limit() -> None:
     assert not may_start_another([one_started, started()], LIMITS.active_at_once)
 
 
-def ask(days_ago: float, raised_by: JourneyAskRaiser) -> JourneyAsk:
+def ask(
+    days_ago: float, raised_by: JourneyAskRaiser, starts_journey: bool = True
+) -> JourneyAsk:
     """A Journey Step raised some days ago."""
     return JourneyAsk(
         journey_step_id=uuid4(),
         conversation_id=uuid4(),
         asked_at=NOW - timedelta(days=days_ago),
         raised_by=raised_by,
+        starts_journey=starts_journey,
     )
 
 
-def test_the_weekly_cap_counts_only_asks_zeph_raised_in_the_last_week() -> None:
+def test_the_weekly_cap_counts_only_starts_zeph_made_in_the_last_week() -> None:
     asks = [
         ask(1, JourneyAskRaiser.ZEPH),
         ask(2, JourneyAskRaiser.USER),
-        ask(3, JourneyAskRaiser.FOLLOW_UP),
+        ask(3, JourneyAskRaiser.FOLLOW_UP, starts_journey=False),
         ask(8, JourneyAskRaiser.ZEPH),
     ]
     invitations_raised = [NOW - timedelta(days=1), NOW - timedelta(days=9)]
@@ -290,22 +326,36 @@ def test_the_weekly_cap_counts_only_asks_zeph_raised_in_the_last_week() -> None:
     assert weekly_cap_reached(3, LIMITS.asks_per_week)
 
 
-def test_steps_of_one_journey_asked_in_one_conversation_count_once() -> None:
-    journey = started()
-    conversation_id = uuid4()
-    asks = [
-        JourneyAsk(
-            journey_step_id=step.id,
-            conversation_id=conversation_id,
-            asked_at=NOW - timedelta(hours=1),
-            raised_by=JourneyAskRaiser.ZEPH,
-        )
-        for step in journey.steps[:3]
+def test_carrying_on_a_started_journey_doesnt_count_toward_the_cap() -> None:
+    carrying_on = [
+        ask(1, JourneyAskRaiser.ZEPH, starts_journey=False),
+        ask(2, JourneyAskRaiser.ZEPH, starts_journey=False),
+        ask(3, JourneyAskRaiser.FOLLOW_UP, starts_journey=False),
     ]
-    by_step = {step.id: journey.id for step in journey.steps}
 
-    assert zeph_asks_this_week(asks, [], NOW, by_step) == 1
-    assert zeph_asks_this_week(asks, [], NOW) == 3
+    assert zeph_asks_this_week(carrying_on, [], NOW) == 0
+
+
+def test_an_ask_starts_a_journey_only_when_zeph_raises_its_first_step() -> None:
+    understand = new_journey(USER_ID, uuid4(), JourneyStage.UNDERSTAND, NOW)
+    explore = understand.steps[0]
+    conversation_id = uuid4()
+
+    first = ask_for(understand, explore, conversation_id, NOW, JourneyAskRaiser.ZEPH)
+    carried_on = ask_for(
+        start_step(understand, explore.id, NOW),
+        explore,
+        conversation_id,
+        NOW,
+        JourneyAskRaiser.ZEPH,
+    )
+    raised_by_them = ask_for(
+        understand, explore, conversation_id, NOW, JourneyAskRaiser.USER
+    )
+
+    assert first.starts_journey
+    assert not carried_on.starts_journey
+    assert not raised_by_them.starts_journey
 
 
 def offer(
@@ -355,7 +405,7 @@ def test_a_journey_not_started_or_ended_or_paused_after_a_no_is_not_offered() ->
 
 
 def test_a_journey_paused_by_brush_offs_is_offered_only_if_they_raise_it() -> None:
-    paused = apply_brush_off(apply_brush_off(started_act(), NOW), NOW)
+    paused = apply_brush_off(apply_brush_off(started_act(), NOW, REST), NOW, REST)
 
     [offered] = offer([paused])
 
@@ -572,12 +622,12 @@ def test_only_a_follow_up_zeph_brings_up_at_its_time_counts_as_woven_in(
 
 
 def test_brush_offs_count_per_step_and_clear_when_a_step_is_reached() -> None:
-    once = apply_brush_off(started(), NOW)
+    once = apply_brush_off(started(), NOW, REST)
 
     reached = reach_step(once, once.steps[0].id, NOW, None)
 
     assert reached.brush_offs == 0
-    assert apply_brush_off(reached, NOW).status == JourneyStatus.ACTIVE
+    assert apply_brush_off(reached, NOW, REST).status == JourneyStatus.ACTIVE
 
 
 def act_journey() -> Journey:

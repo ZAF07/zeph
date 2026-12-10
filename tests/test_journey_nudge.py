@@ -31,9 +31,13 @@ from tests.test_journeys import MEANING_AIM, World, end_now, rows, world
 
 __all__ = ["world"]
 
+REST = timedelta(days=3)
 
-def pause_by_brush_offs(world: World, journey_id: UUID, days_ago: int) -> None:
-    """Pause a Journey with two brush-offs some days ago."""
+
+def pause_by_brush_offs(
+    world: World, journey_id: UUID, days_ago: int, rest: timedelta = REST
+) -> None:
+    """Rest a Journey with two brush-offs some days ago."""
     repositories = build_postgres_repositories(world.engine)
     [journey] = [
         journey
@@ -41,7 +45,9 @@ def pause_by_brush_offs(world: World, journey_id: UUID, days_ago: int) -> None:
         if journey.id == journey_id
     ]
     when = world.clock.now() - timedelta(days=days_ago)
-    repositories.journeys.save(apply_brush_off(apply_brush_off(journey, when), when))
+    repositories.journeys.save(
+        apply_brush_off(apply_brush_off(journey, when, rest), when, rest)
+    )
 
 
 def the_user(world: World) -> UUID:
@@ -185,10 +191,10 @@ def test_a_journey_paused_within_the_wait_is_not_nudged(world: World) -> None:
     assert nudges(world) == []
 
 
-def test_the_nudge_wait_is_a_platform_setting(world: World) -> None:
-    assert world.seeded_settings["journey_nudge_wait_days"] == 3
-    paused_journey(world, days_ago=1)
-    set_platform_setting(world.engine, "journey_nudge_wait_days", 1)
+def test_a_journey_whose_rest_is_over_can_be_nudged(world: World) -> None:
+    assert world.seeded_settings["journey_rest_after_brush_offs_days"] == 3
+    journey_id = started_reflect_journey(world)
+    pause_by_brush_offs(world, journey_id, days_ago=1, rest=timedelta(days=1))
 
     casual_turn(world, "haha that was great", nudge="offer")
 
@@ -246,18 +252,16 @@ def test_not_now_counts_nothing(world: World) -> None:
     assert [row["state"] for row in nudges(world)] == ["not_now", "offered"]
 
 
-def test_a_nudge_counts_toward_the_weekly_cap(world: World) -> None:
-    paused_journey(world)
+def test_a_nudge_doesnt_count_toward_the_weekly_cap(world: World) -> None:
+    started_reflect_journey(world)
     set_platform_setting(world.engine, "journey_asks_per_week", 1)
     casual_turn(world, "haha that was great", nudge="offer")
     end_now(world)
 
     casual_turn(world, "morning!", nudge="offer")
 
-    shown = casual_sees(world)
-    assert f"- {PLAIN_NAME}: Reflect, paused for a while." in shown
-    assert OFFER_NOTE not in shown
-    assert len(nudges(world)) == 1
+    assert OFFER_NOTE in casual_sees(world)
+    assert len(nudges(world)) == 2
 
 
 def test_a_pick_past_the_weekly_cap_is_still_allowed(world: World) -> None:

@@ -26,8 +26,9 @@ from companion.core.journey_rules import (
     JourneyLimits,
     OfferedStep,
     apply_user_raised,
+    ask_for,
     formulation_of,
-    is_due_to_ask_again,
+    is_due_to_invite_again,
     is_paused_by_tier,
     is_woven_follow_up,
     limits_from,
@@ -51,7 +52,6 @@ from companion.core.models import (
     Formulation,
     FormulationStatus,
     Journey,
-    JourneyAsk,
     JourneyStage,
     JourneyStepName,
     JourneyStepStatus,
@@ -190,8 +190,9 @@ def plan_invitation(
 ) -> PlannedInvitation | None:
     """Plan the one stage invitation to write, if any.
 
-    Only one waits at a time. First, a Journey whose pause after a first
-    "no" has ended is asked about once more. Else, while the User has room
+    Only one waits at a time. First, a Reflect or Act Journey not started
+    whose rest after a first "no" or two brush-offs is over is invited
+    again. Else, while the User has room
     for another active Journey: for an Act Tier User, the first Reflect
     Journey ended with its Reflection kept whose Formulation has no Act
     Journey and wasn't declined for Act gets one, with a "start Act"
@@ -223,10 +224,12 @@ def plan_invitation(
         formulation = formulation_of(journey, by_id)
         if (
             formulation is not None
-            and is_due_to_ask_again(journey, now)
+            and is_due_to_invite_again(journey)
             and not is_paused_by_tier(journey, tier)
         ):
-            curiosity = invitation_curiosity(journey, formulation, now, ask_again=True)
+            curiosity = invitation_curiosity(
+                journey, formulation, now, ask_again=journey.no_count > 0
+            )
             if curiosity is not None:
                 return PlannedInvitation(journey, curiosity, is_new_journey=False)
     if not may_start_another(journeys, limits.active_at_once):
@@ -477,28 +480,21 @@ def journey_cap_reached(
     """Say whether Zeph has used up its Journey asks for the week.
 
     Args:
-        repositories: Where Journey asks, invitations and nudges are stored.
+        repositories: Where Journey asks and invitations are stored.
         snapshot: The User.
         now: The current time.
 
     Returns:
         True at or over the Admin-set weekly cap.
     """
-    store = repositories.journeys
     since = now - WEEK
     return weekly_cap_reached(
         zeph_asks_this_week(
-            store.list_asks_since(snapshot.user.id, since),
+            repositories.journeys.list_asks_since(snapshot.user.id, since),
             repositories.curiosities.list_invitations_raised_since(
                 snapshot.user.id, since
             ),
             now,
-            {
-                step.id: journey.id
-                for journey in store.list_for_user(snapshot.user.id)
-                for step in journey.steps
-            },
-            repositories.journey_nudges.list_since(snapshot.user.id, since),
         ),
         limits_from(snapshot.settings).asks_per_week,
     )
@@ -561,11 +557,12 @@ class JourneySteering:
         now = self._clock.now()
         self._repositories.journeys.record_ask(
             snapshot.user.id,
-            JourneyAsk(
-                journey_step_id=offered.step.id,
-                conversation_id=conversation_id,
-                asked_at=now,
-                raised_by=raiser_for(offered, raised_by_user),
+            ask_for(
+                offered.journey,
+                offered.step,
+                conversation_id,
+                now,
+                raiser_for(offered, raised_by_user),
             ),
         )
         journey = start_step(offered.journey, offered.step.id, now)
