@@ -30,6 +30,7 @@ from tests.fakes import (
     FakeEmbedder,
     ScriptedChatModel,
     casual_planner_answer,
+    understanding_answer,
 )
 from tests.knowledge_base_helpers import add_knowledge, knowledge_version
 from tests.telegram_helpers import (
@@ -409,3 +410,89 @@ def test_words_with_query_symbols_never_break_the_keyword_search(
     )
 
     assert [entry.version_id for entry in found] == [version_id]
+
+
+FRIENDSHIP = knowledge_version(
+    "Three kinds of friendship",
+    "Friends of use, friends of pleasure and friends of character: most friends "
+    "are the first two kinds, and that is fine.",
+    type="concept",
+)
+SHOULD_STATEMENTS = knowledge_version(
+    '"Should" statements',
+    "When you hold someone to a rigid standard of how they should act, one you "
+    "don't meet.",
+)
+FRIENDS_CHAT = [
+    "my friends never text me first",
+    "i always have to make the plans with my friends",
+    "maybe my friends just don't care that much",
+    "friends are supposed to show up for each other",
+    "i don't know if they're real friends",
+]
+
+
+def answer_meaning(
+    client: TestClient, chat_model: ScriptedChatModel, message: str, means: str
+) -> str:
+    """Send a message the Understanding reads as `means`.
+
+    Returns:
+        What the Casual Planner was shown.
+    """
+    chat_model.script_understanding(understanding_answer(means=means))
+    shown, _ = answer(client, chat_model, message)
+    return shown
+
+
+def test_after_a_long_chat_about_friends_a_typo_note_finds_no_knowledge(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    embedder: FakeEmbedder,
+    engine: Engine,
+) -> None:
+    add_knowledge(engine, embedder, FRIENDSHIP)
+    connect_telegram(client, auth_verifier, chat_channel)
+    shown_for_chat = [
+        answer_meaning(client, chat_model, text, "They feel their friends don't care.")
+        for text in FRIENDS_CHAT
+    ]
+
+    shown = answer_meaning(
+        client,
+        chat_model,
+        "the 'i' was just a typo 😁",
+        "They're saying the 'i' was a typo.",
+    )
+
+    assert "Three kinds of friendship" in shown_for_chat[0]
+    assert NO_KNOWLEDGE in shown
+    assert embedder.queries[-1] == (
+        "They're saying the 'i' was a typo.\nthe 'i' was just a typo 😁"
+    )
+
+
+def test_a_short_say_more_finds_what_they_mean(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    embedder: FakeEmbedder,
+    engine: Engine,
+) -> None:
+    add_knowledge(engine, embedder, FRIENDSHIP)
+    add_knowledge(engine, embedder, SHOULD_STATEMENTS)
+    connect_telegram(client, auth_verifier, chat_channel)
+
+    shown = answer_meaning(
+        client,
+        chat_model,
+        "Hmm say more",
+        "They hold their girlfriend to a rigid standard of how she should act, "
+        "one they don't meet.",
+    )
+
+    assert '"Should" statements (mechanism, knowledge version' in shown
+    assert "Three kinds of friendship" not in shown
