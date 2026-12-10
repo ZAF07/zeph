@@ -80,6 +80,7 @@ class DueJourneyFinder:
         current_journey_id: UUID | None = None,
         natural_stop: bool = False,
         commitment_first: bool = False,
+        held_journey_id: UUID | None = None,
     ) -> list[ListedJourney]:
         """List the Journeys the Director may pick now, the Due Journey marked.
 
@@ -95,6 +96,8 @@ class DueJourneyFinder:
                 Conversation, so none is due.
             commitment_first: Whether a commitment follow-up to ask by today
                 goes first, so no Journey is due.
+            held_journey_id: The Held Journey, due even after a natural
+                stop; None for none.
 
         Returns:
             The Journeys code allows, numbered from 1, with the Due Journey
@@ -130,6 +133,7 @@ class DueJourneyFinder:
                 journey_limits_from(snapshot.settings).active_at_once,
                 natural_stop,
                 commitment_first,
+                held_journey_id,
             ),
             now,
         )

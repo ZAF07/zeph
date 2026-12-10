@@ -280,6 +280,7 @@ class ReplyService:
             knowledge_candidates=self._knowledge_retrieval.candidates(
                 snapshot, message.conversation_id, understanding.form.means
             ),
+            held_journey_id=direction.held_journey_id,
         )
         plan = planned.casual_plan.form
         attempt.raise_if_dropped()

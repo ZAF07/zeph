@@ -3325,6 +3325,10 @@ class DirectionRecord:
             of "another time" taken up, or None.
         due_journey_id: The Due Journey code marked for this reply; None
             for none, or once that Journey is deleted.
+        held_journey_id: The Journey this Casual reply holds: one that was
+            under way when code went Casual because they were upset
+            (struggling, or the Safeguard set off), kept until the Director
+            goes back to it or it can't be picked; None for none.
     """
 
     id: UUID
@@ -3341,6 +3345,7 @@ class DirectionRecord:
     drifted: bool = False
     direct_ask: bool = False
     due_journey_id: UUID | None = None
+    held_journey_id: UUID | None = None
 
 
 @dataclass(frozen=True)
