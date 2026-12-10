@@ -381,7 +381,6 @@ class ReflectStagePlanner:
         saved: SavedMemory,
         journey_id: UUID,
         reminded: Sequence[RemindedThread],
-        knowledge_candidates: Sequence[KnowledgeEntry],
         drift: DriftAction = DriftAction.NONE,
     ) -> PlannedStage | None:
         """Plan and save the reply on a Reflect Journey.
@@ -396,10 +395,6 @@ class ReflectStagePlanner:
             saved: The User's saved memory, read for this reply.
             journey_id: The Reflect Journey the Director picked.
             reminded: The Life Threads in mind.
-            knowledge_candidates: Not used, and the reply path passes none:
-                Reflect finds its own concepts from the Journey
-                (`stage_knowledge`). Kept so every Stage Planner is called
-                alike, until knowledge-steering issues 05 and 06.
             drift: What the reply does about a Drift: pull them back, or,
                 past the limit, ask whether to go on now or another time,
                 with no model call.

@@ -647,7 +647,6 @@ class ActStagePlanner:
         saved: SavedMemory,
         journey_id: UUID,
         reminded: Sequence[RemindedThread],
-        knowledge_candidates: Sequence[KnowledgeEntry],
         drift: DriftAction = DriftAction.NONE,
     ) -> PlannedStage | None:
         """Plan and save the reply on an Act Journey.
@@ -662,10 +661,6 @@ class ActStagePlanner:
             saved: The User's saved memory, read for this reply.
             journey_id: The Act Journey the Director picked.
             reminded: The Life Threads in mind.
-            knowledge_candidates: Not used, and the reply path passes none:
-                an Act step finds its own practices from the Journey
-                (`ActStepReader.practices_for`). Kept so every Stage Planner
-                is called alike.
             drift: What the reply does about a Drift: pull them back, or,
                 past the limit, ask whether to go on now or another time
                 (with no model call).

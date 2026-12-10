@@ -47,10 +47,6 @@ from companion.core.woven_check_ins import (
 
 logger = logging.getLogger(__name__)
 
-STAGES_WITH_OWN_KNOWLEDGE = frozenset(
-    {Direction.UNDERSTAND, Direction.REFLECT, Direction.ACT}
-)
-
 
 class ReplyService:
     """Answers a connected User's Message, one step after another (ADR-0009).
@@ -245,11 +241,6 @@ class ReplyService:
                 saved_memory,
                 direction.journey_id,
                 reminded,
-                []
-                if direction.direction in STAGES_WITH_OWN_KNOWLEDGE
-                else self._knowledge_retrieval.candidates(
-                    snapshot, message.conversation_id, understanding.form.means
-                ),
                 drift=drift_action(
                     direction, snapshot.settings.get(JOURNEY_DRIFT_LIMIT)
                 ),
@@ -410,7 +401,7 @@ class ReplyService:
             understanding,
             planned.brief,
             planned.knowledge,
-            voices_point=planned.brief.direction in STAGES_WITH_OWN_KNOWLEDGE,
+            voices_point=True,
         )
         self._stage_planners()[planned.brief.direction].record_after_reply(
             snapshot, message.conversation_id, planned
@@ -480,9 +471,9 @@ class ReplyService:
     ) -> None:
         """Recall what a Stage Planner's reply uses, then compose and send it.
 
-        A reply on a stage in `STAGES_WITH_OWN_KNOWLEDGE` gets its planner's
-        knowledge point; only a Direct ask still gets raw entries, since its
-        reply offers the practices picked as they are.
+        A Journey reply gets its planner's knowledge point; only a Direct
+        ask still gets raw entries, since its reply offers the practices
+        picked as they are.
 
         Args:
             message: The Message being answered.

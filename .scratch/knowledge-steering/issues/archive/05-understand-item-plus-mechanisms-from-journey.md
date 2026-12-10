@@ -47,7 +47,7 @@ Example (prod, 10 Dec, Validate): quotes "friends don't ask, so they're not real
 
 ### 10 Dec 2026 — running app (worktree stack)
 
-Worktree stack (backend 8010, migration 0173 applied, 77 published items), real models, chat channel `load_test` (sends go to the log; replies read from `conversation_messages`). Made-up Admin Users "Run05" seeded by a script in the backend container: a Formulation on Rejection sensitivity, its Understand Journey, observations from the quotes.
+Worktree stack (backend 8010, my migration applied (numbered 0173 then; renumbered 0174 after issue 06 took 0173), 77 published items), real models, chat channel `load_test` (sends go to the log; replies read from `conversation_messages`). Made-up Admin Users "Run05" seeded by a script in the backend container: a Formulation on Rejection sensitivity, its Understand Journey, observations from the quotes.
 
 **Validate** (Explore quote "friends don't ask, so they're not real friends", Share quote "they seem uninterested", Formulation shared). Message: "I have high expectations of how friends should interact, honestly. like they should at least ask how I'm doing".
 - First run (search pool 3): Director → Understand, step Validate. Planner input: `[1] Rejection sensitivity (construct …)`, `[2] Mind-reading (mechanism …)`, `[3] Labelling … (mechanism …)`. Ranking checked in the container: by meaning Mind-reading, The loneliness loop, Social comparison, "Should" statements…; by words Labelling, Safety behaviours, "Should" statements, Bad faith, All-or-nothing thinking, Mind-reading… → the pool fix above (test `test_an_item_high_in_both_searches_beats_one_top_in_only_one`, red then green).
@@ -69,7 +69,7 @@ Worktree stack (backend 8010, migration 0173 applied, 77 published items), real 
 
 **For issue 06:** call `StageKnowledgeSearch.candidates_for_journey` (it does not take a change goal yet: add one there for Act), add `Direction.ACT` to `STAGES_WITH_OWN_KNOWLEDGE`, then remove issue 01's leftovers (`format_knowledge_entry_for_choosing`, `KnowledgeRetrieval.recall`, `ReplyBrief.knowledge`, `reply_knowledge_intro`) and the unused `knowledge_candidates` argument. Note `STAGE_SEARCH_POOL` (10) now applies to every stage.
 
-**Deploy:** prod keeps the owner's own `understand_stage_planner_prompt`, so do the three hand-merge steps in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md` (### 0173) after deploying. Until then, prod's Understand planner sees its item and mechanisms in full but writes no point, so no knowledge reaches Understand replies (they no longer get raw entries). Nothing changes for the friend's data.
+**Deploy:** prod keeps the owner's own `understand_stage_planner_prompt`, so do the three hand-merge steps in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md` (### 0174) after deploying. Until then, prod's Understand planner sees its item and mechanisms in full but writes no point, so no knowledge reaches Understand replies (they no longer get raw entries). Nothing changes for the friend's data.
 
 **Checks (worktree, after the review fix; main had not moved, so no rebase):** `uv run ruff check .` all passed; `uv run ruff format --check .` 1480 files already formatted; `uv run mypy` no issues in 398 files; `uv run pytest` 3459 passed in 8m19s.
 
