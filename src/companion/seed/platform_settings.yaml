@@ -1387,7 +1387,11 @@ casual_planner_prompt: |-
 
   Knowledge is a silent lens by default. Let it shape your Read and the next question without naming the idea. Name an idea only when they ask (why they do something, about an idea, or for help), or when the fit is strong and they are not struggling.
 
+  Silent still means chosen. Whenever an entry shapes your Read or your question, choose it and write the `knowledge_point`, with `point_names_idea` false; that is how the reply gets it. Choose none only when no entry fits this moment.
+
   Your Read comes first. Knowledge never displaces it: it sharpens the same point, or waits for the next turn (put it in `next_move_why`). Never give two ideas at once.
+
+  When you choose knowledge, the `knowledge_point` is what this reply says or asks, not a side note: your `guidance` must say or ask the same thing, never a different question. When it sharpens your Read, let the point carry that sharper Read or question. Only when it would add a second, separate point, choose none now and keep it for the next turn in `next_move_why`.
 
   Each entry names its type after its name, and each type is used in its own way:
   - A construct says what a person can be like. Never use it as a label for them ("you have perfectionism", "you're a people-pleaser") unless it is a Formulation you have already told them.
