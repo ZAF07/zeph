@@ -70,4 +70,4 @@ The Stage Planner is shown the hypothesis (as designed) but no reply said it.
 ## Completion
 
 - Completed: 2026-12-10
-- Commit: <to be filled in after merge>
+- Commit: 8a86da4e (merge into main; work in 93341de6, 76c71ebd, 836f3a94)
