@@ -1,6 +1,6 @@
 # 01 — The Director leads the Due Journey
 
-Status: in-progress
+Status: completed
 Type: feature
 Track: A
 Blocked by: —
@@ -36,14 +36,14 @@ The weekly-cap change (count starts only) is issue 02. Overdue is issue 04. Refl
 
 ## Acceptance criteria
 
-- [ ] Rules test: the Due Journey order (carry on > waiting invitation > Understand by most supporting Observations, oldest on a tie), and every skip case above.
-- [ ] Rules test: started Understand Journeys count toward the active limit; resting ones don't. No unstarted Journey is due while the limit is full.
-- [ ] Running-app test: a User with unstarted Understand Journeys says "haha yeah" in a Casual chat. The Director picks Understand on the Due Journey, Explore moves to in progress, and the reply doesn't say the hypothesis.
-- [ ] Running-app test: mid-story and upset messages stay Casual while a Journey is due. A struggling User stays Casual with no Director call.
-- [ ] Running-app test: after a Journey's step is reached in a Conversation, the rest of the Conversation is Casual.
-- [ ] Running-app test: a started Journey is carried on at the first Opening of the next Conversation.
-- [ ] Director Eval cases added for: Opening vs not (lull, wrap-up, "haha yeah", hello, mid-story, upset, leaving), carry on vs start. Not run.
-- [ ] `/run` with a `make db-copy` of the owner's data (5 unstarted Understand Journeys): a hello, then a short "haha yeah", and Zeph starts Explore on "when someone they count on seems to pull back" (most supporting Observations).
+- [x] Rules test: the Due Journey order (carry on > waiting invitation > Understand by most supporting Observations, oldest on a tie), and every skip case above.
+- [x] Rules test: started Understand Journeys count toward the active limit; resting ones don't. No unstarted Journey is due while the limit is full.
+- [x] Running-app test: a User with unstarted Understand Journeys says "haha yeah" in a Casual chat. The Director picks Understand on the Due Journey, Explore moves to in progress, and the reply doesn't say the hypothesis.
+- [x] Running-app test: mid-story and upset messages stay Casual while a Journey is due. A struggling User stays Casual with no Director call.
+- [x] Running-app test: after a Journey's step is reached in a Conversation, the rest of the Conversation is Casual.
+- [x] Running-app test: a started Journey is carried on at the first Opening of the next Conversation.
+- [x] Director Eval cases added for: Opening vs not (lull, wrap-up, "haha yeah", hello, mid-story, upset, leaving), carry on vs start. Not run.
+- [x] `/run` with a `make db-copy` of the owner's data (5 unstarted Understand Journeys): a hello, then a short "haha yeah", and Zeph starts Explore on "when someone they count on seems to pull back" (most supporting Observations). *Adapted: the local main stack has no owner data and a full prod dump was refused, so the owner's 5 Journeys were rebuilt from read-only prod counts. Zeph started "when someone they count on seems to pull back" at the hello; with 7 supporting Observations it is ready to share, so code reached Explore at once and Zeph asked to share (Users 1 and 2). With supporting Observations below the share bar, Explore moved to in progress (User 3). See Comments.*
 
 ## Blocked by
 
@@ -100,3 +100,8 @@ Kept as decided (not changed):
 - One Journey per Conversation is a note to the Director, not forced in code (see above).
 
 **Running app after the fixes** (backend rebuilt, User 3 like the owner but no Formulation ready to share: supporting 1, 0, 0, 0, 0). "hey, just finished work": "First reply of the Conversation is an Opening, and Journey 4 is Due; … Zeph can quietly start it." Then "yeah not bad, quiet day" and "haha yeah", both held on it ("their vague 'haha yeah' is an Opening …"). Explore is `in_progress`, Share pending; the three plans ask about what they do when someone close pulls back, and no reply says the possible reason.
+
+## Completion
+
+- Completed: 2026-12-10
+- Commit: b6556fa6 (merge into main; work in a7283d61, 66fe1f69, 5374427b, a57f35c3, 6dcbe3b8, cc0b1c88)
