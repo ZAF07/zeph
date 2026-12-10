@@ -3,7 +3,7 @@ from dataclasses import replace
 from datetime import timedelta
 from uuid import uuid4
 
-from companion.core.formulation_rules import formulation_status, ready_to_share
+from companion.core.formulation_rules import formulation_status
 from companion.core.journey_rules import (
     missing_understand_journeys,
     next_step,
@@ -40,7 +40,6 @@ from companion.core.step_check_rules import (
 from tests.test_formulation_rules import (
     EXPLORING,
     HYPOTHESISED,
-    LIMITS,
     NOW,
     SET_ASIDE,
     counts,
@@ -226,24 +225,6 @@ def test_set_aside_as_revised_reopens_only_on_newer_support() -> None:
     assert (
         formulation_status(old, counts(supporting=3, newest_supporting_days_ago=0))
         == HYPOTHESISED
-    )
-
-
-def test_a_revised_formulation_waives_the_share_gap() -> None:
-    shared_yesterday = formulation(
-        status=SET_ASIDE,
-        shared_at=NOW - timedelta(days=1),
-        set_aside_revised_at=NOW,
-    )
-    new = formulation(revised_at=NOW)
-    plain = formulation()
-    published = {new.knowledge_version_id, plain.knowledge_version_id}
-
-    assert ready_to_share(
-        new, counts(supporting=2), [shared_yesterday, new], published, LIMITS, NOW
-    )
-    assert not ready_to_share(
-        plain, counts(supporting=2), [shared_yesterday, plain], published, LIMITS, NOW
     )
 
 

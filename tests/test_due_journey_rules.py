@@ -39,6 +39,7 @@ from companion.core.models import (
 from companion.core.stage_planner import RE_ANCHOR_NOTE, re_anchor_note
 
 NOW = datetime(2026, 12, 10, 12, 0, tzinfo=UTC)
+REST = timedelta(days=3)
 USER_ID = uuid4()
 ROOMY = 5
 
@@ -141,7 +142,7 @@ def test_an_ended_or_declined_journey_is_never_due() -> None:
 
 def test_a_paused_journey_is_never_due() -> None:
     resting = journey(JourneyStage.REFLECT, started=True)
-    resting = apply_brush_off(apply_brush_off(resting, NOW), NOW)
+    resting = apply_brush_off(apply_brush_off(resting, NOW, REST), NOW, REST)
 
     assert due([resting]) is None
 
@@ -191,7 +192,7 @@ def test_started_understand_journeys_count_toward_the_active_limit() -> None:
 
 def test_resting_journeys_do_not_count_toward_the_active_limit() -> None:
     resting = journey(JourneyStage.UNDERSTAND, started=True)
-    resting = apply_brush_off(apply_brush_off(resting, NOW), NOW)
+    resting = apply_brush_off(apply_brush_off(resting, NOW, REST), NOW, REST)
     unstarted = journey(JourneyStage.UNDERSTAND)
 
     assert not counts_toward_active(resting)

@@ -878,6 +878,11 @@ journeys = Table(
     CheckConstraint(
         "status IN ('active', 'paused', 'ended')", name="ck_journeys_status"
     ),
+    Index(
+        "ix_journeys_resting_until",
+        "pause_until",
+        postgresql_where=text("status = 'paused'"),
+    ),
 )
 
 journey_steps = Table(
@@ -1042,6 +1047,7 @@ journey_asks = Table(
     ),
     Column("asked_at", DateTime(timezone=True), nullable=False),
     Column("raised_by", Text, nullable=False),
+    Column("starts_journey", Boolean, nullable=False, server_default="false"),
     Index("ix_journey_asks_user_id_asked_at", "user_id", "asked_at"),
 )
 

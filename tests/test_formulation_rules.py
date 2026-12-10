@@ -47,9 +47,6 @@ NOW = datetime(2026, 12, 1, 12, 0, tzinfo=UTC)
 LIMITS = FormulationLimits(
     open_per_pattern=2,
     open_per_user=5,
-    exploring_at_once=1,
-    share_gap=timedelta(days=7),
-    next_share_after=timedelta(days=14),
 )
 HYPOTHESISED = FormulationStatus.HYPOTHESISED
 EXPLORING = FormulationStatus.EXPLORING
@@ -446,20 +443,11 @@ def test_the_open_limits_are_admin_set() -> None:
 
 
 def share_ready(
-    stored: Formulation,
-    evidence: EvidenceCounts,
-    others: list[Formulation] | None = None,
-    published: bool = True,
-    limits: FormulationLimits = LIMITS,
+    stored: Formulation, evidence: EvidenceCounts, published: bool = True
 ) -> bool:
     """Ask whether a Formulation is ready to share."""
     return ready_to_share(
-        stored,
-        evidence,
-        [stored, *(others or [])],
-        {stored.knowledge_version_id} if published else set(),
-        limits,
-        NOW,
+        stored, evidence, {stored.knowledge_version_id} if published else set()
     )
 
 
@@ -493,33 +481,19 @@ def test_a_contradiction_newer_than_the_newest_support_holds_the_share() -> None
     assert share_ready(formulation(), older_contradiction)
 
 
-def test_another_share_within_the_gap_holds_the_share() -> None:
-    shared_recently = formulation(
-        status=SUPPORTED, shared_at=NOW - timedelta(days=6), recognised_at=NOW
-    )
-    shared_long_ago = formulation(
-        status=SUPPORTED, shared_at=NOW - timedelta(days=8), recognised_at=NOW
-    )
+def test_other_formulations_never_hold_a_share_back() -> None:
+    """Share times, reactions and how many are Exploring are not read (GRILL Q6)."""
+    ready = formulation()
+    others = [
+        formulation(status=EXPLORING, shared_at=NOW - timedelta(hours=1)),
+        formulation(status=EXPLORING, shared_at=NOW - timedelta(days=2)),
+        formulation(status=SUPPORTED, shared_at=NOW - timedelta(days=1)),
+    ]
 
-    assert not share_ready(formulation(), counts(supporting=2), [shared_recently])
-    assert share_ready(formulation(), counts(supporting=2), [shared_long_ago])
-    assert share_ready(
-        formulation(),
+    assert ready_to_share(
+        ready,
         counts(supporting=2),
-        [shared_recently],
-        limits=replace(LIMITS, share_gap=timedelta(days=5)),
-    )
-
-
-def test_only_one_formulation_is_explored_at_a_time() -> None:
-    exploring = formulation(status=EXPLORING, shared_at=NOW - timedelta(days=30))
-
-    assert not share_ready(formulation(), counts(supporting=2), [exploring])
-    assert share_ready(
-        formulation(),
-        counts(supporting=2),
-        [exploring],
-        limits=replace(LIMITS, exploring_at_once=2),
+        {ready.knowledge_version_id, *(other.knowledge_version_id for other in others)},
     )
 
 

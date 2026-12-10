@@ -488,3 +488,54 @@ def test_the_final_sweep_applies_a_no_to_validate_but_leaves_reached_to_the_chec
     end_now(world, {"item": 1, "answer": "no", "time": None, "outcome": None})
 
     assert stored_journey(world, journey_id).status == JourneyStatus.PAUSED
+
+
+def test_a_clear_no_during_explore_rests_the_journey_like_any_no(
+    world: World,
+) -> None:
+    _, journey_id = understand_journey(world)
+    say(world, "my sister cancelled on me again", stage_plan_answer("Ask about her."))
+    [ask] = rows(world, "SELECT * FROM journey_asks")
+    assert (ask["raised_by"], ask["starts_journey"]) == ("zeph", True)
+    world.chat_model.script("ok, no worries")
+    send_to_webhook(
+        world.client, telegram_text_update("I don't want to talk about my sister")
+    )
+
+    end_now(world, {"item": 1, "answer": "no", "time": None, "outcome": None})
+
+    [judging] = world.chat_model.journey_judging_calls
+    assert "Step Explore of Understand" in judging.history[0].text
+    journey = stored_journey(world, journey_id)
+    assert (journey.status, journey.no_count) == (JourneyStatus.PAUSED, 1)
+    assert journey.pause_until == world.clock.now() + timedelta(days=7)
+
+
+def test_anything_but_a_no_during_explore_leaves_the_journey_as_it_is(
+    world: World,
+) -> None:
+    _, journey_id = understand_journey(world)
+    say(world, "my sister cancelled on me again", stage_plan_answer("Ask about her."))
+
+    end_now(world, {"item": 1, "answer": "brushed_off", "time": None, "outcome": None})
+
+    journey = stored_journey(world, journey_id)
+    assert (journey.status, journey.brush_offs) == (JourneyStatus.ACTIVE, 0)
+    assert step_status(journey, JourneyStepName.EXPLORE) == (
+        JourneyStepStatus.IN_PROGRESS
+    )
+
+
+def test_a_time_agreed_at_explore_after_a_drift_ask_is_kept(world: World) -> None:
+    _, journey_id = understand_journey(world)
+    say(world, "my sister cancelled on me again", stage_plan_answer("Ask about her."))
+    agreed = "2026-11-12 20:00"
+
+    end_now(world, {"item": 1, "answer": "time", "time": agreed, "outcome": None})
+
+    explore = next(
+        step
+        for step in stored_journey(world, journey_id).steps
+        if step.step == JourneyStepName.EXPLORE
+    )
+    assert explore.scheduled_at is not None

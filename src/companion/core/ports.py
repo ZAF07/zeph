@@ -1631,6 +1631,21 @@ class JourneyRepository(Protocol):
         """
         ...
 
+    def end_rests_over(self, now: datetime) -> int:
+        """Make every Journey whose rest is over active again.
+
+        A rest follows a first "no" or two brush-offs. The Journey loses
+        its rest times and brush-offs and keeps its "no" count, so a
+        second "no" still ends it.
+
+        Args:
+            now: The current time.
+
+        Returns:
+            How many Journeys it made active.
+        """
+        ...
+
     def list_with_due_follow_ups(self, now: datetime) -> list[Journey]:
         """List the active Journeys with a step whose agreed time has come.
 

@@ -2,9 +2,9 @@
 
 A Journey is Zeph's path with one Formulation through a stage. Its steps are
 fixed here, each with Admin-written Exit criteria. These functions decide
-which step is next, how a step moves on, how brush-offs and a "no" pause or
+which step is next, how a step moves on, how brush-offs and a "no" rest or
 end a Journey, which steps a reply may take and in what order, and the
-weekly cap on asks Zeph raises itself.
+weekly cap on Journeys Zeph starts itself.
 """
 
 import re
@@ -20,13 +20,11 @@ from companion.core.models import (
     Journey,
     JourneyAsk,
     JourneyAskRaiser,
-    JourneyNudge,
     JourneyStage,
     JourneyStatus,
     JourneyStep,
     JourneyStepName,
     JourneyStepStatus,
-    NudgeState,
     PlatformSettings,
     Setting,
     Tier,
@@ -48,6 +46,7 @@ from companion.core.platform_settings import (
     EXIT_CRITERIA_WHAT_I_SEE_NOW,
     JOURNEY_ASKS_PER_WEEK,
     JOURNEY_PAUSE_AFTER_NO,
+    JOURNEY_REST_AFTER_BRUSH_OFFS,
     JOURNEY_REVIEW_AFTER,
     JOURNEYS_ACTIVE_AT_ONCE,
 )
@@ -174,15 +173,18 @@ class JourneyLimits:
         active_at_once: The most started, active Journeys a User can have.
         asks_per_week: The most Journey asks Zeph raises on its own in a
             week.
-        pause_after_no: How long a Journey pauses after a first "no".
+        pause_after_no: How long a Journey rests after a first "no".
         review_after: How long after a Change Plan is agreed its Review is
             due.
+        rest_after_brush_offs: How long a Journey rests after two
+            brush-offs.
     """
 
     active_at_once: int
     asks_per_week: int
     pause_after_no: timedelta
     review_after: timedelta
+    rest_after_brush_offs: timedelta
 
 
 @dataclass(frozen=True)
@@ -241,6 +243,7 @@ def limits_from(settings: PlatformSettings) -> JourneyLimits:
         asks_per_week=settings.get(JOURNEY_ASKS_PER_WEEK),
         pause_after_no=settings.get(JOURNEY_PAUSE_AFTER_NO),
         review_after=settings.get(JOURNEY_REVIEW_AFTER),
+        rest_after_brush_offs=settings.get(JOURNEY_REST_AFTER_BRUSH_OFFS),
     )
 
 
@@ -924,15 +927,17 @@ def accept_invitation(journey: Journey, now: datetime, at: datetime | None) -> J
     return start_step(active, step.id, now)
 
 
-def apply_brush_off(journey: Journey, now: datetime) -> Journey:
-    """Count a brush-off; two pause the Journey until the User raises it.
+def apply_brush_off(journey: Journey, now: datetime, rest_for: timedelta) -> Journey:
+    """Count a brush-off; two rest the Journey for a while.
 
     Args:
         journey: The Journey.
         now: When it was brushed off.
+        rest_for: The Admin-set rest after two brush-offs.
 
     Returns:
-        The Journey with one more brush-off, paused with no end time at two.
+        The Journey with one more brush-off; at two, paused until the rest
+        ends. The scheduler makes it active again then.
     """
     brush_offs = journey.brush_offs + 1
     if brush_offs < FEWEST_BRUSH_OFFS_TO_PAUSE:
@@ -941,40 +946,63 @@ def apply_brush_off(journey: Journey, now: datetime) -> Journey:
         journey,
         brush_offs=brush_offs,
         status=JourneyStatus.PAUSED,
-        pause_until=None,
+        pause_until=now + rest_for,
         paused_at=now,
         updated_at=now,
     )
 
 
 def is_paused_by_no(journey: Journey) -> bool:
-    """Say whether a Journey is paused after a first "no".
+    """Say whether a Journey is resting after a first "no".
 
     Args:
         journey: The Journey.
 
     Returns:
-        True when it is paused with a time the pause ends.
+        True when it is paused and not by brush-offs: a "no" clears them.
     """
-    return journey.status == JourneyStatus.PAUSED and journey.pause_until is not None
+    return (
+        journey.status == JourneyStatus.PAUSED
+        and journey.brush_offs < FEWEST_BRUSH_OFFS_TO_PAUSE
+    )
 
 
-def is_held_by_brush_offs(journey: Journey) -> bool:
-    """Say whether brush-offs pause a Journey until the User raises it.
+def is_resting_after_brush_offs(journey: Journey) -> bool:
+    """Say whether two brush-offs rest a Journey.
 
     Args:
         journey: The Journey.
 
     Returns:
-        True when it is paused with no time the pause ends.
+        True when it is paused with the brush-offs that paused it.
     """
-    return journey.status == JourneyStatus.PAUSED and journey.pause_until is None
+    return (
+        journey.status == JourneyStatus.PAUSED
+        and journey.brush_offs >= FEWEST_BRUSH_OFFS_TO_PAUSE
+    )
+
+
+def is_resting(journey: Journey, now: datetime) -> bool:
+    """Say whether a Journey is resting now, after a "no" or two brush-offs.
+
+    Args:
+        journey: The Journey.
+        now: The current time.
+
+    Returns:
+        True while it is paused and its rest hasn't ended.
+    """
+    return (
+        journey.status == JourneyStatus.PAUSED
+        and journey.pause_until is not None
+        and journey.pause_until > now
+    )
 
 
 def apply_user_raised(journey: Journey, now: datetime) -> Journey:
     """Record that the User raised a Journey's topic themselves.
 
-    Their brush-offs are forgiven and a pause by brush-offs ends; a pause
+    Their brush-offs are forgiven and a rest after brush-offs ends; a rest
     after a "no" stays.
 
     Args:
@@ -982,7 +1010,8 @@ def apply_user_raised(journey: Journey, now: datetime) -> Journey:
         now: When they raised it.
 
     Returns:
-        The Journey with no brush-offs, active again if brush-offs paused it.
+        The Journey with no brush-offs, active again if brush-offs rested
+        it.
     """
     if is_paused_by_no(journey):
         return journey
@@ -990,6 +1019,7 @@ def apply_user_raised(journey: Journey, now: datetime) -> Journey:
         journey,
         brush_offs=0,
         status=JourneyStatus.ACTIVE,
+        pause_until=None,
         paused_at=None,
         updated_at=now,
     )
@@ -1001,11 +1031,12 @@ def apply_no(journey: Journey, now: datetime, pause_for: timedelta) -> Journey |
     Args:
         journey: The Journey.
         now: When they said it.
-        pause_for: The Admin-set pause after a first "no".
+        pause_for: The Admin-set rest after a first "no".
 
     Returns:
-        After a first "no", the Journey paused until the pause ends; after a
-        second, None: the Journey and its steps are to be deleted.
+        After a first "no", the Journey paused until the rest ends (the
+        scheduler makes it active again then); after a second, None: the
+        Journey and its steps are to be deleted.
     """
     if journey.no_count >= 1:
         return None
@@ -1020,20 +1051,23 @@ def apply_no(journey: Journey, now: datetime, pause_for: timedelta) -> Journey |
     )
 
 
-def is_due_to_ask_again(journey: Journey, now: datetime) -> bool:
-    """Say whether Zeph should ask once more about a Journey paused by a "no".
+def is_due_to_invite_again(journey: Journey) -> bool:
+    """Say whether a Reflect or Act Journey's invitation is to be asked again.
+
+    Only checked once no invitation is open: a Journey not started whose
+    invitation was closed (by a first "no" or two brush-offs) is active
+    again once its rest is over, and never waits for the User to raise it.
 
     Args:
         journey: The Journey.
-        now: The current time.
 
     Returns:
-        True when the pause after a first "no" has ended.
+        True for a Reflect or Act Journey that is active and not started.
     """
     return (
-        is_paused_by_no(journey)
-        and journey.pause_until is not None
-        and journey.pause_until <= now
+        journey.stage in (JourneyStage.REFLECT, JourneyStage.ACT)
+        and journey.status == JourneyStatus.ACTIVE
+        and not is_started(journey)
     )
 
 
@@ -1080,7 +1114,7 @@ def is_out_of_reach(journey: Journey, tier: Tier) -> bool:
         tier: The User's Tier.
 
     Returns:
-        True for a Journey ended, paused after a "no", above the Tier or
+        True for a Journey ended, resting after a "no", above the Tier or
         with no step left, and for the Understand Journey of a Direct ask
         when the User isn't on the Act Tier.
     """
@@ -1120,50 +1154,59 @@ def may_start_another(journeys: Collection[Journey], active_at_once: int) -> boo
     return sum(counts_toward_active(journey) for journey in journeys) < active_at_once
 
 
+def ask_for(
+    journey: Journey,
+    step: JourneyStep,
+    conversation_id: UUID,
+    now: datetime,
+    raised_by: JourneyAskRaiser,
+) -> JourneyAsk:
+    """Make the Journey ask a reply raising a step is kept as.
+
+    Args:
+        journey: The Journey, as it was before the reply.
+        step: The step raised.
+        conversation_id: The Conversation it was raised in.
+        now: When it was raised.
+        raised_by: Who raised it.
+
+    Returns:
+        The ask; it starts the Journey when Zeph raised it on its own and
+        the Journey wasn't started yet.
+    """
+    return JourneyAsk(
+        journey_step_id=step.id,
+        conversation_id=conversation_id,
+        asked_at=now,
+        raised_by=raised_by,
+        starts_journey=(raised_by == JourneyAskRaiser.ZEPH and not is_started(journey)),
+    )
+
+
 def zeph_asks_this_week(
     asks: Sequence[JourneyAsk],
     invitations_raised: Sequence[datetime],
     now: datetime,
-    journey_by_step: Mapping[UUID, UUID] | None = None,
-    nudges: Sequence[JourneyNudge] = (),
 ) -> int:
-    """Count the Journey asks Zeph raised on its own in the last 7 days.
+    """Count the Journeys Zeph started on its own in the last 7 days.
 
-    Steps the User raised and agreed Follow-ups don't count. Steps of one
-    Journey asked in one Conversation count once, e.g. a Stage Planner
-    working through several Reflect steps in one chat. A Journey nudge
-    counts once, unless the User said "not now"; once they pick a Journey
-    it counts with that Journey's asks in its Conversation.
+    A start is an ask Zeph raised on a Journey not started yet, e.g. an
+    Understand Journey's Explore, or a Reflect or Act stage invitation
+    raised. Carrying on a started Journey, steps the User raised and
+    agreed Follow-ups don't count.
 
     Args:
         asks: The User's recent Journey asks.
         invitations_raised: When each recent stage invitation was asked.
         now: The current time.
-        journey_by_step: Each step's Journey, by step ID; a step not in it
-            counts as a Journey of its own.
-        nudges: The User's recent Journey nudges.
 
     Returns:
         How many count toward the weekly cap.
     """
     week_ago = now - WEEK
-    journeys = journey_by_step or {}
-    asked = {
-        (
-            ask.conversation_id,
-            journeys.get(ask.journey_step_id, ask.journey_step_id),
-        )
-        for ask in asks
-        if ask.raised_by == JourneyAskRaiser.ZEPH and ask.asked_at > week_ago
-    }
-    nudged = {
-        (nudge.conversation_id, nudge.picked_journey_id or nudge.id)
-        for nudge in nudges
-        if nudge.state != NudgeState.NOT_NOW and nudge.offered_at > week_ago
-    }
-    steps = len(asked | nudged)
+    starts = sum(ask.starts_journey and ask.asked_at > week_ago for ask in asks)
     invitations = sum(raised_at > week_ago for raised_at in invitations_raised)
-    return steps + invitations
+    return starts + invitations
 
 
 def weekly_cap_reached(asks_this_week: int, asks_per_week: int) -> bool:
@@ -1199,7 +1242,7 @@ def step_terms_of(
     Returns:
         The step and its terms; None for a Journey ended, paused after a
         "no", above the Tier, a Formulation's Understand Journey, not
-        started (unless brush-offs pause it), or with a next step not wired
+        started (unless brush-offs rest it), or with a next step not wired
         to prompts yet. A step whose agreed time is still to come is taken
         only if they raise it, e.g. to move the time.
     """
@@ -1207,7 +1250,7 @@ def step_terms_of(
         return None
     if is_paused_by_tier(journey, tier) or is_formulation_understand_journey(journey):
         return None
-    held = is_held_by_brush_offs(journey)
+    held = is_resting_after_brush_offs(journey)
     if not is_started(journey) and not held:
         return None
     step = next_step(journey)

@@ -3030,10 +3030,10 @@ class JourneyStage(StrEnum):
 class JourneyStatus(StrEnum):
     """Where a Journey is.
 
-    Active: Zeph moves it forward at openings. Paused: after two brush-offs
-    (until the User raises it; no end time) or after a first "no" (until a
-    set time, then Zeph asks once more). Ended: every step reached or
-    skipped.
+    Active: Zeph moves it forward at openings. Paused: resting after two
+    brush-offs or a first "no", until a set time; then the scheduler makes
+    it active again and Zeph brings it up itself. Ended: every step reached
+    or skipped.
     """
 
     ACTIVE = "active"
@@ -3072,8 +3072,9 @@ class JourneyStepStatus(StrEnum):
 class JourneyAskRaiser(StrEnum):
     """Who raised a Journey Step in a Conversation.
 
-    Only Zeph raising it on its own counts toward the weekly cap; a step
-    the User raised, or one whose agreed Follow-up time had come, doesn't.
+    Only Zeph raising it on its own on a Journey not started yet counts
+    toward the weekly cap; carrying one on, a step the User raised, or one
+    whose agreed Follow-up time had come, doesn't.
     """
 
     ZEPH = "zeph"
@@ -3242,7 +3243,8 @@ class Journey:
         created_at: When it was made, with its invitation.
         updated_at: When it last changed.
         steps: Its steps, in their fixed order.
-        pause_until: When a pause after a first "no" ends; None otherwise.
+        pause_until: When a rest after a first "no" or two brush-offs ends;
+            None otherwise.
         no_count: How many times the User said they don't want to go on.
         brush_offs: Brush-offs since the User last raised it themselves.
         observation_id: The Observation an Understand Journey starts from:
@@ -3279,8 +3281,8 @@ class NudgeState(StrEnum):
 class JourneyNudge:
     """The Casual Planner inviting the User to start or carry on a Journey.
 
-    At most one per Conversation. It counts toward the weekly cap on
-    Journey asks Zeph starts itself, unless the User said "not now".
+    At most one per Conversation. It doesn't count toward the weekly cap,
+    which counts only Journeys Zeph starts itself.
 
     Attributes:
         id: Our ID for the nudge.
@@ -3625,12 +3627,15 @@ class JourneyAsk:
         conversation_id: The Conversation it was raised in.
         asked_at: When it was first raised there.
         raised_by: Who raised it.
+        starts_journey: Whether Zeph raised it on its own on a Journey not
+            started yet; only these count toward the weekly cap.
     """
 
     journey_step_id: UUID
     conversation_id: UUID
     asked_at: datetime
     raised_by: JourneyAskRaiser
+    starts_journey: bool = False
 
 
 @dataclass(frozen=True)

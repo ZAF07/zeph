@@ -2116,15 +2116,6 @@ formulation_knowledge_entries: 5
 # full, a stronger new Formulation replaces its weakest Hypothesised one.
 formulations_open_per_pattern: 2
 formulations_open_per_user: 5
-formulations_exploring_at_once: 1
-
-# A Formulation is only ready to share when no other one was shared with the
-# User in this many days.
-formulation_share_gap_days: 7
-
-# The next Formulation is shared only once the User reacted to the last one
-# shared, or after this many days.
-formulation_next_share_days: 14
 
 formulation_prompt: |-
   You work out why a person who talks with Zeph, an AI companion, might
@@ -2544,6 +2535,12 @@ journey_judging_prompt: |-
   "no" is only for the whole Journey: they don't want to go on with it at
   all. If they changed the topic and never answered the step, that is
   "brushed_off" ("avoided" at Origins), never "reached".
+  The Explore step is quiet: Zeph only asked about their life, and they
+  don't know about the possible reason. There, answer "no" only when they
+  say clearly they don't want to talk about that part of their life ("I
+  don't want to talk about my sister"). Give "time" or "not_now" there
+  only when Zeph asked whether to go on now or another time. Anything
+  else at Explore is "not_reached".
   When unsure between two, pick the gentler one for them: "not_now" over
   "no", "not_reached" over "brushed_off", "avoided" over "not_reached" at
   Origins.
@@ -2630,12 +2627,13 @@ journey_follow_up_prompt: |-
 journey_follow_up_check_in_window_hours: 24
 
 # Journeys. How many a User can have started and active at once; how many
-# times in 7 days Zeph may raise one on its own (a stage invitation or a
-# step; steps the User raises and Follow-ups they agreed don't count); and
-# how many days one rests after a first "no" before Zeph asks once more.
+# Journeys Zeph may start on its own in 7 days (an Understand Journey's first
+# step, or a Reflect or Act invitation; carrying one on, steps the User
+# raises and Follow-ups they agreed don't count); and how many days one
+# rests after a first "no" before Zeph brings it up again itself.
 journeys_active_at_once: 2
 journey_asks_per_week: 3
-journey_pause_after_no_days: 30
+journey_pause_after_no_days: 7
 
 # Origins (Reflect): how close in meaning, as a percent, one of an item's
 # routes must be to one of the User's Life Threads to be offered. With none
@@ -2656,10 +2654,9 @@ gap_match_closeness_percent: 60
 # to go on now or come back another time; Journey judging applies the answer
 # at Conversation end (a time, not now, no, or a brush-off if they ignore it).
 journey_drift_limit: 2
-# Journey nudge: the Casual Planner may ask, at an opening and at most once a
-# Conversation, whether the person wants to start or carry on a Journey. One
-# paused by two brush-offs is nudged only after it has rested this many days.
-journey_nudge_wait_days: 3
+# A Journey brushed off twice rests this many days, then Zeph brings it up
+# again itself. It never waits for the person to raise it.
+journey_rest_after_brush_offs_days: 3
 
 # Exit criteria: what counts as each Journey step being reached, written by
 # a person and edited by Admins (ADR-0045). The model judging a step reads

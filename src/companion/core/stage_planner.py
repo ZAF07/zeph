@@ -116,8 +116,6 @@ class PlannedStage:
         step_terms: The terms its step may be taken on (an agreed time
             come or to come, or only if they raise it); None when the
             planner keeps no such terms.
-        asks_to_go_on: Whether the reply asks whether they want to go on
-            now or come back another time, after drifting past the limit.
     """
 
     stage_plan: StagePlan
@@ -127,7 +125,6 @@ class PlannedStage:
     summed_up: Formulation | None = None
     invitation: Curiosity | None = None
     step_terms: OfferedStep | None = None
-    asks_to_go_on: bool = False
 
 
 def re_anchor_note(
@@ -371,7 +368,7 @@ def plan_ask_to_go_on(
             Journey; None otherwise.
 
     Returns:
-        The saved form and the Reply Brief, marked as asking; None when the
+        The saved form and the Reply Brief; None when the
         Journey has no step left.
     """
     step = next_step(journey)
@@ -394,7 +391,6 @@ def plan_ask_to_go_on(
         knowledge=None,
         journey=journey,
         step_terms=step_terms,
-        asks_to_go_on=True,
     )
 
 

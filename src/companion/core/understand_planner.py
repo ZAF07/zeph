@@ -26,14 +26,12 @@ from companion.core.formulation_rules import (
     counts_for,
     ready_to_share,
 )
-from companion.core.formulation_rules import (
-    limits_from as formulation_limits_from,
-)
 from companion.core.journey_evidence import WITH_CONTEXT
 from companion.core.journey_rules import (
     EXIT_CRITERIA_SETTINGS,
     STEP_GOALS,
     STEP_NAMES,
+    ask_for,
     next_step,
     start_step,
 )
@@ -47,7 +45,6 @@ from companion.core.models import (
     Direction,
     Formulation,
     Journey,
-    JourneyAsk,
     JourneyAskRaiser,
     JourneyStage,
     JourneyStatus,
@@ -105,7 +102,6 @@ logger = logging.getLogger(__name__)
 UNDERSTAND_KNOWLEDGE_TYPES = frozenset(
     {KnowledgeType.CONSTRUCT, KnowledgeType.MECHANISM}
 )
-ASKED_STEPS = frozenset({JourneyStepName.SHARE, JourneyStepName.VALIDATE})
 POINT_STEPS = frozenset({JourneyStepName.VALIDATE, JourneyStepName.RECOGNISE})
 SUMMARY_STEP_AIM = (
     "Sum up what they recognised, in their words, and say it's on their Dashboard."
@@ -301,10 +297,7 @@ def understand_reply_brief(
 
 
 def formulation_ready_to_share(
-    repositories: Repositories,
-    snapshot: UserSnapshot,
-    formulation: Formulation,
-    now: datetime,
+    repositories: Repositories, snapshot: UserSnapshot, formulation: Formulation
 ) -> bool:
     """Say whether a Formulation is ready to share, by code's rule.
 
@@ -312,13 +305,11 @@ def formulation_ready_to_share(
         repositories: Where Formulations and Knowledge are stored.
         snapshot: Its User.
         formulation: The Formulation.
-        now: The current time.
 
     Returns:
-        True when `ready_to_share` holds for it now.
+        True when `ready_to_share` holds for it.
     """
     store = repositories.formulations
-    users_formulations = store.list_for_user(snapshot.user.id)
     counts_by_id = count_evidence_by_formulation(store.list_assessed(snapshot.user.id))
     published = {
         entry.version_id
@@ -326,14 +317,7 @@ def formulation_ready_to_share(
             [formulation.knowledge_version_id]
         )
     }
-    return ready_to_share(
-        formulation,
-        counts_for(formulation, counts_by_id),
-        users_formulations,
-        published,
-        formulation_limits_from(snapshot.settings),
-        now,
-    )
+    return ready_to_share(formulation, counts_for(formulation, counts_by_id), published)
 
 
 def open_understand_journey(
@@ -386,7 +370,7 @@ def reach_explore_if_ready(
     step = next_step(journey)
     if step is None or step.step != JourneyStepName.EXPLORE:
         return journey
-    ready = formulation_ready_to_share(repositories, snapshot, formulation, now)
+    ready = formulation_ready_to_share(repositories, snapshot, formulation)
     reached = explore_reached_if_ready(journey, ready, now)
     if reached != journey:
         repositories.journeys.save(reached)
@@ -588,11 +572,12 @@ class UnderstandStagePlanner:
         A summary marks the Formulation summed up and the Reflect invitation
         it offered raised in the Conversation, so Conversation-end Journey
         judging applies their answer as for any invitation. Otherwise the
-        step is marked in progress. A Share or Validate step is also
-        kept as a Journey ask raised by Zeph, so it counts toward the weekly
-        cap and Journey judging applies "not now", a time, "no" and
-        brush-offs at Conversation end, as for a stage invitation. Explore
-        is quiet evidence-gathering and is not kept as an ask.
+        step is marked in progress. Every step is also kept as a Journey
+        ask raised by Zeph, so Journey judging reads the User's answer at
+        Conversation end: at Share and Validate "not now", a time, "no" and
+        brush-offs, as for a stage invitation; at Explore, which is quiet,
+        only a clear "I don't want to talk about this", as a "no". The ask
+        that starts the Journey counts toward the weekly cap.
 
         Args:
             snapshot: The User the reply went to.
@@ -610,16 +595,10 @@ class UnderstandStagePlanner:
         )
         if step is None:
             return
-        if step.step in ASKED_STEPS or planned.asks_to_go_on:
-            self._repositories.journeys.record_ask(
-                snapshot.user.id,
-                JourneyAsk(
-                    journey_step_id=step.id,
-                    conversation_id=conversation_id,
-                    asked_at=now,
-                    raised_by=JourneyAskRaiser.ZEPH,
-                ),
-            )
+        self._repositories.journeys.record_ask(
+            snapshot.user.id,
+            ask_for(journey, step, conversation_id, now, JourneyAskRaiser.ZEPH),
+        )
         if step.status == JourneyStepStatus.PENDING:
             self._repositories.journeys.save(start_step(journey, step.id, now))
 

@@ -58,7 +58,7 @@ def test_the_new_journey_settings_load_with_their_starting_values(
 ) -> None:
     assert seeded_settings["journeys_active_at_once"] == 2
     assert seeded_settings["journey_asks_per_week"] == 3
-    assert seeded_settings["journey_pause_after_no_days"] == 30
+    assert seeded_settings["journey_pause_after_no_days"] == 7
     for key in (
         "invitation_lines_act_no_formulation",
         "invitation_lines_act_open_formulations",

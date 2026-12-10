@@ -42,6 +42,7 @@ from companion.core.models import (
 )
 
 NOW = datetime(2026, 12, 8, 12, 0, tzinfo=UTC)
+REST = timedelta(days=3)
 USER_ID = uuid4()
 
 
@@ -168,7 +169,7 @@ def test_a_reflect_journey_not_started_is_listed_only_while_invited() -> None:
 
 def test_a_journey_paused_by_brush_offs_is_listed_as_paused() -> None:
     journey = started(JourneyStage.REFLECT)
-    paused = apply_brush_off(apply_brush_off(journey, NOW), NOW)
+    paused = apply_brush_off(apply_brush_off(journey, NOW, REST), NOW, REST)
 
     [item] = journeys_to_list([paused], ListingFacts({}), Tier.ACT, NOW, False, None)
 

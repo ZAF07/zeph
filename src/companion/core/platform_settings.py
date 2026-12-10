@@ -260,7 +260,7 @@ GAP_MATCH_THINKING = Setting("gap_match_thinking", read_on_off)
 GAP_MATCH_PROMPT = Setting("gap_match_prompt", read_text)
 GAP_MATCH_CLOSENESS_PERCENT = Setting("gap_match_closeness_percent", read_whole_number)
 JOURNEY_DRIFT_LIMIT = Setting("journey_drift_limit", read_whole_number)
-JOURNEY_NUDGE_WAIT = Setting("journey_nudge_wait_days", read_days)
+JOURNEY_REST_AFTER_BRUSH_OFFS = Setting("journey_rest_after_brush_offs_days", read_days)
 CASUAL_PLANNER_MODEL = Setting("casual_planner_model", read_text)
 CASUAL_PLANNER_THINKING = Setting("casual_planner_thinking", read_on_off)
 CASUAL_PLANNER_PROMPT = Setting("casual_planner_prompt", read_text)
@@ -336,11 +336,6 @@ FORMULATIONS_OPEN_PER_PATTERN = Setting(
     "formulations_open_per_pattern", read_whole_number
 )
 FORMULATIONS_OPEN_PER_USER = Setting("formulations_open_per_user", read_whole_number)
-FORMULATIONS_EXPLORING_AT_ONCE = Setting(
-    "formulations_exploring_at_once", read_whole_number
-)
-FORMULATION_SHARE_GAP = Setting("formulation_share_gap_days", read_days)
-FORMULATION_NEXT_SHARE = Setting("formulation_next_share_days", read_days)
 CURIOSITIES_PER_CONVERSATION = Setting(
     "curiosities_per_conversation", read_whole_number
 )
@@ -1402,20 +1397,21 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         minimum=0,
         maximum=50,
         hint=(
-            "How many times in 7 days Zeph may raise a Journey on its own (a stage "
-            "invitation or a step). Steps the User raises and Follow-ups they "
-            "agreed to don't count."
+            "How many Journeys Zeph may start on its own in 7 days: an Understand "
+            "Journey's first step, or a Reflect or Act invitation. Carrying on a "
+            "started Journey, steps the User raises and Follow-ups they agreed to "
+            "don't count."
         ),
     ),
     EditableSetting(
         JOURNEY_PAUSE_AFTER_NO.key,
-        "Days a Journey pauses after a first no",
+        "Days a Journey rests after a first no",
         SettingKind.WHOLE_NUMBER,
         minimum=1,
         maximum=365,
         hint=(
             "After a User first says they don't want to go on, the Journey rests "
-            "this many days, then Zeph asks once more, gently. A second no ends "
+            "this many days, then Zeph brings it up again itself. A second no ends "
             "and deletes it."
         ),
     ),
@@ -1481,15 +1477,15 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         ),
     ),
     EditableSetting(
-        JOURNEY_NUDGE_WAIT.key,
-        "Days before a nudge on a paused Journey",
+        JOURNEY_REST_AFTER_BRUSH_OFFS.key,
+        "Days a Journey rests after two brush-offs",
         SettingKind.WHOLE_NUMBER,
         minimum=0,
         maximum=365,
         hint=(
-            "A Journey paused by two brush-offs can be nudged in casual chat "
-            '("want to carry on with it?") only once it has rested this many '
-            "days. Active Journeys and waiting invitations can be nudged any time."
+            "When a User brushes a Journey off twice, it rests this many days, "
+            "then Zeph brings it up again itself. It never waits for the User to "
+            "raise it."
         ),
     ),
     EditableSetting(
@@ -1946,39 +1942,6 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         minimum=1,
         maximum=50,
         hint="Open means not Set aside. No new one is written while a User is full.",
-    ),
-    EditableSetting(
-        FORMULATIONS_EXPLORING_AT_ONCE.key,
-        "Most Formulations being explored at once",
-        SettingKind.WHOLE_NUMBER,
-        minimum=1,
-        maximum=10,
-        hint=(
-            "How many shared Formulations a User can have open to reflect on at one "
-            "time. No other one is ready to share until then."
-        ),
-    ),
-    EditableSetting(
-        FORMULATION_SHARE_GAP.key,
-        "Days between shared Formulations",
-        SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=365,
-        hint=(
-            "A Formulation is only ready to share when no other one was shared with "
-            "the User in this many days."
-        ),
-    ),
-    EditableSetting(
-        FORMULATION_NEXT_SHARE.key,
-        "Days before sharing the next Formulation without a reaction",
-        SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=365,
-        hint=(
-            "The next Formulation is shared only once the User reacted to the last "
-            "one shared, or after this many days."
-        ),
     ),
     EditableSetting(
         CURIOSITY_WAIT_AGAIN.key,

@@ -1151,8 +1151,6 @@ def test_formulation_settings_are_admin_set(
     assert seeded_settings["formulation_knowledge_entries"] == 5
     assert seeded_settings["formulations_open_per_pattern"] == 2
     assert seeded_settings["formulations_open_per_user"] == 5
-    assert seeded_settings["formulations_exploring_at_once"] == 1
-    assert seeded_settings["formulation_share_gap_days"] == 7
     assert seeded_settings["formulation_thinking"] is True
 
     set_settings(
@@ -1163,8 +1161,6 @@ def test_formulation_settings_are_admin_set(
             "formulation_knowledge_entries": 8,
             "formulations_open_per_pattern": 3,
             "formulations_open_per_user": 6,
-            "formulations_exploring_at_once": 2,
-            "formulation_share_gap_days": 10,
             "formulation_prompt": "A new Formulation prompt.",
         },
     )

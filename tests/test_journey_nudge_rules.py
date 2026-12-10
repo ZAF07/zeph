@@ -20,12 +20,9 @@ from companion.core.journey_rules import (
     end_journey,
     new_journey,
     start_step,
-    zeph_asks_this_week,
 )
 from companion.core.models import (
     Journey,
-    JourneyAsk,
-    JourneyAskRaiser,
     JourneyNudge,
     JourneyStage,
     JourneyStatus,
@@ -35,7 +32,7 @@ from companion.core.models import (
 )
 
 NOW = datetime(2026, 12, 9, 12, 0, tzinfo=UTC)
-WAIT = timedelta(days=3)
+REST = timedelta(days=3)
 USER_ID = uuid4()
 CONVERSATION_ID = uuid4()
 
@@ -49,7 +46,7 @@ def started(stage: JourneyStage = JourneyStage.REFLECT) -> Journey:
 def paused_by_brush_offs(days_ago: int) -> Journey:
     """A started Journey two brush-offs paused some days ago."""
     when = NOW - timedelta(days=days_ago)
-    return apply_brush_off(apply_brush_off(started(), when), when)
+    return apply_brush_off(apply_brush_off(started(), when, REST), when, REST)
 
 
 def nudge(
@@ -75,7 +72,7 @@ def nudge(
 
 def can_nudge(journey: Journey, invited: bool = False, tier: Tier = Tier.ACT) -> bool:
     """Whether the Journey may be nudged now."""
-    return may_nudge(journey, invited, tier, NOW, WAIT)
+    return may_nudge(journey, invited, tier, NOW)
 
 
 def test_an_active_started_journey_can_be_nudged() -> None:
@@ -128,7 +125,7 @@ def test_nudgeable_journeys_keeps_only_those_that_can_be_nudged() -> None:
     fresh_pause = paused_by_brush_offs(days_ago=1)
 
     kept = nudgeable_journeys(
-        [active, invited, fresh_pause], {invited.id}, Tier.ACT, NOW, WAIT
+        [active, invited, fresh_pause], {invited.id}, Tier.ACT, NOW
     )
 
     assert [journey.id for journey in kept] == [active.id, invited.id]
@@ -229,32 +226,6 @@ def test_a_paused_pick_unpauses_and_an_active_one_is_left_alone() -> None:
     assert unpause_picked(active, NOW) == active
 
 
-def test_a_nudge_counts_toward_the_weekly_cap_but_not_now_does_not() -> None:
-    offered = nudge()
-    said_not_now = nudge(NudgeState.NOT_NOW, conversation_id=uuid4())
-    last_month = nudge(offered_at=NOW - timedelta(days=30), conversation_id=uuid4())
-
-    assert zeph_asks_this_week([], [], NOW, nudges=[offered]) == 1
-    assert zeph_asks_this_week([], [], NOW, nudges=[said_not_now, last_month]) == 0
-
-
-def test_an_accepted_nudge_and_the_ask_on_its_pick_count_once() -> None:
-    journey = started()
-    accepted = accept_nudge(nudge(journey_ids=(journey.id,)), journey.id, NOW)
-    ask = JourneyAsk(
-        journey_step_id=journey.steps[0].id,
-        conversation_id=CONVERSATION_ID,
-        asked_at=NOW,
-        raised_by=JourneyAskRaiser.ZEPH,
-    )
-
-    counted = zeph_asks_this_week(
-        [ask], [], NOW, {journey.steps[0].id: journey.id}, nudges=[accepted]
-    )
-
-    assert counted == 1
-
-
 def test_the_director_may_pick_a_nudged_journey_past_the_weekly_cap() -> None:
     journey = started()
     facts = ListingFacts(names={}, nudged_ids={journey.id})
@@ -271,7 +242,7 @@ def test_the_director_may_pick_a_nudged_journey_past_the_weekly_cap() -> None:
 def test_a_journey_never_started_is_not_nudged_even_paused_by_brush_offs() -> None:
     when = NOW - timedelta(days=10)
     journey = new_journey(USER_ID, uuid4(), JourneyStage.REFLECT, when)
-    paused = apply_brush_off(apply_brush_off(journey, when), when)
+    paused = apply_brush_off(apply_brush_off(journey, when, REST), when, REST)
 
     assert not can_nudge(paused)
     assert can_nudge(paused, invited=True)

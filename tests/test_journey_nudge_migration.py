@@ -71,7 +71,7 @@ def paused_at(engine: Engine, journey_id: str) -> datetime | None:
 def test_the_nudge_wait_loads_with_its_starting_value(
     seeded_settings: dict[str, Any],
 ) -> None:
-    assert seeded_settings["journey_nudge_wait_days"] == 3
+    assert seeded_settings["journey_rest_after_brush_offs_days"] == 3
     assert '"journey_nudge"' in seeded_settings["casual_planner_prompt"]
     assert "Journey nudge" in seeded_settings["conversation_director_prompt"]
 

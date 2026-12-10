@@ -1,6 +1,6 @@
 from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass, replace
-from datetime import datetime, timedelta
+from datetime import datetime
 from uuid import UUID
 
 from companion.core.models import (
@@ -15,9 +15,6 @@ from companion.core.models import (
     PlatformSettings,
 )
 from companion.core.platform_settings import (
-    FORMULATION_NEXT_SHARE,
-    FORMULATION_SHARE_GAP,
-    FORMULATIONS_EXPLORING_AT_ONCE,
     FORMULATIONS_OPEN_PER_PATTERN,
     FORMULATIONS_OPEN_PER_USER,
 )
@@ -56,19 +53,10 @@ class FormulationLimits:
     Attributes:
         open_per_pattern: The most open Formulations one Pattern can have.
         open_per_user: The most open Formulations one User can have.
-        exploring_at_once: The most Formulations a User can be exploring at
-            one time.
-        share_gap: How long after one Formulation is shared before another
-            can be.
-        next_share_after: How long after the newest share another can be
-            shared when the User hasn't reacted to it yet.
     """
 
     open_per_pattern: int
     open_per_user: int
-    exploring_at_once: int
-    share_gap: timedelta
-    next_share_after: timedelta
 
 
 @dataclass(frozen=True)
@@ -405,30 +393,23 @@ def admit(
 def ready_to_share(
     formulation: Formulation,
     counts: EvidenceCounts,
-    users_formulations: Sequence[Formulation],
     published_version_ids: Collection[UUID],
-    limits: FormulationLimits,
-    now: datetime,
 ) -> bool:
     """Say whether a Formulation is ready to be shared with its User.
+
+    Other Formulations never hold it back: there is no limit on how many
+    are shared, or how close together.
 
     Args:
         formulation: The Formulation.
         counts: Its evidence, added up.
-        users_formulations: All of the User's Formulations.
         published_version_ids: The knowledge versions that are published
             now.
-        limits: The Admin-set limits.
-        now: The current time.
 
     Returns:
         True when it is Hypothesised, its knowledge version is published,
-        at least 2 Observations support it, no contradicting Observation
-        is newer than its newest supporting one, no other Formulation was
-        shared within the share gap, the newest other one shared had a
-        reaction or was shared at least `next_share_after` ago (both waived
-        for a revised Formulation: the User is already engaged with it),
-        and the User is exploring fewer than the most allowed at once.
+        at least 2 Observations support it and no contradicting Observation
+        is newer than its newest supporting one.
     """
     if formulation.status != FormulationStatus.HYPOTHESISED:
         return False
@@ -439,51 +420,9 @@ def ready_to_share(
         or counts.newest_supporting_at is None
     ):
         return False
-    if (
-        counts.newest_contradicting_at is not None
-        and counts.newest_contradicting_at > counts.newest_supporting_at
-    ):
-        return False
-    others = [other for other in users_formulations if other.id != formulation.id]
-    revised = formulation.revised_at is not None
-    if not revised and any(
-        other.shared_at is not None and other.shared_at > now - limits.share_gap
-        for other in others
-    ):
-        return False
-    shared_before = [
-        (other.shared_at, other) for other in others if other.shared_at is not None
-    ]
-    if shared_before and not revised:
-        newest_shared_at, newest_shared = max(shared_before, key=lambda pair: pair[0])
-        if (
-            not had_a_reaction(newest_shared)
-            and newest_shared_at > now - limits.next_share_after
-        ):
-            return False
-    exploring = [
-        other for other in others if other.status == FormulationStatus.EXPLORING
-    ]
-    return len(exploring) < limits.exploring_at_once
-
-
-def had_a_reaction(formulation: Formulation) -> bool:
-    """Say whether the User ever reacted to a Formulation.
-
-    Args:
-        formulation: The Formulation.
-
-    Returns:
-        True when they recognised it, rejected it, or said they were
-        unsure. A brush-off is not a reaction.
-    """
-    return any(
-        moment is not None
-        for moment in (
-            formulation.reacted_at,
-            formulation.recognised_at,
-            formulation.rejected_at,
-        )
+    return (
+        counts.newest_contradicting_at is None
+        or counts.newest_contradicting_at <= counts.newest_supporting_at
     )
 
 
@@ -664,9 +603,6 @@ def limits_from(settings: PlatformSettings) -> FormulationLimits:
     return FormulationLimits(
         open_per_pattern=settings.get(FORMULATIONS_OPEN_PER_PATTERN),
         open_per_user=settings.get(FORMULATIONS_OPEN_PER_USER),
-        exploring_at_once=settings.get(FORMULATIONS_EXPLORING_AT_ONCE),
-        share_gap=settings.get(FORMULATION_SHARE_GAP),
-        next_share_after=settings.get(FORMULATION_NEXT_SHARE),
     )
 
 
