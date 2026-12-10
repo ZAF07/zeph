@@ -1,6 +1,6 @@
 # 01 — Casual: the planner thinks with the full item, the Composer only voices it
 
-Status: in-progress
+Status: completed
 Blocked by: —
 
 PRD: `.scratch/knowledge-steering/PRD.md`. Decisions D1, D4, D5 in `GRILL.md`. ADR-0047. Read `docs/message-pipeline/README.md` first.
@@ -32,7 +32,7 @@ Knowledge becomes something the Casual Planner thinks with. The Response Compose
 - [x] Migration uses `reload_prompt_unless_edited`, with its own test; prod's stored prompts checked read-only and noted in Comments
 - [x] Docs updated
 - [x] Checked in the running app (`/run`, worktree stack, post to `/telegram/webhook`): a message like "friends don't ask about my life, so they're not real friends" gets a reply whose knowledge point appears in it unchanged; the Model Call Log shows the fuller planner input and the slim Composer input; evidence in Comments
-- [ ] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy` and `uv run pytest` pass
+- [x] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy` and `uv run pytest` pass
 
 ## Out of scope
 
@@ -69,3 +69,9 @@ Backend with `CHAT_CHANNEL_ADAPTER=load_test` (override file), Admin run Users s
   - Turn 4 ("is that an actual idea from psychology? where does it come from and how sure are people"): planner `names_idea` true, `knowledge_claims` 6 claims; saved in `casual_plans.form.knowledge.claims`. Reply named REBT and Karen Horney, said "the description is well documented… the evidence that rigid shoulds are the root of distress is only modest, and pretty contested", and "it came out of her clinical work and no study has tested it".
 - Note: the planner picked 6 claims on turn 4; the prompt doesn't cap it. Fine for now; watch it in prod.
 - Struggling (run 3, turn 5): "…nobody even messaged. im actually crying. why do i always do this… what is wrong with me". Understanding `struggling` true; the real planner chose no knowledge by itself (silent lens). Reply: "Oh no. That's genuinely awful…", "Nothing's wrong with you…", no idea named. To show the code guard in the running system, a script inside the backend container read turn 4's saved naming lookup through the real repositories and built the reply's knowledge with `format_knowledge_for_reply`: not struggling → the point is there; struggling → the point is dropped, the claims they asked about stay.
+- Checks (10 Dec 2026, after `git rebase origin/main` onto conversation-director issue 18): `uv run ruff check .` all passed; `uv run ruff format --check .` 1405 files formatted; `uv run mypy` no issues in 392 files; `uv run pytest` 3377 passed, 6 errors, all in issue 18's migration test, because my folder rename after the rebase had moved its frozen prompt file. Moved back; `tests/test_stage_planner_answers_first_migration.py` and `tests/test_casual_planner_knowledge_migration.py` then 4 passed.
+
+## Completion
+
+- Completed: 2026-12-10
+- Commit: <to be filled in>

@@ -39,3 +39,8 @@ Example (built from real Understand quotes): Rejection sensitivity → Unconditi
 - Understand and Act (issues 05, 06)
 
 ## Comments
+
+### 10 Dec 2026 — from issue 01
+
+- Shared pieces are in `src/companion/core/knowledge_retrieval.py`: `format_knowledge_for_planner(number, entry, tier)` (planner input) and `format_knowledge_for_reply(lookup, entries, struggling)` (Reply Brief knowledge, goes in `ReplyBrief.knowledge_point`). `KnowledgeLookup` carries `point`, `names_idea` and `claims`; the Casual form reader is `read_knowledge_lookup` in `core/casual_planner.py`.
+- Left for the stage planners to remove once all three use the point: `format_knowledge_entry_for_choosing`, `KnowledgeRetrieval.recall`, `ReplyBrief.knowledge` (raw entries at level 6 of the Composer) and the `reply_knowledge_intro` setting (retire with `remove_retired_prompt` once nothing reads it, after issue 06).
