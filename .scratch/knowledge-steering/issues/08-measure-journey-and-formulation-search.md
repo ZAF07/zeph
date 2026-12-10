@@ -16,6 +16,8 @@ Two other searches use the same embedder and have never been measured properly:
 
 Add cases for both to issue 07's measuring set (real Journey quotes and Patterns, read-only from prod, with the owner's should-find and must-not-find items), measure, and decide at triage whether either needs a fix.
 
+Also from issue 07 (owner, 11 Dec 2026): the "Hmm say more" case after a chat about holding a girlfriend to a standard they don't meet still finds no "Should" statements. The embedder ranks it 26th–51st, and the Knowledge Fit Check keeps nothing when "They mean" is about something else. Look at it here: e.g. "When it fits" wording, a pool built another way, or the Understanding line (fix C, owner's prompt). Issue 07's measuring set runs it as the D6 case.
+
 ## Acceptance criteria
 
 - [ ] To be written at triage.

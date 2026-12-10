@@ -301,6 +301,26 @@ class PostgresKnowledgeBaseRepository:
             ).all()
             return with_claims_and_sources(connection, rows)
 
+    def average_closeness(self, embedding: list[float]) -> float:
+        """Average how close in meaning every published version is to an embedding.
+
+        Args:
+            embedding: What to search with.
+
+        Returns:
+            The mean cosine similarity, from -1 to 1; 0 when nothing is
+            published.
+        """
+        closeness = (
+            1 - knowledge_versions.c.embedding.cosine_distance(embedding)
+        ).label("closeness")
+        published = published_versions().add_columns(closeness).subquery()
+        with self._database.connect() as connection:
+            average = connection.execute(
+                select(func.avg(published.c.closeness))
+            ).scalar_one()
+        return float(average) if average is not None else 0.0
+
     def matching_words(
         self,
         text: str,

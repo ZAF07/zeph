@@ -418,6 +418,10 @@ PORTRAIT_THINKING = Setting("portrait_thinking", read_on_off)
 PORTRAIT_PROMPT = Setting("portrait_prompt", read_text)
 KNOWLEDGE_ENTRIES_PER_REPLY = Setting("knowledge_entries_per_reply", read_whole_number)
 KNOWLEDGE_CLOSENESS_PERCENT = Setting("knowledge_closeness_percent", read_whole_number)
+KNOWLEDGE_STAND_OUT_POINTS = Setting("knowledge_stand_out_points", read_whole_number)
+KNOWLEDGE_FIT_CHECK_MODEL = Setting("knowledge_fit_check_model", read_text)
+KNOWLEDGE_FIT_CHECK_THINKING = Setting("knowledge_fit_check_thinking", read_on_off)
+KNOWLEDGE_FIT_CHECK_PROMPT = Setting("knowledge_fit_check_prompt", read_text)
 REPLY_KNOWLEDGE_INTRO = Setting("reply_knowledge_intro", read_text)
 DAILY_MESSAGE_LIMIT = Setting("daily_message_limit", read_whole_number)
 DAILY_LIMIT_REPLY = Setting("daily_limit_reply", read_text)
@@ -1015,6 +1019,28 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
     EditableSetting(
         STEP_CHECK_THINKING.key,
         "Step Check thinking",
+        SettingKind.ON_OFF,
+        hint=THINKING_HINT,
+    ),
+    EditableSetting(
+        KNOWLEDGE_FIT_CHECK_PROMPT.key,
+        "Knowledge Fit Check prompt",
+        SettingKind.TEXT,
+        hint=(
+            "How the Knowledge Fit Check picks which knowledge entries found for a "
+            "Casual reply fit the message, best first, or none."
+        ),
+        max_length=20_000,
+    ),
+    EditableSetting(
+        KNOWLEDGE_FIT_CHECK_MODEL.key,
+        "Knowledge Fit Check model",
+        SettingKind.MODEL,
+        hint=MODEL_HINT,
+    ),
+    EditableSetting(
+        KNOWLEDGE_FIT_CHECK_THINKING.key,
+        "Knowledge Fit Check thinking",
         SettingKind.ON_OFF,
         hint=THINKING_HINT,
     ),
@@ -2148,8 +2174,20 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         maximum=100,
         hint=(
             "How close in meaning a knowledge entry must be to the User’s message "
-            "for the Casual Planner to be shown it; ones sharing two words with it are "
-            "shown too. Fitting entries score about 65–80, unrelated ones about 50."
+            "to be found; ones sharing two words with it are found too. Almost every "
+            "entry scores 55–70 against any emotional text, so this is only a floor."
+        ),
+    ),
+    EditableSetting(
+        KNOWLEDGE_STAND_OUT_POINTS.key,
+        "Knowledge stand-out points",
+        SettingKind.WHOLE_NUMBER,
+        minimum=0,
+        maximum=30,
+        hint=(
+            "For a Casual reply, how many points an entry must score above the "
+            "average of all published entries for the same message, as small talk "
+            "lifts none far above the rest. 0 turns it off; the bar still applies."
         ),
     ),
     EditableSetting(
@@ -2453,6 +2491,18 @@ CORE_SERVICES: tuple[CoreService, ...] = (
         prompt_key=STEP_CHECK_PROMPT.key,
         model_key=STEP_CHECK_MODEL.key,
         thinking_key=STEP_CHECK_THINKING.key,
+    ),
+    CoreService(
+        name="Knowledge Fit Check",
+        runs_when="Every Casual reply or Direct ask whose knowledge search found any",
+        description=(
+            "Reads the Message and each entry the Casual knowledge search found, "
+            "with what it is and when it fits, and keeps only the ones that fit, "
+            "best first, or none, before the Casual Planner sees them."
+        ),
+        prompt_key=KNOWLEDGE_FIT_CHECK_PROMPT.key,
+        model_key=KNOWLEDGE_FIT_CHECK_MODEL.key,
+        thinking_key=KNOWLEDGE_FIT_CHECK_THINKING.key,
     ),
     CoreService(
         name="Response composition",

@@ -188,8 +188,23 @@ def recent_texts_to_search(
     """
     if count < 1:
         return []
+    return texts_after_what_they_reply_to(incoming_messages(messages)[-count:])
+
+
+def texts_after_what_they_reply_to(
+    messages: Sequence[ConversationMessage],
+) -> list[str]:
+    """List messages' texts, each after the text it replies to.
+
+    Args:
+        messages: The User's messages, oldest first.
+
+    Returns:
+        Their texts, oldest first, each after its Replied-to Text if it has
+        one with words.
+    """
     texts: list[str] = []
-    for message in incoming_messages(messages)[-count:]:
+    for message in messages:
         if message.replied_to is not None and message.replied_to.text:
             texts.append(message.replied_to.text)
         texts.append(message.content)

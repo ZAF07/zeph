@@ -2847,6 +2847,18 @@ class KnowledgeBaseRepository(Protocol):
         """
         ...
 
+    def average_closeness(self, embedding: list[float]) -> float:
+        """Average how close in meaning every published version is to an embedding.
+
+        Args:
+            embedding: What to search with.
+
+        Returns:
+            The mean cosine similarity, from -1 to 1; 0 when nothing is
+            published.
+        """
+        ...
+
     def matching_words(
         self,
         text: str,
