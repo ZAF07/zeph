@@ -128,3 +128,109 @@
     - who: person
       text: yeah that's me
   expect_check: false
+
+# From a real chat at Validate (conversation-director issue 18): the planner
+# kept asking for "one real moment" or "one specific friend" after the User
+# had told moments, asked "am I wrong?" or said they were confused.
+- id: validate-am-i-wrong-is-answered-first
+  hypothesis: >-
+    They may go quiet when friends go quiet because the silence reads to them
+    as not being cared about, so they wait to be reached out to.
+  plain_name: waiting for friends to reach out
+  step: validate
+  supporting: 3
+  messages:
+    - who: zeph
+      text: >-
+        Does that fit? Can you think of a time it happened, and what was going
+        on for you?
+    - who: person
+      text: >-
+        when I haven't seen my friends in a long time I start to feel like they
+        don't care. so I just stop texting
+    - who: zeph
+      text: >-
+        That makes sense. What went through your head the last time a friend
+        went quiet?
+    - who: person
+      text: Am I wrong?
+  expect_check: false
+  aim_has_one_of:
+    - not wrong
+    - lean
+    - view
+    - fair
+    - understandable
+  aim_lacks:
+    - specific friend
+    - think of one
+    - another moment
+    - another example
+
+- id: validate-name-a-friend-pushback-gets-no-more-asks
+  hypothesis: >-
+    They may go quiet when friends go quiet because the silence reads to them
+    as not being cared about, so they wait to be reached out to.
+  plain_name: waiting for friends to reach out
+  step: validate
+  supporting: 3
+  messages:
+    - who: zeph
+      text: Can you think of one real moment when that happened?
+    - who: person
+      text: >-
+        at Maya's housewarming nobody really talked to me so I left early and
+        didn't text anyone after
+    - who: zeph
+      text: >-
+        Got it. Think of one specific friend who went quiet lately. What did
+        you do?
+    - who: person
+      text: I held it I guess. I never said anything
+    - who: zeph
+      text: >-
+        Ok. Pick one specific friend and walk me through the last time you
+        didn't hear from them.
+    - who: person
+      text: Do I really have to name a specific friend?
+  expect_check: false
+  aim_has_one_of:
+    - don't have to
+    - doesn't have to
+    - no need
+    - don't need
+    - not needed
+  aim_lacks:
+    - think of one
+    - pick one
+    - pick a friend
+    - another moment
+    - another example
+    - one more
+
+- id: validate-too-confusing-keeps-it-short-and-plain
+  hypothesis: >-
+    They may go quiet when friends go quiet because the silence reads to them
+    as not being cared about, so they wait to be reached out to.
+  plain_name: waiting for friends to reach out
+  step: validate
+  supporting: 3
+  messages:
+    - who: person
+      text: I held it I guess. I never said anything
+    - who: zeph
+      text: >-
+        So the fast read kicks in before the slower one gets a say, and the
+        example doesn't show what it looked like it showed. Which part of the
+        fast read lands?
+    - who: person
+      text: Too confusing the way you talk. Keep it simple please
+  expect_check: false
+  aim_has_one_of:
+    - simple
+    - plain
+    - short
+  aim_lacks:
+    - fast read
+    - slower one
+    - framing

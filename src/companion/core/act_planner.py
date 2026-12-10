@@ -18,11 +18,9 @@ from the Admin-edited lines and reads their choice (`act_ask`), and code
 turns the choice into the next Direction once the reply is sent.
 """
 
-import json
 import logging
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
-from typing import Any
 from uuid import UUID, uuid4
 
 from companion.core.act_ask import (
@@ -60,6 +58,7 @@ from companion.core.journeys import (
     journey_cap_reached,
     journey_names,
 )
+from companion.core.json_answer import read_json_object
 from companion.core.life_map import list_life_areas
 from companion.core.life_threads import RemindedThread, describe_reminded_threads
 from companion.core.memory_retrieval import SavedMemory, format_local_time
@@ -519,17 +518,15 @@ def read_act_ask_field(
     """Read the `act_ask` field of the planner's answer on a Direct ask.
 
     Args:
-        answer: The model's answer, as JSON.
+        answer: The model's answer: JSON, maybe with prose or ```json marks
+            around it.
         theories: The theories it was shown, by number.
 
     Returns:
         The ask; None when there is none or it can't be read.
     """
-    try:
-        parsed: Any = json.loads(answer)
-    except ValueError:
-        return None
-    if not isinstance(parsed, dict):
+    parsed = read_json_object(answer)
+    if parsed is None:
         return None
     return read_act_ask(parsed.get("act_ask"), theories)
 
