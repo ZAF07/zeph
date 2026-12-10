@@ -2,9 +2,9 @@
 
 A Journey is Zeph's path with one Formulation through a stage. Its steps are
 fixed here, each with Admin-written Exit criteria. These functions decide
-which step is next, how a step moves on, how brush-offs and a "no" pause or
+which step is next, how a step moves on, how brush-offs and a "no" rest or
 end a Journey, which steps a reply may take and in what order, and the
-weekly cap on asks Zeph raises itself.
+weekly cap on Journeys Zeph starts itself.
 """
 
 import re
@@ -1054,9 +1054,9 @@ def apply_no(journey: Journey, now: datetime, pause_for: timedelta) -> Journey |
 def is_due_to_invite_again(journey: Journey) -> bool:
     """Say whether a Reflect or Act Journey's invitation is to be asked again.
 
-    A Journey not started whose invitation was closed by a first "no" or
-    two brush-offs is active again once its rest is over, and never waits
-    for the User to raise it.
+    Only checked once no invitation is open: a Journey not started whose
+    invitation was closed (by a first "no" or two brush-offs) is active
+    again once its rest is over, and never waits for the User to raise it.
 
     Args:
         journey: The Journey.
@@ -1204,12 +1204,7 @@ def zeph_asks_this_week(
         How many count toward the weekly cap.
     """
     week_ago = now - WEEK
-    starts = sum(
-        ask.starts_journey
-        and ask.raised_by == JourneyAskRaiser.ZEPH
-        and ask.asked_at > week_ago
-        for ask in asks
-    )
+    starts = sum(ask.starts_journey and ask.asked_at > week_ago for ask in asks)
     invitations = sum(raised_at > week_ago for raised_at in invitations_raised)
     return starts + invitations
 

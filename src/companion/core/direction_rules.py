@@ -688,7 +688,7 @@ def describe_listed_journey(item: ListedJourney) -> str:
         if applies
     ]
     status = (
-        "resting after brush-offs, only if they raise it"
+        "paused by brush-offs, only if they raise it"
         if item.status == JourneyStatus.PAUSED
         else item.status.value
     )

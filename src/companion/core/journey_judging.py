@@ -113,6 +113,7 @@ class JourneyAnswer(StrEnum):
     UNSURE = "unsure"
 
 
+EXPLORE_ANSWERS_APPLIED = frozenset({JourneyAnswer.NO, JourneyAnswer.TIME})
 REVIEW_ANSWERS: Mapping[JourneyAnswer, ReviewResult] = {
     JourneyAnswer.PART_OF_LIFE: ReviewResult.PART_OF_LIFE,
     JourneyAnswer.NEEDS_ADJUSTING: ReviewResult.NEEDS_ADJUSTING,
@@ -788,9 +789,10 @@ def left_to_the_step_check(item: JourneyItem, judgement: Judgement | None) -> bo
 
     Validate ends recognised, revised or rejected, which only the Step Check
     tells apart; the final sweep still applies a time, "no" and brush-offs.
-    Explore is quiet: the User doesn't know about the Journey, so only a
-    clear "I don't want to talk about this" counts, as a "no"; code reaches
-    it once the Formulation is ready to share.
+    Explore is quiet: the User doesn't know about the Journey, so brushing
+    it off means nothing and code reaches it once the Formulation is ready
+    to share. Only a clear "I don't want to talk about this" (a "no"), or a
+    time agreed after a drift ask to go on now or later, counts.
 
     Args:
         item: The step item judged.
@@ -798,12 +800,12 @@ def left_to_the_step_check(item: JourneyItem, judgement: Judgement | None) -> bo
 
     Returns:
         True for an Understand Journey's Validate judged reached, and for
-        its Explore judged anything but "no".
+        its Explore judged anything but "no" or a time.
     """
     if judgement is None or item.journey.stage != JourneyStage.UNDERSTAND:
         return False
     if item.step.step == JourneyStepName.EXPLORE:
-        return judgement.answer != JourneyAnswer.NO
+        return judgement.answer not in EXPLORE_ANSWERS_APPLIED
     return (
         judgement.answer == JourneyAnswer.REACHED
         and item.step.step == JourneyStepName.VALIDATE

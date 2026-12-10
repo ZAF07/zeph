@@ -190,11 +190,11 @@ def plan_invitation(
 ) -> PlannedInvitation | None:
     """Plan the one stage invitation to write, if any.
 
-    Only one waits at a time. First, a Reflect or Act Journey not started
-    whose rest after a first "no" or two brush-offs is over is invited
-    again. Else, while the User has room
-    for another active Journey: for an Act Tier User, the first Reflect
-    Journey ended with its Reflection kept whose Formulation has no Act
+    Only one waits at a time, and only while the User has room for another
+    active Journey. First, a Reflect or Act Journey not started whose rest
+    after a first "no" or two brush-offs is over is invited again; after a
+    "no" the invitation asks once more. Else: for an Act Tier User, the
+    first Reflect Journey ended with its Reflection kept whose Formulation has no Act
     Journey and wasn't declined for Act gets one, with a "start Act"
     invitation; then the first Supported and relevant Formulation with no
     Reflect Journey, not held back by brush-offs and not declined for good,
@@ -219,6 +219,8 @@ def plan_invitation(
     """
     if not tier.includes(Tier.REFLECT) or open_invitations:
         return None
+    if not may_start_another(journeys, limits.active_at_once):
+        return None
     by_id = {formulation.id: formulation for formulation in formulations}
     for journey in journeys:
         formulation = formulation_of(journey, by_id)
@@ -232,8 +234,6 @@ def plan_invitation(
             )
             if curiosity is not None:
                 return PlannedInvitation(journey, curiosity, is_new_journey=False)
-    if not may_start_another(journeys, limits.active_at_once):
-        return None
     if tier.includes(Tier.ACT):
         planned = plan_act_invitation(user_id, journeys, by_id, now, declined)
         if planned is not None:

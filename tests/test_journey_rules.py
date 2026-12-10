@@ -313,7 +313,7 @@ def ask(
 def test_the_weekly_cap_counts_only_starts_zeph_made_in_the_last_week() -> None:
     asks = [
         ask(1, JourneyAskRaiser.ZEPH),
-        ask(2, JourneyAskRaiser.USER),
+        ask(2, JourneyAskRaiser.USER, starts_journey=False),
         ask(3, JourneyAskRaiser.FOLLOW_UP, starts_journey=False),
         ask(8, JourneyAskRaiser.ZEPH),
     ]

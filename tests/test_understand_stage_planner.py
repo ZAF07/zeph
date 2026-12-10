@@ -524,3 +524,18 @@ def test_anything_but_a_no_during_explore_leaves_the_journey_as_it_is(
     assert step_status(journey, JourneyStepName.EXPLORE) == (
         JourneyStepStatus.IN_PROGRESS
     )
+
+
+def test_a_time_agreed_at_explore_after_a_drift_ask_is_kept(world: World) -> None:
+    _, journey_id = understand_journey(world)
+    say(world, "my sister cancelled on me again", stage_plan_answer("Ask about her."))
+    agreed = "2026-11-12 20:00"
+
+    end_now(world, {"item": 1, "answer": "time", "time": agreed, "outcome": None})
+
+    explore = next(
+        step
+        for step in stored_journey(world, journey_id).steps
+        if step.step == JourneyStepName.EXPLORE
+    )
+    assert explore.scheduled_at is not None

@@ -2538,8 +2538,9 @@ journey_judging_prompt: |-
   The Explore step is quiet: Zeph only asked about their life, and they
   don't know about the possible reason. There, answer "no" only when they
   say clearly they don't want to talk about that part of their life ("I
-  don't want to talk about my sister"). Anything else at Explore is
-  "not_reached".
+  don't want to talk about my sister"). Give "time" or "not_now" there
+  only when Zeph asked whether to go on now or another time. Anything
+  else at Explore is "not_reached".
   When unsure between two, pick the gentler one for them: "not_now" over
   "no", "not_reached" over "brushed_off", "avoided" over "not_reached" at
   Origins.

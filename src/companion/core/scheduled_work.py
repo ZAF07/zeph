@@ -56,7 +56,7 @@ class ScheduledWork:
         self._journey_follow_ups = journey_follow_ups
 
     def tick(self) -> None:
-        """End quiet Conversations and rests, rewrite Portraits, send Follow-ups.
+        """End quiet Conversations and rests; Portraits, Follow-ups, Check-ins.
 
         Before the ended Conversations are processed, the one-time
         Intelligence backfill of each User awaiting it is queued, to run in the

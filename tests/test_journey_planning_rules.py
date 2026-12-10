@@ -18,6 +18,7 @@ from companion.core.journey_rules import (
     apply_brush_off,
     apply_no,
     new_journey,
+    start_step,
 )
 from companion.core.journeys import (
     PlannedInvitation,
@@ -169,6 +170,17 @@ def test_a_journey_whose_rest_after_brush_offs_is_over_is_invited_again() -> Non
     assert planned is not None
     assert not planned.is_new_journey
     assert "Ask once more" not in planned.curiosity.question
+
+
+def test_no_journey_is_invited_again_while_the_active_limit_is_full() -> None:
+    the_formulation = supported()
+    rest_over = new_journey(
+        the_formulation.user_id, the_formulation.id, JourneyStage.REFLECT, NOW
+    )
+    other = new_journey(the_formulation.user_id, uuid4(), JourneyStage.REFLECT, NOW)
+    on_it = start_step(other, other.steps[0].id, NOW)
+
+    assert plan(the_formulation=the_formulation, journeys=[rest_over, on_it]) is None
 
 
 def item(journey: Journey, invited: bool = True) -> JourneyItem:
