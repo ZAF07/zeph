@@ -42,7 +42,6 @@ from companion.core.life_map import list_life_areas
 from companion.core.life_threads import (
     RemindedThread,
     describe_reminded_threads,
-    recent_texts_to_search,
 )
 from companion.core.memory_retrieval import SavedMemory, format_local_time
 from companion.core.models import (
@@ -80,8 +79,6 @@ from companion.core.reply_brief import ReplyBrief
 from companion.core.stage_knowledge import (
     STAGE_EXTRAS_CAP,
     StageKnowledgeSearch,
-    journey_quotes,
-    stage_search_text,
 )
 from companion.core.stage_planner import (
     EARLIER_PLANS_SHOWN,
@@ -384,7 +381,6 @@ class ReflectStagePlanner:
         saved: SavedMemory,
         journey_id: UUID,
         reminded: Sequence[RemindedThread],
-        knowledge_candidates: Sequence[KnowledgeEntry],
         drift: DriftAction = DriftAction.NONE,
     ) -> PlannedStage | None:
         """Plan and save the reply on a Reflect Journey.
@@ -399,10 +395,6 @@ class ReflectStagePlanner:
             saved: The User's saved memory, read for this reply.
             journey_id: The Reflect Journey the Director picked.
             reminded: The Life Threads in mind.
-            knowledge_candidates: Not used, and the reply path passes none:
-                Reflect finds its own concepts from the Journey
-                (`stage_knowledge`). Kept so every Stage Planner is called
-                alike, until knowledge-steering issues 05 and 06.
             drift: What the reply does about a Drift: pull them back, or,
                 past the limit, ask whether to go on now or another time,
                 with no model call.
@@ -587,12 +579,8 @@ class ReflectStagePlanner:
             )
             if entry.type in REFLECT_KNOWLEDGE_TYPES
         ]
-        search_text = stage_search_text(
-            journey_quotes(journey, journeys),
-            recent_texts_to_search(recent.messages, count=1),
-        )
-        return self._knowledge_search.candidates(
-            snapshot, linked, search_text, REFLECT_KNOWLEDGE_TYPES
+        return self._knowledge_search.candidates_for_journey(
+            snapshot, linked, journey, journeys, recent, REFLECT_KNOWLEDGE_TYPES
         )
 
     def _ask(

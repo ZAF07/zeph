@@ -513,3 +513,32 @@ Prod is at 0171 (checked 10 Dec 2026, read-only). Its stored prompt (hash `35c98
 4. In the JSON, after `"knowledge": [<practice numbers>],` add the seed's `"knowledge_point"`, `"point_names_idea"` and `"knowledge_claims"` lines.
 
 Without them, the Act Stage Planner writes no knowledge point on a Journey, so no practice reaches the reply on an Act Journey (it no longer gets raw entries). A Direct ask's reply is unchanged. No Act Journey exists in prod yet, so nothing changes for anyone until one starts.
+
+
+### 0174: the Understand Stage Planner thinks with its item and matched mechanisms (10 Dec 2026)
+
+0174 changes `understand_stage_planner_prompt` (knowledge-steering issue 05). It reloads only if you never edited it.
+
+Prod is at 0171 (checked 10 Dec 2026, read-only). Its stored prompt (hash `f29d264d…`, saved by you at 13:08) is your own rewrite (PURPOSE / CORE PRINCIPLES / … / ANSWER FORMAT) with issues 17 and 18 merged in, so 0174 keeps it. Merge these by hand after the deploy (step 6), in Dashboard → Platform Settings → Understand Stage Planner prompt:
+
+1. Under MOVES AND KNOWLEDGE, after the line "Never invent a Move or Knowledge entry.", add:
+
+   > Knowledge: you do the thinking; the reply only voices what you decide.
+   > - The knowledge listed is shown in full: what each is, when it fits, how it works, when it doesn't fit, its numbered claims and when it is not right. First comes the possible reason's own item, then up to 2 mechanisms (small "whys") that match what they have said on this Journey. The Journey already has its "what you're like" answer, so you never get another construct.
+   > - Choose an item, by number in "knowledge", only when its "When it fits" matches what they are going through, not because it shares words with their message. Never stretch an idea onto their life. When none fits, use [].
+   > - At Explore, a mechanism only shapes your questions: ask about the moment it might be part of, never name it or hint at it. Code keeps your point out of the reply here, as it does the possible reason.
+   > - From Share on, once the possible reason may be said, a mechanism may be offered as one small part of it, as a "could it be…?", never as a fact. One idea at a time, and it serves the step's work, never replaces it.
+   > - When you choose one, write "knowledge_point": the point you want this reply to make with it, in one or two plain sentences, as an instruction to the reply. Write what to say or ask, not the theory. Example: "Ask, as a could-it-be, whether part of it is reading the group chat going quiet as them not caring, before they know what it means." Your "step_aim" must say or ask the same thing. The reply never sees the items, only your point and each one's "when it doesn't fit" and "not right when" lines.
+   > - "point_names_idea": true when your point names the idea or its theory to them; false when it only shapes the question. While they are struggling, a point that names an idea is dropped.
+   > - "knowledge_claims": only when they ask where an idea comes from or how sure it is, the claims to state by their numbers as listed (e.g. "1.2"); otherwise [].
+
+2. Under AVAILABLE CONTEXT, change "available Knowledge entries" to "the knowledge you may think with".
+3. Under ANSWER FORMAT, after `"knowledge": [<entry numbers>],` add these three lines:
+
+   ```
+     "knowledge_point": "<the point to make with the item chosen, or null>",
+     "point_names_idea": true | false,
+     "knowledge_claims": [<claim numbers, e.g. "1.2">],
+   ```
+
+Without them, the Understand Stage Planner writes no knowledge point, so no knowledge reaches Understand replies at all (they no longer get raw entries). The planner still sees its item and up to 2 mechanisms in full either way: that part is code.

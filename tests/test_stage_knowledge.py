@@ -1,7 +1,10 @@
 from datetime import UTC, datetime
+from types import SimpleNamespace
+from typing import cast
 from uuid import UUID, uuid4
 
 from companion.core.models import (
+    Feature,
     Journey,
     JourneyStage,
     JourneyStatus,
@@ -10,13 +13,17 @@ from companion.core.models import (
     JourneyStepStatus,
     KnowledgeEntry,
     KnowledgeType,
+    User,
 )
+from companion.core.ports import Embedder, Repositories
 from companion.core.stage_knowledge import (
     STAGE_EXTRAS_CAP,
+    StageKnowledgeSearch,
     journey_quotes,
     stage_candidates,
     stage_search_text,
 )
+from tests.test_reply_tools import snapshot_for
 
 NOW = datetime(2026, 12, 10, tzinfo=UTC)
 CONCEPTS = frozenset({KnowledgeType.CONCEPT})
@@ -203,3 +210,82 @@ def test_a_journey_with_no_formulation_reads_only_its_own_quotes() -> None:
     )
 
     assert journey_quotes(goal_only, [other_goal, goal_only]) == ["say no more"]
+
+
+class RankedKnowledgeBase:
+    """A knowledge base whose two searches give fixed best-first lists."""
+
+    def __init__(
+        self, by_meaning: list[KnowledgeEntry], by_words: list[KnowledgeEntry]
+    ) -> None:
+        """Keep the lists each search gives."""
+        self.by_meaning = by_meaning
+        self.by_words = by_words
+
+    def closest_in_meaning(
+        self, vector: list[float], min_closeness: float, limit: int, types: object
+    ) -> list[KnowledgeEntry]:
+        """The meaning list, cut to the limit asked for."""
+        return self.by_meaning[:limit]
+
+    def matching_words(
+        self, words: str, limit: int, types: object
+    ) -> list[KnowledgeEntry]:
+        """The word list, cut to the limit asked for."""
+        return self.by_words[:limit]
+
+
+class StillEmbedder:
+    """An embedder that gives the same vector for any text."""
+
+    def embed_query(self, text: str) -> list[float]:
+        """A fixed vector."""
+        return [0.0]
+
+
+def test_an_item_high_in_both_searches_beats_one_top_in_only_one() -> None:
+    mechanisms = {
+        slug: entry(slug, KnowledgeType.MECHANISM)
+        for slug in (
+            "mind-reading",
+            "loneliness-loop",
+            "social-comparison",
+            "should-statements",
+            "labelling",
+            "safety-behaviours",
+        )
+    }
+    meaning_order = (
+        "mind-reading",
+        "loneliness-loop",
+        "social-comparison",
+        "should-statements",
+    )
+    words_order = (
+        "labelling",
+        "safety-behaviours",
+        "should-statements",
+        "mind-reading",
+    )
+    knowledge_base = RankedKnowledgeBase(
+        by_meaning=[mechanisms[slug] for slug in meaning_order],
+        by_words=[mechanisms[slug] for slug in words_order],
+    )
+    search = StageKnowledgeSearch(
+        cast(Repositories, SimpleNamespace(knowledge_base=knowledge_base)),
+        cast(Embedder, StillEmbedder()),
+    )
+    user = User(id=uuid4(), auth_id="run", email=None, created_at=NOW)
+
+    found = search.candidates(
+        snapshot_for(user, Feature.KNOWLEDGE),
+        [entry("rejection-sensitivity", KnowledgeType.CONSTRUCT)],
+        "friends do not ask, so they are not real friends",
+        frozenset({KnowledgeType.MECHANISM}),
+    )
+
+    assert [candidate.slug for candidate in found] == [
+        "rejection-sensitivity",
+        "mind-reading",
+        "should-statements",
+    ]

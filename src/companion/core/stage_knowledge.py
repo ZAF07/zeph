@@ -11,6 +11,7 @@ import logging
 from collections.abc import Collection, Sequence
 
 from companion.core.knowledge_retrieval import fuse_rankings
+from companion.core.life_threads import recent_texts_to_search
 from companion.core.models import (
     Feature,
     Journey,
@@ -21,10 +22,12 @@ from companion.core.models import (
 )
 from companion.core.platform_settings import KNOWLEDGE_CLOSENESS_PERCENT
 from companion.core.ports import Embedder, Repositories
+from companion.core.recent_messages import RecentMessages
 
 logger = logging.getLogger(__name__)
 
 STAGE_EXTRAS_CAP = 2
+STAGE_SEARCH_POOL = 10
 
 
 def journey_quotes(journey: Journey, journeys: Sequence[Journey]) -> list[str]:
@@ -162,6 +165,34 @@ class StageKnowledgeSearch:
             extra_types,
         )
 
+    def candidates_for_journey(
+        self,
+        snapshot: UserSnapshot,
+        anchored: Sequence[KnowledgeEntry],
+        journey: Journey,
+        journeys: Sequence[Journey],
+        recent: RecentMessages,
+        extra_types: Collection[KnowledgeType],
+    ) -> list[KnowledgeEntry]:
+        """Find a stage's candidates from the Journey quotes and latest message.
+
+        Args:
+            snapshot: The User being replied to.
+            anchored: The published items always offered.
+            journey: The Journey being planned.
+            journeys: The User's Journeys, for the quotes on its path.
+            recent: The Recent Messages, ending with the Message.
+            extra_types: The only types a matched item may be.
+
+        Returns:
+            The candidates in order (`candidates`).
+        """
+        search_text = stage_search_text(
+            journey_quotes(journey, journeys),
+            recent_texts_to_search(recent.messages, count=1),
+        )
+        return self.candidates(snapshot, anchored, search_text, extra_types)
+
     def _matches(
         self,
         snapshot: UserSnapshot,
@@ -171,8 +202,9 @@ class StageKnowledgeSearch:
     ) -> list[KnowledgeEntry]:
         """Search the knowledge base with the stage's text.
 
-        Enough are asked for that the extras still fill up after the
-        anchored items found again are left out.
+        Each search is asked for `STAGE_SEARCH_POOL` more than the anchored
+        items, so an item high in both lists, though not at the top of
+        either, still ranks first once they are merged.
 
         Args:
             snapshot: The User being replied to.
@@ -185,7 +217,7 @@ class StageKnowledgeSearch:
         """
         if not search_text.strip():
             return []
-        limit = STAGE_EXTRAS_CAP + len(anchored)
+        limit = STAGE_SEARCH_POOL + len(anchored)
         knowledge_base = self._repositories.knowledge_base
         try:
             by_meaning = knowledge_base.closest_in_meaning(

@@ -334,6 +334,7 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
         understand_planner=UnderstandStagePlanner(
             repositories=dependencies.repositories,
             chat_model=chat_model,
+            embedder=dependencies.embedder,
             clock=dependencies.clock,
         ),
         reflect_planner=ReflectStagePlanner(

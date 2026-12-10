@@ -4,10 +4,13 @@ When the Conversation Director picks an Understand Journey, this planner
 plans the reply instead of the Casual Planner. It is shown the shared base
 (User Portrait, Life Threads and life areas, the Journey list), the
 Journey's step with its goal, Exit criteria and evidence, the Formulation
-with what is still missing, construct and mechanism Knowledge only, the
-stage's Admin-set Moves and its own earlier forms for that Journey. It never
-sees Curiosities or Learning Aims. Its form becomes a Reply Brief, and it
-may flag the step to be judged by the Step Check once the reply is sent.
+with what is still missing, the knowledge it thinks with in full (the
+Formulation's own item, then up to 2 mechanisms matched to the Journey's
+quotes and the latest message, `stage_knowledge`), the stage's Admin-set
+Moves and its own earlier forms for that Journey. It never sees Curiosities
+or Learning Aims. Its form becomes a Reply Brief, carrying its knowledge
+point only when the reply may say the possible reason, and it may flag the
+step to be judged by the Step Check once the reply is sent.
 """
 
 import logging
@@ -16,7 +19,6 @@ from dataclasses import replace
 from datetime import datetime
 from uuid import UUID, uuid4
 
-from companion.core.casual_planner import format_knowledge_entry_for_choosing
 from companion.core.direction_rules import (
     DriftAction,
     describe_drift_for_planner,
@@ -44,8 +46,12 @@ from companion.core.journeys import (
     journey_cap_reached,
     journey_names,
 )
+from companion.core.knowledge_retrieval import format_knowledge_for_planner
 from companion.core.life_map import list_life_areas
-from companion.core.life_threads import RemindedThread, describe_reminded_threads
+from companion.core.life_threads import (
+    RemindedThread,
+    describe_reminded_threads,
+)
 from companion.core.memory_retrieval import SavedMemory, format_local_time
 from companion.core.models import (
     Direction,
@@ -72,7 +78,7 @@ from companion.core.platform_settings import (
     UNDERSTAND_STAGE_PLANNER_PROMPT,
     UNDERSTAND_STAGE_PLANNER_THINKING,
 )
-from companion.core.ports import Clock, Repositories
+from companion.core.ports import Clock, Embedder, Repositories
 from companion.core.recent_messages import (
     RecentMessages,
     conversation_start,
@@ -85,6 +91,10 @@ from companion.core.recognition_rules import (
     summary_due_journey,
 )
 from companion.core.reply_brief import ReplyBrief
+from companion.core.stage_knowledge import (
+    STAGE_EXTRAS_CAP,
+    StageKnowledgeSearch,
+)
 from companion.core.stage_planner import (
     EARLIER_PLANS_SHOWN,
     FALLBACK_AIM,
@@ -109,8 +119,11 @@ from companion.core.usage import UsageRecordingChatModel
 
 logger = logging.getLogger(__name__)
 
-UNDERSTAND_KNOWLEDGE_TYPES = frozenset(
-    {KnowledgeType.CONSTRUCT, KnowledgeType.MECHANISM}
+UNDERSTAND_EXTRA_TYPES = frozenset({KnowledgeType.MECHANISM})
+KNOWLEDGE_HEADING = (
+    "Knowledge you may think with, each in full (the possible reason's own "
+    f"item first, then up to {STAGE_EXTRAS_CAP} mechanisms matching what they "
+    "said on this Journey):"
 )
 POINT_STEPS = frozenset({JourneyStepName.VALIDATE, JourneyStepName.RECOGNISE})
 SUMMARY_STEP_AIM = (
@@ -247,7 +260,7 @@ def describe_for_understand_planner(
         name: Its plain name.
         formulation_section: The Formulation, as written for a Stage
             Planner.
-        knowledge_entries: The Knowledge it may pick, by number.
+        knowledge_entries: The knowledge it thinks with, by number.
         moves: The Moves it may make.
         earlier: Its earlier forms for this Journey, oldest first.
         recent: The Recent Messages.
@@ -268,8 +281,8 @@ def describe_for_understand_planner(
     step = next_step(journey)
     assert step is not None
     criteria = snapshot.settings.get(EXIT_CRITERIA_SETTINGS[step.step])
-    knowledge_lines = "\n".join(
-        format_knowledge_entry_for_choosing(number, entry)
+    knowledge_lines = "\n\n".join(
+        format_knowledge_for_planner(number, entry, snapshot.tier)
         for number, entry in knowledge_entries.items()
     )
     move_lines = "\n".join(f"- {move.name}: {move.when_it_fits}" for move in moves)
@@ -298,8 +311,7 @@ def describe_for_understand_planner(
         f"{describe_steps_so_far(journey)}\n\n"
         f"{points_block}"
         f"{formulation_section}\n\n"
-        f"Knowledge entries you may use (constructs and mechanisms):\n"
-        f"{knowledge_lines or 'None.'}\n\n"
+        f"{KNOWLEDGE_HEADING}\n{knowledge_lines or 'None.'}\n\n"
         f"Moves you may make:\n{move_lines or 'None.'}\n\n"
         f"Your earlier plans for this Journey, oldest first:\n"
         f"{earlier_lines or 'None yet.'}\n\n"
@@ -327,6 +339,23 @@ def says_the_reason(step: JourneyStepName, form: StagePlanForm) -> bool:
     if step == JourneyStepName.SHARE:
         return form.check_step_exit
     return True
+
+
+def may_say_the_reason(
+    step: JourneyStepName, form: StagePlanForm, revised_because: str
+) -> bool:
+    """Say whether this reply may say the possible reason and the knowledge point.
+
+    Args:
+        step: The step planned for.
+        form: The Stage Planner's form.
+        revised_because: What didn't fit when the possible reason was just
+            revised; "" otherwise.
+
+    Returns:
+        False right after a revise, otherwise `says_the_reason`.
+    """
+    return not revised_because and says_the_reason(step, form)
 
 
 def understand_reply_brief(
@@ -364,7 +393,7 @@ def understand_reply_brief(
         f"{STEP_NAMES[step]}. The step's goal: {STEP_GOALS[step]}",
         f"This reply's aim: {form.step_aim}",
     ]
-    says_it = not revised_because and says_the_reason(step, form)
+    says_it = may_say_the_reason(step, form, revised_because)
     if revised_because:
         lines.append(
             f"{JUST_REVISED_NOTE} Just revised: {what_did_not_fit(revised_because)}"
@@ -546,6 +575,7 @@ class UnderstandStagePlanner:
         self,
         repositories: Repositories,
         chat_model: UsageRecordingChatModel,
+        embedder: Embedder,
         clock: Clock,
     ) -> None:
         """Set up the planner.
@@ -554,11 +584,13 @@ class UnderstandStagePlanner:
             repositories: Where Journeys, Formulations, Moves, Knowledge and
                 Stage Planner forms are stored.
             chat_model: Plans the reply and records the tokens used.
+            embedder: Finds the mechanisms matching the Journey, by meaning.
             clock: Tells the current time.
         """
         self._repositories = repositories
         self._chat_model = chat_model
         self._clock = clock
+        self._knowledge_search = StageKnowledgeSearch(repositories, embedder)
         self._steering = JourneySteering(repositories, clock)
 
     def plan(
@@ -569,7 +601,6 @@ class UnderstandStagePlanner:
         saved: SavedMemory,
         journey_id: UUID,
         reminded: Sequence[RemindedThread],
-        knowledge_candidates: Sequence[KnowledgeEntry],
         drift: DriftAction = DriftAction.NONE,
     ) -> PlannedStage | None:
         """Plan and save the reply on an Understand Journey.
@@ -588,16 +619,15 @@ class UnderstandStagePlanner:
             saved: The User's saved memory, read for this reply.
             journey_id: The Understand Journey the Director picked.
             reminded: The Life Threads in mind.
-            knowledge_candidates: The published Knowledge that matches the
-                Message, best first.
             drift: What the reply does about a Drift: pull them back, or,
                 past the limit, ask whether to go on now or another time,
                 with no model call.
 
         Returns:
-            The saved form and the Reply Brief; None when the Journey is
-            gone, ended or has no Formulation, so the Casual Planner plans
-            the reply.
+            The saved form and the Reply Brief, with the knowledge point only
+            when the reply may say the possible reason; None when the
+            Journey is gone, ended or has no Formulation, so the Casual
+            Planner plans the reply.
         """
         user_id = snapshot.user.id
         journeys = self._repositories.journeys.list_for_user(user_id)
@@ -639,7 +669,12 @@ class UnderstandStagePlanner:
             snapshot.settings.get(UNDERSTAND_STAGE_MOVES),
         )
         knowledge_entries = dict(
-            enumerate(self._knowledge(formulation, knowledge_candidates), start=1)
+            enumerate(
+                self._knowledge_to_think_with(
+                    snapshot, journey, journeys, formulation, recent
+                ),
+                start=1,
+            )
         )
         earlier = self._repositories.stage_plans.list_for_journey(
             journey.id, EARLIER_PLANS_SHOWN
@@ -694,7 +729,11 @@ class UnderstandStagePlanner:
             made_at=now,
         )
         self._repositories.stage_plans.add(stage_plan)
-        knowledge = knowledge_lookup(stage_plan.form, knowledge_entries)
+        knowledge = (
+            knowledge_lookup(stage_plan.form, knowledge_entries)
+            if may_say_the_reason(step.step, stage_plan.form, revised_because)
+            else None
+        )
         return PlannedStage(
             stage_plan=stage_plan,
             brief=understand_reply_brief(
@@ -842,26 +881,34 @@ class UnderstandStagePlanner:
                 snapshot, conversation_id, planned.offered_journey, starts_now=False
             )
 
-    def _knowledge(
-        self, formulation: Formulation, candidates: Sequence[KnowledgeEntry]
+    def _knowledge_to_think_with(
+        self,
+        snapshot: UserSnapshot,
+        journey: Journey,
+        journeys: Sequence[Journey],
+        formulation: Formulation,
+        recent: RecentMessages,
     ) -> list[KnowledgeEntry]:
-        """List the Knowledge it may pick: constructs and mechanisms only.
+        """Find the knowledge the planner thinks with.
 
         Args:
-            formulation: The Journey's Formulation.
-            candidates: The published Knowledge that matches the Message.
+            snapshot: The User being answered.
+            journey: The Understand Journey.
+            journeys: The User's Journeys, for the quotes on its path.
+            formulation: Its Formulation.
+            recent: The Recent Messages, ending with the Message.
 
         Returns:
-            The Formulation's own entry while published, then the matching
-            constructs and mechanisms, each once.
+            The Formulation's own item while published, then up to
+            `STAGE_EXTRAS_CAP` mechanisms matched to the Journey's quotes and
+            their latest message; never another construct, each once.
         """
         own = self._repositories.knowledge_base.published(
             [formulation.knowledge_version_id]
         )
-        found = [
-            entry for entry in candidates if entry.type in UNDERSTAND_KNOWLEDGE_TYPES
-        ]
-        return list({entry.version_id: entry for entry in [*own, *found]}.values())
+        return self._knowledge_search.candidates_for_journey(
+            snapshot, own, journey, journeys, recent, UNDERSTAND_EXTRA_TYPES
+        )
 
     def _ask(
         self,
