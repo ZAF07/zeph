@@ -429,19 +429,20 @@ def rejected(
 
 
 def revised_in_place(
-    journey: Journey, rewritten: Formulation, now: datetime
+    journey: Journey, rewritten: Formulation, doesnt_fit: str, now: datetime
 ) -> tuple[Journey, Formulation]:
     """Apply Validate revised when the same knowledge still fits.
 
     Args:
         journey: The Understand Journey.
         rewritten: The Formulation as the Formulation call rewrote it.
+        doesnt_fit: What didn't fit, in their own words.
         now: The current time.
 
     Returns:
         The Journey back at Explore, and the Formulation Hypothesised and
-        no longer shared or recognised, marked revised so the gap between
-        shares is waived once it is ready again.
+        no longer shared or recognised, marked revised (with what didn't
+        fit) so the gap between shares is waived once it is ready again.
     """
     revised = replace(
         rewritten,
@@ -452,13 +453,18 @@ def revised_in_place(
         brush_offs=0,
         brushed_off_at=None,
         revised_at=now,
+        revised_because=doesnt_fit,
         updated_at=now,
     )
     return reopen_from(journey, JourneyStepName.EXPLORE, now), revised
 
 
 def revised_into_new(
-    journey: Journey, old: Formulation, new: Formulation, now: datetime
+    journey: Journey,
+    old: Formulation,
+    new: Formulation,
+    doesnt_fit: str,
+    now: datetime,
 ) -> RevisionIntoNew:
     """Apply Validate revised when other knowledge fits: a new Formulation.
 
@@ -466,12 +472,14 @@ def revised_into_new(
         journey: The old Formulation's Understand Journey.
         old: The old Formulation.
         new: The new Formulation the Formulation call wrote.
+        doesnt_fit: What didn't fit the old one, in their own words.
         now: The current time.
 
     Returns:
         The old Journey ended and the old Formulation Set aside as revised
         (not rejected, so it can reopen), and the new Formulation marked
-        revised with its own Understand Journey at Explore.
+        revised, with what didn't fit, and its own Understand Journey at
+        Explore.
     """
     set_aside = replace(
         old,
@@ -480,7 +488,11 @@ def revised_into_new(
         updated_at=now,
     )
     revised_new = replace(
-        new, status=FormulationStatus.HYPOTHESISED, revised_at=now, updated_at=now
+        new,
+        status=FormulationStatus.HYPOTHESISED,
+        revised_at=now,
+        revised_because=doesnt_fit,
+        updated_at=now,
     )
     new_journey = understand_journey_for(revised_new, now)
     assert new_journey is not None

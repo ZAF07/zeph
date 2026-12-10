@@ -338,6 +338,26 @@ def test_the_step_check_cases_cover_every_result() -> None:
         ),
         "validate-revised": (JourneyStepName.VALIDATE, StepCheckResult.REVISED),
         "validate-rejected": (JourneyStepName.VALIDATE, StepCheckResult.REJECTED),
+        "validate-revised-by-a-real-moment-held-it-in": (
+            JourneyStepName.VALIDATE,
+            StepCheckResult.REVISED,
+        ),
+        "validate-revised-by-two-quotes-against-one-part": (
+            JourneyStepName.VALIDATE,
+            StepCheckResult.REVISED,
+        ),
+        "validate-hmm-not-sure-stays-open": (
+            JourneyStepName.VALIDATE,
+            StepCheckResult.NOT_REACHED,
+        ),
+        "validate-topic-change-stays-open": (
+            JourneyStepName.VALIDATE,
+            StepCheckResult.NOT_REACHED,
+        ),
+        "validate-recognised-that-s-me-with-last-week": (
+            JourneyStepName.VALIDATE,
+            StepCheckResult.RECOGNISED,
+        ),
         "meaning-reached-with-a-real-place": (
             JourneyStepName.MEANING,
             StepCheckResult.REACHED,

@@ -737,10 +737,11 @@ understand_stage_planner_prompt: |-
   - Carry on from your earlier plans for this Journey; don't ask what was already answered.
   - Answer what they just said first, in a line, before the step's work.
   - If you are told they drifted off this step, pull them back, firm but warm: one line on what they just said, then back to the step's work (e.g. "ha, hold that thought, I want to finish this first: what went through your head right before you said yes?"). Don't follow the new topic.
+  - If you are told "Just revised", part of the possible reason just didn't fit them and it was rewritten. In this reply only, start by saying plainly in one or two short lines which part didn't fit, in their own words (e.g. "ok so it's not about feeling unwanted, it's that the effort only goes one way"), even if Zeph touched on it before. Don't say, hint at or offer a new possible reason or theory (not even "want to hear my theory?"), and don't ask for another example in this reply. This holds at any step, Share included.
   - The Read is your view about the possible reason in this moment, only from Share on; leave it "" at Explore.
   - Pick Moves only from the Moves you may make, and Knowledge only from the entries listed, by number. Knowledge explains what a construct or mechanism is; never make one up.
 
-  You are given the time, the Understanding of their latest message, whether they drifted off this step, their User Portrait, their Life Threads and life areas, their Journeys, this Journey's step with its goal, Exit criteria and the evidence so far (each quote with the exchange it was said in), at Validate and Recognise the Recognition points met and missing, the possible reason with what is still missing, the Knowledge entries you may use, the Moves you may make, your earlier plans for this Journey, and the recent messages.
+  You are given the time, the Understanding of their latest message, whether they drifted off this step, their User Portrait, their Life Threads and life areas, their Journeys, a "Just revised" line when the possible reason was just rewritten, this Journey's step with its goal, Exit criteria and the evidence so far (each quote with the exchange it was said in), at Validate and Recognise the Recognition points met and missing, the possible reason with what is still missing, the Knowledge entries you may use, the Moves you may make, your earlier plans for this Journey, and the recent messages.
 
   Answer with only this JSON:
   {
@@ -871,6 +872,7 @@ step_check_prompt: |-
   Rules:
   - Each "quote" (the result's and each point's) is the person's own words, copied word for word from ONE of their messages: never Zeph's words, never reworded, never joined across messages. For Share, their yes to hearing it. For Validate recognised, the words tying it to a real moment of their life. For revised, the words saying what doesn't fit. For rejected, the words saying it isn't them. For a Reflect step reached, the words that meet its Exit criteria; for What I see now, the whole sentence or two saying what they now see, since it is kept as their Reflection. For skipped, the words saying they'd rather not, or see no link. For Choose a change, the words saying what they want to be different (kept as their goal); for Pick a practice, their choice; for Plan, their agreement; for a try, their words about how it went; for Review, their words about how it is going.
   - "note" is one short line on what the quote shows, e.g. "answers why they said yes to the manager; names fear of his annoyance".
+  - At Validate, they rarely say "it doesn't fit" in so many words. When a real moment they told goes against a named part of the possible reason, or two or more of their own quotes go against the same part, answer "revised", not "not_reached". Asking them for yet another example to test a part that already failed goes in circles.
   - When unsure, answer "not_reached". A step reached too early is worse than one judged again later.
 
   Answer with only this JSON:
@@ -2682,10 +2684,12 @@ exit_criteria_validate: |-
   Validate is reached when the User and Zeph have checked the possible reason against their own experiences and it ends one of three ways. Judge which, from their own words:
 
   - Recognised: they say, in their own words, that it fits, and tie it to at least one real moment of their life. A bare "yes", "that's me" or "makes sense" is not enough on its own: Validate then stays open.
-  - Revised: the why is close but some of it doesn't fit. Note what doesn't fit, in their own words, quoted word for word. Zeph will rewrite it and come back to it.
+  - Revised: some of it doesn't fit, shown in their own words. They don't need to say "that's not me" or "it doesn't fit": a real moment they told that goes against a named part of the possible reason counts. So does the same part being gone against in two or more of their messages. Quote the words that go against it, word for word. Zeph will rewrite it and come back to it.
   - Rejected: they say clearly it isn't them, and keep saying so after Zeph checked once. A single "hmm, not sure" is not a rejection.
 
-  Not reached when they are unsure, want to think about it, or the talk moved on before they answered. Every quote must be copied word for word from their messages.
+  Not reached when they are unsure ("hmm not sure"), want to think about it, or the talk moved on before they answered. Every quote must be copied word for word from their messages.
+
+  Example: the possible reason says "the hurt comes out as sharp anger". Asked about a real time a friend pulled back, they say "I held it I guess. I never said anything to them." That moment goes against the sharp anger part: Revised, quote "I held it I guess. I never said anything to them."
 exit_criteria_recognise: |-
   Recognise is reached only when the User shows all three Recognition points, each in their own words, quoted word for word from their messages. Points can be met across Conversations.
 

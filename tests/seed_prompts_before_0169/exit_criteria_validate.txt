@@ -1,0 +1,7 @@
+Validate is reached when the User and Zeph have checked the possible reason against their own experiences and it ends one of three ways. Judge which, from their own words:
+
+- Recognised: they say, in their own words, that it fits, and tie it to at least one real moment of their life. A bare "yes", "that's me" or "makes sense" is not enough on its own: Validate then stays open.
+- Revised: the why is close but some of it doesn't fit. Note what doesn't fit, in their own words, quoted word for word. Zeph will rewrite it and come back to it.
+- Rejected: they say clearly it isn't them, and keep saying so after Zeph checked once. A single "hmm, not sure" is not a rejection.
+
+Not reached when they are unsure, want to think about it, or the talk moved on before they answered. Every quote must be copied word for word from their messages.
