@@ -86,3 +86,8 @@ None. Can start immediately.
 
 Evals: no Eval case added or run (the issue asks for none).
 
+
+## Completion
+
+- Completed: 2026-12-10
+- Commit: <to be filled in after the merge>
