@@ -86,4 +86,4 @@ The "For issue 06" note above is overtaken: 06 is done. After the merge every St
 ## Completion
 
 - Completed: 2026-12-10
-- Commit: <filled in after the merge>
+- Commit: 7197639e (merge into main; branch commits e478041d implementation, c3047233 search pool and run evidence, b4669fb0 review fix, 316611b7 CONTEXT and ADR-0047, df9477dd close-out, aa4b525c unused argument removed, 073231b9 post-rebase evidence)
