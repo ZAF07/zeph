@@ -1,6 +1,6 @@
 # 20 — Research: a possible reason built mostly on chats with Zeph got shared
 
-Status: ready-for-agent
+Status: completed
 Track: B
 Type: research
 Blocked by: —
@@ -30,14 +30,14 @@ Write the answer under `## Answer` in this file. If a fix is clear, draft it as 
 
 ## Acceptance criteria
 
-- [ ] The evidence list, each marked about Zeph or about their life
-- [ ] Where Observations about Zeph come from, with file and prompt references
-- [ ] A proposed fix with trade-offs and prod counts, drafted as a `needs-triage` issue if clear
-- [ ] Only read-only queries run on prod
+- [x] The evidence list, each marked about Zeph or about their life
+- [x] Where Observations about Zeph come from, with file and prompt references
+- [x] A proposed fix with trade-offs and prod counts, drafted as a `needs-triage` issue if clear
+- [x] Only read-only queries run on prod
 
 ## Answer
 
-**Short answer.** Every one of the 12 Observations behind this possible reason is the User talking to Zeph about Zeph. Nothing in the code or prompts tells "how they react to Zeph" apart from "their life", so code's "ready to share" rule (it only counts supporting vs against) saw 7 supporting and 0 against and said yes. The root starts one step earlier: the Pattern itself is about Zeph ("Sharp when the companion falls short"). Fix drafted as [issue 21](21-reactions-to-zeph-dont-count-toward-ready-to-share.md).
+**Short answer.** Every one of the 12 Observations behind this possible reason is the User talking to Zeph about Zeph. Nothing in the code or prompts tells "how they react to Zeph" apart from "their life", so code's "ready to share" rule (it only counts supporting vs against) saw 7 supporting and 0 against and said yes. The root starts one step earlier: the Pattern itself is about Zeph ("Sharp when the companion falls short"). Fix drafted as [issue 21](../21-reactions-to-zeph-dont-count-toward-ready-to-share.md).
 
 ### 1. The evidence, each marked
 
@@ -74,7 +74,7 @@ The life parts in the Formulation's reasoning (climbing mentor, mum) don't come 
 
 ### 3. Proposed fix, trade-offs and prod counts
 
-**Recommended (issue 21):** the Observation step marks each Observation `about_zeph` (true only for their reaction to Zeph or its replies in the chat; Zeph as a topic in their life, like building it, is false). Act ask does the same. Code's "ready to share" rule counts only Observations **not** about Zeph toward the 2 supporting. The Pattern prompt sees the mark and never starts a Pattern from Observations that are all about Zeph.
+**Recommended (issue 21):** the Observation step marks each Observation `about_zeph` (true only for their reaction to Zeph or its replies in the chat; Zeph as a topic in their life, like building it, is false). Act ask's Observation is what they asked help with, so it likely needs no mark (triage to confirm). Code's "ready to share" rule counts only Observations **not** about Zeph toward the 2 supporting. The Pattern prompt sees the mark and never starts a Pattern from Observations that are all about Zeph.
 
 | Option | Good | Bad |
 |---|---|---|
@@ -83,8 +83,26 @@ The life parts in the Formulation's reasoning (climbing mentor, mum) don't come 
 | C. At least 1 supporting from life (rest can be Zeph) | Softer, same work as A | A theory on 1 life quote + 6 Zeph quotes is still mostly about Zeph |
 | D. Code reads `missing_evidence` or the Formulation model decides | No schema | Model-judged, free text; not a rule code can keep |
 
-**Prod counts (read-only, 10 Dec 2026):** 16 Formulations, 15 open (13 Hypothesised, 2 Exploring) across 3 Users. Read by hand, the rule holds back **1 of 15**: `3e97dec2`, the owner's, already shared. A and C give the same count today. The other 14 rest on life (freezing, plans, being alone, dogs, grown children, runs, mindfulness); questions to Zeph about their life ("Realistically, do you think people will subscribe…") are about their life, not reactions to Zeph. 2 of 84 Patterns are about Zeph, both the owner's ("Sharp when the companion falls short", "Worried Zeph is shutting them out").
+**Prod counts (read-only, 10 Dec 2026):** 16 Formulations, 15 open (13 Hypothesised, 2 Exploring) across 3 Users. There is no column to query, so I read each open Formulation's supporting Observations by hand (115 rows) and marked them: the rule holds back **1 of 15**: `3e97dec2`, the owner's, already shared. A and C give the same count today. The other 14 each have at least 2 supporting Observations about their life; a question to Zeph about their own life counts as life, not as a reaction to Zeph. 2 of 84 Patterns are about Zeph, both the owner's ("Sharp when the companion falls short", "Worried Zeph is shutting them out").
 
 Existing Observations would start as not about Zeph (no backfill), so the one Formulation already shared is unchanged; issue 21 leaves backfill to triage.
 
+**Stale text found on the way:** `exit_criteria_explore` and this issue's "What we know" list "sharing limits" in the ready-to-share rule, but code has none (`ready_to_share` docstring: "no limit on how many are shared, or how close together"). Issue 21 fixes the text while it edits it.
+
 ## Comments
+
+**10 Dec 2026, agent (worktree `cd-issue-20`).** Done; no code changed, so no tests or `/run` apply (nothing in the running app changes). The prod reads are the evidence.
+
+Prod reads, all through `ssh zeph-deploy … psql`, each wrapped as `set default_transaction_read_only = on; begin read only; <selects>; rollback;`, so Postgres refuses any write:
+
+1. `\d formulation_evidence`, `\d observations`, `\d formulations`, `\d pattern_evidence`.
+2. The Formulation row `3e97dec2`, its Pattern `85e6f070`, its `formulation_evidence` joined to `observations` (stance, quote, description, reasoning, time), and the Pattern's `pattern_evidence`.
+3. Its Journey row (`journeys where formulation_id = …`).
+4. Counts: `formulations` by status and Users; open Formulations' supporting Observations (115 rows, read by hand for the about-Zeph count); `observations` total (764) and a rough word match (55, discarded as unreliable); `patterns` total (84, 3 Users) and the two Patterns about Zeph; `users.role` for the 3 Users (to confirm which is the owner).
+
+Spec review (sub-agent) found: the issue 21 build steps named the wrong place to filter (`count_evidence` also drives the Supported status), missed `AssessedObservation`/`list_assessed` and the second caller in `due_journeys.py`, Act ask likely needs no mark, and the stale "sharing limits" text. All fixed in issue 21 and the answer. It also flagged that naming other Users' topics went past "counts only"; removed.
+
+## Completion
+
+- Completed: 2026-12-10
+- Commit: <to be filled in>
