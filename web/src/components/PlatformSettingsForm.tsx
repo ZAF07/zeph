@@ -77,9 +77,14 @@ const replyFailedMessagesField: TextField = {
 /** The example lines Zeph words a Journey moment from, edited one per line. */
 const invitationLineFields: TextField[] = [
   {
+    key: "invitation_lines_start_reflect",
+    label: "Invitation lines: start Reflect",
+  },
+  {
     key: "invitation_lines_follow_up_time",
     label: "Invitation lines: pick a Follow-up time",
   },
+  { key: "invitation_lines_start_act", label: "Invitation lines: start Act" },
   {
     key: "invitation_lines_act_no_formulation",
     label: "Invitation lines: Act ask, no possible reason yet",
@@ -230,21 +235,6 @@ const fieldSections: {
         unit: "Formulations",
       },
       {
-        key: "formulations_exploring_at_once",
-        label: "Most Formulations being explored at once",
-        unit: "Formulations",
-      },
-      {
-        key: "formulation_share_gap_days",
-        label: "Days between shared Formulations",
-        unit: "days",
-      },
-      {
-        key: "formulation_next_share_days",
-        label: "Days before sharing the next Formulation without a reaction",
-        unit: "days",
-      },
-      {
         key: "move_outcomes_per_understanding",
         label: "Most Move Outcomes per Understanding",
         unit: "outcomes",
@@ -352,7 +342,7 @@ const fieldSections: {
       },
       {
         key: "journey_pause_after_no_days",
-        label: "Days a Journey pauses after a first no",
+        label: "Days a Journey rests after a first no",
         unit: "days",
       },
       {
@@ -381,8 +371,8 @@ const fieldSections: {
         unit: "times",
       },
       {
-        key: "journey_nudge_wait_days",
-        label: "Days before a nudge on a paused Journey",
+        key: "journey_rest_after_brush_offs_days",
+        label: "Days a Journey rests after two brush-offs",
         unit: "days",
       },
     ],

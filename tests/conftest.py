@@ -128,11 +128,18 @@ def throwaway_postgres() -> PostgresContainer:
     tmpfs is capped at 2 GB (a full run peaks near 650 MB), so a runaway
     fails with "no space" rather than using up the Docker VM's memory.
 
+    Every worker migrates its own database from empty at the start of a
+    run, each in one transaction, and all of them share the server's lock
+    table. With the default of 64 locks per transaction a full run ran out
+    ("out of shared memory") once there were 165 migrations, so it gets 256.
+
     Returns:
         The container, not started yet.
     """
     postgres = PostgresContainer("pgvector/pgvector:pg16", driver="psycopg")
-    return postgres.with_tmpfs_mount("/var/lib/postgresql/data", "size=2g")
+    return postgres.with_tmpfs_mount(
+        "/var/lib/postgresql/data", "size=2g"
+    ).with_command("postgres -c max_locks_per_transaction=256")
 
 
 def shared_postgres_url(config: pytest.Config) -> str:

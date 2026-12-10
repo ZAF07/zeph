@@ -62,6 +62,9 @@ export function CheckInKindCard({
           {kind.raises_curiosity ? (
             <CardTag locked>Asks a Curiosity</CardTag>
           ) : null}
+          {kind.starts_due_journey ? (
+            <CardTag locked>Starts the Due Journey</CardTag>
+          ) : null}
         </>
       }
       meta={

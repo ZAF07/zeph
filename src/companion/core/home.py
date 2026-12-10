@@ -8,6 +8,7 @@ from companion.core.features import FeatureService
 from companion.core.formulation_rules import is_recognised
 from companion.core.journey_rules import (
     counts_toward_active,
+    is_formulation_understand_journey,
     is_paused_by_tier,
     next_step,
 )
@@ -190,6 +191,7 @@ class HomeService:
             if (
                 step is None
                 or not counts_toward_active(journey)
+                or is_formulation_understand_journey(journey)
                 or is_paused_by_tier(journey, tier)
             ):
                 continue

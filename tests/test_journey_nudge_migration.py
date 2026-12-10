@@ -68,14 +68,6 @@ def paused_at(engine: Engine, journey_id: str) -> datetime | None:
     return value
 
 
-def test_the_nudge_wait_loads_with_its_starting_value(
-    seeded_settings: dict[str, Any],
-) -> None:
-    assert seeded_settings["journey_nudge_wait_days"] == 3
-    assert '"journey_nudge"' in seeded_settings["casual_planner_prompt"]
-    assert "Journey nudge" in seeded_settings["conversation_director_prompt"]
-
-
 @pytest.mark.parametrize("key", RELOADED_PROMPTS)
 def test_each_prompt_is_reloaded_where_unedited(
     engine: Engine, database_url: str, seeded_settings: dict[str, Any], key: str
@@ -89,7 +81,6 @@ def test_each_prompt_is_reloaded_where_unedited(
 
     reloaded = stored_setting(engine, key)
     assert reloaded == seeded_settings[key]
-    assert "nudge" in reloaded
 
 
 @pytest.mark.parametrize("key", RELOADED_PROMPTS)
@@ -120,10 +111,7 @@ def test_paused_journeys_take_their_last_change_as_the_pause_time(
     assert paused_at(engine, active) is None
 
 
-def test_the_nudges_table_and_paused_at_go_on_downgrade(
-    engine: Engine, database_url: str
-) -> None:
-    assert "journey_nudges" in tables(engine)
+def test_paused_at_goes_on_downgrade(engine: Engine, database_url: str) -> None:
     assert "paused_at" in journey_columns(engine)
 
     downgrade_to(database_url, "0158")
@@ -133,4 +121,4 @@ def test_the_nudges_table_and_paused_at_go_on_downgrade(
     finally:
         migrate(database_url)
 
-    assert "journey_nudges" in tables(engine)
+    assert "paused_at" in journey_columns(engine)

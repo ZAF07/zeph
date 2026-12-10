@@ -17,9 +17,6 @@ from companion.core.curiosities import (
     offered_under,
     why_none_asked,
 )
-from companion.core.journey_nudge_rules import read_nudge_action
-from companion.core.journey_nudges import NO_NUDGE_OPTIONS, NudgeOptions, nudge_brief
-from companion.core.journeys import describe_invitation_time_lines
 from companion.core.learning_aims import (
     describe_carried_aim,
     describe_learning_aim_shape,
@@ -50,7 +47,6 @@ from companion.core.models import (
     CheckInKind,
     ChosenCheckIn,
     ChosenKnowledge,
-    CuriosityAim,
     CuriosityToRaise,
     CuriosityTreatment,
     Direction,
@@ -65,7 +61,6 @@ from companion.core.models import (
     Move,
     MoveOutcome,
     Need,
-    NudgeAction,
     ThreadLeftAlone,
     ThreadReaction,
     ThreadToBringUp,
@@ -101,7 +96,6 @@ from companion.core.woven_check_ins import WovenCheckIn
 
 logger = logging.getLogger(__name__)
 
-ASKING_NUDGE_ACTIONS = frozenset({NudgeAction.OFFER, NudgeAction.LIST})
 ASKS_WHY_INSTEAD = "The reply asks why they feel as they do instead."
 NO_CASUAL_PLAN = "The Casual Plan couldn't be made."
 
@@ -392,8 +386,6 @@ def describe_message_for_casual_planner(
     previous_conversation_aim: LearningAim | None = None,
     check_in_aim: LearningAim | None = None,
     life_areas: Sequence[LifeAreaDetails] = (),
-    journey_section: str = "",
-    nudge_section: str = "",
 ) -> str:
     """Write what the Casual Planner model is given about the Message.
 
@@ -425,10 +417,6 @@ def describe_message_for_casual_planner(
             carried; None unless this is the Conversation's first Casual Plan.
         life_areas: Every life area's wording, for a Learning Aim's area
             and each due Curiosity's target; empty to leave them out.
-        journey_section: The example lines for picking a time, when a stage
-            invitation is due; "" for none.
-        nudge_section: Their Journeys at a high level and what it may do
-            about a Journey nudge; "" for none.
 
     Returns:
         The time, the Understanding, how direct the User wants it to be
@@ -436,13 +424,11 @@ def describe_message_for_casual_planner(
         Need allows, past Move Outcomes with their days, User Portrait, Goals,
         Memory Categories, recent Conversations, reminded Life Threads, the
         User's open Curiosities whose time has come and how each Need treats
-        them, the topics they asked to drop, the lines for picking a time
-        for a stage invitation, their Journeys at a high level and the
-        Journey nudge, the knowledge entries found, the due
-        Check-in's Kinds when one is due, where the previous Conversation
-        was, the Learning Aim carried over a break or by a Check-in, earlier
-        Casual Plans, earlier messages across Conversations and
-        latest message.
+        them, the topics they asked to drop, the knowledge entries found,
+        the due Check-in's Kinds when one is due, where the previous
+        Conversation was, the Learning Aim carried over a break or by a
+        Check-in, earlier Casual Plans, earlier messages across
+        Conversations and latest message.
     """
     fallback = fallback_need(needs)
     need_lines = "\n".join(f"- {need.name}: {need.when_it_fits}" for need in needs)
@@ -507,8 +493,6 @@ def describe_message_for_casual_planner(
         f"{describe_following_up(due)}"
         f"{describe_dropped_topics(due)}"
         f"{describe_life_areas_for_aims(life_areas)}"
-        f"{journey_section}"
-        f"{nudge_section}"
         f"\n\nHow each Need treats them:\n{describe_curiosity_treatments(needs)}"
         f"\n\nKnowledge entries that match their latest message, with what each "
         f"is:\n"
@@ -823,7 +807,6 @@ def read_casual_plan_form(
     due: DueCuriosities,
     knowledge_entries: dict[int, KnowledgeEntry],
     check_in_kinds: Sequence[CheckInKind] = (),
-    nudge_actions: frozenset[NudgeAction] = frozenset(),
 ) -> CasualPlanForm | None:
     """Read the Casual Planner model's JSON form.
 
@@ -836,7 +819,6 @@ def read_casual_plan_form(
     allowed, and a missing or odd "ask_why" as not said. The Read is said
     only when there is one and "say_read" is true. A Check-in is chosen only
     from the Kinds offered. A missing or odd Learning Aim reads as none.
-    A Journey nudge answer it wasn't allowed reads as none.
 
     Args:
         answer: The model's answer.
@@ -846,7 +828,6 @@ def read_casual_plan_form(
             number.
         check_in_kinds: The Check-in Kinds it was offered; empty when no
             Check-in was due.
-        nudge_actions: What it may answer about a Journey nudge.
 
     Returns:
         The form, or None if it has no JSON object naming a Need.
@@ -898,7 +879,6 @@ def read_casual_plan_form(
             {item.number: item for item in due.offered},
             by_number,
         ),
-        journey_nudge=read_nudge_action(parsed.get("journey_nudge"), nudge_actions),
     )
     return keep_held_back_threads_alone(form, reminded)
 
@@ -1150,7 +1130,6 @@ def casual_reply_brief(
     curiosities_section: str,
     past_days: Sequence[str] = (),
     dropped_topics_section: str = "",
-    nudge_line: str = "",
 ) -> ReplyBrief:
     """Turn a Casual Plan form into a Reply Brief.
 
@@ -1168,8 +1147,6 @@ def casual_reply_brief(
         past_days: What each call of the past-day tool read, in order.
         dropped_topics_section: The topics they asked Zeph to drop; "" if
             none.
-        nudge_line: What the reply does about a Journey nudge; "" if
-            nothing.
 
     Returns:
         A Casual Reply Brief: the Need and how to reply as its aim, the Read
@@ -1191,7 +1168,6 @@ def casual_reply_brief(
         ask_why_note=ask_why_note,
         threads=threads_section,
         curiosities=curiosities_section,
-        journey=(nudge_line,) if nudge_line else (),
         boundaries=tuple(
             section
             for section in (left_alone_section, dropped_topics_section)
@@ -1254,22 +1230,6 @@ def describe_casual_plan_shape(
     )
 
 
-def stage_invitation_offered(due: DueCuriosities) -> bool:
-    """Say whether a stage invitation is due or followed up in this reply.
-
-    Args:
-        due: The Curiosities offered to the reply.
-
-    Returns:
-        True when one of them, or the one followed up, is a Journey
-        invitation.
-    """
-    asked = [item.curiosity for item in due.offered]
-    if due.following_up is not None:
-        asked.append(due.following_up)
-    return any(curiosity.aim == CuriosityAim.JOURNEY_INVITATION for curiosity in asked)
-
-
 class CasualPlanner:
     """Makes the Casual Plan of each Message, after the Understanding.
 
@@ -1327,7 +1287,6 @@ class CasualPlanner:
         move_outcomes: Sequence[MoveOutcome],
         check_in_kinds: Sequence[CheckInKind] = (),
         knowledge_candidates: Sequence[KnowledgeEntry] = (),
-        nudge: NudgeOptions = NO_NUDGE_OPTIONS,
     ) -> PlannedReply:
         """Make and save the Casual Plan of the Conversation's newest Message.
 
@@ -1362,8 +1321,6 @@ class CasualPlanner:
                 allows a due Check-in; empty when none is.
             knowledge_candidates: The published knowledge entries that match
                 the Message, best first, for it to choose from.
-            nudge: Their Journeys at a high level and what it may do about
-                a Journey nudge; nothing while the User is struggling.
 
         Returns:
             The saved Casual Plan, what it adds to the reply and the Check-in
@@ -1408,17 +1365,12 @@ class CasualPlanner:
                 previous_aim.aim if previous_aim is not None else None,
                 check_in_aim,
                 life_areas=list_life_areas(self._repositories),
-                journey_section=describe_invitation_time_lines(
-                    snapshot, stage_invitation_offered(due)
-                ),
-                nudge_section=nudge.section,
             ),
             reminded,
             due,
             knowledge_entries,
             check_in_kinds,
             past_days.append,
-            nudge_actions=nudge.allowed,
         )
         if model_form is None:
             need = fallback_need(needs)
@@ -1438,10 +1390,7 @@ class CasualPlanner:
             ASKS_WHY_INSTEAD if held_by_asking_why else "",
         )
         asks_another_question = (
-            asked_why
-            or bool(form.curiosities)
-            or form.follow_up_curiosity
-            or form.journey_nudge in ASKING_NUDGE_ACTIONS
+            asked_why or bool(form.curiosities) or form.follow_up_curiosity
         )
         picked = pick_moves(need, needs, moves, form)
         if asks_another_question:
@@ -1490,7 +1439,6 @@ class CasualPlanner:
                 ),
                 past_days,
                 format_dropped_topics_for_reply(due),
-                nudge_brief(form.journey_nudge, nudge),
             ),
             asks_a_question=asks_another_question or picked.asks_a_question,
             may_send_photo=may_send_photo(understanding.form, form),
@@ -1564,7 +1512,6 @@ class CasualPlanner:
         knowledge_entries: dict[int, KnowledgeEntry],
         check_in_kinds: Sequence[CheckInKind],
         on_past_day_read: Callable[[str], None],
-        nudge_actions: frozenset[NudgeAction] = frozenset(),
     ) -> CasualPlanForm | None:
         """Ask the model to fill in the form, with the Outlook before the prompt.
 
@@ -1580,7 +1527,6 @@ class CasualPlanner:
             check_in_kinds: The Check-in Kinds it was offered.
             on_past_day_read: Called with what each call of the past-day
                 tool read.
-            nudge_actions: What it may answer about a Journey nudge.
 
         Returns:
             The form; None if the call failed or the answer can't be read.
@@ -1610,7 +1556,6 @@ class CasualPlanner:
             due,
             knowledge_entries,
             check_in_kinds,
-            nudge_actions=nudge_actions,
         )
         if form is None:
             logger.warning(

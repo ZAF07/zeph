@@ -1627,10 +1627,10 @@ class CuriosityAim(StrEnum):
     still asked only when the User's own message opens the topic.
     Learning aim is what a Learning Aim still missed when its Conversation
     ended (ADR-0037): code writes it, and the keeping step judges it like
-    the ones the model writes. A Journey invitation
-    asks whether the User wants to start a Journey's stage, or, after a
-    pause for a first "no", whether they want to go on: code writes it, the
-    Journey judging step judges it, and it is never asked in a Check-in.
+    the ones the model writes. A Journey invitation asked whether the User
+    wanted to start a Reflect or Act stage; it is retired (the Director and
+    the Stage Planners ask the stage invitation now), none is written, and
+    the ones saved are closed. The aim stays so they still read.
     """
 
     COMMITMENT = "commitment"
@@ -1648,7 +1648,8 @@ class CuriosityPurpose(StrEnum):
 
     Every Curiosity saved since Curiosity purposes has one, with a Goal and
     a target; one saved before has none and still works until it closes.
-    The only Journey ones are the Reflect and Act invitations (ADR-0044).
+    The only Journey ones were the Reflect and Act invitations, now retired:
+    none is written and the ones saved are closed.
     """
 
     LIFE_MAP = "life_map"
@@ -2108,15 +2109,6 @@ class ActAsk:
         )
 
 
-class NudgeAction(StrEnum):
-    """What a Casual reply does about a Journey nudge."""
-
-    NONE = "none"
-    OFFER = "offer"
-    LIST = "list"
-    NOT_NOW = "not_now"
-
-
 @dataclass(frozen=True)
 class CasualPlanForm:
     """The form the Casual Planner model fills in: what the reply does.
@@ -2160,9 +2152,6 @@ class CasualPlanForm:
             answer, or circling back after a change of subject.
         learning_aim: What Zeph is trying to understand about them,
             carried across the Conversation's replies; None for none.
-        journey_nudge: What the reply does about a Journey nudge: offers
-            one, lists the Journeys after a yes, lets it go after a "not
-            now", or nothing.
     """
 
     need: str
@@ -2189,7 +2178,6 @@ class CasualPlanForm:
     curiosity_taken: ThreadReaction | None = None
     follow_up_curiosity: bool = False
     learning_aim: LearningAim | None = None
-    journey_nudge: NudgeAction = NudgeAction.NONE
 
 
 @dataclass(frozen=True)
@@ -2721,6 +2709,9 @@ class CheckInKind:
             change it.
         raises_curiosity: Whether its message asks one of the User's
             Curiosities. Fixed when the Kind is made; Admins can't change it.
+        starts_due_journey: Whether its message starts or carries on the
+            User's Due Journey. Fixed when the Kind is made; Admins can't
+            change it.
     """
 
     id: UUID
@@ -2729,15 +2720,21 @@ class CheckInKind:
     sort_order: int
     sends_shared_photo: bool = False
     raises_curiosity: bool = False
+    starts_due_journey: bool = False
 
     @property
     def has_fixed_behaviour(self) -> bool:
         """Say whether code decides when this Kind may be sent.
 
         Returns:
-            True when it sends a Shared Photo or asks a Curiosity.
+            True when it sends a Shared Photo, asks a Curiosity or starts the
+            Due Journey.
         """
-        return self.sends_shared_photo or self.raises_curiosity
+        return (
+            self.sends_shared_photo
+            or self.raises_curiosity
+            or (self.starts_due_journey)
+        )
 
 
 @dataclass(frozen=True)
@@ -2801,6 +2798,11 @@ class CheckIn:
         learning_aim_casual_plan_id: The Casual Plan whose unfinished
             Learning Aim its message opened with; None if it carried none or
             that Casual Plan was deleted since.
+        journey_id: The Due Journey its message starts or carries on; None
+            if it is about none or that Journey was deleted since.
+        starts_journey: Whether its message starts that Journey, not started
+            yet when it was sent, so it counts toward the weekly cap until
+            a reply's Journey ask counts it instead.
     """
 
     id: UUID
@@ -2817,6 +2819,8 @@ class CheckIn:
     requested_by: UUID | None = None
     woven_in: bool = False
     learning_aim_casual_plan_id: UUID | None = None
+    journey_id: UUID | None = None
+    starts_journey: bool = False
 
     @property
     def was_sent(self) -> bool:
@@ -3030,10 +3034,10 @@ class JourneyStage(StrEnum):
 class JourneyStatus(StrEnum):
     """Where a Journey is.
 
-    Active: Zeph moves it forward at openings. Paused: after two brush-offs
-    (until the User raises it; no end time) or after a first "no" (until a
-    set time, then Zeph asks once more). Ended: every step reached or
-    skipped.
+    Active: Zeph moves it forward at openings. Paused: resting after two
+    brush-offs or a first "no", until a set time; then the scheduler makes
+    it active again and Zeph brings it up itself. Ended: every step reached
+    or skipped.
     """
 
     ACTIVE = "active"
@@ -3072,8 +3076,9 @@ class JourneyStepStatus(StrEnum):
 class JourneyAskRaiser(StrEnum):
     """Who raised a Journey Step in a Conversation.
 
-    Only Zeph raising it on its own counts toward the weekly cap; a step
-    the User raised, or one whose agreed Follow-up time had come, doesn't.
+    Only Zeph raising it on its own on a Journey not started yet counts
+    toward the weekly cap; carrying one on, a step the User raised, or one
+    whose agreed Follow-up time had come, doesn't.
     """
 
     ZEPH = "zeph"
@@ -3242,13 +3247,17 @@ class Journey:
         created_at: When it was made, with its invitation.
         updated_at: When it last changed.
         steps: Its steps, in their fixed order.
-        pause_until: When a pause after a first "no" ends; None otherwise.
+        pause_until: When a rest after a first "no" or two brush-offs ends;
+            None otherwise.
         no_count: How many times the User said they don't want to go on.
         brush_offs: Brush-offs since the User last raised it themselves.
         observation_id: The Observation an Understand Journey starts from:
             what the User asked help with, kept when they chose another
             time; None for other Journeys.
         paused_at: When it was last paused; None while it isn't paused.
+        due_conversations: How many ended Conversations it was the Due
+            Journey in without being started or carried on, since it was
+            last worked on or rested; at 2 it is overdue.
     """
 
     id: UUID
@@ -3264,46 +3273,7 @@ class Journey:
     brush_offs: int = 0
     observation_id: UUID | None = None
     paused_at: datetime | None = None
-
-
-class NudgeState(StrEnum):
-    """Where a Journey nudge stands in its Conversation."""
-
-    OFFERED = "offered"
-    LISTED = "listed"
-    ACCEPTED = "accepted"
-    NOT_NOW = "not_now"
-
-
-@dataclass(frozen=True)
-class JourneyNudge:
-    """The Casual Planner inviting the User to start or carry on a Journey.
-
-    At most one per Conversation. It counts toward the weekly cap on
-    Journey asks Zeph starts itself, unless the User said "not now".
-
-    Attributes:
-        id: Our ID for the nudge.
-        user_id: The User nudged.
-        conversation_id: The Conversation it was made in.
-        direction_id: The Direction record of the reply that last offered
-            or listed it, so only the User's next message answers it.
-        state: Offered, listed, accepted or "not now".
-        journey_ids: The Journeys it could start or carry on.
-        picked_journey_id: The Journey the User picked; None until then.
-        offered_at: When it was offered.
-        updated_at: When it last changed.
-    """
-
-    id: UUID
-    user_id: UUID
-    conversation_id: UUID
-    direction_id: UUID
-    state: NudgeState
-    journey_ids: tuple[UUID, ...]
-    picked_journey_id: UUID | None
-    offered_at: datetime
-    updated_at: datetime
+    due_conversations: int = 0
 
 
 class Direction(StrEnum):
@@ -3353,6 +3323,8 @@ class DirectionRecord:
         direct_ask: Whether the reply answers an Act Tier User's Direct ask
             (an Act Direction); its Journey is then the Understand Journey
             of "another time" taken up, or None.
+        due_journey_id: The Due Journey code marked for this reply; None
+            for none, or once that Journey is deleted.
     """
 
     id: UUID
@@ -3368,6 +3340,7 @@ class DirectionRecord:
     made_at: datetime
     drifted: bool = False
     direct_ask: bool = False
+    due_journey_id: UUID | None = None
 
 
 @dataclass(frozen=True)
@@ -3417,6 +3390,9 @@ class StagePlanForm:
         support_move: The name of the Move that supports it; None for none.
         check_step_exit: Whether the Step Check should judge the step once
             the reply is sent.
+        starts_now: Whether, on a Reflect or Act Journey not started yet,
+            their latest message said yes to starting now, so the reply goes
+            straight into the first step instead of inviting them.
     """
 
     step_aim: str
@@ -3425,6 +3401,7 @@ class StagePlanForm:
     lead_move: str | None = None
     support_move: str | None = None
     check_step_exit: bool = False
+    starts_now: bool = False
 
 
 @dataclass(frozen=True)
@@ -3625,12 +3602,15 @@ class JourneyAsk:
         conversation_id: The Conversation it was raised in.
         asked_at: When it was first raised there.
         raised_by: Who raised it.
+        starts_journey: Whether Zeph raised it on its own on a Journey not
+            started yet; only these count toward the weekly cap.
     """
 
     journey_step_id: UUID
     conversation_id: UUID
     asked_at: datetime
     raised_by: JourneyAskRaiser
+    starts_journey: bool = False
 
 
 @dataclass(frozen=True)

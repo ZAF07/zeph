@@ -1,6 +1,6 @@
 # 14 — Bug: the nudge's list reply invents Journeys when the User has only one
 
-Status: needs-triage
+Status: wontfix
 Type: bug
 Track: A
 Blocked by: —
@@ -23,3 +23,7 @@ With one Journey, the list turn names it and asks whether they'd like to explore
 
 - [ ] With one nudgeable Journey, the list note and the Reply Brief ask about that Journey alone, with no "which one" (test).
 - [ ] `/run`: a User with one Journey says yes to a nudge, and the reply names only that Journey.
+
+## Comments
+
+- 10 Dec 2026, wontfix: the Journey nudge is retired (zeph-leads-journeys issue 06, GRILL Q9, ADR-0046). Zeph no longer asks whether the User wants to explore their Journeys or lists them; it starts or carries on the Due Journey itself at an Opening. The list reply this bug is about no longer exists, so there is nothing left to fix.

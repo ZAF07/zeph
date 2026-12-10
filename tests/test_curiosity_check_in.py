@@ -507,6 +507,7 @@ def test_admin_sees_the_kind_and_can_edit_its_wording_but_not_what_it_does(
         False,
         False,
         True,
+        False,
     ]
     [wondering] = [
         kind for kind in list_kinds(client, admin) if kind["raises_curiosity"]
@@ -537,7 +538,7 @@ def test_users_see_the_kind_on_their_check_ins_page(
 
     kinds = client.get("/api/check-ins", headers=maya).json()["kinds"]
 
-    assert kinds[-1]["name"] == WONDERING
+    assert WONDERING in [kind["name"] for kind in kinds]
 
 
 def stored_kinds(engine: Engine) -> list[tuple[str, bool, int]]:
@@ -593,6 +594,7 @@ def test_an_existing_install_gets_the_wondering_kind_last(
         ("A hello", False, 0),
         ("A nudge", False, 3),
         (WONDERING, True, 4),
+        ("Picking up where we left off", False, 5),
     ]
 
 

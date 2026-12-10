@@ -165,7 +165,6 @@ def test_no_journey_learning_aim_or_journey_curiosity_is_left(
 def test_the_retired_invitation_lines_are_logged_then_deleted(
     engine: Engine,
     database_url: str,
-    seeded_settings: dict[str, Any],
     caplog: pytest.LogCaptureFixture,
 ) -> None:
     caplog.set_level(logging.WARNING)
@@ -191,7 +190,6 @@ def test_the_retired_invitation_lines_are_logged_then_deleted(
             text("SELECT key FROM platform_settings WHERE key LIKE 'invitation_%'")
         ).scalars()
         assert "invitation_lines_start_reflect" not in set(keys)
-    assert "invitation_lines_start_act" not in seeded_settings
     assert "Deleting the retired setting invitation_lines_start_act" in caplog.text
     assert "Want to try something?" in caplog.text
 

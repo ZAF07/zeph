@@ -16,6 +16,7 @@ from companion.adapters.evals.terminal_report import (
     report_lines,
 )
 from companion.adapters.seed_yaml import read_seed_yaml
+from companion.core.direction_rules import OVERDUE_NOTE, describe_listed_journey
 from companion.core.evals.cases import (
     ActPlannerCase,
     ConversationDirectorCase,
@@ -34,7 +35,9 @@ from companion.core.evals.cases import (
     SettingsCase,
     StepCheckCase,
     UnderstandPlannerCase,
+    read_reflect_planner_case,
 )
+from companion.core.evals.conversation_director_eval import listed_journeys
 from companion.core.evals.eval_checks import read_case
 from companion.core.evals.judge import (
     RuleVerdict,
@@ -59,10 +62,12 @@ from companion.core.evals.models import (
 )
 from companion.core.evals.safeguard_eval import describe_safeguard_case
 from companion.core.evals.settings_eval import SETTINGS_TOOLS, SettingsResult
+from companion.core.evals.understand_planner_eval import check_plan
 from companion.core.models import (
     Direction,
     JourneyStatus,
     JourneyStepName,
+    StagePlanForm,
     StepCheckResult,
 )
 from companion.main import EVAL_CASES_DIR, EVAL_IMAGES_DIR, SEED_DIR
@@ -164,8 +169,21 @@ def test_the_conversation_director_cases_cover_each_listing_rule() -> None:
         ),
         "invited-journey-and-they-say-yes": (Direction.REFLECT, 1),
         "paused-journey-they-don-t-raise": (Direction.CASUAL, None),
+        "due-journey-opening-haha-yeah": (Direction.UNDERSTAND, 1),
+        "due-journey-opening-hello": (Direction.UNDERSTAND, 1),
+        "due-journey-opening-lull": (Direction.UNDERSTAND, 1),
+        "due-journey-opening-wrap-up": (Direction.UNDERSTAND, 1),
+        "due-journey-not-mid-story": (Direction.CASUAL, None),
+        "due-journey-not-upset": (Direction.CASUAL, None),
+        "due-journey-not-leaving": (Direction.CASUAL, None),
+        "due-journey-carry-on-before-start": (Direction.REFLECT, 1),
+        "overdue-journey-topic-winding-down": (Direction.UNDERSTAND, 1),
+        "overdue-journey-not-upset": (Direction.CASUAL, None),
+        "overdue-journey-not-mid-story": (Direction.CASUAL, None),
+        "overdue-journey-not-leaving": (Direction.CASUAL, None),
     }
     journeys = [journey for case in cases for journey in case.journeys]
+    assert any(journey.overdue for journey in journeys)
     assert any(journey.ready for journey in journeys)
     assert any(journey.invited for journey in journeys)
     assert any(journey.status == JourneyStatus.PAUSED for journey in journeys)
@@ -211,9 +229,73 @@ def test_the_reflect_stage_planner_cases_cover_each_step_and_flag() -> None:
             JourneyStepName.WHAT_I_SEE_NOW,
             False,
         ),
+        "reflect-planner-not-started-opens-with-the-invitation-at-an-opening": (
+            JourneyStepName.MEANING,
+            False,
+        ),
+        "reflect-planner-not-started-yes-now-goes-straight-into-the-step": (
+            JourneyStepName.MEANING,
+            False,
+        ),
     }
     for case in cases:
         assert case.messages[-1].from_person, case.id
+
+
+@pytest.mark.parametrize(
+    "eval_name", [EvalName.REFLECT_STAGE_PLANNER, EvalName.ACT_STAGE_PLANNER]
+)
+def test_each_stage_planner_has_an_invitation_case_and_a_starts_now_case(
+    eval_name: EvalName,
+) -> None:
+    cases: list[ReflectPlannerCase] = seeded(eval_name)
+
+    starts = sorted(
+        case.expect_starts_now
+        for case in cases
+        if case.not_started and case.expect_starts_now is not None
+    )
+
+    assert starts == [False, True]
+
+
+def test_a_stage_planner_case_not_started_must_be_at_the_first_step() -> None:
+    content = {
+        "hypothesis": "They may say yes to everyone.",
+        "plain_name": "saying yes",
+        "step": "origins",
+        "not_started": True,
+        "messages": [{"who": "person", "text": "haha yeah"}],
+    }
+
+    with pytest.raises(InvalidEvalCaseError, match="first step"):
+        read_reflect_planner_case("bad", content)
+
+
+def test_the_plan_check_says_whether_it_opens_with_the_invitation() -> None:
+    case = read_reflect_planner_case(
+        "invites",
+        {
+            "hypothesis": "They may say yes to everyone.",
+            "plain_name": "saying yes",
+            "step": "meaning",
+            "not_started": True,
+            "expect_starts_now": False,
+            "messages": [{"who": "person", "text": "haha yeah"}],
+        },
+    )
+
+    invited = check_plan(case, StagePlanForm(step_aim="Invite them, now or later."))
+    went_in = check_plan(
+        case, StagePlanForm(step_aim="Ask where it shows up.", starts_now=True)
+    )
+
+    assert invited[-1] == Check(
+        "Opens with the invitation",
+        True,
+        "starts_now false: Invite them, now or later.",
+    )
+    assert not went_in[-1].passed
 
 
 def test_the_act_stage_planner_cases_cover_each_step_and_flag() -> None:
@@ -740,3 +822,15 @@ def test_the_report_prints_the_runs_cost_and_models_with_no_price() -> None:
         "Cost: S$0.0500, at the prices the run started with; "
         "deepseek-x has no price set, so its tokens aren't counted"
     ) in unpriced
+
+
+def test_an_overdue_case_journey_is_shown_to_the_director_as_overdue() -> None:
+    cases: list[ConversationDirectorCase] = seeded(EvalName.CONVERSATION_DIRECTOR)
+    case = next(
+        case for case in cases if case.id == "overdue-journey-topic-winding-down"
+    )
+
+    [listed] = listed_journeys(case)
+
+    assert listed.due and listed.overdue
+    assert OVERDUE_NOTE in describe_listed_journey(listed)

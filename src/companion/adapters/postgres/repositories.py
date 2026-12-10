@@ -34,7 +34,6 @@ from sqlalchemy.exc import IntegrityError
 
 from companion.adapters.postgres.direct_asks import PostgresDirectAskRepository
 from companion.adapters.postgres.gap_notes import PostgresGapNoteRepository
-from companion.adapters.postgres.journey_nudges import PostgresJourneyNudgeRepository
 from companion.adapters.postgres.journeys import (
     PostgresChangePlanRepository,
     PostgresJourneyRepository,
@@ -191,7 +190,6 @@ from companion.core.models import (
     Need,
     NeedDetails,
     NextDueTimeChange,
-    NudgeAction,
     Observation,
     ObservationToSave,
     ObservationType,
@@ -484,6 +482,7 @@ def _to_check_in_kind(row: Row[Any]) -> CheckInKind:
         sort_order=row.sort_order,
         sends_shared_photo=row.sends_shared_photo,
         raises_curiosity=row.raises_curiosity,
+        starts_due_journey=row.starts_due_journey,
     )
 
 
@@ -2680,6 +2679,7 @@ class PostgresDirectionRepository:
                     made_at=record.made_at,
                     drifted=record.drifted,
                     direct_ask=record.direct_ask,
+                    due_journey_id=record.due_journey_id,
                 )
             )
 
@@ -2713,6 +2713,7 @@ class PostgresDirectionRepository:
                 made_at=row.made_at,
                 drifted=row.drifted,
                 direct_ask=row.direct_ask,
+                due_journey_id=row.due_journey_id,
             )
             for row in rows
         ]
@@ -2752,6 +2753,7 @@ class PostgresStagePlanRepository:
                         "lead_move": form.lead_move,
                         "support_move": form.support_move,
                         "check_step_exit": form.check_step_exit,
+                        "starts_now": form.starts_now,
                     },
                     made_at=stage_plan.made_at,
                 )
@@ -2818,6 +2820,7 @@ def _to_stage_plan(row: Row[Any]) -> StagePlan:
             lead_move=form.get("lead_move"),
             support_move=form.get("support_move"),
             check_step_exit=bool(form.get("check_step_exit", False)),
+            starts_now=bool(form.get("starts_now", False)),
         ),
         made_at=row.made_at,
     )
@@ -2978,7 +2981,6 @@ def _to_casual_plan_form(stored: dict[str, Any]) -> CasualPlanForm:
         ),
         follow_up_curiosity=stored.get("follow_up_curiosity", False),
         learning_aim=_to_learning_aim(stored.get("learning_aim")),
-        journey_nudge=NudgeAction(stored.get("journey_nudge", NudgeAction.NONE)),
     )
 
 
@@ -3887,50 +3889,6 @@ class PostgresCuriosityRepository:
                 select(curiosities)
                 .where(curiosities.c.raised_conversation_id == conversation_id)
                 .order_by(curiosities.c.raised_at, curiosities.c.position)
-            ).all()
-        return [_to_curiosity(row) for row in rows]
-
-    def list_invitations_raised_since(
-        self, user_id: UUID, since: datetime
-    ) -> list[datetime]:
-        """List when a User's stage invitation Curiosities were asked since a time.
-
-        Args:
-            user_id: The User.
-            since: The earliest time to include.
-
-        Returns:
-            When each was raised, oldest first.
-        """
-        with self._database.connect() as connection:
-            rows = connection.execute(
-                select(curiosities.c.raised_at)
-                .where(
-                    curiosities.c.user_id == user_id,
-                    curiosities.c.aim == CuriosityAim.JOURNEY_INVITATION.value,
-                    curiosities.c.raised_at >= since,
-                )
-                .order_by(curiosities.c.raised_at)
-            ).all()
-        return [row.raised_at for row in rows]
-
-    def list_journey_invitations(self, user_id: UUID) -> list[Curiosity]:
-        """List every one of a User's Journey invitation Curiosities.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            The Curiosities, whatever their state, the first made first.
-        """
-        with self._database.connect() as connection:
-            rows = connection.execute(
-                select(curiosities)
-                .where(
-                    curiosities.c.user_id == user_id,
-                    curiosities.c.aim == CuriosityAim.JOURNEY_INVITATION,
-                )
-                .order_by(curiosities.c.created_at, curiosities.c.position)
             ).all()
         return [_to_curiosity(row) for row in rows]
 
@@ -5685,6 +5643,32 @@ class PostgresCheckInRepository:
             ).all()
         return {row.user_id: row.sent_count for row in rows}
 
+    def count_unanswered_journey_starts_since(
+        self, user_id: UUID, since: datetime
+    ) -> int:
+        """Count a User's sent Check-ins that start a Journey and got no reply.
+
+        Args:
+            user_id: The User's ID.
+            since: Only Check-ins sent after this are counted.
+
+        Returns:
+            How many were sent with no Conversation opened by a reply.
+        """
+        with self._database.connect() as connection:
+            count = connection.execute(
+                select(func.count())
+                .select_from(check_ins)
+                .where(
+                    check_ins.c.user_id == user_id,
+                    check_ins.c.outcome == CheckInOutcome.SENT.value,
+                    check_ins.c.decided_at > since,
+                    check_ins.c.starts_journey,
+                    check_ins.c.replied_in_conversation_id.is_(None),
+                )
+            ).scalar_one()
+        return int(count)
+
     def list_log(self, since: datetime) -> list[CheckInLogEntry]:
         """List every User's Check-in decisions since a time, newest first.
 
@@ -5817,6 +5801,8 @@ class PostgresCheckInRepository:
                 requested_by=check_in.requested_by,
                 woven_in=check_in.woven_in,
                 learning_aim_casual_plan_id=check_in.learning_aim_casual_plan_id,
+                journey_id=check_in.journey_id,
+                starts_journey=check_in.starts_journey,
             )
         )
 
@@ -5856,6 +5842,8 @@ class PostgresCheckInRepository:
             requested_by=row.requested_by,
             woven_in=row.woven_in,
             learning_aim_casual_plan_id=row.learning_aim_casual_plan_id,
+            journey_id=row.journey_id,
+            starts_journey=row.starts_journey,
         )
 
     def delete_for_user(self, user_id: UUID) -> None:
@@ -7661,7 +7649,6 @@ def _build_repositories(
         casual_plans=PostgresCasualPlanRepository(database),
         directions=PostgresDirectionRepository(database),
         direct_asks=PostgresDirectAskRepository(database),
-        journey_nudges=PostgresJourneyNudgeRepository(database),
         gap_notes=PostgresGapNoteRepository(database),
         recognition_points=PostgresRecognitionPointRepository(database),
         stage_plans=PostgresStagePlanRepository(database),

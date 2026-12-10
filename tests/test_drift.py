@@ -227,6 +227,7 @@ def test_a_reply_to_a_sent_follow_up_starts_in_its_journeys_stage(
     world.scheduler.tick()
     world.clock.advance(timedelta(hours=1))
     [journey_row] = rows(world, "SELECT id FROM journeys")
+    planner_calls_before = len(world.chat_model.reflect_stage_planner_calls)
 
     world.chat_model.script_director(RuntimeError("model down"))
     world.chat_model.script_reflect_stage_planner(stage_plan_answer(MEANING_AIM))
@@ -245,7 +246,7 @@ def test_a_reply_to_a_sent_follow_up_starts_in_its_journeys_stage(
     assert reply_record["journey_id"] == journey_row["id"]
     assert reply_record["reason"] == FAILED_KEEP_REASON
     assert reply_record["turns_held"] == 1
-    assert len(world.chat_model.reflect_stage_planner_calls) == 1
+    assert len(world.chat_model.reflect_stage_planner_calls) == planner_calls_before + 1
 
 
 def test_a_follow_up_due_mid_conversation_is_shown_to_the_director(

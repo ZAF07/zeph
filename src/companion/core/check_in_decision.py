@@ -1,6 +1,7 @@
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime, time, timedelta
+from uuid import UUID
 
 from companion.core.models import (
     CheckInFrequency,
@@ -152,6 +153,9 @@ class AskModel:
             if they never talked.
         recent_follow_ups: The Journey Follow-ups sent or woven in lately,
             newest first, which the Check-in must not ask about again.
+        latest_conversation_id: Their newest Conversation, whose last
+            Understanding says whether they are struggling; None if they
+            never talked.
     """
 
     kinds: tuple[CheckInKind, ...]
@@ -161,6 +165,7 @@ class AskModel:
     check_in_now: CheckInNowRequest | None = None
     last_talked_at: datetime | None = None
     recent_follow_ups: tuple[JourneyFollowUp, ...] = ()
+    latest_conversation_id: UUID | None = None
 
 
 CheckInPlan = HoldBack | SkipForDailyLimit | SkipForFollowUp | AskAboutFewer | AskModel
@@ -259,6 +264,7 @@ def decide_check_in(
         ),
         last_talked_at=last_talked_at(facts),
         recent_follow_ups=facts.recent_follow_ups,
+        latest_conversation_id=(conversation.id if conversation is not None else None),
     )
 
 
@@ -295,7 +301,9 @@ def decide_check_in_now(
     the Daily Message Limit and the Ignore Threshold, straight to the
     Check-in model. Only no Telegram Connection, mid-Conversation and no
     Kind to send hold it back, and the request keeps waiting. Sent or
-    skipped, the next Due Time is one frequency gap from now.
+    skipped, the next Due Time is one frequency gap from now. A Kind that
+    starts the Due Journey is never offered, since a Due Journey Check-in
+    never goes past Check-ins off, a pause or Quiet Hours.
 
     Args:
         facts: What is known about the User.
@@ -316,7 +324,11 @@ def decide_check_in_now(
             HoldBackReason.WAITING_TO_BE_WOVEN_IN,
             retry_at=conversation.last_message_at + rules.quiet_gap,
         )
-    kinds = kinds_that_may_be_sent(facts, rules)
+    kinds = tuple(
+        kind
+        for kind in kinds_that_may_be_sent(facts, rules)
+        if not kind.starts_due_journey
+    )
     if not kinds:
         return HoldBack(HoldBackReason.NO_KIND_TO_SEND, retry_at=settings.next_due_at)
     next_due_at = now + rules.frequency_gaps[settings.frequency]
@@ -338,7 +350,10 @@ def kinds_that_may_be_sent(
 
     Photo Kinds are offered only with Shared Photos and Photo Viewing
     working. Kinds that ask a Curiosity are offered only with a Curiosity
-    due, Curiosities working and the weekly limit not reached.
+    due, Curiosities working and the weekly limit not reached. A Kind that
+    starts the Due Journey is kept here; the Check-in service drops it when
+    no Journey is due or the User is struggling, which needs their
+    Journeys, read only for a User the model is asked for.
 
     Args:
         facts: What is known about the User.

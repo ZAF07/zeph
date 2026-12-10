@@ -4,27 +4,32 @@ These functions decide which Journeys the Director may pick from, when code
 picks the Direction without asking it, how its answer is read and checked,
 what happens when it fails, how long a Direction has been held, how a Drift
 is counted and when it pulls the User back or asks whether to go on
-(PRD "Drift"), and
-the Direction a sent Journey Follow-up sets.
+(PRD "Drift"), the Direction a sent Journey Follow-up sets, the one Due
+Journey Zeph should start or carry on at the next Opening, when it is
+overdue, and when a commitment follow-up goes before it.
 """
 
 import json
 from collections.abc import Collection, Mapping, Sequence
-from dataclasses import dataclass
-from datetime import datetime
+from dataclasses import dataclass, replace
+from datetime import date, datetime
 from enum import StrEnum
 from typing import Any
 from uuid import UUID, uuid4
 
 from companion.core.journey_rules import (
     STEP_NAMES,
+    awaits_invitation,
     is_direct_ask_journey,
-    is_held_by_brush_offs,
     is_out_of_reach,
     is_started,
+    may_start_another,
     next_step,
 )
 from companion.core.models import (
+    Curiosity,
+    CuriosityAim,
+    CuriosityState,
     DirectAskRecord,
     Direction,
     DirectionRecord,
@@ -45,6 +50,9 @@ FAILED_CASUAL_REASON = "The Director's call failed: Casual."
 FOLLOW_UP_REASON = (
     "Zeph sent a Follow-up on this step at the time they agreed: start here."
 )
+CHECK_IN_REASON = (
+    "Zeph sent a Check-in to start or carry on this Due Journey: start here."
+)
 ASK_TO_GO_ON_REASON = (
     "They drifted off the Journey {count} times, past the limit of {limit}: "
     "ask whether they want to go on now or come back another time."
@@ -58,6 +66,25 @@ PULL_BACK_NOTE = (
     "on what they just said, then bring them back to the step's work."
 )
 CHOICE_REASON = "They chose on their Direct ask: {direction}."
+AWAITS_INVITATION_NOTE = (
+    "not started yet: its first reply opens with the stage invitation"
+)
+DUE_NOTE = "Due Journey: Zeph should start or carry this on at the next Opening"
+COMMITMENT_FIRST_REASON = (
+    "A commitment follow-up to ask by today goes first: Casual, so it is "
+    "asked; the Journey waits for the next Opening."
+)
+OVERDUE_AFTER = 2
+OVERDUE_NOTE = (
+    f"Overdue: it was due for {OVERDUE_AFTER} Conversations and not taken, so "
+    "take it at the first calm message (a topic winding down is enough)"
+)
+NATURAL_STOP_NOTE = (
+    "A Journey reached a natural stop in this Conversation (a step reached, "
+    "or they were asked whether to go on): no Journey is due for the rest of "
+    "it, so the chat stays Casual unless their latest message carries on that "
+    "Journey's work themselves or answers what Zeph just asked on it."
+)
 NO_FORMULATION_NAMES: Mapping[JourneyStage, str] = {
     JourneyStage.UNDERSTAND: "What they asked help with",
     JourneyStage.REFLECT: "A pattern of theirs",
@@ -78,15 +105,10 @@ class ListingFacts:
     Attributes:
         names: Each Journey's short plain name, by Journey ID.
         ready_ids: The Journeys whose Formulation is ready to share.
-        invited_ids: The Journeys with a stage invitation waiting or asked.
-        nudged_ids: The Journeys a Journey nudge the last reply made named,
-            which may be picked even past the weekly cap.
     """
 
     names: Mapping[UUID, str]
     ready_ids: Collection[UUID] = frozenset()
-    invited_ids: Collection[UUID] = frozenset()
-    nudged_ids: Collection[UUID] = frozenset()
 
 
 @dataclass(frozen=True)
@@ -101,12 +123,18 @@ class ListedJourney:
         step: Its next step.
         status: Active or paused (by brush-offs).
         ready: Whether its Formulation is ready to share.
-        invited: Whether its stage invitation is waiting or asked.
+        awaits_invitation: Whether it is a Reflect or Act Journey not
+            started yet, waiting for its stage invitation, which its Stage
+            Planner asks.
         follow_up_due: Whether its step's agreed time has come, so a
             Follow-up is due.
         direct_ask: Whether it is the Understand Journey of a Direct ask
             they chose to look at another time, which the Act Stage Planner
             takes up.
+        due: Whether it is the Due Journey: Zeph should start or carry it
+            on at the next Opening.
+        overdue: Whether, as the Due Journey, it is overdue: Zeph takes it
+            at the first calm message.
     """
 
     number: int
@@ -116,9 +144,31 @@ class ListedJourney:
     step: JourneyStepName
     status: JourneyStatus
     ready: bool
-    invited: bool
+    awaits_invitation: bool
     follow_up_due: bool = False
     direct_ask: bool = False
+    due: bool = False
+    overdue: bool = False
+
+
+@dataclass(frozen=True)
+class DueFacts:
+    """What code knows when it picks the Due Journey.
+
+    Attributes:
+        supporting: How many supporting Observations each Journey's
+            Formulation has, by Journey ID; a Journey not in it has none.
+        active_at_once: The Admin-set limit on started, active Journeys.
+        natural_stop: Whether a Journey worked on in this Conversation reached a
+            natural stop, so no Journey is due for the rest of it.
+        commitment_first: Whether a commitment follow-up to ask by today
+            goes first, so no Journey is due until it is raised.
+    """
+
+    supporting: Mapping[UUID, int]
+    active_at_once: int
+    natural_stop: bool = False
+    commitment_first: bool = False
 
 
 @dataclass(frozen=True)
@@ -188,8 +238,6 @@ def may_list(
     now: datetime,
     cap_reached: bool,
     current_journey_id: UUID | None,
-    invited: bool,
-    nudged: bool = False,
 ) -> bool:
     """Say whether the Director may pick a Journey now.
 
@@ -200,28 +248,19 @@ def may_list(
         cap_reached: Whether Zeph used up its Journey asks for the week.
         current_journey_id: The Journey the current Direction works on;
             None for Casual.
-        invited: Whether its stage invitation is waiting or asked.
-        nudged: Whether a Journey nudge the last reply made named it.
 
     Returns:
-        False for a Journey ended, paused after a "no", above the Tier or
+        False for a Journey ended, resting after a "no", above the Tier or
         with no step left; for the Understand Journey of a Direct ask when
-        the User isn't on the Act Tier; for a Reflect or Act Journey not
-        started that is neither invited nor paused by brush-offs; and, with
-        the weekly cap reached, for one that is neither the current
-        Direction's, nor named by the nudge, nor has an agreed time come.
+        the User isn't on the Act Tier; and, with the weekly cap reached,
+        for one not started yet that is neither the current Direction's
+        nor has an agreed time come. The cap counts only starts, so a
+        started Journey can always be carried on.
     """
     step = next_step(journey)
     if step is None or is_out_of_reach(journey, tier):
         return False
-    if (
-        journey.stage != JourneyStage.UNDERSTAND
-        and not is_started(journey)
-        and not invited
-        and not is_held_by_brush_offs(journey)
-    ):
-        return False
-    if not cap_reached or journey.id == current_journey_id or nudged:
+    if not cap_reached or is_started(journey) or journey.id == current_journey_id:
         return True
     return step.scheduled_at is not None and step.scheduled_at <= now
 
@@ -238,7 +277,7 @@ def journeys_to_list(
 
     Args:
         journeys: The User's Journeys.
-        facts: Their names, and which are ready or invited.
+        facts: Their names, and which are ready to share.
         tier: The User's Tier.
         now: The current time.
         cap_reached: Whether Zeph used up its Journey asks for the week.
@@ -252,15 +291,7 @@ def journeys_to_list(
         (journey, step)
         for journey in journeys
         if (step := next_step(journey)) is not None
-        and may_list(
-            journey,
-            tier,
-            now,
-            cap_reached,
-            current_journey_id,
-            journey.id in facts.invited_ids,
-            journey.id in facts.nudged_ids,
-        )
+        and may_list(journey, tier, now, cap_reached, current_journey_id)
     ]
     return [
         ListedJourney(
@@ -271,12 +302,286 @@ def journeys_to_list(
             step=step.step,
             status=journey.status,
             ready=journey.id in facts.ready_ids,
-            invited=journey.id in facts.invited_ids,
+            awaits_invitation=awaits_invitation(journey),
             follow_up_due=step.scheduled_at is not None and step.scheduled_at <= now,
             direct_ask=is_direct_ask_journey(journey),
         )
         for number, (journey, step) in enumerate(allowed, start=1)
     ]
+
+
+def due_journey(
+    journeys: Sequence[Journey],
+    listed: Sequence[ListedJourney],
+    facts: DueFacts,
+    now: datetime,
+) -> UUID | None:
+    """Pick the one Due Journey: the Journey Zeph should start or carry on.
+
+    Only a Journey the Director may pick can be due, so it is never above
+    the Tier, ended or paused after a "no". The order is: a started, active
+    Journey whose next step is waiting (carrying on), oldest first; then a
+    Reflect or Act Journey not started, waiting for its invitation, oldest
+    first; then a Formulation's Understand Journey not started, with the
+    most supporting Observations, oldest first on a tie. An agreed
+    Follow-up time wins over everything, so none is due while one has come,
+    and a commitment follow-up to ask by today goes first.
+
+    Args:
+        journeys: The User's Journeys.
+        listed: The Journeys the Director may pick.
+        facts: Supporting Observations per Journey, the active limit and
+            whether a Journey reached a natural stop in this Conversation.
+        now: The current time.
+
+    Returns:
+        The Due Journey's ID; None when a Journey reached a natural stop
+        in this Conversation, a commitment follow-up goes first, or none
+        fits. A paused Journey
+        (resting) is never due, nor one whose step waits for an agreed time
+        still to come, nor one not started while the active limit is full.
+    """
+    if (
+        facts.natural_stop
+        or facts.commitment_first
+        or any(item.follow_up_due for item in listed)
+    ):
+        return None
+    shown = {item.journey_id for item in listed}
+    room = may_start_another(journeys, facts.active_at_once)
+    candidates = [
+        journey
+        for journey in journeys
+        if journey.id in shown
+        and journey.status == JourneyStatus.ACTIVE
+        and not waits_for_agreed_time(journey, now)
+        and (room or is_started(journey))
+    ]
+    carrying_on = [journey for journey in candidates if is_started(journey)]
+    awaiting_invitation = [
+        journey for journey in candidates if awaits_invitation(journey)
+    ]
+    to_understand = [
+        journey
+        for journey in candidates
+        if not is_started(journey)
+        and journey.stage == JourneyStage.UNDERSTAND
+        and journey.formulation_id is not None
+    ]
+    for group in (carrying_on, awaiting_invitation):
+        if group:
+            return min(group, key=lambda journey: journey.created_at).id
+    if not to_understand:
+        return None
+    return min(
+        to_understand,
+        key=lambda journey: (-facts.supporting.get(journey.id, 0), journey.created_at),
+    ).id
+
+
+def waits_for_agreed_time(journey: Journey, now: datetime) -> bool:
+    """Say whether a Journey's next step waits for a time the User agreed.
+
+    Args:
+        journey: The Journey.
+        now: The current time.
+
+    Returns:
+        True when its next step has an agreed time still to come.
+    """
+    step = next_step(journey)
+    return (
+        step is not None and step.scheduled_at is not None and step.scheduled_at > now
+    )
+
+
+def mark_due(
+    listed: Sequence[ListedJourney], due_id: UUID | None, overdue: bool = False
+) -> list[ListedJourney]:
+    """Mark the Due Journey in the list the Director is shown.
+
+    Args:
+        listed: The Journeys the Director may pick.
+        due_id: The Due Journey's ID; None for none.
+        overdue: Whether the Due Journey is overdue.
+
+    Returns:
+        The same list, with the Due Journey marked due, and overdue when it
+        is.
+    """
+    return [
+        replace(item, due=True, overdue=overdue) if item.journey_id == due_id else item
+        for item in listed
+    ]
+
+
+def marked_due_id(listed: Sequence[ListedJourney]) -> UUID | None:
+    """Find the Journey marked due in the list the Director is shown.
+
+    Args:
+        listed: The Journeys the Director may pick.
+
+    Returns:
+        The marked Due Journey's ID; None when none is marked.
+    """
+    return next((item.journey_id for item in listed if item.due), None)
+
+
+def due_is_overdue(journeys: Sequence[Journey], due_id: UUID | None) -> bool:
+    """Say whether the Due Journey is overdue.
+
+    Args:
+        journeys: The User's Journeys.
+        due_id: The Due Journey's ID; None for none.
+
+    Returns:
+        True when there is a Due Journey and it is overdue.
+    """
+    return any(journey.id == due_id and is_overdue(journey) for journey in journeys)
+
+
+def worked_on(journey_id: UUID, records: Sequence[DirectionRecord]) -> bool:
+    """Say whether a Conversation's replies worked on a Journey.
+
+    Args:
+        journey_id: The Journey's ID.
+        records: The Conversation's Direction records.
+
+    Returns:
+        True when a reply's Direction was that Journey's stage.
+    """
+    return any(
+        record.journey_id == journey_id and record.direction != Direction.CASUAL
+        for record in records
+    )
+
+
+def next_due_count(journey: Journey, records: Sequence[DirectionRecord]) -> int:
+    """Count the Conversations a Journey was due in, once one has ended.
+
+    Args:
+        journey: The Journey, with its count so far.
+        records: The ended Conversation's Direction records.
+
+    Returns:
+        0 when the Conversation worked on it or it rests (paused); one
+        more when it was the Due Journey of a reply and not worked on; the
+        same count otherwise.
+    """
+    if journey.status == JourneyStatus.PAUSED or worked_on(journey.id, records):
+        return 0
+    if any(record.due_journey_id == journey.id for record in records):
+        return journey.due_conversations + 1
+    return journey.due_conversations
+
+
+def is_overdue(journey: Journey) -> bool:
+    """Say whether a Journey is overdue: Zeph takes it at the first calm message.
+
+    Args:
+        journey: The Journey.
+
+    Returns:
+        True once it was due for `OVERDUE_AFTER` Conversations without
+        being started or carried on.
+    """
+    return journey.due_conversations >= OVERDUE_AFTER
+
+
+def hold_for_commitment(
+    choice: DirectionChoice,
+    current: DirectionRecord | None,
+    commitment_first: bool,
+) -> DirectionChoice:
+    """Keep the reply Casual while a commitment follow-up goes first.
+
+    Args:
+        choice: The Direction the Director picked.
+        current: The Conversation's latest Direction record; None for none.
+        commitment_first: Whether a commitment follow-up to ask by today
+            goes first.
+
+    Returns:
+        Casual when it goes first and the choice would start or move to a
+        Journey other than the current one, so the Casual reply asks it;
+        the choice otherwise. A Direct ask, and holding the Journey already
+        under way, are never changed.
+    """
+    if (
+        not commitment_first
+        or choice.direct_ask
+        or choice.journey_id is None
+        or (current is not None and current.journey_id == choice.journey_id)
+    ):
+        return choice
+    return DirectionChoice(Direction.CASUAL, None, COMMITMENT_FIRST_REASON)
+
+
+def commitment_goes_first(waiting: Sequence[Curiosity], today: date) -> bool:
+    """Say whether a commitment follow-up goes before the Due Journey.
+
+    A commitment follow-up ("did you call your mum?") whose "ask by" day is
+    today and that is still waiting (not raised) goes first; the Due Journey
+    waits until the next Opening after it is raised. Every other Curiosity
+    loses to the Due Journey.
+
+    Args:
+        waiting: The Curiosities the Casual reply may ask now; only a
+            waiting one counts.
+        today: Today, in the User's time zone.
+
+    Returns:
+        True when one such commitment follow-up may be asked now.
+    """
+    return any(
+        curiosity.aim == CuriosityAim.COMMITMENT
+        and curiosity.state == CuriosityState.WAITING
+        and curiosity.not_after == today
+        and (curiosity.not_before is None or curiosity.not_before <= today)
+        for curiosity in waiting
+    )
+
+
+def reached_natural_stop(
+    journeys: Sequence[Journey],
+    earlier: Sequence[DirectionRecord],
+    limit: int,
+) -> bool:
+    """Say whether a Journey worked on in this Conversation reached a stop.
+
+    One Journey per Conversation: once a Journey the Conversation worked on
+    had a step reached in the User's words since it was first picked in it,
+    or they went Casual after the reply asked whether to go on (Drift past
+    the limit), no Journey is due for the rest of it. A step code reaches
+    with no words of theirs (Explore when the Formulation is ready to
+    share) is no stop.
+
+    Args:
+        journeys: The User's Journeys.
+        earlier: This Conversation's Direction records, oldest first.
+        limit: How many Drifts are pulled back (an Admin setting).
+
+    Returns:
+        True when a natural stop was reached in this Conversation.
+    """
+    first_picked: dict[UUID, datetime] = {}
+    asked_to_go_on = False
+    for record in earlier:
+        if record.direction == Direction.CASUAL:
+            if asked_to_go_on:
+                return True
+            continue
+        asked_to_go_on = record.drifted and is_past_limit(record.drift_count, limit)
+        if record.journey_id is not None:
+            first_picked.setdefault(record.journey_id, record.made_at)
+    return any(
+        step.reached_at is not None
+        and step.outcome is not None
+        and step.reached_at >= first_picked[journey.id]
+        for journey in journeys
+        if journey.id in first_picked
+        for step in journey.steps
+    )
 
 
 def skip_reason(
@@ -490,13 +795,13 @@ def describe_listed_journey(item: ListedJourney) -> str:
 
     Returns:
         E.g. "[1] Saying yes before checking: Reflect, step Meaning,
-        active, invited.", never the step's goal or details.
+        active, not started yet: ...", never the step's goal or details.
     """
     notes = [
         note
         for note, applies in (
             ("ready to share", item.ready),
-            ("invited, not started yet", item.invited),
+            (AWAITS_INVITATION_NOTE, item.awaits_invitation),
             (
                 "Follow-up due at the time they agreed (switch to it at the "
                 "next opening)",
@@ -506,11 +811,13 @@ def describe_listed_journey(item: ListedJourney) -> str:
                 "their Direct ask, put off to look at why another time",
                 item.direct_ask,
             ),
+            (DUE_NOTE, item.due),
+            (OVERDUE_NOTE, item.overdue),
         )
         if applies
     ]
     status = (
-        "paused by brush-offs, only if they raise it"
+        "resting, only if they raise it"
         if item.status == JourneyStatus.PAUSED
         else item.status.value
     )
@@ -751,14 +1058,71 @@ def follow_up_direction(
     )
     if journey is None:
         return None
+    return opening_direction(
+        journey, conversation_id, message_id, FOLLOW_UP_REASON, now
+    )
+
+
+def answers_check_in(journey: Journey) -> bool:
+    """Say whether a reply to a Due Journey Check-in may start on its Journey.
+
+    Args:
+        journey: The Journey the Check-in was about, as it is now.
+
+    Returns:
+        True while it is active (not resting or ended) with a step left.
+    """
+    return journey.status == JourneyStatus.ACTIVE and next_step(journey) is not None
+
+
+def check_in_direction(
+    journey: Journey, conversation_id: UUID, message_id: UUID, now: datetime
+) -> DirectionRecord:
+    """Make the Direction record a Due Journey Check-in sets when it is answered.
+
+    It sets the Direction to the Check-in's Journey and stage before any
+    reply, so the User's reply starts there, as for a Journey Follow-up.
+
+    Args:
+        journey: The Due Journey the Check-in started or carried on.
+        conversation_id: The Conversation their reply opened.
+        message_id: The Check-in's text, saved in that Conversation.
+        now: The current time.
+
+    Returns:
+        The record, held 0 turns.
+    """
+    return opening_direction(journey, conversation_id, message_id, CHECK_IN_REASON, now)
+
+
+def opening_direction(
+    journey: Journey,
+    conversation_id: UUID,
+    message_id: UUID,
+    reason: str,
+    now: datetime,
+) -> DirectionRecord:
+    """Make the Direction record a message Zeph sent first sets on a Journey.
+
+    Args:
+        journey: The Journey the message was about.
+        conversation_id: The Conversation the User's reply opened.
+        message_id: Zeph's message, saved in that Conversation.
+        reason: Why the Direction starts there.
+        now: The current time.
+
+    Returns:
+        The record on the Journey's stage, held 0 turns, the Director not
+        asked.
+    """
     return DirectionRecord(
         id=uuid4(),
-        user_id=follow_up.user_id,
+        user_id=journey.user_id,
         conversation_id=conversation_id,
         message_id=message_id,
         direction=STAGE_DIRECTIONS[journey.stage],
         journey_id=journey.id,
-        reason=FOLLOW_UP_REASON,
+        reason=reason,
         turns_held=0,
         drift_count=0,
         asked_director=False,

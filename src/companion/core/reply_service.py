@@ -9,7 +9,6 @@ from companion.core.conversations import ConversationService, ReplyPartlySentErr
 from companion.core.curiosities import CuriosityRaiser
 from companion.core.direction_rules import drift_action
 from companion.core.gap_match import GapMatcher
-from companion.core.journey_nudges import JourneyNudger
 from companion.core.knowledge_retrieval import KnowledgeRetrieval
 from companion.core.life_threads import ThreadReminder
 from companion.core.memory_retrieval import MemoryRetrieval, SavedMemory
@@ -113,7 +112,6 @@ class ReplyService:
         reflect_planner: ReflectStagePlanner,
         act_planner: ActStagePlanner,
         step_check: StepCheck,
-        journey_nudger: JourneyNudger,
     ) -> None:
         """Set up the service.
 
@@ -146,8 +144,6 @@ class ReplyService:
             reflect_planner: Plans each reply on a Reflect Journey.
             act_planner: Plans each reply on an Act Journey or a Direct ask.
             step_check: Judges a flagged step once its reply is sent.
-            journey_nudger: Says what each Casual reply may do about a
-                Journey nudge, and keeps what it did.
         """
         self._reply_gate = reply_gate
         self._conversations = conversations
@@ -168,7 +164,6 @@ class ReplyService:
         self._reflect_planner = reflect_planner
         self._act_planner = act_planner
         self._step_check = step_check
-        self._journey_nudger = journey_nudger
 
     def handle(
         self, message: MessageToAnswer, snapshot: UserSnapshot, attempt: ReplyAttempt
@@ -273,12 +268,6 @@ class ReplyService:
         move_outcomes = self._move_outcome_finder.find(
             snapshot, message.conversation_id
         )
-        nudge = self._journey_nudger.options(
-            snapshot,
-            message.conversation_id,
-            direction.id,
-            understanding.form.struggling,
-        )
         planned = self._casual_planner.plan(
             snapshot,
             understanding,
@@ -291,7 +280,6 @@ class ReplyService:
             knowledge_candidates=self._knowledge_retrieval.candidates(
                 snapshot, message.conversation_id, understanding.form.means
             ),
-            nudge=nudge,
         )
         plan = planned.casual_plan.form
         attempt.raise_if_dropped()
@@ -351,9 +339,6 @@ class ReplyService:
                 self._woven_check_ins.take_back(snapshot, offered)
             raise
         self._thread_reminder.mark_raised(message.conversation_id, plan.bring_up)
-        self._journey_nudger.record(
-            snapshot, message.conversation_id, direction.id, plan.journey_nudge, nudge
-        )
         self._curiosity_raiser.record_reaction(due, plan.curiosity_taken)
         curiosities_asked = self._curiosity_raiser.mark_asked(
             snapshot, message.conversation_id, plan.curiosities, reply.texts

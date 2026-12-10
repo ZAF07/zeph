@@ -1,10 +1,10 @@
 from collections import defaultdict
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from datetime import datetime
 from typing import TYPE_CHECKING, Any
 from uuid import UUID
 
-from sqlalchemy import Connection, delete, select, update
+from sqlalchemy import Connection, bindparam, delete, select, update
 from sqlalchemy.dialects.postgresql import insert
 
 from companion.adapters.postgres.tables import (
@@ -139,6 +139,7 @@ def journey_from_row(row: Any, steps: list[JourneyStep]) -> Journey:
         no_count=row.no_count,
         brush_offs=row.brush_offs,
         observation_id=row.observation_id,
+        due_conversations=row.due_conversations,
     )
 
 
@@ -200,6 +201,7 @@ def ask_from_row(row: Any) -> JourneyAsk:
         conversation_id=row.conversation_id,
         asked_at=row.asked_at,
         raised_by=JourneyAskRaiser(row.raised_by),
+        starts_journey=row.starts_journey,
     )
 
 
@@ -220,6 +222,7 @@ def save_journey(connection: Connection, journey: Journey) -> None:
         "paused_at": journey.paused_at,
         "no_count": journey.no_count,
         "brush_offs": journey.brush_offs,
+        "due_conversations": journey.due_conversations,
         "observation_id": journey.observation_id,
         "created_at": journey.created_at,
         "updated_at": journey.updated_at,
@@ -352,6 +355,26 @@ class PostgresJourneyRepository:
         with self._database.begin() as connection:
             save_journey(connection, journey)
 
+    def set_due_conversations(self, counts: Mapping[UUID, int]) -> None:
+        """Save how many Conversations each Journey was due in, and nothing else.
+
+        Args:
+            counts: Each Journey's new count, by its ID; a Journey gone is
+                skipped.
+        """
+        if not counts:
+            return
+        with self._database.begin() as connection:
+            connection.execute(
+                update(journeys)
+                .where(journeys.c.id == bindparam("journey_id"))
+                .values(due_conversations=bindparam("count")),
+                [
+                    {"journey_id": journey_id, "count": count}
+                    for journey_id, count in counts.items()
+                ],
+            )
+
     def delete_and_remember_decline(
         self, journey: Journey, declined_at: datetime
     ) -> None:
@@ -411,6 +434,7 @@ class PostgresJourneyRepository:
                     user_id=user_id,
                     asked_at=ask.asked_at,
                     raised_by=ask.raised_by.value,
+                    starts_journey=ask.starts_journey,
                 )
                 .on_conflict_do_nothing()
             )
@@ -469,6 +493,36 @@ class PostgresJourneyRepository:
                 )
             )
             connection.execute(delete(journeys).where(journeys.c.user_id == user_id))
+
+    def end_rests_over(self, now: datetime) -> int:
+        """Make every Journey whose rest is over active again, in one update.
+
+        A rest follows a first "no" or two brush-offs. The Journey loses
+        its rest times and brush-offs and keeps its "no" count, so a
+        second "no" still ends it.
+
+        Args:
+            now: The current time.
+
+        Returns:
+            How many Journeys it made active.
+        """
+        with self._database.begin() as connection:
+            result = connection.execute(
+                update(journeys)
+                .where(
+                    journeys.c.status == JourneyStatus.PAUSED.value,
+                    journeys.c.pause_until <= now,
+                )
+                .values(
+                    status=JourneyStatus.ACTIVE.value,
+                    pause_until=None,
+                    paused_at=None,
+                    brush_offs=0,
+                    updated_at=now,
+                )
+            )
+        return result.rowcount
 
     def list_with_due_follow_ups(self, now: datetime) -> list[Journey]:
         """List the active Journeys with a step whose agreed time has come.

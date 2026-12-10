@@ -9,47 +9,44 @@ Journey may still be picked. The Director also says whether the latest
 message drifted from the current Journey's stage: code counts it and holds
 the Journey, so its Stage Planner pulls the User back up to the Admin-set
 limit, and on the next Drift the reply asks whether they want to go on now
-or come back another time.
-A Journey nudge the last Casual reply made is shown too, and the Journey the
-User picks from it is carried on (`journey_nudges`).
+or come back another time. Code marks at most one listed Journey as the
+Due Journey, which Zeph should start or carry on at the next Opening; once
+a Journey reaches a natural stop in the Conversation, none is due for the
+rest of it. One due for 2 Conversations without being taken is overdue: the
+Director takes it at the first calm message. While a commitment follow-up
+to ask by today is still waiting, it goes first and none is due.
 Every reply gets a Direction record. The rules are in `direction_rules`.
 """
 
 import logging
 from collections.abc import Mapping, Sequence
-from datetime import datetime
 from uuid import UUID, uuid4
 
+from companion.core.curiosities import CuriosityRaiser
 from companion.core.direction_rules import (
+    CHECK_IN_REASON,
+    NATURAL_STOP_NOTE,
     SUMMARY_REASON,
     DirectionChoice,
     ListedJourney,
-    ListingFacts,
+    commitment_goes_first,
     count_turns,
     decide_drift,
     describe_direction_record,
     describe_listed_journey,
     fallback_choice,
     handoff_choice,
-    journeys_to_list,
+    hold_for_commitment,
+    marked_due_id,
     name_direction,
+    reached_natural_stop,
     read_director_choice,
     skip_reason,
     turns_held,
 )
-from companion.core.formulation_rules import (
-    count_evidence_by_formulation,
-    counts_for,
-    ready_to_share,
-)
-from companion.core.formulation_rules import (
-    limits_from as formulation_limits_from,
-)
-from companion.core.journey_nudges import JourneyNudger, describe_nudge_for_director
+from companion.core.due_journeys import DueJourneyFinder
 from companion.core.journeys import (
     formulations_by_id,
-    invited_journey_ids,
-    journey_cap_reached,
     journey_names,
 )
 from companion.core.memory_retrieval import format_local_time
@@ -58,10 +55,6 @@ from companion.core.models import (
     ChatRole,
     Direction,
     DirectionRecord,
-    Formulation,
-    Journey,
-    JourneyNudge,
-    JourneyStage,
     ModelStep,
     Tier,
     Understanding,
@@ -110,6 +103,11 @@ def describe_current_direction(
     """
     if current is None:
         return "Current Direction: none yet, this is the Conversation's first reply."
+    if current.turns_held == 0 and current.reason == CHECK_IN_REASON:
+        return (
+            f"Current Direction: {name_direction(current, names)}, set by the "
+            f"Check-in Zeph sent on this Due Journey; this is their reply."
+        )
     if current.turns_held == 0:
         return (
             f"Current Direction: {name_direction(current, names)}, set by the "
@@ -130,7 +128,7 @@ def describe_for_director(
     recent: RecentMessages,
     gaps_filled: str = "",
     may_direct_ask: bool = False,
-    nudge_section: str = "",
+    natural_stop: bool = False,
 ) -> str:
     """Write what the Director is given.
 
@@ -149,13 +147,13 @@ def describe_for_director(
             message, written out; "" for none.
         may_direct_ask: Whether it may pick a Direct ask (an Act Tier
             User's).
-        nudge_section: The Journey nudge the last reply made, written out;
-            "" for none.
+        natural_stop: Whether a Journey reached a natural stop in this
+            Conversation, so none is due for the rest of it.
 
     Returns:
         The time, the Understanding, any Journey gaps filled since their
         last message, the current Direction, the earlier Directions, the
-        Journeys it may pick, a Journey nudge the last reply made, the
+        Journeys it may pick (the Due Journey marked), a natural stop, the
         Direct ask when it may pick one and the recent messages.
     """
     earlier_lines = "\n".join(
@@ -164,6 +162,7 @@ def describe_for_director(
     journey_lines = "\n".join(describe_listed_journey(item) for item in listed)
     gaps_section = f"{gaps_filled}\n\n" if gaps_filled else ""
     direct_ask_section = f"{DIRECT_ASK_OPTION}\n\n" if may_direct_ask else ""
+    stop_section = f"{NATURAL_STOP_NOTE}\n\n" if natural_stop else ""
     return (
         f"Time where they are: {format_local_time(snapshot.local_now)}\n\n"
         f"The Understanding of their latest message:\n"
@@ -173,7 +172,7 @@ def describe_for_director(
         f"Earlier Directions in this Conversation, oldest first:\n"
         f"{earlier_lines or 'None yet.'}\n\n"
         f"Journeys you may pick:\n{journey_lines or 'None.'}\n\n"
-        f"{nudge_section}"
+        f"{stop_section}"
         f"{direct_ask_section}"
         f"{describe_recent_messages(recent, snapshot.user.time_zone)}"
     )
@@ -215,7 +214,7 @@ class ConversationDirector:
         repositories: Repositories,
         chat_model: UsageRecordingChatModel,
         clock: Clock,
-        nudger: JourneyNudger,
+        curiosity_raiser: CuriosityRaiser,
     ) -> None:
         """Set up the Director.
 
@@ -224,13 +223,14 @@ class ConversationDirector:
                 Events and Direction records are stored.
             chat_model: Picks the Direction and records the tokens used.
             clock: Tells the current time.
-            nudger: Finds a Journey nudge the last reply made, and keeps the
-                Journey the User picked from it.
+            curiosity_raiser: Lists the Curiosities the Casual reply may ask
+                now, so a commitment follow-up to ask by today goes first.
         """
         self._repositories = repositories
         self._chat_model = chat_model
         self._clock = clock
-        self._nudger = nudger
+        self._curiosity_raiser = curiosity_raiser
+        self._due_journeys = DueJourneyFinder(repositories)
 
     def direct(
         self,
@@ -249,9 +249,12 @@ class ConversationDirector:
         the Director as a reason to change to that Journey's stage. An Act
         Tier User's Director may also pick a Direct ask, so it is asked
         even when no Journey could be picked. A Drift the Director names is
-        counted by `decide_drift`. A Journey nudge the last Casual reply
-        made is shown to the Director, its Journeys may be picked past the
-        weekly cap, and a pick of one accepts the nudge and un-pauses it.
+        counted by `decide_drift`. The Due Journey is marked in the list,
+        so the Director starts or carries it on at an Opening; none after a
+        natural stop, nor while a commitment follow-up goes first, when a
+        pick that would start or move to another Journey becomes Casual. An
+        overdue one is marked so, and the record keeps which Journey was
+        due, so the Conversation-end step can count it.
 
         Args:
             snapshot: The User being answered.
@@ -285,21 +288,27 @@ class ConversationDirector:
             if struggling or safeguard_set_off
             else summary_due_journey(journeys, formulations)
         )
-        nudge = (
-            None
-            if struggling or safeguard_set_off
-            else self._nudger.pending_for_director(conversation_id, current)
+        drift_limit = snapshot.settings.get(JOURNEY_DRIFT_LIMIT)
+        natural_stop = reached_natural_stop(journeys, earlier, drift_limit)
+        may_list_journeys = not (
+            struggling or safeguard_set_off or not journeys or owed_summary or handoff
+        )
+        commitment_first = may_list_journeys and self._commitment_goes_first(
+            snapshot, conversation_id
         )
         listed = (
-            []
-            if struggling
-            or safeguard_set_off
-            or not journeys
-            or owed_summary
-            or handoff
-            else self._list(
-                snapshot, journeys, formulations, names, current, now, nudge
+            self._due_journeys.list_marked(
+                snapshot,
+                journeys,
+                formulations,
+                names,
+                now,
+                current.journey_id if current is not None else None,
+                natural_stop,
+                commitment_first,
             )
+            if may_list_journeys
+            else []
         )
         reason = skip_reason(struggling, safeguard_set_off, listed, may_direct_ask)
         if owed_summary is not None:
@@ -320,24 +329,18 @@ class ConversationDirector:
                 recent,
                 gaps_filled,
                 may_direct_ask,
-                describe_nudge_for_director(nudge, listed),
+                natural_stop,
             )
             asked = self._ask(snapshot, description, listed, may_direct_ask)
-            choice = (
+            choice = hold_for_commitment(
                 asked
                 if asked is not None
-                else fallback_choice(current, listed, may_direct_ask)
+                else fallback_choice(current, listed, may_direct_ask),
+                current,
+                commitment_first,
             )
-        drift = decide_drift(
-            choice,
-            current,
-            earlier,
-            listed,
-            snapshot.settings.get(JOURNEY_DRIFT_LIMIT),
-        )
+        drift = decide_drift(choice, current, earlier, listed, drift_limit)
         choice = drift.choice
-        if nudge is not None:
-            self._nudger.accept_if_picked(nudge, choice.journey_id)
         record = DirectionRecord(
             id=uuid4(),
             user_id=snapshot.user.id,
@@ -352,6 +355,7 @@ class ConversationDirector:
             made_at=now,
             drifted=drift.counted,
             direct_ask=choice.direct_ask,
+            due_journey_id=marked_due_id(listed),
         )
         self._repositories.directions.add(record)
         return record
@@ -400,102 +404,30 @@ class ConversationDirector:
             snapshot.user.id, conversation.started_at
         )
 
-    def _list(
-        self,
-        snapshot: UserSnapshot,
-        journeys: Sequence[Journey],
-        formulations: Mapping[UUID, Formulation],
-        names: Mapping[UUID, str],
-        current: DirectionRecord | None,
-        now: datetime,
-        nudge: JourneyNudge | None,
-    ) -> list[ListedJourney]:
-        """List the Journeys the Director may pick now.
+    def _commitment_goes_first(
+        self, snapshot: UserSnapshot, conversation_id: UUID
+    ) -> bool:
+        """Say whether a commitment follow-up goes before the Due Journey now.
+
+        Only while the Casual reply may ask it: it is among the Curiosities
+        the Curiosity raiser offers now, so the Curiosities Feature, the
+        per-Conversation limit, the pace and the back-off after brush-offs
+        all allow it. Struggling never gets here: code goes Casual first.
 
         Args:
             snapshot: The User being answered.
-            journeys: Their Journeys.
-            formulations: Their Formulations, by ID.
-            names: The Journeys' plain names, by ID.
-            current: The Conversation's latest Direction record; None for none.
-            now: The current time.
-            nudge: The Journey nudge the last reply made; None for none.
-                Its Journeys may be picked past the weekly cap.
+            conversation_id: The Conversation being replied in.
 
         Returns:
-            The Journeys code allows, numbered from 1.
+            True when an offered, waiting commitment follow-up's "ask by"
+            day is today in their time zone.
         """
-        return journeys_to_list(
-            journeys,
-            ListingFacts(
-                names=names,
-                ready_ids=self._ready_ids(snapshot, journeys, formulations, now),
-                invited_ids=invited_journey_ids(
-                    self._repositories, snapshot.user.id, journeys
-                ),
-                nudged_ids=nudge.journey_ids if nudge is not None else (),
-            ),
-            snapshot.tier,
-            now,
-            journey_cap_reached(self._repositories, snapshot, now),
-            current.journey_id if current is not None else None,
+        offered = self._curiosity_raiser.due(
+            snapshot, conversation_id, struggling=False
+        ).offered
+        return commitment_goes_first(
+            [item.curiosity for item in offered], snapshot.today
         )
-
-    def _ready_ids(
-        self,
-        snapshot: UserSnapshot,
-        journeys: Sequence[Journey],
-        formulations: Mapping[UUID, Formulation],
-        now: datetime,
-    ) -> set[UUID]:
-        """Find the Understand Journeys whose Formulation is ready to share.
-
-        Args:
-            snapshot: The User being answered.
-            journeys: Their Journeys.
-            formulations: Their Formulations, by ID.
-            now: The current time.
-
-        Returns:
-            Those Journeys' IDs.
-        """
-        understand = {
-            journey.id: formulations[journey.formulation_id]
-            for journey in journeys
-            if journey.stage == JourneyStage.UNDERSTAND
-            and journey.formulation_id is not None
-            and journey.formulation_id in formulations
-        }
-        if not understand:
-            return set()
-        users_formulations = list(formulations.values())
-        counts_by_id = count_evidence_by_formulation(
-            self._repositories.formulations.list_assessed(snapshot.user.id)
-        )
-        published = {
-            entry.version_id
-            for entry in self._repositories.knowledge_base.published(
-                list(
-                    {
-                        formulation.knowledge_version_id
-                        for formulation in users_formulations
-                    }
-                )
-            )
-        }
-        limits = formulation_limits_from(snapshot.settings)
-        return {
-            journey_id
-            for journey_id, formulation in understand.items()
-            if ready_to_share(
-                formulation,
-                counts_for(formulation, counts_by_id),
-                users_formulations,
-                published,
-                limits,
-                now,
-            )
-        }
 
     def _ask(
         self,

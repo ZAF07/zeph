@@ -91,9 +91,6 @@ const settings: AdminSettings = {
   formulation_knowledge_entries: seeded(5),
   formulations_open_per_pattern: seeded(2),
   formulations_open_per_user: seeded(5),
-  formulations_exploring_at_once: seeded(1),
-  formulation_share_gap_days: seeded(7),
-  formulation_next_share_days: seeded(14),
   curiosity_wait_again_days_gentle: seeded(
     5,
     "Days Zeph waits before asking a gentle User about it again.",
@@ -133,7 +130,7 @@ const settings: AdminSettings = {
   ]),
   journeys_active_at_once: seeded(2),
   journey_asks_per_week: seeded(3),
-  journey_pause_after_no_days: seeded(30),
+  journey_pause_after_no_days: seeded(7),
   journey_follow_up_check_in_window_hours: seeded(24),
   journey_origins_closeness_percent: seeded(60),
   journey_evidence_context_messages: seeded(
@@ -148,9 +145,9 @@ const settings: AdminSettings = {
     2,
     "How many times in a Conversation Zeph pulls a User back to a Journey when they drift off it.",
   ),
-  journey_nudge_wait_days: seeded(
+  journey_rest_after_brush_offs_days: seeded(
     3,
-    "A Journey paused by two brush-offs can be nudged in casual chat only once it has rested this many days.",
+    "When a User brushes a Journey off twice, it rests this many days, then Zeph brings it up again itself.",
   ),
   understand_stage_moves: seeded(
     ["Get curious", "Mirror", "Reframe"],
@@ -164,10 +161,14 @@ const settings: AdminSettings = {
     ["Get curious", "Mirror", "Suggest", "Plan steps"],
     "The Moves the Act Stage Planner may make, one Move name per line.",
   ),
+  invitation_lines_start_reflect: seeded([
+    "Want to look at what this means for you? Now, or another day?",
+  ]),
   invitation_lines_follow_up_time: seeded([
     "When would suit you?",
     "Which day works for you?",
   ]),
+  invitation_lines_start_act: seeded(["Want to try something about this?"]),
   invitation_lines_act_no_formulation: seeded([
     "I could suggest some practices now.",
   ]),
@@ -455,7 +456,7 @@ describe("PlatformSettingsForm", () => {
     const active = screen.getByLabelText("Most active Journeys at once");
     const perWeek = screen.getByLabelText("Journey asks per week");
     const pause = screen.getByLabelText(
-      "Days a Journey pauses after a first no",
+      "Days a Journey rests after a first no",
     );
     const followUpWindow = screen.getByLabelText(
       "Hours a Check-in waits after a Follow-up",
@@ -474,7 +475,7 @@ describe("PlatformSettingsForm", () => {
     }
     expect(active).toHaveValue(2);
     expect(perWeek).toHaveValue(3);
-    expect(pause).toHaveValue(30);
+    expect(pause).toHaveValue(7);
     expect(followUpWindow).toHaveValue(24);
     expect(followUpTime).toHaveValue(
       "When would suit you?\nWhich day works for you?",
@@ -493,6 +494,24 @@ describe("PlatformSettingsForm", () => {
         "Shall we pick a time?",
       ],
     });
+  });
+
+  it("shows the start Reflect and start Act invitation lines in the Journeys section", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<PlatformSettingsForm />);
+    await expandAllGroups(user);
+    const journeys = screen.getByRole("region", { name: "Journeys" });
+    const startReflect = screen.getByLabelText(
+      /Invitation lines: start Reflect/,
+    );
+    const startAct = screen.getByLabelText(/Invitation lines: start Act$/);
+
+    expect(journeys).toContainElement(startReflect);
+    expect(journeys).toContainElement(startAct);
+    expect(startReflect).toHaveValue(
+      "Want to look at what this means for you? Now, or another day?",
+    );
+    expect(startAct).toHaveValue("Want to try something about this?");
   });
 
   it("shows and saves the Moves for the Understand stage, one per line", async () => {
@@ -613,27 +632,48 @@ describe("PlatformSettingsForm", () => {
     });
   });
 
-  it("shows and saves the nudge wait, with its hint", async () => {
+  it("shows and saves the rest after two brush-offs, with its hint", async () => {
     const user = userEvent.setup();
     renderWithQueries(<PlatformSettingsForm />);
     await expandAllGroups(user);
-    const wait = await screen.findByLabelText(
-      "Days before a nudge on a paused Journey",
+    const rest = await screen.findByLabelText(
+      "Days a Journey rests after two brush-offs",
     );
-    expect(wait).toHaveValue(3);
+    expect(rest).toHaveValue(3);
     expect(
       screen.getByText(
-        "A Journey paused by two brush-offs can be nudged in casual chat only once it has rested this many days.",
+        "When a User brushes a Journey off twice, it rests this many days, then Zeph brings it up again itself.",
       ),
     ).toBeInTheDocument();
 
-    await user.clear(wait);
-    await user.type(wait, "5");
+    await user.clear(rest);
+    await user.type(rest, "5");
     await user.click(screen.getByRole("button", { name: "Save settings" }));
 
     expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
-      journey_nudge_wait_days: 5,
+      journey_rest_after_brush_offs_days: 5,
     });
+  });
+
+  it("shows the rest after a first no and no share limits", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<PlatformSettingsForm />);
+    await expandAllGroups(user);
+
+    expect(
+      await screen.findByLabelText("Days a Journey rests after a first no"),
+    ).toHaveValue(7);
+    expect(
+      screen.queryByLabelText("Most Formulations being explored at once"),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByLabelText("Days between shared Formulations"),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByLabelText(
+        "Days before sharing the next Formulation without a reaction",
+      ),
+    ).not.toBeInTheDocument();
   });
 
   it("won't save an empty invitation lines list", async () => {

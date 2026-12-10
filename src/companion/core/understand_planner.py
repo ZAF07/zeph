@@ -26,28 +26,31 @@ from companion.core.formulation_rules import (
     counts_for,
     ready_to_share,
 )
-from companion.core.formulation_rules import (
-    limits_from as formulation_limits_from,
-)
 from companion.core.journey_evidence import WITH_CONTEXT
 from companion.core.journey_rules import (
     EXIT_CRITERIA_SETTINGS,
     STEP_GOALS,
     STEP_NAMES,
+    ask_for,
+    awaits_invitation,
+    limits_from,
+    may_start_another,
     next_step,
     start_step,
 )
-from companion.core.journeys import formulations_by_id, journey_names
+from companion.core.journeys import (
+    JourneySteering,
+    formulations_by_id,
+    journey_cap_reached,
+    journey_names,
+)
 from companion.core.life_map import list_life_areas
 from companion.core.life_threads import RemindedThread, describe_reminded_threads
 from companion.core.memory_retrieval import SavedMemory, format_local_time
 from companion.core.models import (
-    Curiosity,
-    CuriosityState,
     Direction,
     Formulation,
     Journey,
-    JourneyAsk,
     JourneyAskRaiser,
     JourneyStage,
     JourneyStatus,
@@ -105,7 +108,6 @@ logger = logging.getLogger(__name__)
 UNDERSTAND_KNOWLEDGE_TYPES = frozenset(
     {KnowledgeType.CONSTRUCT, KnowledgeType.MECHANISM}
 )
-ASKED_STEPS = frozenset({JourneyStepName.SHARE, JourneyStepName.VALIDATE})
 POINT_STEPS = frozenset({JourneyStepName.VALIDATE, JourneyStepName.RECOGNISE})
 SUMMARY_STEP_AIM = (
     "Sum up what they recognised, in their words, and say it's on their Dashboard."
@@ -301,10 +303,7 @@ def understand_reply_brief(
 
 
 def formulation_ready_to_share(
-    repositories: Repositories,
-    snapshot: UserSnapshot,
-    formulation: Formulation,
-    now: datetime,
+    repositories: Repositories, snapshot: UserSnapshot, formulation: Formulation
 ) -> bool:
     """Say whether a Formulation is ready to share, by code's rule.
 
@@ -312,13 +311,11 @@ def formulation_ready_to_share(
         repositories: Where Formulations and Knowledge are stored.
         snapshot: Its User.
         formulation: The Formulation.
-        now: The current time.
 
     Returns:
-        True when `ready_to_share` holds for it now.
+        True when `ready_to_share` holds for it.
     """
     store = repositories.formulations
-    users_formulations = store.list_for_user(snapshot.user.id)
     counts_by_id = count_evidence_by_formulation(store.list_assessed(snapshot.user.id))
     published = {
         entry.version_id
@@ -326,14 +323,7 @@ def formulation_ready_to_share(
             [formulation.knowledge_version_id]
         )
     }
-    return ready_to_share(
-        formulation,
-        counts_for(formulation, counts_by_id),
-        users_formulations,
-        published,
-        formulation_limits_from(snapshot.settings),
-        now,
-    )
+    return ready_to_share(formulation, counts_for(formulation, counts_by_id), published)
 
 
 def open_understand_journey(
@@ -386,7 +376,7 @@ def reach_explore_if_ready(
     step = next_step(journey)
     if step is None or step.step != JourneyStepName.EXPLORE:
         return journey
-    ready = formulation_ready_to_share(repositories, snapshot, formulation, now)
+    ready = formulation_ready_to_share(repositories, snapshot, formulation)
     reached = explore_reached_if_ready(journey, ready, now)
     if reached != journey:
         repositories.journeys.save(reached)
@@ -421,6 +411,47 @@ def ask_understand_stage_planner_model(
     )
 
 
+def reflect_journey_to_offer(
+    journeys: Sequence[Journey],
+    formulation: Formulation,
+    tier: Tier,
+    active_at_once: int,
+    cap_reached: bool,
+) -> Journey | None:
+    """Find the Reflect Journey a recognition summary offers, if any.
+
+    Args:
+        journeys: The User's Journeys.
+        formulation: The recognised Formulation.
+        tier: Their Tier.
+        active_at_once: The Admin-set limit on started, active Journeys.
+        cap_reached: Whether Zeph used up its weekly Journey starts.
+
+    Returns:
+        The Formulation's Reflect Journey, active and waiting for its
+        invitation, while their Tier includes Reflect, they have room for
+        another active Journey and the weekly cap isn't reached; None
+        otherwise.
+    """
+    if (
+        not tier.includes(Tier.REFLECT)
+        or cap_reached
+        or not may_start_another(journeys, active_at_once)
+    ):
+        return None
+    return next(
+        (
+            journey
+            for journey in journeys
+            if journey.formulation_id == formulation.id
+            and journey.stage == JourneyStage.REFLECT
+            and journey.status == JourneyStatus.ACTIVE
+            and awaits_invitation(journey)
+        ),
+        None,
+    )
+
+
 class UnderstandStagePlanner:
     """Plans each reply on an Understand Journey, and keeps its form."""
 
@@ -441,6 +472,7 @@ class UnderstandStagePlanner:
         self._repositories = repositories
         self._chat_model = chat_model
         self._clock = clock
+        self._steering = JourneySteering(repositories, clock)
 
     def plan(
         self,
@@ -495,6 +527,7 @@ class UnderstandStagePlanner:
                 recent,
                 owed,
                 formulations[owed.formulation_id],
+                journeys,
                 journey_names(journeys, formulations),
                 now,
             )
@@ -585,14 +618,16 @@ class UnderstandStagePlanner:
     ) -> None:
         """Keep the step the sent reply worked on, or the summary it gave.
 
-        A summary marks the Formulation summed up and the Reflect invitation
-        it offered raised in the Conversation, so Conversation-end Journey
-        judging applies their answer as for any invitation. Otherwise the
-        step is marked in progress. A Share or Validate step is also
-        kept as a Journey ask raised by Zeph, so it counts toward the weekly
-        cap and Journey judging applies "not now", a time, "no" and
-        brush-offs at Conversation end, as for a stage invitation. Explore
-        is quiet evidence-gathering and is not kept as an ask.
+        A summary marks the Formulation summed up and keeps the Reflect
+        invitation it offered as an ask on that Journey's first step, so
+        Conversation-end Journey judging applies their answer as for any
+        stage invitation. Otherwise the step is marked in progress. Every
+        step is also kept as a Journey ask raised by Zeph, so Journey
+        judging reads the User's answer at Conversation end: at Share and
+        Validate "not now", a time, "no" and brush-offs, as for a stage
+        invitation; at Explore, which is quiet, only a clear "I don't want
+        to talk about this", as a "no". The ask that starts the Journey
+        counts toward the weekly cap.
 
         Args:
             snapshot: The User the reply went to.
@@ -601,7 +636,7 @@ class UnderstandStagePlanner:
         """
         now = self._clock.now()
         if planned.summed_up is not None:
-            self._record_summary(conversation_id, planned, now)
+            self._record_summary(snapshot, conversation_id, planned, now)
             return
         journey = planned.journey
         step = next(
@@ -610,16 +645,10 @@ class UnderstandStagePlanner:
         )
         if step is None:
             return
-        if step.step in ASKED_STEPS or planned.asks_to_go_on:
-            self._repositories.journeys.record_ask(
-                snapshot.user.id,
-                JourneyAsk(
-                    journey_step_id=step.id,
-                    conversation_id=conversation_id,
-                    asked_at=now,
-                    raised_by=JourneyAskRaiser.ZEPH,
-                ),
-            )
+        self._repositories.journeys.record_ask(
+            snapshot.user.id,
+            ask_for(journey, step, conversation_id, now, JourneyAskRaiser.ZEPH),
+        )
         if step.status == JourneyStepStatus.PENDING:
             self._repositories.journeys.save(start_step(journey, step.id, now))
 
@@ -630,6 +659,7 @@ class UnderstandStagePlanner:
         recent: RecentMessages,
         journey: Journey,
         formulation: Formulation,
+        journeys: Sequence[Journey],
         names: Mapping[UUID, str],
         now: datetime,
     ) -> PlannedStage:
@@ -641,19 +671,26 @@ class UnderstandStagePlanner:
             recent: The Recent Messages, ending with the Message.
             journey: The recognised Formulation's Understand Journey.
             formulation: The recognised Formulation.
+            journeys: The User's Journeys.
             names: Each named Journey's plain name, by ID.
             now: The current time.
 
         Returns:
             The saved form, at Recognise, and a Brief to sum it up in their
-            words, say it is on their Dashboard and offer the waiting
-            Reflect invitation, if any.
+            words, say it is on their Dashboard and offer its Reflect
+            Journey, if one waits for its invitation.
         """
         points = points_counted(
             self._repositories.recognition_points.list_for_formulation(formulation.id),
             formulation.shared_at,
         )
-        invitation = self._waiting_invitation(snapshot, formulation)
+        offered = reflect_journey_to_offer(
+            journeys,
+            formulation,
+            snapshot.tier,
+            limits_from(snapshot.settings).active_at_once,
+            journey_cap_reached(self._repositories, snapshot, now),
+        )
         stage_plan = StagePlan(
             id=uuid4(),
             user_id=snapshot.user.id,
@@ -671,7 +708,7 @@ class UnderstandStagePlanner:
             aim=(
                 f'What this reply is for: the Understand Journey on "{name}": '
                 f"they recognised it.\n"
-                f"{summary_aim(formulation, points, invitation is not None)}"
+                f"{summary_aim(formulation, points, offered is not None)}"
             ),
             tone=mood_lines(understanding),
         )
@@ -681,43 +718,20 @@ class UnderstandStagePlanner:
             knowledge=None,
             journey=journey,
             summed_up=formulation,
-            invitation=invitation,
-        )
-
-    def _waiting_invitation(
-        self, snapshot: UserSnapshot, formulation: Formulation
-    ) -> Curiosity | None:
-        """Find the waiting Reflect invitation on a recognised Formulation.
-
-        Args:
-            snapshot: Its User.
-            formulation: The Formulation.
-
-        Returns:
-            The invitation while it waits and their Tier includes Reflect;
-            None otherwise.
-        """
-        if not snapshot.tier.includes(Tier.REFLECT):
-            return None
-        invitations = self._repositories.curiosities.list_journey_invitations(
-            snapshot.user.id
-        )
-        return next(
-            (
-                curiosity
-                for curiosity in invitations
-                if curiosity.formulation_id == formulation.id
-                and curiosity.state == CuriosityState.WAITING
-            ),
-            None,
+            offered_journey=offered,
         )
 
     def _record_summary(
-        self, conversation_id: UUID, planned: PlannedStage, now: datetime
+        self,
+        snapshot: UserSnapshot,
+        conversation_id: UUID,
+        planned: PlannedStage,
+        now: datetime,
     ) -> None:
         """Keep that a recognition was summed up, and the invitation it offered.
 
         Args:
+            snapshot: The User the summary went to.
             conversation_id: The Conversation the summary was sent in.
             planned: The summary planned.
             now: The current time.
@@ -726,9 +740,9 @@ class UnderstandStagePlanner:
         self._repositories.formulations.update_statuses(
             [replace(planned.summed_up, recognition_summed_up_at=now, updated_at=now)]
         )
-        if planned.invitation is not None:
-            self._repositories.curiosities.mark_raised(
-                [planned.invitation.id], conversation_id, now
+        if planned.offered_journey is not None:
+            self._steering.record_invitation(
+                snapshot, conversation_id, planned.offered_journey, starts_now=False
             )
 
     def _knowledge(

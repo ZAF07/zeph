@@ -2,7 +2,8 @@
 
 At Conversation end, one model call judges each Journey item raised in the
 Conversation: a stage invitation asked (now, a time, not now, no, brushed
-off) and each step taken (reached, not reached, brushed off, a time, no).
+off), which is a Journey ask on a Reflect or Act Journey still not started,
+and each step taken (reached, not reached, brushed off, a time, no).
 For Act steps it also gives the practice chosen, the plan agreed, how a try
 went and the Review's result, judged by meaning. Code then applies it with
 the Journey and Change Plan rules. With no Journey raised it makes no call.
@@ -12,7 +13,7 @@ import json
 import logging
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
-from datetime import date, datetime, timedelta
+from datetime import datetime
 from enum import StrEnum
 from uuid import UUID, uuid4
 from zoneinfo import ZoneInfo
@@ -34,15 +35,16 @@ from companion.core.journey_rules import (
     accept_invitation,
     apply_brush_off,
     apply_no,
+    awaits_invitation,
     finish_change,
     formulation_of,
-    is_held_by_brush_offs,
     keep_next_try,
     limits_from,
     plan_follow_ups,
     reach_step,
     record_try,
     reopen_from,
+    rest_until,
     schedule_step,
     skip_step,
     step_of,
@@ -53,10 +55,6 @@ from companion.core.models import (
     ChatLine,
     ChatRole,
     ConversationMessage,
-    Curiosity,
-    CuriosityAim,
-    CuriosityChanges,
-    CuriosityState,
     EvidenceContext,
     Formulation,
     Journey,
@@ -70,7 +68,6 @@ from companion.core.models import (
     ModelStep,
     Reflection,
     ReviewResult,
-    ThreadReaction,
     UserSnapshot,
 )
 from companion.core.platform_settings import (
@@ -81,7 +78,7 @@ from companion.core.platform_settings import (
     thinking_to_use,
 )
 from companion.core.ports import Clock, Embedder, Repositories
-from companion.core.timing import local_now
+from companion.core.timing import day_span, local_now
 from companion.core.transcripts import to_transcript_lines
 from companion.core.understanding import is_whole_number
 from companion.core.usage import UsageRecordingChatModel
@@ -113,6 +110,7 @@ class JourneyAnswer(StrEnum):
     UNSURE = "unsure"
 
 
+EXPLORE_ANSWERS_APPLIED = frozenset({JourneyAnswer.NO, JourneyAnswer.TIME})
 REVIEW_ANSWERS: Mapping[JourneyAnswer, ReviewResult] = {
     JourneyAnswer.PART_OF_LIFE: ReviewResult.PART_OF_LIFE,
     JourneyAnswer.NEEDS_ADJUSTING: ReviewResult.NEEDS_ADJUSTING,
@@ -148,10 +146,11 @@ class JourneyItem:
 
     Attributes:
         journey: The Journey.
-        step: The step it is about: the step taken, or the step an
-            invitation targets.
+        step: The step it is about: the step taken, or the first step a
+            stage invitation asks them to start.
         formulation: The Journey's Formulation; None for none.
-        invitation: The invitation Curiosity raised; None for a step taken.
+        is_invitation: Whether it is the stage invitation of a Reflect or
+            Act Journey still not started, rather than a step taken.
         change_plan: The Act Journey's Change Plan; None for none.
         practices: The practices Pick a practice could offer; none for
             other steps.
@@ -160,7 +159,7 @@ class JourneyItem:
     journey: Journey
     step: JourneyStep
     formulation: Formulation | None
-    invitation: Curiosity | None = None
+    is_invitation: bool = False
     change_plan: ChangePlan | None = None
     practices: tuple[KnowledgeEntry, ...] = ()
 
@@ -197,8 +196,6 @@ class AppliedJudgement:
 
     Attributes:
         journey: The Journey as it should be stored; None to delete it.
-        invitation: The invitation Curiosity as it should now stand; None
-            for a step, or when its Journey is deleted.
         reflection: The Reflection to keep, when "What I see now" was
             reached; None otherwise.
         change_plan: The Change Plan as it should be stored, when an Act
@@ -206,7 +203,6 @@ class AppliedJudgement:
     """
 
     journey: Journey | None
-    invitation: Curiosity | None = None
     reflection: Reflection | None = None
     change_plan: ChangePlan | None = None
 
@@ -214,7 +210,6 @@ class AppliedJudgement:
 def list_items_raised(
     journeys: Sequence[Journey],
     formulations: Mapping[UUID, Formulation],
-    invitations_raised: Sequence[Curiosity],
     steps_asked: Sequence[UUID],
 ) -> dict[int, JourneyItem]:
     """List the Journey items raised in a Conversation, numbered.
@@ -222,15 +217,15 @@ def list_items_raised(
     Args:
         journeys: The User's Journeys.
         formulations: Their Formulations, by ID.
-        invitations_raised: The invitation Curiosities raised in it.
-        steps_asked: The Journey Steps taken in it, by ID.
+        steps_asked: The Journey Steps raised in it, by ID, a stage
+            invitation's first step among them.
 
     Returns:
-        The items by number from 1, a Journey's invitation before its step;
-        an invitation or step whose Journey is gone or ended is left out,
-        e.g. an Understand Journey ended when its Formulation was made, and
-        so is a step already reached or skipped, e.g. by a Step Check
-        mid-Conversation.
+        The items by number from 1, in the order asked. A step of a Reflect
+        or Act Journey still not started is its stage invitation. A step
+        whose Journey is gone or ended is left out, e.g. an Understand
+        Journey ended when its Formulation was made, and so is a step
+        already reached or skipped, e.g. by a Step Check mid-Conversation.
     """
     by_step: dict[UUID, Journey] = {
         step.id: journey
@@ -240,17 +235,6 @@ def list_items_raised(
     }
     steps = {step.id: step for journey in journeys for step in journey.steps}
     items: list[JourneyItem] = []
-    for curiosity in invitations_raised:
-        if curiosity.journey_step_id in by_step:
-            journey = by_step[curiosity.journey_step_id]
-            items.append(
-                JourneyItem(
-                    journey=journey,
-                    step=steps[curiosity.journey_step_id],
-                    formulation=formulation_of(journey, formulations),
-                    invitation=curiosity,
-                )
-            )
     for step_id in dict.fromkeys(steps_asked):
         if step_id in by_step and steps[step_id].status not in (
             JourneyStepStatus.REACHED,
@@ -262,6 +246,7 @@ def list_items_raised(
                     journey=journey,
                     step=steps[step_id],
                     formulation=formulation_of(journey, formulations),
+                    is_invitation=awaits_invitation(journey),
                 )
             )
     return dict(enumerate(items, start=1))
@@ -287,7 +272,7 @@ def describe_item(number: int, item: JourneyItem, time_zone: str | None) -> str:
         else ""
     )
     stage = item.journey.stage.value.capitalize()
-    if item.invitation is not None:
+    if item.is_invitation:
         kind = (
             f"asked once more whether they want to go on with {stage}"
             if item.journey.no_count
@@ -496,78 +481,40 @@ def read_plan(value: object, time_zone: str | None) -> AgreedPlan | None:
     )
 
 
-def invitation_after(
-    invitation: Curiosity, closed: bool, ask_again_from: date
-) -> Curiosity:
-    """Say where an invitation Curiosity stands once its answer is applied.
-
-    Args:
-        invitation: The invitation, raised in the Conversation.
-        closed: Whether its job is done.
-        ask_again_from: The first day it may be asked again, when it waits
-            again.
-
-    Returns:
-        It closed, or waiting again from that day.
-    """
-    if closed:
-        return replace(invitation, state=CuriosityState.CLOSED)
-    return replace(invitation, state=CuriosityState.WAITING, not_before=ask_again_from)
-
-
 def apply_to_invitation(
     journey: Journey,
-    invitation: Curiosity,
     judgement: Judgement | None,
     now: datetime,
     limits: JourneyLimits,
-    ask_again_from: date,
+    ask_again_at: datetime,
 ) -> AppliedJudgement:
     """Apply the User's answer to a stage invitation.
 
     Args:
-        journey: The Journey invited.
-        invitation: The invitation Curiosity.
+        journey: The Reflect or Act Journey invited, not started yet.
         judgement: How they answered; None when it wasn't judged.
         now: The current time.
         limits: The Admin-set Journey limits.
-        ask_again_from: The first day an invitation not answered yet may be
-            asked again.
+        ask_again_at: When an invitation not answered yet may be asked
+            again: the start of the User's next day.
 
     Returns:
-        Yes now or at a time starts the Journey (or carries it on after a
-        pause) and closes the invitation; "no" pauses it, or a second time
-        deletes it; a brush-off counts, and two pause it and close the
-        invitation; "not now" without a time, or no answer, asks again
-        later.
+        Yes now or at a time starts the Journey (at that time if they gave
+        one). "No" rests it, or a second time ends it: None, to delete it.
+        A brush-off counts, and two rest it. "Not now" without a time, or no
+        answer, rests it until `ask_again_at`, so it is due again from then.
     """
     answer = judgement.answer if judgement else None
     if answer in (JourneyAnswer.NOW, JourneyAnswer.TIME):
         at = judgement.time if judgement else None
-        return AppliedJudgement(
-            journey=accept_invitation(journey, now, at),
-            invitation=invitation_after(invitation, True, ask_again_from),
-        )
+        return AppliedJudgement(journey=accept_invitation(journey, now, at))
     if answer == JourneyAnswer.NO:
-        paused = apply_no(journey, now, limits.pause_after_no)
-        if paused is None:
-            return AppliedJudgement(journey=None)
-        return AppliedJudgement(
-            journey=paused,
-            invitation=invitation_after(invitation, True, ask_again_from),
-        )
+        return AppliedJudgement(journey=apply_no(journey, now, limits.pause_after_no))
     if answer == JourneyAnswer.BRUSHED_OFF:
-        brushed = apply_brush_off(journey, now)
         return AppliedJudgement(
-            journey=brushed,
-            invitation=invitation_after(
-                invitation, is_held_by_brush_offs(brushed), ask_again_from
-            ),
+            journey=apply_brush_off(journey, now, limits.rest_after_brush_offs)
         )
-    return AppliedJudgement(
-        journey=journey,
-        invitation=invitation_after(invitation, False, ask_again_from),
-    )
+    return AppliedJudgement(journey=rest_until(journey, ask_again_at, now))
 
 
 def apply_to_step(
@@ -591,7 +538,7 @@ def apply_to_step(
         words also keeps their Reflection and ends the Journey, and with no
         words of theirs it stays as it is. At Origins, avoiding it or
         brushing it off skips it. Elsewhere a time stores it on the step, a
-        brush-off counts (two pause the Journey) and "no" pauses it, or a
+        brush-off counts (two rest the Journey) and "no" rests it, or a
         second time deletes it; anything else leaves it as it is.
     """
     answer = judgement.answer if judgement else None
@@ -624,7 +571,9 @@ def apply_to_step(
             journey=schedule_step(journey, step.id, judgement.time, now)
         )
     if answer in (JourneyAnswer.BRUSHED_OFF, JourneyAnswer.AVOIDED):
-        return AppliedJudgement(journey=apply_brush_off(journey, now))
+        return AppliedJudgement(
+            journey=apply_brush_off(journey, now, limits.rest_after_brush_offs)
+        )
     if answer == JourneyAnswer.NO:
         return AppliedJudgement(journey=apply_no(journey, now, limits.pause_after_no))
     return AppliedJudgement(journey=journey)
@@ -767,37 +716,30 @@ def apply_to_act_step(
     return applied
 
 
-def reaction_for(judgement: Judgement | None) -> ThreadReaction:
-    """Say how the User took an invitation, for the Curiosity pace.
-
-    Args:
-        judgement: How they answered; None when it wasn't judged.
-
-    Returns:
-        Brushed off for a brush-off; engaged otherwise.
-    """
-    if judgement is not None and judgement.answer == JourneyAnswer.BRUSHED_OFF:
-        return ThreadReaction.BRUSHED_OFF
-    return ThreadReaction.ENGAGED
-
-
 def left_to_the_step_check(item: JourneyItem, judgement: Judgement | None) -> bool:
-    """Say whether a judged "reached" is left for the Step Check to decide.
+    """Say whether a judgement is left for the Step Check or code to decide.
 
     Validate ends recognised, revised or rejected, which only the Step Check
     tells apart; the final sweep still applies a time, "no" and brush-offs.
+    Explore is quiet: the User doesn't know about the Journey, so brushing
+    it off means nothing and code reaches it once the Formulation is ready
+    to share. Only a clear "I don't want to talk about this" (a "no"), or a
+    time agreed after a drift ask to go on now or later, counts.
 
     Args:
         item: The step item judged.
         judgement: How it was judged; None when it wasn't.
 
     Returns:
-        True for an Understand Journey's Validate judged reached.
+        True for an Understand Journey's Validate judged reached, and for
+        its Explore judged anything but "no" or a time.
     """
+    if judgement is None or item.journey.stage != JourneyStage.UNDERSTAND:
+        return False
+    if item.step.step == JourneyStepName.EXPLORE:
+        return judgement.answer not in EXPLORE_ANSWERS_APPLIED
     return (
-        judgement is not None
-        and judgement.answer == JourneyAnswer.REACHED
-        and item.journey.stage == JourneyStage.UNDERSTAND
+        judgement.answer == JourneyAnswer.REACHED
         and item.step.step == JourneyStepName.VALIDATE
     )
 
@@ -819,7 +761,7 @@ def judged_by_step_check(item: JourneyItem, last_said_at: datetime) -> bool:
         latest message, and for Review whose result was kept after it.
     """
     change_plan = item.change_plan
-    if change_plan is None or item.invitation is not None:
+    if change_plan is None or item.is_invitation:
         return False
     if item.step.step == JourneyStepName.TRY_AND_FOLLOW_UP:
         return bool(change_plan.tries) and change_plan.tries[-1].at >= last_said_at
@@ -895,7 +837,7 @@ class JourneyJudge:
         """Set up the judge.
 
         Args:
-            repositories: Where Journeys, Formulations, Curiosities and
+            repositories: Where Journeys, Formulations, Journey asks and
                 Change Plans are stored.
             chat_model: Judges the answers and records the tokens used.
             embedder: Finds the practices Pick a practice could offer, by
@@ -916,8 +858,8 @@ class JourneyJudge:
         """Judge and apply the Journey items raised in an ended Conversation.
 
         No call is made when none was raised. An unreadable answer is asked
-        again once; if it is still unreadable, invitations wait to be asked
-        again and steps stay as they are. A step's outcome is kept only
+        again once; if it is still unreadable, stage invitations rest until the
+        User's next day and steps stay as they are. A step's outcome is kept only
         when it is the User's words, word for word from their messages, and
         is kept with the exchange around it and the note on what it shows.
         The Gap notes kept in the Conversation on the Journeys judged are
@@ -930,13 +872,8 @@ class JourneyJudge:
         """
         repositories = self._repositories
         user_id = snapshot.user.id
-        invitations = [
-            curiosity
-            for curiosity in repositories.curiosities.list_raised_in(conversation_id)
-            if curiosity.aim == CuriosityAim.JOURNEY_INVITATION
-        ]
         asked = repositories.journeys.list_asked_in(conversation_id)
-        if not invitations and not asked:
+        if not asked:
             return
         items = list_items_raised(
             repositories.journeys.list_for_user(user_id),
@@ -944,7 +881,6 @@ class JourneyJudge:
                 formulation.id: formulation
                 for formulation in repositories.formulations.list_for_user(user_id)
             },
-            invitations,
             [ask.journey_step_id for ask in asked],
         )
         if not items:
@@ -1007,7 +943,7 @@ class JourneyJudge:
             The item with its Change Plan, and at Pick a practice the
             practices Zeph could offer; as it was for anything else.
         """
-        if item.journey.stage != JourneyStage.ACT or item.invitation is not None:
+        if item.journey.stage != JourneyStage.ACT or item.is_invitation:
             return item
         change_plan = self._repositories.change_plans.get_for_journey(item.journey.id)
         practices = (
@@ -1037,10 +973,8 @@ class JourneyJudge:
             now: The current time.
         """
         limits = limits_from(snapshot.settings)
-        ask_again_from = snapshot.today + timedelta(days=1)
+        ask_again_at = day_span(snapshot.today, snapshot.user.time_zone)[1]
         current: dict[UUID, Journey | None] = {}
-        invitations: list[Curiosity] = []
-        reactions: dict[UUID, ThreadReaction] = {}
         reflections: list[Reflection] = []
         change_plans: dict[UUID, ChangePlan] = {}
         formulations_shared: list[Formulation] = []
@@ -1050,7 +984,11 @@ class JourneyJudge:
             if journey is None:
                 continue
             judgement = judgements.get(number)
-            if item.journey.stage == JourneyStage.ACT and item.invitation is None:
+            if item.is_invitation:
+                applied = apply_to_invitation(
+                    journey, judgement, now, limits, ask_again_at
+                )
+            elif item.journey.stage == JourneyStage.ACT:
                 applied = apply_to_act_step(
                     replace(
                         item,
@@ -1063,13 +1001,6 @@ class JourneyJudge:
                 )
                 if applied.change_plan is not None:
                     change_plans[journey_id] = applied.change_plan
-            elif item.invitation is not None:
-                applied = apply_to_invitation(
-                    journey, item.invitation, judgement, now, limits, ask_again_from
-                )
-                if applied.invitation is not None:
-                    invitations.append(applied.invitation)
-                    reactions[applied.invitation.id] = reaction_for(judgement)
             elif left_to_the_step_check(item, judgement):
                 applied = AppliedJudgement(journey=journey)
             else:
@@ -1083,12 +1014,6 @@ class JourneyJudge:
         originals = {item.journey.id: item.journey for item in items.values()}
         with self._repositories.transaction() as transaction:
             repositories = transaction.repositories
-            if invitations:
-                repositories.curiosities.save_changes(
-                    CuriosityChanges(
-                        added=[], updated=[], reactions=reactions, judged=invitations
-                    )
-                )
             for journey_id, journey in current.items():
                 if journey is None:
                     repositories.journeys.delete_and_remember_decline(

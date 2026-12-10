@@ -25,7 +25,6 @@ from companion.core.held_learning_aims import (
     describe_progress,
     learned_curiosity_ids,
 )
-from companion.core.journeys import may_invite_now
 from companion.core.life_map import list_life_areas, read_life_area, whole_life_map
 from companion.core.life_threads import (
     MOST_THREADS_AT_CONVERSATION_END,
@@ -120,7 +119,7 @@ HOW_TO_RAISE_WORDS = {
     ),
 }
 AIMS_NEVER_ASKED_IN_A_CHECK_IN = frozenset(
-    {CuriosityAim.LIFE_MAP, CuriosityAim.FILL_A_GAP, CuriosityAim.JOURNEY_INVITATION}
+    {CuriosityAim.LIFE_MAP, CuriosityAim.FILL_A_GAP}
 )
 AIMS_THE_KEEPING_MODEL_NEVER_GIVES = frozenset(
     {
@@ -131,9 +130,6 @@ AIMS_THE_KEEPING_MODEL_NEVER_GIVES = frozenset(
     }
 )
 AIMS_LAST_IN_THEIR_GROUP = frozenset({CuriosityAim.LIFE_MAP, CuriosityAim.FILL_A_GAP})
-AIMS_WEIGHED_WITH_GUESSES = frozenset({CuriosityAim.JOURNEY_INVITATION})
-AIMS_JUDGED_BY_JOURNEY_JUDGING = frozenset({CuriosityAim.JOURNEY_INVITATION})
-AIMS_THE_KEEPING_MODEL_NEVER_SEES_WAITING = AIMS_JUDGED_BY_JOURNEY_JUDGING
 LIFE_AREAS_HEADER = (
     "Life areas, each with what Zeph is still missing about it. A Life Map "
     'Curiosity names one as its "area":'
@@ -156,13 +152,6 @@ AIM_WORDS = {
     CuriosityAim.LEARNING_AIM: (
         "what Zeph was trying to understand in an earlier Conversation and "
         "didn't finish"
-    ),
-    CuriosityAim.JOURNEY_INVITATION: (
-        "invite them to start the next stage with a possible reason they "
-        "recognised (what it means for their life, or a change to try), now "
-        "or another day. Ask it only at an opening: a "
-        "pause, a topic winding down, a casual hello, or something they said "
-        "that leads there; never mid-story, upset, busy or leaving"
     ),
 }
 TREATMENT_WORDS = {
@@ -384,12 +373,11 @@ def due_curiosity_sort_key(
         Its group, then whether it is a Life Map one (those go last in the
         group, since they wait for an opening or a calm pause), then when it was
         saved, so the oldest goes first. The groups are: last day to ask
-        today, then tomorrow, then guesses and Curiosities that invite to a
-        Journey stage, then the rest.
+        today, then tomorrow, then guesses, then the rest.
     """
     if curiosity.not_after is not None and curiosity.not_after <= today + ONE_DAY:
         group = (curiosity.not_after - today).days
-    elif curiosity.guess or curiosity.aim in AIMS_WEIGHED_WITH_GUESSES:
+    elif curiosity.guess:
         group = 2
     else:
         group = 3
@@ -606,15 +594,12 @@ def describe_purpose_and_target(
         area_names: Each life area's name.
 
     Returns:
-        E.g. " Purpose: Life Map (work: Work and career)." or " Purpose:
-        Journey (an invitation to its next stage)."; "" for one saved before
-        purposes.
+        E.g. " Purpose: Life Map (work: Work and career)."; "" for any
+        other.
     """
     if curiosity.purpose == CuriosityPurpose.LIFE_MAP and curiosity.life_area:
         area = curiosity.life_area
         return f" Purpose: Life Map ({area.value}: {area_names.get(area, area.value)})."
-    if curiosity.purpose == CuriosityPurpose.JOURNEY:
-        return " Purpose: Journey (an invitation to its next stage)."
     return ""
 
 
@@ -881,9 +866,7 @@ class CuriosityRaiser:
             when Curiosities doesn't work for the User, they are struggling,
             the Conversation raised as many as it may, or the pace doesn't
             allow one yet. A Curiosity a Learning Aim of this Conversation
-            marked learned is never among them, nor followed up, nor a
-            Journey invitation while their Tier doesn't include Reflect or
-            Zeph has used up its Journey asks for the week. The one
+            marked learned is never among them, nor followed up. The one
             Zeph is following up in this Conversation, if any, and the
             topics they asked to drop are always there; while they are
             struggling it may not be followed up.
@@ -919,14 +902,12 @@ class CuriosityRaiser:
             or not self._pace_allows(snapshot, conversation_id)
         ):
             return due_here
-        may_invite = may_invite_now(self._repositories, snapshot, self._clock.now())
         waiting = [
             curiosity
             for curiosity in due_curiosities(
                 store.list_waiting(snapshot.user.id), snapshot
             )
             if curiosity.id not in learned_here
-            and (may_invite or curiosity.aim != CuriosityAim.JOURNEY_INVITATION)
         ]
         return replace(
             due_here,
@@ -2099,9 +2080,8 @@ class CuriosityKeeper:
         """Update the User's Curiosities from an ended Conversation.
 
         The model sees the User's Memory Items, the Threads the Conversation
-        touches, their waiting Curiosities and those raised in it (never a
-        Journey invitation, waiting or raised: Journey judging judges those),
-        the Formulations shared in it, to judge how they were taken, those
+        touches, their waiting Curiosities and those raised in it, the
+        Formulations shared in it, to judge how they were taken, those
         raised recently, the next Move the Companion had in mind but never
         made, and the Learning Aims Zeph held in it.
         An unreadable answer is asked again once; if it is still unreadable
@@ -2124,11 +2104,7 @@ class CuriosityKeeper:
         store = self._repositories.curiosities
         user_id = snapshot.user.id
         waiting = store.list_waiting(user_id)
-        raised_here = [
-            curiosity
-            for curiosity in store.list_raised_in(conversation_id)
-            if curiosity.aim not in AIMS_JUDGED_BY_JOURNEY_JUDGING
-        ]
+        raised_here = store.list_raised_in(conversation_id)
         casual_plans = self._repositories.casual_plans.list_for_conversation(
             conversation_id
         )
@@ -2157,12 +2133,7 @@ class CuriosityKeeper:
                 enumerate(
                     [
                         *raised_here,
-                        *(
-                            curiosity
-                            for curiosity in waiting
-                            if curiosity.aim
-                            not in AIMS_THE_KEEPING_MODEL_NEVER_SEES_WAITING
-                        ),
+                        *waiting,
                     ],
                     start=1,
                 )

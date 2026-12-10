@@ -376,37 +376,12 @@ directions = Table(
     Column("made_at", DateTime(timezone=True), nullable=False),
     Column("drifted", Boolean, nullable=False, server_default="false"),
     Column("direct_ask", Boolean, nullable=False, server_default="false"),
-)
-
-journey_nudges = Table(
-    "journey_nudges",
-    metadata,
-    Column("id", Uuid, primary_key=True),
     Column(
-        "user_id",
+        "due_journey_id",
         Uuid,
-        ForeignKey("users.id", ondelete="CASCADE"),
-        nullable=False,
+        ForeignKey("journeys.id", ondelete="SET NULL"),
         index=True,
     ),
-    Column(
-        "conversation_id",
-        Uuid,
-        ForeignKey("conversations.id", ondelete="CASCADE"),
-        nullable=False,
-        unique=True,
-    ),
-    Column(
-        "direction_id",
-        Uuid,
-        ForeignKey("directions.id", ondelete="CASCADE"),
-        nullable=False,
-    ),
-    Column("state", Text, nullable=False),
-    Column("journey_ids", JSONB, nullable=False),
-    Column("picked_journey_id", Uuid, ForeignKey("journeys.id", ondelete="SET NULL")),
-    Column("offered_at", DateTime(timezone=True), nullable=False, index=True),
-    Column("updated_at", DateTime(timezone=True), nullable=False),
 )
 
 direct_asks = Table(
@@ -864,6 +839,7 @@ journeys = Table(
     Column("paused_at", DateTime(timezone=True)),
     Column("no_count", Integer, nullable=False, server_default="0"),
     Column("brush_offs", Integer, nullable=False, server_default="0"),
+    Column("due_conversations", Integer, nullable=False, server_default="0"),
     Column("created_at", DateTime(timezone=True), nullable=False),
     Column("updated_at", DateTime(timezone=True), nullable=False),
     Column(
@@ -877,6 +853,11 @@ journeys = Table(
     ),
     CheckConstraint(
         "status IN ('active', 'paused', 'ended')", name="ck_journeys_status"
+    ),
+    Index(
+        "ix_journeys_resting_until",
+        "pause_until",
+        postgresql_where=text("status = 'paused'"),
     ),
 )
 
@@ -1042,6 +1023,7 @@ journey_asks = Table(
     ),
     Column("asked_at", DateTime(timezone=True), nullable=False),
     Column("raised_by", Text, nullable=False),
+    Column("starts_journey", Boolean, nullable=False, server_default="false"),
     Index("ix_journey_asks_user_id_asked_at", "user_id", "asked_at"),
 )
 
@@ -1475,6 +1457,7 @@ check_in_kinds = Table(
     Column("sort_order", Integer, nullable=False),
     Column("sends_shared_photo", Boolean, nullable=False),
     Column("raises_curiosity", Boolean, nullable=False),
+    Column("starts_due_journey", Boolean, nullable=False, server_default="false"),
 )
 
 check_ins = Table(
@@ -1511,6 +1494,8 @@ check_ins = Table(
         ForeignKey("conversations.id", ondelete="SET NULL"),
         index=True,
     ),
+    Column("journey_id", Uuid, ForeignKey("journeys.id", ondelete="SET NULL")),
+    Column("starts_journey", Boolean, nullable=False, server_default="false"),
 )
 
 feature_switches = Table(

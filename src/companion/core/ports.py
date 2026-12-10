@@ -44,7 +44,6 @@ from companion.core.models import (
     Journey,
     JourneyAsk,
     JourneyFollowUp,
-    JourneyNudge,
     JourneyStage,
     KnowledgeEntry,
     KnowledgeLinkKind,
@@ -1140,41 +1139,6 @@ class DirectAskRepository(Protocol):
         ...
 
 
-class JourneyNudgeRepository(Protocol):
-    """Stores the Journey nudges the Casual Planner makes, one per Conversation."""
-
-    def save(self, nudge: JourneyNudge) -> None:
-        """Save a Journey nudge, new or changed.
-
-        Args:
-            nudge: The nudge as it should be stored.
-        """
-        ...
-
-    def get_for_conversation(self, conversation_id: UUID) -> JourneyNudge | None:
-        """Find a Conversation's Journey nudge.
-
-        Args:
-            conversation_id: The Conversation's ID.
-
-        Returns:
-            Its nudge; None when none was made.
-        """
-        ...
-
-    def list_since(self, user_id: UUID, since: datetime) -> list[JourneyNudge]:
-        """List a User's Journey nudges offered since a time, oldest first.
-
-        Args:
-            user_id: The User's ID.
-            since: The earliest offer time to include.
-
-        Returns:
-            The nudges.
-        """
-        ...
-
-
 class GapNoteRepository(Protocol):
     """Stores the Gap notes the Gap Match keeps."""
 
@@ -1564,6 +1528,15 @@ class JourneyRepository(Protocol):
         """
         ...
 
+    def set_due_conversations(self, counts: Mapping[UUID, int]) -> None:
+        """Save how many Conversations each Journey was due in, and nothing else.
+
+        Args:
+            counts: Each Journey's new count, by its ID; a Journey gone is
+                skipped.
+        """
+        ...
+
     def delete_and_remember_decline(
         self, journey: Journey, declined_at: datetime
     ) -> None:
@@ -1628,6 +1601,21 @@ class JourneyRepository(Protocol):
 
         Args:
             user_id: The User's ID.
+        """
+        ...
+
+    def end_rests_over(self, now: datetime) -> int:
+        """Make every Journey whose rest is over active again.
+
+        A rest follows a first "no" or two brush-offs. The Journey loses
+        its rest times and brush-offs and keeps its "no" count, so a
+        second "no" still ends it.
+
+        Args:
+            now: The current time.
+
+        Returns:
+            How many Journeys it made active.
         """
         ...
 
@@ -2239,31 +2227,6 @@ class CuriosityRepository(Protocol):
 
         Returns:
             The Curiosities.
-        """
-        ...
-
-    def list_invitations_raised_since(
-        self, user_id: UUID, since: datetime
-    ) -> list[datetime]:
-        """List when a User's stage invitation Curiosities were asked since a time.
-
-        Args:
-            user_id: The User.
-            since: The earliest time to include.
-
-        Returns:
-            When each was raised, oldest first.
-        """
-        ...
-
-    def list_journey_invitations(self, user_id: UUID) -> list[Curiosity]:
-        """List every one of a User's Journey invitation Curiosities.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            The Curiosities, whatever their state, the first made first.
         """
         ...
 
@@ -3426,6 +3389,22 @@ class CheckInRepository(Protocol):
         """
         ...
 
+    def count_unanswered_journey_starts_since(
+        self, user_id: UUID, since: datetime
+    ) -> int:
+        """Count a User's sent Check-ins that start a Journey and got no reply.
+
+        A reply's Journey ask counts an answered one instead.
+
+        Args:
+            user_id: The User's ID.
+            since: Only Check-ins sent after this are counted.
+
+        Returns:
+            How many were sent with no Conversation opened by a reply.
+        """
+        ...
+
     def list_recent(self, user_id: UUID, limit: int) -> list[CheckIn]:
         """List a User's newest Check-in decisions, newest first.
 
@@ -3679,7 +3658,6 @@ class Repositories:
     casual_plans: CasualPlanRepository
     directions: DirectionRepository
     direct_asks: DirectAskRepository
-    journey_nudges: JourneyNudgeRepository
     gap_notes: GapNoteRepository
     recognition_points: RecognitionPointRepository
     stage_plans: StagePlanRepository

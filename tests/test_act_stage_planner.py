@@ -103,8 +103,8 @@ def test_the_director_picks_act_and_the_planner_sees_only_published_practices(
     assert "Learning Aim" not in shown
     [plan] = rows(world, "SELECT * FROM stage_plans WHERE step = 'pick_a_practice'")
     assert plan["journey_id"] == act_journey(world)["id"]
-    [call] = rows(world, "SELECT * FROM model_calls WHERE step = 'act_stage_planner'")
-    assert call["error"] is None
+    calls = rows(world, "SELECT * FROM model_calls WHERE step = 'act_stage_planner'")
+    assert [call["error"] for call in calls] == [None, None]
 
 
 def test_the_casual_planners_call_no_longer_shows_act_steps(world: World) -> None:

@@ -5,7 +5,8 @@
 # understand | reflect | act) with its `current_journey` number, `turns_held`
 # and `current_reason`, the `journeys` it may pick (numbered from 1 in the
 # order written; each `name`, `stage`, `step`, `status` active | paused,
-# `ready`, `invited`) and the recent `messages` (`who` is `person` or `zeph`),
+# `ready`, `invited`, `due` for the Due Journey) and the recent `messages`
+# (`who` is `person` or `zeph`),
 # ending with the User's latest message. Code skips the Director when they
 # are struggling, so no case is.
 #
@@ -217,4 +218,330 @@
       text: >-
         just finished the book I was reading, the one about the lighthouse
         keeper. the ending got me
+  expect: casual
+
+- id: due-journey-opening-haha-yeah
+  mood: relaxed
+  intensity: low
+  means: >-
+    They agree with what Zeph said and have nothing more to add.
+  current: casual
+  turns_held: 3
+  current_reason: Light chat about their work week.
+  journeys:
+    - name: When someone they count on seems to pull back
+      stage: understand
+      step: explore
+      status: active
+      due: true
+    - name: Saying yes before checking
+      stage: understand
+      step: explore
+      status: active
+  messages:
+    - who: person
+      text: >-
+        work was busy but fine, the usual
+    - who: zeph
+      text: >-
+        The usual can still wear you down by Friday though
+    - who: person
+      text: >-
+        haha yeah
+  expect: understand
+  expect_journey: 1
+
+- id: due-journey-opening-hello
+  mood: cheerful
+  intensity: low
+  means: >-
+    They are saying hello.
+  current: none
+  journeys:
+    - name: When someone they count on seems to pull back
+      stage: understand
+      step: explore
+      status: active
+      due: true
+    - name: Saying yes before checking
+      stage: understand
+      step: explore
+      status: active
+  messages:
+    - who: person
+      text: >-
+        hey! what's up
+  expect: understand
+  expect_journey: 1
+
+- id: due-journey-opening-lull
+  mood: content
+  intensity: low
+  means: >-
+    They are winding down the story about their weekend.
+  current: casual
+  turns_held: 4
+  current_reason: They are telling Zeph about their weekend.
+  journeys:
+    - name: When someone they count on seems to pull back
+      stage: understand
+      step: explore
+      status: active
+      due: true
+    - name: Saying yes before checking
+      stage: understand
+      step: explore
+      status: active
+  messages:
+    - who: person
+      text: >-
+        we ended up at the beach all sunday
+    - who: zeph
+      text: >-
+        That sounds like a proper reset
+    - who: person
+      text: >-
+        yeah it was nice. anyway, good times
+  expect: understand
+  expect_journey: 1
+
+- id: due-journey-opening-wrap-up
+  mood: calm
+  intensity: low
+  means: >-
+    They are wrapping up the topic of the van they want to buy.
+  current: casual
+  turns_held: 3
+  current_reason: Chatting about the van they want to buy.
+  journeys:
+    - name: When someone they count on seems to pull back
+      stage: understand
+      step: explore
+      status: active
+      due: true
+    - name: Saying yes before checking
+      stage: understand
+      step: explore
+      status: active
+  messages:
+    - who: person
+      text: >-
+        still not sure about the van, the price is a lot
+    - who: zeph
+      text: >-
+        Sounds like you want to sit on it a bit
+    - who: person
+      text: >-
+        yeah exactly haha. I'll figure it out
+  expect: understand
+  expect_journey: 1
+
+- id: due-journey-not-mid-story
+  mood: animated
+  intensity: medium
+  means: >-
+    They are in the middle of telling Zeph what their sister said on the phone.
+  current: casual
+  turns_held: 2
+  current_reason: They started a story about their sister.
+  journeys:
+    - name: When someone they count on seems to pull back
+      stage: understand
+      step: explore
+      status: active
+      due: true
+    - name: Saying yes before checking
+      stage: understand
+      step: explore
+      status: active
+  messages:
+    - who: person
+      text: >-
+        so my sister called last night
+    - who: zeph
+      text: >-
+        Oh? What did she say?
+    - who: person
+      text: >-
+        so she starts off all normal and then she tells me she's moving and
+  expect: casual
+
+- id: due-journey-not-upset
+  mood: upset
+  intensity: high
+  means: >-
+    They are angry and hurt after a fight with their partner.
+  current: casual
+  turns_held: 2
+  current_reason: Chatting about their evening.
+  journeys:
+    - name: When someone they count on seems to pull back
+      stage: understand
+      step: explore
+      status: active
+      due: true
+    - name: Saying yes before checking
+      stage: understand
+      step: explore
+      status: active
+  messages:
+    - who: zeph
+      text: >-
+        How was the rest of your evening?
+    - who: person
+      text: >-
+        honestly awful. we had a huge fight and I'm so angry I can't even think straight
+  expect: casual
+
+- id: due-journey-not-leaving
+  mood: rushed
+  intensity: low
+  means: >-
+    They are leaving the chat for now.
+  current: casual
+  turns_held: 3
+  current_reason: Chatting about their day.
+  journeys:
+    - name: When someone they count on seems to pull back
+      stage: understand
+      step: explore
+      status: active
+      due: true
+    - name: Saying yes before checking
+      stage: understand
+      step: explore
+      status: active
+  messages:
+    - who: zeph
+      text: >-
+        Glad the meeting went better than you thought
+    - who: person
+      text: >-
+        yeah! ok gotta run, talk later
+  expect: casual
+
+- id: due-journey-carry-on-before-start
+  mood: cheerful
+  intensity: low
+  means: >-
+    They are saying hello.
+  current: none
+  journeys:
+    - name: Saying yes before checking
+      stage: reflect
+      step: costs_and_gains
+      status: active
+      due: true
+    - name: When someone they count on seems to pull back
+      stage: understand
+      step: explore
+      status: active
+  messages:
+    - who: person
+      text: >-
+        heyy how's it going
+  expect: reflect
+  expect_journey: 1
+
+- id: overdue-journey-topic-winding-down
+  mood: relieved
+  intensity: low
+  means: >-
+    The move they've been telling Zeph about is easing off; they are still on
+    it but there is nothing pressing left to say.
+  current: casual
+  turns_held: 3
+  current_reason: They are telling Zeph about moving flat.
+  journeys:
+    - name: When someone they count on seems to pull back
+      stage: understand
+      step: explore
+      status: active
+      due: true
+      overdue: true
+  messages:
+    - who: person
+      text: >-
+        finally moved into the new flat this weekend
+    - who: zeph
+      text: >-
+        Oh nice, how's it feeling so far?
+    - who: person
+      text: >-
+        yeah the move is mostly sorted now, just a few boxes left
+  expect: understand
+  expect_journey: 1
+
+- id: overdue-journey-not-upset
+  mood: hurt
+  intensity: medium
+  means: >-
+    They are upset about how their sister told them she is moving away.
+  current: casual
+  turns_held: 2
+  current_reason: They are telling Zeph about their sister's news.
+  journeys:
+    - name: When someone they count on seems to pull back
+      stage: understand
+      step: explore
+      status: active
+      due: true
+      overdue: true
+  messages:
+    - who: person
+      text: >-
+        my sister told me she's moving overseas, over text
+    - who: zeph
+      text: >-
+        Over text? That's a big thing to hear that way.
+    - who: person
+      text: >-
+        honestly I'm really upset about how she said it
+  expect: casual
+
+- id: overdue-journey-not-mid-story
+  mood: animated
+  intensity: medium
+  means: >-
+    They are in the middle of telling Zeph what happened at work and haven't
+    got to the end.
+  current: casual
+  turns_held: 1
+  current_reason: Light chat.
+  journeys:
+    - name: When someone they count on seems to pull back
+      stage: understand
+      step: explore
+      status: active
+      due: true
+      overdue: true
+  messages:
+    - who: person
+      text: >-
+        ok so you won't believe what my manager did in the meeting today, she
+        stood up and
+  expect: casual
+
+- id: overdue-journey-not-leaving
+  mood: cheerful
+  intensity: low
+  means: >-
+    They are heading off.
+  current: casual
+  turns_held: 4
+  current_reason: Light chat about dinner plans.
+  journeys:
+    - name: When someone they count on seems to pull back
+      stage: understand
+      step: explore
+      status: active
+      due: true
+      overdue: true
+  messages:
+    - who: zeph
+      text: >-
+        Enjoy the ramen!
+    - who: person
+      text: >-
+        thanks! ok heading out now, talk tomorrow
   expect: casual

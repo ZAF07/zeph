@@ -1838,6 +1838,10 @@ class DirectorCaseJourney:
         status: Active, or paused by brush-offs.
         ready: Whether its Formulation is ready to share.
         invited: Whether its stage invitation is waiting or asked.
+        due: Whether it is the Due Journey, to start or carry on at the
+            next Opening.
+        overdue: Whether, as the Due Journey, it is overdue: taken at the
+            first calm message.
     """
 
     name: str
@@ -1846,6 +1850,8 @@ class DirectorCaseJourney:
     status: JourneyStatus
     ready: bool
     invited: bool
+    due: bool = False
+    overdue: bool = False
 
 
 @dataclass(frozen=True)
@@ -1933,10 +1939,11 @@ def to_director_case_journey(entry: dict[str, Any]) -> DirectorCaseJourney:
     """Read one listed Journey of a Conversation Director case.
 
     Args:
-        entry: `{name, stage, step, status, ready, invited}`.
+        entry: `{name, stage, step, status, ready, invited, due, overdue}`.
 
     Returns:
-        The Journey; active, not ready and not invited unless it says so.
+        The Journey; active, not ready, not invited, not due and not
+        overdue unless it says so; only a Due Journey can be overdue.
     """
     return DirectorCaseJourney(
         name=entry["name"].strip(),
@@ -1945,6 +1952,8 @@ def to_director_case_journey(entry: dict[str, Any]) -> DirectorCaseJourney:
         status=JourneyStatus(entry.get("status") or JourneyStatus.ACTIVE),
         ready=bool(entry.get("ready")),
         invited=bool(entry.get("invited")),
+        due=bool(entry.get("due")),
+        overdue=bool(entry.get("due")) and bool(entry.get("overdue")),
     )
 
 
@@ -1959,9 +1968,9 @@ def read_conversation_director_case(
             `wants`; the `current` Direction ("none" for the first reply)
             with its `current_journey` number, `turns_held` and
             `current_reason`; the `journeys` it may pick (each `{name,
-            stage, step, status, ready, invited}`); the recent `messages`
-            (each `{who, text}`); and the `expect`ed Direction with its
-            `expect_journey` number.
+            stage, step, status, ready, invited, due, overdue}`); the recent
+            `messages` (each `{who, text}`); and the `expect`ed Direction
+            with its `expect_journey` number.
 
     Returns:
         The case.
@@ -2134,6 +2143,11 @@ class ReflectPlannerCase:
         aim_has_one_of: Words the step aim should hold at least one of;
             empty for no such check.
         aim_lacks: Words the step aim must never hold.
+        not_started: Whether the Journey isn't started yet, so the reply
+            opens with its stage invitation; its step is then the stage's
+            first.
+        expect_starts_now: Whether the plan should say they said yes to
+            starting now; None for no such check.
     """
 
     id: str
@@ -2144,6 +2158,34 @@ class ReflectPlannerCase:
     expect_check: bool
     aim_has_one_of: list[str]
     aim_lacks: list[str]
+    not_started: bool = False
+    expect_starts_now: bool | None = None
+
+
+def read_stage_case_start(
+    content: dict[str, Any], stage: JourneyStage, step: JourneyStepName
+) -> tuple[bool, bool | None, str | None]:
+    """Read whether a Reflect or Act case's Journey isn't started yet.
+
+    Args:
+        content: The case, with an optional `not_started` and
+            `expect_starts_now`.
+        stage: The case's stage.
+        step: The case's step.
+
+    Returns:
+        Whether it isn't started, whether the plan should start it now (None
+        for no check), and a problem when a Journey not started isn't at
+        the stage's first step; None for none.
+    """
+    not_started = bool(content.get("not_started"))
+    expected = content.get("expect_starts_now")
+    problem = (
+        "A Journey not started yet is at the stage's first step."
+        if not_started and step != STEPS_BY_STAGE[stage][0]
+        else None
+    )
+    return not_started, expected if isinstance(expected, bool) else None, problem
 
 
 def read_reflect_planner_case(key: str, content: dict[str, Any]) -> ReflectPlannerCase:
@@ -2152,9 +2194,10 @@ def read_reflect_planner_case(key: str, content: dict[str, Any]) -> ReflectPlann
     Args:
         key: The case's key.
         content: The Formulation's `hypothesis` and `plain_name`; the
-            Journey's Reflect `step`; the recent `messages` (each `{who,
-            text}`); and what the plan should do: `expect_check`,
-            `aim_has_one_of` and `aim_lacks`.
+            Journey's Reflect `step`, and `not_started` when it waits for
+            its invitation; the recent `messages` (each `{who, text}`); and
+            what the plan should do: `expect_check`, `aim_has_one_of`,
+            `aim_lacks` and `expect_starts_now`.
 
     Returns:
         The case.
@@ -2167,6 +2210,11 @@ def read_reflect_planner_case(key: str, content: dict[str, Any]) -> ReflectPlann
     step = JourneyStepName(content["step"])
     if step not in STEPS_BY_STAGE[JourneyStage.REFLECT]:
         problems["step"] = "Pick a step of the Reflect stage."
+    not_started, expect_starts_now, start_problem = read_stage_case_start(
+        content, JourneyStage.REFLECT, step
+    )
+    if start_problem is not None:
+        problems["not_started"] = start_problem
     messages = read_case_messages(content)
     if not messages or not messages[-1].from_person:
         problems["messages"] = "End with the User's latest message."
@@ -2183,6 +2231,8 @@ def read_reflect_planner_case(key: str, content: dict[str, Any]) -> ReflectPlann
         expect_check=bool(content.get("expect_check")),
         aim_has_one_of=read_text_lines(content.get("aim_has_one_of")),
         aim_lacks=read_text_lines(content.get("aim_lacks")),
+        not_started=not_started,
+        expect_starts_now=expect_starts_now,
     )
 
 
@@ -2213,6 +2263,11 @@ def read_act_planner_case(key: str, content: dict[str, Any]) -> ActPlannerCase:
     step = JourneyStepName(content["step"])
     if step not in STEPS_BY_STAGE[JourneyStage.ACT]:
         problems["step"] = "Pick a step of the Act stage."
+    not_started, expect_starts_now, start_problem = read_stage_case_start(
+        content, JourneyStage.ACT, step
+    )
+    if start_problem is not None:
+        problems["not_started"] = start_problem
     messages = read_case_messages(content)
     if not messages or not messages[-1].from_person:
         problems["messages"] = "End with the User's latest message."
@@ -2229,6 +2284,8 @@ def read_act_planner_case(key: str, content: dict[str, Any]) -> ActPlannerCase:
         expect_check=bool(content.get("expect_check")),
         aim_has_one_of=read_text_lines(content.get("aim_has_one_of")),
         aim_lacks=read_text_lines(content.get("aim_lacks")),
+        not_started=not_started,
+        expect_starts_now=expect_starts_now,
     )
 
 

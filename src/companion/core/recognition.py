@@ -5,7 +5,7 @@ checks each quote is their own words. This keeps them, recognises the
 Formulation once all three are met since it was last shared, and when that
 makes it Supported and relevant (3 or more supporting Observations), it
 reaches Recognise, which ends the Understand Journey, and makes the Reflect
-invitation due, as at Conversation end. The next reply sums it up.
+Journey, as at Conversation end. The next reply sums it up and offers it.
 """
 
 from collections.abc import Sequence
@@ -13,10 +13,9 @@ from uuid import UUID, uuid4
 
 from companion.core.formulation_rules import count_evidence_by_formulation, counts_for
 from companion.core.journey_rules import next_step
-from companion.core.journeys import JourneyInviter, formulations_by_id
+from companion.core.journeys import StageJourneyMaker, formulations_by_id
 from companion.core.models import (
     EvidenceContext,
-    Feature,
     Formulation,
     Journey,
     JourneyStage,
@@ -41,7 +40,7 @@ class Recognition:
         self,
         repositories: Repositories,
         clock: Clock,
-        journey_inviter: JourneyInviter,
+        journey_maker: StageJourneyMaker,
     ) -> None:
         """Set up recognition.
 
@@ -49,12 +48,12 @@ class Recognition:
             repositories: Where Formulations, Journeys and Recognition points
                 are stored.
             clock: Tells the current time.
-            journey_inviter: Makes the Reflect Journey and its invitation
-                once a Formulation is recognised.
+            journey_maker: Makes the Reflect Journey once a Formulation is
+                recognised.
         """
         self._repositories = repositories
         self._clock = clock
-        self._journey_inviter = journey_inviter
+        self._journey_maker = journey_maker
 
     def keep_points(
         self,
@@ -96,8 +95,7 @@ class Recognition:
         """Recognise a Formulation whose points are all met, and reach Recognise.
 
         When it becomes Supported and relevant, Recognise is reached (the
-        Understand Journey ends) and, while Curiosities work for the User,
-        the stage invitation due is written at once.
+        Understand Journey ends) and its Reflect Journey is made at once.
 
         Args:
             snapshot: Its User.
@@ -134,12 +132,8 @@ class Recognition:
                 repositories.formulations.update_statuses([recognised])
             if reached is not None and reached != journey:
                 repositories.journeys.save(reached)
-        if (
-            reached is not None
-            and reached != journey
-            and snapshot.works(Feature.CURIOSITIES)
-        ):
-            self._journey_inviter.invite(snapshot)
+        if reached is not None and reached != journey:
+            self._journey_maker.make(snapshot)
 
     def recognise_all_at_recognise(self, snapshot: UserSnapshot) -> None:
         """Recognise every Formulation whose Understand Journey is at Recognise.

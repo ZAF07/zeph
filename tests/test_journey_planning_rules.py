@@ -3,30 +3,23 @@ from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
 from companion.core.journey_judging import (
-    AppliedJudgement,
     JourneyAnswer,
     JourneyItem,
     Judgement,
     apply_to_invitation,
     apply_to_step,
+    list_items_raised,
     read_judgements,
 )
 from companion.core.journey_rules import (
     JourneyLimits,
     accept_invitation,
     apply_brush_off,
-    apply_no,
     new_journey,
+    reach_step,
 )
-from companion.core.journeys import (
-    PlannedInvitation,
-    invitation_curiosity,
-    plan_invitation,
-)
+from companion.core.journeys import journeys_to_make
 from companion.core.models import (
-    Curiosity,
-    CuriosityAim,
-    CuriosityState,
     Formulation,
     Journey,
     JourneyStage,
@@ -37,12 +30,13 @@ from companion.core.models import (
 from tests.test_formulation_rules import EXPLORING, SUPPORTED, formulation
 
 NOW = datetime(2026, 12, 6, 12, 0, tzinfo=UTC)
-TODAY = NOW.date()
+TOMORROW = datetime(2026, 12, 7, 0, 0, tzinfo=UTC)
 LIMITS = JourneyLimits(
     active_at_once=1,
     asks_per_week=3,
-    pause_after_no=timedelta(days=30),
+    pause_after_no=timedelta(days=7),
     review_after=timedelta(days=14),
+    rest_after_brush_offs=timedelta(days=3),
 )
 
 
@@ -51,124 +45,136 @@ def supported() -> Formulation:
     return formulation(status=SUPPORTED, recognised_at=NOW)
 
 
-def plan(
+def made(
     the_formulation: Formulation | None = None,
     tier: Tier = Tier.REFLECT,
     journeys: Sequence[Journey] = (),
     formulations: Sequence[Formulation] | None = None,
     held_back_ids: frozenset[UUID] = frozenset(),
-    open_invitations: Sequence[Curiosity] = (),
     declined: frozenset[tuple[UUID, JourneyStage]] = frozenset(),
-) -> PlannedInvitation | None:
-    """Plan the invitation for one Supported Formulation, with changes."""
+) -> list[Journey]:
+    """The Journeys to make for one Supported Formulation, with changes."""
     chosen = the_formulation or supported()
-    return plan_invitation(
+    return journeys_to_make(
         chosen.user_id,
         tier,
         journeys,
         formulations or [chosen],
         held_back_ids,
-        open_invitations,
-        LIMITS,
         NOW,
         declined,
     )
 
 
-def test_a_supported_formulation_gets_a_journey_and_a_start_reflect_invitation() -> (
-    None
-):
+def test_a_supported_formulation_gets_a_reflect_journey_and_no_curiosity() -> None:
     the_formulation = supported()
 
-    planned = plan(the_formulation=the_formulation)
+    [journey] = made(the_formulation=the_formulation)
 
-    assert planned is not None
-    assert planned.is_new_journey
-    assert planned.journey.formulation_id == the_formulation.id
-    assert planned.curiosity.aim == CuriosityAim.JOURNEY_INVITATION
-    assert planned.curiosity.journey_step_id == planned.journey.steps[0].id
-    assert planned.curiosity.goal
+    assert journey.formulation_id == the_formulation.id
+    assert journey.stage == JourneyStage.REFLECT
+    assert journey.status == JourneyStatus.ACTIVE
+    assert {step.status for step in journey.steps} == {JourneyStepStatus.PENDING}
 
 
-def test_no_invitation_below_reflect_or_while_one_is_open() -> None:
-    planned = plan()
-    assert planned is not None
+def test_every_supported_formulation_without_one_gets_its_reflect_journey() -> None:
+    first, second = supported(), supported()
+    has_one = new_journey(first.user_id, first.id, JourneyStage.REFLECT, NOW)
 
-    assert plan(tier=Tier.UNDERSTAND) is None
-    assert plan(open_invitations=[planned.curiosity]) is None
+    both = made(formulations=[first, second])
+    assert [journey.formulation_id for journey in both] == [first.id, second.id]
+    [journey] = made(formulations=[first, second], journeys=[has_one])
+    assert journey.formulation_id == second.id
 
 
-def test_no_invitation_for_a_formulation_not_supported_held_back_or_declined() -> None:
+def test_no_journey_below_reflect() -> None:
+    assert made(tier=Tier.UNDERSTAND) == []
+
+
+def test_no_journey_for_a_formulation_not_supported_held_back_or_declined() -> None:
     exploring = formulation(status=EXPLORING)
     the_formulation = supported()
 
-    assert plan(the_formulation=exploring) is None
+    assert made(the_formulation=exploring) == []
     assert (
-        plan(
+        made(
             the_formulation=the_formulation,
             held_back_ids=frozenset({the_formulation.id}),
         )
-        is None
+        == []
     )
     assert (
-        plan(
+        made(
             the_formulation=the_formulation,
             declined=frozenset({(the_formulation.id, JourneyStage.REFLECT)}),
         )
-        is None
+        == []
     )
 
 
-def test_no_new_journey_once_the_active_limit_is_full() -> None:
-    the_formulation = supported()
-    other = supported()
-    full = accept_invitation(
-        new_journey(other.user_id, other.id, JourneyStage.REFLECT, NOW), NOW, None
-    )
-
-    assert (
-        plan(
-            the_formulation=the_formulation,
-            formulations=[the_formulation, other],
-            journeys=[full],
-        )
-        is None
-    )
-
-
-def test_a_journey_whose_pause_after_a_no_ended_is_asked_about_once_more() -> None:
-    the_formulation = supported()
+def reflected(the_formulation: Formulation) -> Journey:
+    """A Reflect Journey ended with its Reflection kept."""
     journey = new_journey(
         the_formulation.user_id, the_formulation.id, JourneyStage.REFLECT, NOW
     )
-    paused = apply_no(journey, NOW - timedelta(days=31), LIMITS.pause_after_no)
-    assert paused is not None
-
-    planned = plan(the_formulation=the_formulation, journeys=[paused])
-
-    assert planned is not None
-    assert not planned.is_new_journey
-    assert "Ask once more" in planned.curiosity.question
+    for step in journey.steps:
+        journey = reach_step(journey, step.id, NOW, "I see it now.")
+    return journey
 
 
-def item(journey: Journey, invited: bool = True) -> JourneyItem:
-    """A Journey item raised, for the reader."""
-    curiosity = (
-        invitation_curiosity(journey, supported(), NOW, ask_again=False)
-        if invited
-        else None
+def test_an_act_tier_user_gets_an_act_journey_after_a_reflection() -> None:
+    the_formulation = supported()
+
+    [act] = made(
+        the_formulation=the_formulation,
+        tier=Tier.ACT,
+        journeys=[reflected(the_formulation)],
     )
+
+    assert (act.stage, act.formulation_id) == (JourneyStage.ACT, the_formulation.id)
+    assert made(the_formulation, Tier.REFLECT, [reflected(the_formulation)]) == []
+    assert (
+        made(
+            the_formulation,
+            Tier.ACT,
+            [reflected(the_formulation)],
+            declined=frozenset({(the_formulation.id, JourneyStage.ACT)}),
+        )
+        == []
+    )
+
+
+def item(journey: Journey, invitation: bool = True) -> JourneyItem:
+    """A Journey item raised, for the reader."""
     return JourneyItem(
         journey=journey,
         step=journey.steps[0],
         formulation=None,
-        invitation=curiosity,
+        is_invitation=invitation,
     )
 
 
 def a_journey() -> Journey:
     """A Reflect Journey with every step pending."""
     return new_journey(uuid4(), uuid4(), JourneyStage.REFLECT, NOW)
+
+
+def test_an_ask_on_a_journey_not_started_is_its_stage_invitation() -> None:
+    waiting = a_journey()
+    started = accept_invitation(a_journey(), NOW, None)
+    understand = new_journey(uuid4(), uuid4(), JourneyStage.UNDERSTAND, NOW)
+
+    items = list_items_raised(
+        [waiting, started, understand],
+        {},
+        [waiting.steps[0].id, started.steps[0].id, understand.steps[0].id],
+    )
+
+    assert [(found.journey.id, found.is_invitation) for found in items.values()] == [
+        (waiting.id, True),
+        (started.id, False),
+        (understand.id, False),
+    ]
 
 
 def test_the_reader_keeps_known_answers_and_reads_times_in_the_users_time_zone() -> (
@@ -197,46 +203,47 @@ def test_the_reader_keeps_known_answers_and_reads_times_in_the_users_time_zone()
 
 def test_applying_an_invitation_answer() -> None:
     journey = a_journey()
-    invitation = invitation_curiosity(journey, supported(), NOW, ask_again=False)
-    assert invitation is not None
-    tomorrow = TODAY + timedelta(days=1)
 
-    def applied(answer: JourneyAnswer, on: Journey = journey) -> AppliedJudgement:
-        assert invitation is not None
-        return apply_to_invitation(
-            on, invitation, Judgement(answer=answer), NOW, LIMITS, tomorrow
-        )
+    def applied(answer: JourneyAnswer | None, on: Journey = journey) -> Journey | None:
+        judgement = Judgement(answer=answer) if answer is not None else None
+        return apply_to_invitation(on, judgement, NOW, LIMITS, TOMORROW).journey
 
     yes = applied(JourneyAnswer.NOW)
-    assert yes.journey is not None
-    assert yes.journey.steps[0].status == JourneyStepStatus.IN_PROGRESS
-    assert yes.invitation is not None
-    assert yes.invitation.state == CuriosityState.CLOSED
+    assert yes is not None
+    assert yes.steps[0].status == JourneyStepStatus.IN_PROGRESS
 
-    not_now = applied(JourneyAnswer.NOT_NOW)
-    assert not_now.journey == journey
-    assert not_now.invitation is not None
-    assert not_now.invitation.state == CuriosityState.WAITING
-    assert not_now.invitation.not_before == tomorrow
+    later = NOW + timedelta(days=2)
+    timed = apply_to_invitation(
+        journey, Judgement(JourneyAnswer.TIME, time=later), NOW, LIMITS, TOMORROW
+    ).journey
+    assert timed is not None
+    assert timed.steps[0].scheduled_at == later
+
+    for until_tomorrow in (JourneyAnswer.NOT_NOW, None):
+        resting = applied(until_tomorrow)
+        assert resting is not None
+        assert (resting.status, resting.pause_until) == (
+            JourneyStatus.PAUSED,
+            TOMORROW,
+        )
+        assert resting.no_count == 0
 
     first_no = applied(JourneyAnswer.NO)
-    assert first_no.journey is not None
-    assert first_no.journey.status == JourneyStatus.PAUSED
-    assert first_no.journey is not None
-    assert applied(JourneyAnswer.NO, on=first_no.journey).journey is None
+    assert first_no is not None
+    assert (first_no.status, first_no.no_count) == (JourneyStatus.PAUSED, 1)
+    assert first_no.pause_until == NOW + LIMITS.pause_after_no
+    assert applied(JourneyAnswer.NO, on=first_no) is None
 
     once = applied(JourneyAnswer.BRUSHED_OFF)
-    assert once.invitation is not None
-    assert once.invitation.state == CuriosityState.WAITING
-    twice = applied(JourneyAnswer.BRUSHED_OFF, on=apply_brush_off(journey, NOW))
-    assert twice.journey is not None
-    assert twice.journey.status == JourneyStatus.PAUSED
-    assert twice.invitation is not None
-    assert twice.invitation.state == CuriosityState.CLOSED
-
-    unjudged = apply_to_invitation(journey, invitation, None, NOW, LIMITS, tomorrow)
-    assert unjudged.invitation is not None
-    assert unjudged.invitation.state == CuriosityState.WAITING
+    assert once is not None
+    assert (once.status, once.brush_offs) == (JourneyStatus.ACTIVE, 1)
+    twice = applied(
+        JourneyAnswer.BRUSHED_OFF,
+        on=apply_brush_off(journey, NOW, LIMITS.rest_after_brush_offs),
+    )
+    assert twice is not None
+    assert twice.status == JourneyStatus.PAUSED
+    assert twice.brush_offs == 2
 
 
 def test_applying_a_step_answer() -> None:
@@ -261,26 +268,3 @@ def test_applying_a_step_answer() -> None:
     assert scheduled is not None and scheduled.steps[0].scheduled_at == later
     assert brushed is not None and brushed.brush_offs == 1
     assert not_reached == journey
-
-
-def test_a_second_brush_off_on_an_ask_once_more_invitation_closes_it() -> None:
-    paused = apply_no(a_journey(), NOW, LIMITS.pause_after_no)
-    assert paused is not None
-    once = apply_brush_off(paused, NOW)
-    invitation = invitation_curiosity(once, supported(), NOW, ask_again=True)
-    assert invitation is not None
-
-    applied = apply_to_invitation(
-        once,
-        invitation,
-        Judgement(JourneyAnswer.BRUSHED_OFF),
-        NOW,
-        LIMITS,
-        TODAY + timedelta(days=1),
-    )
-
-    assert applied.journey is not None
-    assert applied.journey.status == JourneyStatus.PAUSED
-    assert applied.journey.pause_until is None
-    assert applied.invitation is not None
-    assert applied.invitation.state == CuriosityState.CLOSED
