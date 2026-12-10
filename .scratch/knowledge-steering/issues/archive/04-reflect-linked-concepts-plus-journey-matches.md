@@ -81,4 +81,4 @@ Example (built from real Understand quotes): Rejection sensitivity → Unconditi
 ## Completion
 
 - Completed: 2026-12-10
-- Commit: <filled in after the merge>
+- Commit: 400cc211 (merge into main; branch commits b95c5c04 implementation, dcc10a7e review fixes, 0f4e2d4d close-out)
