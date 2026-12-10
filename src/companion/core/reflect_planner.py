@@ -6,10 +6,13 @@ Planner's pattern. It is shown the shared base (User Portrait, Life Threads
 and life areas, the Journey list), the Journey's step with its goal, Exit
 criteria, the earlier steps' outcomes with context and the Journey's Gap
 notes, the recognised Formulation, what the step reads (`reflect_steps`),
-concept Knowledge only to pick from, the stage's Admin-set Moves and its own
+the concepts it thinks with in full (those linked `pairs_with` to the
+Formulation's item, then up to 2 matched to the Journey's quotes and the
+latest message, `stage_knowledge`), the stage's Admin-set Moves and its own
 earlier forms for that Journey. It never sees Curiosities or Learning Aims.
-Its form becomes a Reply Brief, and it may flag the step to be judged by the
-Step Check once the reply is sent.
+Its form becomes a Reply Brief, carrying its knowledge point rather than any
+raw item, and it may flag the step to be judged by the Step Check once the
+reply is sent.
 """
 
 import logging
@@ -17,7 +20,6 @@ from collections.abc import Mapping, Sequence
 from datetime import datetime
 from uuid import UUID, uuid4
 
-from companion.core.casual_planner import format_knowledge_entry_for_choosing
 from companion.core.direction_rules import DriftAction, describe_drift_for_planner
 from companion.core.journey_evidence import WITH_CONTEXT
 from companion.core.journey_rules import (
@@ -35,8 +37,13 @@ from companion.core.journeys import (
     journey_cap_reached,
     journey_names,
 )
+from companion.core.knowledge_retrieval import format_knowledge_for_planner
 from companion.core.life_map import list_life_areas
-from companion.core.life_threads import RemindedThread, describe_reminded_threads
+from companion.core.life_threads import (
+    RemindedThread,
+    describe_reminded_threads,
+    recent_texts_to_search,
+)
 from companion.core.memory_retrieval import SavedMemory, format_local_time
 from companion.core.models import (
     Direction,
@@ -46,6 +53,7 @@ from companion.core.models import (
     JourneyStatus,
     JourneyStepName,
     KnowledgeEntry,
+    KnowledgeLinkKind,
     KnowledgeType,
     ModelStep,
     Move,
@@ -69,6 +77,12 @@ from companion.core.reflect_steps import (
     has_other_recognised,
 )
 from companion.core.reply_brief import ReplyBrief
+from companion.core.stage_knowledge import (
+    STAGE_EXTRAS_CAP,
+    StageKnowledgeSearch,
+    journey_quotes,
+    stage_search_text,
+)
 from companion.core.stage_planner import (
     EARLIER_PLANS_SHOWN,
     FALLBACK_AIM,
@@ -98,6 +112,11 @@ from companion.core.usage import UsageRecordingChatModel
 logger = logging.getLogger(__name__)
 
 REFLECT_KNOWLEDGE_TYPES = frozenset({KnowledgeType.CONCEPT})
+KNOWLEDGE_HEADING = (
+    "Concepts you may think with, each in full (those linked to the possible "
+    f"reason first, then up to {STAGE_EXTRAS_CAP} matching what they said on "
+    "this Journey):"
+)
 STEP_GUIDANCE: Mapping[JourneyStepName, str] = {
     JourneyStepName.ORIGINS: ORIGINS_GUIDANCE,
     JourneyStepName.WHAT_I_SEE_NOW: WHAT_I_SEE_NOW_GUIDANCE,
@@ -155,7 +174,7 @@ def describe_for_reflect_planner(
         step_reads: What the step reads: its knowledge fields, a lens and
             the User's memory; "" for nothing.
         gap_notes: The Journey's Gap notes, with their heading; "" for none.
-        knowledge_entries: The concepts it may pick, by number.
+        knowledge_entries: The concepts it thinks with, by number.
         moves: The Moves it may make.
         earlier: Its earlier forms for this Journey, oldest first.
         recent: The Recent Messages.
@@ -172,8 +191,8 @@ def describe_for_reflect_planner(
     step = next_step(journey)
     assert step is not None
     criteria = snapshot.settings.get(EXIT_CRITERIA_SETTINGS[step.step])
-    knowledge_lines = "\n".join(
-        format_knowledge_entry_for_choosing(number, entry)
+    knowledge_lines = "\n\n".join(
+        format_knowledge_for_planner(number, entry, snapshot.tier)
         for number, entry in knowledge_entries.items()
     )
     move_lines = "\n".join(f"- {move.name}: {move.when_it_fits}" for move in moves)
@@ -198,8 +217,7 @@ def describe_for_reflect_planner(
         f"{gap_notes or 'Gap notes: none.'}\n\n"
         f"{describe_recognised_formulation(formulation)}\n\n"
         f"What this step reads:\n{step_reads or 'Nothing more.'}\n\n"
-        f"Knowledge entries you may use (concepts only):\n"
-        f"{knowledge_lines or 'None.'}\n\n"
+        f"{KNOWLEDGE_HEADING}\n{knowledge_lines or 'None.'}\n\n"
         f"Moves you may make:\n{move_lines or 'None.'}\n\n"
         f"Your earlier plans for this Journey, oldest first:\n"
         f"{earlier_lines or 'None yet.'}\n\n"
@@ -347,13 +365,15 @@ class ReflectStagePlanner:
             repositories: Where Journeys, Formulations, Moves, Knowledge, Gap
                 notes, the User's memory and Stage Planner forms are stored.
             chat_model: Plans the reply and records the tokens used.
-            embedder: Finds the route and lens each step reads, by meaning.
+            embedder: Finds the route and lens each step reads, and the
+                concepts matching the Journey, by meaning.
             clock: Tells the current time.
         """
         self._repositories = repositories
         self._chat_model = chat_model
         self._clock = clock
         self._step_reader = ReflectStepReader(repositories, embedder)
+        self._knowledge_search = StageKnowledgeSearch(repositories, embedder)
         self._steering = JourneySteering(repositories, clock)
 
     def plan(
@@ -379,8 +399,10 @@ class ReflectStagePlanner:
             saved: The User's saved memory, read for this reply.
             journey_id: The Reflect Journey the Director picked.
             reminded: The Life Threads in mind.
-            knowledge_candidates: The published Knowledge that matches the
-                Message, best first.
+            knowledge_candidates: Not used: Reflect finds its own concepts
+                from the Journey (`stage_knowledge`). Kept so every Stage
+                Planner is called alike, until knowledge-steering issues 05
+                and 06.
             drift: What the reply does about a Drift: pull them back, or,
                 past the limit, ask whether to go on now or another time,
                 with no model call.
@@ -418,11 +440,7 @@ class ReflectStagePlanner:
         moves = reflect_moves(snapshot, self._repositories.moves.list_all())
         knowledge_entries = dict(
             enumerate(
-                [
-                    entry
-                    for entry in knowledge_candidates
-                    if entry.type in REFLECT_KNOWLEDGE_TYPES
-                ],
+                self._knowledge(snapshot, journey, journeys, formulation, recent),
                 start=1,
             )
         )
@@ -533,6 +551,43 @@ class ReflectStagePlanner:
         if changed != journey:
             self._repositories.journeys.save(changed)
         return changed
+
+    def _knowledge(
+        self,
+        snapshot: UserSnapshot,
+        journey: Journey,
+        journeys: Sequence[Journey],
+        formulation: Formulation,
+        recent: RecentMessages,
+    ) -> list[KnowledgeEntry]:
+        """Find the concepts the planner thinks with.
+
+        Args:
+            snapshot: The User being answered.
+            journey: The Reflect Journey.
+            journeys: The User's Journeys, for the quotes on its path.
+            formulation: Its Formulation.
+            recent: The Recent Messages, ending with the Message.
+
+        Returns:
+            The concepts linked `pairs_with` to the Formulation's item, then
+            up to `STAGE_EXTRAS_CAP` concepts matched to the Journey's quotes
+            and their latest message; each once, all published.
+        """
+        knowledge_base = self._repositories.knowledge_base
+        items = knowledge_base.published([formulation.knowledge_version_id])
+        linked = (
+            knowledge_base.linked_to(items[0].slug, KnowledgeLinkKind.PAIRS_WITH)
+            if items
+            else []
+        )
+        search_text = stage_search_text(
+            journey_quotes(journey, journeys),
+            recent_texts_to_search(recent.messages, count=1),
+        )
+        return self._knowledge_search.candidates(
+            snapshot, linked, search_text, REFLECT_KNOWLEDGE_TYPES
+        )
 
     def _ask(
         self,

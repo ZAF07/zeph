@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from uuid import UUID, uuid4
 
+from companion.core.casual_planner import read_chosen_claims
 from companion.core.direction_rules import (
     STAGE_DIRECTIONS,
 )
@@ -55,6 +56,7 @@ from companion.core.reply_brief import ReplyBrief
 from companion.core.understanding import (
     is_whole_number,
     newest_incoming_message_id,
+    read_form_text,
 )
 from companion.core.usage import UsageRecordingChatModel
 
@@ -254,12 +256,17 @@ def format_earlier_stage_plan(stage_plan: StagePlan) -> str:
         stage_plan: The form.
 
     Returns:
-        E.g. "- Share: Ask whether they want to hear the theory (check: no)."
+        E.g. "- Share: Ask whether they want to hear the theory (check: no).",
+        with its Read and knowledge point when it had them.
     """
     form = stage_plan.form
     read = f" Read: {form.read}" if form.read else ""
+    point = f" Knowledge point: {form.knowledge_point}" if form.knowledge_point else ""
     check = "yes" if form.check_step_exit else "no"
-    return f"- {STEP_NAMES[stage_plan.step]}: {form.step_aim}{read} (check: {check})."
+    return (
+        f"- {STEP_NAMES[stage_plan.step]}: {form.step_aim}{read}{point} "
+        f"(check: {check})."
+    )
 
 
 def read_move_name(value: object, moves: Sequence[Move]) -> str | None:
@@ -294,8 +301,9 @@ def read_stage_plan_form(
         moves: The Moves it was shown.
 
     Returns:
-        The form, with unknown Knowledge numbers and Moves dropped; None
-        when it can't be read or has no step aim.
+        The form, with unknown Knowledge numbers and Moves dropped, and the
+        knowledge point and claims only when it picked Knowledge; None when
+        it can't be read or has no step aim.
     """
     parsed = read_json_object(answer)
     if parsed is None:
@@ -312,6 +320,7 @@ def read_stage_plan_form(
             if is_whole_number(number) and number in knowledge_entries
         )
     )
+    claims = read_chosen_claims(parsed.get("knowledge_claims"), dict(knowledge_entries))
     return StagePlanForm(
         step_aim=step_aim.strip(),
         read=read.strip() if isinstance(read, str) else "",
@@ -320,6 +329,13 @@ def read_stage_plan_form(
         support_move=read_move_name(parsed.get("support_move"), moves),
         check_step_exit=parsed.get("check_step_exit") is True,
         starts_now=parsed.get("starts_now") is True,
+        knowledge_point=(
+            read_form_text(parsed.get("knowledge_point")) if knowledge else ""
+        ),
+        point_names_idea=bool(knowledge) and parsed.get("point_names_idea") is True,
+        knowledge_claims=tuple(
+            claim for claim in claims if claim.version_id in knowledge
+        ),
     )
 
 
@@ -333,7 +349,8 @@ def knowledge_lookup(
         knowledge_entries: The entries it was shown, by number.
 
     Returns:
-        The picked entries by version and name, in order; None for none.
+        The picked entries by version and name, in order, with the form's
+        knowledge point and claims; None for none.
     """
     if not form.knowledge:
         return None
@@ -342,7 +359,10 @@ def knowledge_lookup(
         entries=tuple(
             ChosenKnowledge(version_id=version_id, name=names[version_id])
             for version_id in form.knowledge
-        )
+        ),
+        point=form.knowledge_point,
+        names_idea=form.point_names_idea,
+        claims=form.knowledge_claims,
     )
 
 
