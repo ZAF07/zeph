@@ -7,7 +7,10 @@ from itertools import takewhile
 from uuid import UUID
 
 from companion.core.knowledge_fit_check import KnowledgeFitCheck
-from companion.core.life_threads import incoming_messages
+from companion.core.life_threads import (
+    incoming_messages,
+    texts_after_what_they_reply_to,
+)
 from companion.core.models import (
     ChosenClaim,
     ConversationMessage,
@@ -67,12 +70,7 @@ def message_texts_to_search(messages: Sequence[ConversationMessage]) -> list[str
             reversed(messages),
         )
     )[::-1]
-    texts: list[str] = []
-    for message in incoming_messages(since_last_reply):
-        if message.replied_to is not None and message.replied_to.text:
-            texts.append(message.replied_to.text)
-        texts.append(message.content)
-    return texts
+    return texts_after_what_they_reply_to(incoming_messages(since_last_reply))
 
 
 def casual_search_text(means: str, latest_texts: Sequence[str]) -> KnowledgeSearchText:

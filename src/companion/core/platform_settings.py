@@ -2494,7 +2494,7 @@ CORE_SERVICES: tuple[CoreService, ...] = (
     ),
     CoreService(
         name="Knowledge Fit Check",
-        runs_when="Every Casual reply whose knowledge search found entries",
+        runs_when="Every Casual reply or Direct ask whose knowledge search found any",
         description=(
             "Reads the Message and each entry the Casual knowledge search found, "
             "with what it is and when it fits, and keeps only the ones that fit, "
