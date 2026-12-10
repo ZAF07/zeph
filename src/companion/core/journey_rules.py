@@ -1100,14 +1100,11 @@ def counts_toward_active(journey: Journey) -> bool:
         journey: The Journey.
 
     Returns:
-        True when it is started and active, and not a Formulation's
-        Understand Journey.
+        True when it is started and active, of any stage. A paused
+        (resting) Journey doesn't count, so one the User avoids doesn't
+        block the others.
     """
-    return (
-        journey.status == JourneyStatus.ACTIVE
-        and is_started(journey)
-        and not is_formulation_understand_journey(journey)
-    )
+    return journey.status == JourneyStatus.ACTIVE and is_started(journey)
 
 
 def may_start_another(journeys: Collection[Journey], active_at_once: int) -> bool:

@@ -4,6 +4,7 @@ from uuid import UUID
 
 from companion.adapters.postgres.repositories import build_postgres_repositories
 from companion.core.direction_rules import (
+    DUE_NOTE,
     FAILED_KEEP_REASON,
     NO_JOURNEY_REASON,
     SAFEGUARD_REASON,
@@ -100,7 +101,7 @@ def test_a_user_with_an_active_journey_gets_a_director_call_and_its_pick_is_kept
         < order.index("reflect_stage_planner")
     )
     shown = director_sees(world)
-    assert f"[1] {PLAIN_NAME}: Reflect, step Meaning, active." in shown
+    assert f"[1] {PLAIN_NAME}: Reflect, step Meaning, active, {DUE_NOTE}." in shown
     assert "Current Direction: none yet" in shown
     [record] = directions(world)
     assert record["direction"] == "reflect"
