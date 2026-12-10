@@ -73,7 +73,11 @@ from companion.core.platform_settings import (
     UNDERSTAND_STAGE_PLANNER_THINKING,
 )
 from companion.core.ports import Clock, Repositories
-from companion.core.recent_messages import RecentMessages, describe_recent_messages
+from companion.core.recent_messages import (
+    RecentMessages,
+    conversation_start,
+    describe_recent_messages,
+)
 from companion.core.recognition_rules import (
     describe_points,
     points_counted,
@@ -127,6 +131,38 @@ JUST_REVISED_NOTE = (
 )
 
 
+def what_did_not_fit(revised_because: str) -> str:
+    """Write what didn't fit at a revise, as the planner and the reply read it.
+
+    Args:
+        revised_because: Their words saying what didn't fit.
+
+    Returns:
+        Their words, quoted, after a short lead-in.
+    """
+    return f'what didn\'t fit, in their words: "{revised_because}"'
+
+
+def without_step_check_if_revised(
+    form: StagePlanForm, revised_because: str
+) -> StagePlanForm:
+    """Drop the Step Check flag from the reply right after a revise.
+
+    That reply only names what didn't fit, so no step can be done in it.
+
+    Args:
+        form: The Stage Planner's form.
+        revised_because: What didn't fit, when just revised; "" otherwise.
+
+    Returns:
+        The form with "check step exit" off right after a revise; the form
+        as it is otherwise.
+    """
+    if not revised_because:
+        return form
+    return replace(form, check_step_exit=False)
+
+
 def just_revised(
     formulation: Formulation, earlier: Sequence[StagePlan], recent: RecentMessages
 ) -> str:
@@ -145,14 +181,7 @@ def just_revised(
     revised_at = formulation.revised_at
     if revised_at is None or not formulation.revised_because:
         return ""
-    started_at = next(
-        (
-            message.sent_at
-            for message in recent.messages
-            if message.conversation_id == recent.conversation_id
-        ),
-        None,
-    )
+    started_at = conversation_start(recent)
     if started_at is None or revised_at < started_at:
         return ""
     if earlier and earlier[-1].made_at > revised_at:
@@ -229,8 +258,8 @@ def describe_for_understand_planner(
             possible reason was just revised (`just_revised`); "" otherwise.
 
     Returns:
-        The time, the Understanding, any pull-back note, any "just
-        revised" line, the shared base,
+        The time, the Understanding, any pull-back note, any "Just revised"
+        line, the shared base,
         this Journey's step, goal, Exit criteria and evidence, the
         Recognition points, the Formulation, the Knowledge, the Moves, the
         earlier forms and the recent messages.
@@ -246,7 +275,7 @@ def describe_for_understand_planner(
     earlier_lines = "\n".join(format_earlier_stage_plan(plan) for plan in earlier)
     points_block = f"{points_section}\n\n" if points_section else ""
     revised_line = (
-        f'Just revised: what didn\'t fit, in their words: "{revised_because}"\n\n'
+        f"Just revised: {what_did_not_fit(revised_because)}\n\n"
         if revised_because
         else ""
     )
@@ -322,23 +351,24 @@ def understand_reply_brief(
 
     Returns:
         A Brief with the Understand Direction: the Journey, step and goal,
-        the step aim, right after a revise what didn't fit with a note to
-        name it and ask nothing new, the possible reason to offer only as a possibility
-        when this reply may say it (at Explore, a note never to say it; at
-        Share before the reply that shares it, a note to only ask), the
-        Read when it may be said, the Moves and the mood.
+        the step aim, then either (right after a revise) what didn't fit
+        with a note to name it and say or ask nothing new, or the possible
+        reason to offer only as a possibility when this reply may say it
+        (at Explore, a note never to say it; at Share before the reply
+        that shares it, a note to only ask); the Read when it may be said,
+        the Moves and the mood.
     """
     lines = [
         f'What this reply is for: the Understand Journey on "{name}", step '
         f"{STEP_NAMES[step]}. The step's goal: {STEP_GOALS[step]}",
         f"This reply's aim: {form.step_aim}",
     ]
+    says_it = not revised_because and says_the_reason(step, form)
     if revised_because:
         lines.append(
-            f'{JUST_REVISED_NOTE} What didn\'t fit, in their words: "{revised_because}"'
+            f"{JUST_REVISED_NOTE} Just revised: {what_did_not_fit(revised_because)}"
         )
-    says_it = says_the_reason(step, form)
-    if step == JourneyStepName.EXPLORE:
+    elif step == JourneyStepName.EXPLORE:
         lines.append(EXPLORE_NOTE)
     elif not says_it:
         lines.append(ASK_TO_SHARE_NOTE)
@@ -657,7 +687,9 @@ class UnderstandStagePlanner:
             conversation_id=recent.conversation_id,
             message_id=newest_incoming_message_id(recent.messages),
             step=step.step,
-            form=form or StagePlanForm(step_aim=FALLBACK_AIM),
+            form=without_step_check_if_revised(
+                form or StagePlanForm(step_aim=FALLBACK_AIM), revised_because
+            ),
             made_at=now,
         )
         self._repositories.stage_plans.add(stage_plan)

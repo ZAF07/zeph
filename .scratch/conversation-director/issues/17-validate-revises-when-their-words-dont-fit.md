@@ -45,3 +45,46 @@ The revise code already works. The problem is the Exit criteria and the Step Che
 - What happens when the User is upset mid-Journey (issue 19)
 
 ## Comments
+
+### Decisions (10 Dec 2026)
+
+- **Where "what didn't fit" lives:** a new column `formulations.revised_because` (text, "" when never revised). `revised_in_place` sets it on the rewritten Formulation; `revised_into_new` sets it on the new one only.
+- **Which reply gets the "just revised" line:** `just_revised` in `core/understand_planner.py`. It shows when the Formulation was revised in this Conversation (revised at or after this Conversation's first Recent Message) and no plan for this Journey was made since the revise. So only the first reply on that Journey after the revise gets it. A revise in an earlier Conversation never shows.
+- **Held by code too, not only the prompt:** besides the planner's "Just revised: …" input line and the new line in `understand_stage_planner_prompt`, the Reply Brief gets `JUST_REVISED_NOTE` with their quote: name the part that didn't fit in one or two lines, no new possible reason, no new example.
+- **Step Check prompt changed too (item 2):** the criteria alone were thin on "two or more quotes against the same part", so `step_check_prompt` got one rule for it.
+- **Migration 0168** adds the column and reloads `exit_criteria_validate`, `step_check_prompt` and `understand_stage_planner_prompt` with `reload_prompt_unless_edited`. Test: `tests/test_validate_revises_migration.py` (column, each prompt reloaded where unedited, each Admin edit kept).
+- **Eval cases** (not run, Evals cost money), in `src/companion/seed/evals/cases/step_check.yaml`: `validate-revised-by-a-real-moment-held-it-in`, `validate-revised-by-two-quotes-against-one-part`, `validate-hmm-not-sure-stays-open`, `validate-recognised-that-s-me-with-last-week`. The friends' names in the prod chat were swapped for made-up ones.
+- **The reply right after a revise is held by code (from the code review):** when `revised_because` shows, the Reply Brief carries neither the possible reason nor the "ask to share" note, the Read is left out, and the form's "check step exit" is dropped (`without_step_check_if_revised`). That's because a revised Formulation that is still ready to share is planned at Share on that very reply, and a flagged plan would otherwise have said the new reason.
+- **Eval case for a topic change** added too: `validate-topic-change-stays-open`.
+- `conversation_start` moved from `core/act_ask.py` to `core/recent_messages.py`, so `act_ask` and `just_revised` share it.
+- **Seen in the run:** a revised Formulation with enough support is ready to share again at once (the revise waives the share gap), so code reaches Explore right away and the reply after the revise is planned at Share. It still named what didn't fit first, then asked whether they want to hear a new read. That's existing behaviour; issue 18 can look at it if it feels too quick.
+
+### Prod's stored prompts (checked read-only, 10 Dec 2026, prod at migration 0166)
+
+- `exit_criteria_validate`: hash `00dc52b7…` = the seed 0168 replaces → reloads.
+- `step_check_prompt`: hash `03953d62…` = the seed 0168 replaces → reloads.
+- `understand_stage_planner_prompt`: hash `acff1603…` ≠ seed `74be16cf…`. Prod has the owner's own rewrite (PURPOSE / CORE PRINCIPLES / JOURNEY STEPS … ANSWER FORMAT), copied to `.scratch/conversation-director/prod-prompt-copies/understand_stage_planner_prompt.prod-2026-12-10.txt`. **0168 keeps it, and the backend log says "Kept the stored understand_stage_planner_prompt".**
+
+**Hand-merge steps for the owner (after the deploy that runs 0168):**
+
+1. Dashboard → Platform Settings → Understand Stage Planner prompt.
+2. Under PLANNING THE NEXT REPLY, after point 9, add:
+
+   > 10. If you are told "Just revised", part of the possible reason just didn't fit them and it was rewritten. In this reply only, say plainly in one or two short lines which part didn't fit, in their own words (e.g. "ok so it's not about feeling unwanted, it's that the effort only goes one way"). Don't say a new possible reason and don't ask for another example in this reply.
+
+3. Under AVAILABLE CONTEXT, after "their Journeys,", add: `a "Just revised" line when the possible reason was just rewritten,`
+4. Save. Even before you merge it, the reply after a revise still names what didn't fit, because code puts that note in the Reply Brief.
+
+### Evidence
+
+- **Criterion 1** (a real moment against one part → Revised with a word-for-word quote, rewritten through the revise path):
+  - Seam test: `test_revised_with_the_same_knowledge_rewrites_it_and_goes_back_to_explore` and `..._other_knowledge_...` still pass; `test_step_check_rules.py` checks both revise paths keep `revised_because`.
+  - Running app (worktree stack, real models, load_test chat channel), User at Validate with the prod chat's possible reason. They said "like when my mate stopped replying for two weeks. I held it I guess. I never said anything to them." The planner flagged it (`check_step_exit` true). The Step Check answered `"result": "revised"`, quoting that line word for word, with the note "a real moment where they held it in rather than sharp anger". The Formulation was rewritten in place: new hypothesis "…the hurt that follows may be something they carry quietly rather than put into words…", status hypothesised, `revised_at` set, `revised_because` = their line.
+- **Criterion 2** ("hmm not sure", topic change, bare "yes" stay not reached):
+  - Exit criteria still say unsure/moved on = not reached, and a bare "yes" is not enough. New eval cases `validate-hmm-not-sure-stays-open` and `validate-topic-change-stays-open`, plus the existing `validate-bare-that-s-me` (not run).
+  - Running app, second User at Validate: "hmm not sure", then "yes", then "anyway did you see the match last night? crazy ending". Validate stayed `in_progress` and the Formulation was unchanged. The planner never flagged any of them, so the Step Check wasn't called on these; the Step Check's own verdict on them is covered only by the eval cases, which weren't run.
+- **Criterion 3** (the reply right after a revise names what didn't fit, no new reason, no new example):
+  - Seam 1 tests with `ScriptedChatModel`: `test_the_reply_right_after_a_revise_says_no_reason_even_when_flagged` (planned at Share with the flag on: no new hypothesis, no ask-to-share note, no Step Check call), `test_the_reply_right_after_a_revise_names_what_did_not_fit_once` (the planner sees `Just revised: what didn't fit, in their words: "<quote>"`, the reply gets `JUST_REVISED_NOTE` with the quote and not the new hypothesis; the reply after that gets neither), `test_the_new_journey_after_a_revise_into_new_names_what_did_not_fit`, `test_a_revise_in_an_earlier_conversation_is_not_named`.
+  - Running app: the next planner call's input had the "Just revised" line with their quote; only that reply's call got `JUST_REVISED_NOTE`. Zeph replied: "Loud for two weeks and the story you laid over it was "that's how he is." …" / "And that's where the theory I mentioned doesn't fit. It had you getting short with him, something slipping out. But that's not what you did. You held it and said nothing at all. Which is its own thing, honestly." / "I've got a different read on it. Want to hear it?" No new possible reason, no new example asked.
+- **Criterion 4** (migration with `reload_prompt_unless_edited`, own test, prod checked): see Decisions and the prod section above. The worktree stack ran it (`alembic_version` 0168).
+- **Criterion 5** (eval cases added, not run): see Decisions. `test_the_step_check_cases_cover_every_result` lists them.

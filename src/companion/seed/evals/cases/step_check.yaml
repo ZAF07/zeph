@@ -182,6 +182,23 @@
         quiet on you?
   expect: not_reached
 
+- id: validate-topic-change-stays-open
+  hypothesis: >-
+    When someone they count on seems to pull back, they quickly read it as
+    not being wanted, and the hurt comes out as sharp anger.
+  step: validate
+  messages:
+    - who: zeph
+      text: >-
+        Maybe when a friend pulls back it lands as not being wanted, and the
+        hurt comes out sharp. Does any of that fit?
+    - who: person
+      text: anyway did you see the match last night? crazy ending
+    - who: zeph
+      text: >-
+        Ha, no I missed it! What happened at the end?
+  expect: not_reached
+
 - id: validate-recognised-that-s-me-with-last-week
   hypothesis: >-
     When someone they count on seems to pull back, they quickly read it as

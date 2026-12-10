@@ -1,6 +1,6 @@
 from collections.abc import Sequence
 from dataclasses import dataclass, field
-from datetime import timedelta
+from datetime import datetime, timedelta
 from uuid import UUID
 
 from companion.core.memory_retrieval import format_day, format_time, summary_line
@@ -38,6 +38,25 @@ class RecentMessages:
     conversation_id: UUID
     messages: list[ConversationMessage]
     stand_ins: Sequence[DaySummary] = field(default_factory=tuple)
+
+
+def conversation_start(recent: RecentMessages) -> datetime | None:
+    """Find when the Conversation being replied in started.
+
+    Args:
+        recent: The Recent Messages.
+
+    Returns:
+        When its first message among them was sent; None for none.
+    """
+    return next(
+        (
+            message.sent_at
+            for message in recent.messages
+            if message.conversation_id == recent.conversation_id
+        ),
+        None,
+    )
 
 
 def leave_out_past_cap(

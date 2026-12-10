@@ -442,6 +442,30 @@ def test_the_reply_right_after_a_revise_names_what_did_not_fit_once(
     assert JUST_REVISED_NOTE not in reply_told(world)
 
 
+def test_the_reply_right_after_a_revise_says_no_reason_even_when_flagged(
+    world: World,
+) -> None:
+    at_validate(world)
+    world.chat_model.script_formulations(
+        formulation_answer(proposed(knowledge=1, hypothesis=REVISED_HYPOTHESIS))
+    )
+    say(
+        world,
+        NOT_QUITE,
+        stage_plan_answer("Ask what part doesn't fit.", True),
+        step_check_answer("revised", NOT_QUITE, "the fight, not pleasing them"),
+    )
+    checks_before = len(world.chat_model.step_check_calls)
+
+    say(world, "yeah go on", stage_plan_answer("Share the new reason.", True))
+
+    told = reply_told(world)
+    assert JUST_REVISED_NOTE in told
+    assert REVISED_HYPOTHESIS not in told
+    assert ASK_TO_SHARE_NOTE not in told
+    assert len(world.chat_model.step_check_calls) == checks_before
+
+
 def test_the_new_journey_after_a_revise_into_new_names_what_did_not_fit(
     world: World,
 ) -> None:

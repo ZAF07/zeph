@@ -350,6 +350,10 @@ def test_the_step_check_cases_cover_every_result() -> None:
             JourneyStepName.VALIDATE,
             StepCheckResult.NOT_REACHED,
         ),
+        "validate-topic-change-stays-open": (
+            JourneyStepName.VALIDATE,
+            StepCheckResult.NOT_REACHED,
+        ),
         "validate-recognised-that-s-me-with-last-week": (
             JourneyStepName.VALIDATE,
             StepCheckResult.RECOGNISED,
