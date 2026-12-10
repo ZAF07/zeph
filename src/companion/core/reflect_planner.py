@@ -42,7 +42,6 @@ from companion.core.life_map import list_life_areas
 from companion.core.life_threads import (
     RemindedThread,
     describe_reminded_threads,
-    recent_texts_to_search,
 )
 from companion.core.memory_retrieval import SavedMemory, format_local_time
 from companion.core.models import (
@@ -80,8 +79,6 @@ from companion.core.reply_brief import ReplyBrief
 from companion.core.stage_knowledge import (
     STAGE_EXTRAS_CAP,
     StageKnowledgeSearch,
-    journey_quotes,
-    stage_search_text,
 )
 from companion.core.stage_planner import (
     EARLIER_PLANS_SHOWN,
@@ -587,12 +584,8 @@ class ReflectStagePlanner:
             )
             if entry.type in REFLECT_KNOWLEDGE_TYPES
         ]
-        search_text = stage_search_text(
-            journey_quotes(journey, journeys),
-            recent_texts_to_search(recent.messages, count=1),
-        )
-        return self._knowledge_search.candidates(
-            snapshot, linked, search_text, REFLECT_KNOWLEDGE_TYPES
+        return self._knowledge_search.candidates_for_journey(
+            snapshot, linked, journey, journeys, recent, REFLECT_KNOWLEDGE_TYPES
         )
 
     def _ask(

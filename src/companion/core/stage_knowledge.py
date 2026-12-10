@@ -11,6 +11,7 @@ import logging
 from collections.abc import Collection, Sequence
 
 from companion.core.knowledge_retrieval import fuse_rankings
+from companion.core.life_threads import recent_texts_to_search
 from companion.core.models import (
     Feature,
     Journey,
@@ -21,6 +22,7 @@ from companion.core.models import (
 )
 from companion.core.platform_settings import KNOWLEDGE_CLOSENESS_PERCENT
 from companion.core.ports import Embedder, Repositories
+from companion.core.recent_messages import RecentMessages
 
 logger = logging.getLogger(__name__)
 
@@ -162,6 +164,34 @@ class StageKnowledgeSearch:
             self._matches(snapshot, anchored, search_text, extra_types),
             extra_types,
         )
+
+    def candidates_for_journey(
+        self,
+        snapshot: UserSnapshot,
+        anchored: Sequence[KnowledgeEntry],
+        journey: Journey,
+        journeys: Sequence[Journey],
+        recent: RecentMessages,
+        extra_types: Collection[KnowledgeType],
+    ) -> list[KnowledgeEntry]:
+        """Find a stage's candidates from the Journey quotes and latest message.
+
+        Args:
+            snapshot: The User being replied to.
+            anchored: The published items always offered.
+            journey: The Journey being planned.
+            journeys: The User's Journeys, for the quotes on its path.
+            recent: The Recent Messages, ending with the Message.
+            extra_types: The only types a matched item may be.
+
+        Returns:
+            The candidates in order (`candidates`).
+        """
+        search_text = stage_search_text(
+            journey_quotes(journey, journeys),
+            recent_texts_to_search(recent.messages, count=1),
+        )
+        return self.candidates(snapshot, anchored, search_text, extra_types)
 
     def _matches(
         self,
