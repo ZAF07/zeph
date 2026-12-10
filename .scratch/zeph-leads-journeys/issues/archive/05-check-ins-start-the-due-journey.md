@@ -1,6 +1,6 @@
 # 05 — Check-ins start the Due Journey
 
-Status: in-progress
+Status: completed
 Type: feature
 Track: A
 Blocked by: 01, 03
@@ -19,11 +19,11 @@ A Check-in can start or carry on the User's Due Journey, at any stage. This is n
 
 ## Acceptance criteria
 
-- [ ] Running-app test: a User with a Due Understand Journey gets a Check-in that asks an Explore-style question with no hypothesis. Their reply starts the Conversation with Direction Understand on that Journey, and Explore is in progress.
-- [ ] Running-app test: a Due unstarted Reflect Journey gets a Check-in with the invitation. "Now" in the reply starts Meaning.
-- [ ] Running-app test: no such Check-in while struggling, with Check-ins off, or during a Check-in Pause. The weekly cap counts a start.
-- [ ] Migration test: the new Check-in Kind is seeded.
-- [ ] `/run` in the worktree with `CHAT_CHANNEL_ADAPTER=load_test`: the Check-in job sends the Due Journey Check-in, and a reply carries it on.
+- [x] Running-app test: a User with a Due Understand Journey gets a Check-in that asks an Explore-style question with no hypothesis. Their reply starts the Conversation with Direction Understand on that Journey, and Explore is in progress.
+- [x] Running-app test: a Due unstarted Reflect Journey gets a Check-in with the invitation. "Now" in the reply starts Meaning.
+- [x] Running-app test: no such Check-in while struggling, with Check-ins off, or during a Check-in Pause. The weekly cap counts a start.
+- [x] Migration test: the new Check-in Kind is seeded.
+- [x] `/run` in the worktree with `CHAT_CHANNEL_ADAPTER=load_test`: the Check-in job sends the Due Journey Check-in, and a reply carries it on.
 
 ## Blocked by
 
@@ -74,3 +74,12 @@ Kept as is:
 ### 10 Dec 2026: rebased onto issue 06
 
 Issue 06 merged first with its own 0165 (Journey nudge retired), so this migration is now **0166** (`Revises: 0165`), with the Director prompt's previous seed hash taken from issue 06's seed (`9203a68c…`). My snapshots moved to `tests/seed_prompts_before_0166/`; issue 06's `before_0165` files are untouched. Conflicts kept both sides: the Director uses the shared finder with no nudge (the finder lost `nudged_ids`); `may_list` lists started Journeys past the cap, with no nudge case; the Director prompt keeps issue 06's resting line plus the Check-in line; CONTEXT keeps issue 06's note plus this issue's.
+
+**Checks after the rebase:** full suite `uv run pytest`: 3300 passed (one run first showed 1 failure, an older `test_direction_rules` cap test expecting started Journeys hidden past the cap; updated so the held-back one is a Journey not started yet). ruff, ruff format, mypy (385 files) pass. Web: lint, format:check, typecheck, tests 942/942.
+
+**Running app on the rebased code:** backend rebuilt, then `make db-copy` (the main stack's database). The backend migrated the copy to **0166** on start: the existing Kinds were kept and "Picking up where we left off" was added last with `starts_due_journey`; both prompts carry the new text; no "Kept the stored" warning. (The `DuplicateColumn` errors just before were the old worktree database, which still held the pre-rebase 0165.) Users seeded again: both got a Due Journey Check-in (`run05_u`: "How did things land with your sister in the end?"; `run05_r`: "That thing about saying yes to the shift again — want to look at where else that shows up for you? We could now, or some other day.", both `starts_journey` true). `run05_r` replied "yeah go on then, let's do it now": `reflect / 0 turns / CHECK_IN_REASON`, then `reflect` ("They accepted the Check-in's invitation…"), Meaning `in_progress`.
+
+## Completion
+
+- Completed: 2026-12-10
+- Commit: <to be filled in after the merge>
