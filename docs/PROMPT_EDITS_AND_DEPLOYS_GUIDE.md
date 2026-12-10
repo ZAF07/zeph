@@ -499,3 +499,17 @@ Prod is at 0166 (checked 10 Dec 2026, read-only). Its stored prompt (hash `8c366
 3. In the key list, after the `knowledge` line, add the seed's three lines for `knowledge_point`, `point_names_idea` and `knowledge_claims`.
 
 Without them, the Casual Planner writes no knowledge point, so no knowledge reaches Casual replies at all (the reply no longer gets raw entries). `reply_knowledge_intro` is unchanged: only Journey replies read it now, until knowledge-steering issues 04 to 06.
+
+
+### 0173: the Act Stage Planner thinks with full practices and writes a point (10 Dec 2026)
+
+0173 changes `act_stage_planner_prompt` (knowledge-steering issue 06). It reloads only if you never edited it.
+
+Prod is at 0171 (checked 10 Dec 2026, read-only). Its stored prompt (hash `35c98e7a…`, no Admin edit) is the seed 0173 replaces, so it reloads. Nothing to merge by hand. If you edit it before deploying, the release keeps your text and you merge these by hand (step 6):
+
+1. In the "A Direct ask" paragraph, before `Leave "check_step_exit" false.`, add: `On a Direct ask leave "knowledge_point" null and "knowledge_claims" []: the reply gets the practices you pick as they are.`
+2. After the "How to plan" list, add the seed's whole "Knowledge on a Journey" list.
+3. In the "You are given" line, change "the practices you may use" to "the practices you may use, each in full".
+4. In the JSON, after `"knowledge": [<practice numbers>],` add the seed's `"knowledge_point"`, `"point_names_idea"` and `"knowledge_claims"` lines.
+
+Without them, the Act Stage Planner writes no knowledge point on a Journey, so no practice reaches the reply on an Act Journey (it no longer gets raw entries). A Direct ask's reply is unchanged. No Act Journey exists in prod yet, so nothing changes for anyone until one starts.

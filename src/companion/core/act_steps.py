@@ -13,9 +13,11 @@ Each Act step reads its own knowledge fields and its part of the Change Plan:
 
 Candidate practices are those linked `targets` the Formulation's item, or
 else the closest practices in meaning (to the Formulation, or to the goal
-when there is none). `not_when` always passes through the one gating
-function, `format_knowledge_fields`, and the model is told never to offer a
-practice whose `not_when` fits the User's situation: code can't know that.
+when there is none), then up to `STAGE_EXTRAS_CAP` practices matched to the
+Journey's quotes and the change goal (knowledge-steering D7). `not_when`
+always passes through the one gating function, `format_knowledge_fields`,
+and the model is told never to offer a practice whose `not_when` fits the
+User's situation: code can't know that.
 """
 
 import logging
@@ -47,6 +49,11 @@ from companion.core.models import (
     UserSnapshot,
 )
 from companion.core.ports import Embedder, Repositories
+from companion.core.stage_knowledge import (
+    StageKnowledgeSearch,
+    journey_quotes,
+    stage_search_text,
+)
 from companion.core.timing import local_now
 
 logger = logging.getLogger(__name__)
@@ -278,6 +285,20 @@ def describe_act_step_input(
     return "\n".join(parts)
 
 
+def not_working_practice(change_plan: ChangePlan | None) -> UUID | None:
+    """Name the practice they found not working, so it isn't offered again.
+
+    Args:
+        change_plan: The Journey's Change Plan; None for none.
+
+    Returns:
+        The practice's version; None when none was found not working.
+    """
+    if change_plan is None or change_plan.review_result != ReviewResult.NOT_WORKING:
+        return None
+    return change_plan.practice_version_id
+
+
 class ActStepReader:
     """Reads what an Act step's input needs: practices, the Change Plan, Reflect."""
 
@@ -292,6 +313,7 @@ class ActStepReader:
         """
         self._repositories = repositories
         self._embedder = embedder
+        self._knowledge_search = StageKnowledgeSearch(repositories, embedder)
 
     def describe(
         self,
@@ -317,7 +339,11 @@ class ActStepReader:
         return describe_act_step_input(
             step,
             change_plan,
-            self.candidates(formulation, change_plan) if picking else (),
+            (
+                self.practices_to_offer(snapshot, journey, formulation, change_plan)
+                if picking
+                else ()
+            ),
             self._chosen(change_plan),
             self._findings(snapshot.user.id, formulation)
             if picking
@@ -328,26 +354,98 @@ class ActStepReader:
 
     def practices_for(
         self,
+        snapshot: UserSnapshot,
         journey: Journey,
         step: JourneyStepName,
         formulations: Mapping[UUID, Formulation],
     ) -> list[KnowledgeEntry]:
-        """List the practices an Act step reads.
+        """List the practices the Act Stage Planner thinks with at a step.
 
         Args:
+            snapshot: The User being answered.
             journey: The Act Journey.
             step: Its next step.
             formulations: The User's Formulations, by ID.
 
         Returns:
-            At Pick a practice the practices it may offer; at a later step
-            the practice they chose, if still published; none otherwise.
+            The step's own practices (at Pick a practice those it may offer,
+            at a later step the one they chose if still published), then up
+            to `STAGE_EXTRAS_CAP` practices matched to the Journey's quotes
+            and the change goal; each once, a practice they found not
+            working left out.
         """
         change_plan = self._repositories.change_plans.get_for_journey(journey.id)
         if step == JourneyStepName.PICK_A_PRACTICE:
-            return self.candidates(formulation_of(journey, formulations), change_plan)
+            return self.practices_to_offer(
+                snapshot, journey, formulation_of(journey, formulations), change_plan
+            )
         chosen = self._chosen(change_plan)
-        return [chosen] if chosen is not None and step in CHOSEN_FIELDS else []
+        own = [chosen] if chosen is not None and step in CHOSEN_FIELDS else []
+        return self._with_matches(snapshot, journey, own, change_plan)
+
+    def practices_to_offer(
+        self,
+        snapshot: UserSnapshot,
+        journey: Journey,
+        formulation: Formulation | None,
+        change_plan: ChangePlan | None,
+    ) -> list[KnowledgeEntry]:
+        """Find the practices Pick a practice may offer.
+
+        The Act Stage Planner, the Step Check and Journey judging all read
+        this list, so a practice offered is one they accept. It is matched to
+        the Journey's quotes and goal, never the latest message, so it stays
+        the same for the whole step.
+
+        Args:
+            snapshot: The User being answered.
+            journey: The Act Journey.
+            formulation: Its Formulation; None for none.
+            change_plan: Its Change Plan; None for none.
+
+        Returns:
+            The linked (or closest) practices (`candidates`), then up to
+            `STAGE_EXTRAS_CAP` matched ones; a practice found not working
+            left out.
+        """
+        return self._with_matches(
+            snapshot, journey, self.candidates(formulation, change_plan), change_plan
+        )
+
+    def _with_matches(
+        self,
+        snapshot: UserSnapshot,
+        journey: Journey,
+        own: Sequence[KnowledgeEntry],
+        change_plan: ChangePlan | None,
+    ) -> list[KnowledgeEntry]:
+        """Add the practices matched to the Journey's quotes and goal.
+
+        When Knowledge doesn't work for the User nothing is matched and only
+        the step's own practices are kept, as before.
+
+        Args:
+            snapshot: The User being answered.
+            journey: The Act Journey.
+            own: The step's own practices, always kept.
+            change_plan: Its Change Plan, for the goal; None for none.
+
+        Returns:
+            The step's own practices, then up to `STAGE_EXTRAS_CAP` matched
+            ones; a practice found not working left out.
+        """
+        search_text = stage_search_text(
+            journey_quotes(
+                journey, self._repositories.journeys.list_for_user(snapshot.user.id)
+            ),
+            (),
+            change_plan.goal if change_plan is not None else "",
+        )
+        found = self._knowledge_search.candidates(
+            snapshot, own, search_text, PRACTICE_TYPES
+        ) or list(own)
+        tried = not_working_practice(change_plan)
+        return [entry for entry in found if entry.version_id != tried]
 
     def candidates(
         self,
@@ -367,12 +465,7 @@ class ActStepReader:
             meaning and by words. A practice they found not working is left
             out.
         """
-        tried = (
-            change_plan.practice_version_id
-            if change_plan is not None
-            and change_plan.review_result == ReviewResult.NOT_WORKING
-            else None
-        )
+        tried = not_working_practice(change_plan)
         entry = self._entry(formulation)
         knowledge_base = self._repositories.knowledge_base
         linked = (

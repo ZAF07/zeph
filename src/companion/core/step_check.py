@@ -433,7 +433,11 @@ class StepCheck:
             formulation=formulation,
             change_plan=change_plan,
             practices=(
-                tuple(self._act_steps.candidates(formulation, change_plan))
+                tuple(
+                    self._act_steps.practices_to_offer(
+                        snapshot, journey, formulation, change_plan
+                    )
+                )
                 if step.step == JourneyStepName.PICK_A_PRACTICE
                 else ()
             ),

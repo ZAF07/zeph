@@ -33,7 +33,6 @@ from companion.core.act_ask import (
     read_act_ask,
 )
 from companion.core.act_steps import ActStepReader
-from companion.core.casual_planner import format_knowledge_entry_for_choosing
 from companion.core.direction_rules import (
     DriftAction,
     describe_drift_for_planner,
@@ -59,6 +58,7 @@ from companion.core.journeys import (
     journey_names,
 )
 from companion.core.json_answer import read_json_object
+from companion.core.knowledge_retrieval import format_knowledge_for_planner
 from companion.core.life_map import list_life_areas
 from companion.core.life_threads import RemindedThread, describe_reminded_threads
 from companion.core.memory_retrieval import SavedMemory, format_local_time
@@ -78,6 +78,7 @@ from companion.core.models import (
     Move,
     StagePlan,
     StagePlanForm,
+    Tier,
     Understanding,
     UserSnapshot,
 )
@@ -93,6 +94,7 @@ from companion.core.platform_settings import (
 from companion.core.ports import Clock, Embedder, Repositories
 from companion.core.recent_messages import RecentMessages, describe_recent_messages
 from companion.core.reply_brief import ReplyBrief
+from companion.core.stage_knowledge import STAGE_EXTRAS_CAP
 from companion.core.stage_planner import (
     EARLIER_PLANS_SHOWN,
     FALLBACK_AIM,
@@ -122,6 +124,16 @@ from companion.core.usage import UsageRecordingChatModel
 logger = logging.getLogger(__name__)
 
 ACT_KNOWLEDGE_TYPES = frozenset({KnowledgeType.PRACTICE})
+JOURNEY_PRACTICES_HEADING = (
+    "Practices you may use, each in full (the step's own first: those linked "
+    "to the possible reason, or the one they chose; then up to "
+    f"{STAGE_EXTRAS_CAP} matching what they said on this Journey and their "
+    "goal). Published practices only; never one not listed:"
+)
+DIRECT_ASK_PRACTICES_HEADING = (
+    "Practices you may use, each in full (published practices only; never one "
+    "not listed):"
+)
 PRACTICES_NOW_SHOWN = 2
 DIRECT_ASK_AIM = "What this reply is for: their Direct ask for help."
 FALLBACK_DIRECT_ASK_AIM = "Answer what they asked warmly, in a line or two."
@@ -185,25 +197,32 @@ def practice_entries(
 
 
 def describe_practices(
-    knowledge_entries: Mapping[int, KnowledgeEntry], moves: Sequence[Move]
+    knowledge_entries: Mapping[int, KnowledgeEntry],
+    moves: Sequence[Move],
+    tier: Tier,
+    heading: str = JOURNEY_PRACTICES_HEADING,
 ) -> str:
     """Write the practices and Moves the planner may pick.
+
+    Each practice is shown in full (`format_knowledge_for_planner`), its Act
+    fields gated by the User's Tier and its "Not right when" always shown.
 
     Args:
         knowledge_entries: The practices, by number.
         moves: The Moves it may make.
+        tier: The User's Tier.
+        heading: The practices' heading: on a Journey or a Direct ask.
 
     Returns:
         The practices under their heading, then the Moves under theirs.
     """
-    knowledge_lines = "\n".join(
-        format_knowledge_entry_for_choosing(number, entry)
+    knowledge_lines = "\n\n".join(
+        format_knowledge_for_planner(number, entry, tier)
         for number, entry in knowledge_entries.items()
     )
     move_lines = "\n".join(f"- {move.name}: {move.when_it_fits}" for move in moves)
     return (
-        f"Practices you may use (published practices only; never one not "
-        f"listed):\n{knowledge_lines or 'None.'}\n\n"
+        f"{heading}\n{knowledge_lines or 'None.'}\n\n"
         f"Moves you may make:\n{move_lines or 'None.'}"
     )
 
@@ -643,8 +662,10 @@ class ActStagePlanner:
             saved: The User's saved memory, read for this reply.
             journey_id: The Act Journey the Director picked.
             reminded: The Life Threads in mind.
-            knowledge_candidates: The published Knowledge that matches the
-                Message, best first.
+            knowledge_candidates: Not used, and the reply path passes none:
+                an Act step finds its own practices from the Journey
+                (`ActStepReader.practices_for`). Kept so every Stage Planner
+                is called alike.
             drift: What the reply does about a Drift: pull them back, or,
                 past the limit, ask whether to go on now or another time
                 (with no model call).
@@ -679,14 +700,13 @@ class ActStagePlanner:
                 self._repositories, understanding, recent, journey, name, now, terms
             )
         moves = act_moves(snapshot, self._repositories.moves.list_all())
-        step_practices = self._step_reader.practices_for(
-            journey, step.step, formulations
-        )
-        knowledge_entries = practice_entries(
-            step_practices,
-            []
-            if step.step == JourneyStepName.PICK_A_PRACTICE
-            else knowledge_candidates,
+        knowledge_entries = dict(
+            enumerate(
+                self._step_reader.practices_for(
+                    snapshot, journey, step.step, formulations
+                ),
+                start=1,
+            )
         )
         earlier = self._repositories.stage_plans.list_for_journey(
             journey.id, EARLIER_PLANS_SHOWN
@@ -702,7 +722,7 @@ class ActStagePlanner:
             formulation,
             self._step_reader.describe(snapshot, journey, step.step, formulations),
             describe_journey_gap_notes(self._repositories, user_id, journey),
-            describe_practices(knowledge_entries, moves),
+            describe_practices(knowledge_entries, moves, snapshot.tier),
             earlier,
             recent,
         )
@@ -836,7 +856,12 @@ class ActStagePlanner:
             ),
             self._another_time(journey),
             earlier,
-            describe_practices(knowledge_entries, moves),
+            describe_practices(
+                knowledge_entries,
+                moves,
+                snapshot.tier,
+                DIRECT_ASK_PRACTICES_HEADING,
+            ),
             recent,
         )
         answer = self._call(snapshot, description)
