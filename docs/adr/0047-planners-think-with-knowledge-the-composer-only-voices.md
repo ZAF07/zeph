@@ -1,6 +1,6 @@
 # Planners think with Knowledge; the Composer only voices it
 
-Status: accepted (the owner, 10 Dec 2026, `.scratch/knowledge-steering/GRILL.md`, D1 to D9). Sharpens ADR-0021 and ADR-0044. Not built.
+Status: accepted (the owner, 10 Dec 2026, `.scratch/knowledge-steering/GRILL.md`, D1 to D9). Sharpens ADR-0021 and ADR-0044. Built for Casual replies (knowledge-steering issue 01, 10 Dec 2026: the planner sees the full item and writes a point; the Composer gets only the point, the "never say" lines and claims asked about). Not built yet: the search change and the stage planners (issues 03 to 06).
 
 In production from 6 to 10 Dec 2026, 75 Casual replies were shown knowledge entries and 1 used one. The entries were often off-topic ("the 'i' was just a typo" brought up Decentering), because the search ran over the User's last 8 texts. Every planner saw only an item's name and definition, never "When it fits", so it could not judge fit ("Should" statements was skipped for "adults should handle conflict maturely" because its definition's example is about exam marks). The full item went to the Response Composer as an optional extra, so the Composer, not the planner, decided whether and how to use it. We decided:
 

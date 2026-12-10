@@ -9,10 +9,10 @@ from tests.test_curiosity_goals import store_prompts
 from tests.test_photo_viewing import stored_setting
 from tests.test_understanding_migrations import downgrade_to
 
-BEFORE = "0169"
+BEFORE = "0170"
 KEY = "casual_planner_prompt"
 PREVIOUS_PROMPT = (
-    Path(__file__).parent / "seed_prompts_before_0170" / f"{KEY}.txt"
+    Path(__file__).parent / "seed_prompts_before_0171" / f"{KEY}.txt"
 ).read_text()
 EDITED = "Plan the reply. (Edited by an Admin.)"
 

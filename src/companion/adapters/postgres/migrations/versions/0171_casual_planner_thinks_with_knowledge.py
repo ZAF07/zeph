@@ -5,8 +5,8 @@ knowledge candidate in full and writes the point it wants the reply to make;
 the reply only voices that point. Its prompt's knowledge section is rewritten
 (a silent lens by default) and reloaded where no Admin edited it.
 
-Revision ID: 0170
-Revises: 0169
+Revision ID: 0171
+Revises: 0170
 Create Date: 2026-12-10
 """
 
@@ -16,8 +16,8 @@ from alembic import op
 
 from companion.adapters.postgres.prompt_reload import reload_prompt_unless_edited
 
-revision: str = "0170"
-down_revision: str | None = "0169"
+revision: str = "0171"
+down_revision: str | None = "0170"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
