@@ -1,6 +1,6 @@
 # 19 — Being upset mid-Journey holds the Journey instead of dropping it
 
-Status: in-progress
+Status: completed
 Track: B
 Blocked by: —
 
@@ -31,13 +31,13 @@ Check, don't build: at 18:18 "What should I do then" was read as struggling. Not
 
 ## Acceptance criteria
 
-- [ ] Struggling mid-Journey → reply is Casual, and the Direction keeps the Journey as held (rules test)
-- [ ] The next calm message → the held Journey is listed as current and can be due; the Director can pick it (Seam 1 test: Journey at Validate, a struggling message, then a calm one → Understand on the same Journey)
-- [ ] While held, the Casual Planner input names the open step and the answered questions (rules test on the input text)
-- [ ] Migration uses `reload_prompt_unless_edited`, with its own test; prod's stored prompts checked read-only and noted in Comments
-- [ ] Docs updated
-- [ ] Checked in the running app (`/run`, worktree stack, post to `/telegram/webhook`): a Journey at Validate, "so fucked yo", then a calm reply → Zeph listens, then goes back to the Journey without re-asking; evidence (`directions` rows, replies) in Comments
-- [ ] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy` and `uv run pytest` pass
+- [x] Struggling mid-Journey → reply is Casual, and the Direction keeps the Journey as held (rules test)
+- [x] The next calm message → the held Journey is listed as current and can be due; the Director can pick it (Seam 1 test: Journey at Validate, a struggling message, then a calm one → Understand on the same Journey)
+- [x] While held, the Casual Planner input names the open step and the answered questions (rules test on the input text)
+- [x] Migration uses `reload_prompt_unless_edited`, with its own test; prod's stored prompts checked read-only and noted in Comments
+- [x] Docs updated
+- [x] Checked in the running app (`/run`, worktree stack, post to `/telegram/webhook`): a Journey at Validate, "so fucked yo", then a calm reply → Zeph listens, then goes back to the Journey without re-asking; evidence (`directions` rows, replies) in Comments
+- [x] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy` and `uv run pytest` pass
 
 ## Out of scope
 
@@ -50,13 +50,13 @@ Check, don't build: at 18:18 "What should I do then" was read as struggling. Not
 **Column choice: a new `directions.held_journey_id`, not `due_journey_id`.** `due_journey_id` already means "the Due Journey code marked for this reply" and feeds `next_due_count` at Conversation end. Reusing it on the upset Casual records would count those replies as "due and not taken" and push the Journey toward Overdue while Zeph was rightly listening. A separate nullable FK (set null on delete, like `due_journey_id`) keeps both meanings plain. Migration 0168 adds it.
 
 **Rules** (`core/direction_rules.py`):
-- `held_journey_id(choice, current, listed, upset)`: code going Casual because they are struggling or the Safeguard was set off holds the Journey under way (the current record's Journey, or the Journey it already holds). A calm Casual (the Director's pick) keeps the hold while that Journey is listed; any Journey Direction ends it. A Casual the Director picks off a Journey, and `KEPT_DRIFTING_REASON`, hold nothing, as before.
+- `pick_held_journey_id(choice, current, listed, upset)`: code going Casual because they are struggling or the Safeguard was set off holds the Journey under way (the current record's Journey, or the Journey it already holds). A calm Casual (the Director's pick) keeps the hold while that Journey is listed; any Journey Direction ends it. A Casual the Director picks off a Journey, and `KEPT_DRIFTING_REASON`, hold nothing, as before.
 - `ongoing_journey_id(current)`: the current record's Journey or its Held Journey. Used as `current_journey_id` for `list_marked` (so it is listed past the weekly cap) and by `hold_for_commitment` (so the commitment exception doesn't turn going back into Casual).
 - `due_journey`: the Held Journey is due, while listed and active, **even after a natural stop**. This is what actually broke in prod: Share was reached at 17:35, so `reached_natural_stop` was true from then on and nothing could be due after 18:18. An agreed Follow-up time and a commitment follow-up still come first.
 - `describe_held_journey_for_director`: the Director gets `HELD_NOTE` in place of the natural-stop note.
 - Drift: going back is never a Drift, since the current Direction is Casual; the drift count carries on from the Journey's last record (`drift_count_on`), as before. Not changed: `turns_held` still restarts at 1 when going back (the issue only noted it).
 
-**Casual Planner** (`core/held_journeys.py`): `HeldJourneyNotes.describe` writes a short section: Journey name, stage and open step, "do no work on it", and the last 3 Stage Plan aims on that Journey in this Conversation, each with the User's texts that followed Zeph's reply (aims cut to 160 characters, answers to 200). The `/run` found that Zeph's replies are often two texts, and the first version stopped at the second one and paired nothing. Fixed, with a rules test for it.
+**Casual Planner** (`core/held_journeys.py`): `describe_held_journey` writes a short section: Journey name, stage and open step, "do no work on it", and the last 3 Stage Plan aims on that Journey in this Conversation, each with the User's texts that followed Zeph's reply (aims cut to 160 characters, answers to 200). The `/run` found that Zeph's replies are often two texts, and the first version stopped at the second one and paired nothing. Fixed, with a rules test for it.
 
 **Prompts:** `conversation_director_prompt` gets a "Held Journey" bullet in the Due Journey section and a mention in its "you are given" line. `casual_planner_prompt` gets the held Journey in "What you are given" and one line: "When a Journey is held open, do no Journey work while they are upset, and never ask again what they already answered on it." Migration 0168 reloads both with `reload_prompt_unless_edited`.
 
@@ -80,7 +80,30 @@ Check, don't build: at 18:18 "What should I do then" was read as struggling. Not
 | 11:13 | "ok. thanks. I'm a bit calmer now, sorry about that" | **casual, due 3cad2185, held 3cad2185**, Director asked: "Still coming down from the raw moment and apologizing; stay Casual to reassure rather than reopen the Journey now" | "Nothing to be sorry for…" / "…No agenda tonight." |
 | 11:14 | "haha yeah. ok I'm good now honestly. where were we" | **understand, Journey 3cad2185, due 3cad2185, held empty, drift 0, not drifted**: "They're calm again and asking where we were; the held Journey is due and can resume at Validate without pressure." | "We were on the housewarming, and on what your head did with the silence that night. It got from 'nobody texted' to 'nobody actually gives a fuck about me' pretty fast…" / "…since that night, have you messaged any of them? Or held off?" |
 
-- The Director's input at 11:13 and 11:14 listed "[1] Friends who go quiet: Understand, step Validate, active, Due Journey…" and "Held Journey: [1] Friends who go quiet was under way when they got upset, so Zeph went Casual to listen. It is still open and marked due…".
+- The Director's input at 11:13 and 11:14 (before the review wording fix below) listed "[1] Friends who go quiet: Understand, step Validate, active, Due Journey…" and "Held Journey: [1] Friends who go quiet was under way when they got upset, so Zeph went Casual to listen. It is still open and marked due…".
 - The Casual Planner's input at 11:12 (after the fix) had "A Journey is held open: Friends who go quiet (Understand, step Validate). Zeph paused it because they got upset. Do no work on it in this reply…" followed by the three asks, each with "They said: …" (their 11:01, 11:02 and 11:03 texts). At 11:03, before the fix, it said "None in this Conversation."; that is the bug the `/run` found (two-text replies), fixed and rebuilt before 11:12.
 - Going back did not re-ask what was answered: the 11:14 reply built on "I waited" and the "nobody gives a fuck" story, and asked something new.
 
+### Code review (10 Dec 2026)
+
+Standards: no hard violations. Fixed: the rule renamed `pick_held_journey_id` (it clashed with the field name), and the one-method `HeldJourneyNotes` class became the plain function `describe_held_journey(repositories, …)`, like `list_life_areas`. Left as is: `held_journey: str` follows the planner's other text sections; the "find by id" `next(...)` shape is used in three different types, so a shared helper wouldn't simplify things.
+
+Spec, fixed:
+- A Held Journey whose step waits for an agreed time still to come was marked due. It now gets the same `waits_for_agreed_time` check as any other candidate. Rules test added.
+- `HELD_NOTE` said "marked due" even when a Follow-up or commitment follow-up went first. It now says go back "when it is the Due Journey", and the natural-stop note still shows whenever no Journey is due. The seed prompt line was changed to match.
+- The Casual Planner note no longer says they are upset after a calm message where the Director kept Casual: "Zeph paused it when they got upset; the Director decides when to go back to it."
+
+Spec, kept on purpose:
+- A Direct ask is not held: it has no step to come back to, and the Director spots a new ask anyway. Rules test added.
+- The held Journey is due even after a natural stop. Item 4 says natural stops "behave as before", but item 2 says the held Journey "can be due". In prod the natural stop (Share reached at 17:35) is what stopped Journey 4 being due after 18:18, so item 2 can't be met without this. Item 4 still holds for every Journey that isn't held.
+- Safeguard: the hold is kept all Conversation, since the Safeguard stays set off. The Casual Planner note only tells it not to do Journey work, so it does no harm.
+- Issue files 17, 18 and 20 and the README in the first commit: the owner committed the same files to `main` meanwhile (`44854548`). The rebase kept `main`'s versions; only issue 19 carries my notes.
+
+**Re-check after the review fixes (`/run`, same stack, rebuilt, 11:30):** "honestly it's hitting me again, I feel like crap about all of it" → casual, struggling, `held_journey_id` 3cad2185; the Casual Planner note read "…Zeph paused it when they got upset; the Director decides when to go back to it. Do no work on it in this reply…". Then "ok I'm alright now, sorry. carry on" → casual, due 3cad2185, held 3cad2185, Director: "Still coming down from a raw wave and apologising; stay Casual to reassure…"; its input had the new note "Held Journey: [1] Friends who go quiet … It is still open. Go back to it at a calm message, where it left off, when it is the Due Journey…". Going back was shown at 11:14 above.
+
+**Checks (after rebase on `44854548`):** `uv run ruff check .` all passed; `uv run ruff format --check .` 1384 files already formatted; `uv run mypy` no issues in 388 source files; `uv run pytest` **3331 passed** in 7 min 59 s.
+
+## Completion
+
+- Completed: 2026-12-10
+- Commit: <to be filled in after merge>
