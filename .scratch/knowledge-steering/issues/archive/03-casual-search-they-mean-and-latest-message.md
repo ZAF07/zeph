@@ -66,4 +66,4 @@ The owner sets the closeness bar from 55 back to 60 in the Dashboard. No code ch
 ## Completion
 
 - Completed: 2026-12-10
-- Commit: <to be filled in after merge>
+- Commit: 0fcd4b8d (merge into main; branch commits 8b11a0a3, 9665eebd, 5d2e2ce7)
