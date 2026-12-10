@@ -26,6 +26,7 @@ Two agents work in parallel, one per **Track**. Read this file, then your issue,
 | 18 | Understand Stage Planner answers first; planners read wrapped answers | A | 17 |
 | 19 | Being upset mid-Journey holds the Journey instead of dropping it | B | — |
 | 20 | Research: a possible reason built mostly on chats with Zeph got shared | B | — |
+| 21 | Reactions to Zeph don't count toward "ready to share" (needs triage) | — | — |
 
 Track A: 01 → 03 → 05 → 07 → 10 → 11 → 12. Track B: 02 → 04 → 06 → (wait for 05) → 08 → 09.
 
