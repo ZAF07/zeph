@@ -1,6 +1,6 @@
 # 05 — Understand: the Formulation's item plus mechanisms from Journey quotes
 
-Status: in-progress
+Status: completed
 Blocked by: 04, conversation-director 18
 
 PRD: `.scratch/knowledge-steering/PRD.md`. Decision D2 in `GRILL.md`. ADR-0047, ADR-0045. Read `docs/pattern-pipeline/README.md` first. Conversation-director issue 18 changes the same prompt and planner, so build on top of it.
@@ -22,14 +22,14 @@ Example (prod, 10 Dec, Validate): quotes "friends don't ask, so they're not real
 
 ## Acceptance criteria
 
-- [ ] Candidate rules: the Formulation's item first, then at most 2 mechanisms, never another construct (Seam 2)
-- [ ] At Validate with quotes like the example, the planner sees Rejection sensitivity, Mind-reading and "Should" statements in full, and no other construct (Seam 1)
-- [ ] At Explore, no knowledge point reaches the Composer (Seam 1)
-- [ ] From Share on, the Composer gets the planner's point and "never say" lines only (Seam 1)
-- [ ] Migration uses `reload_prompt_unless_edited`, with its own test; prod's stored prompt checked read-only and noted in Comments
-- [ ] Docs updated
-- [ ] Checked in the running app (`/run`, worktree stack, an Understand Journey at Validate with the example's quotes): the planner's input and the reply; evidence in Comments
-- [ ] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy` and `uv run pytest` pass
+- [x] Candidate rules: the Formulation's item first, then at most 2 mechanisms, never another construct (Seam 2)
+- [x] At Validate with quotes like the example, the planner sees Rejection sensitivity, Mind-reading and "Should" statements in full, and no other construct (Seam 1)
+- [x] At Explore, no knowledge point reaches the Composer (Seam 1)
+- [x] From Share on, the Composer gets the planner's point and "never say" lines only (Seam 1)
+- [x] Migration uses `reload_prompt_unless_edited`, with its own test; prod's stored prompt checked read-only and noted in Comments
+- [x] Docs updated
+- [x] Checked in the running app (`/run`, worktree stack, an Understand Journey at Validate with the example's quotes): the planner's input and the reply; evidence in Comments
+- [x] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy` and `uv run pytest` pass
 
 ## Out of scope
 
@@ -62,3 +62,18 @@ Worktree stack (backend 8010, migration 0173 applied, 77 published items), real 
 - Reply call instructions: no knowledge point, no "Never say" lines, no "Knowledge passages". Zeph sent: "Ha, the classic dinner where everyone's got a headline except you…" / "Is there anyone in that group, or outside it, who actually asks?…" (asks about their life, names nothing).
 - An earlier Explore try with an upset opener was read as struggling and went Casual with no Director call (known behaviour, not this issue).
 - Caveat: at Explore the matched mechanisms (Labelling, Rumination) are only loosely related. That's issue 07 (the real embedder scores most items close); the cap of 2 keeps it small, and nothing reaches the reply at Explore.
+
+### 10 Dec 2026 — done
+
+**Review** (`/code-review`, standards and spec): no hard violations, no blocking spec gaps. Fixed: the "build the Journey search text, then search" step was copied in both planners; it is now `StageKnowledgeSearch.candidates_for_journey`, used by Understand and Reflect (issue 06 can reuse it). Left as noted: the unused `knowledge_candidates` argument on `plan` (remove in issue 06, once Act stops using it); no Understand Eval case checks the knowledge point.
+
+**For issue 06:** call `StageKnowledgeSearch.candidates_for_journey` (it does not take a change goal yet: add one there for Act), add `Direction.ACT` to `STAGES_WITH_OWN_KNOWLEDGE`, then remove issue 01's leftovers (`format_knowledge_entry_for_choosing`, `KnowledgeRetrieval.recall`, `ReplyBrief.knowledge`, `reply_knowledge_intro`) and the unused `knowledge_candidates` argument. Note `STAGE_SEARCH_POOL` (10) now applies to every stage.
+
+**Deploy:** prod keeps the owner's own `understand_stage_planner_prompt`, so do the three hand-merge steps in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md` (### 0173) after deploying. Until then, prod's Understand planner sees its item and mechanisms in full but writes no point, so no knowledge reaches Understand replies (they no longer get raw entries). Nothing changes for the friend's data.
+
+**Checks (worktree, after the review fix; main had not moved, so no rebase):** `uv run ruff check .` all passed; `uv run ruff format --check .` 1480 files already formatted; `uv run mypy` no issues in 398 files; `uv run pytest` 3459 passed in 8m19s.
+
+## Completion
+
+- Completed: 2026-12-10
+- Commit: <filled in after the merge>
