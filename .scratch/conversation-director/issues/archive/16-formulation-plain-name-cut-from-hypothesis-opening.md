@@ -1,6 +1,6 @@
 # Formulation plain names come out as cut-off hypothesis openings
 
-Status: ready-for-human
+Status: completed
 
 ## Symptom
 
@@ -72,4 +72,9 @@ Not yet checked: why the Formulation call gave no `plain_name` for these two.
 
 **Caveat:** the backup name is still a crude cut (max 8 words, can stop mid-phrase, e.g. "…of not being"). It only runs when the model gives no name.
 
-**Next:** owner review, then commit, rebase, PR and deploy (prod renames on deploy).
+**Merged:** commit `3c1ab458`, merge `81eb2098`, pushed to main. Prod (at 0166) renames the 8 names when 0167 deploys.
+
+## Completion
+
+- Completed: 2026-12-10
+- Commit: <to be filled in manually>
