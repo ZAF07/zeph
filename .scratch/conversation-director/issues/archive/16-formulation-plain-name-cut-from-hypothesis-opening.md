@@ -77,4 +77,4 @@ Not yet checked: why the Formulation call gave no `plain_name` for these two.
 ## Completion
 
 - Completed: 2026-12-10
-- Commit: <to be filled in manually>
+- Commit: `3c1ab458` (fix), merge `81eb2098`, archive `dff7343a`
