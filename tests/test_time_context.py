@@ -220,3 +220,33 @@ def test_stamped_lines_on_single_newlines_are_split_into_texts() -> None:
         ReplyPart("First text."),
         ReplyPart("Second text."),
     ]
+
+
+def test_a_time_stamp_copied_mid_text_never_reaches_the_user() -> None:
+    reply = (
+        "Fair — I was being vague. Let me say it plainer.[10 Dec 2026 17:44] "
+        "You said two things back to back."
+    )
+
+    assert link_to_texts(split_into_messages(reply), []) == [
+        ReplyPart(
+            "Fair — I was being vague. Let me say it plainer. "
+            "You said two things back to back."
+        ),
+    ]
+
+
+def test_a_short_time_stamp_copied_mid_text_is_taken_out() -> None:
+    reply = "See you then [17:44] then we talk."
+
+    assert link_to_texts(split_into_messages(reply), []) == [
+        ReplyPart("See you then then we talk."),
+    ]
+
+
+def test_brackets_that_are_not_time_stamps_stay_mid_text() -> None:
+    reply = "Read [this](https://example.com) and [the other one] later."
+
+    assert link_to_texts(split_into_messages(reply), []) == [
+        ReplyPart("Read [this](https://example.com) and [the other one] later."),
+    ]

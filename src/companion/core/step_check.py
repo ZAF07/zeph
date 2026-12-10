@@ -512,19 +512,15 @@ class StepCheck:
             journey, formulation = rejected(journey, formulation, quote, context, now)
             self._save(journey, [formulation])
         elif verdict.result == StepCheckResult.REVISED:
-            self._revise(
-                snapshot,
-                journey,
-                formulation,
-                describe_evidence("What doesn't fit", quote, context),
-            )
+            self._revise(snapshot, journey, formulation, quote, context)
 
     def _revise(
         self,
         snapshot: UserSnapshot,
         journey: Journey,
         formulation: Formulation,
-        doesnt_fit: str,
+        quote: str,
+        context: EvidenceContext,
     ) -> None:
         """Rewrite a revised Formulation at once and move its Journey.
 
@@ -539,9 +535,15 @@ class StepCheck:
             snapshot: The User.
             journey: The Understand Journey.
             formulation: Its Formulation.
-            doesnt_fit: What doesn't fit, as written for a model.
+            quote: Their words saying what doesn't fit, found in their
+                messages; kept on the rewritten Formulation.
+            context: The quote's exchange and note.
         """
-        revision = self._formulation_keeper.revise(snapshot, formulation, doesnt_fit)
+        revision = self._formulation_keeper.revise(
+            snapshot,
+            formulation,
+            describe_evidence("What doesn't fit", quote, context),
+        )
         if revision is None:
             logger.warning("A revised Formulation got no usable rewrite; left as is")
             return
@@ -549,7 +551,9 @@ class StepCheck:
         with self._repositories.transaction() as transaction:
             repositories = transaction.repositories
             if revision.same_knowledge:
-                reopened, revised = revised_in_place(journey, revision.formulation, now)
+                reopened, revised = revised_in_place(
+                    journey, revision.formulation, quote, now
+                )
                 repositories.formulations.save_changes(
                     FormulationChanges(updated=(revised,))
                 )
@@ -557,7 +561,9 @@ class StepCheck:
                 repositories.formulations.update_statuses([revised])
                 repositories.journeys.save(reopened)
                 return
-            into_new = revised_into_new(journey, formulation, revision.formulation, now)
+            into_new = revised_into_new(
+                journey, formulation, revision.formulation, quote, now
+            )
             repositories.formulations.save_changes(
                 FormulationChanges(added=(into_new.new,), evidence=revision.evidence)
             )

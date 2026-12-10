@@ -1462,6 +1462,8 @@ class Formulation:
             supporting evidence newer than that.
         recognition_summed_up_at: When Zeph summed it up in chat after it
             was recognised; None if not yet.
+        revised_because: What didn't fit when it was last revised (or made
+            from a revision), in the User's own words; "" if never.
     """
 
     id: UUID
@@ -1486,6 +1488,7 @@ class Formulation:
     revised_at: datetime | None = None
     set_aside_revised_at: datetime | None = None
     recognition_summed_up_at: datetime | None = None
+    revised_because: str = ""
 
 
 class FormulationReaction(StrEnum):
@@ -3325,6 +3328,10 @@ class DirectionRecord:
             of "another time" taken up, or None.
         due_journey_id: The Due Journey code marked for this reply; None
             for none, or once that Journey is deleted.
+        held_journey_id: The Journey this Casual reply holds: one that was
+            under way when code went Casual because they were upset
+            (struggling, or the Safeguard set off), kept until the Director
+            goes back to it or it can't be picked; None for none.
     """
 
     id: UUID
@@ -3341,6 +3348,7 @@ class DirectionRecord:
     drifted: bool = False
     direct_ask: bool = False
     due_journey_id: UUID | None = None
+    held_journey_id: UUID | None = None
 
 
 @dataclass(frozen=True)

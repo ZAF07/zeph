@@ -4,11 +4,9 @@ The Understand, Reflect and Act Stage Planners each plan one stage's replies
 (ADR-0044); this module holds the parts they all use.
 """
 
-import json
 from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Any
 from uuid import UUID, uuid4
 
 from companion.core.direction_rules import (
@@ -24,6 +22,7 @@ from companion.core.journey_rules import (
     next_step,
 )
 from companion.core.journeys import JourneySteering, step_notes
+from companion.core.json_answer import read_json_object
 from companion.core.models import (
     ChatLine,
     ChatRole,
@@ -289,7 +288,8 @@ def read_stage_plan_form(
     """Read a Stage Planner's answer.
 
     Args:
-        answer: The model's answer, as JSON.
+        answer: The model's answer: JSON, maybe with prose or ```json marks
+            around it.
         knowledge_entries: The Knowledge it was shown, by number.
         moves: The Moves it was shown.
 
@@ -297,11 +297,8 @@ def read_stage_plan_form(
         The form, with unknown Knowledge numbers and Moves dropped; None
         when it can't be read or has no step aim.
     """
-    try:
-        parsed: Any = json.loads(answer)
-    except ValueError:
-        return None
-    if not isinstance(parsed, dict):
+    parsed = read_json_object(answer)
+    if parsed is None:
         return None
     step_aim = parsed.get("step_aim")
     if not isinstance(step_aim, str) or not step_aim.strip():

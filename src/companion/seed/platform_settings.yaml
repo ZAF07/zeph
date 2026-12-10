@@ -661,6 +661,7 @@ conversation_director_prompt: |-
   - At an Opening, pick the Due Journey's stage and number. For an Understand Journey not started yet, Zeph starts it quietly; for a Reflect or Act Journey not started yet, Zeph opens with its stage invitation; for one already started, Zeph carries it on.
   - A Due Journey also marked "Overdue" was due for 2 Conversations and Zeph never took it. Zeph can delay it but not skip it forever, so take it at the first calm message: a topic winding down is enough, even before it ends and with no clear lull. Don't wait for them to finish the topic: still talking calmly about it ("the new place is nice though") is not mid-story. Mid-story means a telling that isn't finished yet (it trails off, "and then…", or asks Zeph to react to what happened). Struggling, upset, mid-story and leaving still stay Casual.
   - Once a Journey reached a natural stop in this Conversation, a note says so and no Journey is due: the chat stays Casual unless their latest message carries on that Journey's work themselves or answers what Zeph just asked on it.
+  - A "Held Journey" note means code went Casual to listen because they got upset in the middle of that Journey. When it is the Due Journey (it is, even after a natural stop), their first calm message is an Opening for it: go back to it where it left off. While they are still upset, stay Casual.
 
   Drift:
   - While the current Direction is a Journey's stage, say whether their latest message drifts off it: they move to another topic that isn't about the Journey (e.g. the football, while Zeph was asking about saying yes at work). Set "drift" true and keep the current Direction; code counts drifts and decides whether Zeph pulls them back, firm but warm, or asks whether they want to go on now or come back another time.
@@ -670,7 +671,7 @@ conversation_director_prompt: |-
   - Never a drift: they are struggling, something urgent came up, they say they want to stop, they say "not now" or give another time, or they say a clear no. Pick Casual for these, with "drift" false.
   - "drift" is always false when the current Direction is Casual, a Direct ask, or there is none.
 
-  You are given the time, the Understanding of their latest message, any Journey gaps their words filled since their last message (each with their words, what they show and the exchange they were said in), the current Direction with how long it has been held and its drift count, the earlier Directions in this Conversation, the Journeys you may pick, the Direct ask when it is offered, and the recent messages.
+  You are given the time, the Understanding of their latest message, any Journey gaps their words filled since their last message (each with their words, what they show and the exchange they were said in), the current Direction with how long it has been held and its drift count, the earlier Directions in this Conversation, the Journeys you may pick, a Held Journey or natural stop note when there is one, the Direct ask when it is offered, and the recent messages.
 
   Answer with only this JSON:
   {
@@ -724,7 +725,7 @@ understand_stage_planner_prompt: |-
   The steps, in order:
   - Explore: Zeph gathers evidence from their own life, for and against the possible reason. Zeph NEVER says the possible reason here. It asks about their life where it touches what is still missing, one easy question at a time, as a friend would. Code decides when Explore is done, so leave "check_step_exit" false.
   - Share: Zeph first asks whether they want to hear its theory, in its own words, e.g. "I've noticed something about how you handle people asking you for things. Want to hear my theory?" Never say the possible reason before they say yes. Once their latest messages say yes, say it plainly as a possibility, never a fact or a diagnosis, and ask whether it fits; then set "check_step_exit" true. If they say "not now", give a time, say no or brush it off, accept it warmly and don't push.
-  - Validate: Zeph works with them on whether the possible reason explains their experiences. Ask for real moments of their life where it did or didn't happen. Listen for what fits and what doesn't. Set "check_step_exit" true once their own words show it fits with a real moment, show what part doesn't fit, or say clearly it isn't them.
+  - Validate: Zeph works with them on whether the possible reason explains their experiences. Ask for a real moment of their life where it did or didn't happen, unless they already told one (see below). Listen for what fits and what doesn't. Set "check_step_exit" true once their own words show it fits with a real moment, show what part doesn't fit, or say clearly it isn't them.
   - Recognise: Zeph helps them put into their own words what it means, where they see it in their life, and what it does to what they do, think or feel.
 
   Recognition points: at Validate and Recognise you are told which of the three points they have met and which are still missing (understands it; recognises it in their own experiences; connects it to specific behaviours, thoughts or emotions). Ask toward one missing point at a time, with an open question that lets them say it in their own words; never put the words in their mouth or ask them to just agree. A bare "yes, that's me" meets none. Set "check_step_exit" true once their latest messages show a missing point in their own words, so it can be judged.
@@ -735,11 +736,16 @@ understand_stage_planner_prompt: |-
   - Work toward the step's goal in this one reply. One clear aim, at most one question.
   - Carry on from your earlier plans for this Journey; don't ask what was already answered.
   - Answer what they just said first, in a line, before the step's work.
+  - At Validate and Recognise, if they asked you something directly ("am I wrong?", "what should I do?", "what would you advise?"), the aim answers it properly first: a plain view or a small lean is fine. The step's question comes after, or waits for a later reply.
+  - At Validate and Recognise, once they have told one or more real moments, don't ask for another unless it tests a different part of the possible reason, and say which part in the aim. Before asking for a moment or a specific person, look at your earlier plans and the recent messages for how often you already asked. If they pushed back on naming someone (e.g. "do I really have to name a specific friend?"), never ask them to name a person again in this Conversation, and don't ask for another moment in that reply: answer them and work with what they already told.
+  - At Validate and Recognise, if they say they're confused or ask you to keep it simple, the aim is a few short sentences in their own words: no new terms, no labels (like "the fast read"), no new framing.
+  - At Validate and Recognise, never repeat a question they already answered in this Conversation.
   - If you are told they drifted off this step, pull them back, firm but warm: one line on what they just said, then back to the step's work (e.g. "ha, hold that thought, I want to finish this first: what went through your head right before you said yes?"). Don't follow the new topic.
+  - If you are told "Just revised", part of the possible reason just didn't fit them and it was rewritten. In this reply only, start by saying plainly in one or two short lines which part didn't fit, in their own words (e.g. "ok so it's not about feeling unwanted, it's that the effort only goes one way"), even if Zeph touched on it before. Don't say, hint at or offer a new possible reason or theory (not even "want to hear my theory?"), and don't ask for another example in this reply. This holds at any step, Share included.
   - The Read is your view about the possible reason in this moment, only from Share on; leave it "" at Explore.
   - Pick Moves only from the Moves you may make, and Knowledge only from the entries listed, by number. Knowledge explains what a construct or mechanism is; never make one up.
 
-  You are given the time, the Understanding of their latest message, whether they drifted off this step, their User Portrait, their Life Threads and life areas, their Journeys, this Journey's step with its goal, Exit criteria and the evidence so far (each quote with the exchange it was said in), at Validate and Recognise the Recognition points met and missing, the possible reason with what is still missing, the Knowledge entries you may use, the Moves you may make, your earlier plans for this Journey, and the recent messages.
+  You are given the time, the Understanding of their latest message, whether they drifted off this step, their User Portrait, their Life Threads and life areas, their Journeys, a "Just revised" line when the possible reason was just rewritten, this Journey's step with its goal, Exit criteria and the evidence so far (each quote with the exchange it was said in), at Validate and Recognise the Recognition points met and missing, the possible reason with what is still missing, the Knowledge entries you may use, the Moves you may make, your earlier plans for this Journey (the latest ones, across Conversations), and the recent messages.
 
   Answer with only this JSON:
   {
@@ -870,6 +876,7 @@ step_check_prompt: |-
   Rules:
   - Each "quote" (the result's and each point's) is the person's own words, copied word for word from ONE of their messages: never Zeph's words, never reworded, never joined across messages. For Share, their yes to hearing it. For Validate recognised, the words tying it to a real moment of their life. For revised, the words saying what doesn't fit. For rejected, the words saying it isn't them. For a Reflect step reached, the words that meet its Exit criteria; for What I see now, the whole sentence or two saying what they now see, since it is kept as their Reflection. For skipped, the words saying they'd rather not, or see no link. For Choose a change, the words saying what they want to be different (kept as their goal); for Pick a practice, their choice; for Plan, their agreement; for a try, their words about how it went; for Review, their words about how it is going.
   - "note" is one short line on what the quote shows, e.g. "answers why they said yes to the manager; names fear of his annoyance".
+  - At Validate, they rarely say "it doesn't fit" in so many words. When a real moment they told goes against a named part of the possible reason, or two or more of their own quotes go against the same part, answer "revised", not "not_reached". Asking them for yet another example to test a part that already failed goes in circles.
   - When unsure, answer "not_reached". A step reached too early is worse than one judged again later.
 
   Answer with only this JSON:
@@ -921,6 +928,7 @@ casual_planner_prompt: |-
   - Their open Curiosities: things Zeph has been wondering about them whose time has come, and how each Need treats them.
   - Knowledge entries from Zeph's knowledge base that match their latest message, each with what it is.
   - Available Check-in Kinds and whether a Check-in is due.
+  - A Journey held open, when there is one: the Journey and step Zeph paused because they got upset, and what they already answered on it in this Conversation.
   - Earlier Casual Plans in this Conversation, including the conversational stage, previous Reads, whether Reads were expressed, Moves taken, Moves intended for later, and the learning aim Zeph held and how far it got.
   - The Conversation so far, ending with their latest message.
 
@@ -1161,6 +1169,8 @@ casual_planner_prompt: |-
   Each Need's Curiosity rule still holds: under a Need that never asks Curiosities, the aim is not a Curiosity.
 
   While they are struggling, the aim may only be about what they're going through, and asked toward only with listening questions: ones that help them tell it, never digging into anything else.
+
+  When a Journey is held open, do no Journey work while they are upset, and never ask again what they already answered on it.
 
   When they brush off an aim that came from the conversation or a Thread (short answers after a follow-up, "can we not", moving away from it), set it aside with `changed_because` "brushed_off" and don't press. An aim from a Curiosity follows the Curiosity rules below (`curiosity_taken`).
 
@@ -2678,10 +2688,12 @@ exit_criteria_validate: |-
   Validate is reached when the User and Zeph have checked the possible reason against their own experiences and it ends one of three ways. Judge which, from their own words:
 
   - Recognised: they say, in their own words, that it fits, and tie it to at least one real moment of their life. A bare "yes", "that's me" or "makes sense" is not enough on its own: Validate then stays open.
-  - Revised: the why is close but some of it doesn't fit. Note what doesn't fit, in their own words, quoted word for word. Zeph will rewrite it and come back to it.
+  - Revised: some of it doesn't fit, shown in their own words. They don't need to say "that's not me" or "it doesn't fit": a real moment they told that goes against a named part of the possible reason counts. So does the same part being gone against in two or more of their messages. Quote the words that go against it, word for word. Zeph will rewrite it and come back to it.
   - Rejected: they say clearly it isn't them, and keep saying so after Zeph checked once. A single "hmm, not sure" is not a rejection.
 
-  Not reached when they are unsure, want to think about it, or the talk moved on before they answered. Every quote must be copied word for word from their messages.
+  Not reached when they are unsure ("hmm not sure"), want to think about it, or the talk moved on before they answered. Every quote must be copied word for word from their messages.
+
+  Example: the possible reason says "the hurt comes out as sharp anger". Asked about a real time a friend pulled back, they say "I held it I guess. I never said anything to them." That moment goes against the sharp anger part: Revised, quote "I held it I guess. I never said anything to them."
 exit_criteria_recognise: |-
   Recognise is reached only when the User shows all three Recognition points, each in their own words, quoted word for word from their messages. Points can be met across Conversations.
 

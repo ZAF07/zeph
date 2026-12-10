@@ -10,7 +10,12 @@ from companion.core.models import (
     JourneyStepName,
     JourneyStepStatus,
 )
-from companion.core.understand_planner import ASK_TO_SHARE_NOTE, EXPLORE_NOTE
+from companion.core.stage_planner import FALLBACK_AIM
+from companion.core.understand_planner import (
+    ASK_TO_SHARE_NOTE,
+    EXPLORE_NOTE,
+    JUST_REVISED_NOTE,
+)
 from tests.fakes import (
     director_answer,
     stage_plan_answer,
@@ -126,6 +131,16 @@ def planner_sees(world: World) -> str:
 def reply_told(world: World) -> str:
     """What the latest reply call was told."""
     return world.chat_model.calls[-1].instructions
+
+
+def plan_with_prose_first(step_aim: str) -> str:
+    """A Stage Plan answer, as the planner gives it with prose before the JSON."""
+    return f"Thinking it through first.\n{stage_plan_answer(step_aim)}"
+
+
+def planner_told(world: World) -> str:
+    """The instructions the latest Understand Stage Planner call was given."""
+    return world.chat_model.understand_stage_planner_calls[-1].instructions
 
 
 def test_the_director_picks_understand_and_the_planner_sees_only_its_stage(
@@ -408,6 +423,110 @@ def test_revised_with_other_knowledge_makes_a_new_one_and_sets_the_old_aside(
     )
 
 
+def test_the_reply_right_after_a_revise_names_what_did_not_fit_once(
+    world: World,
+) -> None:
+    at_validate(world)
+    world.chat_model.script_formulations(
+        formulation_answer(proposed(knowledge=1, hypothesis=REVISED_HYPOTHESIS))
+    )
+    say(
+        world,
+        NOT_QUITE,
+        stage_plan_answer("Ask what part doesn't fit.", True),
+        step_check_answer("revised", NOT_QUITE, "the fight, not pleasing them"),
+    )
+
+    say(world, "yeah", stage_plan_answer("Say which part didn't fit."))
+
+    assert f'Just revised: what didn\'t fit, in their words: "{NOT_QUITE}"' in (
+        planner_sees(world)
+    )
+    told = reply_told(world)
+    assert NOT_QUITE in told
+    assert JUST_REVISED_NOTE in told
+    assert REVISED_HYPOTHESIS not in told
+
+    say(world, "so what now", stage_plan_answer("Ask about their week."))
+
+    assert "Just revised" not in planner_sees(world)
+    assert JUST_REVISED_NOTE not in reply_told(world)
+
+
+def test_the_reply_right_after_a_revise_says_no_reason_even_when_flagged(
+    world: World,
+) -> None:
+    at_validate(world)
+    world.chat_model.script_formulations(
+        formulation_answer(proposed(knowledge=1, hypothesis=REVISED_HYPOTHESIS))
+    )
+    say(
+        world,
+        NOT_QUITE,
+        stage_plan_answer("Ask what part doesn't fit.", True),
+        step_check_answer("revised", NOT_QUITE, "the fight, not pleasing them"),
+    )
+    checks_before = len(world.chat_model.step_check_calls)
+
+    say(world, "yeah go on", stage_plan_answer("Share the new reason.", True))
+
+    told = reply_told(world)
+    assert JUST_REVISED_NOTE in told
+    assert REVISED_HYPOTHESIS not in told
+    assert ASK_TO_SHARE_NOTE not in told
+    assert len(world.chat_model.step_check_calls) == checks_before
+
+
+def test_the_new_journey_after_a_revise_into_new_names_what_did_not_fit(
+    world: World,
+) -> None:
+    at_validate(world)
+    add_knowledge(
+        world.engine,
+        world.embedder,
+        knowledge_version(
+            "Conflict avoidance",
+            "Giving in to stop an argument before it starts.",
+            type="mechanism",
+        ),
+    )
+    world.chat_model.script_formulations(
+        formulation_answer(proposed(knowledge=2, hypothesis=REVISED_HYPOTHESIS))
+    )
+    say(
+        world,
+        NOT_QUITE,
+        stage_plan_answer("Ask what part doesn't fit.", True),
+        step_check_answer("revised", NOT_QUITE, "the fight, not pleasing them"),
+    )
+
+    say(world, "yeah", stage_plan_answer("Say which part didn't fit."))
+
+    assert f'"{NOT_QUITE}"' in planner_sees(world)
+    assert JUST_REVISED_NOTE in reply_told(world)
+
+
+def test_a_revise_in_an_earlier_conversation_is_not_named(world: World) -> None:
+    at_validate(world)
+    world.chat_model.script_formulations(
+        formulation_answer(proposed(knowledge=1, hypothesis=REVISED_HYPOTHESIS))
+    )
+    say(
+        world,
+        NOT_QUITE,
+        stage_plan_answer("Ask what part doesn't fit.", True),
+        step_check_answer("revised", NOT_QUITE, "the fight, not pleasing them"),
+    )
+    end_current_conversation(
+        world.chat_model, world.clock, world.scheduler, world.seeded_settings, []
+    )
+    world.clock.advance(timedelta(days=1))
+
+    say(world, "morning", stage_plan_answer("Ask about their week."))
+
+    assert "Just revised" not in planner_sees(world)
+
+
 def test_no_share_or_explore_curiosity_is_written_for_a_ready_formulation(
     world: World,
 ) -> None:
@@ -539,3 +658,62 @@ def test_a_time_agreed_at_explore_after_a_drift_ask_is_kept(world: World) -> Non
         if step.step == JourneyStepName.EXPLORE
     )
     assert explore.scheduled_at is not None
+
+
+def test_a_direct_question_at_validate_is_planned_to_be_answered_first(
+    world: World,
+) -> None:
+    at_validate(world)
+    answer_first = "Answer 'am I wrong?' plainly first, with a small lean."
+    wrapped_plan = (
+        "They asked me straight out, so the reply answers it.\n"
+        f"```json\n{stage_plan_answer(answer_first)}\n```"
+    )
+
+    say(world, "Am I wrong?", wrapped_plan)
+
+    assert '"am I wrong?"' in planner_told(world)
+    assert "answers it properly first" in planner_told(world)
+    told = reply_told(world)
+    assert answer_first in told
+    assert FALLBACK_AIM not in told
+    [plan] = rows(world, "SELECT * FROM stage_plans")
+    assert plan["form"]["step_aim"] == answer_first
+
+
+def test_after_a_pushback_on_naming_someone_the_planner_sees_its_earlier_asks(
+    world: World,
+) -> None:
+    at_validate(world)
+    ask_moment = "Ask for one real moment it happened."
+    ask_friend = "Ask them to think of one specific friend."
+    say(
+        world,
+        "when I haven't seen my friends in a long time",
+        plan_with_prose_first(ask_moment),
+    )
+    say(world, "I held it I guess", plan_with_prose_first(ask_friend))
+
+    say(
+        world,
+        "Do I really have to name a specific friend?",
+        stage_plan_answer("Say no, they don't; work with what they told."),
+    )
+
+    shown = planner_sees(world)
+    assert ask_moment in shown and ask_friend in shown
+    assert "never ask them to name a person again" in planner_told(world)
+
+
+def test_a_confused_message_is_planned_short_and_plain(world: World) -> None:
+    at_validate(world)
+    plain = "In two short lines, in their words: it's ok to feel hurt."
+
+    say(
+        world,
+        "Too confusing the way you talk. Keep it simple please",
+        plan_with_prose_first(plain),
+    )
+
+    assert "no labels" in planner_told(world)
+    assert plain in reply_told(world)

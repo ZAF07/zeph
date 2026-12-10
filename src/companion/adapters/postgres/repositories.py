@@ -2680,6 +2680,7 @@ class PostgresDirectionRepository:
                     drifted=record.drifted,
                     direct_ask=record.direct_ask,
                     due_journey_id=record.due_journey_id,
+                    held_journey_id=record.held_journey_id,
                 )
             )
 
@@ -2714,6 +2715,7 @@ class PostgresDirectionRepository:
                 drifted=row.drifted,
                 direct_ask=row.direct_ask,
                 due_journey_id=row.due_journey_id,
+                held_journey_id=row.held_journey_id,
             )
             for row in rows
         ]
@@ -6836,6 +6838,7 @@ def _to_formulation(row: Row[Any]) -> Formulation:
         revised_at=row.revised_at,
         set_aside_revised_at=row.set_aside_revised_at,
         recognition_summed_up_at=row.recognition_summed_up_at,
+        revised_because=row.revised_because,
     )
 
 
@@ -7414,6 +7417,7 @@ class PostgresFormulationRepository:
                         exploration_questions=list(formulation.exploration_questions),
                         plain_name=formulation.plain_name,
                         revised_at=formulation.revised_at,
+                        revised_because=formulation.revised_because,
                         updated_at=formulation.updated_at,
                     )
                 )
@@ -7484,6 +7488,7 @@ class PostgresFormulationRepository:
                         brush_offs=formulation.brush_offs,
                         brushed_off_at=formulation.brushed_off_at,
                         revised_at=formulation.revised_at,
+                        revised_because=formulation.revised_because,
                         set_aside_revised_at=formulation.set_aside_revised_at,
                         recognition_summed_up_at=(formulation.recognition_summed_up_at),
                         updated_at=formulation.updated_at,

@@ -382,6 +382,12 @@ directions = Table(
         ForeignKey("journeys.id", ondelete="SET NULL"),
         index=True,
     ),
+    Column(
+        "held_journey_id",
+        Uuid,
+        ForeignKey("journeys.id", ondelete="SET NULL"),
+        index=True,
+    ),
 )
 
 direct_asks = Table(
@@ -801,6 +807,7 @@ formulations = Table(
     Column("brushed_off_at", DateTime(timezone=True)),
     Column("plain_name", Text, nullable=False, server_default=""),
     Column("revised_at", DateTime(timezone=True)),
+    Column("revised_because", Text, nullable=False, server_default=""),
     Column("set_aside_revised_at", DateTime(timezone=True)),
     Column("recognition_summed_up_at", DateTime(timezone=True)),
     Column("created_at", DateTime(timezone=True), nullable=False),

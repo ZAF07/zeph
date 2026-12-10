@@ -160,8 +160,15 @@ OPEN_STEP_STATUSES = frozenset(
 )
 MOST_WORDS_IN_PLAIN_NAME = 8
 HYPOTHESIS_OPENING = re.compile(
-    r"^(they|you|the user)\s+(may|might|could|can|seem to|tend to)\s+", re.IGNORECASE
+    r"^(they|you|the user|she|he)\s+(may|might|could|can|seem to|tend to)\s+",
+    re.IGNORECASE,
 )
+HYPOTHESIS_FRAMING = re.compile(
+    r"^(one way to see it|another possibility|another way to see it|"
+    r"it (may|might|could) be)(\s+is)?(\s+that)?\s*:?\s*",
+    re.IGNORECASE,
+)
+LEADING_REASON = re.compile(r"^(because|since)\b[^,;]*[,;]\s*", re.IGNORECASE)
 HYPOTHESIS_REASON = re.compile(r"\s*(,|;|\bbecause\b|\bsince\b)\s*")
 
 
@@ -410,9 +417,11 @@ def is_formulation_understand_journey(journey: Journey) -> bool:
 def plain_name_from(hypothesis: str) -> str:
     """Write a plain name for a Formulation from its hypothesis, with no model.
 
-    Used when the Formulation call gave none: the hypothesis's subject. The
-    reason after the first "because", "since", comma or semicolon is cut,
-    with any "They may" opening and the full stop.
+    Used when the Formulation call gave none: the hypothesis's subject. A
+    framing opening such as "One way to see it:" or "It may be that" is cut,
+    then a leading "because ...," clause, then the reason after the first
+    "because", "since", comma or semicolon, with any "They may" opening and
+    the full stop.
 
     Args:
         hypothesis: The Formulation's hypothesis.
@@ -420,7 +429,9 @@ def plain_name_from(hypothesis: str) -> str:
     Returns:
         Its subject in lower case, at most `MOST_WORDS_IN_PLAIN_NAME` words.
     """
-    subject = HYPOTHESIS_REASON.split(hypothesis.strip(), maxsplit=1)[0]
+    unframed = HYPOTHESIS_FRAMING.sub("", hypothesis.strip())
+    unframed = LEADING_REASON.sub("", unframed)
+    subject = HYPOTHESIS_REASON.split(unframed, maxsplit=1)[0]
     subject = HYPOTHESIS_OPENING.sub("", subject).strip().rstrip(".")
     return " ".join(subject.split()[:MOST_WORDS_IN_PLAIN_NAME]).lower()
 

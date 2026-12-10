@@ -49,6 +49,7 @@ from tests.test_formulation_rules import (
 YES = "ok go on, tell me"
 NOT_ME = "no, that isn't me"
 FITS = "like last week when my manager asked me to cover the weekend"
+NOT_QUITE = "I held it I guess. I never said anything to them."
 
 
 def message(direction: MessageDirection, content: str) -> ConversationMessage:
@@ -184,7 +185,7 @@ def test_revised_with_the_same_knowledge_is_rewritten_and_goes_back_to_explore()
     )
     rewritten = replace(shared, hypothesis="They may say yes to avoid conflict.")
 
-    reopened, revised = revised_in_place(journey, rewritten, NOW)
+    reopened, revised = revised_in_place(journey, rewritten, NOT_QUITE, NOW)
 
     assert next_step(reopened) == step_of(reopened, JourneyStepName.EXPLORE)
     assert reopened.status == JourneyStatus.ACTIVE
@@ -194,6 +195,7 @@ def test_revised_with_the_same_knowledge_is_rewritten_and_goes_back_to_explore()
     assert revised.shared_at is None
     assert revised.recognised_at is None
     assert revised.revised_at == NOW
+    assert revised.revised_because == NOT_QUITE
 
 
 def test_revised_with_other_knowledge_makes_a_new_one_and_sets_the_old_aside() -> None:
@@ -201,13 +203,15 @@ def test_revised_with_other_knowledge_makes_a_new_one_and_sets_the_old_aside() -
     old = formulation(status=EXPLORING, shared_at=NOW - timedelta(days=1))
     new = formulation(pattern_id=old.pattern_id, created_at=NOW, updated_at=NOW)
 
-    revision = revised_into_new(journey, old, new, NOW)
+    revision = revised_into_new(journey, old, new, NOT_QUITE, NOW)
 
     assert revision.old_journey.status == JourneyStatus.ENDED
     assert revision.old.status == SET_ASIDE
     assert revision.old.set_aside_revised_at == NOW
     assert revision.old.rejected_at is None
     assert revision.new.revised_at == NOW
+    assert revision.new.revised_because == NOT_QUITE
+    assert revision.old.revised_because == ""
     assert revision.new.status == HYPOTHESISED
     assert revision.new_journey.formulation_id == new.id
     assert next_step(revision.new_journey) == step_of(

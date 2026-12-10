@@ -98,7 +98,11 @@ from companion.core.platform_settings import (
     thinking_to_use,
 )
 from companion.core.ports import Clock, Embedder, Repositories
-from companion.core.recent_messages import RecentMessages, describe_recent_messages
+from companion.core.recent_messages import (
+    RecentMessages,
+    conversation_start,
+    describe_recent_messages,
+)
 from companion.core.understanding import is_whole_number
 from companion.core.usage import UsageRecordingChatModel
 
@@ -669,25 +673,6 @@ def made_at_once_in(
     return since is not None and any(
         formulation.observation_id is not None and formulation.created_at >= since
         for formulation in formulations
-    )
-
-
-def conversation_start(recent: RecentMessages) -> datetime | None:
-    """Find when the Conversation being replied in started.
-
-    Args:
-        recent: The Recent Messages.
-
-    Returns:
-        When its first message among them was sent; None for none.
-    """
-    return next(
-        (
-            message.sent_at
-            for message in recent.messages
-            if message.conversation_id == recent.conversation_id
-        ),
-        None,
     )
 
 

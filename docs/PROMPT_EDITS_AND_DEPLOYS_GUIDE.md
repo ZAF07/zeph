@@ -465,3 +465,22 @@ Prod is at 0137 (checked again 6 Dec 2026, read-only) and has no `journey_judgin
 4. In the JSON shape, add the four Review answers, and the `"practice"` and `"plan"` fields.
 
 Without them, a Review is never judged (it stays open), a practice chosen or a plan agreed isn't kept (the step stays where it was), and the Follow-up times aren't scheduled.
+
+### 0170: the Understand Stage Planner answers first and stops chasing examples (10 Dec 2026)
+
+0170 changes `understand_stage_planner_prompt` (conversation-director issue 18). It reloads only if you never edited it.
+
+Prod is at 0166 (checked 10 Dec 2026, read-only). Its stored prompt (hash `acff1603…`) is your own rewrite (PURPOSE / CORE PRINCIPLES / … / ANSWER FORMAT), so 0170 keeps it, as 0169 does. Merge these by hand after the deploy (step 6), in Dashboard → Platform Settings → Understand Stage Planner prompt:
+
+1. Under PLANNING THE NEXT REPLY, after the last numbered point (9, or 10 if you already added issue 17's "Just revised" point), add:
+
+   > At Validate and Recognise:
+   > - If they asked you something directly ("am I wrong?", "what should I do?", "what would you advise?"), the aim answers it properly first: a plain view or a small lean is fine. The step's question comes after, or waits for a later reply.
+   > - Once they have told one or more real moments, don't ask for another unless it tests a different part of the possible reason, and say which part in the aim. Before asking for a moment or a specific person, look at your earlier plans and the recent messages for how often you already asked. If they pushed back on naming someone (e.g. "do I really have to name a specific friend?"), never ask them to name a person again in this Conversation, and don't ask for another moment in that reply: answer them and work with what they already told.
+   > - If they say they're confused or ask you to keep it simple, the aim is a few short sentences in their own words: no new terms, no labels (like "the fast read"), no new framing.
+   > - Never repeat a question they already answered in this Conversation.
+
+2. Under 3. Validate, after "Use specific experiences rather than abstract agreement.", add: "If they already told a real moment, don't ask for another unless it tests a different part."
+3. Save.
+
+Without them, prod's planner keeps asking for "one real moment" or "one specific friend" after the User already gave some, as in the 10 Dec chat. Wrapped answers (prose before the JSON, or ```json marks) are read either way: that part is code.

@@ -11,11 +11,9 @@ practice with the practice chosen, Plan with the plan agreed), and a Review
 gives its result; Conversation-end judging's own rules apply it.
 """
 
-import json
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
 from datetime import datetime
-from typing import Any
 from uuid import uuid4
 
 from companion.core.formulation_rules import mark_shared
@@ -35,6 +33,7 @@ from companion.core.journey_rules import (
     step_of,
     understand_journey_for,
 )
+from companion.core.json_answer import read_json_object
 from companion.core.models import (
     ChangePlan,
     ConversationMessage,
@@ -171,8 +170,9 @@ def read_step_verdict(
     is always "not reached".
 
     Args:
-        answer: The model's answer, JSON with "result", "quote", "note",
-            "points" and, for Act steps, "practice" and "plan".
+        answer: The model's answer: JSON, maybe with prose or ```json marks
+            around it, with "result", "quote", "note", "points" and, for
+            Act steps, "practice" and "plan".
         step: The step it judged.
         time_zone: The User's IANA time zone, for the plan's times.
 
@@ -182,11 +182,8 @@ def read_step_verdict(
         None when it can't be read or gives a result the step doesn't
         allow.
     """
-    try:
-        parsed: Any = json.loads(answer)
-    except ValueError:
-        return None
-    if not isinstance(parsed, dict):
+    parsed = read_json_object(answer)
+    if parsed is None:
         return None
     if step == JourneyStepName.RECOGNISE:
         result = StepCheckResult.NOT_REACHED
@@ -429,19 +426,20 @@ def rejected(
 
 
 def revised_in_place(
-    journey: Journey, rewritten: Formulation, now: datetime
+    journey: Journey, rewritten: Formulation, doesnt_fit: str, now: datetime
 ) -> tuple[Journey, Formulation]:
     """Apply Validate revised when the same knowledge still fits.
 
     Args:
         journey: The Understand Journey.
         rewritten: The Formulation as the Formulation call rewrote it.
+        doesnt_fit: What didn't fit, in their own words.
         now: The current time.
 
     Returns:
         The Journey back at Explore, and the Formulation Hypothesised and
-        no longer shared or recognised, marked revised so the gap between
-        shares is waived once it is ready again.
+        no longer shared or recognised, marked revised (with what didn't
+        fit) so the gap between shares is waived once it is ready again.
     """
     revised = replace(
         rewritten,
@@ -452,13 +450,18 @@ def revised_in_place(
         brush_offs=0,
         brushed_off_at=None,
         revised_at=now,
+        revised_because=doesnt_fit,
         updated_at=now,
     )
     return reopen_from(journey, JourneyStepName.EXPLORE, now), revised
 
 
 def revised_into_new(
-    journey: Journey, old: Formulation, new: Formulation, now: datetime
+    journey: Journey,
+    old: Formulation,
+    new: Formulation,
+    doesnt_fit: str,
+    now: datetime,
 ) -> RevisionIntoNew:
     """Apply Validate revised when other knowledge fits: a new Formulation.
 
@@ -466,12 +469,14 @@ def revised_into_new(
         journey: The old Formulation's Understand Journey.
         old: The old Formulation.
         new: The new Formulation the Formulation call wrote.
+        doesnt_fit: What didn't fit the old one, in their own words.
         now: The current time.
 
     Returns:
         The old Journey ended and the old Formulation Set aside as revised
         (not rejected, so it can reopen), and the new Formulation marked
-        revised with its own Understand Journey at Explore.
+        revised, with what didn't fit, and its own Understand Journey at
+        Explore.
     """
     set_aside = replace(
         old,
@@ -480,7 +485,11 @@ def revised_into_new(
         updated_at=now,
     )
     revised_new = replace(
-        new, status=FormulationStatus.HYPOTHESISED, revised_at=now, updated_at=now
+        new,
+        status=FormulationStatus.HYPOTHESISED,
+        revised_at=now,
+        revised_because=doesnt_fit,
+        updated_at=now,
     )
     new_journey = understand_journey_for(revised_new, now)
     assert new_journey is not None
