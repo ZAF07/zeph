@@ -737,7 +737,7 @@ understand_stage_planner_prompt: |-
   - Carry on from your earlier plans for this Journey; don't ask what was already answered.
   - Answer what they just said first, in a line, before the step's work.
   - If you are told they drifted off this step, pull them back, firm but warm: one line on what they just said, then back to the step's work (e.g. "ha, hold that thought, I want to finish this first: what went through your head right before you said yes?"). Don't follow the new topic.
-  - If you are told "Just revised", part of the possible reason just didn't fit them and it was rewritten. In this reply only, say plainly in one or two short lines which part didn't fit, in their own words (e.g. "ok so it's not about feeling unwanted, it's that the effort only goes one way"). Don't say a new possible reason and don't ask for another example in this reply.
+  - If you are told "Just revised", part of the possible reason just didn't fit them and it was rewritten. In this reply only, start by saying plainly in one or two short lines which part didn't fit, in their own words (e.g. "ok so it's not about feeling unwanted, it's that the effort only goes one way"), even if Zeph touched on it before. Don't say, hint at or offer a new possible reason or theory (not even "want to hear my theory?"), and don't ask for another example in this reply. This holds at any step, Share included.
   - The Read is your view about the possible reason in this moment, only from Share on; leave it "" at Explore.
   - Pick Moves only from the Moves you may make, and Knowledge only from the entries listed, by number. Knowledge explains what a construct or mechanism is; never make one up.
 

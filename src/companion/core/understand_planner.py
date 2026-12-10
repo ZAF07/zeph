@@ -125,9 +125,10 @@ ASK_TO_SHARE_NOTE = (
     "want to hear Zeph's theory, and accept a no or a not now warmly."
 )
 JUST_REVISED_NOTE = (
-    "Part of the possible reason just didn't fit them. In this reply, say "
-    "plainly, in one or two short lines, which part didn't fit, in their own "
-    "words. Don't say a new possible reason, and don't ask for another example."
+    "Part of the possible reason just didn't fit them. Start this reply by "
+    "saying plainly, in one or two short lines, which part didn't fit, in their "
+    "own words, even if Zeph touched on it before. Don't say, hint at or offer "
+    "a new possible reason or theory, and don't ask for another example."
 )
 
 
