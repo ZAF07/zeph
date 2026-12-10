@@ -93,6 +93,14 @@ Kept as decided (not changed):
 
 **After the fixes:** full suite `uv run pytest -n 6`: 3280 passed. ruff, ruff format, mypy pass. Running app (backend rebuilt, the stored Director prompt removed so the new seed loads): User 33 resting after "not now" (paused, no "no") says "actually, can we talk about that saying-yes-to-everyone thing? it happened again today"; the Director is shown "[1] … Reflect, step Meaning, resting, only if they raise it, not started yet: its first reply opens with the stage invitation." (before the fix it wasn't listed at all). It picked 33's started Understand Journey on the same pattern, which is Due.
 
+### 10 Dec 2026: rebased onto issue 04
+
+Issue 04 merged first with its own 0163 (overdue Journeys), so this migration is now **0164** (`Revises: 0163`) and the Director prompt's previous seed hash is issue 04's (`c412045a…`); the Casual, Reflect and Act hashes are unchanged. Conflicts kept both sides: `mark_due` marks overdue and no longer skips a Journey waiting for its invitation; Conversation end counts due Conversations (issue 04), then makes the Journeys due with no Curiosities gate; the Director prompt keeps issue 04's "Overdue" line next to the invitation line. Issue 04's `tests/seed_prompts_before_0163/` is kept (a folder move had swept it into `before_0164`).
+
+**Checks:** full suite `uv run pytest -n 6`: 3302 passed, 1 failed (issue 04's migration test, the swept file), fixed: both migration test files 13/13. ruff, ruff format, mypy (384 files) pass.
+
+**Running app on the rebased code** (fresh copy of the main stack's database at 0135, migrated 0136 → 0164 by the new image; the old backend container removed first, since `make db-copy` restarts it): Director prompt has the invitation and the Overdue text, `directions` has issue 04's columns, `invitation_lines_start_*` back, no "Kept the stored" warning. User 31: Reflect Journey made at Conversation end (0 invitation Curiosities); "haha yeah": "First reply of a new conversation is an Opening, and the Reflect Journey 1 is due: open with its stage invitation." → "…where this habit of saying yes to everyone actually shows up, the people and moments. Happy to start now, or leave it for a day…"; ask on Meaning (starts_journey); "yeah ok, let's do it now" → Meaning `in_progress`, reply goes into the step. User 33: invited at "haha yeah", "not now", Conversation ended → paused until 2026-12-10 16:00 UTC (midnight SGT), no_count 0.
+
 ## Completion
 
 - Completed: 2026-12-10
