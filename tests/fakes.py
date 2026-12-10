@@ -840,6 +840,19 @@ def casual_planner_answer(
     return json.dumps(answer)
 
 
+def keep_every_shown_entry(description: str) -> str:
+    """Answer a Knowledge Fit Check by keeping every entry shown, up to 3.
+
+    Args:
+        description: What the Fit Check was given, with "[n] ..." lines.
+
+    Returns:
+        E.g. '{"fits": [1, 2, 3]}'.
+    """
+    shown = len(re.findall(r"^\[\d+\] ", description, flags=re.MULTILINE))
+    return json.dumps({"fits": list(range(1, min(shown, 3) + 1))})
+
+
 class ScriptedChatModel:
     """Chat model that returns pre-written replies and records each call.
 
@@ -889,6 +902,7 @@ class ScriptedChatModel:
         reflect_stage_planner_prompt: str = "",
         act_stage_planner_prompt: str = "",
         step_check_prompt: str = "",
+        knowledge_fit_check_prompt: str = "",
     ) -> None:
         """Start with no replies scripted, no calls and no delay.
 
@@ -933,6 +947,9 @@ class ScriptedChatModel:
             act_stage_planner_prompt: The prompt that ends an Act Stage
                 Planner call.
             step_check_prompt: The instructions that mark a Step Check call.
+            knowledge_fit_check_prompt: The instructions that mark a
+                Knowledge Fit Check call. Unscripted, it keeps every entry it
+                is shown, up to 3.
         """
         self._replies: list[str | Exception | ToolCall] = []
         self._safeguard_answers: list[str | Exception] = []
@@ -944,6 +961,7 @@ class ScriptedChatModel:
         self._reflect_stage_planner_answers: list[str | Exception] = []
         self._act_stage_planner_answers: list[str | Exception] = []
         self._step_check_answers: list[str | Exception] = []
+        self._knowledge_fit_check_answers: list[str | Exception] = []
         self._sticker_keeping_answers: list[str | Exception] = []
         self._thread_keeping_answers: list[str | Exception] = []
         self._portrait_answers: list[str | Exception] = []
@@ -982,6 +1000,7 @@ class ScriptedChatModel:
         self.reflect_stage_planner_prompt = reflect_stage_planner_prompt
         self.act_stage_planner_prompt = act_stage_planner_prompt
         self.step_check_prompt = step_check_prompt
+        self.knowledge_fit_check_prompt = knowledge_fit_check_prompt
         self.calls: list[ChatModelCall] = []
         self.safeguard_calls: list[ChatModelCall] = []
         self.processing_calls: list[ChatModelCall] = []
@@ -992,6 +1011,7 @@ class ScriptedChatModel:
         self.reflect_stage_planner_calls: list[ChatModelCall] = []
         self.act_stage_planner_calls: list[ChatModelCall] = []
         self.step_check_calls: list[ChatModelCall] = []
+        self.knowledge_fit_check_calls: list[ChatModelCall] = []
         self.sticker_keeping_calls: list[ChatModelCall] = []
         self.thread_keeping_calls: list[ChatModelCall] = []
         self.portrait_calls: list[ChatModelCall] = []
@@ -1109,6 +1129,15 @@ class ScriptedChatModel:
                 exception is raised instead of returned.
         """
         self._step_check_answers.extend(answers)
+
+    def script_knowledge_fit_check(self, *answers: str | Exception) -> None:
+        """Queue Knowledge Fit Check answers, one per call.
+
+        Args:
+            answers: The answers, e.g. '{"fits": [2]}'; an exception is
+                raised instead of returned.
+        """
+        self._knowledge_fit_check_answers.extend(answers)
 
     def script_thread_keeping(self, *answers: str | Exception) -> None:
         """Queue Life Thread keeping answers, one per call.
@@ -1472,6 +1501,17 @@ class ScriptedChatModel:
                 self._step_check_answers.pop(0)
                 if self._step_check_answers
                 else step_check_answer()
+            )
+        elif (
+            self.knowledge_fit_check_prompt
+            and instructions == self.knowledge_fit_check_prompt
+        ):
+            self.knowledge_fit_check_calls.append(call)
+            self.call_order.append("knowledge_fit_check")
+            answer = (
+                self._knowledge_fit_check_answers.pop(0)
+                if self._knowledge_fit_check_answers
+                else keep_every_shown_entry(history[-1].text)
             )
         elif self.casual_planner_prompt and instructions.endswith(
             self.casual_planner_prompt

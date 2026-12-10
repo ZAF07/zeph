@@ -1,0 +1,234 @@
+# Cases for scripts/measure_knowledge_search.py (knowledge-steering issue 07).
+#
+# kind: casual — the Casual search. `means` is the Understanding's "They mean";
+#   `texts` is every text of the Message, each after its Replied-to Text.
+#   No `should_find` means off-topic: it must find nothing.
+# kind: stage — a Journey stage's extras (guard). `types` are the stage's types.
+# kind: formulation — a Formulation's knowledge search (guard): Pattern text.
+# Guards list in `expect` what today's search finds; they must keep finding it.
+# Item names are the full names in the approved item files.
+cases:
+  # Issue 03 examples.
+  - name: typo on its own
+    kind: casual
+    means: ""
+    texts: ["the 'i' was just a typo 😁"]
+  - name: typo after a friends chat
+    kind: casual
+    means: >-
+      They're waving off a small typo with a grin, stepping back from the
+      heavy question about whether their friends are real.
+    texts: ["the 'i' was just a typo 😁"]
+  - name: say more after the girlfriend-standard chat (D6)
+    kind: casual
+    means: They hold their girlfriend to a standard they don't meet themselves.
+    texts: ["Hmm say more"]
+    should_find: ['"Should" statements']
+    must_not_find: []
+  - name: ok
+    kind: casual
+    means: A short acknowledgement; nothing new.
+    texts: ["ok"]
+  - name: haha thanks
+    kind: casual
+    means: A light thank-you that closes the exchange.
+    texts: ["haha thanks"]
+  - name: brb
+    kind: casual
+    means: They're stepping away for a moment and will be back.
+    texts: ["brb"]
+  # The 3-text Message (G3).
+  - name: friends never ask, 3 texts
+    kind: casual
+    means: >-
+      They feel they are always the one reaching out, and their friends don't
+      ask how they are.
+    texts:
+      - my friends never ask how i'm doing
+      - like i always have to reach out first
+      - anyway lol
+    should_find:
+      - Keeping score (feeling you give more than you get)
+      - Rejection sensitivity
+      - The loneliness loop
+      - Loneliness
+    must_not_find:
+      - Opening up a little at a time
+      - Avoidant attachment
+  # Real prod turns (10 Dec 2026, read-only selects). Labels given by the owner.
+  - name: prod, haha okay great
+    kind: casual
+    means: >-
+      This is a light, closing acknowledgement that appears satisfied the
+      Companion has now recalled the details they shared about Yoyo. Nothing
+      here reopens the rehoming or the sadness they expressed about it.
+    texts: ["Haha okay great 😊"]
+  - name: prod, feel better now
+    kind: casual
+    means: >-
+      They are replying to the Companion's earlier check-in about their
+      illness and reporting that they are recovering. The tone is light and
+      amused.
+    texts:
+      - Yeah actually. Funny I just told my girlfriend that I feel better now and you texted to ask haha
+  - name: prod, drop the van curve, 3 texts
+    kind: casual
+    means: >-
+      This declines the van follow-up Zeph just asked. The "haha" softens the
+      tone, but "Idk why you're so curious" may mean the question felt like
+      pressing on a detail they didn't want to go into.
+    texts:
+      - Haha drop the curve above the windscreen thing please
+      - Haha
+      - Idk why you're so curious about it
+  - name: prod, the glue left out, 3 texts
+    kind: casual
+    means: >-
+      The earlier idea that friends seem uninterested now looks like a more
+      specific hurt: they feel they carry the effort of bringing people
+      together, that this goes unrecognised once the group connects, and that
+      they are being left out.
+    texts:
+      - Yeah it's more that I had to be the one always initiating everything for everyone to hangout. And then they become closer and they forget that I was the glue that got them close in the first place
+      - Then they'd build their own relationships with me left out
+      - So fucked yo
+    should_find:
+      - Keeping score (feeling you give more than you get)
+      - Rejection sensitivity
+      - The loneliness loop
+      - Loneliness
+    must_not_find:
+      - Opening up a little at a time
+      - Avoidant attachment
+  - name: prod, effort both ways, 2 texts
+    kind: casual
+    means: >-
+      This restates the friendship standard they have been working towards:
+      mutual thinking-of, inclusion in plans, and effort on both sides. The
+      reciprocity point ('if I put the effort, then they should put the effort
+      as well') connects to the earlier pattern of always being the one who
+      initiates.
+    texts:
+      - Haha I feel like we're going in circles here. What I want is for these friends to actually feel like we're friends. If we have plans, we think of each other and wonder if they'd want to join. You know stuff like that. And if I put the effort, then they should put the effort as well
+      - That's it
+    should_find:
+      - Keeping score (feeling you give more than you get)
+      - "Two ways of giving: tracking it, or meeting needs"
+      - Three kinds of friendship
+      - '"Should" statements'
+    must_not_find:
+      - Opening up a little at a time
+      - The evening review
+      - Avoidant attachment
+  - name: prod, sister ungrateful
+    kind: casual
+    means: >-
+      They are defending the labels 'ungrateful' and 'freeloader' with
+      specific conduct rather than only the money, so the judgement appears to
+      rest on how they experienced her behaviour in the house and towards
+      their mum. The hotel point seems to carry particular weight, since she
+      could pay for a hotel but not the allowance.
+    texts:
+      - What I noticed though is you started this on "she's ungrateful," and by the end of that message it was "we'd be abandoning her." That's a pretty big swing. Might be the weight isn't really in the figures.
+      - "Yes she is being ungrateful. She's not even giving my mum her share of her allowance, doesn't care about my mum or anyone else.\n\nSee I had to use the room from last Sunday to Wednesday. Because I had to be in sg right. When I got there, the room is in a mess, bedsheets unwashed and they smell so bad. She doesn't even have the courtesy to change the bedsheet for me.\n\nShe's treating that house like a free hotel. She's not contributing to cleaning the house also.\n\nAnd instead of staying at my brother's house while I was there, she choose to stay in a hotel. So she can pay for what she wants but refuses to contribute to my mums allowance even after us giving the room to her for free."
+    should_find:
+      - Keeping score (feeling you give more than you get)
+      - '"Should" statements'
+      - "Two ways of giving: tracking it, or meeting needs"
+    must_not_find:
+      - The evening review
+      - Opening up a little at a time
+  - name: prod, the decision itself
+    kind: casual
+    means: >-
+      The question has moved from whether the sister's arrangement is fair to
+      which of two options to choose, and each option has a cost. Asking her
+      to move out feels like abandoning her, and asking for the 200 leaves
+      them short of money, which they now say they could use.
+    texts:
+      - "The decision itself! I don't know if I should get her to move out so we can rent the room or just get her to pay my mum the 200 we all agreed. Because the thing is I am also in a rut now. A little, not su much. And I could use the money too. But asking her to pay rent money (800) sounds a bit too much. And asking her to move out feels like we're abandoning her also. And if she agrees to pay the 200 to my mum, then I would be left in a little struggle my self. See how difficult the decisions are haha"
+    should_find:
+      - Intolerance of uncertainty
+      - Values clarification
+      - "Scarcity: when running short pulls attention onto the shortfall"
+    must_not_find:
+      - The evening review
+      - '"Should" statements'
+  # Guards: Journey stage extras (issue 05's examples and D7).
+  - name: Understand Validate, friends quotes (issue 05)
+    kind: stage
+    types: [mechanism]
+    quotes:
+      - friends don't ask, so they're not real friends
+      - they seem uninterested
+    texts:
+      - I have high expectations of how friends should interact, honestly. like they should at least ask how I'm doing
+    expect:
+      - Mind-reading
+  - name: Reflect, friends quotes
+    kind: stage
+    types: [concept]
+    quotes:
+      - friends don't ask, so they're not real friends
+      - they seem uninterested
+      - I have high expectations of how friends should interact
+    texts:
+      - maybe I expect them to give back exactly what I put in
+    expect:
+      - "Two ways of giving: tracking it, or meeting needs"
+  - name: Act, tell a friend when something bugs me (D7)
+    kind: stage
+    types: [practice]
+    quotes:
+      - I hold things in until I snap
+      - I go quiet instead of saying it
+    change_goal: tell a friend when something bugs me
+    texts:
+      - ok I want to try saying it earlier
+    expect:
+      - "Reaching out (it's welcomed more than you think)"
+      - Opening up a little at a time
+  # Guards: Formulation matching (real prod Patterns and the item they link).
+  - name: Sharp when the companion falls short (Rejection sensitivity)
+    kind: formulation
+    text: >-
+      Sharp when the companion falls short. When Zeph or the companion does
+      not give the attention or depth they expect, they feel let down and
+      criticize it sharply. Situation: The companion seems to brush them off,
+      does not check in, or responds in a way they find shallow or unhelpful.
+      Response: They call it out with frustration or anger, say it has not
+      been useful, and demand that it go deeper.
+      They were upset and indignant that Zeph had not been checking in on
+      them, having expected that contact.
+      They felt brushed off by Zeph when he moved to close the conversation.
+    expect:
+      - Rejection sensitivity
+  - name: Freezing instead of starting (Procrastination as mood repair)
+    kind: formulation
+    text: >-
+      Freezing instead of starting. They have a lot of ideas and projects they
+      want to begin, but instead of starting they freeze, shut down and go
+      into a paralysis rut, so little or nothing gets done. Situation: When
+      they have multiple ideas, plans or projects they want to start. Response:
+      They freeze and get paralysed, shutting down rather than taking a first
+      step.
+      They describe themselves as always getting stuck in freeze mode.
+    expect:
+      - Procrastination as mood repair
+  - name: Ambitious plans that collapse into guilt ("Should" statements)
+    kind: formulation
+    text: >-
+      Ambitious plans that collapse into guilt. They set up detailed, demanding
+      plans and then treat any single miss as the whole plan failing, so guilt
+      builds up day after day. They have started to notice the plan itself may
+      be too much and are trying to allow smaller steps without guilt.
+      Situation: When they lay out a full weekly or daily plan with many tasks
+      and criteria, especially while in a rut or low on energy. Response: They
+      doubt they can commit to it, and when one task is missed or doesn't meet
+      its criteria, the whole day's plan falls with it and guilt piles up; they
+      ask for help to check whether they are expecting too much.
+      They experience that when they miss one task or don't meet its criteria,
+      their whole day's plan collapses and guilt accumulates heavily.
+      They felt like they hadn't done much and like a little failure after
+      missing their target of 3-5 job applications.
+    expect: []

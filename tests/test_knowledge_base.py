@@ -10,6 +10,7 @@ from sqlalchemy.exc import DBAPIError, IntegrityError
 from companion.adapters.postgres.knowledge_base import PostgresKnowledgeBaseRepository
 from companion.adapters.postgres.knowledge_base_seed import (
     VersionStatus,
+    search_text,
     seed_knowledge_base,
 )
 from companion.adapters.postgres.tables import (
@@ -40,6 +41,7 @@ from tests.knowledge_base_helpers import add_knowledge, knowledge_version
 from tests.telegram_helpers import (
     TELEGRAM_CHAT_ID,
     connect_telegram,
+    post_to_webhook,
     send_to_webhook,
     telegram_text_update,
 )
@@ -506,6 +508,35 @@ def test_a_short_say_more_finds_what_they_mean(
     assert '"Should" statements (mechanism, knowledge version' in shown
 
 
+def test_a_message_of_several_texts_is_searched_whole(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    embedder: FakeEmbedder,
+    engine: Engine,
+) -> None:
+    add_knowledge(engine, embedder, FRIENDSHIP)
+    connect_telegram(client, auth_verifier, chat_channel)
+    answer_meaning(client, chat_model, "hey", "They're saying hello.")
+    means = "They feel they're always the one reaching out."
+    chat_model.script_understanding(understanding_answer(means=means))
+    chat_model.script_casual_planner(casual_planner_answer())
+    chat_model.script("mm, I see")
+    chat_model.casual_planner_calls.clear()
+
+    assert post_to_webhook(client, telegram_text_update("my friends never ask")) == 200
+    assert post_to_webhook(client, telegram_text_update("always me first")) == 200
+    assert send_to_webhook(client, telegram_text_update("anyway lol")) == 200
+
+    assert embedder.queries[-1] == (
+        f"{means}\nmy friends never ask\nalways me first\nanyway lol"
+    )
+    assert "Three kinds of friendship" in (
+        chat_model.casual_planner_calls[-1].history[0].text
+    )
+
+
 def test_the_knowledge_base_searched_with_the_casual_text_finds_only_what_fits(
     engine: Engine, embedder: FakeEmbedder
 ) -> None:
@@ -533,3 +564,84 @@ def test_the_knowledge_base_searched_with_the_casual_text_finds_only_what_fits(
     assert knowledge_base.matching_words(typo.words, limit=3) == []
     assert closest(say_more.meaning) == [should_id]
     assert knowledge_base.matching_words(say_more.words, limit=3) == []
+
+
+def test_average_closeness_is_over_every_published_version_only(
+    engine: Engine, embedder: FakeEmbedder
+) -> None:
+    add_knowledge(engine, embedder, FRIENDSHIP)
+    add_knowledge(engine, embedder, SHOULD_STATEMENTS)
+    add_knowledge(engine, embedder, lantern("Seven counts."), VersionStatus.DRAFT)
+    knowledge_base = PostgresKnowledgeBaseRepository(engine)
+    query = embedder.embed_query("my friends should show up")
+    [friendship, shoulds] = embedder.embed_passages(
+        [search_text(FRIENDSHIP), search_text(SHOULD_STATEMENTS)]
+    )
+
+    average = knowledge_base.average_closeness(query)
+
+    expected = (
+        sum(a * b for a, b in zip(query, friendship, strict=True))
+        + sum(a * b for a, b in zip(query, shoulds, strict=True))
+    ) / 2
+    assert average == pytest.approx(expected, abs=1e-4)
+
+
+def test_average_closeness_with_nothing_published_is_zero(
+    engine: Engine, embedder: FakeEmbedder
+) -> None:
+    knowledge_base = PostgresKnowledgeBaseRepository(engine)
+
+    assert knowledge_base.average_closeness(embedder.embed_query("hello")) == 0.0
+
+
+def test_the_fit_check_reads_the_message_and_only_what_it_keeps_is_shown(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    embedder: FakeEmbedder,
+    engine: Engine,
+) -> None:
+    add_knowledge(engine, embedder, FRIENDSHIP)
+    add_knowledge(engine, embedder, SHOULD_STATEMENTS)
+    connect_telegram(client, auth_verifier, chat_channel)
+    chat_model.script_knowledge_fit_check('{"fits": [2]}')
+
+    shown = answer_meaning(
+        client,
+        chat_model,
+        "my friends are friends of use and i hold them to a rigid standard",
+        "They hold their friends to a standard.",
+    )
+
+    [fit_check_call] = chat_model.knowledge_fit_check_calls
+    description = fit_check_call.history[-1].text
+    assert "Their latest message:\nmy friends are friends of use" in description
+    kept = "Three kinds of friendship"
+    dropped = '"Should" statements'
+    if f"[1] {kept}" in description:
+        kept, dropped = dropped, kept
+    assert f"[2] {kept}" in description
+    assert f"{kept} (" in shown
+    assert f"{dropped} (" not in shown
+
+
+def test_when_the_fit_check_fails_no_knowledge_is_shown_and_the_reply_goes_out(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    embedder: FakeEmbedder,
+    engine: Engine,
+) -> None:
+    add_knowledge(engine, embedder, FRIENDSHIP)
+    connect_telegram(client, auth_verifier, chat_channel)
+    chat_model.script_knowledge_fit_check(RuntimeError("model down"))
+
+    shown = answer_meaning(
+        client, chat_model, "my friends never text first", "They feel let down."
+    )
+
+    assert NO_KNOWLEDGE in shown
+    assert chat_channel.sent[-1].text == "mm, I see"

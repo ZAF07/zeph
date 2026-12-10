@@ -122,6 +122,7 @@ const settings: AdminSettings = {
   curiosity_back_off_days: seeded(3),
   knowledge_entries_per_reply: seeded(3),
   knowledge_closeness_percent: seeded(60),
+  knowledge_stand_out_points: seeded(0),
   photo_retry_count: seeded(2),
   model_retry_count: seeded(2),
   reply_failed_messages: seeded([
@@ -832,6 +833,21 @@ describe("PlatformSettingsForm", () => {
 
     expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
       knowledge_closeness_percent: 70,
+    });
+  });
+
+  it("shows and saves the Knowledge stand-out points", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<PlatformSettingsForm />);
+    const points = await screen.findByLabelText("Knowledge stand-out points");
+    expect(points).toHaveValue(0);
+
+    await user.clear(points);
+    await user.type(points, "6");
+    await user.click(screen.getByRole("button", { name: "Save settings" }));
+
+    expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
+      knowledge_stand_out_points: 6,
     });
   });
 
