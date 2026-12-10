@@ -399,10 +399,10 @@ class ReflectStagePlanner:
             saved: The User's saved memory, read for this reply.
             journey_id: The Reflect Journey the Director picked.
             reminded: The Life Threads in mind.
-            knowledge_candidates: Not used: Reflect finds its own concepts
-                from the Journey (`stage_knowledge`). Kept so every Stage
-                Planner is called alike, until knowledge-steering issues 05
-                and 06.
+            knowledge_candidates: Not used, and the reply path passes none:
+                Reflect finds its own concepts from the Journey
+                (`stage_knowledge`). Kept so every Stage Planner is called
+                alike, until knowledge-steering issues 05 and 06.
             drift: What the reply does about a Drift: pull them back, or,
                 past the limit, ask whether to go on now or another time,
                 with no model call.
@@ -440,7 +440,9 @@ class ReflectStagePlanner:
         moves = reflect_moves(snapshot, self._repositories.moves.list_all())
         knowledge_entries = dict(
             enumerate(
-                self._knowledge(snapshot, journey, journeys, formulation, recent),
+                self._concepts_to_think_with(
+                    snapshot, journey, journeys, formulation, recent
+                ),
                 start=1,
             )
         )
@@ -552,7 +554,7 @@ class ReflectStagePlanner:
             self._repositories.journeys.save(changed)
         return changed
 
-    def _knowledge(
+    def _concepts_to_think_with(
         self,
         snapshot: UserSnapshot,
         journey: Journey,
@@ -576,11 +578,15 @@ class ReflectStagePlanner:
         """
         knowledge_base = self._repositories.knowledge_base
         items = knowledge_base.published([formulation.knowledge_version_id])
-        linked = (
-            knowledge_base.linked_to(items[0].slug, KnowledgeLinkKind.PAIRS_WITH)
-            if items
-            else []
-        )
+        linked = [
+            entry
+            for entry in (
+                knowledge_base.linked_to(items[0].slug, KnowledgeLinkKind.PAIRS_WITH)
+                if items
+                else []
+            )
+            if entry.type in REFLECT_KNOWLEDGE_TYPES
+        ]
         search_text = stage_search_text(
             journey_quotes(journey, journeys),
             recent_texts_to_search(recent.messages, count=1),

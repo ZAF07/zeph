@@ -6,7 +6,7 @@ from sqlalchemy import text
 from companion.adapters.postgres.approved_knowledge import load_approved_knowledge
 from companion.adapters.postgres.knowledge_base_seed import VersionStatus
 from companion.main import APPROVED_KNOWLEDGE_DIR
-from tests.fakes import stage_plan_answer
+from tests.fakes import stage_plan_answer, understanding_answer
 from tests.knowledge_base_helpers import add_knowledge, knowledge_version
 from tests.test_journeys import World, rows, take_step
 from tests.test_reflect_steps import item_id_of, ready, world
@@ -21,6 +21,7 @@ POINT = (
     "Ask whether their worth feels like it rides on friends asking about "
     "them. Share it as one way of seeing, never as a lesson."
 )
+NAMING_POINT = "Tell them this is Unconditional self-acceptance, a known idea."
 ITEMS = (
     "rejection-sensitivity",
     "perfectionism",
@@ -184,3 +185,64 @@ def test_the_next_plan_sees_its_earlier_knowledge_point(
     shown = take_step(world, "hmm maybe")
 
     assert f"Knowledge point: {POINT}" in shown
+
+
+def test_the_journey_quotes_alone_find_a_matched_concept(
+    world: World, tmp_path: Path
+) -> None:
+    friends_journey(world, tmp_path)
+
+    shown = concepts_shown(take_step(world, "hmm maybe"))
+
+    assert f"[1] {ACCEPTANCE} (concept" in shown
+    assert f"[2] {FRIENDSHIP} (concept" in shown
+
+
+def test_a_point_naming_an_idea_is_dropped_while_they_struggle(
+    world: World, tmp_path: Path
+) -> None:
+    friends_journey(world, tmp_path)
+    world.chat_model.script_understanding(understanding_answer(struggling=True))
+
+    take_step(
+        world,
+        LATEST,
+        plan=stage_plan_answer(
+            "Stay with them.",
+            knowledge=[1],
+            knowledge_point=NAMING_POINT,
+            point_names_idea=True,
+        ),
+    )
+
+    assert NAMING_POINT not in world.chat_model.calls[-1].instructions
+
+
+def test_when_they_ask_where_it_comes_from_the_reply_gets_the_claim_and_source(
+    world: World, tmp_path: Path
+) -> None:
+    friends_journey(world, tmp_path)
+
+    take_step(
+        world,
+        "where does that idea come from?",
+        plan=stage_plan_answer(
+            "Say where the idea comes from, plainly.",
+            knowledge=[1],
+            knowledge_point="Explain where the idea comes from.",
+            point_names_idea=True,
+            knowledge_claims=["1.1", "2.1"],
+        ),
+    )
+
+    told = world.chat_model.calls[-1].instructions
+    [claim] = rows(
+        world,
+        "SELECT c.statement FROM knowledge_claims c JOIN knowledge_versions v "
+        "ON v.id = c.knowledge_version_id JOIN knowledge_items i "
+        "ON i.id = v.knowledge_item_id WHERE i.slug = "
+        "'unconditional-self-acceptance' "
+        "ORDER BY c.type, c.created_at, c.id LIMIT 1",
+    )
+    assert f"- {claim['statement']} (how sure: " in told
+    assert "Sources: " in told

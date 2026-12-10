@@ -47,17 +47,17 @@ def journey_quotes(journey: Journey, journeys: Sequence[Journey]) -> list[str]:
         if journey.formulation_id is None
         else sorted(
             (
-                item
-                for item in journeys
-                if item.formulation_id == journey.formulation_id
+                same_path
+                for same_path in journeys
+                if same_path.formulation_id == journey.formulation_id
             ),
-            key=lambda item: item.created_at,
+            key=lambda same_path: same_path.created_at,
         )
     )
     return [
         step.outcome
-        for item in on_path
-        for step in item.steps
+        for same_path in on_path
+        for step in same_path.steps
         if step.status == JourneyStepStatus.REACHED and step.outcome
     ]
 

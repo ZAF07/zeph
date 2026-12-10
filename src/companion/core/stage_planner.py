@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from uuid import UUID, uuid4
 
-from companion.core.casual_planner import read_chosen_claims
+from companion.core.casual_planner import read_knowledge_lookup
 from companion.core.direction_rules import (
     STAGE_DIRECTIONS,
 )
@@ -56,7 +56,6 @@ from companion.core.reply_brief import ReplyBrief
 from companion.core.understanding import (
     is_whole_number,
     newest_incoming_message_id,
-    read_form_text,
 )
 from companion.core.usage import UsageRecordingChatModel
 
@@ -320,7 +319,7 @@ def read_stage_plan_form(
             if is_whole_number(number) and number in knowledge_entries
         )
     )
-    claims = read_chosen_claims(parsed.get("knowledge_claims"), dict(knowledge_entries))
+    lookup = read_knowledge_lookup(parsed, dict(knowledge_entries))
     return StagePlanForm(
         step_aim=step_aim.strip(),
         read=read.strip() if isinstance(read, str) else "",
@@ -329,13 +328,9 @@ def read_stage_plan_form(
         support_move=read_move_name(parsed.get("support_move"), moves),
         check_step_exit=parsed.get("check_step_exit") is True,
         starts_now=parsed.get("starts_now") is True,
-        knowledge_point=(
-            read_form_text(parsed.get("knowledge_point")) if knowledge else ""
-        ),
-        point_names_idea=bool(knowledge) and parsed.get("point_names_idea") is True,
-        knowledge_claims=tuple(
-            claim for claim in claims if claim.version_id in knowledge
-        ),
+        knowledge_point=lookup.point if lookup else "",
+        point_names_idea=lookup.names_idea if lookup else False,
+        knowledge_claims=lookup.claims if lookup else (),
     )
 
 

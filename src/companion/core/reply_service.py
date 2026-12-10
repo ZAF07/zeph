@@ -47,7 +47,7 @@ from companion.core.woven_check_ins import (
 
 logger = logging.getLogger(__name__)
 
-STAGES_WRITING_A_KNOWLEDGE_POINT = frozenset({Direction.REFLECT})
+STAGES_WITH_OWN_KNOWLEDGE = frozenset({Direction.REFLECT})
 
 
 class ReplyService:
@@ -243,7 +243,9 @@ class ReplyService:
                 saved_memory,
                 direction.journey_id,
                 reminded,
-                self._knowledge_retrieval.candidates(
+                []
+                if direction.direction in STAGES_WITH_OWN_KNOWLEDGE
+                else self._knowledge_retrieval.candidates(
                     snapshot, message.conversation_id, understanding.form.means
                 ),
                 drift=drift_action(
@@ -473,8 +475,8 @@ class ReplyService:
     ) -> None:
         """Recall what a Stage Planner's reply uses, then compose and send it.
 
-        A stage in `STAGES_WRITING_A_KNOWLEDGE_POINT` gives the reply its
-        planner's knowledge point; the others still give raw entries, until
+        A stage in `STAGES_WITH_OWN_KNOWLEDGE` gives the reply its planner's
+        knowledge point; the others still give raw entries, until
         knowledge-steering issues 05 and 06.
 
         Args:
@@ -495,7 +497,7 @@ class ReplyService:
         memory = self._memory_retrieval.recall(
             snapshot, saved_memory, [], understanding.form.look_up_past
         )
-        if brief.direction in STAGES_WRITING_A_KNOWLEDGE_POINT:
+        if brief.direction in STAGES_WITH_OWN_KNOWLEDGE:
             brief = replace(
                 brief,
                 knowledge_point=self._knowledge_retrieval.recall_point(
