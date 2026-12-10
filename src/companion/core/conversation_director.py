@@ -20,29 +20,23 @@ Every reply gets a Direction record. The rules are in `direction_rules`.
 
 import logging
 from collections.abc import Mapping, Sequence
-from datetime import datetime
 from uuid import UUID, uuid4
 
 from companion.core.curiosities import CuriosityRaiser
 from companion.core.direction_rules import (
+    CHECK_IN_REASON,
     NATURAL_STOP_NOTE,
     SUMMARY_REASON,
     DirectionChoice,
-    DueFacts,
     ListedJourney,
-    ListingFacts,
     commitment_goes_first,
     count_turns,
     decide_drift,
     describe_direction_record,
     describe_listed_journey,
-    due_is_overdue,
-    due_journey,
     fallback_choice,
     handoff_choice,
     hold_for_commitment,
-    journeys_to_list,
-    mark_due,
     marked_due_id,
     name_direction,
     reached_natural_stop,
@@ -50,16 +44,9 @@ from companion.core.direction_rules import (
     skip_reason,
     turns_held,
 )
-from companion.core.formulation_rules import (
-    EvidenceCounts,
-    count_evidence_by_formulation,
-    counts_for,
-    ready_to_share,
-)
-from companion.core.journey_rules import limits_from as journey_limits_from
+from companion.core.due_journeys import DueJourneyFinder
 from companion.core.journeys import (
     formulations_by_id,
-    journey_cap_reached,
     journey_names,
 )
 from companion.core.memory_retrieval import format_local_time
@@ -68,9 +55,6 @@ from companion.core.models import (
     ChatRole,
     Direction,
     DirectionRecord,
-    Formulation,
-    Journey,
-    JourneyStage,
     ModelStep,
     Tier,
     Understanding,
@@ -119,6 +103,11 @@ def describe_current_direction(
     """
     if current is None:
         return "Current Direction: none yet, this is the Conversation's first reply."
+    if current.turns_held == 0 and current.reason == CHECK_IN_REASON:
+        return (
+            f"Current Direction: {name_direction(current, names)}, set by the "
+            f"Check-in Zeph sent on this Due Journey; this is their reply."
+        )
     if current.turns_held == 0:
         return (
             f"Current Direction: {name_direction(current, names)}, set by the "
@@ -241,6 +230,7 @@ class ConversationDirector:
         self._chat_model = chat_model
         self._clock = clock
         self._curiosity_raiser = curiosity_raiser
+        self._due_journeys = DueJourneyFinder(repositories)
 
     def direct(
         self,
@@ -307,13 +297,13 @@ class ConversationDirector:
             snapshot, conversation_id
         )
         listed = (
-            self._list(
+            self._due_journeys.list_marked(
                 snapshot,
                 journeys,
                 formulations,
                 names,
-                current,
                 now,
+                current.journey_id if current is not None else None,
                 natural_stop,
                 commitment_first,
             )
@@ -414,72 +404,6 @@ class ConversationDirector:
             snapshot.user.id, conversation.started_at
         )
 
-    def _list(
-        self,
-        snapshot: UserSnapshot,
-        journeys: Sequence[Journey],
-        formulations: Mapping[UUID, Formulation],
-        names: Mapping[UUID, str],
-        current: DirectionRecord | None,
-        now: datetime,
-        natural_stop: bool,
-        commitment_first: bool,
-    ) -> list[ListedJourney]:
-        """List the Journeys the Director may pick now, the Due Journey marked.
-
-        Args:
-            snapshot: The User being answered.
-            journeys: Their Journeys.
-            formulations: Their Formulations, by ID.
-            names: The Journeys' plain names, by ID.
-            current: The Conversation's latest Direction record; None for none.
-            now: The current time.
-            natural_stop: Whether a Journey reached a natural stop in this
-                Conversation, so none is due.
-            commitment_first: Whether a commitment follow-up to ask by today
-                goes first, so no Journey is due.
-
-        Returns:
-            The Journeys code allows, numbered from 1, with the Due Journey
-            marked, and marked overdue when it is.
-        """
-        counts_by_id = count_evidence_by_formulation(
-            self._repositories.formulations.list_assessed(snapshot.user.id)
-        )
-        listed = journeys_to_list(
-            journeys,
-            ListingFacts(
-                names=names,
-                ready_ids=self._ready_ids(
-                    snapshot, journeys, formulations, counts_by_id
-                ),
-            ),
-            snapshot.tier,
-            now,
-            journey_cap_reached(self._repositories, snapshot, now),
-            current.journey_id if current is not None else None,
-        )
-        supporting = {
-            journey.id: counts_for(
-                formulations[journey.formulation_id], counts_by_id
-            ).supporting
-            for journey in journeys
-            if journey.formulation_id is not None
-            and journey.formulation_id in formulations
-        }
-        due_id = due_journey(
-            journeys,
-            listed,
-            DueFacts(
-                supporting,
-                journey_limits_from(snapshot.settings).active_at_once,
-                natural_stop,
-                commitment_first,
-            ),
-            now,
-        )
-        return mark_due(listed, due_id, due_is_overdue(journeys, due_id))
-
     def _commitment_goes_first(
         self, snapshot: UserSnapshot, conversation_id: UUID
     ) -> bool:
@@ -504,53 +428,6 @@ class ConversationDirector:
         return commitment_goes_first(
             [item.curiosity for item in offered], snapshot.today
         )
-
-    def _ready_ids(
-        self,
-        snapshot: UserSnapshot,
-        journeys: Sequence[Journey],
-        formulations: Mapping[UUID, Formulation],
-        counts_by_id: Mapping[UUID, EvidenceCounts],
-    ) -> set[UUID]:
-        """Find the Understand Journeys whose Formulation is ready to share.
-
-        Args:
-            snapshot: The User being answered.
-            journeys: Their Journeys.
-            formulations: Their Formulations, by ID.
-            counts_by_id: Each Formulation's evidence counts, by its ID.
-
-        Returns:
-            Those Journeys' IDs.
-        """
-        understand = {
-            journey.id: formulations[journey.formulation_id]
-            for journey in journeys
-            if journey.stage == JourneyStage.UNDERSTAND
-            and journey.formulation_id is not None
-            and journey.formulation_id in formulations
-        }
-        if not understand:
-            return set()
-        users_formulations = list(formulations.values())
-        published = {
-            entry.version_id
-            for entry in self._repositories.knowledge_base.published(
-                list(
-                    {
-                        formulation.knowledge_version_id
-                        for formulation in users_formulations
-                    }
-                )
-            )
-        }
-        return {
-            journey_id
-            for journey_id, formulation in understand.items()
-            if ready_to_share(
-                formulation, counts_for(formulation, counts_by_id), published
-            )
-        }
 
     def _ask(
         self,

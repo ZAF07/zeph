@@ -313,6 +313,7 @@ def test_admin_sees_the_look_back_kind_and_can_edit_and_remove_it(
         False,
         True,
         False,
+        False,
     ]
 
     edited = client.put(
@@ -428,6 +429,7 @@ def test_an_existing_install_gets_the_look_back_kind_last(
         ("A nudge", False, 3),
         (LOOK_BACK, True, 4),
         ("Something I've been wondering", False, 5),
+        ("Picking up where we left off", False, 6),
     ]
 
 
@@ -449,4 +451,5 @@ def test_a_fresh_install_gets_every_kind_from_the_seed_file(
         ("A thought to reflect on", False),
         (LOOK_BACK, True),
         ("Something I've been wondering", False),
+        ("Picking up where we left off", False),
     ]

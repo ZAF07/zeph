@@ -25,6 +25,11 @@ from companion.core.curiosities import (
     describe_guess_of,
     due_curiosities,
 )
+from companion.core.due_journey_check_ins import (
+    describe_due_journey_for_check_in,
+    latest_is_struggling,
+)
+from companion.core.due_journeys import DueJourney, DueJourneyFinder
 from companion.core.features import FeatureService
 from companion.core.learning_aims import (
     HeldAim,
@@ -177,6 +182,8 @@ class CheckInDecision:
             asks one.
         carries_aim: Whether the message opens with the unfinished Learning
             Aim it was shown.
+        due_journey: The Due Journey the message starts or carries on; None
+            unless the Kind starts it.
     """
 
     kind: CheckInKind | None
@@ -185,6 +192,7 @@ class CheckInDecision:
     shared_photo: SharedPhoto | None = None
     curiosity: Curiosity | None = None
     carries_aim: bool = False
+    due_journey: DueJourney | None = None
 
 
 def check_in_status(
@@ -452,6 +460,7 @@ def describe_check_in(
     due_curiosities: str = "",
     unfinished_aim: str = "",
     follow_ups: str = "",
+    due_journey: str = "",
 ) -> str:
     """Write what the Check-in model is told to decide on a Check-in.
 
@@ -470,12 +479,14 @@ def describe_check_in(
         unfinished_aim: The last unfinished Learning Aim; "" if none.
         follow_ups: The recent Journey Follow-ups not to ask about again;
             "" if none.
+        due_journey: The Due Journey a Kind may start or carry on, and how;
+            "" if none is offered.
 
     Returns:
         The Kinds, what to call the User, their local day and time, when
         they last talked, recent Check-ins, what is remembered about them,
         their Shared Photos, their due Curiosities, the last unfinished
-        Learning Aim and recent Journey Follow-ups.
+        Learning Aim, recent Journey Follow-ups and the Due Journey.
     """
     kind_lines = "\n".join(f"- {kind.name}: {kind.description}" for kind in kinds)
     remembered = memory or "Nothing remembered about them."
@@ -486,7 +497,13 @@ def describe_check_in(
     )
     extras = "".join(
         f"\n\n{extra}"
-        for extra in (shared_photos, due_curiosities, unfinished_aim, follow_ups)
+        for extra in (
+            shared_photos,
+            due_curiosities,
+            unfinished_aim,
+            follow_ups,
+            due_journey,
+        )
         if extra
     )
     return (
@@ -522,6 +539,7 @@ def read_check_in_decision(
     shared_photos: list[SharedPhoto],
     due_curiosities: Sequence[Curiosity] = (),
     aim_offered: bool = False,
+    due_journey: DueJourney | None = None,
 ) -> CheckInDecision:
     """Read the Check-in model's JSON decision.
 
@@ -529,8 +547,9 @@ def read_check_in_decision(
     is matched by name, in any case, and must be one it was offered. A Kind
     that sends a Shared Photo needs the number of one it was listed, and a
     Kind that asks a Curiosity the number of one it was listed; any other
-    Kind's photo or Curiosity number is ignored. A message carries the
-    unfinished Learning Aim only when one was offered and "aim" is true.
+    Kind's photo or Curiosity number is ignored. A Kind that starts the Due
+    Journey carries the one it was shown. A message carries the unfinished
+    Learning Aim only when one was offered and "aim" is true.
 
     Args:
         answer: The model's answer.
@@ -538,15 +557,16 @@ def read_check_in_decision(
         shared_photos: The Shared Photos it was listed, numbered from 1.
         due_curiosities: The Curiosities it was listed, numbered from 1.
         aim_offered: Whether it was shown an unfinished Learning Aim.
+        due_journey: The Due Journey it was shown; None for none.
 
     Returns:
         The decision.
 
     Raises:
         InvalidCheckInAnswerError: If there is no JSON decision, the Kind is
-            not one it was offered, the message or reason is empty, or a
-            Kind that sends a photo or asks a Curiosity names none it was
-            listed.
+            not one it was offered, the message or reason is empty, a Kind
+            that sends a photo or asks a Curiosity names none it was listed,
+            or a Kind that starts the Due Journey was shown none.
     """
     start, end = answer.find("{"), answer.rfind("}")
     try:
@@ -597,6 +617,15 @@ def read_check_in_decision(
             curiosity=due_curiosities[curiosity_number - 1],
             carries_aim=carries_aim,
         )
+    if kind.starts_due_journey:
+        if due_journey is None:
+            raise InvalidCheckInAnswerError("A Due Journey Kind with no Due Journey")
+        return CheckInDecision(
+            kind=kind,
+            message=message.strip(),
+            carries_aim=carries_aim,
+            due_journey=due_journey,
+        )
     return CheckInDecision(kind=kind, message=message.strip(), carries_aim=carries_aim)
 
 
@@ -636,6 +665,7 @@ class CheckInService:
         self._usage_limiter = usage_limiter
         self._chat_channel = chat_channel
         self._clock = clock
+        self._due_journeys = DueJourneyFinder(repositories)
 
     def change_settings(
         self,
@@ -1080,7 +1110,9 @@ class CheckInService:
         """Let the Check-in model send a Kind and message, or skip.
 
         Kinds that send a Shared Photo come with the User's Shared Photos,
-        and Kinds that ask a Curiosity with their due Curiosities. A
+        and Kinds that ask a Curiosity with their due Curiosities. A Kind
+        that starts the Due Journey comes with it, and is dropped when none
+        is due or the User's latest state is struggling. A
         Curiosity is marked raised once its message counts as sent. The next
         Due Time is the one for a send or a skip, unless the chat channel
         refuses the message. Nothing is saved or sent if the User's Due Time
@@ -1096,7 +1128,12 @@ class CheckInService:
             InvalidCheckInAnswerError: If the model's answer can't be used.
         """
         user = snapshot.user
-        kinds = list(plan.kinds)
+        due_journey = self._due_journey(snapshot, plan, now)
+        kinds = [
+            kind
+            for kind in plan.kinds
+            if due_journey is not None or not kind.starts_due_journey
+        ]
         if not kinds:
             logger.warning("No Check-in Kind is left to send to this User")
             return
@@ -1126,6 +1163,7 @@ class CheckInService:
             plan.last_talked_at,
             unfinished_aim,
             plan.recent_follow_ups,
+            due_journey,
         )
         if decision.kind is None:
             skipped = CheckIn(
@@ -1159,6 +1197,11 @@ class CheckInService:
             learning_aim_casual_plan_id=(
                 unfinished_aim.casual_plan_id
                 if decision.carries_aim and unfinished_aim is not None
+                else None
+            ),
+            journey_id=(
+                decision.due_journey.journey.id
+                if decision.due_journey is not None
                 else None
             ),
         )
@@ -1428,6 +1471,7 @@ class CheckInService:
         last_talked_at: datetime | None,
         unfinished_aim: HeldAim | None,
         recent_follow_ups: Sequence[JourneyFollowUp],
+        due_journey: DueJourney | None,
     ) -> CheckInDecision:
         """Ask the Check-in model to choose a Kind and write the message, or skip.
 
@@ -1443,6 +1487,8 @@ class CheckInService:
                 may open with; None for none.
             recent_follow_ups: The Journey Follow-ups sent lately, not to
                 ask about again.
+            due_journey: The Due Journey its message may start or carry on;
+                None for none.
 
         Returns:
             The decision.
@@ -1467,6 +1513,7 @@ class CheckInService:
             ),
             describe_unfinished_aim_for_check_in(unfinished_aim),
             describe_recent_follow_ups(recent_follow_ups, user.time_zone),
+            describe_due_journey_for_check_in(kinds, due_journey, snapshot),
         )
         answer = self._chat_model.generate(
             snapshot=snapshot,
@@ -1482,7 +1529,31 @@ class CheckInService:
             shared_photos,
             due_curiosities,
             aim_offered=unfinished_aim is not None,
+            due_journey=due_journey,
         )
+
+    def _due_journey(
+        self, snapshot: UserSnapshot, plan: AskModel, now: datetime
+    ) -> DueJourney | None:
+        """Find the Due Journey a Check-in may start or carry on.
+
+        Args:
+            snapshot: The User, as read for this tick.
+            plan: The Kinds offered and their newest Conversation.
+            now: The current time.
+
+        Returns:
+            The Due Journey; None when no offered Kind starts one, their
+            latest state is struggling, or none is due.
+        """
+        if not any(kind.starts_due_journey for kind in plan.kinds):
+            return None
+        conversation_id = plan.latest_conversation_id
+        if conversation_id is not None and latest_is_struggling(
+            self._repositories.understandings.list_for_conversation(conversation_id)
+        ):
+            return None
+        return self._due_journeys.find(snapshot, now)
 
     def _unfinished_aim(self, user: User) -> HeldAim | None:
         """Find the last unfinished Learning Aim a Check-in may open with.

@@ -2709,6 +2709,9 @@ class CheckInKind:
             change it.
         raises_curiosity: Whether its message asks one of the User's
             Curiosities. Fixed when the Kind is made; Admins can't change it.
+        starts_due_journey: Whether its message starts or carries on the
+            User's Due Journey. Fixed when the Kind is made; Admins can't
+            change it.
     """
 
     id: UUID
@@ -2717,15 +2720,21 @@ class CheckInKind:
     sort_order: int
     sends_shared_photo: bool = False
     raises_curiosity: bool = False
+    starts_due_journey: bool = False
 
     @property
     def has_fixed_behaviour(self) -> bool:
         """Say whether code decides when this Kind may be sent.
 
         Returns:
-            True when it sends a Shared Photo or asks a Curiosity.
+            True when it sends a Shared Photo, asks a Curiosity or starts the
+            Due Journey.
         """
-        return self.sends_shared_photo or self.raises_curiosity
+        return (
+            self.sends_shared_photo
+            or self.raises_curiosity
+            or (self.starts_due_journey)
+        )
 
 
 @dataclass(frozen=True)
@@ -2789,6 +2798,8 @@ class CheckIn:
         learning_aim_casual_plan_id: The Casual Plan whose unfinished
             Learning Aim its message opened with; None if it carried none or
             that Casual Plan was deleted since.
+        journey_id: The Due Journey its message starts or carries on; None
+            if it is about none or that Journey was deleted since.
     """
 
     id: UUID
@@ -2805,6 +2816,7 @@ class CheckIn:
     requested_by: UUID | None = None
     woven_in: bool = False
     learning_aim_casual_plan_id: UUID | None = None
+    journey_id: UUID | None = None
 
     @property
     def was_sent(self) -> bool:

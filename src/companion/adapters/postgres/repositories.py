@@ -482,6 +482,7 @@ def _to_check_in_kind(row: Row[Any]) -> CheckInKind:
         sort_order=row.sort_order,
         sends_shared_photo=row.sends_shared_photo,
         raises_curiosity=row.raises_curiosity,
+        starts_due_journey=row.starts_due_journey,
     )
 
 
@@ -5774,6 +5775,7 @@ class PostgresCheckInRepository:
                 requested_by=check_in.requested_by,
                 woven_in=check_in.woven_in,
                 learning_aim_casual_plan_id=check_in.learning_aim_casual_plan_id,
+                journey_id=check_in.journey_id,
             )
         )
 
@@ -5813,6 +5815,7 @@ class PostgresCheckInRepository:
             requested_by=row.requested_by,
             woven_in=row.woven_in,
             learning_aim_casual_plan_id=row.learning_aim_casual_plan_id,
+            journey_id=row.journey_id,
         )
 
     def delete_for_user(self, user_id: UUID) -> None:

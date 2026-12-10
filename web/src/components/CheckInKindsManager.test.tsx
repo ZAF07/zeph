@@ -27,6 +27,7 @@ const hello: CheckInKindOverview = {
   description: "Just checking how you are.",
   sends_shared_photo: false,
   raises_curiosity: false,
+  starts_due_journey: false,
   sent_last_30_days: 12,
 };
 
@@ -36,6 +37,7 @@ const followUp: CheckInKindOverview = {
   description: "On something you shared.",
   sends_shared_photo: false,
   raises_curiosity: false,
+  starts_due_journey: false,
   sent_last_30_days: 1,
 };
 
@@ -45,6 +47,7 @@ const lookBack: CheckInKindOverview = {
   description: "One of the photos you shared.",
   sends_shared_photo: true,
   raises_curiosity: false,
+  starts_due_journey: false,
   sent_last_30_days: 2,
 };
 
@@ -54,7 +57,18 @@ const wondering: CheckInKindOverview = {
   description: "A question about something you mentioned.",
   sends_shared_photo: false,
   raises_curiosity: true,
+  starts_due_journey: false,
   sent_last_30_days: 3,
+};
+
+const pickUp: CheckInKindOverview = {
+  id: "kind-pick-up",
+  name: "Picking up where we left off",
+  description: "A question on something worth a closer look.",
+  sends_shared_photo: false,
+  raises_curiosity: false,
+  starts_due_journey: true,
+  sent_last_30_days: 0,
 };
 
 async function findCard(name: string) {
@@ -223,6 +237,18 @@ describe("CheckInKindsManager", () => {
     expect(toggle).not.toHaveTextContent("Sends a Shared Photo");
     expect(await findCardToggle("A casual hello")).not.toHaveTextContent(
       "Asks a Curiosity",
+    );
+  });
+
+  it("tags a Kind that starts the Due Journey", async () => {
+    apiClient.listCheckInKinds.mockResolvedValue([hello, pickUp]);
+    renderWithQueries(<CheckInKindsManager />);
+
+    const toggle = await findCardToggle("Picking up where we left off");
+    expect(toggle).toHaveTextContent("Starts the Due Journey");
+    expect(toggle).not.toHaveTextContent("Asks a Curiosity");
+    expect(await findCardToggle("A casual hello")).not.toHaveTextContent(
+      "Starts the Due Journey",
     );
   });
 

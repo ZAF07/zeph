@@ -649,7 +649,7 @@ conversation_director_prompt: |-
   - When "Direct ask" is offered: pick it when their latest message asks Zeph for help with something about themselves, or answers the choice Zeph offered them on it (hold it until they choose). Never for a general question or a passing mention.
   - A Reflect or Act Journey "not started yet" waits for Zeph to invite them to it: its first reply opens with the stage invitation. Pick it when it is the Due Journey at an Opening, or when their latest message raises it. Once Zeph invited them, hold it for their answer, even "not now", "another day" or a time, so Zeph can go into it or settle when; only a clear no or wanting to stop goes Casual. This comes before the Drift rules.
   - A Journey "resting" (after brush-offs, or "not now" to its invitation) may be picked only if their own latest message raises it.
-  - A current Direction set by a Follow-up Zeph sent is where their reply starts: hold it, unless their reply says "not now", gives another time, says no, or gives another reason above to change; then pick Casual.
+  - A current Direction set by a Follow-up or a Check-in Zeph sent is where their reply starts: hold it, unless their reply says "not now", gives another time, says no, or gives another reason above to change; then pick Casual. This holds for a stage invitation the Check-in carried too: code keeps their answer either way.
   - A Journey with "Follow-up due" came due during this Conversation: it is a reason to change to its stage at the next opening, once the current topic winds down, never mid-topic.
   - Pick at most one Journey, only from the list, by its number.
   - When unsure, pick Casual. A calm moment while a Due Journey is listed is not unsure: it is an Opening.
@@ -2910,6 +2910,13 @@ check_in_prompt: |-
   last talked and hadn't finished: a follow-up or a "something I've been
   wondering" may open with it when it fits, the way a friend picks up where you
   left off. Never say what you want to learn about them.
+
+  You may be shown a Journey of theirs Zeph should start or carry on, and what
+  a message of its Kind does for it. They don't know their patterns are being
+  looked at, so Zeph leads: choose that Kind unless the moment is wrong for it
+  (they asked for space, or are dealing with something where it would
+  intrude). Its message does exactly what you are told for that Journey and
+  nothing more: never say why you are asking or any possible reason.
 
   Answer with only a JSON object, no other text. To send:
   {"decision": "send", "kind": "<one Kind's exact name>", "message": "<the message>"}

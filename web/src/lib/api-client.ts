@@ -619,13 +619,15 @@ export type CheckInKindInput = {
 
 /**
  * A Check-in Kind as Admins manage it. `sends_shared_photo` marks a Kind
- * that sends one of the User's Shared Photos and `raises_curiosity` one that
- * asks one of their Curiosities; Admins can't change either.
+ * that sends one of the User's Shared Photos, `raises_curiosity` one that
+ * asks one of their Curiosities and `starts_due_journey` one that starts or
+ * carries on their Due Journey; Admins can't change any of them.
  */
 export type CheckInKind = CheckInKindInput & {
   id: string;
   sends_shared_photo: boolean;
   raises_curiosity: boolean;
+  starts_due_journey: boolean;
 };
 
 /** A Check-in Kind and how many Check-ins of it were sent in 30 days. */

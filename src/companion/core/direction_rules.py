@@ -50,6 +50,9 @@ FAILED_CASUAL_REASON = "The Director's call failed: Casual."
 FOLLOW_UP_REASON = (
     "Zeph sent a Follow-up on this step at the time they agreed: start here."
 )
+CHECK_IN_REASON = (
+    "Zeph sent a Check-in to start or carry on this Due Journey: start here."
+)
 ASK_TO_GO_ON_REASON = (
     "They drifted off the Journey {count} times, past the limit of {limit}: "
     "ask whether they want to go on now or come back another time."
@@ -1062,6 +1065,53 @@ def follow_up_direction(
         direction=STAGE_DIRECTIONS[journey.stage],
         journey_id=journey.id,
         reason=FOLLOW_UP_REASON,
+        turns_held=0,
+        drift_count=0,
+        asked_director=False,
+        made_at=now,
+    )
+
+
+def check_in_direction(
+    journeys: Sequence[Journey],
+    journey_id: UUID,
+    user_id: UUID,
+    conversation_id: UUID,
+    message_id: UUID,
+    now: datetime,
+) -> DirectionRecord | None:
+    """Make the Direction record a Due Journey Check-in sets when it is answered.
+
+    It sets the Direction to the Check-in's Journey and stage before any
+    reply, so the User's reply starts there, as for a Journey Follow-up.
+
+    Args:
+        journeys: The User's Journeys.
+        journey_id: The Due Journey the Check-in started or carried on.
+        user_id: The User who replied.
+        conversation_id: The Conversation their reply opened.
+        message_id: The Check-in's text, saved in that Conversation.
+        now: The current time.
+
+    Returns:
+        The record, held 0 turns; None when the Journey is gone, ended or
+        has no step left.
+    """
+    journey = next((item for item in journeys if item.id == journey_id), None)
+    if (
+        journey is None
+        or journey.status == JourneyStatus.ENDED
+        or next_step(journey) is None
+    ):
+        return None
+    return DirectionRecord(
+        id=uuid4(),
+        user_id=user_id,
+        conversation_id=conversation_id,
+        message_id=message_id,
+        direction=STAGE_DIRECTIONS[journey.stage],
+        journey_id=journey.id,
+        reason=CHECK_IN_REASON,
         turns_held=0,
         drift_count=0,
         asked_director=False,

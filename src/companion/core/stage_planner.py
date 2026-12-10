@@ -87,7 +87,8 @@ INVITATION_NOTE = (
     "day, in your own words in the spirit of:\n{lines}\nGo no further into "
     'the step, and leave "check_step_exit" and "starts_now" false. If their '
     "latest message already says yes to starting now (e.g. to the invitation "
-    'in your earlier plans), go straight into the step and set "starts_now" '
+    "in your earlier plans, or in the Check-in Zeph sent), go straight into "
+    'the step and set "starts_now" '
     "true. If they say not now, ask when would suit them, a day and time, in "
     "the spirit of:\n{time_lines}"
 )

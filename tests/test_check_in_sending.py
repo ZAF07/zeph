@@ -73,7 +73,9 @@ def seeded_check_in_kinds() -> list[str]:
     return [
         kind["name"]
         for kind in kinds
-        if not kind.get("sends_shared_photo") and not kind.get("raises_curiosity")
+        if not kind.get("sends_shared_photo")
+        and not kind.get("raises_curiosity")
+        and not kind.get("starts_due_journey")
     ]
 
 

@@ -184,8 +184,8 @@ def seed_check_in_kinds(engine: Engine, seed_file: Path) -> None:
     Args:
         engine: The database engine.
         seed_file: YAML file listing Kinds with `name`, `description` and
-            optional `sends_shared_photo` and `raises_curiosity`, in the
-            order to show them.
+            optional `sends_shared_photo`, `raises_curiosity` and
+            `starts_due_journey`, in the order to show them.
     """
     seed = read_seed_yaml(seed_file)
     rows = [
@@ -196,6 +196,7 @@ def seed_check_in_kinds(engine: Engine, seed_file: Path) -> None:
             "sort_order": sort_order,
             "sends_shared_photo": kind.get("sends_shared_photo", False),
             "raises_curiosity": kind.get("raises_curiosity", False),
+            "starts_due_journey": kind.get("starts_due_journey", False),
         }
         for sort_order, kind in enumerate(seed)
     ]

@@ -4,7 +4,8 @@ from datetime import datetime
 from uuid import UUID, uuid4
 
 from companion.core.companion_reactions import Reaction, reaction_message_text
-from companion.core.direction_rules import follow_up_direction
+from companion.core.direction_rules import check_in_direction, follow_up_direction
+from companion.core.journey_rules import ask_for, next_step
 from companion.core.models import (
     ChannelPhoto,
     ChannelSticker,
@@ -376,7 +377,7 @@ class ConversationService:
             sent_since=now - settings.get(CHECK_IN_REPLY_WINDOW),
         )
         if check_in is not None:
-            self._start_with_check_in(conversation.id, check_in)
+            self._start_with_check_in(conversation.id, check_in, now)
         follow_up = self._repositories.journeys.claim_follow_up_reply(
             user_id,
             conversation.id,
@@ -433,27 +434,35 @@ class ConversationService:
             ),
         )
 
-    def _start_with_check_in(self, conversation_id: UUID, check_in: CheckIn) -> None:
+    def _start_with_check_in(
+        self, conversation_id: UUID, check_in: CheckIn, now: datetime
+    ) -> None:
         """Save a Check-in and any Shared Photo sent with it to a new Conversation.
 
         A Curiosity the Check-in asked is noted as raised in this
-        Conversation.
+        Conversation. A Check-in on the Due Journey starts the Conversation
+        on that Journey (`_start_on_due_journey`).
 
         Args:
             conversation_id: The Conversation that answers the Check-in.
             check_in: The Check-in it answers.
+            now: When the User replied.
         """
         if check_in.curiosity_id is not None:
             self._repositories.curiosities.link_to_conversation(
                 check_in.curiosity_id, conversation_id
             )
         if check_in.message is not None:
-            self._save(
+            message_id = self._save(
                 conversation_id,
                 MessageDirection.OUTGOING,
                 check_in.message,
                 sent_at=check_in.decided_at,
             )
+            if check_in.journey_id is not None:
+                self._start_on_due_journey(
+                    conversation_id, check_in, check_in.journey_id, message_id, now
+                )
         if check_in.shared_photo_id is None:
             return
         photo = self._repositories.user_memory.get_shared_photo(
@@ -466,6 +475,44 @@ class ConversationService:
                 sent_shared_photo_text(photo.description),
                 MessageKind.PHOTO,
                 sent_at=check_in.decided_at,
+            )
+
+    def _start_on_due_journey(
+        self,
+        conversation_id: UUID,
+        check_in: CheckIn,
+        journey_id: UUID,
+        message_id: UUID,
+        now: datetime,
+    ) -> None:
+        """Start a Conversation that answers a Due Journey Check-in on its Journey.
+
+        Its text gets a Direction record for the Journey and stage, so the
+        Director holds it for the User's reply. Its next step counts as
+        raised in this Conversation by Zeph, so Journey judging reads their
+        answer when it ends, and on a Journey not started yet it counts as a
+        start toward the weekly cap.
+
+        Args:
+            conversation_id: The Conversation that answers the Check-in.
+            check_in: The Check-in it answers.
+            journey_id: The Due Journey the Check-in was about.
+            message_id: The Check-in's text, saved in the Conversation.
+            now: When the User replied.
+        """
+        journeys = self._repositories.journeys.list_for_user(check_in.user_id)
+        record = check_in_direction(
+            journeys, journey_id, check_in.user_id, conversation_id, message_id, now
+        )
+        if record is None:
+            return
+        self._repositories.directions.add(record)
+        journey = next(item for item in journeys if item.id == journey_id)
+        step = next_step(journey)
+        if step is not None:
+            self._repositories.journeys.record_ask(
+                check_in.user_id,
+                ask_for(journey, step, conversation_id, now, JourneyAskRaiser.ZEPH),
             )
 
     def _save(
