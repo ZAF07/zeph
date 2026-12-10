@@ -104,4 +104,4 @@ Issue 04 merged first with its own 0163 (overdue Journeys), so this migration is
 ## Completion
 
 - Completed: 2026-12-10
-- Commit: <to be filled in>
+- Commit: 8132f681 (merge into main; work in 6a60e570, e6205d56, e8660746)
