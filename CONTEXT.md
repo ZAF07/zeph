@@ -357,6 +357,10 @@ _Avoid_: Plan, prompt
 What a Planner wants a reply to make of the Knowledge it chose, written by the Planner as an instruction in one or two plain sentences (e.g. "Ask whether 'friends should ask' feels like a rule to them, so it hurts more when it's broken. Don't call it a flaw."). The Response Composer voices it without changing what it says; it is the only way Knowledge reaches a reply, with the chosen items' "never say" lines and, when the User asked where an idea comes from, the claims the Planner named. While the User is struggling, a Knowledge Point that names an idea is dropped (ADR-0047). *(Built 10 Dec 2026 for the Casual Planner, knowledge-steering issue 01; the stage planners follow in issues 04 to 06.)*
 _Avoid_: Knowledge passage, insight, tip
 
+**Knowledge Fit Check**:
+A quick model call after the Casual knowledge search: it reads the User's current Message, what they mean and the best 10 matches (each with what it is and when it fits), and keeps only the items that fit, best first, or none. It exists because the embedder puts almost every item fairly close to any emotional text, so search alone can't tell a typo note from a real topic. A failed call keeps none. Journeys and Formulations don't use it. *(Built 11 Dec 2026, knowledge-steering issue 07, ADR-0047.)*
+_Avoid_: reranker, filter model
+
 **Exit criteria**:
 What must be true for a Journey Step to be reached, written by a person and edited by Admins, never left to the model's own idea.
 *(Built 8 Dec 2026, conversation-director issue 02: one Admin-editable prompt per step of every stage, `exit_criteria_<step>`, shown in three groups on the Journey judging card of the Admin Prompts & models page; first versions drafted by Claude for the owner to edit. Not read by any model call until the Step Check, issue 05.)* *(Built 8 Dec 2026, issue 05: the Understand Stage Planner and the Step Check read the current step's criteria. Share's were reloaded so Share is reached once the possible reason is said, before they answer.)*
