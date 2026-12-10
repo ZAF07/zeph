@@ -68,4 +68,4 @@ Knowledge pipeline and docs only. No reply-path code.
 ## Completion
 
 - Completed: 2026-12-10
-- Commit: <to be filled in after merge>
+- Commit: 6fadcacc (merge into main; work in b9bd4086, 6716bb2f, 7c7fff16)
