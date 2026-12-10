@@ -11,11 +11,9 @@ practice with the practice chosen, Plan with the plan agreed), and a Review
 gives its result; Conversation-end judging's own rules apply it.
 """
 
-import json
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
 from datetime import datetime
-from typing import Any
 from uuid import uuid4
 
 from companion.core.formulation_rules import mark_shared
@@ -35,6 +33,7 @@ from companion.core.journey_rules import (
     step_of,
     understand_journey_for,
 )
+from companion.core.json_answer import read_json_object
 from companion.core.models import (
     ChangePlan,
     ConversationMessage,
@@ -171,8 +170,9 @@ def read_step_verdict(
     is always "not reached".
 
     Args:
-        answer: The model's answer, JSON with "result", "quote", "note",
-            "points" and, for Act steps, "practice" and "plan".
+        answer: The model's answer: JSON, maybe with prose or ```json marks
+            around it, with "result", "quote", "note", "points" and, for
+            Act steps, "practice" and "plan".
         step: The step it judged.
         time_zone: The User's IANA time zone, for the plan's times.
 
@@ -182,11 +182,8 @@ def read_step_verdict(
         None when it can't be read or gives a result the step doesn't
         allow.
     """
-    try:
-        parsed: Any = json.loads(answer)
-    except ValueError:
-        return None
-    if not isinstance(parsed, dict):
+    parsed = read_json_object(answer)
+    if parsed is None:
         return None
     if step == JourneyStepName.RECOGNISE:
         result = StepCheckResult.NOT_REACHED

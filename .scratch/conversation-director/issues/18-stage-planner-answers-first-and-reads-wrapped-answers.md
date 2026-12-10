@@ -50,3 +50,33 @@ The User never got a lean or a plain answer until code went Casual.
 - The Casual Planner and what happens when the User is upset (issue 19)
 
 ## Comments
+
+### Decisions (10 Dec 2026)
+
+- **Reading:** one small helper, `read_json_object` in `src/companion/core/json_answer.py`, cuts from the first `{` to the last `}`. Only `read_stage_plan_form` (used by the Understand, Reflect and Act Stage Planners), `read_act_ask_field` and `read_step_verdict` use it. No other reader changed.
+- **Prompt:** four new "How to plan" rules in `understand_stage_planner_prompt`, each starting "At Validate and Recognise" (the code review pointed out that without that a question at Explore or Share could pull the theory out early): answer a direct question first; no new real moment once some are told unless it tests a different part; never ask for a name again after a pushback; short plain sentences when they're confused; never repeat an answered question. The Validate step line now says "unless they already told one".
+- **Item 3, no new input:** the planner already sees its last 10 plans for the Journey (`EARLIER_PLANS_SHOWN`) and the Recent Messages (24 h), so the prompt tells it to look there for how often it asked. Limit: earlier plans don't say which Conversation they came from; the planner works out "in this Conversation" from the Recent Messages.
+- **Migration 0170** reloads `understand_stage_planner_prompt` with `reload_prompt_unless_edited` (previous seed hash `00b2b0c0…`). Test: `tests/test_stage_planner_answers_first_migration.py` (reloaded where unedited; an Admin's edit kept). The old text is in `tests/seed_prompts_before_0170/`.
+- **Eval cases** (not run, Evals cost money) in `src/companion/seed/evals/cases/understand_stage_planner.yaml`: `validate-am-i-wrong-is-answered-first`, `validate-name-a-friend-pushback-gets-no-more-asks`, `validate-too-confusing-keeps-it-short-and-plain`. The friend's name from the prod chat was swapped for a made-up one.
+
+### Prod's stored prompt (checked read-only, 10 Dec 2026)
+
+- Prod is at migration 0166. `understand_stage_planner_prompt` hash `acff1603…`: the owner's own rewrite, the same text as `.scratch/conversation-director/prod-prompt-copies/understand_stage_planner_prompt.prod-2026-12-10.txt`. **0170 keeps it.** The prod chat ran on this text, so the change only reaches prod once it's merged by hand.
+- Hand-merge steps (paste spots checked against prod's text) are in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`, section "0170". In short: under PLANNING THE NEXT REPLY, after the last point, add the four "At Validate and Recognise" rules; under 3. Validate, after "Use specific experiences rather than abstract agreement.", add "If they already told a real moment, don't ask for another unless it tests a different part." Wrapped answers are read in prod without any merge, because that part is code.
+
+### Evidence
+
+- **Criterion 1** (wrapped answers read): `tests/test_wrapped_planner_answers.py` checks prose before the JSON, ```json marks, and both together for `read_stage_plan_form`, `read_act_ask_field` and `read_step_verdict`, plus answers with no JSON object. The Seam 1 tests also send wrapped plans; they were red on the old reader.
+- **Criterion 2** (only those three readers): `git diff` touches only those three functions; `casual_planner.py`, `understanding.py` and the rest are unchanged.
+- **Criterion 3** (direct question answered first): Seam 1 `test_a_direct_question_at_validate_is_planned_to_be_answered_first` (the planner gets the rule; a scripted plan in ```json reaches the reply's instructions, not `FALLBACK_AIM`); Eval case `validate-am-i-wrong-is-answered-first`.
+- **Criterion 4** (no name asked after a pushback): Eval case `validate-name-a-friend-pushback-gets-no-more-asks`; Seam 1 `test_after_a_pushback_on_naming_someone_the_planner_sees_its_earlier_asks` (both earlier asks show in its input, and the rule is in its prompt).
+- **Criterion 5** (migration): see Decisions and Prod above. The worktree stack ran it (`alembic_version` 0170), and its stored prompt's hash equals the new seed's (`5c7637fb…`).
+- **Criterion 6** (eval cases added, not run): `test_the_understand_stage_planner_cases_cover_each_step_and_flag` lists them.
+- **Criterion 7** (running app, worktree stack, real models, load_test chat channel, User at Validate):
+  - First User: "when I haven't seen my friends in a long time I start to feel like they don't care about me…" and then "…Am I wrong?" were both read as `struggling` by the Understanding, so code went Casual to listen (the Director was skipped). That's working as designed; what happens when the User is upset belongs to issue 19. The Casual reply still answered the question first ("I don't think "wrong" is the right word for it…").
+  - Second User, calmer wording, Understand Stage Planner at Validate each time:
+    - "yeah it fits a bit I think. like my uni friend, we haven't talked in 3 months…" → aim: test what the silence did to them.
+    - "it stung a bit I guess. but am I wrong for not texting first?" → aim: "Answer their question plainly — no, waiting to hear from him doesn't make them a bad friend; … then ask what they actually did with that sting…". Zeph: "No, holding back isn't wrong. Waiting for him to reach out means something to you, and that's fair." / "What I'd look at is different — what happened with the sting…".
+    - "Too confusing the way you talk. Keep it simple please" → aim: "Keep it very short and plain: mirror back that it stung with the uni friend, then ask one simple question…". Zeph: "Fair. Simple version: it hurt, right? Did you get annoyed at him for it, or just shrug it off?"
+  - No new real moment or name was asked for after they gave one.
+- **Criterion 8** (checks): see the final run below.

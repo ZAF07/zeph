@@ -202,6 +202,15 @@ def test_the_understand_stage_planner_cases_cover_each_step_and_flag() -> None:
         "share-not-now-does-not-push": (JourneyStepName.SHARE, False),
         "validate-real-moment-flags-the-check": (JourneyStepName.VALIDATE, True),
         "validate-bare-yes-does-not-flag": (JourneyStepName.VALIDATE, False),
+        "validate-am-i-wrong-is-answered-first": (JourneyStepName.VALIDATE, False),
+        "validate-name-a-friend-pushback-gets-no-more-asks": (
+            JourneyStepName.VALIDATE,
+            False,
+        ),
+        "validate-too-confusing-keeps-it-short-and-plain": (
+            JourneyStepName.VALIDATE,
+            False,
+        ),
     }
     explore = next(case for case in cases if case.step == JourneyStepName.EXPLORE)
     assert explore.aim_lacks

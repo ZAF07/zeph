@@ -10,6 +10,7 @@ from companion.core.models import (
     JourneyStepName,
     JourneyStepStatus,
 )
+from companion.core.stage_planner import FALLBACK_AIM
 from companion.core.understand_planner import (
     ASK_TO_SHARE_NOTE,
     EXPLORE_NOTE,
@@ -130,6 +131,16 @@ def planner_sees(world: World) -> str:
 def reply_told(world: World) -> str:
     """What the latest reply call was told."""
     return world.chat_model.calls[-1].instructions
+
+
+def plan_with_prose_first(step_aim: str) -> str:
+    """A Stage Plan answer, as the planner gives it with prose before the JSON."""
+    return f"Thinking it through first.\n{stage_plan_answer(step_aim)}"
+
+
+def planner_told(world: World) -> str:
+    """The instructions the latest Understand Stage Planner call was given."""
+    return world.chat_model.understand_stage_planner_calls[-1].instructions
 
 
 def test_the_director_picks_understand_and_the_planner_sees_only_its_stage(
@@ -647,3 +658,62 @@ def test_a_time_agreed_at_explore_after_a_drift_ask_is_kept(world: World) -> Non
         if step.step == JourneyStepName.EXPLORE
     )
     assert explore.scheduled_at is not None
+
+
+def test_a_direct_question_at_validate_is_planned_to_be_answered_first(
+    world: World,
+) -> None:
+    at_validate(world)
+    answer_first = "Answer 'am I wrong?' plainly first, with a small lean."
+    wrapped_plan = (
+        "They asked me straight out, so the reply answers it.\n"
+        f"```json\n{stage_plan_answer(answer_first)}\n```"
+    )
+
+    say(world, "Am I wrong?", wrapped_plan)
+
+    assert '"am I wrong?"' in planner_told(world)
+    assert "answers it properly first" in planner_told(world)
+    told = reply_told(world)
+    assert answer_first in told
+    assert FALLBACK_AIM not in told
+    [plan] = rows(world, "SELECT * FROM stage_plans")
+    assert plan["form"]["step_aim"] == answer_first
+
+
+def test_after_a_pushback_on_naming_someone_the_planner_sees_its_earlier_asks(
+    world: World,
+) -> None:
+    at_validate(world)
+    ask_moment = "Ask for one real moment it happened."
+    ask_friend = "Ask them to think of one specific friend."
+    say(
+        world,
+        "when I haven't seen my friends in a long time",
+        plan_with_prose_first(ask_moment),
+    )
+    say(world, "I held it I guess", plan_with_prose_first(ask_friend))
+
+    say(
+        world,
+        "Do I really have to name a specific friend?",
+        stage_plan_answer("Say no, they don't; work with what they told."),
+    )
+
+    shown = planner_sees(world)
+    assert ask_moment in shown and ask_friend in shown
+    assert "never ask them to name a person again" in planner_told(world)
+
+
+def test_a_confused_message_is_planned_short_and_plain(world: World) -> None:
+    at_validate(world)
+    plain = "In two short lines, in their words: it's ok to feel hurt."
+
+    say(
+        world,
+        "Too confusing the way you talk. Keep it simple please",
+        plan_with_prose_first(plain),
+    )
+
+    assert "no labels" in planner_told(world)
+    assert plain in reply_told(world)
