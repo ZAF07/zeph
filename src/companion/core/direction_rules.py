@@ -102,13 +102,10 @@ class ListingFacts:
     Attributes:
         names: Each Journey's short plain name, by Journey ID.
         ready_ids: The Journeys whose Formulation is ready to share.
-        nudged_ids: The Journeys a Journey nudge the last reply made named,
-            which may be picked even past the weekly cap.
     """
 
     names: Mapping[UUID, str]
     ready_ids: Collection[UUID] = frozenset()
-    nudged_ids: Collection[UUID] = frozenset()
 
 
 @dataclass(frozen=True)
@@ -238,7 +235,6 @@ def may_list(
     now: datetime,
     cap_reached: bool,
     current_journey_id: UUID | None,
-    nudged: bool = False,
 ) -> bool:
     """Say whether the Director may pick a Journey now.
 
@@ -249,19 +245,18 @@ def may_list(
         cap_reached: Whether Zeph used up its Journey asks for the week.
         current_journey_id: The Journey the current Direction works on;
             None for Casual.
-        nudged: Whether a Journey nudge the last reply made named it.
 
     Returns:
         False for a Journey ended, resting after a "no", above the Tier or
         with no step left; for the Understand Journey of a Direct ask when
         the User isn't on the Act Tier; and, with the weekly cap reached,
-        for one that is neither the current Direction's, nor named by the
-        nudge, nor has an agreed time come.
+        for one that is neither the current Direction's nor has an agreed
+        time come.
     """
     step = next_step(journey)
     if step is None or is_out_of_reach(journey, tier):
         return False
-    if not cap_reached or journey.id == current_journey_id or nudged:
+    if not cap_reached or journey.id == current_journey_id:
         return True
     return step.scheduled_at is not None and step.scheduled_at <= now
 
@@ -278,7 +273,7 @@ def journeys_to_list(
 
     Args:
         journeys: The User's Journeys.
-        facts: Their names, and which are ready to share or nudged.
+        facts: Their names, and which are ready to share.
         tier: The User's Tier.
         now: The current time.
         cap_reached: Whether Zeph used up its Journey asks for the week.
@@ -292,14 +287,7 @@ def journeys_to_list(
         (journey, step)
         for journey in journeys
         if (step := next_step(journey)) is not None
-        and may_list(
-            journey,
-            tier,
-            now,
-            cap_reached,
-            current_journey_id,
-            journey.id in facts.nudged_ids,
-        )
+        and may_list(journey, tier, now, cap_reached, current_journey_id)
     ]
     return [
         ListedJourney(

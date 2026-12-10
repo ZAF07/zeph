@@ -34,7 +34,6 @@ from sqlalchemy.exc import IntegrityError
 
 from companion.adapters.postgres.direct_asks import PostgresDirectAskRepository
 from companion.adapters.postgres.gap_notes import PostgresGapNoteRepository
-from companion.adapters.postgres.journey_nudges import PostgresJourneyNudgeRepository
 from companion.adapters.postgres.journeys import (
     PostgresChangePlanRepository,
     PostgresJourneyRepository,
@@ -191,7 +190,6 @@ from companion.core.models import (
     Need,
     NeedDetails,
     NextDueTimeChange,
-    NudgeAction,
     Observation,
     ObservationToSave,
     ObservationType,
@@ -2982,7 +2980,6 @@ def _to_casual_plan_form(stored: dict[str, Any]) -> CasualPlanForm:
         ),
         follow_up_curiosity=stored.get("follow_up_curiosity", False),
         learning_aim=_to_learning_aim(stored.get("learning_aim")),
-        journey_nudge=NudgeAction(stored.get("journey_nudge", NudgeAction.NONE)),
     )
 
 
@@ -7621,7 +7618,6 @@ def _build_repositories(
         casual_plans=PostgresCasualPlanRepository(database),
         directions=PostgresDirectionRepository(database),
         direct_asks=PostgresDirectAskRepository(database),
-        journey_nudges=PostgresJourneyNudgeRepository(database),
         gap_notes=PostgresGapNoteRepository(database),
         recognition_points=PostgresRecognitionPointRepository(database),
         stage_plans=PostgresStagePlanRepository(database),

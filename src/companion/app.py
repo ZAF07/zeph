@@ -50,7 +50,6 @@ from companion.core.incoming_messages import IncomingMessageHandler
 from companion.core.intelligence_backfill import IntelligenceBackfill
 from companion.core.journey_follow_ups import JourneyFollowUps
 from companion.core.journey_judging import JourneyJudge
-from companion.core.journey_nudges import JourneyNudger
 from companion.core.journeys import StageJourneyMaker
 from companion.core.knowledge_retrieval import KnowledgeRetrieval
 from companion.core.life_map import LifeMapKeeper, LifeMapService
@@ -296,9 +295,6 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
         ),
         embedder=dependencies.embedder,
     )
-    journey_nudger = JourneyNudger(
-        repositories=dependencies.repositories, clock=dependencies.clock
-    )
     curiosity_raiser = CuriosityRaiser(
         repositories=dependencies.repositories,
         chat_model=chat_model,
@@ -327,10 +323,8 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             repositories=dependencies.repositories,
             chat_model=chat_model,
             clock=dependencies.clock,
-            nudger=journey_nudger,
             curiosity_raiser=curiosity_raiser,
         ),
-        journey_nudger=journey_nudger,
         gap_matcher=GapMatcher(
             repositories=dependencies.repositories,
             chat_model=chat_model,

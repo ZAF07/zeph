@@ -2109,15 +2109,6 @@ class ActAsk:
         )
 
 
-class NudgeAction(StrEnum):
-    """What a Casual reply does about a Journey nudge."""
-
-    NONE = "none"
-    OFFER = "offer"
-    LIST = "list"
-    NOT_NOW = "not_now"
-
-
 @dataclass(frozen=True)
 class CasualPlanForm:
     """The form the Casual Planner model fills in: what the reply does.
@@ -2161,9 +2152,6 @@ class CasualPlanForm:
             answer, or circling back after a change of subject.
         learning_aim: What Zeph is trying to understand about them,
             carried across the Conversation's replies; None for none.
-        journey_nudge: What the reply does about a Journey nudge: offers
-            one, lists the Journeys after a yes, lets it go after a "not
-            now", or nothing.
     """
 
     need: str
@@ -2190,7 +2178,6 @@ class CasualPlanForm:
     curiosity_taken: ThreadReaction | None = None
     follow_up_curiosity: bool = False
     learning_aim: LearningAim | None = None
-    journey_nudge: NudgeAction = NudgeAction.NONE
 
 
 @dataclass(frozen=True)
@@ -3271,46 +3258,6 @@ class Journey:
     observation_id: UUID | None = None
     paused_at: datetime | None = None
     due_conversations: int = 0
-
-
-class NudgeState(StrEnum):
-    """Where a Journey nudge stands in its Conversation."""
-
-    OFFERED = "offered"
-    LISTED = "listed"
-    ACCEPTED = "accepted"
-    NOT_NOW = "not_now"
-
-
-@dataclass(frozen=True)
-class JourneyNudge:
-    """The Casual Planner inviting the User to start or carry on a Journey.
-
-    At most one per Conversation. It doesn't count toward the weekly cap,
-    which counts only Journeys Zeph starts itself.
-
-    Attributes:
-        id: Our ID for the nudge.
-        user_id: The User nudged.
-        conversation_id: The Conversation it was made in.
-        direction_id: The Direction record of the reply that last offered
-            or listed it, so only the User's next message answers it.
-        state: Offered, listed, accepted or "not now".
-        journey_ids: The Journeys it could start or carry on.
-        picked_journey_id: The Journey the User picked; None until then.
-        offered_at: When it was offered.
-        updated_at: When it last changed.
-    """
-
-    id: UUID
-    user_id: UUID
-    conversation_id: UUID
-    direction_id: UUID
-    state: NudgeState
-    journey_ids: tuple[UUID, ...]
-    picked_journey_id: UUID | None
-    offered_at: datetime
-    updated_at: datetime
 
 
 class Direction(StrEnum):

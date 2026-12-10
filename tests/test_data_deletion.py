@@ -260,8 +260,8 @@ def add_journey(
     connection: Connection, user_id: str, formulation_id: UUID, clock: FakeClock
 ) -> None:
     """Give a User a Journey with a step raised once and followed up, a
-    Gap note, a Recognition point, a Reflection, a Journey nudge, and a
-    stage they declined."""
+    Gap note, a Recognition point, a Reflection, and a stage they
+    declined."""
     journey_id, step_id = uuid4(), uuid4()
     conversation_id = connection.execute(
         text("SELECT id FROM conversations WHERE user_id = :user_id LIMIT 1"),
@@ -372,16 +372,6 @@ def add_journey(
             "WHERE conversation_id = :conversation_id LIMIT 1), 'Offer.', :now)"
         ),
         values,
-    )
-    connection.execute(
-        text(
-            "INSERT INTO journey_nudges (id, user_id, conversation_id, "
-            "direction_id, state, journey_ids, offered_at, updated_at) VALUES "
-            "(gen_random_uuid(), :user_id, :conversation_id, (SELECT id FROM "
-            "directions WHERE conversation_id = :conversation_id LIMIT 1), "
-            "'offered', CAST(:journey_ids AS jsonb), :now, :now)"
-        ),
-        values | {"journey_ids": f'["{journey_id}"]'},
     )
 
 

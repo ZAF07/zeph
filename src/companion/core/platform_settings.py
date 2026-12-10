@@ -1390,8 +1390,9 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         minimum=1,
         maximum=10,
         hint=(
-            "How many Journeys a User can have started and active at one time. No "
-            "new stage invitation is written while they are full."
+            "How many Journeys a User can have started and active at one time, "
+            "any stage; resting ones don't count. Zeph starts no new Journey while "
+            "they are full, but still carries on the started ones."
         ),
     ),
     EditableSetting(
