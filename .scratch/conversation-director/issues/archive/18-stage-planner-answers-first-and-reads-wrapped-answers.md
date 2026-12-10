@@ -84,4 +84,4 @@ The User never got a lean or a plain answer until code went Casual.
 ## Completion
 
 - Completed: 2026-12-10
-- Commit: 2dd02883 (work)
+- Commit: 3dc93489 (merge "Merge conversation-director issue 18: Understand Stage Planner answers first; planners read wrapped answers"; work in 2dd02883, 1a68b385)
