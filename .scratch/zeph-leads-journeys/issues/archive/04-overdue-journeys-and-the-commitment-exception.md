@@ -75,4 +75,4 @@ Worktree DB rebuilt from scratch (migrations up to 0163), same seeded Users, rea
 ## Completion
 
 - Completed: 2026-12-10
-- Commit: <to be filled in after merge>
+- Commit: 07aaf8ff (merge into main; work in c0b7d0c6, a2aba8ce, 212de950, 26b9c308, 54e5d106, 9c68c931, 16265d09)
