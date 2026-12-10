@@ -44,7 +44,6 @@ from companion.core.models import (
     Journey,
     JourneyAsk,
     JourneyFollowUp,
-    JourneyNudge,
     JourneyStage,
     KnowledgeEntry,
     KnowledgeLinkKind,
@@ -1136,41 +1135,6 @@ class DirectAskRepository(Protocol):
 
         Returns:
             The records.
-        """
-        ...
-
-
-class JourneyNudgeRepository(Protocol):
-    """Stores the Journey nudges the Casual Planner makes, one per Conversation."""
-
-    def save(self, nudge: JourneyNudge) -> None:
-        """Save a Journey nudge, new or changed.
-
-        Args:
-            nudge: The nudge as it should be stored.
-        """
-        ...
-
-    def get_for_conversation(self, conversation_id: UUID) -> JourneyNudge | None:
-        """Find a Conversation's Journey nudge.
-
-        Args:
-            conversation_id: The Conversation's ID.
-
-        Returns:
-            Its nudge; None when none was made.
-        """
-        ...
-
-    def list_since(self, user_id: UUID, since: datetime) -> list[JourneyNudge]:
-        """List a User's Journey nudges offered since a time, oldest first.
-
-        Args:
-            user_id: The User's ID.
-            since: The earliest offer time to include.
-
-        Returns:
-            The nudges.
         """
         ...
 
@@ -3678,7 +3642,6 @@ class Repositories:
     casual_plans: CasualPlanRepository
     directions: DirectionRepository
     direct_asks: DirectAskRepository
-    journey_nudges: JourneyNudgeRepository
     gap_notes: GapNoteRepository
     recognition_points: RecognitionPointRepository
     stage_plans: StagePlanRepository

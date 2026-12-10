@@ -24,7 +24,7 @@ from tests.test_formulation_sharing import (
     MISSING_EVIDENCE,
     PLEASING_HYPOTHESIS,
 )
-from tests.test_journey_nudge import casual_sees, casual_turn
+from tests.test_journey_nudge_retired import casual_sees, casual_turn
 from tests.test_journeys import MEANING_AIM, World, rows, world
 from tests.test_woven_in_check_ins import (
     CHECK_IN_DUE,
@@ -43,7 +43,7 @@ def test_the_casual_planners_call_shows_no_step_goal_exit_criteria_or_formulatio
     casual_turn(world, "hey, long day")
 
     shown = casual_sees(world)
-    assert PLAIN_NAME in shown
+    assert PLAIN_NAME not in shown
     for goal in STEP_GOALS.values():
         assert goal not in shown
     exit_criteria = [

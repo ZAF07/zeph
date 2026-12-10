@@ -1,6 +1,6 @@
 # 06 — Retire the Journey nudge, ADR-0046 and docs
 
-Status: ready-for-agent
+Status: in-progress
 Type: refactor
 Track: B
 Blocked by: 01, 03

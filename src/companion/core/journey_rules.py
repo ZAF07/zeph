@@ -1129,7 +1129,7 @@ def is_paused_by_tier(journey: Journey, tier: Tier) -> bool:
 
 
 def is_out_of_reach(journey: Journey, tier: Tier) -> bool:
-    """Say whether Zeph may never bring a Journey up now, by pick or nudge.
+    """Say whether Zeph may never bring a Journey up now.
 
     Args:
         journey: The Journey.

@@ -384,37 +384,6 @@ directions = Table(
     ),
 )
 
-journey_nudges = Table(
-    "journey_nudges",
-    metadata,
-    Column("id", Uuid, primary_key=True),
-    Column(
-        "user_id",
-        Uuid,
-        ForeignKey("users.id", ondelete="CASCADE"),
-        nullable=False,
-        index=True,
-    ),
-    Column(
-        "conversation_id",
-        Uuid,
-        ForeignKey("conversations.id", ondelete="CASCADE"),
-        nullable=False,
-        unique=True,
-    ),
-    Column(
-        "direction_id",
-        Uuid,
-        ForeignKey("directions.id", ondelete="CASCADE"),
-        nullable=False,
-    ),
-    Column("state", Text, nullable=False),
-    Column("journey_ids", JSONB, nullable=False),
-    Column("picked_journey_id", Uuid, ForeignKey("journeys.id", ondelete="SET NULL")),
-    Column("offered_at", DateTime(timezone=True), nullable=False, index=True),
-    Column("updated_at", DateTime(timezone=True), nullable=False),
-)
-
 direct_asks = Table(
     "direct_asks",
     metadata,

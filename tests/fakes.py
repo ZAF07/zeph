@@ -740,7 +740,6 @@ def casual_planner_answer(
     curiosity_taken: object = None,
     follow_up_curiosity: object = False,
     learning_aim: object = None,
-    journey_nudge: object = None,
 ) -> str:
     """Build the form the Casual Planner model answers with.
 
@@ -783,9 +782,6 @@ def casual_planner_answer(
             {"aim": "...", "from": "conversation", "status": "learning"},
             or anything else a model might write there; None leaves it out
             of the answer.
-        journey_nudge: What the reply does about a Journey nudge, e.g.
-            "offer", "list" or "not_now", or anything else a model might
-            write there; None leaves it out.
 
     Returns:
         The form as JSON.
@@ -817,8 +813,6 @@ def casual_planner_answer(
         answer["ask_why"] = ask_why
     if learning_aim is not None:
         answer["learning_aim"] = learning_aim
-    if journey_nudge is not None:
-        answer["journey_nudge"] = journey_nudge
     return json.dumps(answer)
 
 

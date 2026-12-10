@@ -6,8 +6,8 @@ a Reflection, an Act Tier User gets an Act Journey the same way. Each waits
 for its stage invitation, which its Stage Planner asks at an Opening once
 it is the Due Journey. Each Journey step is planned by its Stage Planner;
 the step a reply takes is kept for the weekly cap and moves to in progress.
-The Casual Planner sees Journeys only at a high level, through the Journey
-nudge. The rules are in `journey_rules`.
+The Casual Planner never sees Journeys: Zeph leads them through the Due
+Journey (ADR-0046). The rules are in `journey_rules`.
 """
 
 import logging
