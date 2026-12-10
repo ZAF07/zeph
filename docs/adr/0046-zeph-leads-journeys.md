@@ -1,6 +1,6 @@
 # Zeph leads Journeys
 
-Status: accepted (10 Dec 2026, `.scratch/zeph-leads-journeys/GRILL.md`, Q1 to Q10). Changes ADR-0044 ("the Director holds the Direction unless the Understanding gives a reason to change"). Built 10 Dec 2026 (zeph-leads-journeys issues 01 to 04 and 06, `.scratch/zeph-leads-journeys/`). Issue 05, a Check-in starting the Due Journey, was still being built when this was written.
+Status: accepted (10 Dec 2026, `.scratch/zeph-leads-journeys/GRILL.md`, Q1 to Q10). Changes ADR-0044 ("the Director holds the Direction unless the Understanding gives a reason to change"). Built 10 Dec 2026 (zeph-leads-journeys issues 01 to 06, `.scratch/zeph-leads-journeys/`).
 
 Under ADR-0044 the Director moved to a Journey only when the User gave it a reason. The User doesn't know Zeph is looking at their patterns, so they almost never did. On 10 Dec 2026 the owner had 5 unstarted Understand Journeys, and the Director picked Casual on all 28 replies, even though the chat had several calm moments. The owner's principle: this is self-development, so Zeph should lead firmly when the moment comes. Casual chat still matters, because it is how Zeph gets to know the person. We decided:
 
@@ -24,4 +24,5 @@ Under ADR-0044 the Director moved to a Journey only when the User gave it a reas
 - Zeph raises Journeys far more often. The weekly cap (starts only), the active-at-once limit, the rests and Drift are what keep the pace humane, so Admins tune those settings rather than prompts.
 - Curiosities get fewer Openings while a Journey is due. Life Map questions come when no Journey is due, or while the due one rests.
 - The Director prompt carries the Opening judgement. Its Eval set needs Opening and not-an-Opening cases (mid-story, upset, leaving).
-- A Check-in can carry the Due Journey's first question or invitation (issue 05), so a User who never writes first still gets led.
+- A Check-in can carry the Due Journey's first question or invitation (issue 05), so a User who never writes first still gets led. It is a fixed-behaviour Check-in Kind, offered only when code finds a Due Journey (the same rules the Director uses) and the User isn't struggling, never for a Check in Now, and its reply opens the Conversation on that Journey as a Follow-up's reply does.
+- The weekly cap counts a start wherever it happens: an Explore or invitation in chat, or a Due Journey Check-in once it is sent, answered or not. Because it counts only starts, a started Journey is always listed and can always be carried on, even past the cap (issue 05 fixed a listing that still hid them).

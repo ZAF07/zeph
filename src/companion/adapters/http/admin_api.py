@@ -432,8 +432,9 @@ class SafeguardEventsResponse(BaseModel):
 class CheckInKindResponse(BaseModel):
     """A Check-in Kind as Admins see it, with its fixed behaviour.
 
-    `sends_shared_photo` and `raises_curiosity` say whether it sends a
-    Shared Photo or asks a Curiosity; Admins can't change them.
+    `sends_shared_photo`, `raises_curiosity` and `starts_due_journey` say
+    whether it sends a Shared Photo, asks a Curiosity or starts the User's
+    Due Journey; Admins can't change them.
     """
 
     id: str
@@ -441,6 +442,7 @@ class CheckInKindResponse(BaseModel):
     description: str
     sends_shared_photo: bool
     raises_curiosity: bool
+    starts_due_journey: bool
 
 
 class CheckInKindOverviewResponse(CheckInKindResponse):
@@ -889,6 +891,7 @@ def to_check_in_kind_response(kind: CheckInKind) -> CheckInKindResponse:
         description=kind.description,
         sends_shared_photo=kind.sends_shared_photo,
         raises_curiosity=kind.raises_curiosity,
+        starts_due_journey=kind.starts_due_journey,
     )
 
 

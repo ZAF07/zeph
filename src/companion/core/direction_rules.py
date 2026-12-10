@@ -50,6 +50,9 @@ FAILED_CASUAL_REASON = "The Director's call failed: Casual."
 FOLLOW_UP_REASON = (
     "Zeph sent a Follow-up on this step at the time they agreed: start here."
 )
+CHECK_IN_REASON = (
+    "Zeph sent a Check-in to start or carry on this Due Journey: start here."
+)
 ASK_TO_GO_ON_REASON = (
     "They drifted off the Journey {count} times, past the limit of {limit}: "
     "ask whether they want to go on now or come back another time."
@@ -250,13 +253,14 @@ def may_list(
         False for a Journey ended, resting after a "no", above the Tier or
         with no step left; for the Understand Journey of a Direct ask when
         the User isn't on the Act Tier; and, with the weekly cap reached,
-        for one that is neither the current Direction's nor has an agreed
-        time come.
+        for one not started yet that is neither the current Direction's
+        nor has an agreed time come. The cap counts only starts, so a
+        started Journey can always be carried on.
     """
     step = next_step(journey)
     if step is None or is_out_of_reach(journey, tier):
         return False
-    if not cap_reached or journey.id == current_journey_id:
+    if not cap_reached or is_started(journey) or journey.id == current_journey_id:
         return True
     return step.scheduled_at is not None and step.scheduled_at <= now
 
@@ -1054,14 +1058,71 @@ def follow_up_direction(
     )
     if journey is None:
         return None
+    return opening_direction(
+        journey, conversation_id, message_id, FOLLOW_UP_REASON, now
+    )
+
+
+def answers_check_in(journey: Journey) -> bool:
+    """Say whether a reply to a Due Journey Check-in may start on its Journey.
+
+    Args:
+        journey: The Journey the Check-in was about, as it is now.
+
+    Returns:
+        True while it is active (not resting or ended) with a step left.
+    """
+    return journey.status == JourneyStatus.ACTIVE and next_step(journey) is not None
+
+
+def check_in_direction(
+    journey: Journey, conversation_id: UUID, message_id: UUID, now: datetime
+) -> DirectionRecord:
+    """Make the Direction record a Due Journey Check-in sets when it is answered.
+
+    It sets the Direction to the Check-in's Journey and stage before any
+    reply, so the User's reply starts there, as for a Journey Follow-up.
+
+    Args:
+        journey: The Due Journey the Check-in started or carried on.
+        conversation_id: The Conversation their reply opened.
+        message_id: The Check-in's text, saved in that Conversation.
+        now: The current time.
+
+    Returns:
+        The record, held 0 turns.
+    """
+    return opening_direction(journey, conversation_id, message_id, CHECK_IN_REASON, now)
+
+
+def opening_direction(
+    journey: Journey,
+    conversation_id: UUID,
+    message_id: UUID,
+    reason: str,
+    now: datetime,
+) -> DirectionRecord:
+    """Make the Direction record a message Zeph sent first sets on a Journey.
+
+    Args:
+        journey: The Journey the message was about.
+        conversation_id: The Conversation the User's reply opened.
+        message_id: Zeph's message, saved in that Conversation.
+        reason: Why the Direction starts there.
+        now: The current time.
+
+    Returns:
+        The record on the Journey's stage, held 0 turns, the Director not
+        asked.
+    """
     return DirectionRecord(
         id=uuid4(),
-        user_id=follow_up.user_id,
+        user_id=journey.user_id,
         conversation_id=conversation_id,
         message_id=message_id,
         direction=STAGE_DIRECTIONS[journey.stage],
         journey_id=journey.id,
-        reason=FOLLOW_UP_REASON,
+        reason=reason,
         turns_held=0,
         drift_count=0,
         asked_director=False,

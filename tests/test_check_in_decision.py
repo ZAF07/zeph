@@ -178,6 +178,8 @@ def at_singapore_time(hour: int, minute: int = 0, days: int = 0) -> datetime:
     return datetime(2026, 11, 14 + days, hour, minute, tzinfo=UTC) - timedelta(hours=8)
 
 
+QUIET_CONVERSATION = conversation(NOW - QUIET_GAP)
+ENDED_CONVERSATION = conversation(NOW - timedelta(minutes=5), ended=True)
 ASK_MODEL = AskModel(
     kinds=(HELLO,),
     telegram_chat_id=CHAT_ID,
@@ -301,17 +303,23 @@ ASK_MODEL = AskModel(
             id="mid-Conversation: stays due, waiting to be woven in",
         ),
         pytest.param(
-            facts(latest_conversation=conversation(NOW - QUIET_GAP)),
+            facts(latest_conversation=QUIET_CONVERSATION),
             NOW,
-            replace(ASK_MODEL, last_talked_at=NOW - QUIET_GAP),
+            replace(
+                ASK_MODEL,
+                last_talked_at=NOW - QUIET_GAP,
+                latest_conversation_id=QUIET_CONVERSATION.id,
+            ),
             id="the quiet gap has passed",
         ),
         pytest.param(
-            facts(
-                latest_conversation=conversation(NOW - timedelta(minutes=5), ended=True)
-            ),
+            facts(latest_conversation=ENDED_CONVERSATION),
             NOW,
-            replace(ASK_MODEL, last_talked_at=NOW - timedelta(minutes=5)),
+            replace(
+                ASK_MODEL,
+                last_talked_at=NOW - timedelta(minutes=5),
+                latest_conversation_id=ENDED_CONVERSATION.id,
+            ),
             id="the Conversation was ended",
         ),
         pytest.param(

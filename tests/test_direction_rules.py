@@ -181,17 +181,20 @@ def test_a_journey_paused_by_brush_offs_is_listed_as_paused() -> None:
     assert item.status == JourneyStatus.PAUSED
 
 
-def test_over_the_weekly_cap_only_the_current_journey_or_a_due_time_is_listed() -> None:
-    current = started(JourneyStage.REFLECT)
-    other = started(JourneyStage.REFLECT)
-    due = started(JourneyStage.ACT)
+def test_over_the_cap_an_unstarted_journey_is_listed_only_if_current_or_due() -> None:
+    current = new_journey(USER_ID, uuid4(), JourneyStage.REFLECT, NOW)
+    other = new_journey(USER_ID, uuid4(), JourneyStage.REFLECT, NOW)
+    due = new_journey(USER_ID, uuid4(), JourneyStage.ACT, NOW)
     step = next_step(due)
     assert step is not None
     due = schedule_step(due, step.id, NOW - timedelta(minutes=5), NOW)
+    carrying_on = started(JourneyStage.REFLECT)
 
     assert listed_ids(
-        [current, other, due], cap_reached=True, current_journey_id=current.id
-    ) == [current.id, due.id]
+        [current, other, due, carrying_on],
+        cap_reached=True,
+        current_journey_id=current.id,
+    ) == [current.id, due.id, carrying_on.id]
 
 
 def test_listed_journeys_are_numbered_with_name_stage_step_and_flags() -> None:

@@ -6,8 +6,11 @@
 # working and at least one Shared Photo. A Kind with `raises_curiosity: true`
 # asks one of the User's Curiosities; it is offered only to Users with
 # Curiosities working, a Curiosity whose day has come, and fewer than
-# `curiosity_check_ins_per_week` such Check-ins in the last 7 days. Admins
-# can't change these flags.
+# `curiosity_check_ins_per_week` such Check-ins in the last 7 days. A Kind
+# with `starts_due_journey: true` starts or carries on the User's Due Journey;
+# it is offered only when code finds one, never while they are struggling,
+# never for a Check in Now, and never woven into a reply. Admins can't change
+# these flags.
 
 - name: A casual hello
   description: Just checking how you are.
@@ -28,3 +31,7 @@
 - name: Something I've been wondering
   description: A question about something you mentioned, asked when the time is right.
   raises_curiosity: true
+
+- name: Picking up where we left off
+  description: A question on something in your life worth a closer look, asked when the moment is right.
+  starts_due_journey: true

@@ -475,3 +475,14 @@ def test_the_recognition_summary_offers_reflect_only_within_the_journey_rules() 
     assert offered(tier=Tier.UNDERSTAND) is None
     assert offered(cap_reached=True) is None
     assert offered(others=(on_it,)) is None
+
+
+def test_with_the_weekly_cap_reached_a_started_journey_is_still_listed() -> None:
+    carrying_on = journey(JourneyStage.UNDERSTAND, started=True)
+    not_started = journey(JourneyStage.UNDERSTAND)
+
+    listed = journeys_to_list(
+        [carrying_on, not_started], ListingFacts(names={}), Tier.ACT, NOW, True, None
+    )
+
+    assert [item.journey_id for item in listed] == [carrying_on.id]

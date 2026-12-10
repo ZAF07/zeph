@@ -1457,6 +1457,7 @@ check_in_kinds = Table(
     Column("sort_order", Integer, nullable=False),
     Column("sends_shared_photo", Boolean, nullable=False),
     Column("raises_curiosity", Boolean, nullable=False),
+    Column("starts_due_journey", Boolean, nullable=False, server_default="false"),
 )
 
 check_ins = Table(
@@ -1493,6 +1494,8 @@ check_ins = Table(
         ForeignKey("conversations.id", ondelete="SET NULL"),
         index=True,
     ),
+    Column("journey_id", Uuid, ForeignKey("journeys.id", ondelete="SET NULL")),
+    Column("starts_journey", Boolean, nullable=False, server_default="false"),
 )
 
 feature_switches = Table(
