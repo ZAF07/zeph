@@ -105,4 +105,4 @@ Spec review (sub-agent) found: the issue 21 build steps named the wrong place to
 ## Completion
 
 - Completed: 2026-12-10
-- Commit: <to be filled in>
+- Commit: 310b97bc (merge "Merge conversation-director issue 20: research on a possible reason built on chats with Zeph"; work in e2e9931b and 60c3a358)
