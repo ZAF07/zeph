@@ -104,7 +104,7 @@ def describe_act_planner_case(
         formulation,
         NO_STEP_READING,
         "",
-        describe_practices({}, moves),
+        describe_practices({}, moves, snapshot.tier),
         [],
         RecentMessages(conversation_id=conversation_id, messages=messages),
     )

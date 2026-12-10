@@ -894,7 +894,7 @@ class JourneyJudge:
             ),
             default=now,
         )
-        detailed = [self._with_act_details(item) for item in items.values()]
+        detailed = [self._with_act_details(snapshot, item) for item in items.values()]
         left = [
             item for item in detailed if not judged_by_step_check(item, last_said_at)
         ]
@@ -933,10 +933,13 @@ class JourneyJudge:
             now,
         )
 
-    def _with_act_details(self, item: JourneyItem) -> JourneyItem:
+    def _with_act_details(
+        self, snapshot: UserSnapshot, item: JourneyItem
+    ) -> JourneyItem:
         """Add the Change Plan and the practices shown to an Act step item.
 
         Args:
+            snapshot: The User whose Conversation it was.
             item: The item.
 
         Returns:
@@ -946,10 +949,8 @@ class JourneyJudge:
         if item.journey.stage != JourneyStage.ACT or item.is_invitation:
             return item
         change_plan = self._repositories.change_plans.get_for_journey(item.journey.id)
-        practices = (
-            tuple(self._act_steps.candidates(item.formulation, change_plan))
-            if item.step.step == JourneyStepName.PICK_A_PRACTICE
-            else ()
+        practices = self._act_steps.practices_shown_at(
+            snapshot, item.journey, item.step.step, item.formulation, change_plan
         )
         return replace(item, change_plan=change_plan, practices=practices)
 

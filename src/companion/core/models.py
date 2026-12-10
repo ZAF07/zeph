@@ -3422,6 +3422,11 @@ class StagePlanForm:
         starts_now: Whether, on a Reflect or Act Journey not started yet,
             their latest message said yes to starting now, so the reply goes
             straight into the first step instead of inviting them.
+        knowledge_point: The point it wants the reply to make with the
+            knowledge picked, in its own words; "" for none.
+        point_names_idea: Whether it said its point names an idea.
+        knowledge_claims: The claims of the picked knowledge to state, when
+            the User asked where an idea comes from; empty otherwise.
     """
 
     step_aim: str
@@ -3431,6 +3436,9 @@ class StagePlanForm:
     support_move: str | None = None
     check_step_exit: bool = False
     starts_now: bool = False
+    knowledge_point: str = ""
+    point_names_idea: bool = False
+    knowledge_claims: tuple[ChosenClaim, ...] = ()
 
 
 @dataclass(frozen=True)

@@ -241,9 +241,6 @@ class ReplyService:
                 saved_memory,
                 direction.journey_id,
                 reminded,
-                self._knowledge_retrieval.candidates(
-                    snapshot, message.conversation_id, understanding.form.means
-                ),
                 drift=drift_action(
                     direction, snapshot.settings.get(JOURNEY_DRIFT_LIMIT)
                 ),
@@ -404,6 +401,7 @@ class ReplyService:
             understanding,
             planned.brief,
             planned.knowledge,
+            voices_point=True,
         )
         self._stage_planners()[planned.brief.direction].record_after_reply(
             snapshot, message.conversation_id, planned
@@ -448,6 +446,7 @@ class ReplyService:
             understanding,
             planned.brief,
             planned.knowledge,
+            voices_point=False,
         )
         self._act_planner.record_direct_ask(
             snapshot,
@@ -468,8 +467,13 @@ class ReplyService:
         understanding: Understanding,
         brief: ReplyBrief,
         knowledge: KnowledgeLookup | None,
+        voices_point: bool,
     ) -> None:
         """Recall what a Stage Planner's reply uses, then compose and send it.
+
+        A Journey reply gets its planner's knowledge point; only a Direct
+        ask still gets raw entries, since its reply offers the practices
+        picked as they are.
 
         Args:
             message: The Message being answered.
@@ -481,6 +485,8 @@ class ReplyService:
             understanding: The Understanding of the Message.
             brief: The planner's Reply Brief.
             knowledge: The Knowledge entries it picked; None for none.
+            voices_point: Whether the reply voices the planner's knowledge
+                point rather than the raw entries.
 
         Raises:
             ReplyDroppedError: If a new text dropped the try before any of
@@ -489,9 +495,17 @@ class ReplyService:
         memory = self._memory_retrieval.recall(
             snapshot, saved_memory, [], understanding.form.look_up_past
         )
-        brief = replace(
-            brief, knowledge=self._knowledge_retrieval.recall(snapshot, knowledge)
-        )
+        if voices_point:
+            brief = replace(
+                brief,
+                knowledge_point=self._knowledge_retrieval.recall_point(
+                    snapshot, knowledge, understanding.form.struggling
+                ),
+            )
+        else:
+            brief = replace(
+                brief, knowledge=self._knowledge_retrieval.recall(snapshot, knowledge)
+            )
         attempt.raise_if_dropped()
         reply = self._response_composer.compose(
             recent,

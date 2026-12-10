@@ -225,6 +225,11 @@ ACT_ORDER = [
 ]
 
 
+def step_reads(shown: str) -> str:
+    """The part of the Act Stage Planner's input saying what the step reads."""
+    return shown.split("What this step reads:")[1].split("Practices you may use")[0]
+
+
 def publish_practice(
     world: World,
     name: str = PRACTICE,
@@ -380,9 +385,9 @@ def test_pick_a_practice_is_shown_linked_practices_with_steps_dose_and_not_when(
     assert f"{PRACTICE}: {PRACTICE_NOT_WHEN}" in shown
     assert "never offer a practice whose situation fits theirs" in shown
     assert f'- Goal: "{GOAL_SAID}" (no context' in shown
-    assert OTHER_PRACTICE not in shown
-    assert "Obstacles:" not in shown
-    assert "Signs it's working:" not in shown
+    assert OTHER_PRACTICE not in step_reads(shown)
+    assert "Obstacles:" not in step_reads(shown)
+    assert "Signs it's working:" not in step_reads(shown)
 
 
 def test_pick_a_practice_reads_the_reflection_and_the_origins_outcome(
@@ -447,8 +452,8 @@ def test_plan_reads_only_the_chosen_practices_dose(world: World) -> None:
     assert "Act, step Plan." in shown
     assert "The practice they chose:" in shown
     assert "Dose: a few seconds, every request" in shown
-    assert "Steps:" not in shown
-    assert "Obstacles:" not in shown
+    assert "Steps:" not in step_reads(shown)
+    assert "Obstacles:" not in step_reads(shown)
     assert "days and times you will follow up" in shown
 
 
@@ -467,8 +472,8 @@ def test_try_and_follow_up_reads_the_obstacles_and_the_plan(world: World) -> Non
     assert "Act, step Try and follow up." in shown
     assert f"- {OBSTACLE}: You only remember after. Way through:" in shown
     assert "The plan they agreed: when: before replying to requests" in shown
-    assert "Dose:" not in shown
-    assert "Signs it's working:" not in shown
+    assert "Dose:" not in step_reads(shown)
+    assert "Signs it's working:" not in step_reads(shown)
 
 
 def test_review_reads_the_signs_and_after_unsure_asks_plainly(world: World) -> None:
@@ -485,7 +490,7 @@ def test_review_reads_the_signs_and_after_unsure_asks_plainly(world: World) -> N
     assert "Act, step Review." in shown
     assert f"- {SIGN}" in shown
     assert "Last time it wasn't clear how it's going" in shown
-    assert "Obstacles:" not in shown
+    assert "Obstacles:" not in step_reads(shown)
 
 
 def judge_act(world: World, answer: str, **fields: Any) -> None:

@@ -1,6 +1,7 @@
 import logging
 import re
 from collections.abc import Sequence
+from dataclasses import dataclass
 from enum import StrEnum
 from uuid import UUID
 
@@ -16,7 +17,6 @@ from companion.core.models import (
 from companion.core.platform_settings import (
     KNOWLEDGE_CLOSENESS_PERCENT,
     KNOWLEDGE_ENTRIES_PER_REPLY,
-    LIFE_THREADS_TEXTS_TO_SEARCH,
     REPLY_KNOWLEDGE_INTRO,
 )
 from companion.core.ports import Embedder, Repositories
@@ -24,6 +24,41 @@ from companion.core.ports import Embedder, Repositories
 logger = logging.getLogger(__name__)
 
 RANK_FUSION_OFFSET = 60
+
+
+@dataclass(frozen=True)
+class KnowledgeSearchText:
+    """The texts one knowledge search is run on.
+
+    Attributes:
+        meaning: Matched against published versions by meaning.
+        words: Matched against published versions by the words they share.
+    """
+
+    meaning: str
+    words: str
+
+
+def casual_search_text(means: str, latest_texts: Sequence[str]) -> KnowledgeSearchText:
+    """Build the text the Casual knowledge search is run on.
+
+    Only the latest message is searched, never earlier texts, so a long
+    chat's topic doesn't bring the same entries back every turn. The
+    meaning search adds what the Understanding says the User means, so a
+    short "say more" still finds what the chat is about.
+
+    Args:
+        means: The Understanding's "They mean" line; "" if it failed.
+        latest_texts: The User's latest text, after its Replied-to Text
+            if it has one; empty if they sent no words.
+
+    Returns:
+        "They mean" plus the latest message to search by meaning, and the
+        latest message alone to search by words.
+    """
+    words = "\n".join(latest_texts)
+    meaning = "\n".join(text for text in [means.strip(), words] if text)
+    return KnowledgeSearchText(meaning=meaning, words=words)
 
 
 def fuse_rankings(
@@ -535,35 +570,38 @@ class KnowledgeRetrieval:
         self._embedder = embedder
 
     def candidates(
-        self, snapshot: UserSnapshot, conversation_id: UUID, meaning: str
+        self, snapshot: UserSnapshot, conversation_id: UUID, means: str
     ) -> list[KnowledgeEntry]:
-        """Find the knowledge entries the Casual Planner may choose from.
+        """Find the knowledge entries a Planner may choose from.
 
-        The search uses the same texts as Recall: what the User means and
-        the Admin-set number of their latest texts in the Conversation, each
-        after the text it replies to. Published versions are matched by
-        meaning (at least as close as the Admin-set bar) and by the words
-        they share with the User's own texts, and the two lists are merged;
-        at most `knowledge_entries_per_reply` are kept. Nothing is found when
+        The Casual Planner uses them, and the Stage Planners too until they
+        search for their own (knowledge-steering issues 04 to 06). The
+        search uses `casual_search_text`: published versions are matched by
+        meaning to what the User means plus their latest text (at least as
+        close as the Admin-set bar), and by the words they share with that
+        latest text, each after the text it replies to. The two lists are
+        merged; at most `knowledge_entries_per_reply` are kept. Nothing is found when
         Knowledge doesn't work for the User or they sent no words. If the
         search fails the reply goes ahead without them.
 
         Args:
             snapshot: The User being replied to.
             conversation_id: The Conversation the Message is in.
-            meaning: What the Understanding says they mean; "" if it failed.
+            means: What the Understanding says they mean; "" if it failed.
 
         Returns:
             The entries, best match first.
         """
         if not snapshot.works(Feature.KNOWLEDGE):
             return []
-        texts = recent_texts_to_search(
-            self._repositories.conversations.list_messages(conversation_id),
-            snapshot.settings.get(LIFE_THREADS_TEXTS_TO_SEARCH),
+        search = casual_search_text(
+            means,
+            recent_texts_to_search(
+                self._repositories.conversations.list_messages(conversation_id),
+                count=1,
+            ),
         )
-        joined_texts = "\n".join(texts)
-        if not joined_texts.strip():
+        if not search.words.strip():
             return []
         settings = snapshot.settings
         limit = settings.get(KNOWLEDGE_ENTRIES_PER_REPLY)
@@ -572,13 +610,11 @@ class KnowledgeRetrieval:
         knowledge_base = self._repositories.knowledge_base
         try:
             by_meaning = knowledge_base.closest_in_meaning(
-                self._embedder.embed_query(
-                    "\n".join([meaning, *texts] if meaning else texts)
-                ),
+                self._embedder.embed_query(search.meaning),
                 min_closeness=settings.get(KNOWLEDGE_CLOSENESS_PERCENT) / 100,
                 limit=limit,
             )
-            by_words = knowledge_base.matching_words(joined_texts, limit=limit)
+            by_words = knowledge_base.matching_words(search.words, limit=limit)
         except Exception:
             logger.exception("Knowledge retrieval could not search the knowledge base")
             return []
