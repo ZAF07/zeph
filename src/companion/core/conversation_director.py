@@ -14,7 +14,10 @@ Due Journey, which Zeph should start or carry on at the next Opening; once
 a Journey reaches a natural stop in the Conversation, none is due for the
 rest of it. One due for 2 Conversations without being taken is overdue: the
 Director takes it at the first calm message. While a commitment follow-up
-to ask by today is still waiting, it goes first and none is due.
+to ask by today is still waiting, it goes first and none is due. When code
+goes Casual because they are upset, the Journey under way is held: the
+record keeps it, it counts as current and is due at the next calm message,
+and the Director is told it was paused because they were upset.
 Every reply gets a Direction record. The rules are in `direction_rules`.
 """
 
@@ -33,12 +36,15 @@ from companion.core.direction_rules import (
     count_turns,
     decide_drift,
     describe_direction_record,
+    describe_held_journey_for_director,
     describe_listed_journey,
     fallback_choice,
     handoff_choice,
+    held_journey_id,
     hold_for_commitment,
     marked_due_id,
     name_direction,
+    ongoing_journey_id,
     reached_natural_stop,
     read_director_choice,
     skip_reason,
@@ -153,8 +159,9 @@ def describe_for_director(
     Returns:
         The time, the Understanding, any Journey gaps filled since their
         last message, the current Direction, the earlier Directions, the
-        Journeys it may pick (the Due Journey marked), a natural stop, the
-        Direct ask when it may pick one and the recent messages.
+        Journeys it may pick (the Due Journey marked), the Held Journey, or
+        else a natural stop, the Direct ask when it may pick one and the
+        recent messages.
     """
     earlier_lines = "\n".join(
         describe_direction_record(record, names) for record in earlier
@@ -162,13 +169,20 @@ def describe_for_director(
     journey_lines = "\n".join(describe_listed_journey(item) for item in listed)
     gaps_section = f"{gaps_filled}\n\n" if gaps_filled else ""
     direct_ask_section = f"{DIRECT_ASK_OPTION}\n\n" if may_direct_ask else ""
-    stop_section = f"{NATURAL_STOP_NOTE}\n\n" if natural_stop else ""
+    current = earlier[-1] if earlier else None
+    held_note = describe_held_journey_for_director(
+        current.held_journey_id if current is not None else None, listed
+    )
+    if held_note:
+        stop_section = f"{held_note}\n\n"
+    else:
+        stop_section = f"{NATURAL_STOP_NOTE}\n\n" if natural_stop else ""
     return (
         f"Time where they are: {format_local_time(snapshot.local_now)}\n\n"
         f"The Understanding of their latest message:\n"
         f"{describe_understanding(understanding.form)}\n\n"
         f"{gaps_section}"
-        f"{describe_current_direction(earlier[-1] if earlier else None, names)}\n\n"
+        f"{describe_current_direction(current, names)}\n\n"
         f"Earlier Directions in this Conversation, oldest first:\n"
         f"{earlier_lines or 'None yet.'}\n\n"
         f"Journeys you may pick:\n{journey_lines or 'None.'}\n\n"
@@ -254,7 +268,10 @@ class ConversationDirector:
         natural stop, nor while a commitment follow-up goes first, when a
         pick that would start or move to another Journey becomes Casual. An
         overdue one is marked so, and the record keeps which Journey was
-        due, so the Conversation-end step can count it.
+        due, so the Conversation-end step can count it. Going Casual
+        because they are upset holds the Journey under way (see
+        `held_journey_id`): at the next calm message it counts as current
+        and is due, even after a natural stop.
 
         Args:
             snapshot: The User being answered.
@@ -303,9 +320,10 @@ class ConversationDirector:
                 formulations,
                 names,
                 now,
-                current.journey_id if current is not None else None,
+                ongoing_journey_id(current),
                 natural_stop,
                 commitment_first,
+                current.held_journey_id if current is not None else None,
             )
             if may_list_journeys
             else []
@@ -356,6 +374,9 @@ class ConversationDirector:
             drifted=drift.counted,
             direct_ask=choice.direct_ask,
             due_journey_id=marked_due_id(listed),
+            held_journey_id=held_journey_id(
+                choice, current, listed, upset=struggling or safeguard_set_off
+            ),
         )
         self._repositories.directions.add(record)
         return record

@@ -382,6 +382,12 @@ directions = Table(
         ForeignKey("journeys.id", ondelete="SET NULL"),
         index=True,
     ),
+    Column(
+        "held_journey_id",
+        Uuid,
+        ForeignKey("journeys.id", ondelete="SET NULL"),
+        index=True,
+    ),
 )
 
 direct_asks = Table(

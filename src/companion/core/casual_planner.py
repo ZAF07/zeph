@@ -17,6 +17,7 @@ from companion.core.curiosities import (
     offered_under,
     why_none_asked,
 )
+from companion.core.held_journeys import HeldJourneyNotes
 from companion.core.learning_aims import (
     describe_carried_aim,
     describe_learning_aim_shape,
@@ -386,6 +387,7 @@ def describe_message_for_casual_planner(
     previous_conversation_aim: LearningAim | None = None,
     check_in_aim: LearningAim | None = None,
     life_areas: Sequence[LifeAreaDetails] = (),
+    held_journey: str = "",
 ) -> str:
     """Write what the Casual Planner model is given about the Message.
 
@@ -417,6 +419,8 @@ def describe_message_for_casual_planner(
             carried; None unless this is the Conversation's first Casual Plan.
         life_areas: Every life area's wording, for a Learning Aim's area
             and each due Curiosity's target; empty to leave them out.
+        held_journey: The Held Journey note: the Journey and step held open
+            while they are upset and what they answered on it; "" for none.
 
     Returns:
         The time, the Understanding, how direct the User wants it to be
@@ -427,8 +431,8 @@ def describe_message_for_casual_planner(
         them, the topics they asked to drop, the knowledge entries found,
         the due Check-in's Kinds when one is due, where the previous
         Conversation was, the Learning Aim carried over a break or by a
-        Check-in, earlier Casual Plans, earlier messages across
-        Conversations and latest message.
+        Check-in, the Held Journey, earlier Casual Plans, earlier messages
+        across Conversations and latest message.
     """
     fallback = fallback_need(needs)
     need_lines = "\n".join(f"- {need.name}: {need.when_it_fits}" for need in needs)
@@ -463,6 +467,7 @@ def describe_message_for_casual_planner(
         if last_conversation_where
         else ""
     )
+    held_section = f"{held_journey}\n\n" if held_journey else ""
     due_lines = describe_due_curiosities(
         due,
         snapshot.user.time_zone,
@@ -500,6 +505,7 @@ def describe_message_for_casual_planner(
         f"{check_in_section}"
         f"\n\n{last_conversation_line}"
         f"{describe_carried_aim(previous_conversation_aim, check_in_aim)}"
+        f"{held_section}"
         f"Earlier Casual Plans in this Conversation, oldest first:\n"
         f"{earlier_lines or 'None yet.'}\n\n"
         f"{describe_recent_messages(recent, snapshot.user.time_zone)}"
@@ -1287,6 +1293,7 @@ class CasualPlanner:
         move_outcomes: Sequence[MoveOutcome],
         check_in_kinds: Sequence[CheckInKind] = (),
         knowledge_candidates: Sequence[KnowledgeEntry] = (),
+        held_journey_id: UUID | None = None,
     ) -> PlannedReply:
         """Make and save the Casual Plan of the Conversation's newest Message.
 
@@ -1321,6 +1328,9 @@ class CasualPlanner:
                 allows a due Check-in; empty when none is.
             knowledge_candidates: The published knowledge entries that match
                 the Message, best first, for it to choose from.
+            held_journey_id: The Journey the reply's Direction holds while
+                they are upset; it is told which step is open and what they
+                answered on it. None for none.
 
         Returns:
             The saved Casual Plan, what it adds to the reply and the Check-in
@@ -1365,6 +1375,9 @@ class CasualPlanner:
                 previous_aim.aim if previous_aim is not None else None,
                 check_in_aim,
                 life_areas=list_life_areas(self._repositories),
+                held_journey=HeldJourneyNotes(self._repositories).describe(
+                    snapshot.user.id, held_journey_id, recent
+                ),
             ),
             reminded,
             due,

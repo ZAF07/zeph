@@ -6,7 +6,8 @@ what happens when it fails, how long a Direction has been held, how a Drift
 is counted and when it pulls the User back or asks whether to go on
 (PRD "Drift"), the Direction a sent Journey Follow-up sets, the one Due
 Journey Zeph should start or carry on at the next Opening, when it is
-overdue, and when a commitment follow-up goes before it.
+overdue, when a commitment follow-up goes before it, and the Held Journey:
+the Journey kept open while code goes Casual because they are upset.
 """
 
 import json
@@ -84,6 +85,12 @@ NATURAL_STOP_NOTE = (
     "or they were asked whether to go on): no Journey is due for the rest of "
     "it, so the chat stays Casual unless their latest message carries on that "
     "Journey's work themselves or answers what Zeph just asked on it."
+)
+HELD_NOTE = (
+    "Held Journey: {item} was under way when they got upset, so Zeph went "
+    "Casual to listen. It is still open and marked due. Go back to it at a "
+    "calm message, where it left off; while they are still upset, stay Casual. "
+    "Going back to it is not a Drift."
 )
 NO_FORMULATION_NAMES: Mapping[JourneyStage, str] = {
     JourneyStage.UNDERSTAND: "What they asked help with",
@@ -163,12 +170,15 @@ class DueFacts:
             natural stop, so no Journey is due for the rest of it.
         commitment_first: Whether a commitment follow-up to ask by today
             goes first, so no Journey is due until it is raised.
+        held_journey_id: The Held Journey: one under way when code went
+            Casual because they were upset; None for none.
     """
 
     supporting: Mapping[UUID, int]
     active_at_once: int
     natural_stop: bool = False
     commitment_first: bool = False
+    held_journey_id: UUID | None = None
 
 
 @dataclass(frozen=True)
@@ -325,7 +335,9 @@ def due_journey(
     first; then a Formulation's Understand Journey not started, with the
     most supporting Observations, oldest first on a tie. An agreed
     Follow-up time wins over everything, so none is due while one has come,
-    and a commitment follow-up to ask by today goes first.
+    and a commitment follow-up to ask by today goes first. Next comes the
+    Held Journey, while it may be picked and is active, even after a natural
+    stop: it was left mid-step only because they were upset.
 
     Args:
         journeys: The User's Journeys.
@@ -336,18 +348,28 @@ def due_journey(
 
     Returns:
         The Due Journey's ID; None when a Journey reached a natural stop
-        in this Conversation, a commitment follow-up goes first, or none
-        fits. A paused Journey
+        in this Conversation (unless one is held), a commitment follow-up
+        goes first, or none fits. A paused Journey
         (resting) is never due, nor one whose step waits for an agreed time
         still to come, nor one not started while the active limit is full.
     """
-    if (
-        facts.natural_stop
-        or facts.commitment_first
-        or any(item.follow_up_due for item in listed)
-    ):
+    if facts.commitment_first or any(item.follow_up_due for item in listed):
         return None
     shown = {item.journey_id for item in listed}
+    held = next(
+        (
+            journey
+            for journey in journeys
+            if journey.id == facts.held_journey_id
+            and journey.id in shown
+            and journey.status == JourneyStatus.ACTIVE
+        ),
+        None,
+    )
+    if held is not None:
+        return held.id
+    if facts.natural_stop:
+        return None
     room = may_start_another(journeys, facts.active_at_once)
     candidates = [
         journey
@@ -503,15 +525,15 @@ def hold_for_commitment(
 
     Returns:
         Casual when it goes first and the choice would start or move to a
-        Journey other than the current one, so the Casual reply asks it;
-        the choice otherwise. A Direct ask, and holding the Journey already
-        under way, are never changed.
+        Journey other than the ongoing one, so the Casual reply asks it;
+        the choice otherwise. A Direct ask, and holding or going back to
+        the Journey under way (the Held Journey too), are never changed.
     """
     if (
         not commitment_first
         or choice.direct_ask
         or choice.journey_id is None
-        or (current is not None and current.journey_id == choice.journey_id)
+        or ongoing_journey_id(current) == choice.journey_id
     ):
         return choice
     return DirectionChoice(Direction.CASUAL, None, COMMITMENT_FIRST_REASON)
@@ -582,6 +604,73 @@ def reached_natural_stop(
         if journey.id in first_picked
         for step in journey.steps
     )
+
+
+def ongoing_journey_id(current: DirectionRecord | None) -> UUID | None:
+    """Find the Journey under way: the current Direction's, or the one it holds.
+
+    Args:
+        current: The Conversation's latest Direction record; None for none.
+
+    Returns:
+        The current record's Journey, else its Held Journey; None for none.
+    """
+    if current is None:
+        return None
+    return current.journey_id or current.held_journey_id
+
+
+def held_journey_id(
+    choice: DirectionChoice,
+    current: DirectionRecord | None,
+    listed: Sequence[ListedJourney],
+    upset: bool,
+) -> UUID | None:
+    """Pick the Held Journey a reply's Direction record keeps.
+
+    When code goes Casual because they are upset (struggling, or the
+    Safeguard set off), the Journey under way is held, not dropped. A
+    calm Casual reply keeps the hold while that Journey may still be picked,
+    so the Director can go back to it at the next calm message. Any
+    Journey Direction ends it; a Casual the Director picks off a Journey
+    holds nothing, as before.
+
+    Args:
+        choice: The Direction picked for this reply.
+        current: The Conversation's latest Direction record; None for none.
+        listed: The Journeys the Director may pick; empty while upset.
+        upset: Whether code went Casual because they are struggling or the
+            Safeguard was set off.
+
+    Returns:
+        The Held Journey's ID; None for none.
+    """
+    if choice.direction != Direction.CASUAL or current is None:
+        return None
+    if upset and not current.direct_ask:
+        return ongoing_journey_id(current)
+    if any(item.journey_id == current.held_journey_id for item in listed):
+        return current.held_journey_id
+    return None
+
+
+def describe_held_journey_for_director(
+    held_id: UUID | None, listed: Sequence[ListedJourney]
+) -> str:
+    """Tell the Director a Journey was held because they were upset.
+
+    Args:
+        held_id: The current record's Held Journey; None for none.
+        listed: The Journeys it may pick.
+
+    Returns:
+        The note, naming the Journey by its number; "" when none is held or
+        it isn't listed.
+    """
+    item = next((item for item in listed if item.journey_id == held_id), None)
+    if item is None:
+        return ""
+    return HELD_NOTE.format(item=f"[{item.number}] {item.name}")
 
 
 def skip_reason(

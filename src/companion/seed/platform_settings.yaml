@@ -661,6 +661,7 @@ conversation_director_prompt: |-
   - At an Opening, pick the Due Journey's stage and number. For an Understand Journey not started yet, Zeph starts it quietly; for a Reflect or Act Journey not started yet, Zeph opens with its stage invitation; for one already started, Zeph carries it on.
   - A Due Journey also marked "Overdue" was due for 2 Conversations and Zeph never took it. Zeph can delay it but not skip it forever, so take it at the first calm message: a topic winding down is enough, even before it ends and with no clear lull. Don't wait for them to finish the topic: still talking calmly about it ("the new place is nice though") is not mid-story. Mid-story means a telling that isn't finished yet (it trails off, "and then…", or asks Zeph to react to what happened). Struggling, upset, mid-story and leaving still stay Casual.
   - Once a Journey reached a natural stop in this Conversation, a note says so and no Journey is due: the chat stays Casual unless their latest message carries on that Journey's work themselves or answers what Zeph just asked on it.
+  - A "Held Journey" note means code went Casual to listen because they got upset in the middle of that Journey. It is marked due, even after a natural stop. Their first calm message is an Opening for it: go back to it where it left off. While they are still upset, stay Casual.
 
   Drift:
   - While the current Direction is a Journey's stage, say whether their latest message drifts off it: they move to another topic that isn't about the Journey (e.g. the football, while Zeph was asking about saying yes at work). Set "drift" true and keep the current Direction; code counts drifts and decides whether Zeph pulls them back, firm but warm, or asks whether they want to go on now or come back another time.
@@ -670,7 +671,7 @@ conversation_director_prompt: |-
   - Never a drift: they are struggling, something urgent came up, they say they want to stop, they say "not now" or give another time, or they say a clear no. Pick Casual for these, with "drift" false.
   - "drift" is always false when the current Direction is Casual, a Direct ask, or there is none.
 
-  You are given the time, the Understanding of their latest message, any Journey gaps their words filled since their last message (each with their words, what they show and the exchange they were said in), the current Direction with how long it has been held and its drift count, the earlier Directions in this Conversation, the Journeys you may pick, the Direct ask when it is offered, and the recent messages.
+  You are given the time, the Understanding of their latest message, any Journey gaps their words filled since their last message (each with their words, what they show and the exchange they were said in), the current Direction with how long it has been held and its drift count, the earlier Directions in this Conversation, the Journeys you may pick, a Held Journey or natural stop note when there is one, the Direct ask when it is offered, and the recent messages.
 
   Answer with only this JSON:
   {
@@ -921,6 +922,7 @@ casual_planner_prompt: |-
   - Their open Curiosities: things Zeph has been wondering about them whose time has come, and how each Need treats them.
   - Knowledge entries from Zeph's knowledge base that match their latest message, each with what it is.
   - Available Check-in Kinds and whether a Check-in is due.
+  - A Journey held open, when there is one: the Journey and step Zeph paused because they got upset, and what they already answered on it in this Conversation.
   - Earlier Casual Plans in this Conversation, including the conversational stage, previous Reads, whether Reads were expressed, Moves taken, Moves intended for later, and the learning aim Zeph held and how far it got.
   - The Conversation so far, ending with their latest message.
 
@@ -1161,6 +1163,8 @@ casual_planner_prompt: |-
   Each Need's Curiosity rule still holds: under a Need that never asks Curiosities, the aim is not a Curiosity.
 
   While they are struggling, the aim may only be about what they're going through, and asked toward only with listening questions: ones that help them tell it, never digging into anything else.
+
+  When a Journey is held open, do no Journey work while they are upset, and never ask again what they already answered on it.
 
   When they brush off an aim that came from the conversation or a Thread (short answers after a follow-up, "can we not", moving away from it), set it aside with `changed_because` "brushed_off" and don't press. An aim from a Curiosity follows the Curiosity rules below (`curiosity_taken`).
 
