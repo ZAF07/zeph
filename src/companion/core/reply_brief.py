@@ -32,8 +32,12 @@ class ReplyBrief:
         support_move: The Move that supports it; None for none.
         tone: Lines on how to say it: the guidance for this moment and how
             the User seems.
-        knowledge: The Knowledge picked for the reply, as the reply reads
-            it; "" for none.
+        knowledge_point: The Planner's knowledge point, with the "never
+            say" lines and any claims asked about, given with today's
+            guidance; "" for none.
+        knowledge: Raw knowledge entries a Stage Planner picked, given as
+            an optional extra until the Stage Planners write a knowledge
+            point (knowledge-steering issues 04 to 06); "" for none.
         ask_why_note: The note to gently ask why they feel as they do; ""
             when the reply shouldn't ask.
         threads: The Life Threads that matter and those to bring up; ""
@@ -55,6 +59,7 @@ class ReplyBrief:
     lead_move: Move | None = None
     support_move: Move | None = None
     tone: tuple[str, ...] = ()
+    knowledge_point: str = ""
     knowledge: str = ""
     ask_why_note: str = ""
     threads: str = ""
@@ -91,7 +96,8 @@ def guidance_from_brief(brief: ReplyBrief) -> ReplyGuidance:
     Returns:
         The boundaries; the plan (the aim, the Read when said now, the
         lead and supporting Moves and how to make them, the tone, the "ask
-        why" note, then the Threads, the Curiosity and the Journey items);
+        why" note, then the knowledge point, the Threads, the Curiosity and
+        the Journey items);
         and the past days it read, with what the reply remembers.
     """
     lines = [brief.aim] if brief.aim else []
@@ -110,7 +116,14 @@ def guidance_from_brief(brief: ReplyBrief) -> ReplyGuidance:
     if brief.ask_why_note:
         lines.append(brief.ask_why_note)
     plan = join_filled(
-        ["\n".join(lines), brief.threads, brief.curiosities, *brief.journey], "\n\n"
+        [
+            "\n".join(lines),
+            brief.knowledge_point,
+            brief.threads,
+            brief.curiosities,
+            *brief.journey,
+        ],
+        "\n\n",
     )
     past_days = (
         f"{PAST_DAYS_HEADING}\n\n" + "\n\n".join(brief.past_days)

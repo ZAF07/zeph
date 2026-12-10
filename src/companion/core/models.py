@@ -1965,14 +1965,35 @@ class ChosenKnowledge:
 
 
 @dataclass(frozen=True)
+class ChosenClaim:
+    """A claim of a chosen knowledge entry, to state when the User asked.
+
+    Attributes:
+        version_id: The published knowledge version the claim is in.
+        number: Its place among that version's claims, from 1.
+    """
+
+    version_id: UUID
+    number: int
+
+
+@dataclass(frozen=True)
 class KnowledgeLookup:
-    """The knowledge entries the Casual Planner chose for a reply.
+    """The knowledge entries a Planner chose for a reply, and its point.
 
     Attributes:
         entries: The chosen entries, each once.
+        point: The point the Planner wants the reply to make from them, in
+            its own words; "" if it wrote none.
+        names_idea: Whether the Planner said its point names an idea.
+        claims: The claims to state when the User asked where an idea
+            comes from; empty when they didn't.
     """
 
     entries: tuple[ChosenKnowledge, ...]
+    point: str = ""
+    names_idea: bool = False
+    claims: tuple[ChosenClaim, ...] = ()
 
 
 @dataclass(frozen=True)

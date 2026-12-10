@@ -18,6 +18,7 @@ from companion.core.curiosities import (
     why_none_asked,
 )
 from companion.core.held_journeys import describe_held_journey
+from companion.core.knowledge_retrieval import format_knowledge_for_planner
 from companion.core.learning_aims import (
     describe_carried_aim,
     describe_learning_aim_shape,
@@ -47,6 +48,7 @@ from companion.core.models import (
     ChatRole,
     CheckInKind,
     ChosenCheckIn,
+    ChosenClaim,
     ChosenKnowledge,
     CuriosityToRaise,
     CuriosityTreatment,
@@ -98,6 +100,10 @@ from companion.core.woven_check_ins import WovenCheckIn
 logger = logging.getLogger(__name__)
 
 ASKS_WHY_INSTEAD = "The reply asks why they feel as they do instead."
+KNOWLEDGE_HEADING = (
+    "Knowledge entries that may bear on their latest message, each in full, "
+    "to think with:"
+)
 NO_CASUAL_PLAN = "The Casual Plan couldn't be made."
 
 
@@ -174,7 +180,8 @@ def format_earlier_casual_plan(casual_plan: CasualPlan) -> str:
         E.g. "- Where we were: venting, just started. Read (not said): It's
         less the work than the proving. Need: Be heard; lead Move: Mirror;
         supporting Move: none; asked why: no. Let them vent. Next Move in
-        mind: Plan steps, once they've let it out. Learning aim (learning,
+        mind: Plan steps, once they've let it out. Knowledge point (Should
+        statements): Ask whether the rule feels like a rule. Learning aim (learning,
         from the conversation): understand what set it off. Still missing:
         who was there."
     """
@@ -196,6 +203,9 @@ def format_earlier_casual_plan(casual_plan: CasualPlan) -> str:
     if casual_plan.next_move:
         why = f", {casual_plan.next_move_why}" if casual_plan.next_move_why else ""
         parts.append(f"Next Move in mind: {casual_plan.next_move}{why}.")
+    if form.knowledge is not None and form.knowledge.point:
+        names = ", ".join(chosen.name for chosen in form.knowledge.entries)
+        parts.append(f"Knowledge point ({names}): {form.knowledge.point}")
     if form.learning_aim:
         parts.append(format_learning_aim(form.learning_aim))
     return " ".join(parts)
@@ -451,8 +461,8 @@ def describe_message_for_casual_planner(
     earlier_lines = "\n".join(
         format_earlier_casual_plan(casual_plan) for casual_plan in earlier
     )
-    knowledge_lines = "\n".join(
-        format_knowledge_entry_for_choosing(number, entry)
+    knowledge_lines = "\n\n".join(
+        format_knowledge_for_planner(number, entry, snapshot.tier)
         for number, entry in knowledge_entries.items()
     )
     check_in_section = (
@@ -499,8 +509,7 @@ def describe_message_for_casual_planner(
         f"{describe_dropped_topics(due)}"
         f"{describe_life_areas_for_aims(life_areas)}"
         f"\n\nHow each Need treats them:\n{describe_curiosity_treatments(needs)}"
-        f"\n\nKnowledge entries that match their latest message, with what each "
-        f"is:\n"
+        f"\n\n{KNOWLEDGE_HEADING}\n"
         f"{knowledge_lines or 'None.'}"
         f"{check_in_section}"
         f"\n\n{last_conversation_line}"
@@ -755,19 +764,49 @@ def read_curiosity_taken(value: Any, due: DueCuriosities) -> ThreadReaction | No
     return None
 
 
-def read_knowledge_lookup(
+def read_chosen_claims(
     value: Any, by_number: dict[int, KnowledgeEntry]
-) -> KnowledgeLookup | None:
-    """Read the form's `knowledge` field: the knowledge entries chosen.
+) -> tuple[ChosenClaim, ...]:
+    """Read the form's `knowledge_claims` field: the claims to state.
 
     Args:
-        value: The field's value, e.g. [1, 3].
+        value: The field's value, e.g. ["1.2"]: entry 1's second claim.
         by_number: The knowledge entries the model was shown, by number.
 
     Returns:
-        The lookup, each entry once; None if it names no listed number, so
-        no knowledge goes into the reply.
+        Each claim of a listed entry once; none for an odd value.
     """
+    if not isinstance(value, list):
+        return ()
+    chosen: list[ChosenClaim] = []
+    for listed in value:
+        entry_part, _, claim_part = str(listed).strip().partition(".")
+        if not entry_part.isdigit() or not claim_part.isdigit():
+            continue
+        entry = by_number.get(int(entry_part))
+        claim_number = int(claim_part)
+        if entry is not None and 1 <= claim_number <= len(entry.claims):
+            chosen.append(ChosenClaim(version_id=entry.version_id, number=claim_number))
+    return tuple(dict.fromkeys(chosen))
+
+
+def read_knowledge_lookup(
+    parsed: dict[str, Any], by_number: dict[int, KnowledgeEntry]
+) -> KnowledgeLookup | None:
+    """Read the form's knowledge fields: the entries chosen and the point.
+
+    Args:
+        parsed: The form, e.g. {"knowledge": [1], "knowledge_point": "Ask
+            whether ...", "point_names_idea": false, "knowledge_claims":
+            ["1.2"]}.
+        by_number: The knowledge entries the model was shown, by number.
+
+    Returns:
+        The lookup, each entry once, with the point and the claims of the
+        chosen entries; None if it names no listed number, so no knowledge
+        goes into the reply.
+    """
+    value = parsed.get("knowledge")
     if not isinstance(value, list):
         return None
     chosen: dict[UUID, ChosenKnowledge] = {}
@@ -780,7 +819,16 @@ def read_knowledge_lookup(
             )
     if not chosen:
         return None
-    return KnowledgeLookup(entries=tuple(chosen.values()))
+    return KnowledgeLookup(
+        entries=tuple(chosen.values()),
+        point=read_form_text(parsed.get("knowledge_point")),
+        names_idea=parsed.get("point_names_idea") is True,
+        claims=tuple(
+            claim
+            for claim in read_chosen_claims(parsed.get("knowledge_claims"), by_number)
+            if claim.version_id in chosen
+        ),
+    )
 
 
 def read_check_in_choice(
@@ -868,7 +916,7 @@ def read_casual_plan_form(
         bring_up=read_bring_up(parsed.get("bring_up"), by_number),
         left_alone=read_left_alone(parsed.get("left_alone"), by_number),
         curiosities=read_curiosities_to_raise(parsed.get("bring_up"), due),
-        knowledge=read_knowledge_lookup(parsed.get("knowledge"), knowledge_entries),
+        knowledge=read_knowledge_lookup(parsed, knowledge_entries),
         photo_fits=parsed.get("send_photo") is not False,
         ask_why=ask_why if isinstance(ask_why, bool) else None,
         where_we_are=read_form_text(parsed.get("where_we_are")),

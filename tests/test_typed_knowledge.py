@@ -16,6 +16,7 @@ from companion.adapters.postgres.tables import (
     knowledge_links,
     knowledge_versions,
 )
+from companion.core.casual_planner import KNOWLEDGE_HEADING
 from companion.core.models import (
     KnowledgeLinkKind,
     KnowledgeMisreading,
@@ -317,7 +318,7 @@ def test_the_formulation_call_is_shown_only_constructs_and_mechanisms(
     assert "Going along lens" not in shown
 
 
-def test_the_casual_planner_and_the_reply_are_told_each_entrys_type_and_its_rule(
+def test_the_casual_planner_is_told_each_entrys_type_and_its_rule(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -336,29 +337,25 @@ def test_the_casual_planner_and_the_reply_are_told_each_entrys_type_and_its_rule
         knowledge=[1, 2, 3],
     )
 
-    listed = shown.split("with what each is:\n")[1].split("\n\n")[0].splitlines()
+    listed = [
+        line
+        for line in shown.split(KNOWLEDGE_HEADING)[1].splitlines()
+        if ", knowledge version " in line
+    ]
     assert len(listed) == 3
     for line in listed:
-        assert any(f" ({item_type.value}): " in line for item_type in KnowledgeType)
-    instructions = reply_call.instructions
-    intro = seeded_settings["reply_knowledge_intro"]
-    assert intro in instructions
+        assert any(f" ({item_type.value}, " in line for item_type in KnowledgeType)
+    prompt = seeded_settings["casual_planner_prompt"]
     for rule in (
-        "A construct says what a person can be like: never use it as a label",
+        "A construct says what a person can be like. Never use it as a label",
         "unless it is a Formulation you have already told them",
-        "A mechanism is a possible why: offer it as a question",
-        "A concept is a way of seeing: share it as one way to look at things, "
+        "A mechanism is a possible why. Offer it as a question",
+        "A concept is a way of seeing. Share it as one way to look at things; "
         "never preach it",
-        'A practice is something to try: offer it as an invitation ("want to try...?")',
+        'A practice is something to try. Offer it as an invitation ("want to try...?")',
     ):
-        assert rule in intro
-    entries = instructions.split(intro)[1]
-    assert entries.count(", knowledge version ") == 3
-    for line in entries.splitlines():
-        if ", knowledge version " in line:
-            assert line.split(" (")[1].split(",")[0] in set(KnowledgeType)
-    for field in ("Steps:", "Dose:", "Origins:", "Reflection questions:"):
-        assert field not in entries
+        assert rule in prompt
+    assert ", knowledge version " not in reply_call.instructions
 
 
 def test_an_approved_file_with_another_type_retypes_the_item(

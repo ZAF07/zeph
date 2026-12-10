@@ -76,8 +76,8 @@ PRIORITY_ORDER = (
     "4. What you remember about them, used accurately. Never state something "
     "you only suspect as fact.\n"
     "5. Your voice, as described at the top.\n"
-    "6. Optional extras: a Check-in, Knowledge passages, a sticker, a photo "
-    "of theirs. Leave out any that doesn't fit what they need right now."
+    "6. Optional extras: a Check-in, a sticker, a photo of theirs. Leave out "
+    "any that doesn't fit what they need right now."
 )
 BOUNDARIES_HEADING = "## 1. Safety, privacy and their boundaries"
 ASKED_NOW_HEADING = "## 2. What they just asked or need right now"
@@ -386,7 +386,7 @@ def write_instructions(
         guidance: Today's guidance from the Understanding; "" if none.
         memory: The User Memory that matters; "" if none.
         optional_extras: The extras the reply may leave out, e.g. a
-            Woven-in Check-in or Knowledge passages.
+            Woven-in Check-in.
         time_now: The time where the User is now, e.g. "Wednesday 11 Nov
             2026, 17:00".
 
@@ -523,9 +523,11 @@ class ResponseComposer:
                 message from the last hours, across Conversations.
             snapshot: The User being replied to, as read when the reply started.
             brief: What the reply should do, from the Planner: the only
-                thing the reply reads of the plan. Its Woven-in Check-in and
-                Knowledge go last, as optional extras, and it says which
-                Shared Photos the reply may send.
+                thing the reply reads of the plan. Its knowledge point goes
+                with today's guidance; its Woven-in Check-in (and a Stage
+                Planner's raw Knowledge, until those write a point) go last,
+                as optional extras, and it says which Shared Photos the reply
+                may send.
             memory: The User Memory that matters for this message; "" if none.
             data_deletion_note: Tells the reply this Message cancelled the
                 User's request to delete their data, and why; "" if it didn't.

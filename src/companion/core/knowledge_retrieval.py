@@ -1,10 +1,12 @@
 import logging
+import re
 from collections.abc import Sequence
 from enum import StrEnum
 from uuid import UUID
 
 from companion.core.life_threads import recent_texts_to_search
 from companion.core.models import (
+    ChosenClaim,
     Feature,
     KnowledgeEntry,
     KnowledgeLookup,
@@ -168,18 +170,35 @@ def format_knowledge_entry(entry: KnowledgeEntry, tier: Tier, step_reads: Tier) 
     return format_knowledge_fields(entry, tier, fields_through(step_reads))
 
 
+def knowledge_header(entry: KnowledgeEntry) -> str:
+    """Write a knowledge entry's first line: its name, type and version.
+
+    It names the knowledge version, so the Model Call Log shows which one a
+    prompt used.
+
+    Args:
+        entry: The published knowledge version.
+
+    Returns:
+        E.g. "Perfectionism (construct, knowledge version ..., v1, CBT)".
+    """
+    framework = f", {entry.framework}" if entry.framework else ""
+    return (
+        f"{entry.name} ({entry.type.value}, knowledge version {entry.version_id}, "
+        f"v{entry.version}{framework})"
+    )
+
+
 def format_knowledge_fields(
     entry: KnowledgeEntry, tier: Tier, fields: frozenset[KnowledgeField]
 ) -> str:
     """Write one knowledge entry for a prompt, with only the fields allowed.
 
-    This is the only place knowledge fields are gated by Tier: a field
-    reaches the prompt only when the step reads it and the User's Tier
+    Fields are gated by Tier through `allowed_fields`, the one Tier gate: a
+    field reaches the prompt only when the step reads it and the User's Tier
     includes its stage (Reflect for `origins`, `reflection_questions`,
     `misreadings`; Act for `steps`, `dose`, `signs_its_working`,
-    `obstacles`). `not_when` is always added: safety is never held back. It
-    names the knowledge version, so the Model Call Log shows which one a
-    prompt used.
+    `obstacles`). `not_when` is always added: safety is never held back.
 
     Args:
         entry: The published knowledge version.
@@ -191,11 +210,7 @@ def format_knowledge_fields(
         one per line or list.
     """
     allowed = allowed_fields(tier, fields)
-    framework = f", {entry.framework}" if entry.framework else ""
-    lines = [
-        f"{entry.name} ({entry.type.value}, knowledge version {entry.version_id}, "
-        f"v{entry.version}{framework})"
-    ]
+    lines = [knowledge_header(entry)]
     if KnowledgeField.DEFINITION in allowed:
         lines.append(f"What it is: {entry.definition}")
     if KnowledgeField.EXPLANATION in allowed:
@@ -210,7 +225,7 @@ def format_knowledge_fields(
         lines.append("Claims:")
         lines.extend(
             f"- {claim.statement} ({claim.type}, "
-            f"{claim.epistemic_status.replace('_', ' ')})"
+            f"{readable_status(claim.epistemic_status)})"
             for claim in entry.claims
         )
     if KnowledgeField.SOURCES in allowed and entry.sources:
@@ -291,6 +306,190 @@ def describe_act_fields(
             for obstacle in entry.obstacles
         )
     return lines
+
+
+REPLY_KNOWLEDGE_LINE = (
+    "What you know that bears on this, as you planned it. Voice it in your "
+    "own words without changing what it says, and never say anything the "
+    '"Never say" lines rule out:'
+)
+NEVER_SAY_HEADING = "Never say:"
+WHERE_IT_COMES_FROM_HEADING = (
+    "Where it comes from, since they asked. Say how sure each one is:"
+)
+
+
+def readable_status(epistemic_status: str) -> str:
+    """Write how well a claim is backed in plain words.
+
+    Args:
+        epistemic_status: E.g. "well_established".
+
+    Returns:
+        E.g. "well established".
+    """
+    return epistemic_status.replace("_", " ")
+
+
+def format_knowledge_for_planner(number: int, entry: KnowledgeEntry, tier: Tier) -> str:
+    """Write one knowledge entry in full, as a Planner thinks with it.
+
+    The Planner sees what it needs to judge fit and use it as a lens: the
+    definition, when it fits, how it works, when it doesn't fit and each
+    claim, numbered so it can name the ones to state. The Reflect and Act
+    fields the User's Tier includes are shown, gated by `allowed_fields`;
+    `not_when` is always shown. The version is named so the Model Call Log
+    shows which one it saw. Sources are left out: code adds them to the
+    claims it names.
+
+    Args:
+        number: The number the Planner chooses it by.
+        entry: The published knowledge version.
+        tier: The User's Tier.
+
+    Returns:
+        E.g. "[1] Should statements (mechanism, knowledge version ..., v1,
+        REBT)" then a line per filled field, with claims as "[1.2] ...".
+    """
+    allowed = allowed_fields(tier, stage_fields(Tier.ACT))
+    lines = [f"[{number}] {knowledge_header(entry)}", f"What it is: {entry.definition}"]
+    if entry.applicability:
+        lines.append(f"When it fits: {' '.join(entry.applicability)}")
+    if entry.mechanism:
+        lines.append(f"How it works: {entry.mechanism}")
+    if entry.limitations:
+        lines.append(f"When it doesn't fit: {' '.join(entry.limitations)}")
+    if entry.claims:
+        lines.append("Claims:")
+        lines.extend(
+            f"[{number}.{claim_number}] {claim.statement} ({claim.type}, "
+            f"{readable_status(claim.epistemic_status)})"
+            for claim_number, claim in enumerate(entry.claims, start=1)
+        )
+    lines.extend(describe_reflect_fields(entry, allowed))
+    lines.extend(describe_act_fields(entry, allowed))
+    if entry.not_when:
+        lines.append("Not right when:")
+        lines.extend(f"- {note.situation}: {note.why}" for note in entry.not_when)
+    return "\n".join(lines)
+
+
+def plain_words(text: str) -> str:
+    """Write text as lower-case words only, for matching a name in it.
+
+    Args:
+        text: E.g. '"Should" statements'.
+
+    Returns:
+        E.g. " should statements ", with a space at each end.
+    """
+    return f" {' '.join(re.findall(r'[a-z0-9]+', text.lower()))} "
+
+
+def point_names_an_idea(lookup: KnowledgeLookup) -> bool:
+    """Say whether a Planner's knowledge point names an idea.
+
+    It does when the Planner said so, or when the point uses a chosen
+    entry's name, whatever its case or punctuation.
+
+    Args:
+        lookup: What the Planner chose.
+
+    Returns:
+        True if the point names an idea.
+    """
+    point = plain_words(lookup.point)
+    return lookup.names_idea or any(
+        plain_words(chosen.name) in point for chosen in lookup.entries
+    )
+
+
+def never_say_lines(entries: Sequence[KnowledgeEntry]) -> list[str]:
+    """List the lines a reply must never break: limitations and `not_when`.
+
+    Args:
+        entries: The chosen, still published entries.
+
+    Returns:
+        One line per limitation and per `not_when` note, each once.
+    """
+    lines: list[str] = []
+    for entry in entries:
+        lines.extend(f"- {limitation}" for limitation in entry.limitations)
+        lines.extend(
+            f"- Not right when {note.situation}: {note.why}" for note in entry.not_when
+        )
+    return list(dict.fromkeys(lines))
+
+
+def chosen_claim_lines(
+    claims: Sequence[ChosenClaim], entries: Sequence[KnowledgeEntry]
+) -> list[str]:
+    """Write the claims a Planner chose, each with its sources and how sure.
+
+    A claim whose entry is no longer published, or whose number isn't one
+    of its claims, is left out.
+
+    Args:
+        claims: The claims chosen.
+        entries: The chosen, still published entries.
+
+    Returns:
+        E.g. "- Demands are linked to low mood (how sure: mixed evidence).
+        Sources: ...", each once.
+    """
+    by_version = {entry.version_id: entry for entry in entries}
+    lines: list[str] = []
+    for chosen in claims:
+        entry = by_version.get(chosen.version_id)
+        if entry is None or not 1 <= chosen.number <= len(entry.claims):
+            continue
+        claim = entry.claims[chosen.number - 1]
+        sources = f" Sources: {'; '.join(entry.sources)}" if entry.sources else ""
+        lines.append(
+            f"- {claim.statement} (how sure: "
+            f"{readable_status(claim.epistemic_status)}).{sources}"
+        )
+    return list(dict.fromkeys(lines))
+
+
+def format_knowledge_for_reply(
+    lookup: KnowledgeLookup, entries: Sequence[KnowledgeEntry], struggling: bool
+) -> str:
+    """Write the Knowledge the Reply Brief carries: the Planner's point.
+
+    The reply never gets a raw entry. It gets the Planner's point, the
+    "never say" lines of the entries behind it and, when the User asked
+    where an idea comes from, the claims chosen with their sources and how
+    sure each is. While the User is struggling a point that names an idea
+    is dropped; a point that only shapes a question stays, and claims they
+    asked about still go.
+
+    Args:
+        lookup: What the Planner chose.
+        entries: The chosen entries still published.
+        struggling: Whether the Understanding found the User struggling.
+
+    Returns:
+        The Knowledge for the reply's guidance; "" when there is no point
+        or claim to give, no entry is still published, or the point was
+        dropped.
+    """
+    if not entries:
+        return ""
+    point = "" if struggling and point_names_an_idea(lookup) else lookup.point
+    claim_lines = chosen_claim_lines(lookup.claims, entries)
+    if not point and not claim_lines:
+        return ""
+    parts = [REPLY_KNOWLEDGE_LINE]
+    if point:
+        parts.append(point)
+    never_say = never_say_lines(entries)
+    if never_say:
+        parts.append("\n".join([NEVER_SAY_HEADING, *never_say]))
+    if claim_lines:
+        parts.append("\n".join([WHERE_IT_COMES_FROM_HEADING, *claim_lines]))
+    return "\n".join(parts)
 
 
 def format_knowledge(entries: Sequence[KnowledgeEntry], intro: str, tier: Tier) -> str:
@@ -386,13 +585,15 @@ class KnowledgeRetrieval:
         return fuse_rankings([by_meaning, by_words], limit)
 
     def recall(self, snapshot: UserSnapshot, lookup: KnowledgeLookup | None) -> str:
-        """Write the knowledge entries the Casual Planner chose, in full.
+        """Write the knowledge entries a Stage Planner chose, in full.
 
-        An entry no longer published since it was chosen is left out.
+        Only the Stage Planners still give the reply raw entries, until they
+        write a knowledge point (knowledge-steering issues 04 to 06). An
+        entry no longer published since it was chosen is left out.
 
         Args:
             snapshot: The User being replied to.
-            lookup: The entries the Casual Planner chose; None for none.
+            lookup: The entries the Stage Planner chose; None for none.
 
         Returns:
             The Knowledge section for the reply instructions; "" if none.
@@ -405,3 +606,28 @@ class KnowledgeRetrieval:
         return format_knowledge(
             entries, snapshot.settings.get(REPLY_KNOWLEDGE_INTRO), snapshot.tier
         )
+
+    def recall_point(
+        self, snapshot: UserSnapshot, lookup: KnowledgeLookup | None, struggling: bool
+    ) -> str:
+        """Write the Knowledge a Planner chose as the Reply Brief carries it.
+
+        The reply gets the Planner's point, the "never say" lines and any
+        claims asked about, never a raw entry (see
+        `format_knowledge_for_reply`). An entry no longer published since
+        it was chosen is left out.
+
+        Args:
+            snapshot: The User being replied to.
+            lookup: What the Planner chose; None for none.
+            struggling: Whether the Understanding found the User struggling.
+
+        Returns:
+            The knowledge point for the reply's guidance; "" if none.
+        """
+        if lookup is None or not snapshot.works(Feature.KNOWLEDGE):
+            return ""
+        entries = self._repositories.knowledge_base.published(
+            [chosen.version_id for chosen in lookup.entries]
+        )
+        return format_knowledge_for_reply(lookup, entries, struggling)
