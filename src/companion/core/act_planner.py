@@ -700,14 +700,10 @@ class ActStagePlanner:
                 self._repositories, understanding, recent, journey, name, now, terms
             )
         moves = act_moves(snapshot, self._repositories.moves.list_all())
-        knowledge_entries = dict(
-            enumerate(
-                self._step_reader.practices_for(
-                    snapshot, journey, step.step, formulations
-                ),
-                start=1,
-            )
+        practices = self._step_reader.practices_for(
+            snapshot, journey, step.step, formulations
         )
+        knowledge_entries = dict(enumerate(practices, start=1))
         earlier = self._repositories.stage_plans.list_for_journey(
             journey.id, EARLIER_PLANS_SHOWN
         )
@@ -720,7 +716,9 @@ class ActStagePlanner:
             name,
             describe_step_notes(journey, terms, snapshot),
             formulation,
-            self._step_reader.describe(snapshot, journey, step.step, formulations),
+            self._step_reader.describe(
+                snapshot, journey, step.step, formulations, practices
+            ),
             describe_journey_gap_notes(self._repositories, user_id, journey),
             describe_practices(knowledge_entries, moves, snapshot.tier),
             earlier,

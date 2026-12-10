@@ -432,21 +432,17 @@ class StepCheck:
             step=step,
             formulation=formulation,
             change_plan=change_plan,
-            practices=(
-                tuple(
-                    self._act_steps.practices_to_offer(
-                        snapshot, journey, formulation, change_plan
-                    )
-                )
-                if step.step == JourneyStepName.PICK_A_PRACTICE
-                else ()
+            practices=self._act_steps.practices_shown_at(
+                snapshot, journey, step.step, formulation, change_plan
             ),
         )
         messages = self._repositories.conversations.list_messages(conversation_id)
+        step_reads = self._act_steps.describe(
+            snapshot, journey, step.step, formulations, item.practices
+        )
         act_section = (
             f"Time where they are: {format_local_time(snapshot.local_now)}\n"
-            f"What the step reads:\n"
-            f"{self._act_steps.describe(snapshot, journey, step.step, formulations)}"
+            f"What the step reads:\n{step_reads}"
             f"\nHow to answer for this step:{describe_act_extras(item)}"
         )
         verdict = self._ask(

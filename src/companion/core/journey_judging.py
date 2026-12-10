@@ -949,14 +949,8 @@ class JourneyJudge:
         if item.journey.stage != JourneyStage.ACT or item.is_invitation:
             return item
         change_plan = self._repositories.change_plans.get_for_journey(item.journey.id)
-        practices = (
-            tuple(
-                self._act_steps.practices_to_offer(
-                    snapshot, item.journey, item.formulation, change_plan
-                )
-            )
-            if item.step.step == JourneyStepName.PICK_A_PRACTICE
-            else ()
+        practices = self._act_steps.practices_shown_at(
+            snapshot, item.journey, item.step.step, item.formulation, change_plan
         )
         return replace(item, change_plan=change_plan, practices=practices)
 

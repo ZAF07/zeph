@@ -321,6 +321,7 @@ class ActStepReader:
         journey: Journey,
         step: JourneyStepName,
         formulations: Mapping[UUID, Formulation],
+        offered: Sequence[KnowledgeEntry],
     ) -> str:
         """Write what one Act step reads.
 
@@ -329,6 +330,9 @@ class ActStepReader:
             journey: The Act Journey.
             step: Its next step.
             formulations: The User's Formulations, by ID.
+            offered: The practices Pick a practice may offer
+                (`practices_to_offer`), found once by the caller; read only
+                at that step.
 
         Returns:
             The step's input below its line.
@@ -339,11 +343,7 @@ class ActStepReader:
         return describe_act_step_input(
             step,
             change_plan,
-            (
-                self.practices_to_offer(snapshot, journey, formulation, change_plan)
-                if picking
-                else ()
-            ),
+            offered if picking else (),
             self._chosen(change_plan),
             self._findings(snapshot.user.id, formulation)
             if picking
@@ -380,8 +380,37 @@ class ActStepReader:
                 snapshot, journey, formulation_of(journey, formulations), change_plan
             )
         chosen = self._chosen(change_plan)
-        own = [chosen] if chosen is not None and step in CHOSEN_FIELDS else []
-        return self._with_matches(snapshot, journey, own, change_plan)
+        step_practices = (
+            [chosen] if chosen is not None and step in CHOSEN_FIELDS else []
+        )
+        return self._with_matches(snapshot, journey, step_practices, change_plan)
+
+    def practices_shown_at(
+        self,
+        snapshot: UserSnapshot,
+        journey: Journey,
+        step: JourneyStepName,
+        formulation: Formulation | None,
+        change_plan: ChangePlan | None,
+    ) -> tuple[KnowledgeEntry, ...]:
+        """List the practices a judged Act step was offered.
+
+        Args:
+            snapshot: The User whose step it is.
+            journey: The Act Journey.
+            step: The step judged.
+            formulation: Its Formulation; None for none.
+            change_plan: Its Change Plan; None for none.
+
+        Returns:
+            At Pick a practice the practices it may offer
+            (`practices_to_offer`); none at any other step.
+        """
+        if step != JourneyStepName.PICK_A_PRACTICE:
+            return ()
+        return tuple(
+            self.practices_to_offer(snapshot, journey, formulation, change_plan)
+        )
 
     def practices_to_offer(
         self,
@@ -416,7 +445,7 @@ class ActStepReader:
         self,
         snapshot: UserSnapshot,
         journey: Journey,
-        own: Sequence[KnowledgeEntry],
+        step_practices: Sequence[KnowledgeEntry],
         change_plan: ChangePlan | None,
     ) -> list[KnowledgeEntry]:
         """Add the practices matched to the Journey's quotes and goal.
@@ -427,7 +456,7 @@ class ActStepReader:
         Args:
             snapshot: The User being answered.
             journey: The Act Journey.
-            own: The step's own practices, always kept.
+            step_practices: The step's own practices, always kept.
             change_plan: Its Change Plan, for the goal; None for none.
 
         Returns:
@@ -438,14 +467,14 @@ class ActStepReader:
             journey_quotes(
                 journey, self._repositories.journeys.list_for_user(snapshot.user.id)
             ),
-            (),
-            change_plan.goal if change_plan is not None else "",
+            latest_message=(),
+            change_goal=change_plan.goal if change_plan is not None else "",
         )
-        found = self._knowledge_search.candidates(
-            snapshot, own, search_text, PRACTICE_TYPES
-        ) or list(own)
+        with_matches = self._knowledge_search.candidates(
+            snapshot, step_practices, search_text, PRACTICE_TYPES
+        ) or list(step_practices)
         tried = not_working_practice(change_plan)
-        return [entry for entry in found if entry.version_id != tried]
+        return [entry for entry in with_matches if entry.version_id != tried]
 
     def candidates(
         self,
