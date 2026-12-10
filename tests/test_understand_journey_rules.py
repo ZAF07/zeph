@@ -107,11 +107,11 @@ def test_only_formulations_with_no_understand_journey_get_one() -> None:
     assert [journey.formulation_id for journey in made] == [has_none.id]
 
 
-def test_an_understand_journey_of_a_formulation_leaves_room_for_others() -> None:
+def test_a_started_understand_journey_of_a_formulation_takes_up_room() -> None:
     journey = understand_journey_for(a_formulation(FormulationStatus.EXPLORING), NOW)
     assert journey is not None
 
-    assert may_start_another([journey], active_at_once=1)
+    assert not may_start_another([journey], active_at_once=1)
 
 
 def test_every_step_of_every_stage_has_exit_criteria() -> None:

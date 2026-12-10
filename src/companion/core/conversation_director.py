@@ -11,7 +11,10 @@ the Journey, so its Stage Planner pulls the User back up to the Admin-set
 limit, and on the next Drift the reply asks whether they want to go on now
 or come back another time.
 A Journey nudge the last Casual reply made is shown too, and the Journey the
-User picks from it is carried on (`journey_nudges`).
+User picks from it is carried on (`journey_nudges`). Code marks at most one
+listed Journey as the Due Journey, which Zeph should start or carry on at the
+next Opening; once a Journey reaches a natural stop in the Conversation, none
+is due for the rest of it.
 Every reply gets a Direction record. The rules are in `direction_rules`.
 """
 
@@ -21,23 +24,29 @@ from datetime import datetime
 from uuid import UUID, uuid4
 
 from companion.core.direction_rules import (
+    NATURAL_STOP_NOTE,
     SUMMARY_REASON,
     DirectionChoice,
+    DueFacts,
     ListedJourney,
     ListingFacts,
     count_turns,
     decide_drift,
     describe_direction_record,
     describe_listed_journey,
+    due_journey,
     fallback_choice,
     handoff_choice,
     journeys_to_list,
+    mark_due,
     name_direction,
+    reached_natural_stop,
     read_director_choice,
     skip_reason,
     turns_held,
 )
 from companion.core.formulation_rules import (
+    EvidenceCounts,
     count_evidence_by_formulation,
     counts_for,
     ready_to_share,
@@ -46,6 +55,7 @@ from companion.core.formulation_rules import (
     limits_from as formulation_limits_from,
 )
 from companion.core.journey_nudges import JourneyNudger, describe_nudge_for_director
+from companion.core.journey_rules import limits_from as journey_limits_from
 from companion.core.journeys import (
     formulations_by_id,
     invited_journey_ids,
@@ -131,6 +141,7 @@ def describe_for_director(
     gaps_filled: str = "",
     may_direct_ask: bool = False,
     nudge_section: str = "",
+    natural_stop: bool = False,
 ) -> str:
     """Write what the Director is given.
 
@@ -151,12 +162,15 @@ def describe_for_director(
             User's).
         nudge_section: The Journey nudge the last reply made, written out;
             "" for none.
+        natural_stop: Whether a Journey reached a natural stop in this
+            Conversation, so none is due for the rest of it.
 
     Returns:
         The time, the Understanding, any Journey gaps filled since their
         last message, the current Direction, the earlier Directions, the
-        Journeys it may pick, a Journey nudge the last reply made, the
-        Direct ask when it may pick one and the recent messages.
+        Journeys it may pick (the Due Journey marked), a natural stop, a
+        Journey nudge the last reply made, the Direct ask when it may pick
+        one and the recent messages.
     """
     earlier_lines = "\n".join(
         describe_direction_record(record, names) for record in earlier
@@ -164,6 +178,7 @@ def describe_for_director(
     journey_lines = "\n".join(describe_listed_journey(item) for item in listed)
     gaps_section = f"{gaps_filled}\n\n" if gaps_filled else ""
     direct_ask_section = f"{DIRECT_ASK_OPTION}\n\n" if may_direct_ask else ""
+    stop_section = f"{NATURAL_STOP_NOTE}\n\n" if natural_stop else ""
     return (
         f"Time where they are: {format_local_time(snapshot.local_now)}\n\n"
         f"The Understanding of their latest message:\n"
@@ -173,6 +188,7 @@ def describe_for_director(
         f"Earlier Directions in this Conversation, oldest first:\n"
         f"{earlier_lines or 'None yet.'}\n\n"
         f"Journeys you may pick:\n{journey_lines or 'None.'}\n\n"
+        f"{stop_section}"
         f"{nudge_section}"
         f"{direct_ask_section}"
         f"{describe_recent_messages(recent, snapshot.user.time_zone)}"
@@ -252,6 +268,8 @@ class ConversationDirector:
         counted by `decide_drift`. A Journey nudge the last Casual reply
         made is shown to the Director, its Journeys may be picked past the
         weekly cap, and a pick of one accepts the nudge and un-pauses it.
+        The Due Journey is marked in the list, so the Director starts or
+        carries it on at an Opening; none after a natural stop.
 
         Args:
             snapshot: The User being answered.
@@ -290,6 +308,8 @@ class ConversationDirector:
             if struggling or safeguard_set_off
             else self._nudger.pending_for_director(conversation_id, current)
         )
+        drift_limit = snapshot.settings.get(JOURNEY_DRIFT_LIMIT)
+        natural_stop = reached_natural_stop(journeys, earlier, drift_limit)
         listed = (
             []
             if struggling
@@ -298,7 +318,14 @@ class ConversationDirector:
             or owed_summary
             or handoff
             else self._list(
-                snapshot, journeys, formulations, names, current, now, nudge
+                snapshot,
+                journeys,
+                formulations,
+                names,
+                current,
+                now,
+                nudge,
+                natural_stop,
             )
         )
         reason = skip_reason(struggling, safeguard_set_off, listed, may_direct_ask)
@@ -321,6 +348,7 @@ class ConversationDirector:
                 gaps_filled,
                 may_direct_ask,
                 describe_nudge_for_director(nudge, listed),
+                natural_stop,
             )
             asked = self._ask(snapshot, description, listed, may_direct_ask)
             choice = (
@@ -328,13 +356,7 @@ class ConversationDirector:
                 if asked is not None
                 else fallback_choice(current, listed, may_direct_ask)
             )
-        drift = decide_drift(
-            choice,
-            current,
-            earlier,
-            listed,
-            snapshot.settings.get(JOURNEY_DRIFT_LIMIT),
-        )
+        drift = decide_drift(choice, current, earlier, listed, drift_limit)
         choice = drift.choice
         if nudge is not None:
             self._nudger.accept_if_picked(nudge, choice.journey_id)
@@ -409,8 +431,9 @@ class ConversationDirector:
         current: DirectionRecord | None,
         now: datetime,
         nudge: JourneyNudge | None,
+        natural_stop: bool,
     ) -> list[ListedJourney]:
-        """List the Journeys the Director may pick now.
+        """List the Journeys the Director may pick now, the Due Journey marked.
 
         Args:
             snapshot: The User being answered.
@@ -421,15 +444,23 @@ class ConversationDirector:
             now: The current time.
             nudge: The Journey nudge the last reply made; None for none.
                 Its Journeys may be picked past the weekly cap.
+            natural_stop: Whether a Journey reached a natural stop in this
+                Conversation, so none is due.
 
         Returns:
-            The Journeys code allows, numbered from 1.
+            The Journeys code allows, numbered from 1, with the Due Journey
+            marked.
         """
-        return journeys_to_list(
+        counts_by_id = count_evidence_by_formulation(
+            self._repositories.formulations.list_assessed(snapshot.user.id)
+        )
+        listed = journeys_to_list(
             journeys,
             ListingFacts(
                 names=names,
-                ready_ids=self._ready_ids(snapshot, journeys, formulations, now),
+                ready_ids=self._ready_ids(
+                    snapshot, journeys, formulations, counts_by_id, now
+                ),
                 invited_ids=invited_journey_ids(
                     self._repositories, snapshot.user.id, journeys
                 ),
@@ -440,12 +471,32 @@ class ConversationDirector:
             journey_cap_reached(self._repositories, snapshot, now),
             current.journey_id if current is not None else None,
         )
+        supporting = {
+            journey.id: counts_for(
+                formulations[journey.formulation_id], counts_by_id
+            ).supporting
+            for journey in journeys
+            if journey.formulation_id is not None
+            and journey.formulation_id in formulations
+        }
+        due_id = due_journey(
+            journeys,
+            listed,
+            DueFacts(
+                supporting,
+                journey_limits_from(snapshot.settings).active_at_once,
+                natural_stop,
+            ),
+            now,
+        )
+        return mark_due(listed, due_id)
 
     def _ready_ids(
         self,
         snapshot: UserSnapshot,
         journeys: Sequence[Journey],
         formulations: Mapping[UUID, Formulation],
+        counts_by_id: Mapping[UUID, EvidenceCounts],
         now: datetime,
     ) -> set[UUID]:
         """Find the Understand Journeys whose Formulation is ready to share.
@@ -454,6 +505,7 @@ class ConversationDirector:
             snapshot: The User being answered.
             journeys: Their Journeys.
             formulations: Their Formulations, by ID.
+            counts_by_id: Each Formulation's evidence counts, by its ID.
             now: The current time.
 
         Returns:
@@ -469,9 +521,6 @@ class ConversationDirector:
         if not understand:
             return set()
         users_formulations = list(formulations.values())
-        counts_by_id = count_evidence_by_formulation(
-            self._repositories.formulations.list_assessed(snapshot.user.id)
-        )
         published = {
             entry.version_id
             for entry in self._repositories.knowledge_base.published(

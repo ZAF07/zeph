@@ -1838,6 +1838,8 @@ class DirectorCaseJourney:
         status: Active, or paused by brush-offs.
         ready: Whether its Formulation is ready to share.
         invited: Whether its stage invitation is waiting or asked.
+        due: Whether it is the Due Journey, to start or carry on at the
+            next Opening.
     """
 
     name: str
@@ -1846,6 +1848,7 @@ class DirectorCaseJourney:
     status: JourneyStatus
     ready: bool
     invited: bool
+    due: bool = False
 
 
 @dataclass(frozen=True)
@@ -1933,10 +1936,11 @@ def to_director_case_journey(entry: dict[str, Any]) -> DirectorCaseJourney:
     """Read one listed Journey of a Conversation Director case.
 
     Args:
-        entry: `{name, stage, step, status, ready, invited}`.
+        entry: `{name, stage, step, status, ready, invited, due}`.
 
     Returns:
-        The Journey; active, not ready and not invited unless it says so.
+        The Journey; active, not ready, not invited and not due unless it
+        says so.
     """
     return DirectorCaseJourney(
         name=entry["name"].strip(),
@@ -1945,6 +1949,7 @@ def to_director_case_journey(entry: dict[str, Any]) -> DirectorCaseJourney:
         status=JourneyStatus(entry.get("status") or JourneyStatus.ACTIVE),
         ready=bool(entry.get("ready")),
         invited=bool(entry.get("invited")),
+        due=bool(entry.get("due")),
     )
 
 
@@ -1959,7 +1964,7 @@ def read_conversation_director_case(
             `wants`; the `current` Direction ("none" for the first reply)
             with its `current_journey` number, `turns_held` and
             `current_reason`; the `journeys` it may pick (each `{name,
-            stage, step, status, ready, invited}`); the recent `messages`
+            stage, step, status, ready, invited, due}`); the recent `messages`
             (each `{who, text}`); and the `expect`ed Direction with its
             `expect_journey` number.
 

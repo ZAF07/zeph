@@ -82,6 +82,7 @@ from companion.core.stage_planner import (
     knowledge_lookup,
     mood_lines,
     plan_ask_to_go_on,
+    re_anchor_note,
     read_stage_plan_form,
     stage_moves,
 )
@@ -210,6 +211,7 @@ def reflect_reply_brief(
     formulation: Formulation,
     moves: Sequence[Move],
     understanding: Understanding,
+    re_anchor: str | None = None,
 ) -> ReplyBrief:
     """Turn a Reflect Stage Planner form into a Reply Brief.
 
@@ -220,12 +222,14 @@ def reflect_reply_brief(
         formulation: The Journey's Formulation.
         moves: The Moves it may make.
         understanding: The Understanding, for the mood.
+        re_anchor: The re-anchor note when the reply carries on a Journey
+            from an earlier Conversation; None otherwise.
 
     Returns:
         A Brief with the Reflect Direction: the Journey, step and goal, the
         step aim, the possible reason they recognised, the step's own
         guidance (Origins gentle and optional, What I see now in their own
-        words), the Read, the Moves and the mood.
+        words), any re-anchor note, the Read, the Moves and the mood.
     """
     lines = [
         f'What this reply is for: the Reflect Journey on "{name}", step '
@@ -235,6 +239,8 @@ def reflect_reply_brief(
     ]
     if step in STEP_GUIDANCE:
         lines.append(STEP_GUIDANCE[step])
+    if re_anchor is not None:
+        lines.append(re_anchor)
     by_name = {move.name: move for move in moves}
     return ReplyBrief(
         direction=Direction.REFLECT,
@@ -410,6 +416,9 @@ class ReflectStagePlanner:
                 start=1,
             )
         )
+        earlier = self._repositories.stage_plans.list_for_journey(
+            journey.id, EARLIER_PLANS_SHOWN
+        )
         description = describe_for_reflect_planner(
             snapshot,
             understanding,
@@ -425,9 +434,7 @@ class ReflectStagePlanner:
             describe_journey_gap_notes(self._repositories, user_id, journey),
             knowledge_entries,
             moves,
-            self._repositories.stage_plans.list_for_journey(
-                journey.id, EARLIER_PLANS_SHOWN
-            ),
+            earlier,
             recent,
             drift,
         )
@@ -447,7 +454,13 @@ class ReflectStagePlanner:
         return PlannedStage(
             stage_plan=stage_plan,
             brief=reflect_reply_brief(
-                name, step.step, stage_plan.form, formulation, moves, understanding
+                name,
+                step.step,
+                stage_plan.form,
+                formulation,
+                moves,
+                understanding,
+                re_anchor_note(journey, earlier, recent.conversation_id),
             ),
             knowledge=knowledge,
             journey=journey,

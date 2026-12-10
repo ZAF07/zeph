@@ -2060,6 +2060,14 @@ CONVERSATION_DIRECTOR_SHAPE = FormShape(
                             FieldKind.ON_OFF,
                             default=False,
                         ),
+                        ShapeField(
+                            "due",
+                            "Due Journey",
+                            "Code marks it as the one Zeph should start or carry "
+                            "on at the next Opening.",
+                            FieldKind.ON_OFF,
+                            default=False,
+                        ),
                     ],
                     required=True,
                 ),

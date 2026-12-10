@@ -164,6 +164,14 @@ def test_the_conversation_director_cases_cover_each_listing_rule() -> None:
         ),
         "invited-journey-and-they-say-yes": (Direction.REFLECT, 1),
         "paused-journey-they-don-t-raise": (Direction.CASUAL, None),
+        "due-journey-opening-haha-yeah": (Direction.UNDERSTAND, 1),
+        "due-journey-opening-hello": (Direction.UNDERSTAND, 1),
+        "due-journey-opening-lull": (Direction.UNDERSTAND, 1),
+        "due-journey-opening-wrap-up": (Direction.UNDERSTAND, 1),
+        "due-journey-not-mid-story": (Direction.CASUAL, None),
+        "due-journey-not-upset": (Direction.CASUAL, None),
+        "due-journey-not-leaving": (Direction.CASUAL, None),
+        "due-journey-carry-on-before-start": (Direction.REFLECT, 1),
     }
     journeys = [journey for case in cases for journey in case.journeys]
     assert any(journey.ready for journey in journeys)

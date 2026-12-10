@@ -70,6 +70,12 @@ GAP_NOTES_HEADING = (
     "Gap notes: their words in casual chat that filled a gap in this Journey, "
     f"{WITH_CONTEXT}"
 )
+RE_ANCHOR_NOTE = (
+    "Carrying on: this Journey was last worked on in an earlier Conversation. "
+    'Open by re-anchoring in one short line, e.g. "last time we were looking '
+    'at ..., shall we carry on?", in their words where you can, then go on '
+    "with the step only once they are with you."
+)
 NOT_STARTED_NOTE = (
     "Not started yet: Zeph invited them to it. Unless their latest messages "
     "say yes to looking at it now, only ask whether they'd like to, now or "
@@ -122,6 +128,27 @@ class PlannedStage:
     invitation: Curiosity | None = None
     step_terms: OfferedStep | None = None
     asks_to_go_on: bool = False
+
+
+def re_anchor_note(
+    journey: Journey, earlier: Sequence[StagePlan], conversation_id: UUID
+) -> str | None:
+    """Say whether a reply carrying on a Journey re-anchors it first.
+
+    Args:
+        journey: The Journey the reply works on.
+        earlier: Its earlier Stage Planner forms, across Conversations.
+        conversation_id: The Conversation being replied in.
+
+    Returns:
+        The re-anchor note for a started Journey with no plan yet in this
+        Conversation; None otherwise.
+    """
+    if not is_started(journey) or any(
+        stage_plan.conversation_id == conversation_id for stage_plan in earlier
+    ):
+        return None
+    return RE_ANCHOR_NOTE
 
 
 def stage_moves(moves: Sequence[Move], allowed_names: Collection[str]) -> list[Move]:

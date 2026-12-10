@@ -107,6 +107,7 @@ from companion.core.stage_planner import (
     knowledge_lookup,
     mood_lines,
     plan_ask_to_go_on,
+    re_anchor_note,
     read_stage_plan_form,
     stage_moves,
 )
@@ -360,6 +361,7 @@ def act_reply_brief(
     formulation: Formulation | None,
     moves: Sequence[Move],
     understanding: Understanding,
+    re_anchor: str | None = None,
 ) -> ReplyBrief:
     """Turn an Act Stage Planner form on a Journey into a Reply Brief.
 
@@ -370,10 +372,13 @@ def act_reply_brief(
         formulation: The Journey's Formulation; None for none.
         moves: The Moves it may make.
         understanding: The Understanding, for the mood.
+        re_anchor: The re-anchor note when the reply carries on a Journey
+            from an earlier Conversation; None otherwise.
 
     Returns:
         A Brief with the Act Direction: the Journey, step and goal, the step
-        aim, the possible reason if any, the Read, the Moves and the mood.
+        aim, the possible reason if any, any re-anchor note, the Read, the
+        Moves and the mood.
     """
     lines = [
         f'What this reply is for: the Act Journey on "{name}", step '
@@ -382,6 +387,8 @@ def act_reply_brief(
     ]
     if formulation is not None:
         lines.append(f"The possible reason they recognised: {formulation.hypothesis}")
+    if re_anchor is not None:
+        lines.append(re_anchor)
     return brief_with_moves(lines, form, moves, understanding)
 
 
@@ -675,6 +682,9 @@ class ActStagePlanner:
             if step.step == JourneyStepName.PICK_A_PRACTICE
             else knowledge_candidates,
         )
+        earlier = self._repositories.stage_plans.list_for_journey(
+            journey.id, EARLIER_PLANS_SHOWN
+        )
         description = describe_for_act_planner(
             snapshot,
             self._shared_base(
@@ -687,9 +697,7 @@ class ActStagePlanner:
             self._step_reader.describe(snapshot, journey, step.step, formulations),
             describe_journey_gap_notes(self._repositories, user_id, journey),
             describe_practices(knowledge_entries, moves),
-            self._repositories.stage_plans.list_for_journey(
-                journey.id, EARLIER_PLANS_SHOWN
-            ),
+            earlier,
             recent,
         )
         form = self._ask(snapshot, description, knowledge_entries, moves)
@@ -707,7 +715,13 @@ class ActStagePlanner:
         return PlannedStage(
             stage_plan=stage_plan,
             brief=act_reply_brief(
-                name, step.step, stage_plan.form, formulation, moves, understanding
+                name,
+                step.step,
+                stage_plan.form,
+                formulation,
+                moves,
+                understanding,
+                re_anchor_note(journey, earlier, recent.conversation_id),
             ),
             knowledge=knowledge_lookup(stage_plan.form, knowledge_entries),
             journey=journey,
