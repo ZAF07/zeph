@@ -46,6 +46,7 @@ from companion.core.direction_rules import (
     turns_held,
 )
 from companion.core.formulation_rules import (
+    EvidenceCounts,
     count_evidence_by_formulation,
     counts_for,
     ready_to_share,
@@ -307,6 +308,8 @@ class ConversationDirector:
             if struggling or safeguard_set_off
             else self._nudger.pending_for_director(conversation_id, current)
         )
+        drift_limit = snapshot.settings.get(JOURNEY_DRIFT_LIMIT)
+        natural_stop = reached_natural_stop(journeys, earlier, drift_limit)
         listed = (
             []
             if struggling
@@ -315,15 +318,16 @@ class ConversationDirector:
             or owed_summary
             or handoff
             else self._list(
-                snapshot, journeys, formulations, names, current, now, nudge
+                snapshot,
+                journeys,
+                formulations,
+                names,
+                current,
+                now,
+                nudge,
+                natural_stop,
             )
         )
-        drift_limit = snapshot.settings.get(JOURNEY_DRIFT_LIMIT)
-        natural_stop = reached_natural_stop(journeys, earlier, drift_limit)
-        if listed:
-            listed = self._mark_due(
-                snapshot, journeys, formulations, listed, natural_stop, now
-            )
         reason = skip_reason(struggling, safeguard_set_off, listed, may_direct_ask)
         if owed_summary is not None:
             reason = SUMMARY_REASON
@@ -427,8 +431,9 @@ class ConversationDirector:
         current: DirectionRecord | None,
         now: datetime,
         nudge: JourneyNudge | None,
+        natural_stop: bool,
     ) -> list[ListedJourney]:
-        """List the Journeys the Director may pick now.
+        """List the Journeys the Director may pick now, the Due Journey marked.
 
         Args:
             snapshot: The User being answered.
@@ -439,15 +444,23 @@ class ConversationDirector:
             now: The current time.
             nudge: The Journey nudge the last reply made; None for none.
                 Its Journeys may be picked past the weekly cap.
+            natural_stop: Whether a Journey reached a natural stop in this
+                Conversation, so none is due.
 
         Returns:
-            The Journeys code allows, numbered from 1.
+            The Journeys code allows, numbered from 1, with the Due Journey
+            marked.
         """
-        return journeys_to_list(
+        counts_by_id = count_evidence_by_formulation(
+            self._repositories.formulations.list_assessed(snapshot.user.id)
+        )
+        listed = journeys_to_list(
             journeys,
             ListingFacts(
                 names=names,
-                ready_ids=self._ready_ids(snapshot, journeys, formulations, now),
+                ready_ids=self._ready_ids(
+                    snapshot, journeys, formulations, counts_by_id, now
+                ),
                 invited_ids=invited_journey_ids(
                     self._repositories, snapshot.user.id, journeys
                 ),
@@ -457,33 +470,6 @@ class ConversationDirector:
             now,
             journey_cap_reached(self._repositories, snapshot, now),
             current.journey_id if current is not None else None,
-        )
-
-    def _mark_due(
-        self,
-        snapshot: UserSnapshot,
-        journeys: Sequence[Journey],
-        formulations: Mapping[UUID, Formulation],
-        listed: Sequence[ListedJourney],
-        natural_stop: bool,
-        now: datetime,
-    ) -> list[ListedJourney]:
-        """Mark the Due Journey among the listed ones.
-
-        Args:
-            snapshot: The User being answered.
-            journeys: Their Journeys.
-            formulations: Their Formulations, by ID.
-            listed: The Journeys the Director may pick.
-            natural_stop: Whether a Journey reached a natural stop in this
-                Conversation.
-            now: The current time.
-
-        Returns:
-            The list with the Due Journey marked; unchanged when none is due.
-        """
-        counts_by_id = count_evidence_by_formulation(
-            self._repositories.formulations.list_assessed(snapshot.user.id)
         )
         supporting = {
             journey.id: counts_for(
@@ -510,6 +496,7 @@ class ConversationDirector:
         snapshot: UserSnapshot,
         journeys: Sequence[Journey],
         formulations: Mapping[UUID, Formulation],
+        counts_by_id: Mapping[UUID, EvidenceCounts],
         now: datetime,
     ) -> set[UUID]:
         """Find the Understand Journeys whose Formulation is ready to share.
@@ -518,6 +505,7 @@ class ConversationDirector:
             snapshot: The User being answered.
             journeys: Their Journeys.
             formulations: Their Formulations, by ID.
+            counts_by_id: Each Formulation's evidence counts, by its ID.
             now: The current time.
 
         Returns:
@@ -533,9 +521,6 @@ class ConversationDirector:
         if not understand:
             return set()
         users_formulations = list(formulations.values())
-        counts_by_id = count_evidence_by_formulation(
-            self._repositories.formulations.list_assessed(snapshot.user.id)
-        )
         published = {
             entry.version_id
             for entry in self._repositories.knowledge_base.published(

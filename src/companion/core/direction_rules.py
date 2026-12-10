@@ -140,13 +140,13 @@ class DueFacts:
         supporting: How many supporting Observations each Journey's
             Formulation has, by Journey ID; a Journey not in it has none.
         active_at_once: The Admin-set limit on started, active Journeys.
-        stopped: Whether a Journey worked on in this Conversation reached a
+        natural_stop: Whether a Journey worked on in this Conversation reached a
             natural stop, so no Journey is due for the rest of it.
     """
 
     supporting: Mapping[UUID, int]
     active_at_once: int
-    stopped: bool = False
+    natural_stop: bool = False
 
 
 @dataclass(frozen=True)
@@ -336,7 +336,7 @@ def due_journey(
         (resting) is never due, nor one whose step waits for an agreed time
         still to come, nor one not started while the active limit is full.
     """
-    if facts.stopped or any(item.follow_up_due for item in listed):
+    if facts.natural_stop or any(item.follow_up_due for item in listed):
         return None
     shown = {item.journey_id: item for item in listed}
     room = may_start_another(journeys, facts.active_at_once)
@@ -396,8 +396,8 @@ def mark_due(
     """Mark the Due Journey in the list the Director is shown.
 
     A Reflect or Act Journey whose invitation is waiting is not marked:
-    until the Director asks invitations (issue 03), the Casual reply asks
-    it, so the Director stays Casual for it.
+    the Casual reply asks its invitation, so the Director stays Casual for
+    it.
 
     Args:
         listed: The Journeys the Director may pick.
@@ -422,9 +422,11 @@ def reached_natural_stop(
     """Say whether a Journey worked on in this Conversation reached a stop.
 
     One Journey per Conversation: once a Journey the Conversation worked on
-    had a step reached since it was first picked in it, or the reply asked
-    whether to go on (Drift past the limit), no Journey is due for the
-    rest of it.
+    had a step reached in the User's words since it was first picked in it,
+    or they went Casual after the reply asked whether to go on (Drift past
+    the limit), no Journey is due for the rest of it. A step code reaches
+    with no words of theirs (Explore when the Formulation is ready to
+    share) is no stop.
 
     Args:
         journeys: The User's Journeys.
@@ -435,14 +437,19 @@ def reached_natural_stop(
         True when a natural stop was reached in this Conversation.
     """
     first_picked: dict[UUID, datetime] = {}
+    asked_to_go_on = False
     for record in earlier:
-        if record.journey_id is None or record.direction == Direction.CASUAL:
+        if record.direction == Direction.CASUAL:
+            if asked_to_go_on:
+                return True
             continue
-        if record.drifted and is_past_limit(record.drift_count, limit):
-            return True
-        first_picked.setdefault(record.journey_id, record.made_at)
+        asked_to_go_on = record.drifted and is_past_limit(record.drift_count, limit)
+        if record.journey_id is not None:
+            first_picked.setdefault(record.journey_id, record.made_at)
     return any(
-        step.reached_at is not None and step.reached_at >= first_picked[journey.id]
+        step.reached_at is not None
+        and step.outcome is not None
+        and step.reached_at >= first_picked[journey.id]
         for journey in journeys
         if journey.id in first_picked
         for step in journey.steps

@@ -1,6 +1,7 @@
 from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
+from companion.core.act_planner import act_reply_brief
 from companion.core.direction_rules import (
     DUE_NOTE,
     DueFacts,
@@ -27,8 +28,15 @@ from companion.core.models import (
     DirectionRecord,
     Journey,
     JourneyStage,
+    JourneyStepName,
+    MoodIntensity,
+    StagePlan,
+    StagePlanForm,
     Tier,
+    Understanding,
+    UnderstandingForm,
 )
+from companion.core.stage_planner import RE_ANCHOR_NOTE, re_anchor_note
 
 NOW = datetime(2026, 12, 10, 12, 0, tzinfo=UTC)
 USER_ID = uuid4()
@@ -50,7 +58,7 @@ def due(
     invited: frozenset[UUID] = frozenset(),
     tier: Tier = Tier.ACT,
     active_at_once: int = ROOMY,
-    stopped: bool = False,
+    natural_stop: bool = False,
 ) -> UUID | None:
     """The Due Journey, from the Journeys the Director may pick."""
     listed = journeys_to_list(
@@ -64,7 +72,7 @@ def due(
     return due_journey(
         journeys,
         listed,
-        DueFacts(supporting or {}, active_at_once, stopped),
+        DueFacts(supporting or {}, active_at_once, natural_stop),
         NOW,
     )
 
@@ -191,7 +199,7 @@ def test_resting_journeys_do_not_count_toward_the_active_limit() -> None:
 
 
 def test_no_journey_is_due_after_a_natural_stop_in_the_conversation() -> None:
-    assert due([journey(JourneyStage.UNDERSTAND)], stopped=True) is None
+    assert due([journey(JourneyStage.UNDERSTAND)], natural_stop=True) is None
 
 
 def test_a_waiting_invitation_is_due_but_not_marked_for_the_director() -> None:
@@ -273,16 +281,98 @@ def test_a_step_reached_before_the_conversation_is_no_natural_stop() -> None:
     )
 
 
-def test_asking_whether_to_go_on_is_a_natural_stop() -> None:
+def test_going_casual_after_the_ask_to_go_on_is_a_natural_stop() -> None:
     worked = journey(JourneyStage.REFLECT, started=True)
+    asked = direction_record(worked.id, NOW, drift_count=3, drifted=True)
+    later = NOW + timedelta(minutes=1)
 
     assert reached_natural_stop(
-        [worked],
-        [direction_record(worked.id, NOW, drift_count=3, drifted=True)],
-        limit=2,
+        [worked], [asked, direction_record(None, later)], limit=2
+    )
+    assert not reached_natural_stop([worked], [asked], limit=2)
+    assert not reached_natural_stop(
+        [worked], [asked, direction_record(worked.id, later)], limit=2
     )
     assert not reached_natural_stop(
         [worked],
-        [direction_record(worked.id, NOW, drift_count=1, drifted=True)],
+        [
+            direction_record(worked.id, NOW, drift_count=1, drifted=True),
+            direction_record(None, later),
+        ],
         limit=2,
     )
+
+
+def test_a_step_code_reached_with_no_words_of_theirs_is_no_natural_stop() -> None:
+    worked = journey(JourneyStage.UNDERSTAND)
+    reached = reach_step(worked, worked.steps[0].id, NOW, None)
+
+    assert not reached_natural_stop(
+        [reached], [direction_record(worked.id, NOW - timedelta(minutes=1))], limit=2
+    )
+
+
+def plan_in(conversation_id: UUID, journey_id: UUID) -> StagePlan:
+    """A Stage Planner form for a Journey, saved in a Conversation."""
+    return StagePlan(
+        id=uuid4(),
+        user_id=USER_ID,
+        journey_id=journey_id,
+        conversation_id=conversation_id,
+        message_id=uuid4(),
+        step=JourneyStepName.MEANING,
+        form=StagePlanForm(step_aim="Ask what it means to them."),
+        made_at=NOW,
+    )
+
+
+def test_a_started_journey_first_planned_in_this_conversation_re_anchors() -> None:
+    started = journey(JourneyStage.REFLECT, started=True)
+    this_conversation = uuid4()
+
+    assert (
+        re_anchor_note(started, [plan_in(uuid4(), started.id)], this_conversation)
+        == RE_ANCHOR_NOTE
+    )
+    assert (
+        re_anchor_note(
+            started, [plan_in(this_conversation, started.id)], this_conversation
+        )
+        is None
+    )
+    assert re_anchor_note(journey(JourneyStage.REFLECT), [], this_conversation) is None
+
+
+def test_the_act_brief_carries_the_re_anchor_note() -> None:
+    form = StagePlanForm(step_aim="Ask which change they want to try.")
+    understanding = Understanding(
+        id=uuid4(),
+        user_id=USER_ID,
+        conversation_id=uuid4(),
+        message_id=uuid4(),
+        form=UnderstandingForm(
+            mood="calm", intensity=MoodIntensity.LOW, cause_known=True, means="hi"
+        ),
+        made_at=NOW,
+    )
+
+    with_note = act_reply_brief(
+        "Saying yes first",
+        JourneyStepName.CHOOSE_A_CHANGE,
+        form,
+        None,
+        [],
+        understanding,
+        RE_ANCHOR_NOTE,
+    )
+    without = act_reply_brief(
+        "Saying yes first",
+        JourneyStepName.CHOOSE_A_CHANGE,
+        form,
+        None,
+        [],
+        understanding,
+    )
+
+    assert RE_ANCHOR_NOTE in with_note.aim
+    assert RE_ANCHOR_NOTE not in without.aim

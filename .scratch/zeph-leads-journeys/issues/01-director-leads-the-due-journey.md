@@ -82,3 +82,21 @@ None. Can start immediately.
 **Found, not caused by this issue:** with User 1 the reply twice ignored the Share planner's "ask whether they want to hear it", then "haha yeah" was read as a yes and the reason was shared and Share reached on "haha yeah". Filed as conversation-director issue 15. Zeph leading into Share makes it more likely; worth fixing before or with issue 03.
 
 **Note for the owner:** in prod the owner's "pull back" Formulation is ready to share, so the first Opening will go straight to asking whether they want to hear it, not to quiet Explore questions. Issue 02 removes the share limits, so after it all ready Formulations behave this way.
+
+### 10 Dec 2026: code review and fixes
+
+`/code-review` against main (Standards and Spec in parallel). Fixed:
+
+- Natural stop was too eager: a step code reaches with no words of the User (Explore on a ready Formulation) counted as a stop, so the Journey stopped being due after its first reply. Now only a step reached with an outcome counts.
+- "Another time" after Drift: the stop now needs a Casual record after the ask to go on, not the ask alone, so a User who says "go on" is not stopped.
+- Evidence counts are read once per Director turn (`_list` marks the Due Journey); one name, `natural_stop`, for the flag.
+- Tests added: `re_anchor_note` on its own and in the Act Brief; the two stop rules above.
+
+Kept as decided (not changed):
+
+- A Reflect or Act Journey with a waiting invitation takes the Due slot and is not marked, so while it waits no Understand Journey is due. The issue sets this order until issue 03, which moves invitations to the Director; issue 03 should check it.
+- With the weekly cap reached, started Journeys aren't listed, so none is carried on. Issue 02 changes the cap to count starts only, which fixes this.
+- The re-anchor note shows for any started Reflect or Act Journey with no plan yet in this Conversation (also after a Follow-up or when the User raises it). Harmless: it says only where they left off.
+- One Journey per Conversation is a note to the Director, not forced in code (see above).
+
+**Running app after the fixes** (backend rebuilt, User 3 like the owner but no Formulation ready to share: supporting 1, 0, 0, 0, 0). "hey, just finished work": "First reply of the Conversation is an Opening, and Journey 4 is Due; … Zeph can quietly start it." Then "yeah not bad, quiet day" and "haha yeah", both held on it ("their vague 'haha yeah' is an Opening …"). Explore is `in_progress`, Share pending; the three plans ask about what they do when someone close pulls back, and no reply says the possible reason.
