@@ -82,4 +82,4 @@ Issue 06 merged first with its own 0165 (Journey nudge retired), so this migrati
 ## Completion
 
 - Completed: 2026-12-10
-- Commit: <to be filled in after the merge>
+- Commit: d89a004e (merge into main; work in 1362102b, e5222d2a, fa75cffa, 2858a659, ef5bc001)
