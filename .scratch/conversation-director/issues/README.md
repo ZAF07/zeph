@@ -20,8 +20,16 @@ Two agents work in parallel, one per **Track**. Read this file, then your issue,
 | 12 | Cleanup and docs | A | 01–11 |
 | 13 | Direct ask: Eval cases and a reliability check | B | — |
 | 14 | Bug: the nudge's list reply invents Journeys when the User has only one | A | — |
+| 15 | Bug: Share says the possible reason without asking first | — | — |
+| 16 | Formulation plain name cut from the hypothesis opening | — | — |
+| 17 | Validate revises the possible reason when their words keep not fitting | A | — |
+| 18 | Understand Stage Planner answers first; planners read wrapped answers | A | 17 |
+| 19 | Being upset mid-Journey holds the Journey instead of dropping it | B | — |
+| 20 | Research: a possible reason built mostly on chats with Zeph got shared | B | — |
 
 Track A: 01 → 03 → 05 → 07 → 10 → 11 → 12. Track B: 02 → 04 → 06 → (wait for 05) → 08 → 09.
+
+Second round (owner's prod chat, 10 Dec 2026): Track A: 17 → 18. Track B: 19 → 20.
 An issue is unblocked only when every issue it lists is `Status: completed`. If yours is blocked, stop and say so.
 
 Merging to `main` is fine: prod deploys only when `main` is merged into `prod`, which the owner does once this whole release is done.
