@@ -1,0 +1,1204 @@
+{
+  "framework": {
+    "slug": "interpersonal-psychology",
+    "name": "Interpersonal and personality psychology",
+    "domain": "psychology",
+    "description": "Research on the stable ways people tend to think, feel and act across situations, and on how they relate to others: how they seek approval, handle conflict, give and take care, and protect their sense of worth in relationships.",
+    "purpose": "Identify recurring patterns in how a person relates to others and sees themselves, what each pattern protects or gains for them, and where it costs them, across work, friendships, family and partners.",
+    "limitations": "Traits describe tendencies, not fixed facts about a person, and behaviour depends heavily on the situation and culture. A pattern seen in one relationship may not hold in others. Zeph should not label a person's personality or assume why they relate as they do."
+  },
+  "item": {
+    "slug": "communal-and-exchange",
+    "name": "Two ways of giving: tracking it, or meeting needs",
+    "type": "concept"
+  },
+  "version": {
+    "definition": "Clark and Mills's idea that relationships can run on two different rules for giving. In a communal tie, people give when the other needs something, or just to please them, and no debt is created; in an exchange tie, people give to repay a past favour or expecting a similar one back. In their research, which rule a tie runs on is a different thing from how much two people like each other.",
+    "explanation": "From the inside, this often shows up as a hurt that is hard to explain: a friend who pays back every coffee at once, a partner who keeps a tally of chores, or a sibling who reminds them of everything they are owed. On Williamson and Clark's view, the hurt is hard to put into words because repaying looks fair; what stings is that it seems to say the other person wants a less close tie. Neither rule is wrong: exchange is fair and expected at work, with money and with new people, and trouble comes when two people use different rules for the same tie. Communal does not mean giving without limits either; Clark describes it as mutual, with each person also cared for. Zeph could explore what happens in this relationship when one of them needs something, what each of them thinks the relationship is, which rule the person wants for it, and where their own needs fit.",
+    "mechanism": "On Clark and colleagues' view, a communal rule gives a sense of security: knowing someone looks out for you makes it easier to say what you need, accept help and relax. On the same view, repaying, tallying or asking to be paid back in a close tie can make care look driven by repayment, so it can feel like a step back. In lab studies with strangers, being repaid lowered liking when a friendship was wanted, and in one marriage study, more use of an exchange rule was linked to lower satisfaction two years in. Communal rules can also go wrong, on Williamson and Clark's account: when one person treats past gifts as debts, plays down the other's needs, or gives to someone who never gives back.",
+    "components": [
+      {
+        "name": "The communal rule",
+        "description": "Giving because the other needs something, or just to please them, with no debt created. Help is not paid back favour for favour, though Clark sees both people as caring for each other."
+      },
+      {
+        "name": "The exchange rule",
+        "description": "Giving to repay a past favour or expecting a similar one back, and keeping track of who put in what. Fair and expected with strangers, at work and with money."
+      },
+      {
+        "name": "How strong the tie is",
+        "description": "On Clark's account, communal ties range from weak to strong and form a rough order, often a child or partner before friends, with people placing themselves near the top."
+      },
+      {
+        "name": "A mismatch between the two people",
+        "description": "One person treats the tie as communal and the other as exchange, or they rank whose needs come first differently. On Clark and colleagues' view, this is a common source of hurt."
+      }
+    ],
+    "indicators": [
+      "says \"after everything I've done for them\" or lists favours a friend, partner or sibling owes them",
+      "feels hurt or kept at arm's length when a friend or family member pays them back at once or splits a bill to the penny",
+      "says a partner or housemate keeps a running tally of chores or money, and it upsets them but they can't say why",
+      "rushes to return every favour and feels uneasy accepting help, even from close friends",
+      "asks whether a colleague, neighbour or new acquaintance is \"really a friend\", or what they owe them",
+      "says \"a good relationship should be 50/50\" while describing a strain with a partner or friend"
+    ],
+    "applicability": [
+      "When a person is hurt or puzzled by how giving works in a relationship: being paid back at once, a tally of chores or money, or being reminded of what they owe.",
+      "When they feel a friend, partner or family member sees the relationship differently from them, or they are unsure what kind of tie it is.",
+      "When they say a relationship should be kept even, or that they are owed after all they have done.",
+      "When they wonder which rule they want for a relationship, for example lending money to family or splitting costs with a new partner."
+    ],
+    "limitations": [
+      "Myth: \"a healthy relationship is 50/50, so keep it even\". In close ties, a need-based rule was rated ideal in one marriage study, and explicit balancing was linked to lower satisfaction. These are links, not causes, and Zeph should not tip into the opposite myth below.",
+      "Myth: \"being communal means giving whatever they need, with no limits\". Clark describes communal ties as mutual, with each person also cared for and keeping their own needs high. Self-neglecting care is not linked to better well-being. Zeph should never use this lens to encourage more giving.",
+      "Myth: \"transactional (exchange) relationships are cold or bad\". Exchange is fair and expected with strangers, business contacts and new acquaintances. Myth: \"taking turns with chores means keeping score\"; on Beck and Clark's view, taking turns fits a communal rule, and the exchange sign is treating help when someone was ill as a debt.",
+      "Often confused with a general belief that all relationships should run on give-and-take. That is a trait; this lens is about one tie, and the same person can be communal with one person and exchange with another. It is also confused with feeling you give more than you get (keeping score), which is about the balance itself, and with people-pleasing or self-neglecting care, which is giving while hiding your own needs and is not the caring Clark describes.",
+      "Contested: Batson argued that communal giving may still serve the giver, so the two rules may differ only in breadth and etiquette, not motive; Clark and Mills replied that this does not undo the distinction. Zeph should speak of the rules people follow and how they react, not of pure motives.",
+      "Much of the evidence is lab studies with US students and strangers, plus self-report surveys, mostly from North America and Europe. The security and hard-to-explain-hurt accounts are Clark and colleagues' views, not tested causes. Repaying a friend does not always hurt: in one small study, payment from a third source did not lower liking.",
+      "Zeph should not assume a person who repays quickly is cold, or that a tie with a tally is failing: they may follow a cultural or family norm, or simply be early in the relationship. A match is a possibility to explore, never a verdict on the person or the relationship.",
+      "The link to giving-to-avoid-conflict is by the fit of the idea alone: giving out of fear of a fight is neither communal care nor exchange. No study here tests the two together."
+    ],
+    "aliases": [
+      "communal and exchange relationships",
+      "communal vs exchange norms",
+      "communal relationships",
+      "exchange relationships",
+      "transactional relationships",
+      "tit-for-tat relationships",
+      "giving by need"
+    ],
+    "content": {},
+    "reflection_questions": [
+      {
+        "question": "What happens in this relationship when one of you needs something?",
+        "about": "Which rule the tie runs on: help given because of need, or traded."
+      },
+      {
+        "question": "How does it feel when they pay you back straight away, or when you do?",
+        "about": "Quick repayment can signal an exchange tie and sting in a close one."
+      },
+      {
+        "question": "Which relationships in your life run on keeping things even, and which on looking after each other?",
+        "about": "Both rules fit different ties; the lens is about fit, not one being better."
+      },
+      {
+        "question": "What do you think they believe this relationship is?",
+        "about": "Hurt often comes from a mismatch, or from being unsure what kind of tie it is."
+      },
+      {
+        "question": "Where do your own needs come in when you decide whose needs come first?",
+        "about": "Clark's order of communal ties, with the person themselves placed in it."
+      },
+      {
+        "question": "How do they come to know what you need from them?",
+        "about": "On Clark's view, saying what you need is part of being cared for."
+      }
+    ],
+    "misreadings": [
+      {
+        "misreading": "A good relationship should always be exactly 50/50.",
+        "correction": "In close ties, Clark and Mills's communal rule is giving according to need, within reasonable cost, without a ledger; in one marriage study, explicit balancing was linked to lower satisfaction."
+      },
+      {
+        "misreading": "Being communal means I should give whatever they need, with no limits.",
+        "correction": "Clark describes communal ties as mutual: each person also expects care back and keeps their own needs high. Self-neglecting care is not linked to better well-being."
+      },
+      {
+        "misreading": "Relationships that run on exchange are cold or wrong.",
+        "correction": "Exchange is fair and expected with strangers, business contacts and new acquaintances. Trouble comes when two people use different rules for the same tie."
+      },
+      {
+        "misreading": "Taking turns with chores means we are keeping score.",
+        "correction": "Beck and Clark say taking turns at a job you both dislike fits a communal rule; the exchange sign is treating help when someone was ill as a debt."
+      },
+      {
+        "misreading": "If they didn't help me, it means they don't care.",
+        "correction": "On Williamson and Clark's view, someone may be willing but unable, or may have a stronger need to put first, such as a sick child."
+      },
+      {
+        "misreading": "I've done a lot for them, so now they owe me.",
+        "correction": "In Williamson and Clark's account, treating past gifts as debts in a close tie bends the communal rule. But Clark sees communal ties as mutual, so the feeling can also be a sign that care is not coming back, which is worth exploring with them, and if they describe one-sided giving or harm, their safety and needs come first."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "The person describes being controlled, threatened or harmed, or a partner who only takes and never gives back.",
+        "why": "A lens about meeting needs could keep them giving in a harmful or one-sided tie. Clark and colleagues warn that caring acts can be unwise when care is not mutual; focus on their safety and needs, and suggest support.",
+        "fact_check_id": "FC-015"
+      },
+      {
+        "situation": "The person already puts everyone else first and rarely says what they need.",
+        "why": "Talk of responding to others' needs could push them further into self-neglect, which is linked to distress. Turn instead to their own needs and to saying them out loud.",
+        "fact_check_id": "FC-016"
+      },
+      {
+        "situation": "The tie is at work, about money, or with a new acquaintance, where an even trade is expected.",
+        "why": "An exchange rule is fair and expected there, so calling it cold would mislead. Help them work out what is fair in that tie instead.",
+        "fact_check_id": "FC-010"
+      },
+      {
+        "situation": "The person's culture or family has its own norms about what relatives and friends owe each other.",
+        "why": "Cultures differ in how far exchange rules apply to friends and family, and most of this research is North American and European. Ask about their norms rather than assume.",
+        "fact_check_id": "FC-014"
+      }
+    ]
+  },
+  "links": {
+    "pairs_with": [
+      "people-pleasing",
+      "keeping-score",
+      "giving-to-avoid-conflict",
+      "anxious-attachment",
+      "avoidant-attachment"
+    ]
+  },
+  "sources": [
+    {
+      "key": "clark-mills-1979",
+      "title": "Interpersonal attraction in exchange and communal relationships",
+      "authors": [
+        "Margaret S. Clark",
+        "Judson Mills"
+      ],
+      "publication_year": 1979,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.37.1.12",
+      "url": "https://doi.org/10.1037/0022-3514.37.1.12",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "williamson-clark-1989",
+      "title": "The communal/exchange distinction and some implications for understanding justice in families",
+      "authors": [
+        "Gail M. Williamson",
+        "Margaret S. Clark"
+      ],
+      "publication_year": 1989,
+      "type": "journal_article",
+      "doi": "10.1007/bf01048060",
+      "url": "https://doi.org/10.1007/bf01048060",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Social Justice Research"
+      }
+    },
+    {
+      "key": "clark-mills-1993",
+      "title": "The Difference between Communal and Exchange Relationships: What it is and is Not",
+      "authors": [
+        "Margaret S. Clark",
+        "Judson Mills"
+      ],
+      "publication_year": 1993,
+      "type": "journal_article",
+      "doi": "10.1177/0146167293196003",
+      "url": "https://doi.org/10.1177/0146167293196003",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin",
+        "author_note": "Crossref spells the second author 'Mils'; the published name is Judson Mills, as in his other papers listed here."
+      }
+    },
+    {
+      "key": "batson-1993",
+      "title": "Communal and Exchange Relationships: What is the Difference?",
+      "authors": [
+        "C. Daniel Batson"
+      ],
+      "publication_year": 1993,
+      "type": "journal_article",
+      "doi": "10.1177/0146167293196002",
+      "url": "https://doi.org/10.1177/0146167293196002",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "clark-1984",
+      "title": "Record keeping in two types of relationships",
+      "authors": [
+        "Margaret S. Clark"
+      ],
+      "publication_year": 1984,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.47.3.549",
+      "url": "https://doi.org/10.1037/0022-3514.47.3.549",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "clark-mills-powell-1986",
+      "title": "Keeping track of needs in communal and exchange relationships",
+      "authors": [
+        "Margaret S. Clark",
+        "Judson Mills",
+        "Martha C. Powell"
+      ],
+      "publication_year": 1986,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.51.2.333",
+      "url": "https://doi.org/10.1037/0022-3514.51.2.333",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "clark-mills-corcoran-1989",
+      "title": "Keeping Track of Needs and Inputs of Friends and Strangers",
+      "authors": [
+        "Margaret S. Clark",
+        "Judson R. Mills",
+        "David M. Corcoran"
+      ],
+      "publication_year": 1989,
+      "type": "journal_article",
+      "doi": "10.1177/0146167289154007",
+      "url": "https://doi.org/10.1177/0146167289154007",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "beck-clark-2010",
+      "title": "What Constitutes a Healthy Communal Marriage and Why Relationship Stage Matters",
+      "authors": [
+        "Lindsey A. Beck",
+        "Margaret S. Clark"
+      ],
+      "publication_year": 2010,
+      "type": "review",
+      "doi": "10.1111/j.1756-2589.2010.00063.x",
+      "url": "https://doi.org/10.1111/j.1756-2589.2010.00063.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Family Theory & Review"
+      }
+    },
+    {
+      "key": "clark-2010-marriage",
+      "title": "Ways of Giving Benefits in Marriage: Norm use, relationship satisfaction, and attachment-related variability",
+      "authors": [
+        "Margaret S. Clark",
+        "Edward P. Lemay",
+        "Steven M. Graham",
+        "Sherri P. Pataki",
+        "Eli J. Finkel"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1177/0956797610373882",
+      "url": "https://doi.org/10.1177/0956797610373882",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "mills-2004",
+      "title": "Measurement of communal strength",
+      "authors": [
+        "Judson Mills",
+        "Margaret S. Clark",
+        "Thomas E. Ford",
+        "Melanie Johnson"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1111/j.1475-6811.2004.00079.x",
+      "url": "https://doi.org/10.1111/j.1475-6811.2004.00079.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personal Relationships"
+      }
+    },
+    {
+      "key": "buunk-van-yperen-1991",
+      "title": "Referential Comparisons, Relational Comparisons, and Exchange Orientation: Their Relation to Marital Satisfaction",
+      "authors": [
+        "Bram P. Buunk",
+        "Nico W. Van Yperen"
+      ],
+      "publication_year": 1991,
+      "type": "journal_article",
+      "doi": "10.1177/0146167291176015",
+      "url": "https://doi.org/10.1177/0146167291176015",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "murstein-1977",
+      "title": "A Theory and Investigation of the Effect of Exchange-Orientation on Marriage and Friendship",
+      "authors": [
+        "Bernard I. Murstein",
+        "Mary Cerreto",
+        "Marcia G. MacDonald"
+      ],
+      "publication_year": 1977,
+      "type": "journal_article",
+      "doi": "10.2307/350908",
+      "url": "https://doi.org/10.2307/350908",
+      "publisher": "JSTOR",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Marriage and the Family",
+        "author_note": "Crossref splits the third author's surname as given name 'Marcia G. Mac' and family name 'Donald'; the published name is Marcia G. MacDonald."
+      }
+    },
+    {
+      "key": "le-2018",
+      "title": "Communal motivation and well-being in interpersonal relationships: An integrative review and meta-analysis",
+      "authors": [
+        "Bonnie M. Le",
+        "Emily A. Impett",
+        "Edward P. Lemay",
+        "Amy Muise",
+        "Konstantin O. Tskhay"
+      ],
+      "publication_year": 2018,
+      "type": "meta_analysis",
+      "doi": "10.1037/bul0000133",
+      "url": "https://doi.org/10.1037/bul0000133",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "clark-hirsch-monin-2018",
+      "title": "Love Conceptualized as Mutual Communal Responsiveness",
+      "authors": [
+        "Margaret S. Clark",
+        "Jennifer L. Hirsch",
+        "Joan K. Monin"
+      ],
+      "publication_year": 2018,
+      "type": "book_chapter",
+      "doi": "10.1017/9781108658225.006",
+      "url": "https://doi.org/10.1017/9781108658225.006",
+      "publisher": "Cambridge University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "The New Psychology of Love (2nd ed.)"
+      }
+    },
+    {
+      "key": "fritz-helgeson-1998",
+      "title": "Distinctions of unmitigated communion from communion: Self-neglect and overinvolvement with others",
+      "authors": [
+        "Heidi L. Fritz",
+        "Vicki S. Helgeson"
+      ],
+      "publication_year": 1998,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.75.1.121",
+      "url": "https://doi.org/10.1037/0022-3514.75.1.121",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "miller-2017",
+      "title": "Cultural variation in communal versus exchange norms: Implications for social support",
+      "authors": [
+        "Joan G. Miller",
+        "Hiroko Akiyama",
+        "Shagufa Kapadia"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1037/pspi0000091",
+      "url": "https://doi.org/10.1037/pspi0000091",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "gasiorowska-2025",
+      "title": "Exchange and Communal Orientations (ECO) scale: The construction and validation of a method to measure target-specific relational orientations",
+      "authors": [
+        "Agata Gasiorowska",
+        "Anna O. Kuzminska",
+        "Tomasz Zaleskiewicz"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0325232",
+      "url": "https://doi.org/10.1371/journal.pone.0325232",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLOS One"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Clark and Mills describe two rules for giving. In a communal tie, people give when the other needs something, or just to please them, and no debt is created. In an exchange tie, people give to repay a past benefit or expecting a similar one back.",
+      "scope": "Adults in Western research on friendships, couples, families and strangers.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The 1979 founding paper was not read first-hand; the definition comes from Clark's later papers and an independent scale paper."
+      ],
+      "evidence": [
+        {
+          "source": "williamson-clark-1989",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Defines communal benefits as given for the other's needs or to please them, and exchange benefits as given to repay or to get repaid.",
+          "source_excerpt": "given in response to the other's needs or simply to please the other with no expectations of specific repayment"
+        },
+        {
+          "source": "beck-clark-2010",
+          "stance": "supports",
+          "source_locator": "Communal and exchange norms",
+          "evidence_summary": "Communal benefits are given without strings and accepted without feeling in debt; exchange benefits are given expecting comparable ones back.",
+          "source_excerpt": "without feeling debt"
+        },
+        {
+          "source": "gasiorowska-2025",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "An independent lab restates the same two rules.",
+          "source_excerpt": "receiving a benefit in exchange relationships creates an obligation to return a similar one"
+        },
+        {
+          "source": "clark-mills-1979",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The founding paper that first set out the distinction.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "In Clark and Mills's work, the two rules are about how giving works, not about how much two people like each other. Their measure of communal strength was distinct from liking and from how intertwined two lives are, though it was closely linked to love.",
+      "scope": "Mostly student samples in one lab's measurement study.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One measurement paper from the same lab.",
+        "Communal strength correlated highly with a love scale, so it is not unrelated to closeness."
+      ],
+      "evidence": [
+        {
+          "source": "mills-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The 10-item measure taps something distinct from behavioural interdependence and from liking for the partner.",
+          "source_excerpt": "distinct from liking for the partner"
+        },
+        {
+          "source": "williamson-clark-1989",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "The two types are defined by rules about giving and receiving benefits.",
+          "source_excerpt": "rules governing the giving and receiving of benefits"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "statement": "On Clark's account, communal ties vary in strength and form a rough order, often with a child or partner above friends, and people place themselves in that order too, mostly at or near the top.",
+      "scope": "A theoretical proposal about adults' close ties; not directly tested.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "This is Clark and colleagues' view, not a tested finding."
+      ],
+      "evidence": [
+        {
+          "source": "williamson-clark-1989",
+          "stance": "supports",
+          "source_locator": "Communal strength",
+          "evidence_summary": "Proposes a hierarchy of communal ties with a child or spouse at the top.",
+          "source_excerpt": "a hierarchy of communal relationships with stronger relationships (e.g., those with a child or a spouse) at the top"
+        },
+        {
+          "source": "clark-hirsch-monin-2018",
+          "stance": "supports",
+          "source_locator": "Communal relationships vary in strength",
+          "evidence_summary": "People place themselves in their own hierarchy.",
+          "source_excerpt": "mostly at or near the top"
+        },
+        {
+          "source": "beck-clark-2010",
+          "stance": "supports",
+          "source_locator": "Hierarchies",
+          "evidence_summary": "Mismatched hierarchies between spouses lead to conflict and hurt.",
+          "source_excerpt": "conflicts, misunderstandings, and hurt feelings"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "On Clark and colleagues' view, a communal rule gives a sense of security: knowing someone looks out for you makes it easier to say what you need, accept help and relax. An exchange rule in a close tie can make that care seem driven by repayment.",
+      "scope": "The authors' account of close adult ties; not a tested cause.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The authors' own wording is \"we assume\"; same lab throughout."
+      ],
+      "evidence": [
+        {
+          "source": "clark-hirsch-monin-2018",
+          "stance": "supports",
+          "source_locator": "Benefits of mutual communal responsiveness",
+          "evidence_summary": "Responsiveness gives a sense of security that makes stating needs and accepting help easier.",
+          "source_excerpt": "an ongoing sense of security"
+        },
+        {
+          "source": "beck-clark-2010",
+          "stance": "supports",
+          "source_locator": "Why exchange norms are harmful in marriage",
+          "evidence_summary": "Appealing to an exchange norm is assumed to threaten feeling secure in a partner's care.",
+          "source_excerpt": "Appealing to an exchange norm, we assume, threatens a sense of feeling secure in one's partner's care"
+        },
+        {
+          "source": "williamson-clark-1989",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Exchange rules cannot give the same security as communal norms.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "finding",
+      "statement": "In lab studies with strangers, students who wanted a business-like tie liked someone more when that person repaid them or asked for repayment; students who wanted a friendship liked them less.",
+      "scope": "US undergraduates meeting an attractive stranger in the lab; not real friends or partners.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One related study found no drop in liking when repayment came from a third source (FC-023).",
+        "Never say repaying a friend makes them like you less as a general fact."
+      ],
+      "evidence": [
+        {
+          "source": "clark-mills-1979",
+          "stance": "supports",
+          "source_locator": "Studies 1 and 2",
+          "evidence_summary": "The two original experiments on repayment and requests for repayment.",
+          "source_excerpt": null
+        },
+        {
+          "source": "williamson-clark-1989",
+          "stance": "supports",
+          "source_locator": "Research on the distinction",
+          "evidence_summary": "Describes both studies and their results.",
+          "source_excerpt": null
+        },
+        {
+          "source": "beck-clark-2010",
+          "stance": "supports",
+          "source_locator": "Communal and exchange norms",
+          "evidence_summary": "Summarises the same pattern.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "finding",
+      "statement": "In lab experiments, people working with a stranger kept track of who put in what on a joint task, while friends did not. People with a friend, or hoping for one, checked more often whether the other needed help.",
+      "scope": "Small lab studies from one lab, with students and contrived tasks.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Behaviour was measured in made-up tasks, such as how often people looked at a signal light."
+      ],
+      "evidence": [
+        {
+          "source": "clark-mills-corcoran-1989",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "More looks at the needs light for a friend, more looks at the inputs light for a stranger.",
+          "source_excerpt": null
+        },
+        {
+          "source": "clark-1984",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Record keeping of each person's inputs in exchange but not communal ties.",
+          "source_excerpt": null
+        },
+        {
+          "source": "clark-mills-powell-1986",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People wanting a communal tie kept track of the other's needs more.",
+          "source_excerpt": null
+        },
+        {
+          "source": "williamson-clark-1989",
+          "stance": "supports",
+          "source_locator": "Research on the distinction",
+          "evidence_summary": "Summarises the record-keeping studies.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "statement": "One study of about 100 US couples, from just before marriage to two years in, found both partners saw a need-based rule as ideal. More use of it was linked to higher satisfaction, and by two years in, more use of an exchange rule was linked to lower satisfaction.",
+      "scope": "One sample of US newlyweds, mostly white and college-educated; self-report.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Correlational: linked to, not causes.",
+        "A single study."
+      ],
+      "evidence": [
+        {
+          "source": "clark-2010-marriage",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Communal norm seen as ideal and linked to higher satisfaction; exchange norm use linked to lower satisfaction by two years.",
+          "source_excerpt": "greater use of an exchange norm was linked with lower satisfaction"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "People who believe relationships should run on strict give-and-take tend to be less satisfied in close relationships. In one survey of 214 married people, an even balance mattered for satisfaction only among those who held that belief strongly.",
+      "scope": "Married and partnered adults in Dutch and US surveys; self-report.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Cross-sectional surveys, so this shows a link, not a cause."
+      ],
+      "evidence": [
+        {
+          "source": "buunk-van-yperen-1991",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Equity was linked to marital satisfaction only for people high in exchange orientation; those low in it were more satisfied.",
+          "source_excerpt": "only for individuals high in exchange orientation was equity related to marital satisfaction"
+        },
+        {
+          "source": "murstein-1977",
+          "stance": "supports",
+          "source_locator": "Results (as reported in Beck & Clark 2010)",
+          "evidence_summary": "Exchange orientation was negatively related to satisfaction.",
+          "source_excerpt": null
+        },
+        {
+          "source": "beck-clark-2010",
+          "stance": "supports",
+          "source_locator": "Exchange orientation",
+          "evidence_summary": "Summarises this line of work.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "statement": "A review of 100 studies (26,645 people) found caring about others' welfare was linked to better relationships. Only care balanced by some concern for oneself was linked to better personal well-being; self-neglecting care was not.",
+      "scope": "Adults in mostly North American and European studies; self-report.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Correlational, with small effects for personal well-being.",
+        "Self-neglecting care was not linked to greater well-being; that is not the same as linked to lower."
+      ],
+      "evidence": [
+        {
+          "source": "le-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Communal care linked to relationship well-being; only care mitigated by self-concern linked to personal well-being.",
+          "source_excerpt": "communal care is only linked to personal well-being insofar as it is mitigated by a degree of self-oriented concern"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "limitation",
+      "statement": "Exchange rules are not wrong. With strangers, business contacts and new acquaintances they are fair, expected and helpful. Trouble comes when one person treats a tie as communal and the other treats it as exchange.",
+      "scope": "Any adult relationship; the mismatch point is argued from lab studies and examples.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The idea that a mismatch causes hurt has not been tested in ongoing relationships."
+      ],
+      "evidence": [
+        {
+          "source": "beck-clark-2010",
+          "stance": "supports",
+          "source_locator": "Communal and exchange norms",
+          "evidence_summary": "Exchange behaviours are fair and called for between business associates, strangers or new acquaintances.",
+          "source_excerpt": "are fair and actually called for and beneficial in other relationships"
+        },
+        {
+          "source": "williamson-clark-1989",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Exchange behaviours are appropriate when an exchange tie is wanted; hurt comes when one person wants communal and the other exchange.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "mechanism",
+      "statement": "On Williamson and Clark's view, people rarely name these rules, so someone hurt by being repaid or tallied may struggle to say why: repaying seems fair. What hurts is what it signals, that the other wants a less close tie.",
+      "scope": "The authors' reasoning about families and couples, with examples.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "A view illustrated by examples, not a tested cause."
+      ],
+      "evidence": [
+        {
+          "source": "williamson-clark-1989",
+          "stance": "supports",
+          "source_locator": "Justice in families",
+          "evidence_summary": "The hurt person may find it hard to justify their feelings.",
+          "source_excerpt": "What's unfair or wrong with what I did?"
+        },
+        {
+          "source": "beck-clark-2010",
+          "stance": "supports",
+          "source_locator": "Why exchange norms are harmful in marriage",
+          "evidence_summary": "Spouses may find it hard to say why exchange behaviour is distressing.",
+          "source_excerpt": "may be hard pressed to express why"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "statement": "Contested: Batson argued that communal giving may still serve the giver, so the two rules may differ only in breadth and etiquette, not motive. Clark and Mills replied that giving for mixed reasons does not undo the distinction.",
+      "scope": "A 1993 exchange between researchers, with no clear resolution.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Only the abstracts of both papers were checked."
+      ],
+      "evidence": [
+        {
+          "source": "batson-1993",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues the difference is in the breadth and etiquette of benefits exchanged.",
+          "source_excerpt": "the difference is in the breadth and etiquette of benefits exchanged"
+        },
+        {
+          "source": "clark-mills-1993",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Following communal norms for non-altruistic reasons does not undermine the distinction.",
+          "source_excerpt": "that does not undermine the distinction"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "statement": "Much of the core evidence comes from lab studies in which US college students were led to want a tie with a stranger, plus self-report surveys, mostly from North America and Europe.",
+      "scope": "Applies to the whole body of evidence for this item.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "williamson-clark-1989",
+          "stance": "supports",
+          "source_locator": "Limitations",
+          "evidence_summary": "Most research has been experimental with college students; generalising to ongoing ties needs more work.",
+          "source_excerpt": "Most research in this program has been experimental"
+        },
+        {
+          "source": "clark-2010-marriage",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "The main field study is one sample of US couples.",
+          "source_excerpt": null
+        },
+        {
+          "source": "le-2018",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "A meta-analysis of the field literature.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "Cultures differ in how far exchange rules apply to friends and family. In two studies, Japanese and American adults used exchange rules with friends more than Indian adults did, and exchange rules went with a more negative view of getting support.",
+      "scope": "Adults in India, Japan and the US; one paper with two studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The pattern differs by relationship: with siblings, Americans used exchange rules more than both other groups.",
+        "Never say Asian cultures are more communal."
+      ],
+      "evidence": [
+        {
+          "source": "miller-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Japanese and Americans rely on exchange norms with friends more than Indians; exchange norms linked to negative views of social support.",
+          "source_excerpt": "Japanese and Americans rely on exchange norms more frequently than Indians among friends"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "Communal giving can leave someone open to being used when the other does not care back. Clark and colleagues warn that many caring acts can be unwise and lead to exploitation if a tie is not truly mutual.",
+      "scope": "Close adult ties, especially ones with harm or one-sided giving.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Stated as a caveat in a review chapter, not a direct test."
+      ],
+      "evidence": [
+        {
+          "source": "clark-hirsch-monin-2018",
+          "stance": "supports",
+          "source_locator": "Footnote 1",
+          "evidence_summary": "Responsive acts can be unwise if a communal tie is not mutual.",
+          "source_excerpt": "can be unwise and lead to exploitation if a communal relationship is not truly mutual"
+        },
+        {
+          "source": "williamson-clark-1989",
+          "stance": "supports",
+          "source_locator": "Exploiting communal norms",
+          "evidence_summary": "Communal norms can be exploited, for example by exaggerating needs.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "statement": "Focusing on others while neglecting oneself and not voicing one's own needs (called unmitigated communion) is different from healthy caring and is linked to distress. Clark and colleagues say it is not the caring their theory describes.",
+      "scope": "Adults and students in questionnaire studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Correlational studies."
+      ],
+      "evidence": [
+        {
+          "source": "fritz-helgeson-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Unmitigated communion is distinct from communion through a negative view of the self and distress.",
+          "source_excerpt": null
+        },
+        {
+          "source": "clark-hirsch-monin-2018",
+          "stance": "supports",
+          "source_locator": "Footnote 4",
+          "evidence_summary": "People high in it neglect their own needs and fail to alert a partner to them.",
+          "source_excerpt": "not a trait we believe contributes to optimal communal responsiveness"
+        },
+        {
+          "source": "le-2018",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Unmitigated communal motivation was not linked with greater personal well-being.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "mechanism",
+      "statement": "On Williamson and Clark's account, communal rules can still be broken unfairly: by exaggerating one's own needs, playing down the other's, or treating past gifts as debts. Hurt also comes from disagreeing about whose needs come first, or mistaking couldn't help for wouldn't.",
+      "scope": "The authors' analysis of families, with examples.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "A view, not tested."
+      ],
+      "evidence": [
+        {
+          "source": "williamson-clark-1989",
+          "stance": "supports",
+          "source_locator": "Exploiting communal norms",
+          "evidence_summary": "Treating past benefits as debts can be seen as exploitative; people may be willing but unable.",
+          "source_excerpt": "pretending that benefits given in the past now obligate the other to make repayment may also be perceived as exploitative"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "statement": "Myth: a healthy relationship is 50/50, so keep it even. In close ties, a need-based rule was rated ideal, and explicit balancing was linked to lower satisfaction in marriage.",
+      "scope": "Married and partnered adults in correlational studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Rests on one marriage study and surveys; linked to, not causes."
+      ],
+      "evidence": [
+        {
+          "source": "clark-2010-marriage",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Communal norm seen as ideal; exchange norm use linked to lower satisfaction by two years.",
+          "source_excerpt": null
+        },
+        {
+          "source": "buunk-van-yperen-1991",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People low in exchange orientation were more satisfied.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "statement": "Myth: being communal means giving whatever they need, with no limits. Clark describes communal ties as mutual, with each person expecting care back and keeping their own needs high, and self-neglecting care is not linked to better well-being.",
+      "scope": "Adults in close ties; the well-being point is correlational.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The mutuality point is the theory's own framing."
+      ],
+      "evidence": [
+        {
+          "source": "clark-hirsch-monin-2018",
+          "stance": "supports",
+          "source_locator": "Love as mutual communal responsiveness",
+          "evidence_summary": "Love is usually mutual communal responsiveness; people place themselves near the top of their own hierarchy.",
+          "source_excerpt": null
+        },
+        {
+          "source": "le-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Only care mitigated by self-concern is linked to personal well-being.",
+          "source_excerpt": null
+        },
+        {
+          "source": "fritz-helgeson-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-neglecting care is linked to distress.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "statement": "Myth: transactional (exchange) relationships are cold or bad. Exchange is fair and expected with strangers, business contacts and new acquaintances.",
+      "scope": "Any adult relationship.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Only the correction is sourced; the belief comes from popular usage."
+      ],
+      "evidence": [
+        {
+          "source": "beck-clark-2010",
+          "stance": "supports",
+          "source_locator": "Communal and exchange norms",
+          "evidence_summary": "Exchange behaviours are fair and beneficial in those ties.",
+          "source_excerpt": null
+        },
+        {
+          "source": "williamson-clark-1989",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Exchange behaviours are appropriate when an exchange tie is wanted.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "statement": "Myth: taking turns with chores means keeping score. Beck and Clark say taking turns at a job both dislike fits a communal rule; the exchange sign is treating help during a need, such as illness, as a debt to repay.",
+      "scope": "The authors' argument about couples, with an example.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "A view with a worked example, not data."
+      ],
+      "evidence": [
+        {
+          "source": "beck-clark-2010",
+          "stance": "supports",
+          "source_locator": "Turn taking",
+          "evidence_summary": "Turn taking is compatible with a communal norm; owing dish washing after the flu is exchange.",
+          "source_excerpt": "perfectly compatible with a communal norm"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "definition",
+      "statement": "A general belief that relationships should run on give-and-take is different from an exchange tie with one person. The same person can follow a communal rule with one person and an exchange rule with another.",
+      "scope": "Adults in survey and scale studies, including an independent Polish lab.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Measuring this person by person is new (one 2025 paper)."
+      ],
+      "evidence": [
+        {
+          "source": "gasiorowska-2025",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "The same person may be communal in some ties and exchange-oriented in others.",
+          "source_excerpt": "the same person may adopt a communal approach in some relationships while being exchange-oriented in others"
+        },
+        {
+          "source": "buunk-van-yperen-1991",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Exchange orientation measured as a general individual difference.",
+          "source_excerpt": null
+        },
+        {
+          "source": "williamson-clark-1989",
+          "stance": "supports",
+          "source_locator": "Individual differences",
+          "evidence_summary": "Chronic individual differences in following communal and exchange norms.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "Repayment does not always hurt a close tie. In one small lab study, payment from a third source did not lower liking when a friendship was wanted, perhaps because it said nothing about the other person's feelings.",
+      "scope": "One small lab study with students.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Known only from Clark's reviews."
+      ],
+      "evidence": [
+        {
+          "source": "williamson-clark-1989",
+          "stance": "supports",
+          "source_locator": "Footnote 4",
+          "evidence_summary": "Repayment need not always reduce attraction in communal ties.",
+          "source_excerpt": "repayment need not always reduce attraction in the context of communal relationships"
+        },
+        {
+          "source": "beck-clark-2010",
+          "stance": "supports",
+          "source_locator": "Communal and exchange norms",
+          "evidence_summary": "Cites Clark and Waddell 1985 alongside the 1979 studies.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "finding",
+      "statement": "In the same marriage study, insecure attachment (worry or unease about relying on a partner) was linked to more use of an exchange rule. People who keep partners at a distance used it more over time, and the satisfaction of people who fear being let down was more tied to which rule was used.",
+      "scope": "One sample of about 100 US newlywed couples; self-report.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Correlational: linked to, not causes."
+      ],
+      "evidence": [
+        {
+          "source": "clark-2010-marriage",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Insecure attachment predicted greater adherence to an exchange norm.",
+          "source_excerpt": "Insecure attachment predicted greater adherence to an exchange norm"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "mechanism",
+      "statement": "Clark and colleagues suggest self-neglecting care may come from low self-esteem, feeling unworthy of care, or a strong wish to please. Fritz and Helgeson found that relying on others for self-esteem accounted for its link to over-involvement, self-neglect and distress.",
+      "scope": "Adults and students in questionnaire studies; Clark's part is a suggestion.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Clark's part is a possibility; Fritz and Helgeson's link is correlational, not a proven cause."
+      ],
+      "evidence": [
+        {
+          "source": "fritz-helgeson-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reliance on others for self-esteem leads to over-involvement and self-neglect, which account for the link to distress.",
+          "source_excerpt": null
+        },
+        {
+          "source": "clark-hirsch-monin-2018",
+          "stance": "supports",
+          "source_locator": "Footnote 4",
+          "evidence_summary": "The trait may arise from low self-esteem, feeling unworthy of care, or a wish to please.",
+          "source_excerpt": "may arise from a person having low self-esteem"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "definition",
+      "statement": "On Clark's account, people can be unsure what kind of tie they have, or want, with someone, and this is common early in a relationship.",
+      "scope": "A theoretical statement about adult ties; not measured.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Clark's view, not a tested finding."
+      ],
+      "evidence": [
+        {
+          "source": "williamson-clark-1989",
+          "stance": "supports",
+          "source_locator": "Certainty",
+          "evidence_summary": "Both kinds of tie can vary in certainty.",
+          "source_excerpt": "Both communal and exchange relationships can vary in certainty"
+        },
+        {
+          "source": "beck-clark-2010",
+          "stance": "supports",
+          "source_locator": "Relationship stage",
+          "evidence_summary": "Early stages of a relationship work differently from established ones.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-10T13:28:40.511460+00:00"
+  }
+}

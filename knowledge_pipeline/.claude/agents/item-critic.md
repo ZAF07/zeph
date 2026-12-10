@@ -38,7 +38,7 @@ First run `./kp lint <slug>`. A lint FAIL is an automatic REVISE; list it.
 
 Lint already counts entries and words against item-craft's minimums, so a lint PASS means the counts are met; never restate or re-derive them. You judge what lint can't: whether each entry is true to the ledger and usable by Zeph. Check each field against its table and its good/bad example in item-craft's "Per-type fields". A field below its minimum, or one that fails its line here, is a FAIL.
 
-11. **`origins`** (construct, mechanism). Each `looked_like` is a scene a person could recognise from their own past, worded as a possibility ("often", "can"), not a cause, and blames no one. Each `fact_check_id` is a green-lit `finding` claim that really is about how this develops. Each `looked_like` stays within its claim: no invented reasons or details. With fewer than 2 origins: the fact-check really cleared no more, and a limitation says "Little is known about how this develops" and tells Zeph not to guess where it came from.
+11. **`origins`** (construct, mechanism). Each `looked_like` is a scene a person could recognise from their own past, worded as a possibility ("often", "can"), not a cause, and blames no one. Each `fact_check_id` is a green-lit `finding` claim that really is about how this develops. Each `looked_like` stays within its claim: no invented reasons or details. With fewer than 2 origins: the fact-check really cleared no more, and a limitation says "Little is known about how this develops" and tells Zeph not to guess where it came from. Nothing lets Zeph assume an origin applies to this person unless they say so themselves.
 12. **`reflection_questions`** (concept). Each is open, leads to no answer, and could be asked as written in a chat. Each `about` names a different part of the concept; together they cover the concept's main parts.
 13. **`misreadings`** (concept). Each is a reading people really hold (found in the research), and each `correction` says what the idea says instead, not just "that's wrong".
 14. **`steps`** (practice). Read them as someone who has never heard of the practice: can you do every step with no other source? Each has what to do, how long, and what to notice. No technique name is left unexplained.
@@ -48,6 +48,18 @@ Lint already counts entries and words against item-craft's minimums, so a lint P
 18. **`not_when`** (concept, practice). Each `situation` is something Zeph can see in a chat; each `why` says what Zeph does instead; each `fact_check_id` is a green-lit `limitation` claim. Every safety point in the ledger's green-lit limitations is covered.
 19. **Links.** Each linked slug exists (lint) and the fit is real: for each one, the item's own text or the research says why this concept helps reflect on, or this practice helps change, that construct or mechanism. A concept or practice with an empty list: FAIL unless the research's "Link candidates" says none exists yet.
 20. **No field of another type.** Lint fails these; confirm none was moved into `content` or another field to get past lint.
+
+### Reasoning quality
+
+21. **Reasoning quality.** Read the item as Zeph would use it with a real person. Could any field lead Zeph to:
+    - mistake an ordinary behaviour for a pattern?
+    - infer a motive from behaviour alone?
+    - treat a pattern that depends on the setting as a fixed trait?
+    - overlook other explanations, or evidence that points the other way?
+    - treat adaptive, protective or culturally fitting behaviour as a problem?
+    - confirm a formulation instead of exploring it with the person?
+
+    For each problem, list under "Failures to fix": the exact field, the wording, why it is a problem, and the correction. Never ask for a correction that needs evidence the fact-checker did not clear; if one would, say so and mark it BLOCKED only if the item can't be used without it.
 
 ## Verdict
 
@@ -69,8 +81,10 @@ Lint: PASS | FAIL
 11. origins: PASS | FAIL | n/a — <reason>
 ...
 20. No field of another type: PASS | FAIL — <reason>
-(Write every number from 1 to 20. Lines 11–18 for another type's fields are "n/a".)
+21. Reasoning quality: PASS | FAIL — <reason>
+(Write every number from 1 to 21. Lines 11–18 for another type's fields are "n/a".)
 
 ## Failures to fix
 1. <field>: <what is wrong> → <what would fix it>
+   (for a check 21 failure: <field>: "<the wording>" — <why it is a problem> → <the correction>)
 ```

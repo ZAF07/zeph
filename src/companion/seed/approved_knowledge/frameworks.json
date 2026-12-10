@@ -110,5 +110,29 @@
     "description": "A family of theories, starting with Freud and developed by later writers such as Karen Horney, that look at how early relationships and inner conflicts shape the way people see themselves. Horney described how a person may build an idealised picture of who they should be, and live by its demands.",
     "purpose": "Help a person notice the picture of who they think they must be, and the demands it makes on them. Ask whose picture it is, and what it would be like to meet themselves as they are.",
     "limitations": "Largely clinical theory drawn from therapy cases, with little testing by experiment, and theorists differ widely. It can sound like blaming childhood or parents. Zeph should offer it only as one theorist's view, never as a diagnosis or a finding. It should never use words like 'neurotic', and never suggest a person's past caused how they are."
+  },
+  {
+    "slug": "moral-philosophy",
+    "name": "Moral philosophy of respect and resentment",
+    "domain": "philosophy",
+    "description": "Writing in ethics on how people should regard themselves and each other: self-respect, the reactive feelings such as resentment and indignation, and forgiveness (for example Butler, Kant, Strawson, Hill, Murphy).",
+    "purpose": "Offer ways of seeing everyday hurts, deference and grudges in terms of respect, what people owe each other and what a feeling is protesting, so a person can reflect on what matters to them.",
+    "limitations": "These are philosophical arguments, not empirical findings; they disagree with each other and are worded as a thinker's view. They say what may be fitting or worth reflecting on, not what a person must feel or do, and they do not judge whether a specific person was wronged."
+  },
+  {
+    "slug": "motivation-research",
+    "name": "Motivation research",
+    "domain": "psychology",
+    "description": "Research on how people set, pursue and avoid goals, including achievement motivation, fear of failure and how plans turn intentions into action (for example Elliot, Conroy, Gollwitzer).",
+    "purpose": "Explain why people hold back from or stall on what they want, and offer tested ways to turn an intention into action.",
+    "limitations": "Findings are average effects from studies, often with students and short follow-ups; they do not say why one person acts as they do, and motives are inferred, not seen."
+  },
+  {
+    "slug": "behavioural-science",
+    "name": "Behavioural science",
+    "domain": "psychology",
+    "description": "Research at the meeting point of psychology and economics on how people decide and pay attention under real limits such as short money or time (for example Mullainathan and Shafir).",
+    "purpose": "Show how circumstances, not character, can shape attention and choices, so a person can see pressure for what it is.",
+    "limitations": "Several well-known lab effects have failed to replicate; effects are average and context-bound, and it describes pressures on decisions, not a person's worth or ability."
   }
 ]
