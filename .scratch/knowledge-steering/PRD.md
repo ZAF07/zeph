@@ -146,7 +146,7 @@ Example (prod, 10 Dec). The User said "Friends don't ask about my life, so they'
 **Act (D7, provisional)**
 - Candidates:
   - the practices linked `targets` to the item, always
-  - plus up to 2 practices found by searching the Journey quotes, the change goal and the latest message
+  - plus up to 2 practices found by searching the Journey quotes and the change goal (not the latest message, as D7 says: the Step Check and Conversation-end judging rebuild the same list to accept the practice the User picks, so it must stay the same for the whole step; issue 06)
 - `not_when` rules unchanged.
 - Revisit once a real Act Journey exists in prod.
 

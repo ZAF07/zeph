@@ -47,7 +47,7 @@ from companion.core.woven_check_ins import (
 
 logger = logging.getLogger(__name__)
 
-STAGES_WITH_OWN_KNOWLEDGE = frozenset({Direction.REFLECT})
+STAGES_WITH_OWN_KNOWLEDGE = frozenset({Direction.REFLECT, Direction.ACT})
 
 
 class ReplyService:
@@ -408,6 +408,7 @@ class ReplyService:
             understanding,
             planned.brief,
             planned.knowledge,
+            voices_point=planned.brief.direction in STAGES_WITH_OWN_KNOWLEDGE,
         )
         self._stage_planners()[planned.brief.direction].record_after_reply(
             snapshot, message.conversation_id, planned
@@ -452,6 +453,7 @@ class ReplyService:
             understanding,
             planned.brief,
             planned.knowledge,
+            voices_point=False,
         )
         self._act_planner.record_direct_ask(
             snapshot,
@@ -472,12 +474,14 @@ class ReplyService:
         understanding: Understanding,
         brief: ReplyBrief,
         knowledge: KnowledgeLookup | None,
+        voices_point: bool,
     ) -> None:
         """Recall what a Stage Planner's reply uses, then compose and send it.
 
-        A stage in `STAGES_WITH_OWN_KNOWLEDGE` gives the reply its planner's
-        knowledge point; the others still give raw entries, until
-        knowledge-steering issues 05 and 06.
+        A reply on a stage in `STAGES_WITH_OWN_KNOWLEDGE` gets its planner's
+        knowledge point; the others still get raw entries: the Understand
+        stage until knowledge-steering issue 05, and a Direct ask, whose
+        reply offers the practices picked as they are.
 
         Args:
             message: The Message being answered.
@@ -489,6 +493,8 @@ class ReplyService:
             understanding: The Understanding of the Message.
             brief: The planner's Reply Brief.
             knowledge: The Knowledge entries it picked; None for none.
+            voices_point: Whether the reply voices the planner's knowledge
+                point rather than the raw entries.
 
         Raises:
             ReplyDroppedError: If a new text dropped the try before any of
@@ -497,7 +503,7 @@ class ReplyService:
         memory = self._memory_retrieval.recall(
             snapshot, saved_memory, [], understanding.form.look_up_past
         )
-        if brief.direction in STAGES_WITH_OWN_KNOWLEDGE:
+        if voices_point:
             brief = replace(
                 brief,
                 knowledge_point=self._knowledge_retrieval.recall_point(
