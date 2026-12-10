@@ -1,6 +1,6 @@
 # 05 — Understand: the Formulation's item plus mechanisms from Journey quotes
 
-Status: ready-for-agent
+Status: in-progress
 Blocked by: 04, conversation-director 18
 
 PRD: `.scratch/knowledge-steering/PRD.md`. Decision D2 in `GRILL.md`. ADR-0047, ADR-0045. Read `docs/pattern-pipeline/README.md` first. Conversation-director issue 18 changes the same prompt and planner, so build on top of it.
@@ -37,3 +37,9 @@ Example (prod, 10 Dec, Validate): quotes "friends don't ask, so they're not real
 - Reflect and Act
 
 ## Comments
+
+### 10 Dec 2026 — started (worktree `ks-issue-05`)
+
+- Blockers done: issue 04 merged (400cc211), conversation-director 18 merged (3dc93489).
+- **Prod (read-only, 10 Dec 2026):** `alembic_version` 0171. Stored `understand_stage_planner_prompt` hash `f29d264d…`, `updated_by` the owner, 13:08 today: the owner's own rewrite (PURPOSE / CORE PRINCIPLES / … / ANSWER FORMAT) with issue 17 and 18's rules hand-merged in. It differs from the seed, so the new migration keeps it: hand-merge steps go in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md` and here.
+- Default taken: the knowledge point reaches the Composer only when the reply may say the possible reason (`says_the_reason`): never at Explore, never on Share's "want to hear my theory?" reply, never on the reply right after a revise. From the Share reply that shares it on, it does.

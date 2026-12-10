@@ -192,7 +192,7 @@ def test_the_director_picks_understand_and_the_planner_sees_only_its_stage(
     assert world.seeded_settings["exit_criteria_explore"] in shown
     assert PLEASING_HYPOTHESIS in shown
     assert MISSING_EVIDENCE in shown
-    assert "Fear of conflict (mechanism)" in shown
+    assert "Fear of conflict (mechanism, knowledge version " in shown
     assert "Weekend guilt" not in shown
     assert MONEY_AIM["aim"] not in shown
     assert "Curiosit" not in shown

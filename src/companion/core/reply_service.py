@@ -47,7 +47,9 @@ from companion.core.woven_check_ins import (
 
 logger = logging.getLogger(__name__)
 
-STAGES_WITH_OWN_KNOWLEDGE = frozenset({Direction.REFLECT, Direction.ACT})
+STAGES_WITH_OWN_KNOWLEDGE = frozenset(
+    {Direction.UNDERSTAND, Direction.REFLECT, Direction.ACT}
+)
 
 
 class ReplyService:
@@ -479,8 +481,7 @@ class ReplyService:
         """Recall what a Stage Planner's reply uses, then compose and send it.
 
         A reply on a stage in `STAGES_WITH_OWN_KNOWLEDGE` gets its planner's
-        knowledge point; the others still get raw entries: the Understand
-        stage until knowledge-steering issue 05, and a Direct ask, whose
+        knowledge point; only a Direct ask still gets raw entries, since its
         reply offers the practices picked as they are.
 
         Args:
