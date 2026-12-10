@@ -1,6 +1,6 @@
 # 18 — Understand Stage Planner answers first and stops chasing examples; planners read wrapped answers
 
-Status: ready-for-agent
+Status: completed
 Track: A
 Blocked by: 17
 
@@ -35,14 +35,14 @@ The User never got a lean or a plain answer until code went Casual.
 
 ## Acceptance criteria
 
-- [ ] A Stage Plan answer with prose before the JSON, or wrapped in ```json marks, is read (not the fallback), for the Understand, Reflect and Act Stage Planners and the Step Check (rules tests)
-- [ ] Only those three readers change
-- [ ] On a direct question, the plan's aim answers it first (Seam 1 test with a scripted plan, plus Eval case)
-- [ ] After a pushback on naming someone, no later plan in that Conversation asks for a name (Eval case)
-- [ ] Migration uses `reload_prompt_unless_edited`, with its own test; prod's stored prompt checked read-only and noted in Comments
-- [ ] Eval cases added, not run
-- [ ] Checked in the running app (`/run`): at Validate, "am I wrong?" gets an answer first, and a confused message gets a short plain reply; evidence in Comments
-- [ ] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy` and `uv run pytest` pass
+- [x] A Stage Plan answer with prose before the JSON, or wrapped in ```json marks, is read (not the fallback), for the Understand, Reflect and Act Stage Planners and the Step Check (rules tests)
+- [x] Only those three readers change
+- [x] On a direct question, the plan's aim answers it first (Seam 1 test with a scripted plan, plus Eval case)
+- [x] After a pushback on naming someone, no later plan in that Conversation asks for a name (Eval case)
+- [x] Migration uses `reload_prompt_unless_edited`, with its own test; prod's stored prompt checked read-only and noted in Comments
+- [x] Eval cases added, not run
+- [x] Checked in the running app (`/run`): at Validate, "am I wrong?" gets an answer first, and a confused message gets a short plain reply; evidence in Comments
+- [x] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy` and `uv run pytest` pass
 
 ## Out of scope
 
@@ -79,4 +79,9 @@ The User never got a lean or a plain answer until code went Casual.
     - "it stung a bit I guess. but am I wrong for not texting first?" → aim: "Answer their question plainly — no, waiting to hear from him doesn't make them a bad friend; … then ask what they actually did with that sting…". Zeph: "No, holding back isn't wrong. Waiting for him to reach out means something to you, and that's fair." / "What I'd look at is different — what happened with the sting…".
     - "Too confusing the way you talk. Keep it simple please" → aim: "Keep it very short and plain: mirror back that it stung with the uni friend, then ask one simple question…". Zeph: "Fair. Simple version: it hurt, right? Did you get annoyed at him for it, or just shrug it off?"
   - No new real moment or name was asked for after they gave one.
-- **Criterion 8** (checks): see the final run below.
+- **Criterion 8** (checks), after the rebase onto issue 20: `uv run ruff check .` → All checks passed; `uv run ruff format --check .` → 1390 files already formatted; `uv run mypy` → no issues in 391 source files; `uv run pytest` → 3362 passed.
+
+## Completion
+
+- Completed: 2026-12-10
+- Commit: 2dd02883 (work)
