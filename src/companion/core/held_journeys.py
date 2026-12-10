@@ -126,60 +126,49 @@ def describe_held_journey_for_casual_planner(
     lines = "\n".join(f'- {item.aim} They said: "{item.answer}"' for item in answered)
     return (
         f"A Journey is held open: {name} ({stage.value.capitalize()}, step "
-        f"{STEP_NAMES[step]}). Zeph paused it because they got upset. Do no "
-        f"work on it in this reply. Don't ask again what they already "
+        f"{STEP_NAMES[step]}). Zeph paused it when they got upset; the "
+        f"Director decides when to go back to it. Do no work on it in this "
+        f"reply. Don't ask again what they already "
         f"answered on it in this Conversation:\n"
         f"{lines or 'None in this Conversation.'}"
     )
 
 
-class HeldJourneyNotes:
-    """Writes the Held Journey note for the Casual Planner."""
+def describe_held_journey(
+    repositories: Repositories,
+    user_id: UUID,
+    journey_id: UUID | None,
+    recent: RecentMessages,
+) -> str:
+    """Write the Held Journey note for a Casual reply that holds a Journey.
 
-    def __init__(self, repositories: Repositories) -> None:
-        """Set up the writer.
+    Args:
+        repositories: Where Journeys, Formulations and Stage Plans are stored.
+        user_id: The User being answered.
+        journey_id: The Direction record's Held Journey; None for none.
+        recent: The Recent Messages, ending with the Message.
 
-        Args:
-            repositories: Where Journeys, Formulations and Stage Plans are
-                stored.
-        """
-        self._repositories = repositories
-
-    def describe(
-        self, user_id: UUID, journey_id: UUID | None, recent: RecentMessages
-    ) -> str:
-        """Write the note for a Casual reply that holds a Journey.
-
-        Args:
-            user_id: The User being answered.
-            journey_id: The Direction record's Held Journey; None for none.
-            recent: The Recent Messages, ending with the Message.
-
-        Returns:
-            The note; "" when no Journey is held, or it is gone or has no
-            step left.
-        """
-        if journey_id is None:
-            return ""
-        journeys = self._repositories.journeys.list_for_user(user_id)
-        journey = next((item for item in journeys if item.id == journey_id), None)
-        step = next_step(journey) if journey is not None else None
-        if journey is None or step is None:
-            return ""
-        names = journey_names(
-            [journey], formulations_by_id(self._repositories, user_id)
-        )
-        messages = [
-            message
-            for message in recent.messages
-            if message.conversation_id == recent.conversation_id
-        ]
-        plans = self._repositories.stage_plans.list_for_conversation(
-            recent.conversation_id
-        )
-        return describe_held_journey_for_casual_planner(
-            journey_name(journey.stage, names.get(journey.id)),
-            journey.stage,
-            step.step,
-            answered_on_journey(journey.id, plans, messages),
-        )
+    Returns:
+        The note; "" when no Journey is held, or it is gone or has no step
+        left.
+    """
+    if journey_id is None:
+        return ""
+    journeys = repositories.journeys.list_for_user(user_id)
+    journey = next((item for item in journeys if item.id == journey_id), None)
+    step = next_step(journey) if journey is not None else None
+    if journey is None or step is None:
+        return ""
+    names = journey_names([journey], formulations_by_id(repositories, user_id))
+    messages = [
+        message
+        for message in recent.messages
+        if message.conversation_id == recent.conversation_id
+    ]
+    plans = repositories.stage_plans.list_for_conversation(recent.conversation_id)
+    return describe_held_journey_for_casual_planner(
+        journey_name(journey.stage, names.get(journey.id)),
+        journey.stage,
+        step.step,
+        answered_on_journey(journey.id, plans, messages),
+    )

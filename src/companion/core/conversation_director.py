@@ -40,11 +40,11 @@ from companion.core.direction_rules import (
     describe_listed_journey,
     fallback_choice,
     handoff_choice,
-    held_journey_id,
     hold_for_commitment,
     marked_due_id,
     name_direction,
     ongoing_journey_id,
+    pick_held_journey_id,
     reached_natural_stop,
     read_director_choice,
     skip_reason,
@@ -159,9 +159,9 @@ def describe_for_director(
     Returns:
         The time, the Understanding, any Journey gaps filled since their
         last message, the current Direction, the earlier Directions, the
-        Journeys it may pick (the Due Journey marked), the Held Journey, or
-        else a natural stop, the Direct ask when it may pick one and the
-        recent messages.
+        Journeys it may pick (the Due Journey marked), the Held Journey, a
+        natural stop while no Journey is due, the Direct ask when it may
+        pick one and the recent messages.
     """
     earlier_lines = "\n".join(
         describe_direction_record(record, names) for record in earlier
@@ -173,10 +173,9 @@ def describe_for_director(
     held_note = describe_held_journey_for_director(
         current.held_journey_id if current is not None else None, listed
     )
-    if held_note:
-        stop_section = f"{held_note}\n\n"
-    else:
-        stop_section = f"{NATURAL_STOP_NOTE}\n\n" if natural_stop else ""
+    show_stop = natural_stop and marked_due_id(listed) is None
+    stop_note = NATURAL_STOP_NOTE if show_stop else ""
+    stop_section = "".join(f"{note}\n\n" for note in (held_note, stop_note) if note)
     return (
         f"Time where they are: {format_local_time(snapshot.local_now)}\n\n"
         f"The Understanding of their latest message:\n"
@@ -374,7 +373,7 @@ class ConversationDirector:
             drifted=drift.counted,
             direct_ask=choice.direct_ask,
             due_journey_id=marked_due_id(listed),
-            held_journey_id=held_journey_id(
+            held_journey_id=pick_held_journey_id(
                 choice, current, listed, upset=struggling or safeguard_set_off
             ),
         )

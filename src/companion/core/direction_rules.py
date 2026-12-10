@@ -88,9 +88,9 @@ NATURAL_STOP_NOTE = (
 )
 HELD_NOTE = (
     "Held Journey: {item} was under way when they got upset, so Zeph went "
-    "Casual to listen. It is still open and marked due. Go back to it at a "
-    "calm message, where it left off; while they are still upset, stay Casual. "
-    "Going back to it is not a Drift."
+    "Casual to listen. It is still open. Go back to it at a calm message, "
+    "where it left off, when it is the Due Journey; while they are still "
+    "upset, stay Casual. Going back to it is not a Drift."
 )
 NO_FORMULATION_NAMES: Mapping[JourneyStage, str] = {
     JourneyStage.UNDERSTAND: "What they asked help with",
@@ -336,8 +336,9 @@ def due_journey(
     most supporting Observations, oldest first on a tie. An agreed
     Follow-up time wins over everything, so none is due while one has come,
     and a commitment follow-up to ask by today goes first. Next comes the
-    Held Journey, while it may be picked and is active, even after a natural
-    stop: it was left mid-step only because they were upset.
+    Held Journey, while it may be picked, is active and doesn't wait for an
+    agreed time still to come, even after a natural stop: it was left
+    mid-step only because they were upset.
 
     Args:
         journeys: The User's Journeys.
@@ -363,6 +364,7 @@ def due_journey(
             if journey.id == facts.held_journey_id
             and journey.id in shown
             and journey.status == JourneyStatus.ACTIVE
+            and not waits_for_agreed_time(journey, now)
         ),
         None,
     )
@@ -620,7 +622,7 @@ def ongoing_journey_id(current: DirectionRecord | None) -> UUID | None:
     return current.journey_id or current.held_journey_id
 
 
-def held_journey_id(
+def pick_held_journey_id(
     choice: DirectionChoice,
     current: DirectionRecord | None,
     listed: Sequence[ListedJourney],
@@ -633,7 +635,8 @@ def held_journey_id(
     calm Casual reply keeps the hold while that Journey may still be picked,
     so the Director can go back to it at the next calm message. Any
     Journey Direction ends it; a Casual the Director picks off a Journey
-    holds nothing, as before.
+    holds nothing, as before. A Direct ask is never held: it has no step to
+    come back to, and the Director spots a new ask anyway.
 
     Args:
         choice: The Direction picked for this reply.

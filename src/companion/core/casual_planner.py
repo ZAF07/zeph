@@ -17,7 +17,7 @@ from companion.core.curiosities import (
     offered_under,
     why_none_asked,
 )
-from companion.core.held_journeys import HeldJourneyNotes
+from companion.core.held_journeys import describe_held_journey
 from companion.core.learning_aims import (
     describe_carried_aim,
     describe_learning_aim_shape,
@@ -1375,8 +1375,8 @@ class CasualPlanner:
                 previous_aim.aim if previous_aim is not None else None,
                 check_in_aim,
                 life_areas=list_life_areas(self._repositories),
-                held_journey=HeldJourneyNotes(self._repositories).describe(
-                    snapshot.user.id, held_journey_id, recent
+                held_journey=describe_held_journey(
+                    self._repositories, snapshot.user.id, held_journey_id, recent
                 ),
             ),
             reminded,

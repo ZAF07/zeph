@@ -11,17 +11,17 @@ from companion.core.direction_rules import (
     decide_drift,
     describe_held_journey_for_director,
     due_journey,
-    held_journey_id,
     hold_for_commitment,
     journeys_to_list,
     ongoing_journey_id,
+    pick_held_journey_id,
 )
 from companion.core.held_journeys import (
     AnsweredAsk,
     answered_on_journey,
     describe_held_journey_for_casual_planner,
 )
-from companion.core.journey_rules import new_journey, start_step
+from companion.core.journey_rules import new_journey, schedule_step, start_step
 from companion.core.models import (
     ConversationMessage,
     Direction,
@@ -49,7 +49,7 @@ def test_going_casual_because_they_are_upset_holds_the_current_journey() -> None
     items = listed(JourneyStage.UNDERSTAND)
     current = record(Direction.UNDERSTAND, items[0].journey_id, held=15)
 
-    held = held_journey_id(casual(), current, [], upset=True)
+    held = pick_held_journey_id(casual(), current, [], upset=True)
 
     assert held == items[0].journey_id
 
@@ -58,7 +58,7 @@ def test_a_journey_already_held_stays_held_while_they_are_still_upset() -> None:
     journey_id = uuid4()
     current = replace(record(Direction.CASUAL, None), held_journey_id=journey_id)
 
-    assert held_journey_id(casual(), current, [], upset=True) == journey_id
+    assert pick_held_journey_id(casual(), current, [], upset=True) == journey_id
 
 
 def test_a_calm_casual_reply_keeps_the_hold_while_the_journey_is_listed() -> None:
@@ -67,8 +67,8 @@ def test_a_calm_casual_reply_keeps_the_hold_while_the_journey_is_listed() -> Non
         record(Direction.CASUAL, None), held_journey_id=items[0].journey_id
     )
 
-    kept = held_journey_id(casual("A light reply."), current, items, upset=False)
-    gone = held_journey_id(casual("A light reply."), current, [], upset=False)
+    kept = pick_held_journey_id(casual("A light reply."), current, items, upset=False)
+    gone = pick_held_journey_id(casual("A light reply."), current, [], upset=False)
 
     assert kept == items[0].journey_id
     assert gone is None
@@ -81,15 +81,19 @@ def test_going_back_to_a_journey_ends_the_hold() -> None:
     )
     back = DirectionChoice(Direction.UNDERSTAND, items[0].journey_id, "Back to it.")
 
-    assert held_journey_id(back, current, items, upset=False) is None
+    assert pick_held_journey_id(back, current, items, upset=False) is None
 
 
 def test_the_director_going_casual_off_a_journey_holds_nothing() -> None:
     items = listed(JourneyStage.UNDERSTAND)
     current = record(Direction.UNDERSTAND, items[0].journey_id)
 
-    by_director = held_journey_id(casual("They want to stop."), current, items, False)
-    kept_drifting = held_journey_id(casual(KEPT_DRIFTING_REASON), current, items, False)
+    by_director = pick_held_journey_id(
+        casual("They want to stop."), current, items, False
+    )
+    kept_drifting = pick_held_journey_id(
+        casual(KEPT_DRIFTING_REASON), current, items, False
+    )
 
     assert by_director is None
     assert kept_drifting is None
@@ -128,6 +132,26 @@ def test_the_held_journey_is_due_even_after_a_natural_stop() -> None:
     assert stopped == held.id
     assert first == held.id
     assert without is None
+
+
+def test_a_held_journey_waiting_for_an_agreed_time_is_not_due() -> None:
+    made = new_journey(USER_ID, uuid4(), JourneyStage.UNDERSTAND, NOW)
+    held = schedule_step(made, made.steps[0].id, NOW + timedelta(days=1), NOW)
+    items = journeys_to_list(
+        [held], ListingFacts(names={}), Tier.ACT, NOW, False, held.id
+    )
+
+    assert (
+        due_journey([held], items, DueFacts({}, 5, held_journey_id=held.id), NOW)
+        is None
+    )
+
+
+def test_a_direct_ask_is_never_held() -> None:
+    journey_id = uuid4()
+    current = replace(record(Direction.ACT, journey_id), direct_ask=True)
+
+    assert pick_held_journey_id(casual(), current, [], upset=True) is None
 
 
 def test_a_commitment_follow_up_lets_the_held_journey_be_picked() -> None:
