@@ -50,3 +50,35 @@ The weekly-cap change (count starts only) is issue 02. Overdue is issue 04. Refl
 None. Can start immediately.
 
 ## Comments
+
+### 10 Dec 2026: built, tests and running-app evidence
+
+**What changed**
+
+- `core/direction_rules.py`: `due_journey` picks the one Due Journey among the Journeys the Director may pick (carry on, oldest first > a Reflect or Act Journey with its invitation waiting > a Formulation's unstarted Understand Journey with the most supporting Observations, oldest on a tie). Skips paused (resting) Journeys, a step waiting for an agreed time still to come, and unstarted ones while the active limit is full; none while an agreed Follow-up time has come. `mark_due` shows it as "Due Journey: Zeph should start or carry this on at the next Opening". `reached_natural_stop` (a step reached since the Journey was first picked in the Conversation, or the ask to go on after Drift) stops any Due Journey for the rest of the Conversation, and the Director gets `NATURAL_STOP_NOTE`.
+- `core/journey_rules.counts_toward_active`: started Understand Journeys count; resting ones don't. `core/home.py` still leaves Formulation Understand Journeys off Home, so no hypothesis shows there during Explore.
+- `core/stage_planner.re_anchor_note`: a started Reflect or Act Journey with no plan yet in this Conversation gets a re-anchor line in its Brief.
+- Director prompt: Opening rules, "a Due Journey at an Opening is a reason to change", "a calm moment while a Due Journey is listed is not unsure". Migration 0161 reloads it with `reload_prompt_unless_edited` (prod's stored prompt hash is the old seed's, `39dae1dd…`, checked read-only, so prod gets the new one).
+- Director Eval: `due` on case Journeys (also in the case shape) and 8 cases: haha yeah, hello, lull, wrap-up, mid-story, upset, leaving, carry on before start. **Not run** (Evals cost money).
+
+**Decisions (where the issue left room)**
+
+- A due Reflect or Act Journey with a waiting invitation wins the slot but is not marked for the Director (`mark_due`), as the issue says: the Casual reply still asks it until issue 03.
+- One Journey per Conversation is shown to the Director as a note, not forced in code: the Director may still hold that Journey when their latest message carries on its work or answers what Zeph just asked (e.g. reacting to a just-shared reason at Validate). Otherwise the chat stays Casual.
+- "Oldest first" for carrying on, too.
+
+**Checks:** `uv run pytest` full suite 3249 passed, 2 failed before the fix (both pinned the Director Eval case list; fixed, then 100/100 in those files). `ruff check`, `ruff format --check`, `mypy` (381 files) pass.
+
+**Running app (`/run`, worktree stack, real models, chat channel logged, not sent).** A full prod copy was refused by the permission check (it holds the friend's data too), so the owner's situation was rebuilt: 5 unstarted Understand Journeys with the owner's names and supporting counts read read-only from prod (7, 5, 2, 2, 1), made-up quotes, Act Tier, `journeys_active_at_once` and `journey_asks_per_week` 5 as in prod.
+
+- User 1, "hey! how's your day going": the Director's list marked only "[3] when someone they count on seems to pull back: Understand, step Explore, active, ready to share, Due Journey: …". It picked it: "First reply, a calm greeting is an Opening; Due Journey 3 should start quietly." With 7 supporting Observations the Formulation was ready to share, so code reached Explore at once and planned Share (ADR-0045 rule, unchanged).
+- User 1 after Share was reached in the Conversation, "lol maybe. anyway what should I get for lunch": no Due marker in the list, the natural-stop note shown, Casual ("the Journey already reached a natural stop").
+- User 1, Conversation ended by moving its times back 2 hours (processed by the scheduler), then "heyy back from lunch": "Current Direction: none yet", "[3] … step Validate, active, Due Journey: …", picked "First reply of a new conversation is an Opening, and Journey 3 is the Due Journey; carrying it on at Validate."
+- User 2, "ok so my sister called me last night and … she's moving overseas and": Due marker shown, Director asked, Casual: "They're mid-story about their sister's news, not an Opening".
+- User 2, "honestly I'm so upset …" and "it's fine, I'll talk to her this weekend …": struggling, so Casual with no Director call (`asked_director` false, "They are struggling: Casual, to listen.").
+- User 2, "haha yeah": "Their wry 'haha yeah' is a calm lull wrapping the sister topic; the Due Journey … is an Opening to start quietly." Reply: "That wry little laugh is very familiar. Want to hear my theory about what happens when someone close to us pulls back? No pressure if you'd rather leave it." The reason was not said.
+- Explore moving to in progress (a Formulation not yet ready to share) is covered by the Seam 1 test `test_a_short_reply_in_a_casual_chat_starts_explore_on_the_due_journey`; in the owner-like data every lead Formulation was already ready to share, so Explore was reached at once.
+
+**Found, not caused by this issue:** with User 1 the reply twice ignored the Share planner's "ask whether they want to hear it", then "haha yeah" was read as a yes and the reason was shared and Share reached on "haha yeah". Filed as conversation-director issue 15. Zeph leading into Share makes it more likely; worth fixing before or with issue 03.
+
+**Note for the owner:** in prod the owner's "pull back" Formulation is ready to share, so the first Opening will go straight to asking whether they want to hear it, not to quiet Explore questions. Issue 02 removes the share limits, so after it all ready Formulations behave this way.
