@@ -14,8 +14,8 @@ from tests.test_curiosity_goals import store_prompts
 from tests.test_photo_viewing import stored_setting
 from tests.test_understanding_migrations import downgrade_to
 
-BEFORE = "0164"
-SEED_PROMPTS_BEFORE = Path(__file__).parent / "seed_prompts_before_0165"
+BEFORE = "0165"
+SEED_PROMPTS_BEFORE = Path(__file__).parent / "seed_prompts_before_0166"
 RELOADED_PROMPTS = ("conversation_director_prompt", "check_in_prompt")
 EDITED = "Decide. (Edited by an Admin.)"
 DUE_JOURNEY_KIND = "Picking up where we left off"

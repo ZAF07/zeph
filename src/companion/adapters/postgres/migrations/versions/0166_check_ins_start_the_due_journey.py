@@ -10,8 +10,8 @@ the weekly cap (`starts_journey`) until a reply's Journey ask counts it. The
 Director's and the Check-in model's prompts are reloaded where no Admin
 edited them.
 
-Revision ID: 0165
-Revises: 0164
+Revision ID: 0166
+Revises: 0165
 Create Date: 2026-12-10
 """
 
@@ -22,8 +22,8 @@ from alembic import op
 
 from companion.adapters.postgres.prompt_reload import reload_prompt_unless_edited
 
-revision: str = "0165"
-down_revision: str | None = "0164"
+revision: str = "0166"
+down_revision: str | None = "0165"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
@@ -34,7 +34,7 @@ DUE_JOURNEY_KIND_DESCRIPTION = (
 )
 PREVIOUS_SEED_HASHES = {
     "conversation_director_prompt": (
-        "6efe3f0007010ae02066c0267203a631857f5e6fc14989b70bbe6947ab3a1bb7"
+        "9203a68c7c5ae26eb0849c8a03c7257d17de74719e6317eb8c9703ffb32b6936"
     ),
     "check_in_prompt": (
         "1e04b5cca98173da8fc48dd12542db3f252abb08f15c2ad50c5bc0658eb7708c"
