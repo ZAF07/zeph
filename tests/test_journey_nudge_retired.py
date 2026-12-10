@@ -16,33 +16,9 @@ from tests.test_conversation_director import (
     started_reflect_journey,
 )
 from tests.test_journeys import World, world
+from tests.test_planner_split import casual_sees, casual_turn, reply_brief
 
 __all__ = ["world"]
-
-
-def casual_turn(world: World, message: str, casual_answer: str | None = None) -> None:
-    """Send a message the Director keeps Casual, a minute later.
-
-    Args:
-        world: The running app.
-        message: The User's text.
-        casual_answer: What the Casual Planner answers; None for a plain form.
-    """
-    world.clock.advance(timedelta(minutes=1))
-    world.chat_model.script_director(director_answer("casual", None, "Chatting."))
-    world.chat_model.script_casual_planner(casual_answer or casual_planner_answer())
-    world.chat_model.script("haha nice")
-    send_to_webhook(world.client, telegram_text_update(message))
-
-
-def casual_sees(world: World) -> str:
-    """What the latest Casual Planner call was given."""
-    return world.chat_model.casual_planner_calls[-1].history[0].text
-
-
-def reply_brief(world: World) -> str:
-    """The instructions of the latest reply."""
-    return world.chat_model.calls[-1].instructions
 
 
 def old_nudge_answer() -> str:

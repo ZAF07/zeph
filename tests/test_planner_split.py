@@ -12,6 +12,7 @@ from tests.fakes import (
     FakeEmbedder,
     FakeScheduler,
     ScriptedChatModel,
+    casual_planner_answer,
     director_answer,
     stage_plan_answer,
     without_times,
@@ -24,7 +25,6 @@ from tests.test_formulation_sharing import (
     MISSING_EVIDENCE,
     PLEASING_HYPOTHESIS,
 )
-from tests.test_journey_nudge_retired import casual_sees, casual_turn
 from tests.test_journeys import MEANING_AIM, World, rows, world
 from tests.test_woven_in_check_ins import (
     CHECK_IN_DUE,
@@ -33,6 +33,31 @@ from tests.test_woven_in_check_ins import (
 )
 
 __all__ = ["world"]
+
+
+def casual_turn(world: World, message: str, casual_answer: str | None = None) -> None:
+    """Send a message the Director keeps Casual, a minute later.
+
+    Args:
+        world: The running app.
+        message: The User's text.
+        casual_answer: What the Casual Planner answers; None for a plain form.
+    """
+    world.clock.advance(timedelta(minutes=1))
+    world.chat_model.script_director(director_answer("casual", None, "Chatting."))
+    world.chat_model.script_casual_planner(casual_answer or casual_planner_answer())
+    world.chat_model.script("haha nice")
+    send_to_webhook(world.client, telegram_text_update(message))
+
+
+def casual_sees(world: World) -> str:
+    """What the latest Casual Planner call was given."""
+    return world.chat_model.casual_planner_calls[-1].history[0].text
+
+
+def reply_brief(world: World) -> str:
+    """The instructions of the latest reply."""
+    return world.chat_model.calls[-1].instructions
 
 
 def test_the_casual_planners_call_shows_no_step_goal_exit_criteria_or_formulation(

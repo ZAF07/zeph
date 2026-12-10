@@ -1024,23 +1024,6 @@ def is_resting_after_brush_offs(journey: Journey) -> bool:
     )
 
 
-def is_resting(journey: Journey, now: datetime) -> bool:
-    """Say whether a Journey is resting now, after a "no" or two brush-offs.
-
-    Args:
-        journey: The Journey.
-        now: The current time.
-
-    Returns:
-        True while it is paused and its rest hasn't ended.
-    """
-    return (
-        journey.status == JourneyStatus.PAUSED
-        and journey.pause_until is not None
-        and journey.pause_until > now
-    )
-
-
 def apply_user_raised(journey: Journey, now: datetime) -> Journey:
     """Record that the User raised a Journey's topic themselves.
 

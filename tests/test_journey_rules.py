@@ -17,7 +17,6 @@ from companion.core.journey_rules import (
     finish_change,
     follow_up_step_of,
     hold_follow_up,
-    is_resting,
     is_started,
     is_woven_follow_up,
     may_start_another,
@@ -202,8 +201,6 @@ def test_one_brush_off_counts_and_two_rest_the_journey_for_the_set_time() -> Non
     assert (once.status, once.brush_offs) == (JourneyStatus.ACTIVE, 1)
     assert (twice.status, twice.brush_offs) == (JourneyStatus.PAUSED, 2)
     assert twice.pause_until == NOW + timedelta(days=3)
-    assert is_resting(twice, NOW + timedelta(days=2, hours=23))
-    assert not is_resting(twice, NOW + timedelta(days=3))
 
 
 def test_the_user_raising_it_resumes_a_journey_paused_by_brush_offs() -> None:
@@ -229,8 +226,6 @@ def test_a_first_no_pauses_for_the_set_time_and_a_second_ends_it() -> None:
     assert first.status == JourneyStatus.PAUSED
     assert first.no_count == 1
     assert first.pause_until == NOW + timedelta(days=7)
-    assert is_resting(first, NOW + timedelta(days=6))
-    assert not is_resting(first, NOW + timedelta(days=7))
     assert apply_no(first, NOW, LIMITS.pause_after_no) is None
 
 
