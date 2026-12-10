@@ -64,6 +64,9 @@ The User never got a lean or a plain answer until code went Casual.
 - Prod is at migration 0166. `understand_stage_planner_prompt` hash `acff1603…`: the owner's own rewrite, the same text as `.scratch/conversation-director/prod-prompt-copies/understand_stage_planner_prompt.prod-2026-12-10.txt`. **0170 keeps it.** The prod chat ran on this text, so the change only reaches prod once it's merged by hand.
 - Hand-merge steps (paste spots checked against prod's text) are in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`, section "0170". In short: under PLANNING THE NEXT REPLY, after the last point, add the four "At Validate and Recognise" rules; under 3. Validate, after "Use specific experiences rather than abstract agreement.", add "If they already told a real moment, don't ask for another unless it tests a different part." Wrapped answers are read in prod without any merge, because that part is code.
 
+**Done in prod (10 Dec 2026, at the owner's request):** these rules were added to prod's stored `understand_stage_planner_prompt` by a guarded SQL update over `ssh zeph-deploy` (only if the stored hash was still `acff1603…`), together with issue 17's "Just revised" point. New stored hash `f29d264d…`, `updated_by` the owner. Nothing left to paste after the deploy.
+
+
 ### Evidence
 
 - **Criterion 1** (wrapped answers read): `tests/test_wrapped_planner_answers.py` checks prose before the JSON, ```json marks, and both together for `read_stage_plan_form`, `read_act_ask_field` and `read_step_verdict`, plus answers with no JSON object. The Seam 1 tests also send wrapped plans; they were red on the old reader.

@@ -75,6 +75,9 @@ The revise code already works. The problem is the Exit criteria and the Step Che
 3. Under AVAILABLE CONTEXT, after "their Journeys,", add: `a "Just revised" line when the possible reason was just rewritten,`
 4. Save. Even before you merge it, the reply after a revise still names what didn't fit, because code puts that note in the Reply Brief.
 
+**Done in prod (10 Dec 2026, at the owner's request):** these rules were added to prod's stored `understand_stage_planner_prompt` by a guarded SQL update over `ssh zeph-deploy` (only if the stored hash was still `acff1603…`), together with issue 17's "Just revised" point. New stored hash `f29d264d…`, `updated_by` the owner. Nothing left to paste after the deploy.
+
+
 ### Evidence
 
 - **Criterion 1** (a real moment against one part → Revised with a word-for-word quote, rewritten through the revise path):

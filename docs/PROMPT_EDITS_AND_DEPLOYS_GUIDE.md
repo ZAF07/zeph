@@ -485,6 +485,9 @@ Prod is at 0166 (checked 10 Dec 2026, read-only). Its stored prompt (hash `acff1
 
 Without them, prod's planner keeps asking for "one real moment" or "one specific friend" after the User already gave some, as in the 10 Dec chat. Wrapped answers (prose before the JSON, or ```json marks) are read either way: that part is code.
 
+**Done in prod (10 Dec 2026, at the owner's request):** these rules were added to prod's stored `understand_stage_planner_prompt` by a guarded SQL update over `ssh zeph-deploy` (only if the stored hash was still `acff1603…`), together with issue 17's "Just revised" point. New stored hash `f29d264d…`, `updated_by` the owner. Nothing left to paste after the deploy.
+
+
 ### 0171: the Casual Planner thinks with the full knowledge item and writes a point (10 Dec 2026)
 
 0171 changes `casual_planner_prompt` (knowledge-steering issue 01). It reloads only if you never edited it.
