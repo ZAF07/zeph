@@ -1,0 +1,1392 @@
+{
+  "framework": {
+    "slug": "positive-psychology",
+    "name": "Positive psychology",
+    "domain": "psychology",
+    "description": "Research on what helps people do well, not only on what goes wrong: positive emotions, strengths, meaning, good relationships, and practices such as savouring and gratitude that may build them.",
+    "purpose": "Offer small, tested things a person can try to notice and build on what is already good in their life, alongside work on what troubles them.",
+    "limitations": "Many effects are small and some early findings have not held up. Practices can feel forced or dismissive when someone is struggling, and \"think positive\" must never replace taking a problem seriously. Zeph should suggest, not prescribe."
+  },
+  "item": {
+    "slug": "reaching-out",
+    "name": "Reaching out (it's welcomed more than you think)",
+    "type": "practice"
+  },
+  "version": {
+    "definition": "Reaching out is starting a brief contact yourself, such as a short message, call, note or small gift, with someone you like, often someone you have drifted from, just to check in or show you are thinking of them. It is the short first step of getting in touch, not a planned deep conversation with someone already close.",
+    "explanation": "From the inside, a message to someone you have drifted from can feel riskier than it often turns out to be: people put it off because the other person \"might not want to hear from me\", or because it would be awkward after so long. In studies of ordinary adults, the people contacted were, on average, gladder than the senders guessed, so this practice is a small way to test that guess rather than a leap of faith. Zeph could explore who the person still feels warmly about, what they expect would happen if they got in touch, and what has stopped them so far. It helps to be honest about what it offers: a contact that is often more welcome than people fear, not a cure for feeling alone.",
+    "mechanism": "Epley and colleagues propose that people hold back because senders and receivers notice different things, the other person's response is uncertain, and avoiding contact means they never find out their fears were wrong. Liu and colleagues suggest one reason receivers are gladder than expected: they focus on the pleasant surprise of being thought of. The practice works on the guess directly: writing down what you expect, sending the message and comparing what happened gives the evidence that avoiding contact holds back. Repeated experience does make social guesses more accurate, as seen in a week-long study of students talking to strangers.",
+    "components": [
+      {
+        "name": "The guess",
+        "description": "Writing down beforehand how glad you think they will be and what you fear might happen."
+      },
+      {
+        "name": "The small contact",
+        "description": "One short, warm message, call or note to someone you like, with no reason or perfect wording needed."
+      },
+      {
+        "name": "The comparison",
+        "description": "Looking back afterwards at what really happened and how it matched the guess you wrote down."
+      }
+    ],
+    "indicators": [
+      "says a friend they've lost touch with \"probably doesn't want to hear from me\", while still talking about them warmly",
+      "drafts a message to an old friend, then deletes it because it would be \"weird after so long\"",
+      "says they always wait for others to get in touch first, and that \"if they cared, they'd have messaged\"",
+      "holds back from thanking or supporting someone because \"I won't say it right\"",
+      "says a friend was \"just being polite\" last time they met, so they won't suggest meeting again",
+      "puts off asking a friend for a small favour or some company because \"I'd just be a burden\""
+    ],
+    "applicability": [
+      "When a person talks about someone they have drifted from and still like, and says they haven't got in touch because the other person might not want to hear from them or it would be awkward after so long.",
+      "When they say they want more contact with people but describe waiting for others to make the first move.",
+      "When they hold back thanks, support or a small request because they expect it to land badly or to be a burden.",
+      "When a person recognises a loop of expecting a cool response and pulling back, and wants a small, low-risk step to test that expectation; offer it as a test, not as a fix for loneliness."
+    ],
+    "limitations": [
+      "The evidence shows people are gladder to hear from you than you guess; it does not show this practice lowers loneliness. No trial has tested it against loneliness, so Zeph never promises that it will.",
+      "The findings come from studies of ordinary adults, mostly Western students and online panels, not from lonely or very rejection-sensitive senders. Lonely people are more likely to read a slow or short reply as rejection, so the gap may not hold the same way for them.",
+      "The research covered pleasant ties that faded for no particular reason. It says nothing about friendships that ended in a painful falling-out, exes, or people who asked not to be contacted.",
+      "Myth: \"If they wanted to hear from me, they'd have reached out.\" In studies, both sides often hold back, and people contacted appreciated it more than senders guessed.",
+      "Myth: \"A message out of the blue is awkward and unwelcome.\" The gap between how glad senders guessed and how glad people were was largest when the contact was more surprising; the surprise seems to add to how glad people are.",
+      "Myth: \"I need the perfect words.\" People receiving a kind message seem to notice its warmth more than its wording.",
+      "Myth: \"One message will fix loneliness.\" Closeness tends to grow with time together over weeks; one message can start a friendship but does not make one.",
+      "A phone-call trial that lowered loneliness measured the people who were called, not the callers, so it is no evidence that reaching out helps the person doing it.",
+      "Not the same as closeness-conversation, a paced swap of personal questions with someone already close and willing; reaching out is the earlier step of starting contact. Not the same as browsing someone's feed, which in one study led to fewer messages, or as checking in again and again after no reply.",
+      "It is linked to loneliness and rejection sensitivity only as a small way to test fearful guesses about others. In students, practice talking to strangers lowered general fear of rejection, but it was not tested with lonely or rejection-sensitive people and is not a treatment for either.",
+      "Not reaching out is not always a problem to fix: someone may have chosen to let a tie go, have good reasons to keep distance, or come from a setting where contact works differently. Zeph asks what the person wants before suggesting a message."
+    ],
+    "aliases": [
+      "getting back in touch",
+      "checking in",
+      "reconnecting with an old friend",
+      "sending a thinking-of-you message",
+      "reaching out to old friends",
+      "staying in touch"
+    ],
+    "steps": [
+      {
+        "do": "Pick one person you used to get on well with and drifted from for no particular reason, or someone you see but rarely talk to. Skip anyone the contact ended badly with, an ex, or anyone who asked you not to get in touch.",
+        "how_long": "about 2 minutes",
+        "notice": "Whether thinking of them feels warm or tense; start with someone who feels warm."
+      },
+      {
+        "do": "Before you send anything, write down how glad you think they will be, from 0 to 10, and what you fear might happen.",
+        "how_long": "about 1 minute",
+        "notice": "The exact fear, such as \"they'll think it's weird\" or \"they won't reply\"."
+      },
+      {
+        "do": "Warm up by sending a quick hello to two or three people you are already in touch with.",
+        "how_long": "about 3 minutes",
+        "notice": "How ordinary it feels to send someone a short message."
+      },
+      {
+        "do": "Write a few warm lines: that you thought of them, a shared memory, or a plain \"how are you?\". If it has been a long time, you can name it lightly, such as \"it's been ages, I thought of you today\". No reason or perfect wording is needed.",
+        "how_long": "about 5 minutes",
+        "notice": "Any urge to keep polishing it; the person reading it will likely notice the warmth more than the wording."
+      },
+      {
+        "do": "Send it, then put the phone down and do something else for a while instead of waiting for the reply.",
+        "how_long": "a moment",
+        "notice": "The pull to keep checking, and that people reply late for many reasons that have nothing to do with you."
+      },
+      {
+        "do": "A day or two later, look back at the guess you wrote down and note what actually happened.",
+        "how_long": "about 2 minutes",
+        "notice": "Whether the fear came true, and how glad they seemed compared with your 0 to 10 guess."
+      },
+      {
+        "do": "If you want more practice, try one small reach-out a day for about a week, mixing messages with brief friendly chats with people around you, such as a neighbour, a barista or a colleague. One a day is only a suggestion and comes from no study; the one repeated programme was about a week of approaching strangers.",
+        "how_long": "a few minutes a day",
+        "notice": "Whether reaching out starts to feel easier, and whether your guesses get closer to what happens."
+      },
+      {
+        "do": "If someone replies warmly, suggest a call or a meet-up, and keep in touch over the next few weeks.",
+        "how_long": "one message, then time together over weeks",
+        "notice": "Which people you would like to see more of, since closeness tends to grow with time spent together."
+      }
+    ],
+    "dose": {
+      "how_long": "a few minutes for one short message; the studies used single brief messages or notes, and one 3-minute warm-up of messaging current friends",
+      "how_often": "no tested rhythm exists; one small reach-out a day is only a suggestion and comes from no study. The one repeated programme was about a week of approaching strangers",
+      "try_for": "about a week, the length of that programme, whose benefits were still there a week later; no length has been tested against loneliness",
+      "fact_check_id": "FC-020"
+    },
+    "signs_its_working": [
+      "They say messaging someone felt less awkward than they expected it to.",
+      "They notice their guesses about how people will respond are getting closer to what actually happens.",
+      "They send a message without drafting and deleting it several times first.",
+      "They mention someone replied warmly, such as \"so good to hear from you\", or seemed pleasantly surprised.",
+      "They have started a back-and-forth or a plan to meet with someone they had drifted from."
+    ],
+    "obstacles": [
+      {
+        "obstacle": "No reply, or a short reply",
+        "feels_like": "The silence feels like proof they didn't want to hear from you, and the old fear comes straight back.",
+        "way_through": "Give it a few days, remember people reply late for many reasons, and count it as one result rather than a verdict; try someone else too, and keep to one gentle follow-up at most."
+      },
+      {
+        "obstacle": "\"It's been too long\"",
+        "feels_like": "The gap makes the friend feel like a stranger, so any message feels like an intrusion.",
+        "way_through": "Warm up with a quick hello to people you already talk to, then name the gap lightly, such as \"it's been ages, I thought of you today\"."
+      },
+      {
+        "obstacle": "Wanting the perfect message",
+        "feels_like": "They rewrite the message again and again until the moment passes and nothing gets sent.",
+        "way_through": "Keep it to a few warm lines and send it; people receiving a kind message seem to notice the warmth more than the wording."
+      },
+      {
+        "obstacle": "Fear of being a burden",
+        "feels_like": "Asking for someone's time, help or company feels selfish, as if it would only be a nuisance.",
+        "way_through": "Ask for something small and specific; in studies, people were more willing to help, and felt better about helping, than askers guessed."
+      },
+      {
+        "obstacle": "Low energy or low mood",
+        "feels_like": "There is no energy to start anything social, so the message keeps waiting for a better day.",
+        "way_through": "Pick the smallest step, one line to one person, rather than waiting to feel like it; if feeling low goes on, talking to someone about that comes first."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "The person they want to contact hurt them, the contact ended in a painful or angry falling-out, it is an ex they are moving on from, or the other person asked not to be contacted.",
+        "why": "The research only covered pleasant ties that faded for no reason, so it cannot say the message will be welcome; explore what they want from that relationship, or think together about someone else to reach out to.",
+        "fact_check_id": "FC-015"
+      },
+      {
+        "situation": "They say a non-reply right now would crush them, they are already reading every silence or short reply as rejection, or they are feeling very low right now.",
+        "why": "Being ignored hurts, and lonely people are more likely to read a slow reply as rejection; hold off on the message and attend to how they are first, then, if it fits, talk through what a non-reply would mean and start with someone reliable.",
+        "fact_check_id": "FC-016"
+      },
+      {
+        "situation": "They feel very lonely or very sensitive to rejection and want to be told the other person will definitely be glad.",
+        "why": "The studies were of ordinary adults, not lonely or rejection-sensitive senders, so Zeph cannot promise the same result; offer it as a small test, never a guarantee.",
+        "fact_check_id": "FC-027"
+      },
+      {
+        "situation": "Fear of contacting or meeting people is so strong it stops them working, studying or getting through the day.",
+        "why": "Small self-help steps are not enough here; guidelines recommend proper psychological treatment, so gently suggest they talk to a doctor or therapist.",
+        "fact_check_id": "FC-019"
+      }
+    ],
+    "content": {}
+  },
+  "links": {
+    "targets": [
+      "loneliness",
+      "loneliness-loop",
+      "rejection-sensitivity"
+    ]
+  },
+  "sources": [
+    {
+      "key": "liu-2023",
+      "title": "The surprise of reaching out: Appreciated more than we think",
+      "authors": [
+        "Peggy J. Liu",
+        "SoYon Rim",
+        "Lauren Min",
+        "Kate E. Min"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1037/pspi0000402",
+      "url": "https://doi.org/10.1037/pspi0000402",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "apa-2022-reaching-out",
+      "title": "Friends enjoy being reached out to more than we think",
+      "authors": [
+        "American Psychological Association"
+      ],
+      "publication_year": 2022,
+      "type": "website",
+      "doi": null,
+      "url": "https://www.apa.org/news/press/releases/2022/07/friends-enjoy-being-reached",
+      "publisher": "American Psychological Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "APA press release",
+        "note": "Press release about Liu et al. 2023; used only for the sample size."
+      }
+    },
+    {
+      "key": "aknin-sandstrom-2024",
+      "title": "People are surprisingly hesitant to reach out to old friends",
+      "authors": [
+        "Lara B. Aknin",
+        "Gillian M. Sandstrom"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.1038/s44271-024-00075-8",
+      "url": "https://doi.org/10.1038/s44271-024-00075-8",
+      "publisher": "Springer Nature",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Communications Psychology"
+      }
+    },
+    {
+      "key": "kumar-epley-2018",
+      "title": "Undervaluing Gratitude: Expressers Misunderstand the Consequences of Showing Appreciation",
+      "authors": [
+        "Amit Kumar",
+        "Nicholas Epley"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1177/0956797618772506",
+      "url": "https://doi.org/10.1177/0956797618772506",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "dungan-2022",
+      "title": "Too Reluctant to Reach Out: Receiving Social Support Is More Positive Than Expressers Expect",
+      "authors": [
+        "James A. Dungan",
+        "David M. Munguia Gomez",
+        "Nicholas Epley"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1177/09567976221082942",
+      "url": "https://doi.org/10.1177/09567976221082942",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "kardas-2022",
+      "title": "Overly shallow?: Miscalibrated expectations create a barrier to deeper conversation",
+      "authors": [
+        "Michael Kardas",
+        "Amit Kumar",
+        "Nicholas Epley"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1037/pspa0000281",
+      "url": "https://doi.org/10.1037/pspa0000281",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "epley-2022-undersociality",
+      "title": "Undersociality: miscalibrated social cognition can inhibit social connection",
+      "authors": [
+        "Nicholas Epley",
+        "Michael Kardas",
+        "Xuan Zhao",
+        "Stav Atir",
+        "Juliana Schroeder"
+      ],
+      "publication_year": 2022,
+      "type": "review",
+      "doi": "10.1016/j.tics.2022.02.007",
+      "url": "https://doi.org/10.1016/j.tics.2022.02.007",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Trends in Cognitive Sciences"
+      }
+    },
+    {
+      "key": "epley-schroeder-2014",
+      "title": "Mistakenly seeking solitude",
+      "authors": [
+        "Nicholas Epley",
+        "Juliana Schroeder"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1037/a0037323",
+      "url": "https://doi.org/10.1037/a0037323",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Experimental Psychology: General"
+      }
+    },
+    {
+      "key": "sandstrom-2022-strangers",
+      "title": "Talking to strangers: A week-long intervention reduces psychological barriers to social connection",
+      "authors": [
+        "Gillian M. Sandstrom",
+        "Erica J. Boothby",
+        "Gus Cooney"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1016/j.jesp.2022.104356",
+      "url": "https://doi.org/10.1016/j.jesp.2022.104356",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "note": "Abstract only; the full paper could not be opened.",
+        "journal": "Journal of Experimental Social Psychology"
+      }
+    },
+    {
+      "key": "schroeder-2022",
+      "title": "Hello, stranger? Pleasant conversations are preceded by concerns about starting one",
+      "authors": [
+        "Juliana Schroeder",
+        "Donald Lyons",
+        "Nicholas Epley"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1037/xge0001118",
+      "url": "https://doi.org/10.1037/xge0001118",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Experimental Psychology: General"
+      }
+    },
+    {
+      "key": "boothby-2018",
+      "title": "The Liking Gap in Conversations: Do People Like Us More Than We Think?",
+      "authors": [
+        "Erica J. Boothby",
+        "Gus Cooney",
+        "Gillian M. Sandstrom",
+        "Margaret S. Clark"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1177/0956797618783714",
+      "url": "https://doi.org/10.1177/0956797618783714",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "flynn-lake-2008",
+      "title": "If you need help, just ask: Underestimating compliance with direct requests for help",
+      "authors": [
+        "Francis J. Flynn",
+        "Vanessa K. B. Lake"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.95.1.128",
+      "url": "https://doi.org/10.1037/0022-3514.95.1.128",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "zhao-epley-2022",
+      "title": "Surprisingly Happy to Have Helped: Underestimating Prosociality Creates a Misplaced Barrier to Asking for Help",
+      "authors": [
+        "Xuan Zhao",
+        "Nicholas Epley"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1177/09567976221097615",
+      "url": "https://doi.org/10.1177/09567976221097615",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "sandstrom-dunn-2014-weak-ties",
+      "title": "Social Interactions and Well-Being: The Surprising Power of Weak Ties",
+      "authors": [
+        "Gillian M. Sandstrom",
+        "Elizabeth W. Dunn"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1177/0146167214529799",
+      "url": "https://doi.org/10.1177/0146167214529799",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "sandstrom-dunn-2014-efficiency",
+      "title": "Is Efficiency Overrated? Minimal Social Interactions Lead to Belonging and Positive Affect",
+      "authors": [
+        "Gillian M. Sandstrom",
+        "Elizabeth W. Dunn"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1177/1948550613502990",
+      "url": "https://doi.org/10.1177/1948550613502990",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "note": "Crossref gives 2013 for the online-first date; the issue is 2014.",
+        "journal": "Social Psychological and Personality Science"
+      }
+    },
+    {
+      "key": "lasgaard-2026",
+      "title": "Are loneliness interventions effective for reducing loneliness? A meta-analytic review of 280 studies",
+      "authors": [
+        "Mathias Lasgaard",
+        "Pamela Qualter",
+        "Claus Løvschall",
+        "Lisbeth Mølgaard Laustsen",
+        "Michelle H. Lim",
+        "Sigrid Engelbrecht Sjøl",
+        "Lauren Burke",
+        "Emely Ek Blæhr",
+        "Helle Terkildsen Maindal",
+        "Anne-Sofie Hargaard",
+        "Robin Christensen",
+        "Julie Christiansen"
+      ],
+      "publication_year": 2026,
+      "type": "meta_analysis",
+      "doi": "10.1037/amp0001578",
+      "url": "https://doi.org/10.1037/amp0001578",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "American Psychologist"
+      }
+    },
+    {
+      "key": "masi-2011",
+      "title": "A Meta-Analysis of Interventions to Reduce Loneliness",
+      "authors": [
+        "Christopher M. Masi",
+        "Hsi-Yuan Chen",
+        "Louise C. Hawkley",
+        "John T. Cacioppo"
+      ],
+      "publication_year": 2011,
+      "type": "meta_analysis",
+      "doi": "10.1177/1088868310377394",
+      "url": "https://doi.org/10.1177/1088868310377394",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "note": "Crossref gives 2010 for the online-first date; the issue is 2011.",
+        "journal": "Personality and Social Psychology Review"
+      }
+    },
+    {
+      "key": "hickin-2021",
+      "title": "The effectiveness of psychological interventions for loneliness: A systematic review and meta-analysis",
+      "authors": [
+        "Nisha Hickin",
+        "Anton Käll",
+        "Roz Shafran",
+        "Sebastian Sutcliffe",
+        "Grazia Manzotti",
+        "Dean Langan"
+      ],
+      "publication_year": 2021,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.cpr.2021.102066",
+      "url": "https://doi.org/10.1016/j.cpr.2021.102066",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "kahlon-2021",
+      "title": "Effect of Layperson-Delivered, Empathy-Focused Program of Telephone Calls on Loneliness, Depression, and Anxiety Among Adults During the COVID-19 Pandemic: A Randomized Clinical Trial",
+      "authors": [
+        "Maninder K. Kahlon",
+        "Nazan Aksan",
+        "Rhonda Aubrey",
+        "Nicole Clark",
+        "Maria Cowley-Morillo",
+        "Elizabeth A. Jacobs",
+        "Rhonda Mundhenk",
+        "Katherine R. Sebastian",
+        "Steven Tomlinson"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1001/jamapsychiatry.2021.0113",
+      "url": "https://doi.org/10.1001/jamapsychiatry.2021.0113",
+      "publisher": "American Medical Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "JAMA Psychiatry"
+      }
+    },
+    {
+      "key": "hall-2019",
+      "title": "How many hours does it take to make a friend?",
+      "authors": [
+        "Jeffrey A. Hall"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1177/0265407518761225",
+      "url": "https://doi.org/10.1177/0265407518761225",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "note": "Crossref gives 2018 for the online-first date; the issue is 2019.",
+        "journal": "Journal of Social and Personal Relationships"
+      }
+    },
+    {
+      "key": "williams-2007",
+      "title": "Ostracism",
+      "authors": [
+        "Kipling D. Williams"
+      ],
+      "publication_year": 2007,
+      "type": "review",
+      "doi": "10.1146/annurev.psych.58.110405.085641",
+      "url": "https://doi.org/10.1146/annurev.psych.58.110405.085641",
+      "publisher": "Annual Reviews",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Annual Review of Psychology"
+      }
+    },
+    {
+      "key": "downey-feldman-1996",
+      "title": "Implications of rejection sensitivity for intimate relationships",
+      "authors": [
+        "Geraldine Downey",
+        "Scott I. Feldman"
+      ],
+      "publication_year": 1996,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.70.6.1327",
+      "url": "https://doi.org/10.1037/0022-3514.70.6.1327",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "cacioppo-hawkley-2009",
+      "title": "Perceived social isolation and cognition",
+      "authors": [
+        "John T. Cacioppo",
+        "Louise C. Hawkley"
+      ],
+      "publication_year": 2009,
+      "type": "review",
+      "doi": "10.1016/j.tics.2009.06.005",
+      "url": "https://doi.org/10.1016/j.tics.2009.06.005",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Trends in Cognitive Sciences"
+      }
+    },
+    {
+      "key": "hawkley-cacioppo-2010",
+      "title": "Loneliness Matters: A Theoretical and Empirical Review of Consequences and Mechanisms",
+      "authors": [
+        "Louise C. Hawkley",
+        "John T. Cacioppo"
+      ],
+      "publication_year": 2010,
+      "type": "review",
+      "doi": "10.1007/s12160-010-9210-8",
+      "url": "https://doi.org/10.1007/s12160-010-9210-8",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Annals of Behavioral Medicine"
+      }
+    },
+    {
+      "key": "nice-cg159",
+      "title": "Social anxiety disorder: recognition, assessment and treatment (CG159)",
+      "authors": [
+        "National Institute for Health and Care Excellence"
+      ],
+      "publication_year": 2013,
+      "type": "guideline",
+      "doi": null,
+      "url": "https://www.nice.org.uk/guidance/cg159",
+      "publisher": "National Institute for Health and Care Excellence",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "NICE clinical guideline"
+      }
+    },
+    {
+      "key": "bennett-levy-2004",
+      "title": "Oxford Guide to Behavioural Experiments in Cognitive Therapy",
+      "authors": [
+        "James Bennett-Levy",
+        "Gillian Butler",
+        "Melanie Fennell",
+        "Ann Hackmann",
+        "Martina Mueller",
+        "David Westbrook"
+      ],
+      "publication_year": 2004,
+      "type": "book",
+      "doi": "10.1093/med:psych/9780198529163.001.0001",
+      "url": "https://doi.org/10.1093/med:psych/9780198529163.001.0001",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "note": "A university-press handbook for therapists.",
+        "author_note": "These are the volume's editors; Crossref lists one chapter author (Khadj Rouf) as the book's author and the six editors under editor."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Reaching out means starting a brief contact yourself, such as a short message, call, note or small gift, with someone in your circle you like, often someone you have drifted from, mainly to check in or show you are thinking of them.",
+      "scope": "How the term is used in two separate lines of research with adults.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The two research lines frame it slightly differently: any contact with someone in your circle, or contact with someone you have lost touch with."
+      ],
+      "evidence": [
+        {
+          "source": "liu-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes reaching out as checking in on others with brief messages or showing you are thinking of them with small gifts, to someone in your social circle.",
+          "source_excerpt": "to check-in on how others are doing with brief messages"
+        },
+        {
+          "source": "aknin-sandstrom-2024",
+          "stance": "supports",
+          "source_locator": "Introduction and Study 1",
+          "evidence_summary": "Studies contacting someone you like and care about but have not been in touch with for some time, by visit, call, email or text.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "finding",
+      "statement": "In a series of experiments whose plans were published in advance, with nearly 6,000 people, those who reached out underestimated how much the person contacted appreciated it; the gap was larger when the contact was more surprising and when the two were less close.",
+      "scope": "Mostly US adults in online and lab studies; appreciation rated right after one contact.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Most of this comes from one paper by one lab; it measures appreciation right after one contact, not lasting closeness or loneliness."
+      ],
+      "evidence": [
+        {
+          "source": "liu-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reports a robust underestimation of how much others appreciate being reached out to, magnified when the contact is surprising and between more distant people.",
+          "source_excerpt": "a robust underestimation of how much other people appreciate being reached out to"
+        },
+        {
+          "source": "apa-2022-reaching-out",
+          "stance": "supports",
+          "source_locator": "Press release",
+          "evidence_summary": "Describes the paper's series of experiments with more than 5,900 participants.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "mechanism",
+      "statement": "Liu and colleagues suggest one reason for the gap: people who are contacted focus more on the pleasant surprise of being thought of than senders expect, and that focus goes with more appreciation. It is the authors' proposed account, not a proven cause.",
+      "scope": "Adults in one paper's experiments.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One paper; the authors call it evidence compatible with an account and one reason among others."
+      ],
+      "evidence": [
+        {
+          "source": "liu-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Responders are more focused on their feelings of surprise, and that focus predicts greater appreciation.",
+          "source_excerpt": "a focus on feelings of surprise in turn predicts greater appreciation"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "finding",
+      "statement": "When people thank someone, offer support or open up in conversation, they tend to expect the other person to feel more awkward and less pleased than they really do, and these gloomy guesses go with being less willing to do it.",
+      "scope": "Adults in lab and online experiments, mostly in the US.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Most of these studies come from one lab; the link between gloomy guesses and holding back is a correlation.",
+        "Guesses were more accurate with close friends, family and partners than with strangers."
+      ],
+      "evidence": [
+        {
+          "source": "kumar-epley-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People writing gratitude letters overestimated how awkward recipients would feel and underestimated how positive they would feel; these expectations went with willingness to express thanks.",
+          "source_excerpt": null
+        },
+        {
+          "source": "dungan-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Senders of support messages underestimated how positively recipients responded, and expectations predicted how likely they were to express support.",
+          "source_excerpt": null
+        },
+        {
+          "source": "kardas-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Deeper conversations with strangers felt less awkward and more connecting than people expected.",
+          "source_excerpt": null
+        },
+        {
+          "source": "liu-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A separate lab finds senders underestimate how much reach-outs are appreciated.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "statement": "Epley and colleagues propose three things keep people under-reaching: senders and receivers notice different things, the response is uncertain, and avoiding contact stops people learning their fears were wrong. Repeated experience does make guesses more accurate.",
+      "scope": "Adults in lab and field studies, mostly from one research group; the learning part also from a separate group's student study.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The three-part account is a review by the lab whose studies it summarises; only the learning part has independent support."
+      ],
+      "evidence": [
+        {
+          "source": "epley-2022-undersociality",
+          "stance": "supports",
+          "source_locator": "Main text",
+          "evidence_summary": "Names differing points of view, uncertain responses and lopsided learning as sources of mistaken social expectations.",
+          "source_excerpt": null
+        },
+        {
+          "source": "epley-schroeder-2014",
+          "stance": "supports",
+          "source_locator": "Experiments 4a and 4b",
+          "evidence_summary": "Underestimating others' interest in connecting keeps people from learning what social contact is really like.",
+          "source_excerpt": "keeps people from learning the actual consequences of social interaction"
+        },
+        {
+          "source": "sandstrom-2022-strangers",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "With repeated conversations, expectations grew more positive and accurate day by day.",
+          "source_excerpt": "grew more positive and accurate by the day"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "finding",
+      "statement": "Commuters asked to talk with a stranger had a more pleasant journey than those asked to keep to themselves, though others predicted the opposite; later, commuters' main worry was that starting a chat would go badly because the other person wouldn't want to talk.",
+      "scope": "Train and bus commuters in Chicago and London; brief chats with strangers.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "About strangers on public transport, not messages to people you know; one lab."
+      ],
+      "evidence": [
+        {
+          "source": "epley-schroeder-2014",
+          "stance": "supports",
+          "source_locator": "Experiments 1 and 2",
+          "evidence_summary": "Commuters who connected with a stranger had a more positive journey; separate participants predicted solitude would be nicer.",
+          "source_excerpt": null
+        },
+        {
+          "source": "schroeder-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Commuters expected that trying to start a conversation would be less pleasant than having one, because they thought others would not be interested.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "statement": "After real conversations, people tend to underestimate how much the other person liked them and enjoyed their company, called the liking gap; it was seen with strangers in the lab, new dorm mates over months, and workshop members.",
+      "scope": "Mostly students and workshop members; ratings straight after conversations.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "About face-to-face conversations, not messages."
+      ],
+      "evidence": [
+        {
+          "source": "boothby-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People systematically underestimated how much their conversation partners liked them, in the lab, among dorm mates over months, and in a workshop.",
+          "source_excerpt": "systematically underestimated how much their conversation partners liked them"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "In a game lasting about a week, in which university students repeatedly approached and talked to strangers, players became less pessimistic about being rejected and more confident in their conversation skills than a comparison group, and this lasted at least a week.",
+      "scope": "University students in the US and UK; talking to strangers.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "About strangers, not messaging people you know; the comparison group, who only watched strangers, also improved somewhat.",
+        "Not tested with people who are very sensitive to rejection."
+      ],
+      "evidence": [
+        {
+          "source": "sandstrom-2022-strangers",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A week-long game of repeatedly approaching strangers left people less pessimistic about rejection and more optimistic about their conversational ability, lasting at least a week.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "statement": "Most people have lost touch with a friend they still care about, yet fewer than a third messaged that friend when given the chance; in one study, first spending 3 minutes messaging current friends raised the share who did from about 31% to about 53%.",
+      "scope": "Convenience samples of adults in Western countries.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The warm-up result is one study of 194 people.",
+        "Trying to change people's beliefs about reaching out did not raise the share who did it."
+      ],
+      "evidence": [
+        {
+          "source": "aknin-sandstrom-2024",
+          "stance": "supports",
+          "source_locator": "Studies 3, 4 and 7",
+          "evidence_summary": "Fewer than one-third messaged an old friend; belief-changing interventions failed; a 3-minute warm-up messaging current friends raised reaching out from about 31% to about 53% compared with browsing social media.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "statement": "People asking for help tend to underestimate how willing others are to say yes, and how good helping makes the helper feel.",
+      "scope": "Mostly US adults; small requests set up by researchers.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Requests were small and set up in studies; bigger or repeated asks were not tested."
+      ],
+      "evidence": [
+        {
+          "source": "flynn-lake-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People underestimated by as much as half how likely others were to agree to a direct request for help.",
+          "source_excerpt": null
+        },
+        {
+          "source": "zhao-epley-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Help seekers underestimated others' willingness to help and how positive helpers would feel, and overestimated the inconvenience.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "finding",
+      "statement": "Small friendly interactions with acquaintances and even strangers are linked to more happiness and belonging on the days they happen; in one experiment, a brief chat with a barista lifted mood more than being efficient.",
+      "scope": "Mostly students in daily-diary studies; one small experiment with coffee-shop customers.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The diary results show a link, not a cause; both papers come from one lab."
+      ],
+      "evidence": [
+        {
+          "source": "sandstrom-dunn-2014-weak-ties",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Students felt happier and more belonging on days with more interactions with classmates than usual.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sandstrom-dunn-2014-efficiency",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A short social interaction with a barista gave more positive feeling than being efficient, with early evidence that belonging is the route.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "finding",
+      "statement": "Loneliness programmes lower loneliness by a small-to-moderate amount on average; psychological approaches, especially ones that work on unhelpful social thinking, have done best, though the certainty is low. None of them tested this practice.",
+      "scope": "Adults and older adults across many kinds of programme.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Certainty of the estimates is low or very low; designs and groups vary widely."
+      ],
+      "evidence": [
+        {
+          "source": "lasgaard-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across 280 studies, short-term effects in randomised trials were moderate on average, psychological interventions did best, and certainty was low or very low.",
+          "source_excerpt": null
+        },
+        {
+          "source": "masi-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Among randomised studies, interventions addressing unhelpful social thinking were the most successful.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hickin-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Meta-analysis of psychological interventions for loneliness.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "finding",
+      "statement": "In a trial with 240 mostly older, homebound adults, receiving short, warm phone calls from trained volunteers over 4 weeks lowered loneliness compared with no calls. It measured the people called, not the callers.",
+      "scope": "Older, mostly homebound adults receiving meal deliveries in the US.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One trial; one of two loneliness scales showed a clear change.",
+        "Not evidence that reaching out lowers the sender's own loneliness."
+      ],
+      "evidence": [
+        {
+          "source": "kahlon-2021",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Loneliness on the UCLA scale improved in the call group compared with controls; the second scale's change was not significant.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "finding",
+      "statement": "More hours spent together over weeks are linked to becoming closer friends, so one message can start a friendship but does not make one.",
+      "scope": "Adults and first-year university students; hours self-estimated.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Correlational, with self-estimated hours; not a recipe for a set number of hours."
+      ],
+      "evidence": [
+        {
+          "source": "hall-2019",
+          "stance": "supports",
+          "source_locator": "Studies 1 and 2",
+          "evidence_summary": "Hours spent together were linked to closer friendships and to growing closeness over 9 weeks among first-year students.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "The \"they'll be glad\" studies covered pleasant ties that faded for no particular reason, mostly with Western students and online panels; painful falling-outs, people who asked not to be contacted and exes were not studied, so the finding does not cover them.",
+      "scope": "The reach-out and lost-touch studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "No study shows harm in these cases; the research simply does not cover them."
+      ],
+      "evidence": [
+        {
+          "source": "aknin-sandstrom-2024",
+          "stance": "supports",
+          "source_locator": "Methods and Discussion",
+          "evidence_summary": "Participants named someone they lost touch with for no particular reason; falling-outs were excluded in Study 4; the authors note some friendships end on painful or angry terms and that samples were Western.",
+          "source_excerpt": "some friendships end on painful or angry terms"
+        },
+        {
+          "source": "liu-2023",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Reach-outs were to people in the sender's social circle in ordinary circumstances, with US samples.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "statement": "Being ignored, even briefly and even by strangers, hurts: it brings sadness and anger and threatens the sense of belonging, so a message with no reply can sting.",
+      "scope": "Mostly lab studies of being left out by strangers.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Most studies use lab games, not unanswered messages."
+      ],
+      "evidence": [
+        {
+          "source": "williams-2007",
+          "stance": "supports",
+          "source_locator": "Review",
+          "evidence_summary": "Brief episodes of being ignored or excluded bring sadness and anger and threaten basic needs such as belonging.",
+          "source_excerpt": null
+        },
+        {
+          "source": "downey-feldman-1996",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People who anxiously expect rejection readily see it and react strongly to it.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "statement": "Lonely people tend to watch for social threat and to expect and remember negative responses, so a slow or short reply is more likely to be read as rejection.",
+      "scope": "Adults in lab and survey studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The loneliness reviews come from one research group; rejection-sensitivity research adds a separate line."
+      ],
+      "evidence": [
+        {
+          "source": "cacioppo-hawkley-2009",
+          "stance": "supports",
+          "source_locator": "Review",
+          "evidence_summary": "Feeling socially isolated is linked to being on the lookout for social threat and to biases in attention and confirmation.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hawkley-cacioppo-2010",
+          "stance": "supports",
+          "source_locator": "Review",
+          "evidence_summary": "Loneliness increases watchfulness for threat, with biases in attention, confirmation and memory.",
+          "source_excerpt": "attentional, confirmatory, and memorial biases"
+        },
+        {
+          "source": "downey-feldman-1996",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Rejection-sensitive people readily see deliberate rejection in unclear behaviour.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "statement": "No trial has tested reaching out to people yourself over days or weeks with loneliness as the outcome; the studies measure guesses and feelings around a single contact, or fear of talking to strangers.",
+      "scope": "The research on reaching out as of 2026.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "An absence of evidence: it does not show the practice fails, only that it is untested against loneliness."
+      ],
+      "evidence": [
+        {
+          "source": "liu-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Outcomes are appreciation ratings around one reach-out.",
+          "source_excerpt": null
+        },
+        {
+          "source": "aknin-sandstrom-2024",
+          "stance": "supports",
+          "source_locator": "Studies 1 to 7",
+          "evidence_summary": "Outcomes are intentions and whether people sent one message.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sandstrom-2022-strangers",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Outcomes are expectations about talking to strangers.",
+          "source_excerpt": null
+        },
+        {
+          "source": "lasgaard-2026",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "The largest review of loneliness programmes names no self-started reach-out programme.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "statement": "When fear of social situations is strong and lasting enough to get in the way of work, study or daily life, guidelines recommend structured psychological treatment, not self-help steps alone.",
+      "scope": "Adults whose social fear seriously limits daily life.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A guideline for a clinical condition; Zeph never diagnoses, and words this only as fear that gets in the way of daily life."
+      ],
+      "evidence": [
+        {
+          "source": "nice-cg159",
+          "stance": "supports",
+          "source_locator": "Recommendations 1.4",
+          "evidence_summary": "Recommends individual cognitive behavioural therapy for adults, with supported self-help only for those who decline it.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "finding",
+      "statement": "No tested dose exists for this practice. The studies used a single short message or note, one 3-minute warm-up of messaging current friends, and, for repeated practice, about a week of approaching strangers, with benefits still present a week later.",
+      "scope": "Adults and students in the reach-out, lost-touch and talking-to-strangers studies.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The only repeated programme was about talking to strangers, not messaging people you know.",
+        "No rhythm or length has been tested against loneliness."
+      ],
+      "evidence": [
+        {
+          "source": "sandstrom-2022-strangers",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A week-long game of repeated approaches to strangers, with benefits lasting at least a week.",
+          "source_excerpt": null
+        },
+        {
+          "source": "aknin-sandstrom-2024",
+          "stance": "supports",
+          "source_locator": "Study 7",
+          "evidence_summary": "A single 3-minute warm-up session of messaging current friends.",
+          "source_excerpt": null
+        },
+        {
+          "source": "liu-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Single reach-outs: a brief message, or a note with a small gift.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "statement": "Myth: \"If they wanted to hear from me, they'd have reached out.\" In studies, people contacted appreciated it more than senders guessed, and many people who lost touch with a friend they care about also hold back.",
+      "scope": "Pleasant ties that faded, in lab and online studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Does not apply to falling-outs, exes or anyone who asked not to be contacted."
+      ],
+      "evidence": [
+        {
+          "source": "liu-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Senders underestimate how much reach-outs are appreciated.",
+          "source_excerpt": null
+        },
+        {
+          "source": "aknin-sandstrom-2024",
+          "stance": "supports",
+          "source_locator": "Study 1",
+          "evidence_summary": "Most people have lost touch with a friend they care about and are reluctant to reach out.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "statement": "Myth: \"A message out of the blue is awkward and unwelcome.\" In the studies, the gap was largest when the contact was more surprising; the surprise seems to add to appreciation.",
+      "scope": "Adults in one paper's experiments, plus gratitude-letter studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One paper's results; the surprise account is still tentative."
+      ],
+      "evidence": [
+        {
+          "source": "liu-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Underestimation was magnified when the reach-out was more surprising and between more distant people.",
+          "source_excerpt": null
+        },
+        {
+          "source": "kumar-epley-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Gratitude senders overestimated how awkward recipients would feel.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "Myth: \"I need the perfect words.\" People who receive support seem to notice its warmth more than how well it is worded, while senders worry about the wording.",
+      "scope": "Adults in studies of support messages.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One study, worded by the authors as a possibility; about support messages, extended here to warm check-ins."
+      ],
+      "evidence": [
+        {
+          "source": "dungan-2022",
+          "stance": "supports",
+          "source_locator": "Study 4",
+          "evidence_summary": "Expressers may focus on how competent their support seems, whereas recipients may focus on its warmth.",
+          "source_excerpt": "recipients may focus on the warmth it conveys"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "statement": "Myth: \"One message will fix loneliness.\" Closeness grows with time together over weeks, loneliness programmes have modest average effects, and reaching out has not been tested against loneliness.",
+      "scope": "Friendship and loneliness-programme research.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The friendship data are correlational; the loneliness review is low certainty."
+      ],
+      "evidence": [
+        {
+          "source": "hall-2019",
+          "stance": "supports",
+          "source_locator": "Study 2",
+          "evidence_summary": "Hours together were linked to growing closeness over 9 weeks.",
+          "source_excerpt": null
+        },
+        {
+          "source": "lasgaard-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Loneliness programmes have small-to-moderate average effects, with low certainty.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "statement": "The research does not show that people are gladder than you guess when the sender is lonely or very sensitive to rejection: these groups were not studied, and lonely people may read replies more negatively.",
+      "scope": "Senders who are lonely or very sensitive to rejection.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "An absence of evidence; whether lonely senders also come across less warmly is only a theory."
+      ],
+      "evidence": [
+        {
+          "source": "aknin-sandstrom-2024",
+          "stance": "supports",
+          "source_locator": "Methods",
+          "evidence_summary": "General convenience samples; no lonely or clinical group was tested.",
+          "source_excerpt": null
+        },
+        {
+          "source": "liu-2023",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "General samples of senders and recipients.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hawkley-cacioppo-2010",
+          "stance": "supports",
+          "source_locator": "Review",
+          "evidence_summary": "Loneliness brings biases toward negative social information.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "mechanism",
+      "statement": "Reaching out can be run as a behavioural experiment: write down what you expect, do it, then compare what happened with your guess. Repeated experience makes social guesses more accurate, though this guess-and-compare step was not itself tested in reach-out studies.",
+      "scope": "Cognitive therapy practice, plus student studies of repeated social contact.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The method comes from cognitive therapy with clients; the reach-out studies did not test the guess-and-compare step."
+      ],
+      "evidence": [
+        {
+          "source": "bennett-levy-2004",
+          "stance": "supports",
+          "source_locator": "Whole volume",
+          "evidence_summary": "A handbook of behavioural experiments, testing a prediction by acting and comparing, including for problems with other people.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sandstrom-2022-strangers",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Expectations became more accurate with repeated experience.",
+          "source_excerpt": null
+        },
+        {
+          "source": "epley-2022-undersociality",
+          "stance": "supports",
+          "source_locator": "Main text",
+          "evidence_summary": "Avoiding contact stops people learning their expectations were wrong.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-10T13:28:40.511460+00:00"
+  }
+}

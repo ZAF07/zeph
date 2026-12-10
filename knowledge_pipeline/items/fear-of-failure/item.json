@@ -1,0 +1,1426 @@
+{
+  "framework": {
+    "slug": "motivation-research",
+    "name": "Motivation research",
+    "domain": "psychology",
+    "description": "Research on how people set, pursue and avoid goals, including achievement motivation, fear of failure and how plans turn intentions into action (for example Elliot, Conroy, Gollwitzer).",
+    "purpose": "Explain why people hold back from or stall on what they want, and offer tested ways to turn an intention into action.",
+    "limitations": "Findings are average effects from studies, often with students and short follow-ups; they do not say why one person acts as they do, and motives are inferred, not seen."
+  },
+  "item": {
+    "slug": "fear-of-failure",
+    "name": "Fear of failure",
+    "type": "construct"
+  },
+  "version": {
+    "definition": "Fear of failure is a lasting tendency to dread failing at things where how well you do is judged, because failing is expected to bring painful consequences: shame, a lower view of yourself, an uncertain future, or important people being upset or losing interest. The fear sits in those expected consequences, not in failure itself, and it is set off by a task, test or performance, not by signs of rejection in a relationship or by the height of the standards someone holds.",
+    "explanation": "From the inside, a test, interview, match or launch can feel like it carries far more than the result: what people will think, what it says about you, and what it means for your future. Some people hold back, prepare little or don't try, which on self-worth theory can protect a sense of being able; others work very hard so failing never happens, often at a cost in worry and tiredness. Neither is laziness or not caring. Zeph could explore which consequence of failing feels most frightening to the person, whose reaction they picture, what they tend to do before something that will be judged, and whether the dread shows up across school, work, sport or creative things or only in one setting right now.",
+    "mechanism": "Researchers describe a loop, mostly from studies of students. In Elliot's model, expecting failure to bring shame or others' disappointment feeds goals of not doing badly (\"just don't look stupid\") rather than learning or doing well. Self-worth theory proposes that holding back effort or setting up an excuse spares shame in the short term, because a poor result can be put down to not trying; students imagining failure rated failing after little effort as less shameful. Working extremely hard can keep failure away too, and some people keep failures to themselves while sharing successes. Over time, \"don't do badly\" goals go with worry, worse exam results, less interest in the work and lower well-being, fear of failure is linked with self-handicapping (in a meta-analysis of mostly one-time student data), and people who overstrive often achieve but pay in anxiety. These are mostly links measured at one time; in one 3-week study, fear of failure came before rises in avoidance goals rather than after.",
+    "components": [
+      {
+        "name": "Shame and embarrassment",
+        "description": "Expecting that failing will be embarrassing and will make them worry about what others think of them."
+      },
+      {
+        "name": "A lower view of yourself",
+        "description": "Expecting that failing will show they are not clever, able or good enough."
+      },
+      {
+        "name": "An uncertain future",
+        "description": "Expecting that failing will knock their plans and make the future feel unsure."
+      },
+      {
+        "name": "Important people losing interest",
+        "description": "Expecting that people who matter will pay them less attention or care less when they are not succeeding."
+      },
+      {
+        "name": "Upsetting important people",
+        "description": "Expecting that failing will disappoint or upset people who matter, like a parent, partner, boss or coach."
+      }
+    ],
+    "indicators": [
+      "turns down a chance others will judge, like a promotion, audition or application, and says the worry is what people would think if they messed it up",
+      "tells family or a partner about wins but keeps a failed exam, rejection or setback to themselves, and says they would feel too ashamed or embarrassed to tell them",
+      "says their aim for an exam, match or presentation is \"just not to look stupid\" or \"not to be the worst one there\", rather than to learn or do well",
+      "barely prepares for a test or pitch they say matters to them, then points to not having really tried when the result is poor",
+      "says one failed test or interview would mean their whole future is ruined",
+      "says a parent, boss or coach will be upset with them, or lose interest in them, if they fall short at a task",
+      "prepares far beyond what a task needs, says it is out of dread of failing rather than interest, and is worn out afterwards"
+    ],
+    "applicability": [
+      "When a person is facing something where how they do will be judged (an exam, interview, audition, match, pitch, launch or application) and talks about what failing would bring: embarrassment, what people would think, what it says about them or their future.",
+      "When they say they would rather not try than try and fail, or describe holding back from something they want while the worry they name is failing at it.",
+      "When they describe working far harder than a task needs and say it is out of dread of failing, or hiding setbacks from family while sharing wins.",
+      "When a pattern of avoiding or overpreparing for judged tasks shows up across more than one area, which makes a lasting tendency more likely than one-off nerves."
+    ],
+    "limitations": [
+      "Not a diagnosis or a phobia: researchers treat fear of failure as a motive everyone has to some degree. Zeph should never call it a condition or a disorder.",
+      "Often mistaken for laziness or not caring. Not trying can protect a sense of being able, and fear of failure also drives some people to overwork, so Zeph should not read low effort as indifference, nor hard work as proof the fear is absent.",
+      "\"Fear of failure is a great motivator\" is only half right: it can push people to strive and sometimes lifts results, but it also goes with worry, self-handicapping and lower well-being, and those who achieve through it often pay in anxiety.",
+      "Whether it is just low confidence is contested. In one study it was unrelated to how capable people felt, while other work ties it to low expected competence and low self-efficacy. Someone can feel capable and still dread failing, so Zeph should not assume either way.",
+      "Not the same as rejection sensitivity: researchers define them differently. Fear of failure is set off by a task where performance is judged, even when the feared cost is about people; rejection sensitivity is about expecting and reacting to rejection in relationships.",
+      "Not the same as perfectionism. Someone can dread failing at a modest goal with no perfectionist standards; in one study only feeling that others demand perfection was strongly tied to fearing failure's costs with people.",
+      "Overlaps with the impostor phenomenon (feeling like a fraud despite success), and the two often go together, but fear of failure needs no past success or sense of being found out.",
+      "Its link with putting things off is small (pooled with similar measures) and, on Steel's reading, may run through low self-confidence, so Zeph should not assume delay means fear of failure.",
+      "Setting low expectations to manage nerves (defensive pessimism) did not hurt performance in studies, unlike setting up excuses in advance. Zeph should not treat every cautious or pessimistic plan as a problem.",
+      "Measured in many different ways, mostly in college students and young athletes at one point in time, so it shows links more than causes. Many people feel it as a passing state in one setting, such as a new job, so Zeph should not treat it as a fixed trait from one conversation.",
+      "Little is known about how this develops: the evidence is small, recalled or same-time studies and one season of youth sport, and none follows children into adulthood. Zeph offers only the routes listed, as possibilities the person can weigh, never suggests others, and never blames parents, teachers or coaches.",
+      "A match is a possibility to explore, not a fact about the person. Someone who skips an exam or turns down a role may have good reasons (time, money, real risks, or simply not wanting it), and some worry about a high-stakes result is realistic."
+    ],
+    "aliases": [
+      "motive to avoid failure",
+      "failure avoidance",
+      "fear of failing",
+      "afraid to fail",
+      "scared of failing"
+    ],
+    "origins": [
+      {
+        "route": "Love seemed to cool after failing",
+        "looked_like": "When they did badly, a parent (in the research, a mother) could seem to pull back warmth or affection for a while, so failing can come to feel like risking being loved.",
+        "fact_check_id": "FC-021"
+      },
+      {
+        "route": "A parent who feared failing too",
+        "looked_like": "A parent was anxious about failing themselves; parents' and grown children's fear of failure often match, though shared genes or other family factors may explain part of that.",
+        "fact_check_id": "FC-021"
+      },
+      {
+        "route": "Failure punished, success met with a shrug",
+        "looked_like": "When things went wrong there could be punishment, while doing well got little said (in the research, mostly from a mother), so success could feel like only escaping trouble.",
+        "fact_check_id": "FC-022"
+      },
+      {
+        "route": "Harsh, blaming parents, teachers or coaches",
+        "looked_like": "The adults who taught them often met mistakes with blame or harsh words, and they may have come to talk to themselves the same way when failing.",
+        "fact_check_id": "FC-023"
+      },
+      {
+        "route": "Staking your peace on applause (Epictetus's view)",
+        "looked_like": "On Epictetus's view, the fear can grow as someone comes to want not only to do well but to be applauded for it, which is never fully in their hands, like a singer who is calm alone but anxious on stage.",
+        "fact_check_id": "FC-025"
+      },
+      {
+        "route": "Worth resting on others' esteem (Rousseau's view)",
+        "looked_like": "On Rousseau's view, living among others teaches people to want to be seen and esteemed, so where their sense of worth came from others' opinion, failing in front of them can start to feel like a threat to who they are.",
+        "fact_check_id": "FC-026"
+      }
+    ],
+    "content": {}
+  },
+  "links": {},
+  "sources": [
+    {
+      "key": "atkinson-1957",
+      "title": "Motivational determinants of risk-taking behavior",
+      "authors": [
+        "John W. Atkinson"
+      ],
+      "publication_year": 1957,
+      "type": "journal_article",
+      "doi": "10.1037/h0043445",
+      "url": "https://doi.org/10.1037/h0043445",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Review"
+      }
+    },
+    {
+      "key": "mcgregor-elliot-2005",
+      "title": "The Shame of Failure: Examining the Link Between Fear of Failure and Shame",
+      "authors": [
+        "Holly A. McGregor",
+        "Andrew J. Elliot"
+      ],
+      "publication_year": 2005,
+      "type": "journal_article",
+      "doi": "10.1177/0146167204271420",
+      "url": "https://doi.org/10.1177/0146167204271420",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "schwinger-2022",
+      "title": "Why do students use strategies that hurt their chances of academic success? A meta-analysis of antecedents of academic self-handicapping",
+      "authors": [
+        "Malte Schwinger",
+        "Maike Trautner",
+        "Nadine Pütz",
+        "Salome Fabianek",
+        "Gunnar Lemmer",
+        "Fani Lauermann",
+        "Linda Wirthwein"
+      ],
+      "publication_year": 2022,
+      "type": "meta_analysis",
+      "doi": "10.1037/edu0000706",
+      "url": "https://doi.org/10.1037/edu0000706",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Educational Psychology"
+      }
+    },
+    {
+      "key": "conroy-2002",
+      "title": "Multidimensional Fear of Failure Measurement: The Performance Failure Appraisal Inventory",
+      "authors": [
+        "David E. Conroy",
+        "Jason P. Willow",
+        "Jonathan N. Metzler"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.1080/10413200252907752",
+      "url": "https://doi.org/10.1080/10413200252907752",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Applied Sport Psychology"
+      }
+    },
+    {
+      "key": "alabduljabbar-2022",
+      "title": "Assessment of Fear of Failure Among Medical Students at King Saud University",
+      "authors": [
+        "Abeer Alabduljabbar",
+        "Lyan Almana",
+        "Alanoud Almansour",
+        "Aljoharah Alshunaifi",
+        "Nada Alobaid",
+        "Norah Alothaim",
+        "Shaffi Ahamed Shaik"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.3389/fpsyg.2022.794700",
+      "url": "https://doi.org/10.3389/fpsyg.2022.794700",
+      "publisher": "Frontiers Media",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology"
+      }
+    },
+    {
+      "key": "sagar-2007",
+      "title": "Why young elite athletes fear failure: Consequences of failure",
+      "authors": [
+        "Sam S. Sagar",
+        "David Lavallee",
+        "Christopher M. Spray"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1080/02640410601040093",
+      "url": "https://doi.org/10.1080/02640410601040093",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Sports Sciences"
+      }
+    },
+    {
+      "key": "elliot-church-1997",
+      "title": "A hierarchical model of approach and avoidance achievement motivation",
+      "authors": [
+        "Andrew J. Elliot",
+        "Marcy A. Church"
+      ],
+      "publication_year": 1997,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.72.1.218",
+      "url": "https://doi.org/10.1037/0022-3514.72.1.218",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "conroy-elliot-2004",
+      "title": "Fear of failure and achievement goals in sport: Addressing the issue of the chicken and the egg",
+      "authors": [
+        "David E. Conroy",
+        "Andrew J. Elliot"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1080/1061580042000191642",
+      "url": "https://doi.org/10.1080/1061580042000191642",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Anxiety, Stress & Coping"
+      }
+    },
+    {
+      "key": "covington-omelich-1979",
+      "title": "Effort: The double-edged sword in school achievement",
+      "authors": [
+        "Martin V. Covington",
+        "Carol L. Omelich"
+      ],
+      "publication_year": 1979,
+      "type": "journal_article",
+      "doi": "10.1037/0022-0663.71.2.169",
+      "url": "https://doi.org/10.1037/0022-0663.71.2.169",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Educational Psychology"
+      }
+    },
+    {
+      "key": "de-castella-2013",
+      "title": "Unmotivated or motivated to fail? A cross-cultural study of achievement motivation, fear of failure, and student disengagement",
+      "authors": [
+        "Krista De Castella",
+        "Don Byrne",
+        "Martin Covington"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1037/a0032464",
+      "url": "https://doi.org/10.1037/a0032464",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Educational Psychology"
+      }
+    },
+    {
+      "key": "steel-2007",
+      "title": "The nature of procrastination: A meta-analytic and theoretical review of quintessential self-regulatory failure",
+      "authors": [
+        "Piers Steel"
+      ],
+      "publication_year": 2007,
+      "type": "meta_analysis",
+      "doi": "10.1037/0033-2909.133.1.65",
+      "url": "https://doi.org/10.1037/0033-2909.133.1.65",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "elliot-mcgregor-1999",
+      "title": "Test anxiety and the hierarchical model of approach and avoidance achievement motivation",
+      "authors": [
+        "Andrew J. Elliot",
+        "Holly A. McGregor"
+      ],
+      "publication_year": 1999,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.76.4.628",
+      "url": "https://doi.org/10.1037/0022-3514.76.4.628",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "elliot-sheldon-1997",
+      "title": "Avoidance achievement motivation: A personal goals analysis",
+      "authors": [
+        "Andrew J. Elliot",
+        "Kennon M. Sheldon"
+      ],
+      "publication_year": 1997,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.73.1.171",
+      "url": "https://doi.org/10.1037/0022-3514.73.1.171",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "martin-marsh-2003",
+      "title": "Fear of failure: Friend or foe?",
+      "authors": [
+        "Andrew J. Martin",
+        "Herbert W. Marsh"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1080/00050060310001706997",
+      "url": "https://doi.org/10.1080/00050060310001706997",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Australian Psychologist"
+      }
+    },
+    {
+      "key": "cacciotti-hayton-2015",
+      "title": "Fear and Entrepreneurship: A Review and Research Agenda",
+      "authors": [
+        "Gabriella Cacciotti",
+        "James C. Hayton"
+      ],
+      "publication_year": 2015,
+      "type": "review",
+      "doi": "10.1111/ijmr.12052",
+      "url": "https://doi.org/10.1111/ijmr.12052",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Management Reviews"
+      }
+    },
+    {
+      "key": "conroy-kaye-fifer-2007",
+      "title": "Cognitive Links Between Fear Of Failure And Perfectionism",
+      "authors": [
+        "David E. Conroy",
+        "Miranda P. Kaye",
+        "Angela M. Fifer"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1007/s10942-007-0052-7",
+      "url": "https://doi.org/10.1007/s10942-007-0052-7",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Rational-Emotive & Cognitive-Behavior Therapy"
+      }
+    },
+    {
+      "key": "fried-buchalter-1992",
+      "title": "Fear of Success, Fear of Failure, and the Imposter Phenomenon: A Factor Analytic Approach to Convergent and Discriminant Validity",
+      "authors": [
+        "Sharon Fried-Buchalter"
+      ],
+      "publication_year": 1992,
+      "type": "journal_article",
+      "doi": "10.1207/s15327752jpa5802_13",
+      "url": "https://doi.org/10.1207/s15327752jpa5802_13",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality Assessment"
+      }
+    },
+    {
+      "key": "elliot-church-2003",
+      "title": "A Motivational Analysis of Defensive Pessimism and Self-Handicapping",
+      "authors": [
+        "Andrew J. Elliot",
+        "Marcy A. Church"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1111/1467-6494.7103005",
+      "url": "https://doi.org/10.1111/1467-6494.7103005",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality"
+      }
+    },
+    {
+      "key": "norem-cantor-1986",
+      "title": "Defensive pessimism: Harnessing anxiety as motivation",
+      "authors": [
+        "Julie K. Norem",
+        "Nancy Cantor"
+      ],
+      "publication_year": 1986,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.51.6.1208",
+      "url": "https://doi.org/10.1037/0022-3514.51.6.1208",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "elliot-thrash-2004",
+      "title": "The Intergenerational Transmission of Fear of Failure",
+      "authors": [
+        "Andrew J. Elliot",
+        "Todd M. Thrash"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1177/0146167203262024",
+      "url": "https://doi.org/10.1177/0146167203262024",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "teevan-mcghee-1972",
+      "title": "Childhood development of fear of failure motivation",
+      "authors": [
+        "Richard C. Teevan",
+        "Paul E. McGhee"
+      ],
+      "publication_year": 1972,
+      "type": "journal_article",
+      "doi": "10.1037/h0032309",
+      "url": "https://doi.org/10.1037/h0032309",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "teevan-1983",
+      "title": "Childhood Development of Fear of Failure Motivation: A Replication",
+      "authors": [
+        "Richard C. Teevan"
+      ],
+      "publication_year": 1983,
+      "type": "journal_article",
+      "doi": "10.2466/pr0.1983.53.2.506",
+      "url": "https://doi.org/10.2466/pr0.1983.53.2.506",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Reports"
+      }
+    },
+    {
+      "key": "sagar-lavallee-2010",
+      "title": "The developmental origins of fear of failure in adolescent athletes: Examining parental practices",
+      "authors": [
+        "Sam S. Sagar",
+        "David Lavallee"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1016/j.psychsport.2010.01.004",
+      "url": "https://doi.org/10.1016/j.psychsport.2010.01.004",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychology of Sport and Exercise"
+      }
+    },
+    {
+      "key": "conroy-2003",
+      "title": "Representational Models Associated With Fear of Failure in Adolescents and Young Adults",
+      "authors": [
+        "David E. Conroy"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1111/1467-6494.7105003",
+      "url": "https://doi.org/10.1111/1467-6494.7105003",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality"
+      }
+    },
+    {
+      "key": "conroy-coatsworth-2007",
+      "title": "Coaching Behaviors Associated With Changes in Fear of Failure: Changes in Self-Talk and Need Satisfaction as Potential Mechanisms",
+      "authors": [
+        "David E. Conroy",
+        "J. Douglas Coatsworth"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-6494.2006.00443.x",
+      "url": "https://doi.org/10.1111/j.1467-6494.2006.00443.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality"
+      }
+    },
+    {
+      "key": "downey-feldman-1996",
+      "title": "Implications of rejection sensitivity for intimate relationships",
+      "authors": [
+        "Geraldine Downey",
+        "Scott I. Feldman"
+      ],
+      "publication_year": 1996,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.70.6.1327",
+      "url": "https://doi.org/10.1037/0022-3514.70.6.1327",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "epictetus-discourses-2-13",
+      "title": "Discourses 2.13: On anxiety (tr. George Long)",
+      "authors": [
+        "Epictetus"
+      ],
+      "publication_year": 1890,
+      "type": "book",
+      "doi": null,
+      "url": "https://classics.mit.edu/Epictetus/discourses.2.two.html",
+      "publisher": "The Internet Classics Archive",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "George Long"
+      }
+    },
+    {
+      "key": "graver-sep-epictetus",
+      "title": "Epictetus",
+      "authors": [
+        "Margaret Graver"
+      ],
+      "publication_year": 2025,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/epictetus/",
+      "publisher": "Stanford University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2008-12-23",
+        "entry_updated": "2025-07-16"
+      }
+    },
+    {
+      "key": "rousseau-discourse-inequality",
+      "title": "A Discourse Upon the Origin and the Foundation of the Inequality Among Mankind",
+      "authors": [
+        "Jean-Jacques Rousseau"
+      ],
+      "publication_year": 1761,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.gutenberg.org/ebooks/11136",
+      "publisher": "R. and J. Dodsley (anonymous English translation)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "original_year": "1755",
+        "translator": "anonymous",
+        "read_via": "Project Gutenberg"
+      }
+    },
+    {
+      "key": "bertram-sep-rousseau",
+      "title": "Jean Jacques Rousseau",
+      "authors": [
+        "Christopher Bertram"
+      ],
+      "publication_year": 2023,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/rousseau/",
+      "publisher": "Stanford University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2010-09-27",
+        "entry_updated": "2023-04-21"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Fear of failure is a lasting tendency to dread failing where performance is judged. Atkinson called it the motive to avoid failure: a disposition to avoid failure and a capacity to feel shame and humiliation after failing.",
+      "scope": "Achievement settings such as school, sport and work; studied mostly in students.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Atkinson's 1957 wording is old; later work keeps the core (a disposition plus shame) but measures it differently."
+      ],
+      "evidence": [
+        {
+          "source": "atkinson-1957",
+          "stance": "supports",
+          "source_locator": "Theory section",
+          "evidence_summary": "Defines the motive to avoid failure as a disposition and a capacity for shame after failing.",
+          "source_excerpt": "a disposition to avoid failure and/or a capacity for experiencing shame and humiliation as a consequence of failure"
+        },
+        {
+          "source": "mcgregor-elliot-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Treats shame as central to fear of failure; high scorers felt more shame after failing.",
+          "source_excerpt": null
+        },
+        {
+          "source": "schwinger-2022",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Defines fear of failure as a habitual disposition to avoid situations with possible negative outcomes.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "In Conroy's widely used questionnaire, fear of failure is made of beliefs that failing brings five painful consequences: shame and embarrassment, a lower view of yourself, an uncertain future, important people losing interest, and upsetting important people.",
+      "scope": "College students and athletes; one questionnaire's definition.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Other measures, such as story-based tests and test-anxiety scales, cut fear of failure differently."
+      ],
+      "evidence": [
+        {
+          "source": "conroy-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 544 college students, five beliefs about the painful consequences of failing formed one higher-order fear of failure factor.",
+          "source_excerpt": null
+        },
+        {
+          "source": "alabduljabbar-2022",
+          "stance": "supports",
+          "source_locator": "Table 3",
+          "evidence_summary": "Describes the 25-item inventory as beliefs about the negative consequences of failure and quotes one item per part.",
+          "source_excerpt": "When I am failing, my future seems uncertain"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "statement": "Researchers place the fear in the expected consequences of failing, not in failure itself: it is seeing those consequences as threatening that makes failure feared.",
+      "scope": "College students and young elite athletes.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "One supporting source is a small interview study of 9 athletes."
+      ],
+      "evidence": [
+        {
+          "source": "conroy-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The inventory measures how people appraise the painful consequences of failing.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sagar-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Nine elite athletes aged 14 to 17 described fearing failure because of what it would bring, such as a lower sense of self and emotional cost.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "In Elliot's model, fear of failure feeds goals of not doing worse than others or looking incompetent, which went with less interest and lower grades in a college class. It also fed goals of beating others, which went with better grades.",
+      "scope": "College students in a classroom and in sport; correlational.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Both papers come from Elliot's research group.",
+        "Shows links, not proof that fear of failure causes these goals."
+      ],
+      "evidence": [
+        {
+          "source": "elliot-church-1997",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Performance-avoidance goals were grounded in fear of failure and low expected competence and harmed interest and grades; performance-approach goals were grounded partly in fear of failure and lifted grades.",
+          "source_excerpt": null
+        },
+        {
+          "source": "conroy-elliot-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Fear of failure related to mastery-avoidance, performance-approach and performance-avoidance goals.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "finding",
+      "statement": "In one study of 356 college students measured four times over 3 weeks, fear of failure predicted later rises in avoidance goals, but goals did not predict later fear of failure. That fits fear of failure coming first.",
+      "scope": "College physical education students over 3 weeks.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One short study; it fits an order of events but does not show cause."
+      ],
+      "evidence": [
+        {
+          "source": "conroy-elliot-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Fear of failure predicted later change in avoidance goals; goals did not reliably predict later change in fear of failure.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "statement": "Shame looks central to fear of failure: people high in it felt more shame after a failure, beyond other bad feelings, and said they would be less likely to tell their parents about a failure and more likely to tell them about a success.",
+      "scope": "College students, two studies in one paper.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Telling parents was a stated intention, not something observed."
+      ],
+      "evidence": [
+        {
+          "source": "mcgregor-elliot-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "High scorers felt more shame after perceived failure, controlling for other negative feelings, and were less likely to tell their mother and father about failures, more likely about successes.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "mechanism",
+      "statement": "Self-worth theory proposes that when worth rests on seeming able, not trying protects it. Students imagining failure rated failing after much effort as bringing the most shame and sense of low ability, and failing after little effort less.",
+      "scope": "Undergraduates rating imagined failures; high-school students in later work.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Ratings of imagined failures, not real ones.",
+        "A theory's account; both sources share an author."
+      ],
+      "evidence": [
+        {
+          "source": "covington-omelich-1979",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Sense of low ability and bad feelings were greatest when failure followed much effort and less after little effort.",
+          "source_excerpt": null
+        },
+        {
+          "source": "de-castella-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Builds on self-worth theory: fear of failure with low success orientation went with self-protective strategies.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "A meta-analysis of academic self-handicapping (159 studies, 81,630 students) found fear of failure among its strongest correlates (r = .39). The data were mostly from one point in time, so which comes first is unknown.",
+      "scope": "School and university students.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Correlations only; the link may run both ways."
+      ],
+      "evidence": [
+        {
+          "source": "schwinger-2022",
+          "stance": "supports",
+          "source_locator": "Results and limitations",
+          "evidence_summary": "Fear of failure correlated .39 with self-handicapping across 14 samples (5,893 students); studies were largely cross-sectional.",
+          "source_excerpt": "habitual fear of failure emerged as the most powerful predictors"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "statement": "Fear-of-failure-type measures have only a small link with procrastination (r = .18, pooled with evaluation anxiety and similar measures). Steel suggests the link runs mainly through low self-confidence or low self-efficacy.",
+      "scope": "Mostly student samples across 57 studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The pooled figure mixes several measures, not fear of failure alone.",
+        "The self-efficacy route is Steel's reading."
+      ],
+      "evidence": [
+        {
+          "source": "steel-2007",
+          "stance": "supports",
+          "source_locator": "Results, personality table",
+          "evidence_summary": "Fear of failure (pooled with evaluation anxiety, social perfectionism and self-consciousness) correlated .18 with procrastination.",
+          "source_excerpt": "fear of failure appears to gain its relationship through lack of self-confidence or low self-efficacy"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "statement": "Pursuing avoidance goals over a semester went with lower well-being by its end. In exam studies, worry carried the link from 'don't do badly' goals to worse exam results, and test anxiety and fear of failure largely overlapped.",
+      "scope": "College students; one research group.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Correlational and from one group of researchers."
+      ],
+      "evidence": [
+        {
+          "source": "elliot-sheldon-1997",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Pursuing avoidance goals went with poorer well-being at the end of the semester.",
+          "source_excerpt": null
+        },
+        {
+          "source": "elliot-mcgregor-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Worry carried the negative link between performance-avoidance goals and exam performance; trait test anxiety and fear of failure converged.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "mechanism",
+      "statement": "Fear of failure does not only mean holding back. Martin and Marsh describe overstrivers, who work very hard to avoid failing and often achieve, at the cost of anxiety and low resilience, and self-protectors, who protect themselves with strategies like self-handicapping.",
+      "scope": "A descriptive model drawn from student research.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A model, not a single test; people may not fit one type neatly."
+      ],
+      "evidence": [
+        {
+          "source": "martin-marsh-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Overstriving brings achievement gains but anxiety, low resilience and vulnerability to helplessness; self-protection makes the academic process uncertain.",
+          "source_excerpt": null
+        },
+        {
+          "source": "elliot-church-1997",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Fear of failure also fed performance-approach goals, which went with better grades.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "finding",
+      "statement": "In Conroy's validation study of 544 college students, fear of failure went with more worry, bodily anxiety and disrupted thinking, and with less optimism. It was unrelated to fear of success.",
+      "scope": "College students, one point in time.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One sample, self-report, measured once."
+      ],
+      "evidence": [
+        {
+          "source": "conroy-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Fear of failure related to higher worry, somatic anxiety and cognitive disruption, lower optimism, and was unrelated to fear of success.",
+          "source_excerpt": null
+        },
+        {
+          "source": "elliot-mcgregor-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Treats worry as the active form of fear of failure in exams.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "finding",
+      "statement": "Whether fear of failure is just low confidence is contested. In Conroy's study it was unrelated to how competent people felt; but in Elliot's model, fear of failure with low expected competence fed 'don't do badly' goals, and Steel links it to low self-efficacy.",
+      "scope": "Students and athletes, different measures in each study.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "No study tests the question head on; someone can feel capable and still dread failing."
+      ],
+      "evidence": [
+        {
+          "source": "conroy-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "General fear of failure was unrelated to perceived competence.",
+          "source_excerpt": null
+        },
+        {
+          "source": "elliot-church-1997",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Avoidance goals rested on fear of failure plus low expected competence; approach goals on fear of failure plus high expected competence.",
+          "source_excerpt": null
+        },
+        {
+          "source": "steel-2007",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Suggests fear of failure relates to procrastination through low self-confidence or self-efficacy.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "finding",
+      "statement": "Fear of failure is not the same as perfectionism. In one study, only feeling that others demand perfection of you was strongly tied to fearing what failing costs with other people; demanding perfection of yourself alone was not tied to any feared consequence.",
+      "scope": "372 college students, one session.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One study.",
+        "Demanding perfection of yourself together with demanding it of others did go with more fear of shame."
+      ],
+      "evidence": [
+        {
+          "source": "conroy-kaye-fifer-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Socially prescribed perfectionism was strongly associated with beliefs that failure brings interpersonal costs; self-oriented perfectionism alone was not associated with any feared consequence.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "finding",
+      "statement": "In 104 mid-level managers, measures of fear of failure, fear of success and impostor feelings overlapped, sharing two broader factors: lack of self-confidence and a competitive, anxious striving.",
+      "scope": "One 1992 sample of 104 managers.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Shows only that the two often go together, not that they are the same."
+      ],
+      "evidence": [
+        {
+          "source": "fried-buchalter-1992",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The three measures loaded on two personality domains, lack of self-confidence and competitive neurosis.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "finding",
+      "statement": "Setting low expectations to manage nerves (defensive pessimism) and setting up excuses in advance (self-handicapping) both rest on wanting to avoid failure, but self-handicapping undermined performance while defensive pessimism did not.",
+      "scope": "Student samples.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The 2003 study speaks of avoidance motivation, not fear of failure by name."
+      ],
+      "evidence": [
+        {
+          "source": "elliot-church-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Both strategies showed avoidance motivation; self-handicapping undermined performance, defensive pessimism did not.",
+          "source_excerpt": null
+        },
+        {
+          "source": "norem-cantor-1986",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes defensive pessimism as harnessing anxiety as motivation.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "finding",
+      "statement": "Fear of failure tends to run in families: in two studies, students' fear of failure matched their mothers' and fathers'. For mothers, love withdrawal (affection cooling after a child did badly) carried part of the link; for fathers it did not.",
+      "scope": "Students and their parents, measured at the same time.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Measured once in grown children; shared genes and other family factors are not ruled out.",
+        "The love-withdrawal route held for mothers only."
+      ],
+      "evidence": [
+        {
+          "source": "elliot-thrash-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Parent and student fear of failure correlated for mothers and fathers; love withdrawal explained the link for mothers but not fathers.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "finding",
+      "statement": "People high in fear of failure more often had mothers who met success with little reaction and failure with punishment. Two small older studies found this, and an interview study of three athletes' families described punishing reactions to losing.",
+      "scope": "Mostly mothers and sons; small samples from the 1970s and 1980s and three families.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Small, old samples, a story-based measure and recall.",
+        "Links, not proof of cause."
+      ],
+      "evidence": [
+        {
+          "source": "teevan-mcghee-1972",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Children whose mothers were neutral after good behaviour and punishing after poor behaviour had higher fear of failure.",
+          "source_excerpt": null
+        },
+        {
+          "source": "teevan-1983",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Male students rating their mothers' reactions: more of the high scorers described neutral-then-punishing mothers.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sagar-lavallee-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In three families of 13 to 14-year-old athletes, punishing behaviour was among practices that can feed fear of failure.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "finding",
+      "statement": "Harsh, blaming treatment by the adults who teach you is linked to fear of failure: it went with a self-attacking stance when failing that mirrored how parents and instructors treated people, and in young swimmers a blaming coach went with rising self-blame and fear of failure.",
+      "scope": "211 students and athletes (recall), and 165 youth swimmers over one season.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Both studies come from one lab; one is recall at one time, the other covers one season of youth sport.",
+        "A chain of links, not proof of cause."
+      ],
+      "evidence": [
+        {
+          "source": "conroy-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Fear of failure was strongly associated with a hostile view of self when failing, which paralleled reported treatment by parents and key instructors.",
+          "source_excerpt": null
+        },
+        {
+          "source": "conroy-coatsworth-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Seeing the coach as blaming predicted changes in matching self-talk; only changes in self-blame predicted changes in fear of failure.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "finding",
+      "statement": "On Epictetus's view, anxiety comes from wanting what is not in your power: a lute player is calm singing alone, but on stage wants applause too. On Graver's reading, he holds that fear comes from placing your good in externals such as success, failure and reputation.",
+      "scope": "A philosopher's account, not a tested finding.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Graver's reading is about externals in general and does not discuss this passage."
+      ],
+      "evidence": [
+        {
+          "source": "epictetus-discourses-2-13",
+          "stance": "supports",
+          "source_locator": "Discourses 2.13",
+          "evidence_summary": "The lute player alone has no anxiety; on stage he wishes not only to sing well but to obtain applause.",
+          "source_excerpt": "When I see a man anxious, I say, What does this man want?"
+        },
+        {
+          "source": "graver-sep-epictetus",
+          "stance": "supports",
+          "source_locator": "Sections 4.3 to 4.5",
+          "evidence_summary": "Success or failure of one's projects and reputation are externals; fear and anxiety come from supposing happiness lies outside oneself.",
+          "source_excerpt": "the success or failure of one's projects, and one's power and reputation in the world"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "finding",
+      "statement": "On Rousseau's view, living among others makes public esteem matter, bringing vanity on one side and envy and shame on the other. Bertram reads Rousseau as holding that people take their sense of their value from the opinion of others.",
+      "scope": "A philosopher's account, not a tested finding.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Speaks to shame and others' esteem, not to the fear of an uncertain future."
+      ],
+      "evidence": [
+        {
+          "source": "rousseau-discourse-inequality",
+          "stance": "supports",
+          "source_locator": "Part II",
+          "evidence_summary": "Once people live among others, each wants to be looked at, public esteem gains value, and envy and shame follow.",
+          "source_excerpt": "wishes to be surveyed himself; and public esteem acquires a value"
+        },
+        {
+          "source": "bertram-sep-rousseau",
+          "stance": "supports",
+          "source_locator": "Introduction and section 2",
+          "evidence_summary": "Reads amour-propre as self-love concerned with comparative success or failure as a social being.",
+          "source_excerpt": "concerned with comparative success or failure as a social being"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "Fear of failure is measured in many different ways, and a review of fear in entrepreneurship found it imprecisely defined and measured, and mostly treated as a fixed trait although many people feel it as a passing state.",
+      "scope": "Across fields; the review covers entrepreneurship only.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "cacciotti-hayton-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The literature lacks precision in defining and measuring fear of failure and pays more attention to the trait than to the passing state.",
+          "source_excerpt": null
+        },
+        {
+          "source": "elliot-mcgregor-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Trait test anxiety and fear of failure converge, so measures blur.",
+          "source_excerpt": null
+        },
+        {
+          "source": "elliot-sheldon-1997",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The motive was measured by both self-report and story-based methods.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "statement": "Most of the evidence comes from self-report questionnaires filled in by college students and young athletes, mostly at one point in time, so it shows links more than causes.",
+      "scope": "The research field as a whole.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A few short studies over time exist."
+      ],
+      "evidence": [
+        {
+          "source": "schwinger-2022",
+          "stance": "supports",
+          "source_locator": "Limitations",
+          "evidence_summary": "Findings were largely cross-sectional and do not allow conclusions about causes.",
+          "source_excerpt": null
+        },
+        {
+          "source": "conroy-2002",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "College student sample.",
+          "source_excerpt": null
+        },
+        {
+          "source": "conroy-elliot-2004",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "College students followed for 3 weeks.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "statement": "How fear of failure develops is only partly known. The evidence is one parent and child survey paper, small or recalled studies of mothers' reactions, recall at one time, one three-family interview study and one season of youth swimming; none follows children into adulthood.",
+      "scope": "All the origin studies together.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A judgement across the origin studies, not stated in one review."
+      ],
+      "evidence": [
+        {
+          "source": "elliot-thrash-2004",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Students and parents surveyed at the same time.",
+          "source_excerpt": null
+        },
+        {
+          "source": "teevan-mcghee-1972",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Mothers of 41 students.",
+          "source_excerpt": null
+        },
+        {
+          "source": "teevan-1983",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Notes the earlier sample was small; uses recall.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sagar-lavallee-2010",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Three families.",
+          "source_excerpt": null
+        },
+        {
+          "source": "conroy-coatsworth-2007",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "One season; the authors call for tests in more varied samples.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "limitation",
+      "statement": "Fear of failure is often mistaken for laziness or not caring. On self-worth theory, holding back effort can protect a sense of being able, and fear of failure also drives some people to overwork.",
+      "scope": "Students; the effort part rests on imagined failures.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "covington-omelich-1979",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Failing after low effort brought less shame and sense of low ability.",
+          "source_excerpt": null
+        },
+        {
+          "source": "martin-marsh-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes overstrivers who work very hard to avoid failing.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "limitation",
+      "statement": "The idea that fear of failure is a great motivator is only half right. It can push people to strive and sometimes lifts results, but it also feeds 'don't do badly' goals, worry, self-handicapping and lower well-being, and people who achieve through it often pay in anxiety.",
+      "scope": "Student samples; correlational.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "elliot-church-1997",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Fear of failure fed both goals linked with better grades and goals linked with worse grades and less interest.",
+          "source_excerpt": null
+        },
+        {
+          "source": "martin-marsh-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Overstrivers gain achievement at a cost of anxiety and low resilience.",
+          "source_excerpt": null
+        },
+        {
+          "source": "elliot-sheldon-1997",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Avoidance goals went with lower well-being.",
+          "source_excerpt": null
+        },
+        {
+          "source": "schwinger-2022",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Fear of failure correlated .39 with self-handicapping.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "limitation",
+      "statement": "Researchers treat fear of failure as a motive everyone has to some degree, measured in students, athletes and workers. It is not a diagnosis or a phobia.",
+      "scope": "How the field defines and measures it.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "atkinson-1957",
+          "stance": "supports",
+          "source_locator": "Theory section",
+          "evidence_summary": "Describes a disposition that people have in differing strength.",
+          "source_excerpt": null
+        },
+        {
+          "source": "conroy-2002",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Measured on a continuous scale in college students.",
+          "source_excerpt": null
+        },
+        {
+          "source": "fried-buchalter-1992",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Measured in managers.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "limitation",
+      "statement": "Researchers define fear of failure and rejection sensitivity differently: fear of failure is set off by a task where performance is judged, though some feared consequences involve people; rejection sensitivity is anxiously expecting and reacting to rejection, mostly in close relationships.",
+      "scope": "Rests on the two definitions; no study measures both.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "A difference in definitions, not a tested finding."
+      ],
+      "evidence": [
+        {
+          "source": "downey-feldman-1996",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Rejection-sensitive people anxiously expect, readily perceive and overreact to rejection, framed around intimate relationships.",
+          "source_excerpt": "anxiously expect, readily perceive, and overreact to"
+        },
+        {
+          "source": "conroy-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Five feared consequences of failing, two of them about important others.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-10T13:28:40.511460+00:00"
+  }
+}

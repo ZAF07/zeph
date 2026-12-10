@@ -1,0 +1,1312 @@
+{
+  "framework": {
+    "slug": "interpersonal-psychology",
+    "name": "Interpersonal and personality psychology",
+    "domain": "psychology",
+    "description": "Research on the stable ways people tend to think, feel and act across situations, and on how they relate to others: how they seek approval, handle conflict, give and take care, and protect their sense of worth in relationships.",
+    "purpose": "Identify recurring patterns in how a person relates to others and sees themselves, what each pattern protects or gains for them, and where it costs them, across work, friendships, family and partners.",
+    "limitations": "Traits describe tendencies, not fixed facts about a person, and behaviour depends heavily on the situation and culture. A pattern seen in one relationship may not hold in others. Zeph should not label a person's personality or assume why they relate as they do."
+  },
+  "item": {
+    "slug": "keeping-score",
+    "name": "Keeping score (feeling you give more than you get)",
+    "type": "mechanism"
+  },
+  "version": {
+    "definition": "Keeping track of who gives what in a close relationship (who plans, pays, reaches out, does the chores) and feeling wronged and resentful when your side seems bigger, or guilty when theirs does. The tally is kept against your partner, friend or family member, not against other people's relationships.",
+    "explanation": "From the inside it can feel like simply noticing what is true: \"I'm always the one who texts first\", \"after everything I've done\". It can come with a wish for things to be fair, and sometimes the imbalance is real. But the running tally can turn small things into debts, and each unreturned favour adds to a quiet pile of resentment. Zeph could explore what the person is counting and since when, what they would want the other person to know, whether the balance is truly off or feels off, and whether this is a relationship where they want give-and-take to be even or one where they want to give by need.",
+    "mechanism": "Equity theory holds that an unequal balance is upsetting and pushes people to even it out: feeling you get less than you give goes with anger, and feeling you get more goes with guilt. Keeping a tally can feel protective, a clear case that you are not being used, though this is not drawn from studies. Your own efforts come to mind more easily than the other person's, and studies of shared work suggest the tally may lean your way. In studies of close relationships, strict tit-for-tat giving goes with lower satisfaction, and feeling short-changed goes with less commitment. Which comes first is contested: one study found a felt imbalance came before falling satisfaction; another found little sign of that, and weak signs that higher satisfaction eased the sense of being short-changed.",
+    "components": [
+      {
+        "name": "Tallying",
+        "description": "Keeping a running count of who paid, planned, drove, cleaned or reached out last."
+      },
+      {
+        "name": "Feeling short-changed",
+        "description": "Believing you give more than you get, which theory and one couples study link to anger and resentment."
+      },
+      {
+        "name": "Feeling over-benefited",
+        "description": "Believing you get more than you give, which goes with guilt or unease, and with loneliness in one friendship study."
+      },
+      {
+        "name": "Expecting repayment in kind",
+        "description": "Expecting each favour to be paid back evenly and soon, instead of giving by what the other person needs."
+      }
+    ],
+    "indicators": [
+      "says \"after all I've done for you\" or \"I'm always the one who plans, texts first or cleans\"",
+      "keeps a running list of who paid, planned or reached out last, and brings it up when they feel let down",
+      "goes cooler with a friend after a favour isn't returned and says they're \"done making all the effort\"",
+      "splits bills to the cent with a partner or close friend and gets annoyed when the other person doesn't pay back straight away",
+      "says they feel guilty or uneasy when a friend or partner does more for them than they can give back",
+      "says a friendship feels one-sided and that they feel lonely in it even though they still see the person"
+    ],
+    "applicability": [
+      "When someone complains that they always do more in a friendship, couple, family or shared house, and sounds angry or bitter about it.",
+      "When they talk about who owes whom, or say \"after all I've done\" or \"I'm always the one who…\".",
+      "When they feel guilty or uneasy about receiving more than they can return.",
+      "When a friendship or relationship feels one-sided and they are pulling back because effort isn't matched."
+    ],
+    "limitations": [
+      "Feeling you give more is often accurate: real imbalances in housework, care and earning are common, especially for women in couples. Zeph should not treat the feeling as a bias or suggest the person is just keeping score; it is worth checking, not dismissing.",
+      "Myth: \"If I feel I do more, I must be doing more.\" People tend to over-count their own share because their own efforts come to mind first (studies of shared work), but real imbalances also exist, so Zeph explores the balance with the person rather than taking either side.",
+      "Asking someone to think about the other person's share can shrink over-counting, but in experiments it left those who really did the most feeling worse (lab and work groups, not couples). Zeph checks whether the imbalance is real before inviting this, and never uses it to talk someone out of a real grievance.",
+      "Myth: \"A healthy relationship is a strict 50/50.\" In close relationships, giving by need is seen as ideal and goes with higher satisfaction, while strict tallying goes with lower satisfaction; a lasting real imbalance also goes with lower satisfaction.",
+      "Which comes first is contested: one study found unfairness came before falling satisfaction; another found little sign of that, and only weak, unsteady signs of the reverse. Zeph says the two go together and never says keeping score causes a relationship to cool, or the reverse.",
+      "Tracking give-and-take is not wrong everywhere: in business-like relationships (a colleague, a landlord) prompt repayment raises liking. The problems show up when tallying is used in close relationships.",
+      "Splitting costs or paying back quickly can just be a practical or cultural habit, for example among flatmates or couples who keep separate money. It fits here only when the person feels wronged, resentful or guilty about the balance.",
+      "Getting more than you give is not simply pleasant: it has been linked with guilt in couples and loneliness in student friendships, though in couples it did not go with lower satisfaction.",
+      "Often confused with people-pleasing (giving to be liked, usually without a tally), giving to avoid conflict (giving to keep the peace, not for fairness), social comparison (comparing your relationship with other people's, not with your partner or friend) and rejection sensitivity (reading a missed reply as rejection, not as an unpaid debt).",
+      "Most of this research is on Western heterosexual couples and students, relies on people's own reports, and much of it is from the 1970s to 1990s. A match is a possibility to explore, never a fact about the person."
+    ],
+    "aliases": [
+      "scorekeeping",
+      "keeping tabs",
+      "tit for tat",
+      "feeling short-changed",
+      "one-sided relationship",
+      "equity in relationships",
+      "exchange orientation"
+    ],
+    "origins": [
+      {
+        "route": "Insecure attachment in adult relationships",
+        "looked_like": "Someone who has long worried about being let down, or kept people at arm's length, may lean more on tit-for-tat giving and watch the balance closely.",
+        "fact_check_id": "FC-014"
+      },
+      {
+        "route": "A real, lasting imbalance in shared work",
+        "looked_like": "Over years, one person, often the woman in a couple, really did more of the housework, care or earning, and the sense of \"I give more\" can grow from that.",
+        "fact_check_id": "FC-015"
+      },
+      {
+        "route": "A new child shifting the load",
+        "looked_like": "After a baby arrived, the split of chores and care changed, and for some women how fair it felt, more than the actual split, went with how happy they were together.",
+        "fact_check_id": "FC-016"
+      },
+      {
+        "route": "A friendship built on usefulness (Aristotle's view)",
+        "looked_like": "On Aristotle's view, when a friendship rests mainly on what each person gets from the other, gifts start to feel like loans and complaints tend to follow.",
+        "fact_check_id": "FC-023"
+      },
+      {
+        "route": "Giving as an investment (Seneca's view)",
+        "looked_like": "On Seneca's view, someone who gives with an eye on the return is lending, not giving, and keeps a mental ledger of what is owed.",
+        "fact_check_id": "FC-024"
+      }
+    ],
+    "content": {}
+  },
+  "links": {},
+  "sources": [
+    {
+      "key": "walster-1973",
+      "title": "New directions in equity research.",
+      "authors": [
+        "Elaine Walster",
+        "Ellen Berscheid",
+        "G. William Walster"
+      ],
+      "publication_year": 1973,
+      "type": "journal_article",
+      "doi": "10.1037/h0033967",
+      "url": "https://doi.org/10.1037/h0033967",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "adams-1965",
+      "title": "Inequity In Social Exchange",
+      "authors": [
+        "J. Stacy Adams"
+      ],
+      "publication_year": 1965,
+      "type": "book_chapter",
+      "doi": "10.1016/S0065-2601(08)60108-2",
+      "url": "https://doi.org/10.1016/S0065-2601(08)60108-2",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Advances in Experimental Social Psychology, vol. 2"
+      }
+    },
+    {
+      "key": "hatfield-rapson-2012",
+      "title": "Equity Theory in Close Relationships",
+      "authors": [
+        "Richard L. Rapson",
+        "Elaine Hatfield"
+      ],
+      "publication_year": 2012,
+      "type": "book_chapter",
+      "doi": "10.4135/9781446249222.n36",
+      "url": "https://doi.org/10.4135/9781446249222.n36",
+      "publisher": "SAGE Publications Ltd",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Handbook of Theories of Social Psychology, vol. 2",
+        "pages": "200-217"
+      }
+    },
+    {
+      "key": "guerrero-2008",
+      "title": "The experience and expression of anger, guilt, and sadness in marriage: An equity theory explanation",
+      "authors": [
+        "Laura K. Guerrero",
+        "Angela G. La Valley",
+        "Lisa Farinelli"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1177/0265407508093786",
+      "url": "https://doi.org/10.1177/0265407508093786",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Social and Personal Relationships"
+      }
+    },
+    {
+      "key": "sprecher-1992",
+      "title": "How Men and Women Expect to Feel and Behave in Response to Inequity in Close Relationships",
+      "authors": [
+        "Susan Sprecher"
+      ],
+      "publication_year": 1992,
+      "type": "journal_article",
+      "doi": "10.2307/2786686",
+      "url": "https://doi.org/10.2307/2786686",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Social Psychology Quarterly"
+      }
+    },
+    {
+      "key": "buunk-van-yperen-1991",
+      "title": "Referential Comparisons, Relational Comparisons, and Exchange Orientation: Their Relation to Marital Satisfaction",
+      "authors": [
+        "Bram P. Buunk",
+        "Nico W. Van Yperen"
+      ],
+      "publication_year": 1991,
+      "type": "journal_article",
+      "doi": "10.1177/0146167291176015",
+      "url": "https://doi.org/10.1177/0146167291176015",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "buunk-prins-1998",
+      "title": "Loneliness, exchange orientation, and reciprocity in friendships",
+      "authors": [
+        "Bram P. Buunk",
+        "Karin S. Prins"
+      ],
+      "publication_year": 1998,
+      "type": "journal_article",
+      "doi": "10.1111/j.1475-6811.1998.tb00156.x",
+      "url": "https://doi.org/10.1111/j.1475-6811.1998.tb00156.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personal Relationships",
+        "author_note": "Crossref gives the names in capitals; written here in normal case."
+      }
+    },
+    {
+      "key": "clark-mills-1979",
+      "title": "Interpersonal attraction in exchange and communal relationships.",
+      "authors": [
+        "Margaret S. Clark",
+        "Judson Mills"
+      ],
+      "publication_year": 1979,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.37.1.12",
+      "url": "https://doi.org/10.1037/0022-3514.37.1.12",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "clark-mills-powell-1986",
+      "title": "Keeping track of needs in communal and exchange relationships.",
+      "authors": [
+        "Margaret S. Clark",
+        "Judson Mills",
+        "Martha C. Powell"
+      ],
+      "publication_year": 1986,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.51.2.333",
+      "url": "https://doi.org/10.1037/0022-3514.51.2.333",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "clark-2010",
+      "title": "Ways of Giving Benefits in Marriage",
+      "authors": [
+        "Margaret S. Clark",
+        "Edward P. Lemay",
+        "Steven M. Graham",
+        "Sherri P. Pataki",
+        "Eli J. Finkel"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1177/0956797610373882",
+      "url": "https://doi.org/10.1177/0956797610373882",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "ross-sicoly-1979",
+      "title": "Egocentric biases in availability and attribution.",
+      "authors": [
+        "Michael Ross",
+        "Fiore Sicoly"
+      ],
+      "publication_year": 1979,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.37.3.322",
+      "url": "https://doi.org/10.1037/0022-3514.37.3.322",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "caruso-2006",
+      "title": "The costs and benefits of undoing egocentric responsibility assessments in groups.",
+      "authors": [
+        "Eugene M. Caruso",
+        "Nicholas Epley",
+        "Max H. Bazerman"
+      ],
+      "publication_year": 2006,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.91.5.857",
+      "url": "https://doi.org/10.1037/0022-3514.91.5.857",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "schroeder-2016",
+      "title": "Many hands make overlooked work: Over-claiming of responsibility increases with group size.",
+      "authors": [
+        "Juliana Schroeder",
+        "Eugene M. Caruso",
+        "Nicholas Epley"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1037/xap0000080",
+      "url": "https://doi.org/10.1037/xap0000080",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Experimental Psychology: Applied"
+      }
+    },
+    {
+      "key": "clark-mills-2012",
+      "title": "A Theory of Communal (and Exchange) Relationships",
+      "authors": [
+        "Margaret S. Clark",
+        "Judson R. Mills"
+      ],
+      "publication_year": 2012,
+      "type": "book_chapter",
+      "doi": "10.4135/9781446249222.n38",
+      "url": "https://doi.org/10.4135/9781446249222.n38",
+      "publisher": "SAGE Publications Ltd",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Handbook of Theories of Social Psychology, vol. 2",
+        "pages": "232-250"
+      }
+    },
+    {
+      "key": "sprecher-2001",
+      "title": "Equity and Social Exchange in Dating Couples: Associations With Satisfaction, Commitment, and Stability",
+      "authors": [
+        "Susan Sprecher"
+      ],
+      "publication_year": 2001,
+      "type": "journal_article",
+      "doi": "10.1111/j.1741-3737.2001.00599.x",
+      "url": "https://doi.org/10.1111/j.1741-3737.2001.00599.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Marriage and Family"
+      }
+    },
+    {
+      "key": "lively-2010",
+      "title": "Equity, Emotion, and Household Division of Labor Response",
+      "authors": [
+        "Kathryn J. Lively",
+        "Lala Carr Steelman",
+        "Brian Powell"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1177/0190272510389012",
+      "url": "https://doi.org/10.1177/0190272510389012",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Social Psychology Quarterly",
+        "pages": "358-379",
+        "title_note": "Title copied from Crossref; the article is usually cited as 'Equity, Emotion, and Household Division of Labor'."
+      }
+    },
+    {
+      "key": "van-dierendonck-2001",
+      "title": "Burnout and inequity among human service professionals: A longitudinal study.",
+      "authors": [
+        "Dirk van Dierendonck",
+        "Wilmar B. Schaufeli",
+        "Bram P. Buunk"
+      ],
+      "publication_year": 2001,
+      "type": "journal_article",
+      "doi": "10.1037/1076-8998.6.1.43",
+      "url": "https://doi.org/10.1037/1076-8998.6.1.43",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Occupational Health Psychology"
+      }
+    },
+    {
+      "key": "demaris-2010",
+      "title": "The 20-year trajectory of marital quality in enduring marriages: Does equity matter?",
+      "authors": [
+        "Alfred DeMaris"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1177/0265407510363428",
+      "url": "https://doi.org/10.1177/0265407510363428",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Social and Personal Relationships"
+      }
+    },
+    {
+      "key": "hiekel-ivanova-2023",
+      "title": "Changes in Perceived Fairness of Division of Household Labor Across Parenthood Transitions: Whose Relationship Satisfaction Is Impacted?",
+      "authors": [
+        "Nicole Hiekel",
+        "Katya Ivanova"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1177/0192513X211055119",
+      "url": "https://doi.org/10.1177/0192513X211055119",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Family Issues"
+      }
+    },
+    {
+      "key": "van-yperen-buunk-1990",
+      "title": "A longitudinal study of equity and satisfaction in intimate relationships",
+      "authors": [
+        "Nico W. Van Yperen",
+        "Bram P. Buunk"
+      ],
+      "publication_year": 1990,
+      "type": "journal_article",
+      "doi": "10.1002/ejsp.2420200403",
+      "url": "https://doi.org/10.1002/ejsp.2420200403",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "European Journal of Social Psychology"
+      }
+    },
+    {
+      "key": "reis-sprecher-2009-exchange-orientation",
+      "title": "Exchange Orientation",
+      "authors": [],
+      "publication_year": 2009,
+      "type": "book_chapter",
+      "doi": null,
+      "url": "https://sk.sagepub.com/ency/edvol/embed/humanrelationships/chpt/exchange-orientation",
+      "publisher": "SAGE Publications, Inc.",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Encyclopedia of Human Relationships",
+        "editors": "Harry T. Reis; Susan Sprecher",
+        "author_note": "Crossref lists no author for this entry; none is given here."
+      }
+    },
+    {
+      "key": "aristotle-nicomachean-ethics-8",
+      "title": "Nicomachean Ethics, Book VIII (tr. W. D. Ross)",
+      "authors": [
+        "Aristotle"
+      ],
+      "publication_year": 1908,
+      "type": "book",
+      "doi": null,
+      "url": "https://classics.mit.edu/Aristotle/nicomachaen.8.viii.html",
+      "publisher": "The Internet Classics Archive (MIT)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "W. D. Ross",
+        "original_publisher": "Oxford, Clarendon Press",
+        "section": "VIII.13 (1162b)"
+      }
+    },
+    {
+      "key": "kraut-sep-aristotle-ethics",
+      "title": "Aristotle's Ethics",
+      "authors": [
+        "Richard Kraut"
+      ],
+      "publication_year": 2022,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/aristotle-ethics/",
+      "publisher": "Stanford University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy"
+      }
+    },
+    {
+      "key": "seneca-on-benefits",
+      "title": "On Benefits (tr. Aubrey Stewart)",
+      "authors": [
+        "Seneca"
+      ],
+      "publication_year": 1887,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.gutenberg.org/ebooks/3794",
+      "publisher": "George Bell & Sons (Bohn's Classical Library)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Aubrey Stewart",
+        "read_via": "Project Gutenberg"
+      }
+    },
+    {
+      "key": "vogt-sep-seneca",
+      "title": "Seneca",
+      "authors": [
+        "Katja Vogt"
+      ],
+      "publication_year": 2024,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/seneca/",
+      "publisher": "Stanford University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2007-10-17",
+        "entry_updated": "2024-02-13"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Equity theory holds that people judge a relationship as fair when what each person gets out of it, compared with what they put in, seems about equal. When it seems unequal, they feel upset and try to even it out.",
+      "scope": "A general theory of social exchange, applied to work, friends and couples.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Whether this give-and-take account fits close relationships at all is debated; Clark and Mills argue close bonds run on need instead."
+      ],
+      "evidence": [
+        {
+          "source": "walster-1973",
+          "stance": "supports",
+          "source_locator": "Main propositions",
+          "evidence_summary": "Founding statement: fairness is judged by comparing outcomes relative to inputs; unfairness is distressing and people act to restore it.",
+          "source_excerpt": null
+        },
+        {
+          "source": "adams-1965",
+          "stance": "supports",
+          "source_locator": "Whole chapter",
+          "evidence_summary": "Inequity as comparing one's own outcome-to-input ratio with another's, and the tension this creates.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hatfield-rapson-2012",
+          "stance": "supports",
+          "source_locator": "Chapter",
+          "evidence_summary": "Applies equity theory to close relationships.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "Equity theory names two kinds of imbalance: feeling under-benefited (giving more than you get), which it links to anger and resentment, and feeling over-benefited (getting more than you give), which it links to guilt.",
+      "scope": "What the theory holds; tested in married couples in FC-003.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "This is the theory's prediction; the direct test is one study of married couples."
+      ],
+      "evidence": [
+        {
+          "source": "walster-1973",
+          "stance": "supports",
+          "source_locator": "Inequity and distress",
+          "evidence_summary": "Separates the over-benefited and the under-benefited sides of an unfair exchange.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hatfield-rapson-2012",
+          "stance": "supports",
+          "source_locator": "Chapter",
+          "evidence_summary": "Over- and under-benefit in close relationships.",
+          "source_excerpt": null
+        },
+        {
+          "source": "guerrero-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Tests this prediction directly as an equity theory explanation of anger and guilt.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "finding",
+      "statement": "In one study of 92 married couples, feeling over-benefited went with more guilt and feeling under-benefited went with more anger. Under-benefited people also expressed feelings less constructively and were less satisfied.",
+      "scope": "Married couples in one US study, self-report, measured at one time.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Shows a link at one point in time, not a cause."
+      ],
+      "evidence": [
+        {
+          "source": "guerrero-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Over-benefit linked to guilt, under-benefit to anger (and sadness for wives); under-benefited people used more destructive expression and were less satisfied.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sprecher-1992",
+          "stance": "supports",
+          "source_locator": "Abstract (via secondary summary)",
+          "evidence_summary": "Vignette study of how men and women expect to feel when a close relationship is unfair; corroboration only.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "definition",
+      "statement": "\"Exchange orientation\" is a lasting tendency to expect relationships to run on strict give-and-take, with favours and costs paid back in kind and kept even. People differ in how strongly they hold it.",
+      "scope": "Adults; measured as a personal tendency in couples and friendships.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The original scale paper was not read; this rests on later studies and an encyclopedia summary."
+      ],
+      "evidence": [
+        {
+          "source": "buunk-van-yperen-1991",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Exchange orientation as a personal difference that changes how much fairness matters for satisfaction.",
+          "source_excerpt": null
+        },
+        {
+          "source": "buunk-prins-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Measures exchange orientation as a trait in friendships.",
+          "source_excerpt": null
+        },
+        {
+          "source": "reis-sprecher-2009-exchange-orientation",
+          "stance": "supports",
+          "source_locator": "Opening definition, p. 549",
+          "evidence_summary": "Defines exchange orientation as expecting strict give-and-take.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "definition",
+      "statement": "Clark and Mills separate exchange relationships, where a benefit is given in return for one received or expected, from communal ones, where it is given in response to the other's need with no debt kept. Tracking who gave what fits the first, not the second.",
+      "scope": "A theory from one research group (Clark and Mills), tested mostly in lab studies and couples.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "All sources come from the Clark and Mills line of work."
+      ],
+      "evidence": [
+        {
+          "source": "clark-mills-1979",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Benefits given in response to need (communal) versus in response to a benefit received or expected (exchange).",
+          "source_excerpt": null
+        },
+        {
+          "source": "clark-mills-powell-1986",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In communal relationships people track the other's needs; in exchange relationships tracking rises when the other can pay back.",
+          "source_excerpt": null
+        },
+        {
+          "source": "clark-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Communal (need-based) versus exchange norm in marriage.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "statement": "Your own efforts come to mind more easily than other people's, so people tend to claim more of shared work than others would give them. In couples and groups the claimed shares often add up to more than 100%.",
+      "scope": "Studies of credit for shared tasks: housework, group projects, co-written papers.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The studies are about shared work, not the felt balance of giving in a relationship; applying it to keeping score is a reasonable step, not a tested one.",
+        "It was not shown that memory is what causes the over-claiming."
+      ],
+      "evidence": [
+        {
+          "source": "ross-sicoly-1979",
+          "stance": "supports",
+          "source_locator": "Abstract (via catalogue and summaries)",
+          "evidence_summary": "Five studies, including married couples: own contributions more available in memory; people took more responsibility than others gave them.",
+          "source_excerpt": null
+        },
+        {
+          "source": "caruso-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People in groups believe they contributed more of the total work than is logically possible.",
+          "source_excerpt": "egocentrically believe they have contributed more of the total work than is logically possible"
+        },
+        {
+          "source": "schroeder-2016",
+          "stance": "supports",
+          "source_locator": "Abstract (via summaries)",
+          "evidence_summary": "Over-claiming rises with group size in field studies and experiments.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "mechanism",
+      "statement": "In early lab studies, when people expected a friend-like relationship, being paid back straight away for a favour, or asked for one in return, lowered how much they liked the other person. When they expected a business-like one, it raised liking.",
+      "scope": "1979 lab experiments with female US students and imagined relationships.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Old, narrow sample and imagined relationships, not real friendships."
+      ],
+      "evidence": [
+        {
+          "source": "clark-mills-1979",
+          "stance": "supports",
+          "source_locator": "Experiment II",
+          "evidence_summary": "Repayment lowered liking when a communal relationship was expected and raised it when an exchange relationship was expected.",
+          "source_excerpt": null
+        },
+        {
+          "source": "clark-mills-2012",
+          "stance": "supports",
+          "source_locator": "Chapter",
+          "evidence_summary": "The theory built on these studies.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "In a study that followed dating couples over time, feeling under-benefited (but not over-benefited) went with lower satisfaction and commitment and a higher chance of breaking up.",
+      "scope": "US dating couples, self-report.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A link, not a cause: the same study found little sign that fairness predicted later change."
+      ],
+      "evidence": [
+        {
+          "source": "sprecher-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Under-benefit, not over-benefit, linked to lower satisfaction and commitment and to break-up.",
+          "source_excerpt": null
+        },
+        {
+          "source": "guerrero-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Under-benefited spouses less satisfied than those treated fairly or over-benefited.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "statement": "In US national surveys, the feelings people report are closely tied to whether they feel they do more or less than their fair share of housework, and the pattern differs by the feeling, the direction of the imbalance and gender.",
+      "scope": "US national surveys from the 1990s, self-report.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The source does not say which feeling goes with which direction."
+      ],
+      "evidence": [
+        {
+          "source": "lively-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Emotions closely tied to perceived unfairness in the household division of labour; the pattern differs by emotion, direction and sex.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "statement": "In a study of 214 married people, fairness was linked to satisfaction only for those high in exchange orientation, and people low in exchange orientation were more satisfied overall.",
+      "scope": "One Dutch sample of married people, self-report, one point in time.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One sample; a link, not a cause."
+      ],
+      "evidence": [
+        {
+          "source": "buunk-van-yperen-1991",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Fairness linked to satisfaction only for those high in exchange orientation; low exchange orientation, more satisfied.",
+          "source_excerpt": null
+        },
+        {
+          "source": "clark-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Independent lab: exchange norm use linked to lower satisfaction.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "finding",
+      "statement": "In newlyweds followed for about two years, need-based giving was seen as ideal and went with higher satisfaction; by two years in, more use of a tit-for-tat norm went with lower satisfaction.",
+      "scope": "One US sample of newlyweds, self-report.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Links, not causes."
+      ],
+      "evidence": [
+        {
+          "source": "clark-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Communal norm seen as ideal and linked to higher satisfaction; exchange norm use linked to lower satisfaction at two years.",
+          "source_excerpt": null
+        },
+        {
+          "source": "buunk-van-yperen-1991",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Low exchange orientation linked to higher satisfaction.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "finding",
+      "statement": "In one study of 185 Dutch students, those who felt they gave more, or got more, in their friendship with their best friend reported much more loneliness than those who felt the giving was balanced.",
+      "scope": "Dutch students, best-friend friendships, one point in time.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Loneliness could drive the sense of imbalance as much as follow it."
+      ],
+      "evidence": [
+        {
+          "source": "buunk-prins-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Students who felt under- or over-benefited with their best friend were lonelier; balance was more common; held with self-esteem controlled.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "finding",
+      "statement": "Among 245 helping professionals, feeling that what they gave to the people they cared for was out of balance with what they got back, in either direction, predicted more emotional exhaustion a year later.",
+      "scope": "Work relationships with clients, not friends or partners; one sample.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Use only for work or caring-job settings."
+      ],
+      "evidence": [
+        {
+          "source": "van-dierendonck-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Feeling deprived and feeling advantaged both predicted higher emotional exhaustion a year later.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "finding",
+      "statement": "In newlyweds, insecure attachment (worry about being let down, or keeping people at a distance) was linked to more tit-for-tat giving; as giving by need dropped over time, more avoidant people moved further toward tit-for-tat.",
+      "scope": "One US newlywed sample; attachment measured in adulthood.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A link between two adult patterns; it says nothing about childhood."
+      ],
+      "evidence": [
+        {
+          "source": "clark-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Insecure attachment predicted greater use of an exchange norm; the avoidance result over time.",
+          "source_excerpt": "Insecure attachment predicted greater adherence to an exchange norm"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "finding",
+      "statement": "In a 20-year study of 704 married people, women were more likely than men to say they give more, and a real imbalance in income, paid work, housework and health raised women's sense of giving more and lowered their marital quality.",
+      "scope": "US marriages, 1980 to 2000.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The effect of real imbalance held for women of average religiousness, not the more religious."
+      ],
+      "evidence": [
+        {
+          "source": "demaris-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Women more likely to report giving more; objective under-benefit raised women's sense of giving more and lowered marital quality.",
+          "source_excerpt": null
+        },
+        {
+          "source": "lively-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Perceived housework unfairness tied to emotion in national surveys.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "finding",
+      "statement": "In a German national panel, women whose sense of fairness about chores changed when a child arrived showed matching changes in relationship satisfaction; how fair it felt mattered more than the actual split. This held for women, not men.",
+      "scope": "Women in one German panel study.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The effect also depended on views about gender roles."
+      ],
+      "evidence": [
+        {
+          "source": "hiekel-ivanova-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Change in satisfaction after a birth followed perceived fairness more than the actual split, for women but not men.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "statement": "Which comes first is contested. One study of 736 mostly married people found fairness predicted later satisfaction and not the reverse; another, of dating couples, found little sign of that and slightly more that satisfaction eased the sense of being short-changed.",
+      "scope": "Two self-report panel studies, married and dating samples.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Neither result is strong or steady across waves."
+      ],
+      "evidence": [
+        {
+          "source": "van-yperen-buunk-1990",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Some evidence that equity affects satisfaction and not the other way round.",
+          "source_excerpt": "some evidence that equity has an effect upon satisfaction and not vice versa"
+        },
+        {
+          "source": "sprecher-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Little evidence that equity predicted change; slightly more for the reverse, not steady over time.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "statement": "A person's overall sense of who gives more is not a real sum of everything given. In one study it mostly reflected a few things, like commitment to the relationship, sociability and attentiveness.",
+      "scope": "One Dutch study, mostly married people, 1990.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One study."
+      ],
+      "evidence": [
+        {
+          "source": "van-yperen-buunk-1990",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The weighted-sum idea was not supported; the overall measure reflected commitment, sociability and attentiveness.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "statement": "Asking people to think about others' contributions shrinks their over-counting, but in experiments it also left those who had done the most less satisfied and less keen to work together again.",
+      "scope": "Lab and work groups, not couples or friends.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Not tested in close relationships."
+      ],
+      "evidence": [
+        {
+          "source": "caruso-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Four experiments: high contributors less satisfied after thinking about others' contributions, especially in cooperative groups.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "statement": "Most of this research is on Western (US, Dutch, German) heterosexual couples and students, relies on people's own reports, and much of it dates from the 1970s to the 1990s.",
+      "scope": "Across the studies behind this item.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A reading across the sources, not a stated review conclusion."
+      ],
+      "evidence": [
+        {
+          "source": "sprecher-2001",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "US dating couples, self-report.",
+          "source_excerpt": null
+        },
+        {
+          "source": "buunk-van-yperen-1991",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Dutch married sample, self-report.",
+          "source_excerpt": null
+        },
+        {
+          "source": "buunk-prins-1998",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Dutch students.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hiekel-ivanova-2023",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "German panel.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "statement": "Feeling you give more is not always a bias: real imbalances in housework, care and earning are common, especially for women in couples, and the feeling can be accurate.",
+      "scope": "Mainly US heterosexual marriages.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "demaris-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Objective under-benefit (income, paid work, housework, health) raises women's sense of giving more.",
+          "source_excerpt": null
+        },
+        {
+          "source": "buunk-van-yperen-1991",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Women were more deprived and less satisfied.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "finding",
+      "statement": "On Aristotle's view, complaints and reproaches arise \"either only or chiefly\" in friendships based on usefulness, where one person gives \"as having not given but lent\" and expects as much or more back.",
+      "scope": "A philosopher's account, not data.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A view, not a tested finding."
+      ],
+      "evidence": [
+        {
+          "source": "aristotle-nicomachean-ethics-8",
+          "stance": "supports",
+          "source_locator": "Book VIII, ch. 13",
+          "evidence_summary": "Complaints arise mainly in friendships of utility, where gifts are treated as loans.",
+          "source_excerpt": "either only or chiefly"
+        },
+        {
+          "source": "kraut-sep-aristotle-ethics",
+          "stance": "supports",
+          "source_locator": "Section 9, Friendship",
+          "evidence_summary": "Kraut reads advantage-based friends as quarrelling often and breaking off abruptly.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "finding",
+      "statement": "On Seneca's view, a true benefit is given for the sake of giving: \"No one writes down his gifts in a ledger.\" What makes it a benefit is the giver's wish to do good, not a return, though he still expects gratitude.",
+      "scope": "A philosopher's account, not data.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A view, not a tested finding. Seneca still expects the receiver to be grateful."
+      ],
+      "evidence": [
+        {
+          "source": "seneca-on-benefits",
+          "stance": "supports",
+          "source_locator": "Book I ch. 2; Book IV ch. 13",
+          "evidence_summary": "A benefit given with a view to profit is not a benefit; giving is not book-keeping.",
+          "source_excerpt": "No one writes down his gifts in a ledger"
+        },
+        {
+          "source": "vogt-sep-seneca",
+          "stance": "supports",
+          "source_locator": "Section 4.2, Benefiting Others",
+          "evidence_summary": "Lending is not a benefit; a favour lies in the giver's state of mind.",
+          "source_excerpt": "Lending (as opposed to giving) money is not a beneficium"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "limitation",
+      "statement": "Myth: a healthy relationship is a strict 50/50. In close relationships, giving by need is seen as ideal and goes with higher satisfaction, while strict tallying goes with lower satisfaction, though a lasting real imbalance also goes with lower satisfaction.",
+      "scope": "Couples studies, mostly correlational.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The correction rests on correlational studies."
+      ],
+      "evidence": [
+        {
+          "source": "clark-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Communal norm ideal and linked to higher satisfaction; exchange norm linked to lower.",
+          "source_excerpt": null
+        },
+        {
+          "source": "buunk-van-yperen-1991",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Low exchange orientation, more satisfied.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sprecher-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Under-benefit still goes with lower satisfaction.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "statement": "Myth: if I feel I do more, I must be doing more. People tend to over-count their own share because their own efforts come to mind first, but real imbalances also exist, so the feeling is worth checking, not dismissing.",
+      "scope": "Over-claiming studies of shared tasks, plus a long-term marriage study.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The over-claiming studies are about shared tasks, not the felt balance of giving."
+      ],
+      "evidence": [
+        {
+          "source": "ross-sicoly-1979",
+          "stance": "supports",
+          "source_locator": "Abstract (via summaries)",
+          "evidence_summary": "Own contributions more available in memory; over-claiming in couples.",
+          "source_excerpt": null
+        },
+        {
+          "source": "caruso-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Over-claiming in groups.",
+          "source_excerpt": null
+        },
+        {
+          "source": "demaris-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Real imbalance raises the sense of giving more.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "limitation",
+      "statement": "Feeling over-benefited is not simply pleasant: it has been linked with guilt in married couples, loneliness in student friendships and later exhaustion in helping jobs, though in couples it did not go with lower satisfaction.",
+      "scope": "Three separate single samples.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The satisfaction evidence points the other way."
+      ],
+      "evidence": [
+        {
+          "source": "guerrero-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Over-benefit linked to guilt; satisfaction not lower than when fair.",
+          "source_excerpt": null
+        },
+        {
+          "source": "buunk-prins-1998",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Over-benefited students lonelier.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sprecher-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Over-benefit not linked to lower satisfaction.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "limitation",
+      "statement": "Tracking give-and-take is not wrong in every relationship: in business-like ones, prompt repayment raises liking. The problems show up when tallying is used in close ones.",
+      "scope": "Lab experiments and theory from the Clark and Mills group.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "1979 lab experiments; same group as the theory."
+      ],
+      "evidence": [
+        {
+          "source": "clark-mills-1979",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Repayment raised liking when an exchange relationship was expected.",
+          "source_excerpt": null
+        },
+        {
+          "source": "clark-mills-2012",
+          "stance": "supports",
+          "source_locator": "Chapter",
+          "evidence_summary": "Exchange relationships are fitting in many settings.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "definition",
+      "statement": "Keeping score compares what you give and get with your partner or friend inside the relationship (\"relational comparisons\"). That is different from comparing your relationship with other people's (\"referential comparisons\").",
+      "scope": "Terms from one study of married people.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One study's terms."
+      ],
+      "evidence": [
+        {
+          "source": "buunk-van-yperen-1991",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines and measures referential versus relational comparisons.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-10T13:28:40.511460+00:00"
+  }
+}

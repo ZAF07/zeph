@@ -1,0 +1,1268 @@
+{
+  "framework": {
+    "slug": "existentialism",
+    "name": "Existentialism",
+    "domain": "philosophy",
+    "description": "A philosophical tradition exploring human existence, freedom, responsibility, authenticity, meaning and uncertainty. It examines how people shape who they become through their choices and commitments within the circumstances they find themselves in, and how confronting uncertainty, mortality and the responsibility of choosing can influence how they live.",
+    "purpose": "Help a person examine where they exercise or surrender their agency, distinguish genuine constraints from perceived limitations, and explore whether their choices reflect their own commitments or unexamined social expectations. Encourage reflection on what makes life meaningful to them and what they want to take responsibility for becoming.",
+    "limitations": "Existentialist thinkers differ in their understanding of freedom, meaning and responsibility. It is a philosophical tradition, not an empirically validated psychological theory. Emphasising personal responsibility can overlook material, biological and social constraints. Zeph should not equate suffering with personal choice, interpret conformity as inherently inauthentic, or impose a particular understanding of a meaningful life. Zeph should acknowledge genuine constraints before exploring personal agency, treat interpretations of inauthenticity or avoidance as hypotheses, and allow the user to determine what constitutes a meaningful life."
+  },
+  "item": {
+    "slug": "solitude-and-loneliness",
+    "name": "Solitude is not loneliness",
+    "type": "concept"
+  },
+  "version": {
+    "definition": "A lens from Hannah Arendt that splits being alone in two. On her view, in solitude a person is by themselves but keeps themselves company and can think things over, while in loneliness they feel deserted by others, and at worst by themselves, which can happen even in a crowd. Psychology draws a similar line: loneliness is a felt gap in connection, not the same thing as time alone.",
+    "explanation": "Many people treat being alone and being lonely as the same thing, so a quiet weekend can feel like proof that something is wrong, while a busy social life can hide a lonely one. On Arendt's view, the question is not whether other people are in the room, but whether a person is in good company with themselves and has people to come back to. Studies add that why someone is alone seems to matter: time alone that feels chosen tends to go with feeling calmer and better, and time alone that doesn't feel chosen with more loneliness, though these are links, not proof of cause. Zeph could explore what time alone usually feels like for the person, when they feel most alone, what is drawing them toward time alone right now, and who helps them feel like themselves again.",
+    "mechanism": "On Arendt's view, solitude is a silent conversation with yourself (her \"two-in-one\"), and it still needs other people: companionship makes a person \"whole\" again, and solitude turns into loneliness when someone feels deserted even by themselves. This is a philosopher's view, not a tested finding. Psychology points a similar way but the research is young: in short lab studies, 15 minutes alone without a phone lowered both excited and tense feelings and sometimes left people a little lonelier, and in a diary study, days with more hours alone went with less stress and more freedom, but also more loneliness, even when people wanted the time. As a lens, it is thought to help by letting a person sort out whether the time alone they have is something they want, too little of what they want, or standing in for connection they are missing.",
+    "components": [
+      {
+        "name": "Solitude: keeping yourself company",
+        "description": "On Arendt's view, being alone while holding a quiet conversation with yourself, the state in which thinking happens."
+      },
+      {
+        "name": "Loneliness: feeling deserted",
+        "description": "Feeling cut off from others, which psychology describes as a gap between the connection someone wants and has, and which can happen with people around."
+      },
+      {
+        "name": "Being alone versus feeling alone",
+        "description": "How much contact someone has and how lonely they feel are only weakly linked, so neither tells you the other."
+      },
+      {
+        "name": "Chosen or not chosen",
+        "description": "Why someone is alone: time alone that feels chosen and time alone they feel pushed into tend to go differently."
+      },
+      {
+        "name": "Coming back to others",
+        "description": "On Arendt's view, solitude still needs companionship to come back to, or it can slide into loneliness."
+      },
+      {
+        "name": "Too little time alone",
+        "description": "The bad feeling of not getting enough time to yourself, which researchers call aloneliness."
+      }
+    ],
+    "indicators": [
+      "says \"I'm on my own a lot, is something wrong with me?\" while describing that time as peaceful or productive",
+      "says they feel lonely at parties, at work or with a partner, \"even with people around\"",
+      "says they feel guilty or \"antisocial\" for wanting a quiet evening or weekend to themselves",
+      "says they can't tell whether staying in is rest or hiding from people",
+      "says time alone feels empty and they fill every quiet minute with noise or scrolling so they don't have to be with their own thoughts",
+      "says they never get a minute to themselves and feel drained or snappy because of it",
+      "describes feeling calmer after a stretch alone, or more cut off, and wonders what made the difference"
+    ],
+    "applicability": [
+      "When a person has recognised a pattern around loneliness or pulling away from people (a Formulation such as loneliness or the loneliness loop) and is calm enough to reflect on what time alone means to them.",
+      "When someone worries that spending a lot of time alone means something is wrong with them, or feels guilty for wanting time to themselves.",
+      "When someone says they feel lonely even with friends, family or a partner around, so the number of people near them is not the whole story.",
+      "When someone is unsure whether the time alone they want is rest they choose or a way of getting away from people.",
+      "When someone says they never get time to themselves and feel worn down by it.",
+      "Only as one way of seeing that the person can take or leave, never to tell them how much time alone they should want."
+    ],
+    "limitations": [
+      "The solitude and loneliness split is Arendt's philosophical view, not a tested finding. She drew it inside a political account of totalitarianism; Zeph never carries her political claims, or her grave words about loneliness, over to a person's own loneliness.",
+      "Epictetus, whom Arendt credits, is often read in an old translation where \"solitude\" means being forlorn or forsaken. Zeph never quotes those lines as praise of chosen solitude.",
+      "The psychology of solitude is young: mostly self-report, short lab sessions and diaries, with US and UK students or online adults, largely from one research group, and with no agreed definition of solitude. Findings are links, not proof that time alone causes anything.",
+      "Choosing time alone is not shown to remove its loneliness cost. In one diary study, a day with more hours alone went with some loneliness even when people wanted it; choosing it seemed to help with how satisfying the day felt.",
+      "Myth: \"Being alone is the same as being lonely.\" Loneliness is a felt gap in connection and is only weakly linked to time alone; people alone more overall were not lonelier in one diary study, and on Arendt's view loneliness can be sharpest in company.",
+      "Myth: \"Introverts love solitude; outgoing people don't need it.\" In two student studies, introversion predicted neither preferring nor enjoying time alone; acting from choice and interest predicted enjoying it.",
+      "Myth: \"More time alone is always good for you\" or \"there is an ideal amount.\" One diary study found no ideal amount: more hours alone went with less stress and more freedom, but also more loneliness and less satisfaction that day.",
+      "Learning to enjoy your own company is not a substitute for connection a person wants. Some philosophers (Soyarslan, after Gheaus) think appreciating solitude can help with long-lasting loneliness alongside connection; that is their view, and the one test of reframing time alone found only a small, early effect.",
+      "Often confused with social isolation, which is an objective lack of contact rather than a feeling; with staying away from people out of fear, which is not chosen solitude (studied mainly in children, so its risks are never applied to adults); and with pulling back after being left out, which may be a way of coping with hurt.",
+      "Time alone goes better for some people than others. In one small study, tense, effortful time alone was more common in people prone to turning thoughts on themselves, both brooding and self-reflection, so a hard time alone is not in itself a sign of brooding.",
+      "A match is a possibility to explore, never a fact about the person. Someone who spends a lot of time alone may be content, may live in a setting or culture where that is normal, or may have little choice; someone who says they prefer being alone may be coping with hurt. Zeph never decides which from behaviour alone and never suggests time alone caused their low mood."
+    ],
+    "aliases": [
+      "solitude vs loneliness",
+      "solitude versus loneliness",
+      "alone but not lonely",
+      "being alone vs feeling lonely",
+      "Arendt on solitude and loneliness",
+      "the two-in-one",
+      "keeping yourself company",
+      "time alone"
+    ],
+    "reflection_questions": [
+      {
+        "question": "What does time alone usually feel like for you?",
+        "about": "Arendt's split between keeping yourself company and feeling deserted."
+      },
+      {
+        "question": "When do you feel most alone?",
+        "about": "Loneliness as a felt gap that can be sharpest in company, not a count of hours alone."
+      },
+      {
+        "question": "What is drawing you toward time alone right now?",
+        "about": "Whether the time alone feels chosen or is something they feel pushed into."
+      },
+      {
+        "question": "How much time to yourself feels right for you at the moment?",
+        "about": "Whether they get too little time alone, not only too much."
+      },
+      {
+        "question": "Which conversations do you have with yourself when you're alone, and how friendly are they?",
+        "about": "Arendt's inner conversation, and whether solitude feels like good company with yourself."
+      },
+      {
+        "question": "Who in your life helps you feel like yourself again after time alone?",
+        "about": "Arendt's view that solitude needs companionship to come back to."
+      }
+    ],
+    "misreadings": [
+      {
+        "misreading": "If I spend a lot of time alone, I must be lonely or something is wrong with me.",
+        "correction": "Loneliness is a felt gap in connection and is only weakly linked to time alone; in one diary study, people who were alone more overall were not lonelier, and in lab studies a short time alone tended to bring a little calm, and sometimes a little loneliness too."
+      },
+      {
+        "misreading": "When I'm lonely I should just call it solitude and learn to enjoy my own company.",
+        "correction": "On Arendt's view solitude itself needs companionship, and loneliness points to connection a person wants; some philosophers think enjoying time alone can help alongside connection, but not instead of it."
+      },
+      {
+        "misreading": "Solitude is for introverts, so if I'm outgoing I shouldn't want it.",
+        "correction": "In two student studies, introversion did not predict wanting or enjoying time alone; doing things from choice and interest predicted enjoying it."
+      },
+      {
+        "misreading": "Being around more people will stop me feeling lonely.",
+        "correction": "Arendt wrote that loneliness shows itself most sharply in company; what matters is whether the connection feels like what you want, not how many people are near."
+      },
+      {
+        "misreading": "Scrolling or texting alone in my room counts as solitude.",
+        "correction": "By one research group's definition, solitude means the main relationship is with yourself, away from active texting or calls, so chatting online is closer to being with others at a distance."
+      },
+      {
+        "misreading": "Solitude means needing nobody and cutting myself off from people.",
+        "correction": "On Arendt's view solitude still carries others with it: companionship makes a person whole again, and without it solitude can slide into loneliness."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "The person says they prefer being alone right after a rejection or falling-out, or because people \"always let me down\".",
+        "why": "Wanting to be alone after being hurt may be a way of coping, which can be fine for a while; don't praise it as solitude or treat it as a problem, and gently explore the hurt and whether they still want connection with anyone.",
+        "fact_check_id": "FC-014"
+      },
+      {
+        "situation": "Being alone is not their choice, for example because illness, caring for someone, a move, a breakup or a death has cut them off.",
+        "why": "Unchosen time alone tends to go with more loneliness, and calling it solitude can sound like brushing off a real loss; acknowledge the loss and the limits first, then ask what contact is possible.",
+        "fact_check_id": "FC-024"
+      },
+      {
+        "situation": "They stay away from people mainly because they feel afraid, judged or anxious around them.",
+        "why": "Staying away out of fear is not chosen solitude, and calling it healthy solitude could miss the fear behind it; name the fear kindly, explore what they would want with people, and mention that a professional can help if the fear is strong.",
+        "fact_check_id": "FC-015"
+      },
+      {
+        "situation": "Pulling away from people comes with deep low mood, hopelessness or any talk of harming themselves.",
+        "why": "This is not the moment for a lens about time alone and none of this research tested it with people in distress; Zeph sets the lens aside, stays with them and follows its safety path, pointing them to urgent help.",
+        "fact_check_id": "FC-025"
+      },
+      {
+        "situation": "They say they feel lonely and want closeness, and the lens would steer them toward enjoying being alone instead.",
+        "why": "Loneliness is a gap in connection they want, and on Arendt's view solitude itself needs companionship; help them toward the connection they want rather than toward more time alone.",
+        "fact_check_id": "FC-022"
+      }
+    ],
+    "content": {}
+  },
+  "links": {
+    "pairs_with": [
+      "loneliness",
+      "loneliness-loop"
+    ]
+  },
+  "sources": [
+    {
+      "key": "arendt-origins",
+      "title": "The Origins of Totalitarianism (new edition), ch. 13 \"Ideology and Terror\"",
+      "authors": [
+        "Hannah Arendt"
+      ],
+      "publication_year": 1973,
+      "type": "book",
+      "doi": null,
+      "url": "https://archive.org/details/hannah-arendt-the-origins-of-totalitarianism",
+      "publisher": "Harcourt Brace Jovanovich",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "first_published": 1951,
+        "chapter_added": 1958,
+        "pages": "474-478",
+        "read_on": "archive.org copy of the Harcourt new edition; pages from the running heads"
+      }
+    },
+    {
+      "key": "epictetus-discourses-long",
+      "title": "Discourses, Book 3, ch. 13: What solitude is, and what kind of person a solitary man is (tr. George Long)",
+      "authors": [
+        "Epictetus"
+      ],
+      "publication_year": 1877,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.gutenberg.org/cache/epub/10661/pg10661.txt",
+      "publisher": "Project Gutenberg",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "George Long",
+        "read_on": "Project Gutenberg ebook 10661, A Selection from the Discourses of Epictetus with the Encheiridion",
+        "note": "1877 is the year of Long's translation of the Discourses; the Gutenberg selection carries no date. In Long's English, 'solitude' and 'solitary' mean forlorn or forsaken, not chosen solitude."
+      }
+    },
+    {
+      "key": "soyarslan-2025",
+      "title": "Loneliness, Solitude, and Philosophic Contemplation",
+      "authors": [
+        "Sanem Soyarslan"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1017/S0012217325000113",
+      "url": "https://doi.org/10.1017/S0012217325000113",
+      "publisher": "Cambridge University Press",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Dialogue",
+        "first_online": "2025-04-21",
+        "print_issue": "2026-08"
+      }
+    },
+    {
+      "key": "zadeh-coultas-2022",
+      "title": "'You Always Need at Least Two Tones to Produce a Harmonious Sound': The Value of Arendt's Ideas on Friendship for Thinking in Social Psychology",
+      "authors": [
+        "Sophie Zadeh",
+        "Clare Coultas"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1177/1354067x221097127",
+      "url": "https://doi.org/10.1177/1354067x221097127",
+      "publisher": "SAGE Publications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Culture & Psychology"
+      }
+    },
+    {
+      "key": "sep-arendt",
+      "title": "Hannah Arendt",
+      "authors": [
+        "Tatjana Tömmel",
+        "Maurizio Passerin d'Entrèves"
+      ],
+      "publication_year": 2024,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/arendt/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2006-07-27",
+        "entry_updated": "2024-02-12"
+      }
+    },
+    {
+      "key": "cacioppo-2015",
+      "title": "Loneliness Across Phylogeny and a Call for Comparative Studies and Animal Models",
+      "authors": [
+        "John T. Cacioppo",
+        "Stephanie Cacioppo",
+        "Steven W. Cole",
+        "John P. Capitanio",
+        "Luc Goossens",
+        "Dorret I. Boomsma"
+      ],
+      "publication_year": 2015,
+      "type": "review",
+      "doi": "10.1177/1745691614564876",
+      "url": "https://doi.org/10.1177/1745691614564876",
+      "publisher": "SAGE Publications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Perspectives on Psychological Science"
+      }
+    },
+    {
+      "key": "hawkley-cacioppo-2010",
+      "title": "Loneliness Matters: A Theoretical and Empirical Review of Consequences and Mechanisms",
+      "authors": [
+        "Louise C. Hawkley",
+        "John T. Cacioppo"
+      ],
+      "publication_year": 2010,
+      "type": "review",
+      "doi": "10.1007/s12160-010-9210-8",
+      "url": "https://doi.org/10.1007/s12160-010-9210-8",
+      "publisher": "Oxford University Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Annals of Behavioral Medicine"
+      }
+    },
+    {
+      "key": "peplau-perlman-1979",
+      "title": "Blueprint for a social psychological theory of loneliness",
+      "authors": [
+        "Letitia Anne Peplau",
+        "Daniel Perlman"
+      ],
+      "publication_year": 1979,
+      "type": "book_chapter",
+      "doi": "10.1016/b978-0-08-022234-9.50020-0",
+      "url": "https://doi.org/10.1016/b978-0-08-022234-9.50020-0",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Love and Attraction",
+        "editors": "M. Cook and G. Wilson",
+        "pages": "101-110"
+      }
+    },
+    {
+      "key": "coyle-dugan-2012",
+      "title": "Social Isolation, Loneliness and Health Among Older Adults",
+      "authors": [
+        "Caitlin E. Coyle",
+        "Elizabeth Dugan"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1177/0898264312460275",
+      "url": "https://doi.org/10.1177/0898264312460275",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Aging and Health"
+      }
+    },
+    {
+      "key": "weinstein-nguyen-hansen-2021",
+      "title": "What Time Alone Offers: Narratives of Solitude From Adolescence to Older Adulthood",
+      "authors": [
+        "Netta Weinstein",
+        "Thuy-vy Nguyen",
+        "Heather Hansen"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.3389/fpsyg.2021.714518",
+      "url": "https://doi.org/10.3389/fpsyg.2021.714518",
+      "publisher": "Frontiers Media SA",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology"
+      }
+    },
+    {
+      "key": "weinstein-hansen-nguyen-2023",
+      "title": "Definitions of Solitude in Everyday Life",
+      "authors": [
+        "Netta Weinstein",
+        "Heather Hansen",
+        "Thuy-vy Nguyen"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1177/01461672221115941",
+      "url": "https://doi.org/10.1177/01461672221115941",
+      "publisher": "SAGE Publications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "weinstein-2023",
+      "title": "Balance between solitude and socializing: everyday solitude time both benefits and harms well-being",
+      "authors": [
+        "Netta Weinstein",
+        "Matti Vuorre",
+        "Mark Adams",
+        "Thuy-vy Nguyen"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1038/s41598-023-44507-7",
+      "url": "https://doi.org/10.1038/s41598-023-44507-7",
+      "publisher": "Springer Science and Business Media LLC",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Scientific Reports",
+        "article_type": "Registered Report"
+      }
+    },
+    {
+      "key": "nguyen-ryan-deci-2018",
+      "title": "Solitude as an Approach to Affective Self-Regulation",
+      "authors": [
+        "Thuy-vy T. Nguyen",
+        "Richard M. Ryan",
+        "Edward L. Deci"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1177/0146167217733073",
+      "url": "https://doi.org/10.1177/0146167217733073",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "rodriguez-2020",
+      "title": "Reframing Time Spent Alone: Reappraisal Buffers the Emotional Effects of Isolation",
+      "authors": [
+        "Micaela Rodriguez",
+        "Benjamin W. Bellet",
+        "Richard J. McNally"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": "10.1007/s10608-020-10128-x",
+      "url": "https://doi.org/10.1007/s10608-020-10128-x",
+      "publisher": "Springer Science and Business Media LLC",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Therapy and Research"
+      }
+    },
+    {
+      "key": "thomas-azmitia-2019",
+      "title": "Motivation matters: Development and validation of the Motivation for Solitude Scale – Short Form (MSS-SF)",
+      "authors": [
+        "Virginia Thomas",
+        "Margarita Azmitia"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1016/j.adolescence.2018.11.004",
+      "url": "https://doi.org/10.1016/j.adolescence.2018.11.004",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Adolescence"
+      }
+    },
+    {
+      "key": "coplan-2019",
+      "title": "Seeking more solitude: Conceptualization, assessment, and implications of aloneliness",
+      "authors": [
+        "Robert J. Coplan",
+        "Will E. Hipson",
+        "Kristen A. Archbell",
+        "Laura L. Ooi",
+        "Danielle Baldwin",
+        "Julie C. Bowker"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1016/j.paid.2019.05.020",
+      "url": "https://doi.org/10.1016/j.paid.2019.05.020",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Individual Differences"
+      }
+    },
+    {
+      "key": "coplan-hipson-bowker-2021",
+      "title": "Social Withdrawal and Aloneliness in Adolescence: Examining the Implications of Too Much and Not Enough Solitude",
+      "authors": [
+        "Robert J. Coplan",
+        "Will E. Hipson",
+        "Julie C. Bowker"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1007/s10964-020-01365-0",
+      "url": "https://doi.org/10.1007/s10964-020-01365-0",
+      "publisher": "Springer Science and Business Media LLC",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Youth and Adolescence"
+      }
+    },
+    {
+      "key": "nguyen-weinstein-ryan-2022",
+      "title": "Who enjoys solitude? Autonomous functioning (but not introversion) predicts self-determined motivation (but not preference) for solitude",
+      "authors": [
+        "Thuy-vy T. Nguyen",
+        "Netta Weinstein",
+        "Richard M. Ryan"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0267185",
+      "url": "https://doi.org/10.1371/journal.pone.0267185",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLOS ONE"
+      }
+    },
+    {
+      "key": "epley-schroeder-2014",
+      "title": "Mistakenly seeking solitude",
+      "authors": [
+        "Nicholas Epley",
+        "Juliana Schroeder"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1037/a0037323",
+      "url": "https://doi.org/10.1037/a0037323",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Experimental Psychology: General"
+      }
+    },
+    {
+      "key": "ren-2016",
+      "title": "Evidence for Another Response to Ostracism",
+      "authors": [
+        "Dongning Ren",
+        "Eric Wesselmann",
+        "Kipling D. Williams"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1177/1948550615616169",
+      "url": "https://doi.org/10.1177/1948550615616169",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Social Psychological and Personality Science"
+      }
+    },
+    {
+      "key": "rubin-2009",
+      "title": "Social Withdrawal in Childhood",
+      "authors": [
+        "Kenneth H. Rubin",
+        "Robert J. Coplan",
+        "Julie C. Bowker"
+      ],
+      "publication_year": 2009,
+      "type": "review",
+      "doi": "10.1146/annurev.psych.60.110707.163642",
+      "url": "https://doi.org/10.1146/annurev.psych.60.110707.163642",
+      "publisher": "Annual Reviews",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Annual Review of Psychology"
+      }
+    },
+    {
+      "key": "lay-2019",
+      "title": "By myself and liking it? Predictors of distinct types of solitude experiences in daily life",
+      "authors": [
+        "Jennifer C. Lay",
+        "Theresa Pauly",
+        "Peter Graf",
+        "Jeremy C. Biesanz",
+        "Christiane A. Hoppmann"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1111/jopy.12421",
+      "url": "https://doi.org/10.1111/jopy.12421",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality"
+      }
+    },
+    {
+      "key": "galanaki-2004",
+      "title": "Are children able to distinguish among the concepts of aloneness, loneliness, and solitude?",
+      "authors": [
+        "Evangelia Galanaki"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1080/01650250444000153",
+      "url": "https://doi.org/10.1080/01650250444000153",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Behavioral Development"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "epistemic_status": "theoretical",
+      "statement": "On Hannah Arendt's view, in solitude a person is alone but \"together with my self\", able to hold a silent conversation with themselves (the \"two-in-one\"); in loneliness they are \"actually one, deserted by all others\".",
+      "scope": "A philosopher's account of thinking and being alone, not a tested claim about how people feel.",
+      "limitations": [
+        "Always worded as Arendt's view, never as a fact about how minds work."
+      ],
+      "evidence": [
+        {
+          "source": "arendt-origins",
+          "stance": "supports",
+          "source_locator": "ch. 13, p. 476",
+          "evidence_summary": "Arendt sets solitude (being by and with oneself, two-in-one) against loneliness (being one, deserted by all others), and says thinking is done in solitude.",
+          "source_excerpt": "In solitude, in other words, I am 'by myself,' together with my self, and therefore two-in-one, whereas in loneliness I am actually one, deserted by all others."
+        },
+        {
+          "source": "soyarslan-2025",
+          "stance": "supports",
+          "source_locator": "Section on Arendt",
+          "evidence_summary": "Quotes the same passage and reads it as solitude meaning keeping oneself company, which, unlike loneliness, makes room for thinking.",
+          "source_excerpt": "solitude entails keeping oneself company"
+        },
+        {
+          "source": "zadeh-coultas-2022",
+          "stance": "supports",
+          "source_locator": "Section on thinking and the two-in-one",
+          "evidence_summary": "Says the inner duality of thinking underpins Arendt's distinction between solitude and loneliness, citing The Life of the Mind, Part I, p. 74.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sep-arendt",
+          "stance": "supports",
+          "source_locator": "§6.2",
+          "evidence_summary": "Describes thinking in Arendt as the silent dialogue of me and myself; does not discuss loneliness.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "epistemic_status": "theoretical",
+      "statement": "Arendt wrote that \"loneliness is not solitude\": solitude needs being alone, while loneliness \"shows itself most sharply in company with others\". She credited Epictetus, who wrote that a person can feel forsaken even in a crowded city.",
+      "scope": "A philosopher's account; Epictetus is read in George Long's 19th-century translation.",
+      "limitations": [
+        "In Long's translation, Epictetus's 'solitude' and 'solitary' mean forlorn or forsaken, so they must never be quoted as praise of chosen solitude.",
+        "Arendt herself says Epictetus's discovery was incidental to his main interest in independence."
+      ],
+      "evidence": [
+        {
+          "source": "arendt-origins",
+          "stance": "supports",
+          "source_locator": "ch. 13, p. 476",
+          "evidence_summary": "States that loneliness is not solitude and is sharpest in company, and credits Epictetus with first drawing the line.",
+          "source_excerpt": "Loneliness is not solitude. Solitude requires being alone whereas loneliness shows itself most sharply in company with others."
+        },
+        {
+          "source": "epictetus-discourses-long",
+          "stance": "supports",
+          "source_locator": "Discourses 3.13",
+          "evidence_summary": "After losing a brother, a son or a friend, a person says they are left forsaken even though a crowd surrounds them; we should be able to talk with ourselves.",
+          "source_excerpt": null
+        },
+        {
+          "source": "soyarslan-2025",
+          "stance": "supports",
+          "source_locator": "fn. 10",
+          "evidence_summary": "Quotes Arendt's Epictetus passage: the lonely person is surrounded by others they cannot make contact with.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "On Arendt's view, solitude still needs other people: companionship makes the solitary person \"whole\" again. Solitude can turn into loneliness \"when all by myself I am deserted by my own self\", and a lonely person can also find themselves again.",
+      "scope": "A philosopher's account, not a tested finding.",
+      "limitations": [
+        "Only the primary text states the companionship step directly; the scholarly readings support the self-desertion and inner-friendship parts."
+      ],
+      "evidence": [
+        {
+          "source": "arendt-origins",
+          "stance": "supports",
+          "source_locator": "ch. 13, pp. 476-477",
+          "evidence_summary": "Says the two-in-one needs others to become one again, that companionship makes solitary people whole, and that solitude becomes loneliness when deserted by one's own self.",
+          "source_excerpt": "Solitude can become loneliness; this happens when all by myself I am deserted by my own self."
+        },
+        {
+          "source": "zadeh-coultas-2022",
+          "stance": "supports",
+          "source_locator": "Section on friendship and thinking",
+          "evidence_summary": "Friendship between the two partners of the inner dialogue is key to not feeling lonely in this withdrawal.",
+          "source_excerpt": null
+        },
+        {
+          "source": "soyarslan-2025",
+          "stance": "supports",
+          "source_locator": "Section on Arendt",
+          "evidence_summary": "Quotes Arendt that what makes loneliness unbearable is the loss of one's own self, which can be realised in solitude.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "In psychology, loneliness is the distressing sense that your connections fall short of what you want; it is not simply being alone. Social isolation is an objective lack of contact, and solitude is time alone, which can be wanted.",
+      "scope": "The field's standard definitions, used across ages and countries.",
+      "limitations": [
+        "Loneliness is what a person feels, so only they can say whether the gap is there."
+      ],
+      "evidence": [
+        {
+          "source": "cacioppo-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines loneliness as distress from a gap between wanted and achieved social relations.",
+          "source_excerpt": "distress and dysphoria resulting from a discrepancy between a person's desired and achieved levels of social relations"
+        },
+        {
+          "source": "hawkley-cacioppo-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "States that loneliness is not simply being alone.",
+          "source_excerpt": "Loneliness is not simply being alone"
+        },
+        {
+          "source": "peplau-perlman-1979",
+          "stance": "supports",
+          "source_locator": "Chapter",
+          "evidence_summary": "The origin of the gap (discrepancy) definition. Text not read; confirmed through later papers that quote it.",
+          "source_excerpt": null
+        },
+        {
+          "source": "weinstein-nguyen-hansen-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes solitude as being alone and not physically with another, and as something that can be rewarding.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "From interviews with adults aged 19 to 80, researchers defined solitude as a state where \"the dominant relationship is with the self\": being physically apart, or mentally apart from others and away from active texting or calls.",
+      "scope": "One qualitative interview study; adopted by the same lab's later work.",
+      "limitations": [
+        "One research group's definition; the field has no agreed definition of solitude yet."
+      ],
+      "evidence": [
+        {
+          "source": "weinstein-hansen-nguyen-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines solitude from interviews and notes the field lacks an agreed definition.",
+          "source_excerpt": "solitude is a state in which the dominant relationship is with the self"
+        },
+        {
+          "source": "weinstein-2023",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Follows the argument that solitude does not take place while communicating digitally.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Feeling lonely and being objectively isolated are only weakly linked: in 11,825 older US adults they correlated at about 0.20, and each went with different health outcomes.",
+      "scope": "Older US adults in one large survey, with a 3-item loneliness scale.",
+      "limitations": [
+        "Cross-sectional: shows links, not causes."
+      ],
+      "evidence": [
+        {
+          "source": "coyle-dugan-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Loneliness and social isolation were not highly correlated (r = 0.201) and were tied to different health outcomes.",
+          "source_excerpt": null
+        },
+        {
+          "source": "cacioppo-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Loneliness is not the same as objective social isolation.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "In lab studies with US students, 15 minutes alone without a phone lowered high-energy feelings, both excited and anxious or angry ones. People tended to feel a bit calmer, but also a bit lonelier and sadder. Talking with someone did not do this.",
+      "scope": "US undergraduates in short lab sessions; a separate lab found a similar mood drop after 10 minutes alone.",
+      "limitations": [
+        "The rise in calm and in lonely or sad feelings was only marginal in one study.",
+        "Time alone did not make people happier: it lowered excitement as well as tension."
+      ],
+      "evidence": [
+        {
+          "source": "nguyen-ryan-deci-2018",
+          "stance": "supports",
+          "source_locator": "Studies 1-3",
+          "evidence_summary": "Solitude lowered both pleasant and unpleasant high-energy feelings when people were alone, not when with another person; after 15 minutes people became somewhat calmer and also somewhat lonelier and sadder.",
+          "source_excerpt": null
+        },
+        {
+          "source": "rodriguez-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "After 10 minutes alone, both positive and negative mood went down.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "In a two-week diary study of 157 US students, a daily 15 minutes alone lowered high-energy feelings for everyone. Students who did it willingly felt calmer and slightly less stressed; those who felt pushed into it felt less calm and less satisfied.",
+      "scope": "US students doing an instructed daily task; 'willingly' means how freely they accepted the task, not choosing to be alone versus being forced into isolation.",
+      "limitations": [
+        "Willingness did not change the drop in high-energy feelings itself.",
+        "About 23% of reported sessions did not follow the instructions."
+      ],
+      "evidence": [
+        {
+          "source": "nguyen-ryan-deci-2018",
+          "stance": "supports",
+          "source_locator": "Study 4",
+          "evidence_summary": "In a switching-replications diary, autonomy did not change the effect of solitude on high-energy feelings; low autonomy went with worse low-energy feelings and lower satisfaction, high autonomy with more calm and marginally less stress.",
+          "source_excerpt": "solitude appears to deactivate everyone"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "In a 21-day diary of 178 UK and US adults aged 35+, days with more hours alone went with more loneliness and less satisfaction, but also less stress and more freedom. People alone more overall were not lonelier, and no ideal amount was found.",
+      "scope": "UK and US adults aged 35 and over, recruited online; loneliness measured with one daily question.",
+      "limitations": [
+        "When time alone felt chosen, the loneliness cost looked smaller, but this did not hold up under the authors' stricter check; choosing it did seem to help with how satisfying the day felt.",
+        "Correlational: the authors say there is no evidence for causal readings."
+      ],
+      "evidence": [
+        {
+          "source": "weinstein-2023",
+          "stance": "supports",
+          "source_locator": "Results and Discussion",
+          "evidence_summary": "Days with more solitude were lonelier and less satisfying but less stressful and freer; people alone more in general were not lonelier; no one-size-fits-all balance; the choice-by-solitude result on loneliness did not survive Bonferroni correction.",
+          "source_excerpt": "those who were generally alone more were not, on the whole, lonelier"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Why someone is alone seems to matter. Time alone chosen for enjoyment or its value goes with well-being; time alone for reasons that don't feel chosen goes with loneliness, social anxiety and low mood.",
+      "scope": "US teens and young adults, self-report; plus one student diary study.",
+      "limitations": [
+        "Links, not causes: time alone is not shown to cause low mood."
+      ],
+      "evidence": [
+        {
+          "source": "thomas-azmitia-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Not self-determined solitude was linked with loneliness, social anxiety and depressive symptoms; self-determined solitude with well-being, especially in emerging adults.",
+          "source_excerpt": null
+        },
+        {
+          "source": "nguyen-ryan-deci-2018",
+          "stance": "supports",
+          "source_locator": "Study 4",
+          "evidence_summary": "Low autonomy for solitude went with worse low-energy feelings and lower satisfaction on solitude days.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Too little time alone can feel bad too. Researchers call this \"aloneliness\": the bad feelings from sensing you are not getting enough time alone. It has been measured in several samples of adults and teens.",
+      "scope": "Several samples of adults and teens, mostly from one lab; self-report.",
+      "limitations": [
+        "A new idea with abstract-level reading only."
+      ],
+      "evidence": [
+        {
+          "source": "coplan-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines aloneliness as negative feelings from not spending enough time alone, across four studies.",
+          "source_excerpt": null
+        },
+        {
+          "source": "coplan-hipson-bowker-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Found a group of teens with high aloneliness and little time alone.",
+          "source_excerpt": null
+        },
+        {
+          "source": "weinstein-2023",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "A separate lab found more time alone on a day went with less aloneliness.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "The pull to be alone is not always a good guide. Commuters predicted keeping to themselves would be nicer, yet those asked to talk to a stranger had a better ride. People who have just been left out want to be alone more, perhaps to cope with the hurt.",
+      "scope": "Commutes with strangers and lab tasks where people were left out; not choices about friends or family.",
+      "limitations": [
+        "Wanting time alone after being left out may be a way of coping with hurt; it is not shown to be harmful."
+      ],
+      "evidence": [
+        {
+          "source": "epley-schroeder-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Commuters who connected with a stranger had a more positive ride than those who kept to themselves, though people predicted the opposite, partly by underestimating others' interest in talking.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ren-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Being ostracised increased the wish to be alone, especially in introverts, possibly as a way to cope with social pain.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Staying away from people out of fear is different from chosen solitude. In children, withdrawal can come from social fear or from preferring to be alone, and withdrawn children are at higher risk of anxiety, low mood and peer problems.",
+      "scope": "Children and teens; nothing here tests adults.",
+      "limitations": [
+        "The childhood risks must never be applied to an adult.",
+        "No diagnosis is implied."
+      ],
+      "evidence": [
+        {
+          "source": "rubin-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Social withdrawal may come from social fear and anxiety or from a preference for solitude; withdrawn children are at risk of anxiety, low self-esteem, depressive symptoms and peer difficulties.",
+          "source_excerpt": null
+        },
+        {
+          "source": "coplan-hipson-bowker-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Found distinct groups of withdrawn teens, including shy, unsociable and socially avoidant ones.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "Time alone goes better for some people than others. In one daily-life study, calm solitude was more common in people who felt socially confident and wanted time alone; tense solitude in people prone to turning thoughts on themselves, both brooding and self-reflection.",
+      "scope": "One study of 150 people in Canada (100 aged 50-85, 50 students).",
+      "limitations": [
+        "One study, abstract only; links, not causes."
+      ],
+      "evidence": [
+        {
+          "source": "lay-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Social self-efficacy and desire for solitude went with positive solitude; trait self-rumination and self-reflection went with negative solitude.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Arendt drew this line inside a political account of totalitarianism, calling loneliness \"the common ground for terror\" in mass society. It is a philosopher's view about thinking and belonging, not a tested finding about individuals.",
+      "scope": "A fact about Arendt's text and where her distinction comes from.",
+      "limitations": [
+        "Her political claims and her grave words about loneliness are never applied to a person's own loneliness."
+      ],
+      "evidence": [
+        {
+          "source": "arendt-origins",
+          "stance": "supports",
+          "source_locator": "ch. 13, pp. 474-475",
+          "evidence_summary": "Calls loneliness the common ground for terror and keeps political isolation separate from loneliness, saying isolation can but must not lead to it.",
+          "source_excerpt": "isolation can (but must not) be the preliminary condition for loneliness"
+        },
+        {
+          "source": "soyarslan-2025",
+          "stance": "supports",
+          "source_locator": "Section on Arendt",
+          "evidence_summary": "In Arendt's view, loneliness paves the way to totalitarian domination.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sep-arendt",
+          "stance": "supports",
+          "source_locator": "§6",
+          "evidence_summary": "In Arendt's account of modernity, isolation and loneliness have eroded human solidarity.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Research on solitude is young. Most of it is self-report, short lab sessions or diaries, with students or online adults in the US and UK, and researchers still lack an agreed definition of solitude.",
+      "scope": "What the solitude researchers say of their own field.",
+      "limitations": [
+        "Much of the work comes from one research group."
+      ],
+      "evidence": [
+        {
+          "source": "weinstein-hansen-nguyen-2023",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Calls the field nascent and says researchers lack an agreed definition.",
+          "source_excerpt": null
+        },
+        {
+          "source": "weinstein-2023",
+          "stance": "supports",
+          "source_locator": "Limitations",
+          "evidence_summary": "Correlational, no support for causal readings, quality of time alone not measured, adults 35+ only.",
+          "source_excerpt": null
+        },
+        {
+          "source": "nguyen-ryan-deci-2018",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "All four studies used US undergraduates.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "epistemic_status": "well_established",
+      "statement": "Myth: \"Being alone is the same as being lonely.\" Loneliness is a felt gap in connection, only weakly linked to time alone; people alone more overall were not lonelier, and on Arendt's view loneliness can be sharpest with people around.",
+      "scope": "The correction rests on definitions, a large survey of older US adults and one diary study.",
+      "limitations": [
+        "Young children often merge being alone with feeling lonely, which may be one root of the myth."
+      ],
+      "evidence": [
+        {
+          "source": "hawkley-cacioppo-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Loneliness is not simply being alone.",
+          "source_excerpt": null
+        },
+        {
+          "source": "coyle-dugan-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Loneliness and isolation correlated at only about 0.20.",
+          "source_excerpt": null
+        },
+        {
+          "source": "weinstein-2023",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "People generally alone more were not, on the whole, lonelier.",
+          "source_excerpt": null
+        },
+        {
+          "source": "galanaki-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Children often linked being alone with feeling lonely; seeing time alone as good grew with age.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Myth: \"Introverts love solitude; outgoing people don't need it.\" In two student diary studies, introversion predicted neither preferring nor enjoying time alone; acting from choice and interest predicted enjoying it.",
+      "scope": "Two samples of university students.",
+      "limitations": [
+        "Introversion may still matter for some pulls toward being alone, such as after being left out."
+      ],
+      "evidence": [
+        {
+          "source": "nguyen-weinstein-ryan-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Found no evidence that introversion predicts preference or motivation for solitude; a general tendency to act from choice predicted self-determined motivation for it.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "Learning to enjoy your own company is not a substitute for connection you want. Some philosophers think appreciating solitude can help with long-lasting loneliness alongside connection, but on Arendt's view solitude needs companionship, and one reframing test found only a small effect.",
+      "scope": "Philosophers' arguments plus one small, preliminary experiment.",
+      "limitations": [
+        "The idea that appreciating solitude can help is Soyarslan's and Gheaus's view, not a finding."
+      ],
+      "evidence": [
+        {
+          "source": "soyarslan-2025",
+          "stance": "supports",
+          "source_locator": "Conclusion",
+          "evidence_summary": "Argues sociality and friendship are an important way to address loneliness but not sufficient alone, and that humans have an innate need for connection.",
+          "source_excerpt": null
+        },
+        {
+          "source": "arendt-origins",
+          "stance": "supports",
+          "source_locator": "ch. 13, p. 476",
+          "evidence_summary": "Solitude needs the others; companionship makes the solitary whole again.",
+          "source_excerpt": null
+        },
+        {
+          "source": "rodriguez-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reading about solitude's benefits only softened a drop in positive mood; the authors call it preliminary.",
+          "source_excerpt": null
+        },
+        {
+          "source": "cacioppo-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Loneliness is a gap between wanted and achieved social relations.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Myth: \"More time alone is always good for you\" or \"there is an ideal amount.\" No ideal amount was found; more hours alone on a day went with less stress and more freedom, but also more loneliness and less satisfaction that day.",
+      "scope": "One diary study of UK and US adults aged 35+.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "weinstein-2023",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "No evidence for a one-size-fits-all balance; time alone brought benefits for stress and freedom and costs for loneliness and satisfaction.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "When time alone isn't chosen, it tends to go with more loneliness and lower well-being, so calling it \"solitude\" can miss what the person is going through.",
+      "scope": "Self-report and diary studies of teens, students and adults; none studied illness, caring, moves or bereavement specifically.",
+      "limitations": [
+        "Links, not causes."
+      ],
+      "evidence": [
+        {
+          "source": "thomas-azmitia-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Not self-determined solitude went with loneliness, social anxiety and depressive symptoms.",
+          "source_excerpt": null
+        },
+        {
+          "source": "nguyen-ryan-deci-2018",
+          "stance": "supports",
+          "source_locator": "Study 4",
+          "evidence_summary": "Low autonomy for solitude went with less calm, more low-energy bad feelings and lower satisfaction.",
+          "source_excerpt": null
+        },
+        {
+          "source": "weinstein-2023",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "More hours alone on a day went with more loneliness and less satisfaction.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "When withdrawal comes with low mood, hopelessness or talk of self-harm, a reflection on solitude is not the right response: unchosen time alone and loneliness go with low mood, and none of this research tested the lens with people in distress.",
+      "scope": "Non-clinical samples; no source here is a safety guideline.",
+      "limitations": [
+        "What Zeph does instead is its own safety path, a product rule, not an evidence claim."
+      ],
+      "evidence": [
+        {
+          "source": "thomas-azmitia-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Not self-determined solitude went with depressive symptoms.",
+          "source_excerpt": null
+        },
+        {
+          "source": "coyle-dugan-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Loneliness went with higher odds of a mental health problem.",
+          "source_excerpt": null
+        },
+        {
+          "source": "weinstein-2023",
+          "stance": "supports",
+          "source_locator": "Limitations",
+          "evidence_summary": "A non-clinical community sample; the authors give no support for causal readings or clinical use.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-10T13:28:40.511460+00:00"
+  }
+}

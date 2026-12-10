@@ -1,0 +1,1011 @@
+{
+  "framework": {
+    "slug": "interpersonal-psychology",
+    "name": "Interpersonal and personality psychology",
+    "domain": "psychology",
+    "description": "Research on the stable ways people tend to think, feel and act across situations, and on how they relate to others: how they seek approval, handle conflict, give and take care, and protect their sense of worth in relationships.",
+    "purpose": "Identify recurring patterns in how a person relates to others and sees themselves, what each pattern protects or gains for them, and where it costs them, across work, friendships, family and partners.",
+    "limitations": "Traits describe tendencies, not fixed facts about a person, and behaviour depends heavily on the situation and culture. A pattern seen in one relationship may not hold in others. Zeph should not label a person's personality or assume why they relate as they do."
+  },
+  "item": {
+    "slug": "giving-to-avoid-conflict",
+    "name": "Giving to keep the peace (sacrifice motives)",
+    "type": "mechanism"
+  },
+  "version": {
+    "definition": "Giving up what you want for a partner or a relationship mainly to head off something bad: a fight, the other person getting upset, or your own guilt or feeling selfish. Researchers call this an avoidance motive for sacrifice, and set it apart from giving the same thing up to make the other person happy (an approach motive).",
+    "explanation": "From the outside it looks like ordinary give and take: going to their friend's party, letting them pick, taking on the chore. From the inside the reason is different: \"if I say no there'll be a fight\", \"they'll be upset\", \"I'd feel too guilty\". It often comes with a quiet sense that this isn't really them, and sometimes with feelings kept hidden behind a smile. Zeph could explore what the person was hoping to prevent when they gave in, what they feared would happen if they said what they wanted, how it felt afterwards, and whether there are times they give the same thing gladly.",
+    "mechanism": "In the moment, giving in heads off the bad outcome the person is bracing for: no argument, no upset face, no guilt. But giving for these reasons tends to feel less true to yourself, and that helps explain why it goes with worse mood and lower relationship quality. In one couples study it also went with drops in relationship quality 3 months later. People who give things up often report frustration, feeling used, and a growing expectation that the favour will be paid back. Hiding their feelings while they give adds a further cost for both partners. These are links found in studies, mostly of young couples, not proven causes.",
+    "components": [
+      {
+        "name": "Heading off a fight",
+        "description": "Giving in so that a disagreement doesn't turn into conflict."
+      },
+      {
+        "name": "Sparing the other person's upset",
+        "description": "Giving in so the partner won't be upset or disappointed."
+      },
+      {
+        "name": "Escaping guilt",
+        "description": "Giving in to avoid feeling guilty or seeming selfish for saying no."
+      },
+      {
+        "name": "Feeling it isn't really you",
+        "description": "The sense, afterwards, that the giving was not genuine or true to yourself."
+      }
+    ],
+    "indicators": [
+      "agrees to a partner's plan \"just so there isn't a fight\", then feels flat or irritated",
+      "says they gave something up because the other person \"would be upset otherwise\"",
+      "says \"I'd feel too guilty saying no\" or \"I didn't want to seem selfish\" about something they gave up",
+      "gives up what they wanted with a smile so the other person won't be upset, and hides how annoyed they are",
+      "says \"it didn't feel like me\" or \"I felt fake\" after giving in",
+      "says they feel used or taken for granted after giving in again and again just so their partner won't be upset",
+      "says that after giving in so many times to avoid a row, they now feel owed something back"
+    ],
+    "applicability": [
+      "When a person describes giving something up for a partner (plans, time, money, chores, what to watch or where to live) and the reason they give is to avoid a fight, an upset or guilt.",
+      "When they say they keep giving in but feel frustrated, fake or used afterwards, and are puzzled because they thought giving was meant to feel good.",
+      "When they compare times they give gladly with times they give only to keep the peace."
+    ],
+    "limitations": [
+      "Often confused with people-pleasing, which is a lasting pattern of putting others first across many people and settings. This item is the reason behind one act of giving, and it can happen to people who are not people-pleasers. Zeph should not treat one act of giving in as a sign of a trait.",
+      "Often confused with three neighbours. Self-silencing is a lasting habit of holding back your needs and views in a close relationship; this item is the reason behind giving something up, and someone can speak up and still give in to avoid a fight. Keeping score is tracking who owes what, and it can happen without any sacrifice. Emotional suppression is hiding a feeling, and it can come with glad giving too. Zeph should check which one fits the person's own words.",
+      "Feeling used or frustrated after giving can follow any kind of sacrifice, glad ones included, and it can also mean the giving in a relationship really is one-sided. Zeph asks what the giving was for before reading it as this item.",
+      "Myth: making sacrifices is always good for a relationship. Being willing to give is linked to better relationships, but what matters is why and how one gives: the act itself goes slightly with lower well-being for the giver, and giving to avoid conflict goes with worse outcomes.",
+      "Myth: giving always makes you happier. Helping that feels freely chosen brings well-being; helping done under pressure or out of guilt brings less, and giving to avoid conflict or guilt goes with worse mood.",
+      "Myth: keeping your frustration hidden when you give in protects the relationship. On average, hiding feelings during a sacrifice went with lower well-being for both partners and more thoughts of breaking up later; people with a strongly group-centred sense of self were the exception.",
+      "The cost is not universal. In two small studies, people with a strongly group-centred sense of self (who see themselves mainly through their close ties) did not feel less genuine or worse when giving to avoid a bad outcome. This was a personal outlook, not a culture. Zeph should never treat giving to keep harmony as a problem in itself.",
+      "Giving in is not always the wrong choice. Its researchers suggest that when a partner would react very badly to a refusal, giving to avoid that may sometimes be better than not giving at all; this is their suggestion, not a tested finding. Zeph never pushes someone to refuse or confront a person whose reaction they fear.",
+      "No study measures resentment on its own as a result of giving to keep the peace. Zeph can say this kind of giving can leave people frustrated or feeling used, never that it causes resentment.",
+      "Most of the evidence is self-report from young, mostly North American, fairly satisfied dating couples, much of it from one research network. Distressed couples, long marriages and non-Western samples are little studied, and the studies show links, not causes.",
+      "People who worry a lot about being left or unloved (high attachment anxiety) report giving to avoid a bad outcome more often, but they also give more to make the partner happy. This is something found alongside it in adults, not where it comes from; Zeph should not assume one from the other.",
+      "Little is known about how this develops: studies look at adults at one time or over weeks and months, and no study follows it from childhood. Zeph never suggests or guesses where someone's giving to keep the peace came from beyond the route listed, and offers that route only as one philosopher's view.",
+      "The one origin route is John Stuart Mill's view, an argument about how women were raised in his time, not a tested finding, and it was written about women only. Zeph never assumes a person's gender or upbringing from it, and never blames parents."
+    ],
+    "aliases": [
+      "sacrificing to avoid conflict",
+      "avoidance-motivated sacrifice",
+      "giving in to keep the peace",
+      "keeping the peace",
+      "going along to get along"
+    ],
+    "origins": [
+      {
+        "route": "Being raised to yield and live for others",
+        "looked_like": "On John Stuart Mill's view, someone taught from their earliest years that their ideal is to yield to others, to live for others and to give themselves up can grow up treating self-sacrifice as if it were their nature; he argued it is taught, not natural. He was writing about how women were raised in the 1800s, so this is one philosopher's argument, not a tested finding.",
+        "fact_check_id": "FC-022"
+      }
+    ],
+    "content": {}
+  },
+  "links": {},
+  "sources": [
+    {
+      "key": "impett-2005",
+      "title": "Giving up and giving in: The costs and benefits of daily sacrifice in intimate relationships",
+      "authors": [
+        "Emily A. Impett",
+        "Shelly L. Gable",
+        "Letitia Anne Peplau"
+      ],
+      "publication_year": 2005,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.89.3.327",
+      "url": "https://doi.org/10.1037/0022-3514.89.3.327",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "impett-2013-pr",
+      "title": "The joys of genuine giving: Approach and avoidance sacrifice motivation and authenticity",
+      "authors": [
+        "Emily A. Impett",
+        "Leyla Javam",
+        "Bonnie M. Le",
+        "Behzad Asyabi-Eshghi",
+        "Aleksandr Kogan"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1111/pere.12012",
+      "url": "https://doi.org/10.1111/pere.12012",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personal Relationships"
+      }
+    },
+    {
+      "key": "mattingly-clark-2012",
+      "title": "Weakening Relationships We Try to Preserve: Motivated Sacrifice, Attachment, and Relationship Quality",
+      "authors": [
+        "Brent A. Mattingly",
+        "Eddie M. Clark"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1111/j.1559-1816.2011.00893.x",
+      "url": "https://doi.org/10.1111/j.1559-1816.2011.00893.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Applied Social Psychology"
+      }
+    },
+    {
+      "key": "impett-2014",
+      "title": "How Sacrifice Impacts the Giver and the Recipient: Insights From Approach-Avoidance Motivational Theory",
+      "authors": [
+        "Emily A. Impett",
+        "Judith Gere",
+        "Aleksandr Kogan",
+        "Amie M. Gordon",
+        "Dacher Keltner"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1111/jopy.12070",
+      "url": "https://doi.org/10.1111/jopy.12070",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality"
+      }
+    },
+    {
+      "key": "impett-2013-spps",
+      "title": "To Give or Not to Give? Sacrificing for Avoidance Goals Is Not Costly for the Highly Interdependent",
+      "authors": [
+        "Emily A. Impett",
+        "Bonnie M. Le",
+        "Behzad Asyabi-Eshghi",
+        "Lisa C. Day",
+        "Aleksandr Kogan"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1177/1948550612474673",
+      "url": "https://doi.org/10.1177/1948550612474673",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Social Psychological and Personality Science"
+      }
+    },
+    {
+      "key": "kogan-2010",
+      "title": "When Giving Feels Good: The Intrinsic Benefits of Sacrifice in Romantic Relationships for the Communally Motivated",
+      "authors": [
+        "Aleksandr Kogan",
+        "Emily A. Impett",
+        "Christopher Oveis",
+        "Bryant Hui",
+        "Amie M. Gordon",
+        "Dacher Keltner"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1177/0956797610388815",
+      "url": "https://doi.org/10.1177/0956797610388815",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "impett-2012",
+      "title": "Suppression Sours Sacrifice: Emotional and Relational Costs of Suppressing Emotions in Romantic Relationships",
+      "authors": [
+        "Emily A. Impett",
+        "Aleksandr Kogan",
+        "Tammy English",
+        "Oliver John",
+        "Christopher Oveis",
+        "Amie M. Gordon",
+        "Dacher Keltner"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1177/0146167212437249",
+      "url": "https://doi.org/10.1177/0146167212437249",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "righetti-2020",
+      "title": "The link between sacrifice and relational and personal well-being: A meta-analysis.",
+      "authors": [
+        "Francesca Righetti",
+        "John K. Sakaluk",
+        "Ruddy Faure",
+        "Emily A. Impett"
+      ],
+      "publication_year": 2020,
+      "type": "meta_analysis",
+      "doi": "10.1037/bul0000297",
+      "url": "https://doi.org/10.1037/bul0000297",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "righetti-2020-bittersweet",
+      "title": "The bittersweet taste of sacrifice: Consequences for ambivalence and mixed reactions",
+      "authors": [
+        "Francesca Righetti",
+        "Iris Schneider",
+        "Deanna Ferrier",
+        "Teodora Spiridonova",
+        "Ruiyang Xiang",
+        "Emily A. Impett"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": "10.1037/xge0000750",
+      "url": "https://doi.org/10.1037/xge0000750",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Experimental Psychology: General"
+      }
+    },
+    {
+      "key": "neff-harter-2002",
+      "title": "The Role of Power and Authenticity in Relationship Styles Emphasizing Autonomy, Connectedness, or Mutuality among Adult Couples",
+      "authors": [
+        "Kristin D. Neff",
+        "Susan Harter"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.1177/0265407502196006",
+      "url": "https://doi.org/10.1177/0265407502196006",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Social and Personal Relationships"
+      }
+    },
+    {
+      "key": "visserman-2018",
+      "title": "It's the motive that counts: Perceived sacrifice motives and gratitude in romantic relationships",
+      "authors": [
+        "Mariko L. Visserman",
+        "Francesca Righetti",
+        "Emily A. Impett",
+        "Dacher Keltner",
+        "Paul A. M. Van Lange"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1037/emo0000344",
+      "url": "https://doi.org/10.1037/emo0000344",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Emotion"
+      }
+    },
+    {
+      "key": "weinstein-ryan-2010",
+      "title": "When helping helps: Autonomous motivation for prosocial behavior and its influence on well-being for the helper and recipient",
+      "authors": [
+        "Netta Weinstein",
+        "Richard M. Ryan"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1037/a0016984",
+      "url": "https://doi.org/10.1037/a0016984",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "impett-gordon-2010",
+      "title": "Why do people sacrifice to approach rewards versus to avoid costs? Insights from attachment theory",
+      "authors": [
+        "Emily A. Impett",
+        "Amie M. Gordon"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1111/j.1475-6811.2010.01277.x",
+      "url": "https://doi.org/10.1111/j.1475-6811.2010.01277.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personal Relationships"
+      }
+    },
+    {
+      "key": "le-impett-2013",
+      "title": "When Holding Back Helps: Suppressing Negative Emotions During Sacrifice Feels Authentic and Is Beneficial for Highly Interdependent People",
+      "authors": [
+        "Bonnie M. Le",
+        "Emily A. Impett"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1177/0956797613475365",
+      "url": "https://doi.org/10.1177/0956797613475365",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "west-keller-1991",
+      "title": "Parentification of the Child: A Case Study of Bowlby's Compulsive Care-Giving Attachment Pattern",
+      "authors": [
+        "Malcolm L. West",
+        "Adrienne E. R. Keller"
+      ],
+      "publication_year": 1991,
+      "type": "journal_article",
+      "doi": "10.1176/appi.psychotherapy.1991.45.3.425",
+      "url": "https://doi.org/10.1176/appi.psychotherapy.1991.45.3.425",
+      "publisher": "American Psychiatric Association Publishing",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "American Journal of Psychotherapy"
+      }
+    },
+    {
+      "key": "van-lange-1997",
+      "title": "Willingness to sacrifice in close relationships",
+      "authors": [
+        "Paul A. M. Van Lange",
+        "Caryl E. Rusbult",
+        "Stephen M. Drigotas",
+        "Ximena B. Arriaga",
+        "Betty S. Witcher",
+        "Chante L. Cox"
+      ],
+      "publication_year": 1997,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.72.6.1373",
+      "url": "https://doi.org/10.1037/0022-3514.72.6.1373",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "mill-1869",
+      "title": "The Subjection of Women",
+      "authors": [
+        "John Stuart Mill"
+      ],
+      "publication_year": 1869,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.gutenberg.org/ebooks/27083",
+      "publisher": "Project Gutenberg",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "Public-domain text, read on Project Gutenberg."
+      }
+    },
+    {
+      "key": "sep-mill",
+      "title": "Mill's Moral and Political Philosophy",
+      "authors": [
+        "David Brink"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/mill-moral-political/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2007",
+        "entry_updated": "2026-10-04"
+      }
+    },
+    {
+      "key": "sep-feminism-autonomy",
+      "title": "Feminist Perspectives on Autonomy",
+      "authors": [
+        "Natalie Stoljar"
+      ],
+      "publication_year": 2024,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/feminism-autonomy/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2013",
+        "entry_updated": "2024-05-20"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "In relationship research, a sacrifice is giving up your own immediate wishes for a partner or the relationship. The reasons are split into approach motives (to make the partner happy, to bring closeness) and avoidance motives (to prevent conflict, the partner's upset, or feeling guilty or selfish).",
+      "scope": "Adults in romantic relationships, mostly dating couples.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The approach and avoidance split comes from one research group; other labs use it but rarely test it from scratch."
+      ],
+      "evidence": [
+        {
+          "source": "impett-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "First study of how approach and avoidance motives for sacrifice relate to well-being and relationship quality; Study 1 built the motive measure.",
+          "source_excerpt": null
+        },
+        {
+          "source": "impett-2013-pr",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Defines sacrifice as giving up self-interest for a partner; approach goals such as making the partner happy, avoidance goals such as avoiding conflict.",
+          "source_excerpt": "such as to avoid conflict"
+        },
+        {
+          "source": "mattingly-clark-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An independent lab uses the same split of approach-motivated and avoidance-motivated sacrifices.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "Avoidance motives are measured with reasons like \"to prevent my partner from feeling upset\", \"to avoid conflict in our relationship\", \"to avoid feeling guilty\" and \"to avoid feeling selfish\"; approach motives include \"to make my partner happy\".",
+      "scope": "Questionnaire items used with US dating and married adults.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One group's questionnaire, with wording adapted from study to study."
+      ],
+      "evidence": [
+        {
+          "source": "impett-2013-pr",
+          "stance": "supports",
+          "source_locator": "Study 3, Measures",
+          "evidence_summary": "Lists four avoidance items and four approach items used to measure sacrifice motives.",
+          "source_excerpt": "to avoid conflict in our relationship"
+        },
+        {
+          "source": "impett-2005",
+          "stance": "supports",
+          "source_locator": "Study 1",
+          "evidence_summary": "The original measure of approach and avoidance motives for sacrifice that the later items come from.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "finding",
+      "statement": "In a 2-week daily study of US college students in dating relationships, giving things up for avoidance reasons went with worse well-being and lower relationship quality, and was especially bad for the relationship lasting; giving to make the partner happy went with better outcomes.",
+      "scope": "US college students in dating relationships.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Self-report and correlational; shows links, not causes."
+      ],
+      "evidence": [
+        {
+          "source": "impett-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Avoidance motives for sacrifice were linked to lower well-being and relationship quality, and were particularly harmful to keeping relationships going over time.",
+          "source_excerpt": "Sacrificing for avoidance motives was particularly detrimental to the maintenance of relationships over time"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "finding",
+      "statement": "In 80 dating couples, giving for avoidance reasons went with lower relationship quality for the giver that day and with drops in relationship quality 3 months later, reported by both partners; outside observers of lab talks saw the same pattern.",
+      "scope": "One sample of young dating couples.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Observational; the observer reports cover the lab part only."
+      ],
+      "evidence": [
+        {
+          "source": "impett-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Avoidance sacrifice goals went with lower relationship quality on the day and predicted declines 3 months later, also seen by outside observers.",
+          "source_excerpt": "Sacrifice per se does not help or harm relationships"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "statement": "Giving to avoid a bad outcome tends to feel less authentic (less true to yourself), and this lower sense of being genuine helps explain its link with worse mood and lower relationship quality.",
+      "scope": "US married and dating adults across three studies, plus couples studies from the same group.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The one experiment used imagined situations, not real sacrifices; the other studies are correlational, so \"helps explain\" is statistical, not proven cause."
+      ],
+      "evidence": [
+        {
+          "source": "impett-2013-pr",
+          "stance": "supports",
+          "source_locator": "Studies 1-3",
+          "evidence_summary": "Across a survey, an experiment and a 14-day study, the link between avoidance motives and outcomes was carried by felt authenticity.",
+          "source_excerpt": "mediated by felt authenticity"
+        },
+        {
+          "source": "impett-2013-spps",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People low in interdependence felt inauthentic when sacrificing for avoidance goals, which in turn lowered well-being and relationship quality.",
+          "source_excerpt": null
+        },
+        {
+          "source": "kogan-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 69 couples, feeling authentic also explained why giving felt good for people strongly motivated to meet a partner's needs.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "statement": "Hiding your feelings while giving adds a cost: on days people held back their emotions during a sacrifice, both partners reported lower well-being and relationship quality, and holding back predicted lower satisfaction and more thoughts of breaking up 3 months later.",
+      "scope": "One sample of dating couples; holding back during any sacrifice, not only avoidance-motivated ones.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Observational; did not hold for people with a strongly group-centred sense of self."
+      ],
+      "evidence": [
+        {
+          "source": "impett-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Suppressing emotions during daily sacrifice went with lower well-being and relationship quality for both partners, and predicted more breakup thoughts 3 months later.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "statement": "In couples, being willing to sacrifice goes with better well-being, but actually making sacrifices goes slightly with worse personal well-being for the giver, and costly sacrifices more so; feeling satisfied with a sacrifice goes with better well-being.",
+      "scope": "Couples in mostly Western studies; pooled correlations from 82 data sets.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Small correlational effects; about sacrifice in general, not the motive behind it."
+      ],
+      "evidence": [
+        {
+          "source": "righetti-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Willingness and satisfaction with sacrifice linked to better well-being; the act of sacrifice slightly to worse personal well-being; costs more so.",
+          "source_excerpt": "behavioral sacrifice was negatively associated with own personal well-being (r = -.07)"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "People who make sacrifices report mostly negative reactions, such as frustration and feeling exploited, alongside some good ones such as pride; they also come to expect the partner to pay it back, and sacrificing goes with mixed feelings toward the partner.",
+      "scope": "Couples in five studies using daily reports and experiments.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "About sacrifice in general, not giving to avoid a bad outcome in particular."
+      ],
+      "evidence": [
+        {
+          "source": "righetti-2020-bittersweet",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Sacrificers mostly felt negative reactions, plus pride, expected the partner to reciprocate, and felt more ambivalent.",
+          "source_excerpt": "frustration, and feelings of exploitation"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "statement": "In 251 long-term couples, people whose style was to put their partner's needs first in conflicts tended to have less power in the relationship and often described it as not their true self; feeling false went with poorer psychological health. A mutual style did best.",
+      "scope": "Adult couples in one questionnaire study.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Measures a relationship style, not the motive behind one act; one-time questionnaire."
+      ],
+      "evidence": [
+        {
+          "source": "neff-harter-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Other-focused conflict styles went with less power and were often described as false-self behaviour; inauthenticity went with poorer outcomes; mutual styles did best.",
+          "source_excerpt": "Mutual participants had the best outcomes"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "statement": "People feel grateful for a partner's sacrifice mainly when they think it was done to make them happy; sacrifices they see as done for the relationship's sake or for the giver's own reasons did not go with gratitude.",
+      "scope": "413 people in couples, diary and lab studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "About the motives the partner thinks lie behind the giving, not the giver's real motives."
+      ],
+      "evidence": [
+        {
+          "source": "visserman-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Perceived partner-focused approach motives promoted gratitude; relationship- and self-focused motives were not linked to gratitude.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "finding",
+      "statement": "Outside couples too, helping that feels freely chosen brings the helper more well-being than helping done under pressure; experiments that changed how much choice people had support this.",
+      "scope": "Mostly student and lab samples; helping in general.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "About chosen versus pressured helping, not avoidance motives for sacrifice as such."
+      ],
+      "evidence": [
+        {
+          "source": "weinstein-ryan-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across four studies, including experiments, helping done out of choice brought benefits for helper and recipient.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "finding",
+      "statement": "People who worry a lot about being left or unloved (high attachment anxiety) report giving things up for avoidance reasons more often, and this partly accounts for their lower relationship satisfaction.",
+      "scope": "Adults, mostly students, measured at one time or over two weeks.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Found alongside it in adults, not an origin; anxious people also gave more for approach reasons."
+      ],
+      "evidence": [
+        {
+          "source": "impett-gordon-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Attachment anxiety went with more frequent sacrifice and more sacrifice for both approach and avoidance goals.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mattingly-clark-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Avoidance motives carried the link between attachment anxiety and lower satisfaction.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "The cost is not universal: in two small daily studies, people with a strongly group-centred sense of self did not feel less genuine or worse when giving to avoid a bad outcome, and holding back negative feelings during a sacrifice even went with benefits for them.",
+      "scope": "Two small studies from one lab, measuring a personal outlook, not culture.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Never a claim about any culture or ethnicity; the studies measured how people see themselves."
+      ],
+      "evidence": [
+        {
+          "source": "impett-2013-spps",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Highly interdependent people did not feel less authentic when sacrificing for avoidance goals and were buffered against the costs.",
+          "source_excerpt": null
+        },
+        {
+          "source": "le-impett-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Highly interdependent people had better well-being and relationship quality when they suppressed negative emotions during sacrifice.",
+          "source_excerpt": null
+        },
+        {
+          "source": "impett-2013-pr",
+          "stance": "supports",
+          "source_locator": "Limitations",
+          "evidence_summary": "Suggests people with a relational, interdependent sense of self may be buffered.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "Most of this evidence is self-report from young, mostly North American, fairly satisfied dating couples, much of it from one research network; distressed couples, long marriages and non-Western samples are little studied, and the studies show links, not causes.",
+      "scope": "The research on sacrifice motives as a whole.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "impett-2013-pr",
+          "stance": "supports",
+          "source_locator": "Limitations",
+          "evidence_summary": "Notes that past research relied on college students in relatively satisfying relationships, and that one study used imagined situations.",
+          "source_excerpt": "all of the existing research on approach and avoidance goals for sacrifice has relied on samples of college students"
+        },
+        {
+          "source": "righetti-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Discusses what the methods used to study sacrifice mean for the findings.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "statement": "Little is known about how giving to keep the peace develops: studies look at adults at one time or over weeks and months; no study follows it from childhood, and the nearest evidence is about neighbouring patterns.",
+      "scope": "The research found in this search.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "\"No study follows it from childhood\" is an absence found in this search, not a reviewed conclusion."
+      ],
+      "evidence": [
+        {
+          "source": "impett-gordon-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The first study of why people sacrifice for approach or avoidance goals uses adults only, at one time and over 14 days.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mattingly-clark-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An independent study of what predicts sacrifice motives looks at adults at one time.",
+          "source_excerpt": null
+        },
+        {
+          "source": "west-keller-1991",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The nearest developmental account, about a neighbouring pattern, is theory illustrated by a single case.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "statement": "Giving in to keep the peace is not always the wrong choice: its researchers suggest that when a partner would react very badly to a refusal, giving for avoidance reasons may sometimes be better than not giving at all. This is their suggestion, not a tested finding.",
+      "scope": "A suggestion in one paper's discussion.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Not tested; a speculation by the researchers."
+      ],
+      "evidence": [
+        {
+          "source": "impett-2013-pr",
+          "stance": "supports",
+          "source_locator": "Limitations",
+          "evidence_summary": "Suggests that when partners would react very negatively to a refusal, sacrificing for avoidance goals may sometimes beat not sacrificing.",
+          "source_excerpt": "may be more beneficial than deciding not to sacrifice at all"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "statement": "No study measures resentment on its own as a result of giving to keep the peace; the closest evidence is frustration and feeling exploited after sacrifices, and a daily bad-mood score that included feeling resentful among other feelings.",
+      "scope": "The research found in this search.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Say it can leave people frustrated or feeling used, never that it causes resentment."
+      ],
+      "evidence": [
+        {
+          "source": "impett-2013-pr",
+          "stance": "supports",
+          "source_locator": "Study 3, Measures",
+          "evidence_summary": "Feeling resentful toward the partner was one item combined with anger, sadness and loneliness into a single negative-mood score.",
+          "source_excerpt": null
+        },
+        {
+          "source": "righetti-2020-bittersweet",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Sacrificers reported frustration and feelings of exploitation.",
+          "source_excerpt": "frustration, and feelings of exploitation"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "statement": "Myth: making sacrifices is always good for a relationship. Being willing to give is linked to better relationships, but what matters is why and how one gives; the act itself goes slightly with lower well-being for the giver, and giving to avoid conflict goes with worse outcomes.",
+      "scope": "Couples research; correlational evidence on both sides.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "van-lange-1997",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Willingness to sacrifice went with better couple functioning, the root of the popular belief.",
+          "source_excerpt": "willingness to sacrifice was associated with superior couple functioning"
+        },
+        {
+          "source": "righetti-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The act of sacrifice was slightly negatively linked to the giver's own well-being.",
+          "source_excerpt": null
+        },
+        {
+          "source": "impett-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Sacrifice itself neither helps nor harms; the goals behind it shape the relationship.",
+          "source_excerpt": "Sacrifice per se does not help or harm relationships"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "statement": "Myth: giving always makes you happier. Helping that feels freely chosen brings well-being; helping done under pressure or out of guilt brings less, and giving to avoid conflict or guilt goes with worse mood.",
+      "scope": "Helping in general and couples research.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "weinstein-ryan-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Chosen helping brought benefits through need satisfaction; experiments changed how much choice people had.",
+          "source_excerpt": null
+        },
+        {
+          "source": "impett-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Avoidance motives for sacrifice were linked to lower personal well-being.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "statement": "Myth: keeping your frustration hidden when you give in protects the relationship. On average, hiding feelings during a sacrifice went with lower well-being for both partners and more thoughts of breaking up later; people with a strongly group-centred sense of self were the exception.",
+      "scope": "Dating couples in studies from one lab.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Always give the exception with it."
+      ],
+      "evidence": [
+        {
+          "source": "impett-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Suppression during sacrifice went with lower well-being for both partners and more breakup thoughts 3 months later.",
+          "source_excerpt": null
+        },
+        {
+          "source": "le-impett-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "For highly interdependent people, suppressing negative emotions during sacrifice went with benefits.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "finding",
+      "statement": "On John Stuart Mill's view, people (in his text, women) brought up from their earliest years to an ideal of yielding to others and taught that their duty is to live for others and give themselves up, grow up treating self-sacrifice as their nature; he argued it is taught, not natural.",
+      "scope": "A philosopher's argument about how women were raised in the 1800s.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "A view, not tested evidence; written about women only, and about self-sacrifice in general, not only giving in to avoid conflict."
+      ],
+      "evidence": [
+        {
+          "source": "mill-1869",
+          "stance": "supports",
+          "source_locator": "Chapters I and II",
+          "evidence_summary": "Argues women are raised from early years to submission and self-abnegation, and that this is taught, not natural.",
+          "source_excerpt": "to live for others; to make complete abnegation of themselves"
+        },
+        {
+          "source": "sep-mill",
+          "stance": "supports",
+          "source_locator": "Section 5.2",
+          "evidence_summary": "Brink reads Mill as rebutting the claim that women are naturally more self-sacrificing, holding it may be the product of nurture.",
+          "source_excerpt": "the product of nature, rather than nurture"
+        },
+        {
+          "source": "sep-feminism-autonomy",
+          "stance": "supports",
+          "source_locator": "Section 2.1, Self-abnegation",
+          "evidence_summary": "Describes self-abnegation as a role women are expected to take on and may come to adopt.",
+          "source_excerpt": "women are expected to assume servile roles"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "The philosophical origin route is one philosopher's argument about how women were raised in his time, not a tested finding, and it was written about women only.",
+      "scope": "The Mill origin route.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Never assume a person's gender or upbringing from it."
+      ],
+      "evidence": [
+        {
+          "source": "sep-mill",
+          "stance": "supports",
+          "source_locator": "Section 5",
+          "evidence_summary": "Places the argument within Mill's case for equality between the sexes.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mill-1869",
+          "stance": "supports",
+          "source_locator": "Chapter I",
+          "evidence_summary": "The text is a political argument about women's legal and social position.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-10T13:28:40.511460+00:00"
+  }
+}

@@ -1,0 +1,928 @@
+{
+  "framework": {
+    "slug": "cognitive-behavioural-therapy",
+    "name": "Cognitive behavioural therapy",
+    "domain": "psychology",
+    "description": "A family of psychological approaches that examines how interpretations of situations, automatic thoughts, underlying beliefs, emotions, physical responses and behaviours interact and reinforce one another.",
+    "purpose": "Identify recurring thinking and behavioural patterns that maintain difficulties, uncover underlying beliefs and assumptions, and explore whether alternative interpretations or behaviours could lead to more constructive outcomes.",
+    "limitations": "Does not explain every aspect of human behaviour or establish the origins of beliefs with certainty. Negative emotions and thoughts are not necessarily irrational. Biological, environmental, social and historical factors must also be considered. Inferred beliefs and cognitive distortions should be treated as hypotheses rather than established facts."
+  },
+  "item": {
+    "slug": "labelling",
+    "name": "Labelling: judging your whole self from one shortfall",
+    "type": "mechanism"
+  },
+  "version": {
+    "definition": "Calling yourself a certain kind of person, such as \"a loser\", \"a moron\" or \"lazy\", after one mistake or bad outcome, while brushing aside evidence that would point to a milder conclusion. It turns one event into a verdict on the whole self. It is not sorting an outcome into success or failure (all-or-nothing thinking), not a rigid rule about how you must be (should-statements), and not the painful feeling of shame itself, though it can carry that feeling.",
+    "explanation": "From the inside, a label can feel like plain honesty: \"I forgot her birthday, I'm a terrible friend\" seems like a fact, not a judgement. The jump from \"I did this\" to \"I am this\" happens so fast that the person may not notice they made it, or that they skipped over the times things went fine. CBT lists it as one of the common thinking errors, and research questionnaires ask about it in two kinds of situations: with friends, partners or family, and at school or work. Zeph could explore what happened just before the label came up, how much the person really believes it, what a description of the event alone would sound like, and what the label leaves out.",
+    "mechanism": "Labelling itself has not been tested as a cause; the closest research is on related habits. A label is close to what researchers call blaming your character: it seems to move the blame from something you did, which can change, to who you are, which feels fixed. In research on blaming your character rather than your actions, character blame goes with feeling you deserved the outcome, while blaming your actions goes with believing you can avoid it next time, so a label may leave less room to see what could be done differently. Character blame, and a habit of explaining bad events by causes that are about you, lasting and affecting everything, are both linked to low mood in studies, though these are links, not proof of cause. Carol Dweck argued that judging the whole person can teach that worth depends on performance, so the next setback is read as a verdict on the self; her studies looked at young children's reactions minutes later in a lab, not at where a lasting habit comes from, and part of the evidence did not replicate. What a label gives someone in the moment has not been studied, so Zeph should ask rather than assume.",
+    "components": [
+      {
+        "name": "A bad event",
+        "description": "Something specific went wrong first: a mistake, a rejection, a missed target or a let-down."
+      },
+      {
+        "name": "A label for the whole person",
+        "description": "The event is summed up as a kind of person, such as \"loser\", \"idiot\" or \"failure\", rather than as what happened."
+      },
+      {
+        "name": "Brushing aside other evidence",
+        "description": "Facts that would support a milder conclusion, like the times it went fine, get skipped or dismissed."
+      }
+    ],
+    "indicators": [
+      "says \"I'm such an idiot\" or \"I'm a moron\" after one small slip, like a typo in a work email, and keeps returning to it rather than laughing it off",
+      "calls themselves \"lazy\" or \"useless\" after one unproductive day, while brushing past the days that went fine",
+      "says \"I'm a failure\" after a missed target, a bad mark or a rejection, where \"that went badly\" would describe what happened",
+      "says \"I'm a terrible friend\" or \"I'm a bad parent\" after one forgotten call or one lapse",
+      "says they deserved a bad outcome \"because that's the kind of person I am\"",
+      "calls a partner or colleague \"useless\" or \"selfish\" after one mistake, as if that one act summed them up"
+    ],
+    "applicability": [
+      "When a person describes a mistake, rejection or missed goal at work, school or home and sums it up as a word about themselves (\"I'm useless\", \"I'm a loser\") rather than what happened.",
+      "When they say they deserved something bad because of the kind of person they are.",
+      "When a single lapse with a friend, partner or child turns into \"I'm a terrible friend\" or \"I'm a bad parent\".",
+      "Less often, when they sum up someone else by one act (\"he's useless\"), to explore whether the situation could explain what that person did."
+    ],
+    "limitations": [
+      "Saying \"I'm such an idiot\" after a small slip is often said lightly, and the words alone don't show someone believes the label. The main language study warns that common phrases can look like distorted thinking without being it. Zeph asks how much the person means it before treating a throwaway line as a pattern.",
+      "Often confused with all-or-nothing thinking, should-statements and shame. All-or-nothing thinking sorts the outcome into two boxes (\"I failed\"); labelling makes it a verdict on the person (\"I'm a failure\"). A should-statement is the rule (\"I should never make mistakes\"); a label is the name given to the self. Shame is the painful feeling about the whole self; labelling is a thought that can carry it. Research on blaming your character, explanation styles and Dweck's feedback studies is related work, not tests of labelling.",
+      "Not the same as \"affect labelling\", which means putting a feeling into words (\"I feel sad\"); in one lab study, doing that lowered brain responses to upsetting pictures. Zeph should not mix the two up.",
+      "Common belief: \"being hard on yourself, calling yourself lazy, keeps you motivated.\" The evidence points the other way for harsh self-criticism in general: people high in self-criticism made less progress on their goals over the following months, and treating yourself kindly after a failure raised motivation to improve in experiments.",
+      "Common belief: \"the fix is to swap the label for a positive one, like 'I'm a lovable person'.\" In one set of experiments, people with low self-esteem who repeated that statement felt worse. Zeph should not suggest positive self-labels as the answer.",
+      "Evidence on labelling as its own thing is thin: the questionnaires that measure it hang together as one general thinking-errors measure, and most data are one-time surveys of students or people in treatment, which show links, not causes. Zeph should not say labelling causes low mood, and should never suggest that someone's words mean they are depressed.",
+      "Little is known about how this develops: no study was found that follows this habit from childhood, the closest work is on related ideas (self-criticism, a general negative thinking style), and part of the lab work with children did not replicate. Zeph never suggests or guesses where someone's labelling came from, and never says parents' praise, criticism or strictness caused it.",
+      "A label about someone else is not always a thinking error. If a person describes the same harmful behaviour from someone again and again, their judgement may be a fair reading of a real pattern, and Zeph should take the concern seriously rather than treat it as a distortion. A match is a possibility to explore, never a fact about the person."
+    ],
+    "aliases": [
+      "labeling",
+      "self-labelling",
+      "self-labeling",
+      "labelling and mislabelling",
+      "name-calling yourself",
+      "global labelling"
+    ],
+    "origins": [],
+    "content": {}
+  },
+  "links": {},
+  "sources": [
+    {
+      "key": "covin-2011",
+      "title": "Measuring Cognitive Errors: Initial Development of the Cognitive Distortions Scale (CDS)",
+      "authors": [
+        "Roger Covin",
+        "David J. A. Dozois",
+        "Avital Ogniewicz",
+        "Pamela M. Seeds"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1521/ijct.2011.4.3.297",
+      "url": "https://doi.org/10.1521/ijct.2011.4.3.297",
+      "publisher": "Guilford Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Cognitive Therapy",
+        "note": "Item text read in the accepted manuscript on Zenodo, record 8034515.",
+        "publisher_note": "Guilford Publications published the journal in 2011; Crossref now lists Springer, which took the journal over later."
+      }
+    },
+    {
+      "key": "rnic-2016",
+      "title": "Cognitive distortions, humor styles, and depression",
+      "authors": [
+        "Katerina Rnic",
+        "David J. A. Dozois",
+        "Rod A. Martin"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.5964/ejop.v12i3.1118",
+      "url": "https://doi.org/10.5964/ejop.v12i3.1118",
+      "publisher": "Leibniz Institute for Psychology (ZPID)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Europe's Journal of Psychology"
+      }
+    },
+    {
+      "key": "bathina-2021",
+      "title": "Individuals with depression express more distorted thinking on social media",
+      "authors": [
+        "Krishna C. Bathina",
+        "Marijn ten Thij",
+        "Lorenzo Lorenzo-Luaces",
+        "Lauren A. Rutter",
+        "Johan Bollen"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1038/s41562-021-01050-7",
+      "url": "https://doi.org/10.1038/s41562-021-01050-7",
+      "publisher": "Springer Nature",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Nature Human Behaviour"
+      }
+    },
+    {
+      "key": "bathina-2020-preprint",
+      "title": "Depressed individuals express more distorted thinking on social media",
+      "authors": [
+        "Krishna C. Bathina",
+        "Marijn ten Thij",
+        "Lorenzo Lorenzo-Luaces",
+        "Lauren A. Rutter",
+        "Johan Bollen"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2002.02800",
+      "publisher": "arXiv",
+      "access_level": "open",
+      "publication_status": "preprint",
+      "metadata": {
+        "note": "Preprint of the Nature Human Behaviour paper (bathina-2021); the tables and limitations were read here."
+      }
+    },
+    {
+      "key": "ozdel-2014",
+      "title": "Measuring Cognitive Errors Using the Cognitive Distortions Scale (CDS): Psychometric Properties in Clinical and Non-Clinical Samples",
+      "authors": [
+        "Kadir Özdel",
+        "Ibrahim Taymur",
+        "Seher Olga Guriz",
+        "Riza Gökcer Tulaci",
+        "Erkan Kuru",
+        "Mehmet Hakan Turkcapar"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0105956",
+      "url": "https://doi.org/10.1371/journal.pone.0105956",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLoS ONE"
+      }
+    },
+    {
+      "key": "kaplan-2017",
+      "title": "The Cognitive Distortions Questionnaire (CD-Quest): Validation in a Sample of Adults with Social Anxiety Disorder",
+      "authors": [
+        "Simona C. Kaplan",
+        "Amanda S. Morrison",
+        "Philippe R. Goldin",
+        "Thomas M. Olino",
+        "Richard G. Heimberg",
+        "James J. Gross"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1007/s10608-017-9838-9",
+      "url": "https://doi.org/10.1007/s10608-017-9838-9",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Therapy and Research"
+      }
+    },
+    {
+      "key": "janoff-bulman-1979",
+      "title": "Characterological versus behavioral self-blame: Inquiries into depression and rape",
+      "authors": [
+        "Ronnie Janoff-Bulman"
+      ],
+      "publication_year": 1979,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.37.10.1798",
+      "url": "https://doi.org/10.1037/0022-3514.37.10.1798",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "tilghman-osborne-2008",
+      "title": "Relation of Guilt, Shame, Behavioral and Characterological Self-Blame to Depressive Symptoms in Adolescents Over Time",
+      "authors": [
+        "Carlos Tilghman-Osborne",
+        "David A. Cole",
+        "Julia W. Felton",
+        "Jeffrey A. Ciesla"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1521/jscp.2008.27.8.809",
+      "url": "https://doi.org/10.1521/jscp.2008.27.8.809",
+      "publisher": "Guilford Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Social and Clinical Psychology"
+      }
+    },
+    {
+      "key": "sweeney-1986",
+      "title": "Attributional style in depression: A meta-analytic review",
+      "authors": [
+        "Paul D. Sweeney",
+        "Karen Anderson",
+        "Scott Bailey"
+      ],
+      "publication_year": 1986,
+      "type": "meta_analysis",
+      "doi": "10.1037/0022-3514.50.5.974",
+      "url": "https://doi.org/10.1037/0022-3514.50.5.974",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "kamins-dweck-1999",
+      "title": "Person versus process praise and criticism: Implications for contingent self-worth and coping",
+      "authors": [
+        "Melissa L. Kamins",
+        "Carol S. Dweck"
+      ],
+      "publication_year": 1999,
+      "type": "journal_article",
+      "doi": "10.1037/0012-1649.35.3.835",
+      "url": "https://doi.org/10.1037/0012-1649.35.3.835",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Developmental Psychology"
+      }
+    },
+    {
+      "key": "bennett-pierre-2024",
+      "title": "Effects of praise and “easy” feedback on children’s persistence and self-evaluations",
+      "authors": [
+        "Grace Bennett-Pierre",
+        "Taylor Chernuta",
+        "Rawan Altamimi",
+        "Elizabeth A. Gunderson"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.1016/j.jecp.2024.106032",
+      "url": "https://doi.org/10.1016/j.jecp.2024.106032",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Experimental Child Psychology",
+        "note": "Abstract read via the NSF public access repository and the publisher listing; full text not opened."
+      }
+    },
+    {
+      "key": "powers-2007",
+      "title": "Self-Criticism, Goal Motivation, and Goal Progress",
+      "authors": [
+        "Theodore A. Powers",
+        "Richard Koestner",
+        "David C. Zuroff"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1521/jscp.2007.26.7.826",
+      "url": "https://doi.org/10.1521/jscp.2007.26.7.826",
+      "publisher": "Guilford Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Social and Clinical Psychology"
+      }
+    },
+    {
+      "key": "breines-chen-2012",
+      "title": "Self-Compassion Increases Self-Improvement Motivation",
+      "authors": [
+        "Juliana G. Breines",
+        "Serena Chen"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1177/0146167212445599",
+      "url": "https://doi.org/10.1177/0146167212445599",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "wood-2009",
+      "title": "Positive Self-Statements: Power for Some, Peril for Others",
+      "authors": [
+        "Joanne V. Wood",
+        "W. Q. Elaine Perunovic",
+        "John W. Lee"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-9280.2009.02370.x",
+      "url": "https://doi.org/10.1111/j.1467-9280.2009.02370.x",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science",
+        "title_note": "Crossref lists only the main title, 'Positive Self-Statements'.",
+        "author_note": "Crossref splits the second author's name wrongly (given 'W.Q.', family 'Elaine Perunovic'); the article gives W. Q. Elaine Perunovic."
+      }
+    },
+    {
+      "key": "lieberman-2007",
+      "title": "Putting Feelings Into Words: Affect Labeling Disrupts Amygdala Activity in Response to Affective Stimuli",
+      "authors": [
+        "Matthew D. Lieberman",
+        "Naomi I. Eisenberger",
+        "Molly J. Crockett",
+        "Sabrina M. Tom",
+        "Jennifer H. Pfeifer",
+        "Baldwin M. Way"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-9280.2007.01916.x",
+      "url": "https://doi.org/10.1111/j.1467-9280.2007.01916.x",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science",
+        "title_note": "Crossref lists only the main title, 'Putting Feelings Into Words'."
+      }
+    },
+    {
+      "key": "gilbert-malone-1995",
+      "title": "The correspondence bias",
+      "authors": [
+        "Daniel T. Gilbert",
+        "Patrick S. Malone"
+      ],
+      "publication_year": 1995,
+      "type": "review",
+      "doi": "10.1037/0033-2909.117.1.21",
+      "url": "https://doi.org/10.1037/0033-2909.117.1.21",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "tangney-2007",
+      "title": "Moral Emotions and Moral Behavior",
+      "authors": [
+        "June Price Tangney",
+        "Jeff Stuewig",
+        "Debra J. Mashek"
+      ],
+      "publication_year": 2007,
+      "type": "review",
+      "doi": "10.1146/annurev.psych.56.091103.070145",
+      "url": "https://doi.org/10.1146/annurev.psych.56.091103.070145",
+      "publisher": "Annual Reviews",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Annual Review of Psychology"
+      }
+    },
+    {
+      "key": "koestner-1991",
+      "title": "Family origins of adolescent self-criticism and its continuity into adulthood",
+      "authors": [
+        "Richard Koestner",
+        "David C. Zuroff",
+        "Theodore A. Powers"
+      ],
+      "publication_year": 1991,
+      "type": "journal_article",
+      "doi": "10.1037/0021-843x.100.2.191",
+      "url": "https://doi.org/10.1037/0021-843x.100.2.191",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Abnormal Psychology"
+      }
+    },
+    {
+      "key": "mezulis-2006",
+      "title": "The developmental origins of cognitive vulnerability to depression: Temperament, parenting, and negative life events in childhood as contributors to negative cognitive style",
+      "authors": [
+        "Amy H. Mezulis",
+        "Janet Shibley Hyde",
+        "Lyn Y. Abramson"
+      ],
+      "publication_year": 2006,
+      "type": "journal_article",
+      "doi": "10.1037/0012-1649.42.6.1012",
+      "url": "https://doi.org/10.1037/0012-1649.42.6.1012",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Developmental Psychology"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Labelling is calling yourself a certain kind of person, such as \"a loser\" or \"a moron\", after something bad happens, while brushing aside evidence that would point to a milder conclusion. People may also label others this way.",
+      "scope": "Definitions used in research questionnaires and a clinician-set coding scheme; adults and students.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "These are short questionnaire and coding-scheme wordings; none was built by testing what labelling is.",
+        "Labelling other people rests on one source's wording, so it is the lighter part of the definition."
+      ],
+      "evidence": [
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Cognitive Distortions Scale, item 5 (accepted manuscript)",
+          "evidence_summary": "Defines labelling as labelling yourself as a certain kind of person after something bad happens, with examples of calling yourself a loser or a moron.",
+          "source_excerpt": "People can label themselves as being a certain kind of person. If this occurs after something bad happens, it is called labeling"
+        },
+        {
+          "source": "rnic-2016",
+          "stance": "supports",
+          "source_locator": "Method, Cognitive Distortions Scale",
+          "evidence_summary": "Describes labelling as classifying yourself negatively after a bad event.",
+          "source_excerpt": "classifying oneself negatively after the occurrence of an adverse event"
+        },
+        {
+          "source": "bathina-2021",
+          "stance": "supports",
+          "source_locator": "Table 1",
+          "evidence_summary": "A panel of clinical psychologists defines labelling as labelling yourself or others while discounting evidence that could lead to less disastrous conclusions.",
+          "source_excerpt": null
+        },
+        {
+          "source": "bathina-2020-preprint",
+          "stance": "supports",
+          "source_locator": "Table 1",
+          "evidence_summary": "Preprint version of the same table, where the definition and the example \"I am a total loser\" were read.",
+          "source_excerpt": "Labeling yourself or others while discounting evidence that could lead to less disastrous conclusions"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "Labelling is one of the ten thinking errors David Burns listed in 1980; the Cognitive Distortions Scale was built from that list and is now used in research.",
+      "scope": "The history of how labelling entered CBT's lists and questionnaires.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Burns' book itself was not opened; this rests on what the scale's authors say they drew from it."
+      ],
+      "evidence": [
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Introduction and Method, item development",
+          "evidence_summary": "Says Burns (1980) expanded Beck's list to 10 thinking errors and that the scale's items were written from those 10.",
+          "source_excerpt": "This list was expanded by Burns (1980) who identified 10 thinking errors"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "definition",
+      "statement": "The Cognitive Distortions Scale asks how often a person labels themselves in social situations (with friends, partners or family) and in achievement situations (school or work), from \"never\" to \"all the time\".",
+      "scope": "Students, hospital interns and people in treatment for depression, in Canada and Turkey.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "It is a self-estimate of how often a thought happens, which depends on how well people notice their own thinking."
+      ],
+      "evidence": [
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Cognitive Distortions Scale, item 5",
+          "evidence_summary": "Two ratings for labelling, one for social and one for achievement situations, from 1 (never) to 7 (all the time).",
+          "source_excerpt": null
+        },
+        {
+          "source": "ozdel-2014",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Turkish version rates labelling in an interpersonal and a personal achievement domain, in interns and depressed outpatients.",
+          "source_excerpt": null
+        },
+        {
+          "source": "rnic-2016",
+          "stance": "supports",
+          "source_locator": "Method, Cognitive Distortions Scale",
+          "evidence_summary": "Describes the 20-item scale across social and achievement situations.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "statement": "Labelling is close to what researchers call blaming your character: putting a bad outcome down to who you are (seen as fixed) rather than what you did (which can change). Character blame goes with feeling you deserved it; action blame goes with believing you can avoid it next time.",
+      "scope": "Related research on self-blame in college students and teenagers, not studies of labelling itself.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "No study tests labelling this way; the link between labelling and character blame is a close fit, not a measured one."
+      ],
+      "evidence": [
+        {
+          "source": "janoff-bulman-1979",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Defines behavioural self-blame (a changeable cause, linked to avoiding it in future) and characterological self-blame (a fixed cause, linked to feeling you deserved it).",
+          "source_excerpt": null
+        },
+        {
+          "source": "tilghman-osborne-2008",
+          "stance": "supports",
+          "source_locator": "Method and Results",
+          "evidence_summary": "A separate lab measures both kinds of self-blame in 221 teenagers and finds character blame goes together with shame.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "statement": "In related research, blaming your character rather than your actions is linked to low mood: depressed students blamed their character more, and in teenagers character blame and shame formed one cluster linked to depressive symptoms.",
+      "scope": "Female college students in one study and 221 school students in another; questionnaire links.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "About a neighbour of labelling, not labelling itself.",
+        "Shows things go together, not that one causes the other."
+      ],
+      "evidence": [
+        {
+          "source": "janoff-bulman-1979",
+          "stance": "supports",
+          "source_locator": "Study 1",
+          "evidence_summary": "Depressed female college students showed more characterological self-blame; behavioural self-blame did not differ.",
+          "source_excerpt": null
+        },
+        {
+          "source": "tilghman-osborne-2008",
+          "stance": "supports",
+          "source_locator": "Abstract and Results",
+          "evidence_summary": "In a two-wave study of 221 teenagers, shame and characterological self-blame merged into one measure linked to depressive symptoms.",
+          "source_excerpt": "converge into a common construct, significantly related to depressive symptoms and cognitions"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "A related habit, explaining bad events by causes that are about you, lasting and affecting everything, is reliably linked to depression scores in a review of 104 studies with nearly 15,000 people.",
+      "scope": "Student and psychiatric samples; studies of explanation style, not of labelling.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Correlational studies of a related idea measured differently from labelling; that a self-label carries this kind of explanation is an interpretation."
+      ],
+      "evidence": [
+        {
+          "source": "sweeney-1986",
+          "stance": "supports",
+          "source_locator": "Abstract and Results",
+          "evidence_summary": "Across 104 studies and nearly 15,000 people, internal, stable and global explanations for bad events were reliably linked to depression.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "mechanism",
+      "statement": "Carol Dweck argued that judging the whole person, rather than the effort or method, can teach that your worth depends on how you perform, so a later setback is read as a verdict on yourself.",
+      "scope": "A theory built from small lab role-plays with young children.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "It is Dweck's view, not a tested account of labelling, and part of the evidence behind it did not replicate (see FC-011)."
+      ],
+      "evidence": [
+        {
+          "source": "kamins-dweck-1999",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Sets out the idea that person or trait judgments, whether praise or criticism, can send a message that worth is conditional and weaken later coping.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "statement": "Some studies find, others don't: in small lab role-plays, 5- and 6-year-olds given feedback about themselves rather than their method blamed themselves more and persisted less after a later setback, but a larger preregistered study of praise found no such difference.",
+      "scope": "Young children in short lab role-plays; one lab for the original finding.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Small samples (67 and 64 children) and one lab.",
+        "The replication tested praise only, so the criticism half is untested rather than refuted.",
+        "A lab effect minutes later, not evidence about how a habit develops."
+      ],
+      "evidence": [
+        {
+          "source": "kamins-dweck-1999",
+          "stance": "supports",
+          "source_locator": "Studies 1 and 2",
+          "evidence_summary": "Children given person-focused criticism or praise showed significantly more helpless responses, including self-blame, after a later setback than children given process-focused feedback.",
+          "source_excerpt": null
+        },
+        {
+          "source": "bennett-pierre-2024",
+          "stance": "contradicts",
+          "source_locator": "Abstract, primary analyses",
+          "evidence_summary": "In a preregistered study of 150 children around age 8, person praise and process praise did not differ in persistence or self-evaluation.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "limitation",
+      "statement": "The person-versus-process feedback effect is uncertain: a preregistered study of 150 children (about age 8) found no difference in persistence or self-evaluation between praise of the person and praise of the process.",
+      "scope": "Children around age 8; praise only.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One study, a different age group, and praise only; its exploratory results did favour process praise over no praise."
+      ],
+      "evidence": [
+        {
+          "source": "bennett-pierre-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Primary preregistered analyses found no difference between person and process praise; the authors say the effects may depend more on context than thought.",
+          "source_excerpt": "may be more context dependent than previously thought"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "finding",
+      "statement": "In one large study of Twitter posts, people who said they had been diagnosed with depression used labelling phrases such as \"I am a…\" about a third more often than a random sample of users.",
+      "scope": "Thousands of Twitter users; diagnosis self-reported online.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Labelling was counted by word strings that also catch harmless phrases.",
+        "One study, links only; someone's words never show they are depressed."
+      ],
+      "evidence": [
+        {
+          "source": "bathina-2021",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "The published study comparing distorted-thinking phrases in a depression group and a random sample.",
+          "source_excerpt": null
+        },
+        {
+          "source": "bathina-2020-preprint",
+          "stance": "supports",
+          "source_locator": "Table 3",
+          "evidence_summary": "Labelling phrases were about 1.3 times as common in the depression group as in the random sample.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "Evidence on labelling as its own thing is thin: the scales that measure it hang together as one general thinking-errors factor, and most data are one-time questionnaires of students or people in treatment, which show links, not causes.",
+      "scope": "Questionnaire studies in Canada, Turkey and the US, in students and clinical samples.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "A single factor does not prove labelling has no effect of its own, only that current scales cannot show it."
+      ],
+      "evidence": [
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Results, factor analysis",
+          "evidence_summary": "Factor analysis supported one factor, a general tendency to make thinking errors, in student samples.",
+          "source_excerpt": "a one factor solution"
+        },
+        {
+          "source": "ozdel-2014",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "One factor fitted best in both samples; the interpersonal labelling item loaded weakly in the clinical sample.",
+          "source_excerpt": null
+        },
+        {
+          "source": "kaplan-2017",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "A different questionnaire, in adults with social anxiety, also pointed strongly to one factor.",
+          "source_excerpt": null
+        },
+        {
+          "source": "rnic-2016",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "A one-time correlational study of 208 first-year students.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "\"Being hard on yourself keeps you motivated\" is not supported: people high in self-criticism made less progress on their goals over the following months, and being kind to yourself after a failure raised motivation to improve in four experiments.",
+      "scope": "Student samples; studies of self-criticism and self-compassion, not of labelling.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The studies measure neighbours of labelling (self-criticism, self-compassion), not labelling itself."
+      ],
+      "evidence": [
+        {
+          "source": "powers-2007",
+          "stance": "supports",
+          "source_locator": "Studies 1 and 2",
+          "evidence_summary": "Self-criticism predicted less goal progress over time, partly through rumination and putting things off.",
+          "source_excerpt": null
+        },
+        {
+          "source": "breines-chen-2012",
+          "stance": "supports",
+          "source_locator": "Studies 1 to 4",
+          "evidence_summary": "Self-compassion after a mistake raised motivation to improve, including more study time after a failure.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "statement": "Swapping a harsh label for a positive one is not a reliable fix: in two experiments, people with low self-esteem who repeated \"I'm a lovable person\" felt worse than those who did not.",
+      "scope": "Students in one lab's two experiments.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One lab; later replications were not checked."
+      ],
+      "evidence": [
+        {
+          "source": "wood-2009",
+          "stance": "supports",
+          "source_locator": "Experiments 2 and 3",
+          "evidence_summary": "Low self-esteem participants who repeated a positive self-statement felt worse; high self-esteem participants felt better only a little.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "statement": "Labelling (calling yourself a kind of person) is different from \"affect labelling\", putting a feeling into words (\"I feel sad\"), which lowered brain responses to upsetting pictures in a lab study.",
+      "scope": "One brain-imaging lab study of adults, compared with the CBT definition.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The affect-labelling evidence here is a single lab study."
+      ],
+      "evidence": [
+        {
+          "source": "lieberman-2007",
+          "stance": "supports",
+          "source_locator": "Abstract and Results",
+          "evidence_summary": "Naming the feeling in an image lowered activity in brain areas that respond to upsetting images.",
+          "source_excerpt": "diminished the response of the amygdala and other limbic regions to negative emotional images"
+        },
+        {
+          "source": "covin-2011",
+          "stance": "supports",
+          "source_locator": "Cognitive Distortions Scale, item 5",
+          "evidence_summary": "Defines labelling as calling yourself a certain kind of person after something bad, not naming a feeling.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "mechanism",
+      "statement": "Labelling other people (\"he's useless\") is related to a well-studied habit: inferring someone's lasting character from behaviour that the situation could fully explain.",
+      "scope": "General research on how people judge others; the link to labelling is an interpretation.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The join between labelling others and this habit is an interpretation, not a tested link."
+      ],
+      "evidence": [
+        {
+          "source": "gilbert-malone-1995",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Defines the correspondence bias as inferring lasting traits from behaviour the situation can fully explain.",
+          "source_excerpt": "the tendency to draw inferences about a person's unique and enduring dispositions from behaviors that can be entirely explained by the situations in which they occur"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "mechanism",
+      "statement": "Shame is the painful feeling focused on the whole self (\"I am bad\"), and labelling is a thought that can carry it; in teenagers, blaming one's character and shame merged into one measure.",
+      "scope": "Teenagers in one study, plus a review of shame research.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "That labelling carries shame is an interpretation; the review was seen at abstract level."
+      ],
+      "evidence": [
+        {
+          "source": "tilghman-osborne-2008",
+          "stance": "supports",
+          "source_locator": "Abstract and Results",
+          "evidence_summary": "Shame and characterological self-blame merged into one common measure.",
+          "source_excerpt": "converge into a common construct"
+        },
+        {
+          "source": "tangney-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reviews research telling shame (about the self) apart from guilt (about a behaviour).",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "limitation",
+      "statement": "Little is known about how labelling develops: no study was found that follows this habit from childhood. The closest work is on related ideas (self-criticism, a negative thinking style) or short lab role-plays with children, part of which did not replicate.",
+      "scope": "What research has and has not looked at.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "An absence claim; a study may exist that the search missed."
+      ],
+      "evidence": [
+        {
+          "source": "koestner-1991",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The closest long-term study follows self-criticism from age 5 to 12, not labelling.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mezulis-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The closest study of observed parenting follows a wider negative thinking style, not labelling.",
+          "source_excerpt": null
+        },
+        {
+          "source": "bennett-pierre-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A preregistered study found no difference between person and process praise, weakening the lab evidence most often offered as a route.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "limitation",
+      "statement": "Saying \"I'm such an idiot\" after a small slip is often said lightly; the words alone don't show someone believes the label. The main language study itself warns that common expressions can look distorted without reflecting distorted thinking.",
+      "scope": "Everyday speech and online posts.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "No study compares casual and believed self-labels; this rests on the study authors' own caveat."
+      ],
+      "evidence": [
+        {
+          "source": "bathina-2020-preprint",
+          "stance": "supports",
+          "source_locator": "Limitations",
+          "evidence_summary": "The authors note that idioms can have the form of distorted thinking without being distorted in practice.",
+          "source_excerpt": "Common idiosyncratic or idiomatic expressions may syntactically represent a distorted form of thinking, but no longer do in practice"
+        },
+        {
+          "source": "bathina-2021",
+          "stance": "supports",
+          "source_locator": "Limitations",
+          "evidence_summary": "Published version of the same study and its caveats.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-10T13:28:40.511460+00:00"
+  }
+}

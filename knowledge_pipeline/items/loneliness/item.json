@@ -1,0 +1,991 @@
+{
+  "framework": {
+    "slug": "interpersonal-psychology",
+    "name": "Interpersonal and personality psychology",
+    "domain": "psychology",
+    "description": "Research on the stable ways people tend to think, feel and act across situations, and on how they relate to others: how they seek approval, handle conflict, give and take care, and protect their sense of worth in relationships.",
+    "purpose": "Identify recurring patterns in how a person relates to others and sees themselves, what each pattern protects or gains for them, and where it costs them, across work, friendships, family and partners.",
+    "limitations": "Traits describe tendencies, not fixed facts about a person, and behaviour depends heavily on the situation and culture. A pattern seen in one relationship may not hold in others. Zeph should not label a person's personality or assume why they relate as they do."
+  },
+  "item": {
+    "slug": "loneliness",
+    "name": "Loneliness",
+    "type": "construct"
+  },
+  "version": {
+    "definition": "Loneliness is the painful feeling that your relationships fall short of what you want, either in how many you have or in how close they feel. It is about that felt gap, not about time spent alone, so it is different from being alone, from chosen time alone and from being introverted.",
+    "explanation": "From the inside, loneliness can feel like having no one to turn to when something goes wrong, or like being unseen in a room full of people. Researchers often tell apart missing one close bond (emotional loneliness) from missing a wider circle of friends or a group (social loneliness), and a person may feel one, the other or both. Feeling lonely at times is common; it is a feeling, not a sign that something is wrong with them. Zeph could explore what kind of connection the person misses, when the feeling shows up most, whether something changed recently, and what feeling connected would look like for them.",
+    "mechanism": "On Cacioppo's evolutionary theory, loneliness is an inherited signal that social bonds are thin. In the short term it pushes a person to reconnect, and because reconnecting usually follows, the theory holds that loneliness is often short-lived. When reconnecting does not work, loneliness can last. Reviews from Cacioppo's group propose a self-reinforcing loop of extra watchfulness for social threat that can keep it going (the separate item loneliness-loop); this is a proposed model, not a tested chain, and someone can be lonely without it. Loneliness can also stay raised for a long time after a change that took away a bond or routine: in one Dutch study it rose and stayed higher, on average, after being widowed, separating or losing a job.",
+    "components": [
+      {
+        "name": "Emotional loneliness",
+        "description": "Missing one close, intimate bond, such as a partner or a best friend, even with plenty of other people around."
+      },
+      {
+        "name": "Social loneliness",
+        "description": "Missing a wider circle of friends or a group to belong to, even with one close person in their life."
+      }
+    ],
+    "indicators": [
+      "says they have no one they could call or turn to when something goes wrong, and wishes they did",
+      "says they felt alone at a party, at work or at a family dinner: \"surrounded by people but nobody really knows me\"",
+      "has people to go out with but says none feel close: \"no one I can really talk to\"",
+      "says it's just them and their partner now and they miss having friends or a group of their own",
+      "says they feel left out or like they don't fit in among people, for example after seeing friends' plans online that they weren't part of",
+      "says weekends or evenings feel empty and long, and wishes they had someone to spend them with",
+      "mentions a recent break-up, a death, a new baby or losing a job, then says they feel cut off from people"
+    ],
+    "applicability": [
+      "When a person says they feel lonely, cut off, left out or like they don't fit in, whether they live alone or are surrounded by people.",
+      "When they describe having people around but no one close, or one close person but no wider circle.",
+      "When they mention a change that took away a bond or a routine (a break-up, being widowed, a new baby, losing a job) and then say they feel cut off.",
+      "When they never say the word \"lonely\" but talk about lacking company, feeling left out or feeling isolated from others; standard surveys ask about loneliness in exactly these words.",
+      "Use this item for the feeling itself. Reach for loneliness-loop only when the person also describes reading social moments as proof that people don't want them, and holding back."
+    ],
+    "limitations": [
+      "Feeling lonely at times is common and often passes. It is a feeling, not a mental disorder or a sign that something is wrong with the person. Zeph never treats it as a diagnosis or as the person's fault.",
+      "Not the same as being alone. Someone who lives alone, has few contacts or enjoys quiet weekends may not feel lonely at all, and someone with a busy social life or a partner can. Zeph never assumes loneliness from how much time someone spends alone, and asks how the person feels about their connections.",
+      "Not the same as the loneliness loop. The loop is one proposed way loneliness can be kept going, from Cacioppo's group; many lonely people are not caught in it. Zeph never assumes a lonely person is reading others wrongly or pushing people away: their sense of being left out may be accurate.",
+      "Not the same as being introverted. Quieter, less outgoing people report a bit more loneliness on average, but many enjoy time alone and are not lonely. Zeph never assumes a quiet person is lonely, or that a lonely person is introverted.",
+      "Often confused with low mood. Loneliness and low mood (the feelings depression surveys ask about) are different, though linked: in adults aged 50 to 67, each tended to raise the other over three years. Zeph never treats loneliness as a sign of depression.",
+      "After being widowed or separating, missing one specific person is grief. Loneliness can be part of it, but Zeph doesn't relabel someone's grief as loneliness.",
+      "Myth: lonely people just lack social skills. One set of studies found lonely people often have the skills but do worse when a moment feels like a test, and in randomised trials, working on unhelpful social thinking did better than skills training.",
+      "Myth: loneliness is as bad for you as heavy smoking. That comparison came from a review of social relationships in general, not loneliness alone, and its own authors say it oversimplifies the evidence. Zeph doesn't bring up health risks with a lonely person.",
+      "Myth: loneliness is an old person's problem. It is found at every age, and large studies find young adults report as much as older adults, or more. Studies disagree on the exact age pattern, so Zeph doesn't state one.",
+      "The routes in origins are small to moderate links, not causes, and most people with those experiences do not become lastingly lonely. Zeph offers them only as possibilities to explore and never suggests other routes, such as blaming the person's family.",
+      "Most of the research is self-report and correlational, and much of it comes from high-income countries, so it shows what goes with loneliness more than what causes it. Zeph holds it more loosely for people from other settings."
+    ],
+    "aliases": [
+      "feeling lonely",
+      "feeling alone",
+      "feeling cut off",
+      "perceived social isolation",
+      "emotional loneliness",
+      "social loneliness"
+    ],
+    "content": {},
+    "origins": [
+      {
+        "route": "Being left out or bullied by other children",
+        "looked_like": "At school they may often have been left out, not invited or picked on by other kids. This is linked to feeling lonely later, though in one twin study, comparisons within twin pairs suggested shared genes explain much of the childhood bullying link.",
+        "fact_check_id": "FC-017"
+      },
+      {
+        "route": "Mistreatment, neglect or online bullying as a teenager",
+        "looked_like": "As a teenager they may have been treated harshly or neglected, or bullied online. In one UK twin study this was linked to loneliness at 18, even after allowing for shared genes.",
+        "fact_check_id": "FC-018"
+      },
+      {
+        "route": "A big life change that took away a bond or routine",
+        "looked_like": "They may have become a parent, separated from a partner, been widowed or lost a job. In one Dutch study these changes were linked, on average, to loneliness that rose and stayed higher; retiring or moving in together were not.",
+        "fact_check_id": "FC-019"
+      }
+    ]
+  },
+  "links": {},
+  "sources": [
+    {
+      "key": "peplau-perlman-1979",
+      "title": "Blueprint for a social psychological theory of loneliness",
+      "authors": [
+        "Letitia Anne Peplau",
+        "Daniel Perlman"
+      ],
+      "publication_year": 1979,
+      "type": "book_chapter",
+      "doi": "10.1016/b978-0-08-022234-9.50020-0",
+      "url": "https://doi.org/10.1016/b978-0-08-022234-9.50020-0",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Love and Attraction",
+        "editors": "M. Cook and G. Wilson",
+        "pages": "101-110"
+      }
+    },
+    {
+      "key": "cacioppo-2015",
+      "title": "Loneliness Across Phylogeny and a Call for Comparative Studies and Animal Models",
+      "authors": [
+        "John T. Cacioppo",
+        "Stephanie Cacioppo",
+        "Steven W. Cole",
+        "John P. Capitanio",
+        "Luc Goossens",
+        "Dorret I. Boomsma"
+      ],
+      "publication_year": 2015,
+      "type": "review",
+      "doi": "10.1177/1745691614564876",
+      "url": "https://doi.org/10.1177/1745691614564876",
+      "publisher": "SAGE Publications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Perspectives on Psychological Science"
+      }
+    },
+    {
+      "key": "spithoven-2019",
+      "title": "Genetic Contributions to Loneliness and Their Relevance to the Evolutionary Theory of Loneliness",
+      "authors": [
+        "A. W. M. Spithoven",
+        "S. Cacioppo",
+        "L. Goossens",
+        "J. T. Cacioppo"
+      ],
+      "publication_year": 2019,
+      "type": "review",
+      "doi": "10.1177/1745691618812684",
+      "url": "https://doi.org/10.1177/1745691618812684",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Perspectives on Psychological Science"
+      }
+    },
+    {
+      "key": "coyle-dugan-2012",
+      "title": "Social Isolation, Loneliness and Health Among Older Adults",
+      "authors": [
+        "Caitlin E. Coyle",
+        "Elizabeth Dugan"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1177/0898264312460275",
+      "url": "https://doi.org/10.1177/0898264312460275",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Aging and Health"
+      }
+    },
+    {
+      "key": "hughes-2004",
+      "title": "A Short Scale for Measuring Loneliness in Large Surveys",
+      "authors": [
+        "Mary Elizabeth Hughes",
+        "Linda J. Waite",
+        "Louise C. Hawkley",
+        "John T. Cacioppo"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1177/0164027504268574",
+      "url": "https://doi.org/10.1177/0164027504268574",
+      "publisher": "SAGE Publications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Research on Aging"
+      }
+    },
+    {
+      "key": "hawkley-cacioppo-2010",
+      "title": "Loneliness Matters: A Theoretical and Empirical Review of Consequences and Mechanisms",
+      "authors": [
+        "Louise C. Hawkley",
+        "John T. Cacioppo"
+      ],
+      "publication_year": 2010,
+      "type": "review",
+      "doi": "10.1007/s12160-010-9210-8",
+      "url": "https://doi.org/10.1007/s12160-010-9210-8",
+      "publisher": "Oxford University Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Annals of Behavioral Medicine"
+      }
+    },
+    {
+      "key": "russell-1984",
+      "title": "Social and emotional loneliness: An examination of Weiss's typology of loneliness",
+      "authors": [
+        "Dan Russell",
+        "Carolyn E. Cutrona",
+        "Jayne Rose",
+        "Karen Yurko"
+      ],
+      "publication_year": 1984,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.46.6.1313",
+      "url": "https://doi.org/10.1037/0022-3514.46.6.1313",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "thompson-pollet-2023",
+      "title": "An exploratory psychometric network analysis of loneliness scales in a sample of older adults",
+      "authors": [
+        "Alexandra Thompson",
+        "Thomas V. Pollet"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1007/s12144-023-04697-9",
+      "url": "https://doi.org/10.1007/s12144-023-04697-9",
+      "publisher": "Springer",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Current Psychology"
+      }
+    },
+    {
+      "key": "ons-measuring-loneliness",
+      "title": "Measuring loneliness: guidance for use of the national indicators on surveys",
+      "authors": [
+        "Office for National Statistics"
+      ],
+      "publication_year": 2018,
+      "type": "website",
+      "doi": null,
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/wellbeing/methodologies/measuringlonelinessguidanceforuseofthenationalindicatorsonsurveys",
+      "publisher": "Office for National Statistics",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Office for National Statistics"
+      }
+    },
+    {
+      "key": "qualter-2015",
+      "title": "Loneliness Across the Life Span",
+      "authors": [
+        "Pamela Qualter",
+        "Janne Vanhalst",
+        "Rebecca Harris",
+        "Eeske Van Roekel",
+        "Gerine Lodder",
+        "Munirah Bangee",
+        "Marlies Maes",
+        "Maaike Verhagen"
+      ],
+      "publication_year": 2015,
+      "type": "review",
+      "doi": "10.1177/1745691615568999",
+      "url": "https://doi.org/10.1177/1745691615568999",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Perspectives on Psychological Science"
+      }
+    },
+    {
+      "key": "luhmann-hawkley-2016",
+      "title": "Age differences in loneliness from late adolescence to oldest old age",
+      "authors": [
+        "Maike Luhmann",
+        "Louise C. Hawkley"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1037/dev0000117",
+      "url": "https://doi.org/10.1037/dev0000117",
+      "publisher": "American Psychological Association",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Developmental Psychology"
+      }
+    },
+    {
+      "key": "barreto-2021",
+      "title": "Loneliness around the world: Age, gender, and cultural differences in loneliness",
+      "authors": [
+        "Manuela Barreto",
+        "Christina Victor",
+        "Claudia Hammond",
+        "Alice Eccles",
+        "Matt T. Richins",
+        "Pamela Qualter"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1016/j.paid.2020.110066",
+      "url": "https://doi.org/10.1016/j.paid.2020.110066",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Individual Differences"
+      }
+    },
+    {
+      "key": "cacioppo-2006",
+      "title": "Loneliness as a specific risk factor for depressive symptoms: Cross-sectional and longitudinal analyses",
+      "authors": [
+        "John T. Cacioppo",
+        "Mary Elizabeth Hughes",
+        "Linda J. Waite",
+        "Louise C. Hawkley",
+        "Ronald A. Thisted"
+      ],
+      "publication_year": 2006,
+      "type": "journal_article",
+      "doi": "10.1037/0882-7974.21.1.140",
+      "url": "https://doi.org/10.1037/0882-7974.21.1.140",
+      "publisher": "American Psychological Association",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychology and Aging"
+      }
+    },
+    {
+      "key": "knowles-2015",
+      "title": "Choking Under Social Pressure: Social Monitoring Among the Lonely",
+      "authors": [
+        "Megan L. Knowles",
+        "Gale M. Lucas",
+        "Roy F. Baumeister",
+        "Wendi L. Gardner"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1177/0146167215580775",
+      "url": "https://doi.org/10.1177/0146167215580775",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "masi-2011",
+      "title": "A Meta-Analysis of Interventions to Reduce Loneliness",
+      "authors": [
+        "Christopher M. Masi",
+        "Hsi-Yuan Chen",
+        "Louise C. Hawkley",
+        "John T. Cacioppo"
+      ],
+      "publication_year": 2011,
+      "type": "meta_analysis",
+      "doi": "10.1177/1088868310377394",
+      "url": "https://doi.org/10.1177/1088868310377394",
+      "publisher": "SAGE Publications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Review"
+      }
+    },
+    {
+      "key": "smith-2023",
+      "title": "Benchmarking Social Isolation, Loneliness, and Smoking: Challenges and Opportunities for Public Health",
+      "authors": [
+        "Robert W. Smith",
+        "Julianne Holt-Lunstad",
+        "Ichiro Kawachi"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1093/aje/kwad121",
+      "url": "https://doi.org/10.1093/aje/kwad121",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "American Journal of Epidemiology"
+      }
+    },
+    {
+      "key": "holt-lunstad-2010",
+      "title": "Social Relationships and Mortality Risk: A Meta-analytic Review",
+      "authors": [
+        "Julianne Holt-Lunstad",
+        "Timothy B. Smith",
+        "J. Bradley Layton"
+      ],
+      "publication_year": 2010,
+      "type": "meta_analysis",
+      "doi": "10.1371/journal.pmed.1000316",
+      "url": "https://doi.org/10.1371/journal.pmed.1000316",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLoS Medicine"
+      }
+    },
+    {
+      "key": "buecker-2024",
+      "title": "A systematic review of longitudinal risk and protective factors for loneliness in youth",
+      "authors": [
+        "Susanne Buecker",
+        "Kimberly Petersen",
+        "Anne Neuber",
+        "Yixuan Zheng",
+        "Daniel Hayes",
+        "Pamela Qualter"
+      ],
+      "publication_year": 2024,
+      "type": "review",
+      "doi": "10.1111/nyas.15266",
+      "url": "https://doi.org/10.1111/nyas.15266",
+      "publisher": "Wiley",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Annals of the New York Academy of Sciences"
+      }
+    },
+    {
+      "key": "surkalim-2022",
+      "title": "The prevalence of loneliness across 113 countries: systematic review and meta-analysis",
+      "authors": [
+        "Daniel L. Surkalim",
+        "Mengyun Luo",
+        "Robert Eres",
+        "Klaus Gebel",
+        "Joseph van Buskirk",
+        "Adrian Bauman",
+        "Ding Ding"
+      ],
+      "publication_year": 2022,
+      "type": "meta_analysis",
+      "doi": "10.1136/bmj-2021-067068",
+      "url": "https://doi.org/10.1136/bmj-2021-067068",
+      "publisher": "BMJ",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "BMJ"
+      }
+    },
+    {
+      "key": "matthews-2022",
+      "title": "A longitudinal twin study of victimization and loneliness from childhood to young adulthood",
+      "authors": [
+        "Timothy Matthews",
+        "Avshalom Caspi",
+        "Andrea Danese",
+        "Helen L. Fisher",
+        "Terrie E. Moffitt",
+        "Louise Arseneault"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1017/S0954579420001005",
+      "url": "https://doi.org/10.1017/S0954579420001005",
+      "publisher": "Cambridge University Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Development and Psychopathology",
+        "first_online": 2020
+      }
+    },
+    {
+      "key": "buecker-denissen-luhmann-2021",
+      "title": "A propensity-score matched study of changes in loneliness surrounding major life events",
+      "authors": [
+        "Susanne Buecker",
+        "Jaap J. A. Denissen",
+        "Maike Luhmann"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1037/pspp0000373",
+      "url": "https://doi.org/10.1037/pspp0000373",
+      "publisher": "American Psychological Association",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "buecker-2020",
+      "title": "Loneliness and the Big Five Personality Traits: A Meta-Analysis",
+      "authors": [
+        "Susanne Buecker",
+        "Marlies Maes",
+        "Jaap J. A. Denissen",
+        "Maike Luhmann"
+      ],
+      "publication_year": 2020,
+      "type": "meta_analysis",
+      "doi": "10.1002/per.2229",
+      "url": "https://doi.org/10.1002/per.2229",
+      "publisher": "SAGE Publications",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "European Journal of Personality"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "Loneliness is a distressing feeling that comes from a gap between the connection someone wants and the connection they feel they have, in how many relationships they have or how close those relationships feel.",
+      "scope": "The field's standard definition, used across ages and countries.",
+      "limitations": [
+        "It is about what a person feels, so only they can say whether the gap is there."
+      ],
+      "evidence": [
+        {
+          "source": "cacioppo-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines loneliness as distress from a gap between wanted and achieved social relations, crediting Perlman and Peplau.",
+          "source_excerpt": "feelings of distress and dysphoria resulting from a discrepancy between a person's desired and achieved levels of social relations"
+        },
+        {
+          "source": "peplau-perlman-1979",
+          "stance": "supports",
+          "source_locator": "Chapter",
+          "evidence_summary": "The origin of the gap (discrepancy) definition: relationships smaller or less satisfying than a person wants. Text not read; wording confirmed through later papers that quote it.",
+          "source_excerpt": null
+        },
+        {
+          "source": "spithoven-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Frames loneliness as perceived social isolation: what a person feels about their connections.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "Loneliness is not the same as being alone. Feeling lonely and being socially isolated are only weakly linked, so people can feel lonely with others around and can feel fine when alone.",
+      "scope": "The weak-link figure (r = .20) comes from 11,825 older US adults; other studies show the same split in other groups.",
+      "limitations": [
+        "Younger samples were not checked for the exact size of the link."
+      ],
+      "evidence": [
+        {
+          "source": "coyle-dugan-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 11,825 older US adults, loneliness and social isolation were only weakly correlated (r = 0.201).",
+          "source_excerpt": null
+        },
+        {
+          "source": "hughes-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Objective and felt isolation were related only modestly and are distinct.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hawkley-cacioppo-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "States that loneliness is not simply being alone.",
+          "source_excerpt": "Loneliness is not simply being alone"
+        },
+        {
+          "source": "cacioppo-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Loneliness is not the same as objective isolation, and is distinct from solitude and from introversion.",
+          "source_excerpt": "loneliness is not equivalent to objective social isolation"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "Researchers often separate emotional loneliness (missing one close bond) from social loneliness (missing a wider circle of friends or a group). The two share a common core but feel somewhat different.",
+      "scope": "Main test in US university students (1984); a later study in 350 older adults.",
+      "limitations": [
+        "Early claims that the two have different causes were only partly supported."
+      ],
+      "evidence": [
+        {
+          "source": "russell-1984",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Social and emotional loneliness differ in how they are experienced but share a common core, following Weiss's split.",
+          "source_excerpt": null
+        },
+        {
+          "source": "thompson-pollet-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 350 older adults, a scale built on Weiss's split measured social, family and romantic loneliness separately.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "Standard short surveys measure loneliness by asking how often someone feels they lack companionship, feel left out and feel isolated from others, without using the word \"lonely\".",
+      "scope": "Large population surveys, first in the US, now also used by the UK's national statistics office.",
+      "limitations": [
+        "The exact item wording was checked on the UK statistics office page, not in the original paper."
+      ],
+      "evidence": [
+        {
+          "source": "hughes-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Presents a three-item loneliness scale for large surveys that measures overall loneliness well.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ons-measuring-loneliness",
+          "stance": "supports",
+          "source_locator": "Three-item scale section",
+          "evidence_summary": "Lists the three items (lack companionship, left out, isolated from others), credits Hughes et al. 2004, and explains the scale avoids the word \"lonely\".",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "On Cacioppo's evolutionary theory, loneliness is an inherited signal that social bonds are thin, which pushes a person to reconnect. Because reconnecting usually follows, the theory holds that loneliness is often short-lived.",
+      "scope": "A theory from one research line, built on by other groups.",
+      "limitations": [
+        "A view, not a tested causal chain."
+      ],
+      "evidence": [
+        {
+          "source": "spithoven-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The evolutionary theory sees loneliness as an inherited signal that prompts reconnection.",
+          "source_excerpt": null
+        },
+        {
+          "source": "qualter-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Feeling isolated triggers a motive to reconnect; loneliness is often short-lived because this usually leads to reconnection.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "Reviews from Cacioppo's group propose that when reconnecting does not work, loneliness can last, and that a self-reinforcing loop of extra watchfulness for social threat can keep it going.",
+      "scope": "A review-level model from one research line.",
+      "limitations": [
+        "Not a tested causal chain; set out in full in the separate item on the loneliness loop."
+      ],
+      "evidence": [
+        {
+          "source": "hawkley-cacioppo-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes a loneliness loop of heightened watchfulness for social threat, with biases in attention and memory.",
+          "source_excerpt": null
+        },
+        {
+          "source": "qualter-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The motive to reconnect can fail, leading to loneliness that lasts.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Loneliness is found at every age, not only in old age. Large studies find young adults report as much loneliness as older adults, or more.",
+      "scope": "A representative German sample (16,132 people) and a self-selected online sample (46,054 people, 237 countries).",
+      "limitations": [
+        "The two studies disagree on the exact age pattern, so no single age curve should be stated."
+      ],
+      "evidence": [
+        {
+          "source": "luhmann-hawkley-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In a representative German sample, loneliness was raised in young adults and in the oldest old.",
+          "source_excerpt": null
+        },
+        {
+          "source": "barreto-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In the BBC Loneliness Experiment (ages 16 to 99), loneliness was higher in younger people.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Loneliness and low mood (the feelings depression surveys ask about) are different things, but they are linked, and over time each tended to raise the other.",
+      "scope": "Middle-aged and older US adults (the follow-up was in people aged 50 to 67 over three years); self-report.",
+      "limitations": [
+        "Being lonely does not mean someone is depressed."
+      ],
+      "evidence": [
+        {
+          "source": "cacioppo-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Loneliness was linked to low mood (the feelings depression surveys ask about) beyond social support and stress, and in adults aged 50 to 67 each influenced the other over three years.",
+          "source_excerpt": null
+        },
+        {
+          "source": "spithoven-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Genes linked to loneliness partly overlap with those for neuroticism but not with depression, supporting that the two are distinct.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "People who are less outgoing and more prone to worry and low mood tend to feel lonelier on average; lasting personality traits explain part of why some people feel lonelier than others.",
+      "scope": "A preregistered meta-analysis of 113 studies (93,668 people); correlational.",
+      "limitations": [
+        "Many quieter, less outgoing people are not lonely; the size of the links depends on how loneliness is measured."
+      ],
+      "evidence": [
+        {
+          "source": "buecker-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Being outgoing, agreeable, conscientious and open went with less loneliness, and being prone to worry and low mood went with more; all but openness held when the traits were checked against each other.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "Myth: lonely people just lack social skills. One set of studies found lonely people often have the skills but do worse when a moment feels like a test, and in randomised trials, working on unhelpful social thinking did better than skills training.",
+      "scope": "One paper of four studies on skills; a 2011 meta-analysis of interventions.",
+      "limitations": [
+        "Does not mean no lonely person ever has skill difficulties."
+      ],
+      "evidence": [
+        {
+          "source": "knowles-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Lonely people did as well or better when tasks were framed as academic and worse when framed as a test of social skill; anxiety played a key part.",
+          "source_excerpt": null
+        },
+        {
+          "source": "masi-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Of four kinds of help (skills, support, contact, social thinking), working on unhelpful social thinking did best in randomised studies.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Myth: loneliness is as bad for you as heavy smoking. The comparison came from a review of social relationships in general, not loneliness alone, and its own authors say the smoking comparison oversimplifies the evidence.",
+      "scope": "Public-health messaging about loneliness and health.",
+      "limitations": [
+        "The correction is written by one of the original authors, not an independent critic."
+      ],
+      "evidence": [
+        {
+          "source": "smith-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The smoking comparison raised awareness but oversimplifies the evidence and focuses too much on single people rather than wider society.",
+          "source_excerpt": null
+        },
+        {
+          "source": "holt-lunstad-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Pooled 148 studies of social relationships in general, not loneliness alone, and compared the risk with well-known risk factors.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Most loneliness research is self-report and correlational, so it shows what goes with loneliness more than what causes it, and much of it comes from high-income countries.",
+      "scope": "The loneliness literature as a whole.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "buecker-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Of 105 long-term studies of young people, relatively few gave strong evidence of a link over time.",
+          "source_excerpt": "relatively few studies provided strong evidence for a prospective association with loneliness"
+        },
+        {
+          "source": "surkalim-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Notes gaps in data between high-income and low- and middle-income countries, and mixed methods.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Being left out or bullied by other children is one of the more consistent predictors of later loneliness, though in one twin study, comparisons within twin pairs suggested shared genes explain much of the childhood bullying link.",
+      "scope": "Long-term studies of children and young people under 25; one UK twin cohort of 2,232.",
+      "limitations": [
+        "Observational, so it does not show that bullying causes loneliness."
+      ],
+      "evidence": [
+        {
+          "source": "buecker-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Low peer acceptance and being picked on by peers were among the risk factors found across several long-term studies.",
+          "source_excerpt": null
+        },
+        {
+          "source": "matthews-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Being bullied in childhood predicted loneliness in young adulthood, but comparisons within twin pairs suggested shared genes explain that link.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Being mistreated, neglected or bullied online as a teenager is linked to loneliness at 18, and in one twin study this link held up after allowing for shared genes.",
+      "scope": "One UK twin cohort; teenage years only.",
+      "limitations": [
+        "Not tested here for mistreatment in early childhood."
+      ],
+      "evidence": [
+        {
+          "source": "matthews-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In the teenage years, maltreatment, neglect and online bullying stayed strong predictors of young-adult loneliness after allowing for genes.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "On average, loneliness rose and stayed higher after becoming a parent, separating from a partner, being widowed or losing a job; retiring, starting work and moving in together showed no average change.",
+      "scope": "A representative Dutch panel, compared with matched people who did not go through each change.",
+      "limitations": [
+        "Averages; how loneliness changed differed from person to person."
+      ],
+      "evidence": [
+        {
+          "source": "buecker-denissen-luhmann-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Found immediate and lasting rises in loneliness after parenthood, separation, widowhood and job loss, and no average change after starting work, re-employment, retirement or moving in together.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "The routes into loneliness are small to moderate links, mostly self-reported and often without checks for earlier loneliness. Most people with these experiences do not become lastingly lonely, and the studies do not prove cause.",
+      "scope": "Studies of where loneliness comes from.",
+      "limitations": [
+        "\"Most people do not\" is drawn from the modest size of the links, not a measured figure."
+      ],
+      "evidence": [
+        {
+          "source": "buecker-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Few studies gave strong evidence over time; many factors need repeating.",
+          "source_excerpt": null
+        },
+        {
+          "source": "matthews-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A key childhood link was explained by shared genes.",
+          "source_excerpt": null
+        },
+        {
+          "source": "buecker-denissen-luhmann-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Changes in loneliness differed between people, and life-event research has method problems.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Feeling lonely at times is common and often passes. It is a feeling, not a mental disorder or a sign that something is wrong with the person.",
+      "scope": "People of all ages.",
+      "limitations": [
+        "No source here gives the share of people whose loneliness passes."
+      ],
+      "evidence": [
+        {
+          "source": "qualter-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Loneliness is often short-lived.",
+          "source_excerpt": null
+        },
+        {
+          "source": "surkalim-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Problem levels of loneliness affect a substantial share of people across many countries.",
+          "source_excerpt": null
+        },
+        {
+          "source": "cacioppo-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Loneliness is a distress signal shared across social species, distinct from introversion and solitude.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-10T13:28:40.511460+00:00"
+  }
+}
