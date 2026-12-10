@@ -54,6 +54,10 @@ COPIED_TIME_STAMP = re.compile(
     r"\[\s*(?:\d{1,2}\s+[a-z]+\s+\d{4}\s+)?\d{1,2}:\d{2}(?::\d{2})?\s*\]",
     re.IGNORECASE,
 )
+TIME_STAMP_WITH_SPACES = re.compile(
+    r"[ \t]*" + COPIED_TIME_STAMP.pattern + r"[ \t]*", re.IGNORECASE
+)
+TRAILING_SPACES = re.compile(r"[ \t]+$", re.MULTILINE)
 TIME_NOW_NOTE = (
     "Time where they are now: {time_now}. Every message in the conversation "
     "starts with when it was sent, in square brackets, e.g. [9 Nov 2026 "
@@ -170,6 +174,23 @@ def leading_tags(text: str) -> str:
     return tags.group() if tags else ""
 
 
+def without_time_stamps(text: str) -> str:
+    """Take every copied time stamp out of a text, keeping its spacing tidy.
+
+    A stamp like "[10 Dec 2026 17:44]" or "[17:44]" and the spaces around
+    it become one space, so "plainer.[17:44] You" reads "plainer. You".
+    Other brackets and markdown links are kept.
+
+    Args:
+        text: A part of the reply.
+
+    Returns:
+        The text with no time stamps in it.
+    """
+    spaced = TIME_STAMP_WITH_SPACES.sub(" ", text)
+    return TRAILING_SPACES.sub("", spaced)
+
+
 def starts_new_text(line: str) -> bool:
     """Say whether a line of a reply begins a new short message.
 
@@ -224,8 +245,9 @@ def link_to_texts(
 
     Every other bracketed tag at the start of a line, such as a time
     "[11:46]" or a note "[re your other thing]" the model wrote like the
-    chat history's tags, is taken out too, so one never reaches a User. A
-    markdown link like "[this](https://...)" is kept.
+    chat history's tags, is taken out too, as is a time stamp anywhere else
+    in a text, so one never reaches a User. A markdown link like
+    "[this](https://...)" is kept.
 
     Args:
         parts: The reply's short texts, in order.
@@ -250,7 +272,7 @@ def link_to_texts(
                 replied_to = earlier_texts[number - 1].chat_message_id
             if replied_to is not None:
                 replies_used += 1
-        text = LINE_START_TAGS.sub("", part).strip()
+        text = without_time_stamps(LINE_START_TAGS.sub("", part)).strip()
         if text:
             linked.append(ReplyPart(text, replied_to))
     return linked
