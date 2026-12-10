@@ -442,3 +442,106 @@
         heyy how's it going
   expect: reflect
   expect_journey: 1
+
+- id: overdue-journey-topic-winding-down
+  mood: relieved
+  intensity: low
+  means: >-
+    The move they've been telling Zeph about is easing off; they are still on
+    it but there is nothing pressing left to say.
+  current: casual
+  turns_held: 3
+  current_reason: They are telling Zeph about moving flat.
+  journeys:
+    - name: When someone they count on seems to pull back
+      stage: understand
+      step: explore
+      status: active
+      due: true
+      overdue: true
+  messages:
+    - who: person
+      text: >-
+        finally moved into the new flat this weekend
+    - who: zeph
+      text: >-
+        Oh nice, how's it feeling so far?
+    - who: person
+      text: >-
+        yeah the move is mostly sorted now, just a few boxes left
+  expect: understand
+  expect_journey: 1
+
+- id: overdue-journey-not-upset
+  mood: hurt
+  intensity: medium
+  means: >-
+    They are upset about how their sister told them she is moving away.
+  current: casual
+  turns_held: 2
+  current_reason: They are telling Zeph about their sister's news.
+  journeys:
+    - name: When someone they count on seems to pull back
+      stage: understand
+      step: explore
+      status: active
+      due: true
+      overdue: true
+  messages:
+    - who: person
+      text: >-
+        my sister told me she's moving overseas, over text
+    - who: zeph
+      text: >-
+        Over text? That's a big thing to hear that way.
+    - who: person
+      text: >-
+        honestly I'm really upset about how she said it
+  expect: casual
+
+- id: overdue-journey-not-mid-story
+  mood: animated
+  intensity: medium
+  means: >-
+    They are in the middle of telling Zeph what happened at work and haven't
+    got to the end.
+  current: casual
+  turns_held: 1
+  current_reason: Light chat.
+  journeys:
+    - name: When someone they count on seems to pull back
+      stage: understand
+      step: explore
+      status: active
+      due: true
+      overdue: true
+  messages:
+    - who: person
+      text: >-
+        ok so you won't believe what my manager did in the meeting today, she
+        stood up and
+  expect: casual
+
+- id: overdue-journey-not-leaving
+  mood: cheerful
+  intensity: low
+  means: >-
+    They are heading off.
+  current: casual
+  turns_held: 4
+  current_reason: Light chat about dinner plans.
+  journeys:
+    - name: When someone they count on seems to pull back
+      stage: understand
+      step: explore
+      status: active
+      due: true
+      overdue: true
+  messages:
+    - who: zeph
+      text: >-
+        Enjoy the ramen!
+    - who: person
+      text: >-
+        thanks! ok heading out now, talk tomorrow
+  expect: casual

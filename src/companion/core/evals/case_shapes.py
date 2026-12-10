@@ -4,6 +4,7 @@ from datetime import datetime, time
 from enum import StrEnum
 from typing import Any
 
+from companion.core.direction_rules import OVERDUE_AFTER
 from companion.core.errors import InvalidError
 from companion.core.evals.models import EvalName
 from companion.core.journey_rules import STEP_NAMES
@@ -2065,6 +2066,15 @@ CONVERSATION_DIRECTOR_SHAPE = FormShape(
                             "Due Journey",
                             "Code marks it as the one Zeph should start or carry "
                             "on at the next Opening.",
+                            FieldKind.ON_OFF,
+                            default=False,
+                        ),
+                        ShapeField(
+                            "overdue",
+                            "Overdue",
+                            f"For the Due Journey: it was due for {OVERDUE_AFTER} "
+                            "Conversations and not taken, so Zeph takes it at "
+                            "the first calm message.",
                             FieldKind.ON_OFF,
                             default=False,
                         ),

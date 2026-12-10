@@ -1564,6 +1564,15 @@ class JourneyRepository(Protocol):
         """
         ...
 
+    def set_due_conversations(self, counts: Mapping[UUID, int]) -> None:
+        """Save how many Conversations each Journey was due in, and nothing else.
+
+        Args:
+            counts: Each Journey's new count, by its ID; a Journey gone is
+                skipped.
+        """
+        ...
+
     def delete_and_remember_decline(
         self, journey: Journey, declined_at: datetime
     ) -> None:

@@ -376,6 +376,12 @@ directions = Table(
     Column("made_at", DateTime(timezone=True), nullable=False),
     Column("drifted", Boolean, nullable=False, server_default="false"),
     Column("direct_ask", Boolean, nullable=False, server_default="false"),
+    Column(
+        "due_journey_id",
+        Uuid,
+        ForeignKey("journeys.id", ondelete="SET NULL"),
+        index=True,
+    ),
 )
 
 journey_nudges = Table(
@@ -864,6 +870,7 @@ journeys = Table(
     Column("paused_at", DateTime(timezone=True)),
     Column("no_count", Integer, nullable=False, server_default="0"),
     Column("brush_offs", Integer, nullable=False, server_default="0"),
+    Column("due_conversations", Integer, nullable=False, server_default="0"),
     Column("created_at", DateTime(timezone=True), nullable=False),
     Column("updated_at", DateTime(timezone=True), nullable=False),
     Column(
