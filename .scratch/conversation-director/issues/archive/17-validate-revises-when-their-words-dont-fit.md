@@ -103,4 +103,4 @@ Issue 19 merged first with its own 0168 (held Journey), so this migration was re
 ## Completion
 
 - Completed: 2026-12-10
-- Commit: <filled in after merge>
+- Commit: 7a2721e2 (merge "Merge conversation-director issue 17: Validate revises when their words don't fit"; work in 6bcc0c94, dffb22b4, ab0644f7, c3ad213d)
