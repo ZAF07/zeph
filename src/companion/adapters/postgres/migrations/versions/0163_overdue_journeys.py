@@ -7,8 +7,8 @@ the Due Journey code marked for that reply, so the count can be kept when
 the Conversation ends. The Director's prompt is reloaded where no Admin
 edited it: an overdue Due Journey is taken at the first calm message.
 
-Revision ID: 0162
-Revises: 0161
+Revision ID: 0163
+Revises: 0162
 Create Date: 2026-12-10
 """
 
@@ -19,8 +19,8 @@ from alembic import op
 
 from companion.adapters.postgres.prompt_reload import reload_prompt_unless_edited
 
-revision: str = "0162"
-down_revision: str | None = "0161"
+revision: str = "0163"
+down_revision: str | None = "0162"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 

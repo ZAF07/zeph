@@ -9,14 +9,14 @@ from tests.test_curiosity_goals import store_prompts
 from tests.test_photo_viewing import stored_setting
 from tests.test_understanding_migrations import downgrade_to
 
-SEED_PROMPTS_BEFORE_0162 = Path(__file__).parent / "seed_prompts_before_0162"
+SEED_PROMPTS_BEFORE_0163 = Path(__file__).parent / "seed_prompts_before_0163"
 KEY = "conversation_director_prompt"
 EDITED = "Pick the Direction. (Edited by an Admin.)"
 
 
 def previous_prompt() -> str:
-    """The Director's prompt as seeded before migration 0162."""
-    return (SEED_PROMPTS_BEFORE_0162 / f"{KEY}.txt").read_text()
+    """The Director's prompt as seeded before migration 0163."""
+    return (SEED_PROMPTS_BEFORE_0163 / f"{KEY}.txt").read_text()
 
 
 def column_names(engine: Engine, table: str) -> set[str]:
@@ -27,7 +27,7 @@ def column_names(engine: Engine, table: str) -> set[str]:
 def test_the_directors_prompt_is_reloaded_where_unedited(
     engine: Engine, database_url: str, seeded_settings: dict[str, Any]
 ) -> None:
-    downgrade_to(database_url, "0161")
+    downgrade_to(database_url, "0162")
     try:
         store_prompts(engine, {KEY: previous_prompt()})
     finally:
@@ -42,7 +42,7 @@ def test_the_directors_prompt_is_reloaded_where_unedited(
 def test_an_admins_edit_of_the_directors_prompt_is_kept(
     engine: Engine, database_url: str
 ) -> None:
-    downgrade_to(database_url, "0161")
+    downgrade_to(database_url, "0162")
     try:
         store_prompts(engine, {KEY: EDITED})
     finally:
@@ -55,7 +55,7 @@ def test_an_admins_edit_of_the_directors_prompt_is_kept(
 def test_the_due_count_and_due_journey_columns_come_and_go(
     engine: Engine, database_url: str
 ) -> None:
-    downgrade_to(database_url, "0161")
+    downgrade_to(database_url, "0162")
     try:
         assert "due_conversations" not in column_names(engine, "journeys")
         assert "due_journey_id" not in column_names(engine, "directions")
