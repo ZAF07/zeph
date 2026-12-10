@@ -25,6 +25,7 @@ from companion.core.ports import Embedder, Repositories
 logger = logging.getLogger(__name__)
 
 STAGE_EXTRAS_CAP = 2
+STAGE_SEARCH_POOL = 10
 
 
 def journey_quotes(journey: Journey, journeys: Sequence[Journey]) -> list[str]:
@@ -171,8 +172,9 @@ class StageKnowledgeSearch:
     ) -> list[KnowledgeEntry]:
         """Search the knowledge base with the stage's text.
 
-        Enough are asked for that the extras still fill up after the
-        anchored items found again are left out.
+        Each search is asked for `STAGE_SEARCH_POOL` more than the anchored
+        items, so an item high in both lists, though not at the top of
+        either, still ranks first once they are merged.
 
         Args:
             snapshot: The User being replied to.
@@ -185,7 +187,7 @@ class StageKnowledgeSearch:
         """
         if not search_text.strip():
             return []
-        limit = STAGE_EXTRAS_CAP + len(anchored)
+        limit = STAGE_SEARCH_POOL + len(anchored)
         knowledge_base = self._repositories.knowledge_base
         try:
             by_meaning = knowledge_base.closest_in_meaning(
