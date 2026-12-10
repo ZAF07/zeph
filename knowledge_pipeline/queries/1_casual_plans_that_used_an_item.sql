@@ -4,6 +4,7 @@ with shown as (
   select count(*) as shown_candidates
   from model_calls
   where step = 'casual_planner'
+    and error is null
     and started_at >= :'since'
     and content #>> '{history,-1,text}' ~ (
       chr(10) || '[[]1[]] [^' || chr(10) || ']+ [(](construct|mechanism|concept|practice)[)]'

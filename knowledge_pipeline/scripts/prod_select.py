@@ -2,7 +2,6 @@ import re
 import subprocess
 from collections.abc import Callable
 from datetime import date
-from typing import Any
 
 PROD_HOST = "zeph-deploy"
 WRITE_WORDS = (
@@ -43,9 +42,12 @@ WRITE_WORDS = (
     "security",
 )
 WRITE_WORD_PATTERN = re.compile(r"\b(" + "|".join(WRITE_WORDS) + r")\b")
-LINE_NOTE_PATTERN = re.compile(r"--[^\n]*")
+SIDE_EFFECT_FUNCTION_PATTERN = re.compile(
+    r"\b(pg_\w+|set_config|lo_\w+|dblink\w*)\s*\("
+)
+SQL_COMMENT_PATTERN = re.compile(r"--[^\n]*")
 
-Run = Callable[..., Any]
+Run = Callable[..., subprocess.CompletedProcess[str]]
 
 
 class NotASelectError(Exception):
@@ -58,8 +60,10 @@ def check_is_one_select(sql: str) -> None:
     This is the one place the pipeline reads production. It allows one
     statement that starts with `select` or `with`, and refuses a second
     statement, any word that writes or changes the session (e.g. `delete`,
-    `into`, `set`) and any psql backslash command. Production also runs it
-    in a read-only transaction, so this is the first of two locks.
+    `into`, `set`), any server function with side effects (e.g.
+    `pg_terminate_backend`, `set_config`) and any psql backslash command.
+    Production also runs it in a read-only transaction, so this is the
+    first of two locks.
 
     Args:
         sql: The query, with `--` notes allowed.
@@ -67,7 +71,7 @@ def check_is_one_select(sql: str) -> None:
     Raises:
         NotASelectError: When it is not one select.
     """
-    statement = LINE_NOTE_PATTERN.sub(" ", sql).strip().rstrip(";").strip()
+    statement = SQL_COMMENT_PATTERN.sub(" ", sql).strip().rstrip(";").strip()
     lowered = statement.lower()
     if not lowered.startswith(("select", "with")):
         raise NotASelectError("Refusing: only a select may run against production.")
@@ -78,27 +82,29 @@ def check_is_one_select(sql: str) -> None:
         raise NotASelectError(
             f"Refusing: '{found.group(1)}' may write; only a plain select may run."
         )
+    function = SIDE_EFFECT_FUNCTION_PATTERN.search(lowered)
+    if function:
+        raise NotASelectError(
+            f"Refusing: '{function.group(1)}' is a server function; "
+            "only a plain select may run."
+        )
 
 
-def prod_psql_command(tuples_only: bool, since: str | None) -> list[str]:
+def prod_psql_command(tuples_only: bool, since: date | None) -> list[str]:
     """Build the ssh command that runs psql on production, read-only.
 
     Args:
         tuples_only: Whether psql prints bare rows (`-At`) instead of a table.
-        since: A `YYYY-MM-DD` date passed as the psql variable `since`;
-            None for none.
+        since: A day passed as the psql variable `since`; None for none.
 
     Returns:
         The command, for `subprocess.run`. The query goes on stdin.
-
-    Raises:
-        ValueError: When `since` is not a date.
     """
     flags = ["-X", "-q", "-v", "ON_ERROR_STOP=1"]
     if tuples_only:
         flags.append("-At")
     if since is not None:
-        flags += ["-v", f"since={date.fromisoformat(since).isoformat()}"]
+        flags += ["-v", f"since={since.isoformat()}"]
     psql = (
         'PGOPTIONS=\\"-c default_transaction_read_only=on\\" '
         "psql -U \\$POSTGRES_USER -d \\$POSTGRES_DB " + " ".join(flags)
@@ -114,7 +120,7 @@ def run_prod_select(
     sql: str,
     run: Run = subprocess.run,
     tuples_only: bool = False,
-    since: str | None = None,
+    since: date | None = None,
 ) -> str:
     """Run one select against production over `ssh zeph-deploy`, read-only.
 
@@ -126,15 +132,13 @@ def run_prod_select(
         sql: The select.
         run: Runs a command, like `subprocess.run`.
         tuples_only: Whether psql prints bare rows instead of a table.
-        since: A `YYYY-MM-DD` date the query reads as `:'since'`; None for
-            none.
+        since: A day the query reads as `:'since'`; None for none.
 
     Returns:
         What psql printed.
 
     Raises:
         NotASelectError: When the query is not one select.
-        ValueError: When `since` is not a date.
         RuntimeError: When the query fails on production.
     """
     check_is_one_select(sql)
@@ -142,5 +146,4 @@ def run_prod_select(
     result = run(command, input=sql, capture_output=True, text=True, check=False)
     if result.returncode != 0:
         raise RuntimeError(f"The production select failed: {result.stderr.strip()}")
-    output: str = result.stdout
-    return output
+    return result.stdout

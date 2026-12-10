@@ -29,8 +29,8 @@ Every item has all the fields of its type and none of another's; the rules are i
 
 | Query | Counts | Baseline (6–10 Dec 2026) |
 |---|---|---|
-| `1_casual_plans_that_used_an_item.sql` | Casual plans that used an item, out of Casual Planner calls shown candidates (its prompt lists a `[1] Name (type)` entry), since `--since` | 1 of 75 |
-| `2_stage_plans_that_used_an_item.sql` | Understand, Reflect and Act stage plans that used an item, by stage, since `--since` | 5 of 24 |
+| `1_casual_plans_that_used_an_item.sql` | Casual plans that used an item, out of Casual Planner calls shown candidates (its prompt lists a `[1] Name (type)` entry; failed calls left out), since `--since` | 1 of 75 |
+| `2_stage_plans_that_used_an_item.sql` | Understand, Reflect and Act stage plans that used an item, by the stage of the plan's step (not the Journey's stage now), since `--since` | 5 of 24 |
 | `3_gap_list_size.sql` | the gap list's size | 74 |
 | `4_recent_turns_that_used_an_item.sql` | the 5 most recent turns that used an item: the picked entry names next to the reply sent | read them |
 
@@ -38,7 +38,7 @@ Every item has all the fields of its type and none of another's; the rules are i
 - Query 4 shows the picked entry names. Once the planners write a knowledge point (knowledge-steering issue 01), add it next to the names.
 - Query 4 shows Users' words: read on screen only.
 
-`gaps` and `measure` are the only commands that touch production. They run over `ssh zeph-deploy`, refuse anything but one select (no second statement, no writing word, no psql backslash command) and run in a read-only transaction. Every other script keeps the local-only guard.
+`gaps` and `measure` are the only commands that touch production. They run over `ssh zeph-deploy`, refuse anything but one select (no second statement, no writing word, no server function with side effects such as `pg_terminate_backend` or `set_config`, no psql backslash command) and run in a read-only transaction. Every other script keeps the local-only guard.
 
 ## Run it
 

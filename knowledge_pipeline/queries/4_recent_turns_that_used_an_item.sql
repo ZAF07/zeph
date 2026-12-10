@@ -13,7 +13,7 @@ with used as (
   where jsonb_typeof(casual.form -> 'knowledge') = 'object'
   union all
   select
-    journey.stage || ' ' || stage.step as plan,
+    stage.step as plan,
     stage.made_at,
     stage.conversation_id,
     (
@@ -23,7 +23,6 @@ with used as (
       join knowledge_items item on item.id = version.knowledge_item_id
     ) as knowledge
   from stage_plans stage
-  join journeys journey on journey.id = stage.journey_id
   where jsonb_array_length(stage.form -> 'knowledge') > 0
 )
 select

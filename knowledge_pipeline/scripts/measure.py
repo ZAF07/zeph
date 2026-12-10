@@ -8,7 +8,7 @@ from pathlib import Path
 from knowledge_pipeline.scripts.paths import QUERIES_DIR
 from knowledge_pipeline.scripts.prod_select import Run, run_prod_select
 
-NOTE_PREFIX = "--"
+SQL_COMMENT_PREFIX = "--"
 GOOD_PREFIX = "Good:"
 DEFAULT_DAYS_BACK = 7
 
@@ -42,10 +42,13 @@ def read_measuring_query(query_file: Path) -> MeasuringQuery:
     """
     sql = query_file.read_text("utf-8")
     lines = sql.splitlines()
-    if len(lines) < 3 or not all(line.startswith(NOTE_PREFIX) for line in lines[:2]):
+    note_lines = lines[:2]
+    if len(lines) < 3 or not all(
+        line.startswith(SQL_COMMENT_PREFIX) for line in note_lines
+    ):
         raise ValueError(f"{query_file.name} must start with a title and a Good line.")
-    title = lines[0].removeprefix(NOTE_PREFIX).strip()
-    good = lines[1].removeprefix(NOTE_PREFIX).strip()
+    title = lines[0].removeprefix(SQL_COMMENT_PREFIX).strip()
+    good = lines[1].removeprefix(SQL_COMMENT_PREFIX).strip()
     if not good.startswith(GOOD_PREFIX):
         raise ValueError(f"{query_file.name}'s second line must start with 'Good:'.")
     return MeasuringQuery(title=title, good=good, sql=sql)
@@ -78,7 +81,8 @@ def main(arguments: list[str], run: Run = subprocess.run) -> int:
     parser = argparse.ArgumentParser(prog="kp measure")
     parser.add_argument(
         "--since",
-        default=(date.today() - timedelta(days=DEFAULT_DAYS_BACK)).isoformat(),
+        type=date.fromisoformat,
+        default=date.today() - timedelta(days=DEFAULT_DAYS_BACK),
         help="first day counted, YYYY-MM-DD (default: 7 days ago)",
     )
     parsed = parser.parse_args(arguments)

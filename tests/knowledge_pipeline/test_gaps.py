@@ -2,8 +2,6 @@ import json
 import subprocess
 from datetime import date
 from pathlib import Path
-from typing import Any
-from uuid import uuid4
 
 import pytest
 from sqlalchemy import Engine, text
@@ -17,62 +15,16 @@ from knowledge_pipeline.scripts.gaps import (
 )
 from knowledge_pipeline.scripts.paths import PIPELINE_DIR, REPO_ROOT
 from knowledge_pipeline.scripts.prod_select import check_is_one_select
-from tests.fakes import FakeEmbedder
-from tests.knowledge_base_helpers import publish_breath_entry
-from tests.knowledge_pipeline.helpers import add_user
-
-EMBEDDING = "[" + ",".join(["0.1"] * 384) + "]"
-
-
-def add_pattern(
-    engine: Engine, user_id: str, name: str, status: str, checked: bool
-) -> str:
-    """Add a Pattern, checked by the Formulation step or not."""
-    pattern_id = str(uuid4())
-    with engine.begin() as connection:
-        connection.execute(
-            text(
-                "INSERT INTO patterns (id, user_id, name, description, situation, "
-                "response, status, embedding, first_observed_at, last_observed_at, "
-                "created_at, updated_at, formulation_checked_at) VALUES (:id, "
-                ":user_id, :name, :description, 'A private situation', "
-                "'A private response', :status, CAST(:embedding AS vector), now(), "
-                "now(), now(), now(), :checked_at)"
-            ),
-            {
-                "id": pattern_id,
-                "user_id": user_id,
-                "name": name,
-                "description": f"{name}, described.",
-                "status": status,
-                "embedding": EMBEDDING,
-                "checked_at": "2026-12-01" if checked else None,
-            },
-        )
-    return pattern_id
-
-
-def add_formulation(engine: Engine, user_id: str, pattern_id: str) -> None:
-    """Give a Pattern a Formulation that rests on a published item."""
-    version_id = publish_breath_entry(engine, FakeEmbedder())
-    with engine.begin() as connection:
-        connection.execute(
-            text(
-                "INSERT INTO formulations (id, user_id, pattern_id, "
-                "knowledge_version_id, hypothesis, reasoning, status, created_at, "
-                "updated_at) VALUES (:id, :user_id, :pattern_id, :version_id, "
-                "'A why', 'Because', 'hypothesised', now(), now())"
-            ),
-            {
-                "id": str(uuid4()),
-                "user_id": user_id,
-                "pattern_id": pattern_id,
-                "version_id": str(version_id),
-            },
-        )
+from tests.knowledge_pipeline.helpers import (
+    RecordingRun,
+    add_formulation,
+    add_pattern,
+    add_user,
+)
 
 
 def gap_list_from(engine: Engine) -> list[Gap]:
+    """Run the gap query in a read-only transaction and read its gaps."""
     with engine.connect() as connection:
         connection.execute(text("SET TRANSACTION READ ONLY"))
         output = connection.execute(text(GAP_LIST_SQL)).scalar_one()
@@ -138,18 +90,13 @@ def test_the_gap_file_is_git_ignored() -> None:
 
 
 def test_kp_gaps_reads_production_and_writes_the_gap_file(tmp_path: Path) -> None:
-    calls: list[dict[str, Any]] = []
     rows = [{"name": "Giving until empty", "description": "Gives too much."}]
-
-    def run(command: list[str], **options: Any) -> Any:
-        calls.append({"command": command, **options})
-        return subprocess.CompletedProcess(command, 0, stdout=json.dumps(rows) + "\n")
-
+    run = RecordingRun(stdout=json.dumps(rows) + "\n")
     output_file = tmp_path / "gap-list.md"
 
     exit_code = main(["--output", str(output_file)], run=run)
 
     assert exit_code == 0
-    assert calls[0]["command"][:2] == ["ssh", "zeph-deploy"]
-    assert calls[0]["input"] == GAP_LIST_SQL
+    assert run.calls[0]["command"][:2] == ["ssh", "zeph-deploy"]
+    assert run.calls[0]["input"] == GAP_LIST_SQL
     assert "- **Giving until empty**: Gives too much." in output_file.read_text()

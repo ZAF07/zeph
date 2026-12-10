@@ -1,5 +1,4 @@
-import subprocess
-from typing import Any
+from datetime import date
 
 import pytest
 
@@ -8,21 +7,7 @@ from knowledge_pipeline.scripts.prod_select import (
     check_is_one_select,
     run_prod_select,
 )
-
-
-class RecordingRun:
-    """Stands in for `subprocess.run`, keeping each call and giving set output."""
-
-    def __init__(self, stdout: str = "", returncode: int = 0) -> None:
-        self.calls: list[dict[str, Any]] = []
-        self.stdout = stdout
-        self.returncode = returncode
-
-    def __call__(self, command: list[str], **options: Any) -> Any:
-        self.calls.append({"command": command, **options})
-        return subprocess.CompletedProcess(
-            command, self.returncode, stdout=self.stdout, stderr="boom"
-        )
+from tests.knowledge_pipeline.helpers import RecordingRun
 
 
 @pytest.mark.parametrize(
@@ -49,6 +34,9 @@ def test_a_single_select_is_allowed(sql: str) -> None:
         "with gone as (delete from patterns returning id) select * from gone",
         "select * into copied from patterns",
         "select 1\n\\! rm -rf /",
+        "select set_config('default_transaction_read_only', 'off', false)",
+        "select pg_terminate_backend(42)",
+        "select lo_import('/etc/passwd')",
         "",
         "-- only a note",
     ],
@@ -89,15 +77,6 @@ def test_a_failed_query_raises_with_its_error() -> None:
 def test_the_since_date_is_passed_as_a_psql_variable() -> None:
     run = RecordingRun()
 
-    run_prod_select("select :'since'", run=run, since="2026-12-06")
+    run_prod_select("select :'since'", run=run, since=date(2026, 12, 6))
 
     assert "-v since=2026-12-06" in run.calls[0]["command"][2]
-
-
-def test_a_since_that_is_not_a_date_is_refused() -> None:
-    run = RecordingRun()
-
-    with pytest.raises(ValueError):
-        run_prod_select("select :'since'", run=run, since="2026-12-06; rm -rf /")
-
-    assert run.calls == []
