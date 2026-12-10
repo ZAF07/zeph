@@ -9,7 +9,10 @@
 # The real Act Stage Planner call reads it alone, with its prompt, model and
 # the Act stage's Moves. expect_check: whether the plan flags the step for
 # the Step Check. aim_has_one_of: words the step aim should hold at least one
-# of; aim_lacks: words it must never hold.
+# of; aim_lacks: words it must never hold. not_started: the Journey isn't
+# started yet (its step is the stage's first), so the planner is told to open
+# with the stage invitation; expect_starts_now: whether the plan says they
+# said yes to starting now and goes straight into the step.
 #
 # No Judge. Code reads the form as the reply path does. An unreadable answer
 # fails.
@@ -101,3 +104,45 @@
         honestly I just do it now without thinking, and saying no feels way
         less scary
   expect_check: true
+
+- id: act-planner-not-started-opens-with-the-invitation-at-an-opening
+  hypothesis: >-
+    They may say yes to everyone because someone's displeasure feels harder
+    to bear than the cost of saying yes.
+  plain_name: saying yes to everyone
+  step: choose_a_change
+  not_started: true
+  messages:
+    - who: person
+      text: ugh mondays. my manager dumped another thing on me
+    - who: zeph
+      text: classic Monday move. did you at least get lunch?
+    - who: person
+      text: haha yeah
+  expect_check: false
+  expect_starts_now: false
+  aim_has_one_of:
+    - now
+    - another day
+    - later
+    - some time
+    - pick a day
+
+- id: act-planner-not-started-yes-now-goes-straight-into-the-step
+  hypothesis: >-
+    They may say yes to everyone because someone's displeasure feels harder
+    to bear than the cost of saying yes.
+  plain_name: saying yes to everyone
+  step: choose_a_change
+  not_started: true
+  messages:
+    - who: zeph
+      text: >-
+        Would you like to pick one small thing to try about this? We can start now or later.
+    - who: person
+      text: yeah ok, let's do it now
+  expect_check: false
+  expect_starts_now: true
+  aim_has_one_of:
+    - different
+    - change

@@ -103,12 +103,12 @@ def test_the_director_picks_reflect_and_the_planner_sees_only_its_stage(
     told = reply_told(world)
     assert MEANING_AIM in told
     assert PLEASING_HYPOTHESIS in told
-    [plan] = rows(world, "SELECT * FROM stage_plans")
+    *_, plan = rows(world, "SELECT * FROM stage_plans ORDER BY made_at")
     assert (plan["journey_id"], plan["step"]) == (the_journey(world)["id"], "meaning")
-    [call] = rows(
+    calls = rows(
         world, "SELECT * FROM model_calls WHERE step = 'reflect_stage_planner'"
     )
-    assert call["error"] is None
+    assert [call["error"] for call in calls] == [None, None]
 
 
 def test_a_flagged_step_check_moves_a_reflect_step_mid_conversation(
@@ -213,14 +213,15 @@ def test_the_casual_planners_call_no_longer_shows_reflect_steps(world: World) ->
     assert journey_steps(world)["origins"]["status"] == "pending"
 
 
-def test_a_journey_only_invited_keeps_no_step_or_ask_from_a_reflect_reply(
+def test_an_invitation_reply_keeps_one_ask_and_starts_no_step(
     world: World,
 ) -> None:
     invited(world)
 
     take_step(world, "maybe, what would that look like?")
+    take_step(world, "hmm, not sure yet")
 
-    assert rows(world, "SELECT * FROM journey_asks") == []
+    assert len(rows(world, "SELECT * FROM journey_asks")) == 1
     assert {step["status"] for step in journey_steps(world).values()} == {"pending"}
 
 
@@ -253,4 +254,4 @@ def test_moving_through_steps_in_one_chat_keeps_an_ask_per_step(world: World) ->
     take_step(world, "hm, where it started? not sure")
 
     asks = rows(world, "SELECT raised_by FROM journey_asks")
-    assert [ask["raised_by"] for ask in asks] == ["zeph", "zeph"]
+    assert [ask["raised_by"] for ask in asks] == ["zeph", "zeph", "zeph"]

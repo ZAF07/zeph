@@ -9,7 +9,7 @@ from uuid import UUID, uuid4
 from companion.core.curiosities import CuriosityKeeper
 from companion.core.formulations import FormulationKeeper
 from companion.core.journey_judging import JourneyJudge
-from companion.core.journeys import JourneyInviter, count_due_conversations
+from companion.core.journeys import StageJourneyMaker, count_due_conversations
 from companion.core.life_map import (
     LifeMapKeeper,
     describe_life_areas_to_tag,
@@ -731,7 +731,7 @@ class PostConversationProcessor:
         formulation_keeper: FormulationKeeper,
         curiosity_keeper: CuriosityKeeper,
         journey_judge: JourneyJudge,
-        journey_inviter: JourneyInviter,
+        journey_maker: StageJourneyMaker,
         step_check: StepCheck,
         move_outcome_keeper: MoveOutcomeKeeper,
         portrait_writer: PortraitWriter,
@@ -762,7 +762,8 @@ class PostConversationProcessor:
                 Curiosities.
             journey_judge: Judges how the User answered the Journeys raised
                 in the Conversation and applies it.
-            journey_inviter: Writes the stage invitation due for the User.
+            journey_maker: Makes the Reflect and Act Journeys due for the
+                User.
             step_check: Checks the Recognition points once more, as the
                 final sweep.
             move_outcome_keeper: Keeps what was learned about each Move made.
@@ -780,7 +781,7 @@ class PostConversationProcessor:
         self._formulation_keeper = formulation_keeper
         self._curiosity_keeper = curiosity_keeper
         self._journey_judge = journey_judge
-        self._journey_inviter = journey_inviter
+        self._journey_maker = journey_maker
         self._step_check = step_check
         self._move_outcome_keeper = move_outcome_keeper
         self._portrait_writer = portrait_writer
@@ -992,14 +993,12 @@ class PostConversationProcessor:
         conversation_id: UUID,
         messages: list[ConversationMessage],
     ) -> None:
-        """Judge the Journeys raised, sweep Recognise, count due ones, then invite.
+        """Judge and count the Journeys, sweep Recognise, make those due.
 
         The final sweep checks the Recognition points once more and reaches
         Recognise for a Formulation now Supported and relevant. Then each
         Journey's due count is kept, after judging, so a Journey that rests
         now goes back to 0. A failure in any of them is logged, not raised.
-        The invitation is a Curiosity, so none is written while Curiosities
-        don't work for the User.
 
         Args:
             snapshot: The User whose Conversation it was.
@@ -1020,12 +1019,10 @@ class PostConversationProcessor:
             )
         except Exception:
             logger.exception("Could not count the Conversations Journeys were due in")
-        if not snapshot.works(Feature.CURIOSITIES):
-            return
         try:
-            self._journey_inviter.invite(snapshot)
+            self._journey_maker.make(snapshot)
         except Exception:
-            logger.exception("Could not write a Journey invitation")
+            logger.exception("Could not make the Journeys due")
 
     def _keep_move_outcomes(
         self,

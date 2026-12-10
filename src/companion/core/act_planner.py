@@ -48,6 +48,7 @@ from companion.core.journey_rules import (
     STEP_GOALS,
     STEP_NAMES,
     OfferedStep,
+    awaits_invitation,
     formulation_of,
     is_direct_ask_journey,
     next_step,
@@ -96,6 +97,7 @@ from companion.core.reply_brief import ReplyBrief
 from companion.core.stage_planner import (
     EARLIER_PLANS_SHOWN,
     FALLBACK_AIM,
+    INVITATION_BRIEF_LINE,
     PlannedStage,
     StagePlannerSettings,
     ask_stage_planner_model,
@@ -109,6 +111,7 @@ from companion.core.stage_planner import (
     plan_ask_to_go_on,
     re_anchor_note,
     read_stage_plan_form,
+    record_invitation_reply,
     stage_moves,
 )
 from companion.core.understanding import (
@@ -362,6 +365,7 @@ def act_reply_brief(
     moves: Sequence[Move],
     understanding: Understanding,
     re_anchor: str | None = None,
+    inviting: bool = False,
 ) -> ReplyBrief:
     """Turn an Act Stage Planner form on a Journey into a Reply Brief.
 
@@ -374,11 +378,14 @@ def act_reply_brief(
         understanding: The Understanding, for the mood.
         re_anchor: The re-anchor note when the reply carries on a Journey
             from an earlier Conversation; None otherwise.
+        inviting: Whether the reply only invites them to start the stage,
+            its Journey not started yet: then it makes no Move, so the
+            invitation is its only question.
 
     Returns:
         A Brief with the Act Direction: the Journey, step and goal, the step
-        aim, the possible reason if any, any re-anchor note, the Read, the
-        Moves and the mood.
+        aim, the possible reason if any, any re-anchor note or invitation
+        line, the Read, the Moves and the mood.
     """
     lines = [
         f'What this reply is for: the Act Journey on "{name}", step '
@@ -389,7 +396,9 @@ def act_reply_brief(
         lines.append(f"The possible reason they recognised: {formulation.hypothesis}")
     if re_anchor is not None:
         lines.append(re_anchor)
-    return brief_with_moves(lines, form, moves, understanding)
+    if inviting:
+        lines.append(INVITATION_BRIEF_LINE)
+    return brief_with_moves(lines, form, () if inviting else moves, understanding)
 
 
 def direct_ask_brief(
@@ -692,7 +701,7 @@ class ActStagePlanner:
             ),
             journey,
             name,
-            describe_step_notes(journey, terms, snapshot.user.time_zone),
+            describe_step_notes(journey, terms, snapshot),
             formulation,
             self._step_reader.describe(snapshot, journey, step.step, formulations),
             describe_journey_gap_notes(self._repositories, user_id, journey),
@@ -722,6 +731,7 @@ class ActStagePlanner:
                 moves,
                 understanding,
                 re_anchor_note(journey, earlier, recent.conversation_id),
+                awaits_invitation(journey) and not stage_plan.form.starts_now,
             ),
             knowledge=knowledge_lookup(stage_plan.form, knowledge_entries),
             journey=journey,
@@ -731,18 +741,21 @@ class ActStagePlanner:
     def record_after_reply(
         self, snapshot: UserSnapshot, conversation_id: UUID, planned: PlannedStage
     ) -> None:
-        """Keep the step the sent reply worked on, as a step the Casual Planner took.
+        """Keep the step the sent reply worked on, or the invitation it asked.
 
-        As the Reflect Stage Planner does: nothing is kept on a Journey not
-        started yet; otherwise the step is kept as a Journey ask and moves
-        to in progress, so Journey judging still applies a time, "no" and
-        brush-offs at Conversation end.
+        As the Reflect Stage Planner does: on a Journey not started yet the
+        stage invitation is kept as an ask on the first step (and the step
+        starts when they had already said yes to now); otherwise the step is
+        kept as a Journey ask and moves to in progress, so Journey judging
+        still applies a time, "no" and brush-offs at Conversation end.
 
         Args:
             snapshot: The User the reply went to.
             conversation_id: The Conversation it was sent in.
             planned: What the planner planned for the reply.
         """
+        if record_invitation_reply(self._steering, snapshot, conversation_id, planned):
+            return
         self._record_step(
             snapshot, conversation_id, planned.step_terms, planned.stage_plan.step
         )

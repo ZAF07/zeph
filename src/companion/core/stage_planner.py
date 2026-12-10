@@ -19,19 +19,18 @@ from companion.core.journey_evidence import WITH_CONTEXT, describe_evidence
 from companion.core.journey_rules import (
     STEP_NAMES,
     OfferedStep,
+    awaits_invitation,
     is_started,
     next_step,
 )
-from companion.core.journeys import (
-    step_notes,
-)
+from companion.core.journeys import JourneySteering, step_notes
 from companion.core.models import (
     ChatLine,
     ChatRole,
     ChosenKnowledge,
-    Curiosity,
     Formulation,
     Journey,
+    JourneyStage,
     JourneyStatus,
     JourneyStepStatus,
     KnowledgeEntry,
@@ -44,7 +43,13 @@ from companion.core.models import (
     Understanding,
     UserSnapshot,
 )
-from companion.core.platform_settings import PERSONA_OUTLOOK, thinking_to_use
+from companion.core.platform_settings import (
+    INVITATION_LINES_FOLLOW_UP_TIME,
+    INVITATION_LINES_START_ACT,
+    INVITATION_LINES_START_REFLECT,
+    PERSONA_OUTLOOK,
+    thinking_to_use,
+)
 from companion.core.ports import Repositories
 from companion.core.recent_messages import RecentMessages
 from companion.core.reply_brief import ReplyBrief
@@ -76,11 +81,51 @@ RE_ANCHOR_NOTE = (
     'at ..., shall we carry on?", in their words where you can, then go on '
     "with the step only once they are with you."
 )
-NOT_STARTED_NOTE = (
-    "Not started yet: Zeph invited them to it. Unless their latest messages "
-    "say yes to looking at it now, only ask whether they'd like to, now or "
-    "another day, and leave check_step_exit false."
+INVITATION_NOTE = (
+    "Not started yet: this reply opens with its stage invitation. Answer what "
+    "they just said in a line, then invite them to {what}, now or another "
+    "day, in your own words in the spirit of:\n{lines}\nGo no further into "
+    'the step, and leave "check_step_exit" and "starts_now" false. If their '
+    "latest message already says yes to starting now (e.g. to the invitation "
+    'in your earlier plans), go straight into the step and set "starts_now" '
+    "true. If they say not now, ask when would suit them, a day and time, in "
+    "the spirit of:\n{time_lines}"
 )
+ASK_ONCE_MORE_NOTE = (
+    "They said no to this once before: ask once more, gently, and make it "
+    "easy to say no again."
+)
+INVITATION_BRIEF_LINE = (
+    "This reply opens with the stage invitation: answer what they said in a "
+    "line, then ask whether they'd like to start, now or another day. That is "
+    "its only question. Don't go into the step's work yet."
+)
+
+
+@dataclass(frozen=True)
+class StageInvitation:
+    """What a stage's invitation asks them to do, and its Admin-set lines.
+
+    Attributes:
+        what: What they are invited to do, e.g. look at what the possible
+            reason means for their life.
+        lines: The Admin-edited example lines Zeph words it from.
+    """
+
+    what: str
+    lines: Setting[list[str]]
+
+
+STAGE_INVITATIONS: Mapping[JourneyStage, StageInvitation] = {
+    JourneyStage.REFLECT: StageInvitation(
+        "look at what this possible reason means for their life",
+        INVITATION_LINES_START_REFLECT,
+    ),
+    JourneyStage.ACT: StageInvitation(
+        "turn what they now see into one change they'd like to try",
+        INVITATION_LINES_START_ACT,
+    ),
+}
 
 
 @dataclass(frozen=True)
@@ -111,8 +156,8 @@ class PlannedStage:
         journey: The Journey it planned for, as it stands now.
         summed_up: The recognised Formulation the reply sums up; None for a
             reply on a step.
-        invitation: The waiting Reflect invitation the summary offers; None
-            for none.
+        offered_journey: The Reflect Journey, waiting for its invitation,
+            that the summary offers; None for none.
         step_terms: The terms its step may be taken on (an agreed time
             come or to come, or only if they raise it); None when the
             planner keeps no such terms.
@@ -123,7 +168,7 @@ class PlannedStage:
     knowledge: KnowledgeLookup | None
     journey: Journey
     summed_up: Formulation | None = None
-    invitation: Curiosity | None = None
+    offered_journey: Journey | None = None
     step_terms: OfferedStep | None = None
 
 
@@ -277,6 +322,7 @@ def read_stage_plan_form(
         lead_move=read_move_name(parsed.get("lead_move"), moves),
         support_move=read_move_name(parsed.get("support_move"), moves),
         check_step_exit=parsed.get("check_step_exit") is True,
+        starts_now=parsed.get("starts_now") is True,
     )
 
 
@@ -394,23 +440,87 @@ def plan_ask_to_go_on(
     )
 
 
+def describe_invitation(journey: Journey, snapshot: UserSnapshot) -> str:
+    """Write how the reply opens with a Journey's stage invitation.
+
+    Args:
+        journey: The Reflect or Act Journey, not started yet.
+        snapshot: The User being answered, for the Admin-set lines.
+
+    Returns:
+        The invitation note with the Admin-set lines for starting the stage
+        and for picking a time, and, after a first "no", to ask once more
+        gently.
+    """
+    settings = snapshot.settings
+    invitation = STAGE_INVITATIONS[journey.stage]
+    note = INVITATION_NOTE.format(
+        what=invitation.what,
+        lines=bullet_lines(settings.get(invitation.lines)),
+        time_lines=bullet_lines(settings.get(INVITATION_LINES_FOLLOW_UP_TIME)),
+    )
+    return f"{note}\n{ASK_ONCE_MORE_NOTE}" if journey.no_count else note
+
+
+def bullet_lines(lines: Sequence[str]) -> str:
+    """Write example lines as a bulleted list.
+
+    Args:
+        lines: The lines.
+
+    Returns:
+        One "- " line each.
+    """
+    return "\n".join(f"- {line}" for line in lines)
+
+
 def describe_step_notes(
-    journey: Journey, terms: OfferedStep | None, time_zone: str | None
+    journey: Journey, terms: OfferedStep | None, snapshot: UserSnapshot
 ) -> str:
     """Write when the planner may take the Journey's step.
 
     Args:
         journey: The Reflect or Act Journey.
         terms: The terms its step may be taken on; None for none.
-        time_zone: The User's IANA time zone, for an agreed time.
+        snapshot: The User being answered, for the Admin-set lines and
+            their time zone.
 
     Returns:
-        The note that it isn't started yet, or the notes on its agreed time
-        and on taking it only if they raise it; "" for none.
+        How the reply opens with its stage invitation while it isn't
+        started, or the notes on its agreed time and on taking it only if
+        they raise it; "" for none.
     """
-    if not is_started(journey) and (terms is None or not terms.only_if_they_raise):
-        return NOT_STARTED_NOTE
-    return " ".join(step_notes(terms, time_zone)) if terms else ""
+    if awaits_invitation(journey):
+        return describe_invitation(journey, snapshot)
+    return " ".join(step_notes(terms, snapshot.user.time_zone)) if terms else ""
+
+
+def record_invitation_reply(
+    steering: JourneySteering,
+    snapshot: UserSnapshot,
+    conversation_id: UUID,
+    planned: PlannedStage,
+) -> bool:
+    """Keep a sent reply on a Journey waiting for its stage invitation.
+
+    Args:
+        steering: Keeps the invitation ask, and starts the step on a yes.
+        snapshot: The User the reply went to.
+        conversation_id: The Conversation it was sent in.
+        planned: What the Reflect or Act Stage Planner planned.
+
+    Returns:
+        True when its Journey waits for its invitation, so the reply was
+        kept as the invitation (and the first step started when their
+        latest message already said yes to now); False otherwise, and
+        nothing was kept.
+    """
+    if not awaits_invitation(planned.journey):
+        return False
+    steering.record_invitation(
+        snapshot, conversation_id, planned.journey, planned.stage_plan.form.starts_now
+    )
+    return True
 
 
 def ask_stage_planner_model(

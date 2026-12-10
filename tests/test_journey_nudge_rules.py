@@ -70,9 +70,9 @@ def nudge(
     )
 
 
-def can_nudge(journey: Journey, invited: bool = False, tier: Tier = Tier.ACT) -> bool:
+def can_nudge(journey: Journey, tier: Tier = Tier.ACT) -> bool:
     """Whether the Journey may be nudged now."""
-    return may_nudge(journey, invited, tier, NOW)
+    return may_nudge(journey, tier, NOW)
 
 
 def test_an_active_started_journey_can_be_nudged() -> None:
@@ -80,16 +80,16 @@ def test_an_active_started_journey_can_be_nudged() -> None:
     assert can_nudge(started(JourneyStage.UNDERSTAND))
 
 
-def test_a_journey_not_started_and_not_invited_cannot_be_nudged() -> None:
-    journey = new_journey(USER_ID, uuid4(), JourneyStage.REFLECT, NOW)
+def test_an_understand_journey_not_started_cannot_be_nudged() -> None:
+    journey = new_journey(USER_ID, uuid4(), JourneyStage.UNDERSTAND, NOW)
 
     assert not can_nudge(journey)
 
 
-def test_a_waiting_invitation_can_be_nudged() -> None:
+def test_a_reflect_journey_waiting_for_its_invitation_can_be_nudged() -> None:
     journey = new_journey(USER_ID, uuid4(), JourneyStage.REFLECT, NOW)
 
-    assert can_nudge(journey, invited=True)
+    assert can_nudge(journey)
 
 
 def test_a_journey_paused_by_brush_offs_is_nudged_only_after_the_wait() -> None:
@@ -108,7 +108,6 @@ def test_a_journey_paused_by_a_first_no_is_never_nudged() -> None:
 
     assert journey is not None
     assert not can_nudge(journey)
-    assert not can_nudge(journey, invited=True)
 
 
 def test_an_ended_or_declined_journey_is_never_nudged() -> None:
@@ -124,9 +123,7 @@ def test_nudgeable_journeys_keeps_only_those_that_can_be_nudged() -> None:
     invited = new_journey(USER_ID, uuid4(), JourneyStage.ACT, NOW)
     fresh_pause = paused_by_brush_offs(days_ago=1)
 
-    kept = nudgeable_journeys(
-        [active, invited, fresh_pause], {invited.id}, Tier.ACT, NOW
-    )
+    kept = nudgeable_journeys([active, invited, fresh_pause], Tier.ACT, NOW)
 
     assert [journey.id for journey in kept] == [active.id, invited.id]
 
@@ -241,8 +238,7 @@ def test_the_director_may_pick_a_nudged_journey_past_the_weekly_cap() -> None:
 
 def test_a_journey_never_started_is_not_nudged_even_paused_by_brush_offs() -> None:
     when = NOW - timedelta(days=10)
-    journey = new_journey(USER_ID, uuid4(), JourneyStage.REFLECT, when)
+    journey = new_journey(USER_ID, uuid4(), JourneyStage.UNDERSTAND, when)
     paused = apply_brush_off(apply_brush_off(journey, when, REST), when, REST)
 
     assert not can_nudge(paused)
-    assert can_nudge(paused, invited=True)

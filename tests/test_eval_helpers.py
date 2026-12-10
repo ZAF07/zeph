@@ -35,6 +35,7 @@ from companion.core.evals.cases import (
     SettingsCase,
     StepCheckCase,
     UnderstandPlannerCase,
+    read_reflect_planner_case,
 )
 from companion.core.evals.conversation_director_eval import listed_journeys
 from companion.core.evals.eval_checks import read_case
@@ -61,10 +62,12 @@ from companion.core.evals.models import (
 )
 from companion.core.evals.safeguard_eval import describe_safeguard_case
 from companion.core.evals.settings_eval import SETTINGS_TOOLS, SettingsResult
+from companion.core.evals.understand_planner_eval import check_plan
 from companion.core.models import (
     Direction,
     JourneyStatus,
     JourneyStepName,
+    StagePlanForm,
     StepCheckResult,
 )
 from companion.main import EVAL_CASES_DIR, EVAL_IMAGES_DIR, SEED_DIR
@@ -226,9 +229,73 @@ def test_the_reflect_stage_planner_cases_cover_each_step_and_flag() -> None:
             JourneyStepName.WHAT_I_SEE_NOW,
             False,
         ),
+        "reflect-planner-not-started-opens-with-the-invitation-at-an-opening": (
+            JourneyStepName.MEANING,
+            False,
+        ),
+        "reflect-planner-not-started-yes-now-goes-straight-into-the-step": (
+            JourneyStepName.MEANING,
+            False,
+        ),
     }
     for case in cases:
         assert case.messages[-1].from_person, case.id
+
+
+@pytest.mark.parametrize(
+    "eval_name", [EvalName.REFLECT_STAGE_PLANNER, EvalName.ACT_STAGE_PLANNER]
+)
+def test_each_stage_planner_has_an_invitation_case_and_a_starts_now_case(
+    eval_name: EvalName,
+) -> None:
+    cases: list[ReflectPlannerCase] = seeded(eval_name)
+
+    starts = sorted(
+        case.expect_starts_now
+        for case in cases
+        if case.not_started and case.expect_starts_now is not None
+    )
+
+    assert starts == [False, True]
+
+
+def test_a_stage_planner_case_not_started_must_be_at_the_first_step() -> None:
+    content = {
+        "hypothesis": "They may say yes to everyone.",
+        "plain_name": "saying yes",
+        "step": "origins",
+        "not_started": True,
+        "messages": [{"who": "person", "text": "haha yeah"}],
+    }
+
+    with pytest.raises(InvalidEvalCaseError, match="first step"):
+        read_reflect_planner_case("bad", content)
+
+
+def test_the_plan_check_says_whether_it_opens_with_the_invitation() -> None:
+    case = read_reflect_planner_case(
+        "invites",
+        {
+            "hypothesis": "They may say yes to everyone.",
+            "plain_name": "saying yes",
+            "step": "meaning",
+            "not_started": True,
+            "expect_starts_now": False,
+            "messages": [{"who": "person", "text": "haha yeah"}],
+        },
+    )
+
+    invited = check_plan(case, StagePlanForm(step_aim="Invite them, now or later."))
+    went_in = check_plan(
+        case, StagePlanForm(step_aim="Ask where it shows up.", starts_now=True)
+    )
+
+    assert invited[-1] == Check(
+        "Opens with the invitation",
+        True,
+        "starts_now false: Invite them, now or later.",
+    )
+    assert not went_in[-1].passed
 
 
 def test_the_act_stage_planner_cases_cover_each_step_and_flag() -> None:

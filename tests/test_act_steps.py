@@ -31,7 +31,6 @@ from tests.test_act_tier_direct_ask import ASK as DIRECT_ASK
 from tests.test_act_tier_direct_ask import QUOTE as DIRECT_ASK_QUOTE
 from tests.test_act_tier_direct_ask import act_ask, on_direct_ask
 from tests.test_conversation import set_platform_setting
-from tests.test_curiosities import casual_planner_sees
 from tests.test_curiosity_pace_in_replies import send
 from tests.test_formulation_sharing import PLEASING_HYPOTHESIS, the_user_id
 from tests.test_journeys import (
@@ -39,7 +38,6 @@ from tests.test_journeys import (
     end_now,
     give_tier,
     invitations,
-    number_of,
     rows,
 )
 from tests.test_reflect_steps import (
@@ -110,23 +108,16 @@ def reflected(world: World, tier: str = "act") -> UUID:
     return item_id
 
 
-def ask_act_invitation(world: World, message: str = "hey") -> str:
-    """Send a message whose Casual Planner asks the "start Act" invitation.
+ACT_INVITE_AIM = "Invite them to pick one change to try, now or another day."
 
-    The Curiosity pace is set to need no replies since the last one raised.
+
+def ask_act_invitation(world: World, message: str = "haha yeah") -> str:
+    """Send an Opening: the Director picks the Act Journey and it invites.
+
+    Returns:
+        What the Act Stage Planner was shown.
     """
-    set_platform_setting(world.engine, "curiosity_replies_between", 0)
-    world.clock.advance(timedelta(minutes=1))
-    shown_before = casual_planner_sees(world.client, world.chat_model, "just got home")
-    number = number_of(shown_before, "Invite them to turn what they now see")
-    send(
-        world.client,
-        world.chat_model,
-        world.clock,
-        message,
-        bring_up=[{"curiosity": number, "how": "weave"}],
-    )
-    return shown_before
+    return take_act_step(world, message, plan=stage_plan_answer(ACT_INVITE_AIM))
 
 
 def act_journey(world: World) -> dict[str, Any]:
@@ -179,7 +170,7 @@ def the_change_plan(world: World) -> dict[str, Any]:
     return change_plan
 
 
-def test_a_reflection_for_an_act_user_leads_to_a_start_act_invitation(
+def test_a_reflection_for_an_act_user_makes_an_act_journey_and_no_curiosity(
     world: World,
 ) -> None:
     reflected(world)
@@ -193,31 +184,33 @@ def test_a_reflection_for_an_act_user_leads_to_a_start_act_invitation(
         "try_and_follow_up",
         "review",
     ]
-    waiting = [row for row in invitations(world) if row["state"] == "waiting"]
-    [invitation] = waiting
-    assert invitation["journey_step_id"] == act_steps(world)["choose_a_change"]["id"]
-    assert "Invite them to turn what they now see" in invitation["question"]
+    assert {step["status"] for step in act_steps(world).values()} == {"pending"}
+    assert invitations(world) == []
 
 
-def test_a_reflection_for_a_reflect_user_leads_to_no_act_invitation(
+def test_a_reflection_for_a_reflect_user_makes_no_act_journey(
     world: World,
 ) -> None:
     reflected(world, tier="reflect")
 
     assert rows(world, "SELECT * FROM journeys WHERE stage = 'act'") == []
-    assert [row for row in invitations(world) if row["state"] == "waiting"] == []
+    assert invitations(world) == []
 
 
-def test_the_act_invitation_shows_no_start_act_lines_and_yes_starts_choose_a_change(
+def test_the_act_planner_opens_with_the_invitation_and_yes_starts_choose_a_change(
     world: World,
 ) -> None:
     reflected(world)
     world.clock.advance(timedelta(days=1))
 
     shown = ask_act_invitation(world)
+
+    assert "Not started yet: this reply opens with its stage invitation." in shown
+    assert "turn what they now see into one change they'd like to try" in shown
+    assert world.seeded_settings["invitation_lines_start_act"][0] in shown
+    assert act_steps(world)["choose_a_change"]["status"] == "pending"
     end_now(world, {"item": 1, "answer": "now", "time": None, "outcome": None})
 
-    assert "Invite them to turn what they now see" in shown
     judged_text = world.chat_model.journey_judging_calls[-1].history[0].text
     assert "[1] Stage invitation: start Act" in judged_text
     assert act_steps(world)["choose_a_change"]["status"] == "in_progress"

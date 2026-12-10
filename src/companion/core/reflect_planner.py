@@ -24,6 +24,7 @@ from companion.core.journey_rules import (
     EXIT_CRITERIA_SETTINGS,
     STEP_GOALS,
     STEP_NAMES,
+    awaits_invitation,
     next_step,
     skip_links_when_alone,
     step_terms_of,
@@ -71,6 +72,7 @@ from companion.core.reply_brief import ReplyBrief
 from companion.core.stage_planner import (
     EARLIER_PLANS_SHOWN,
     FALLBACK_AIM,
+    INVITATION_BRIEF_LINE,
     PlannedStage,
     StagePlannerSettings,
     ask_stage_planner_model,
@@ -84,6 +86,7 @@ from companion.core.stage_planner import (
     plan_ask_to_go_on,
     re_anchor_note,
     read_stage_plan_form,
+    record_invitation_reply,
     stage_moves,
 )
 from companion.core.understanding import (
@@ -212,6 +215,7 @@ def reflect_reply_brief(
     moves: Sequence[Move],
     understanding: Understanding,
     re_anchor: str | None = None,
+    inviting: bool = False,
 ) -> ReplyBrief:
     """Turn a Reflect Stage Planner form into a Reply Brief.
 
@@ -224,12 +228,16 @@ def reflect_reply_brief(
         understanding: The Understanding, for the mood.
         re_anchor: The re-anchor note when the reply carries on a Journey
             from an earlier Conversation; None otherwise.
+        inviting: Whether the reply only invites them to start the stage,
+            its Journey not started yet: then it makes no Move, so the
+            invitation is its only question.
 
     Returns:
         A Brief with the Reflect Direction: the Journey, step and goal, the
         step aim, the possible reason they recognised, the step's own
         guidance (Origins gentle and optional, What I see now in their own
-        words), any re-anchor note, the Read, the Moves and the mood.
+        words), any re-anchor note or invitation line, the Read, the Moves
+        and the mood.
     """
     lines = [
         f'What this reply is for: the Reflect Journey on "{name}", step '
@@ -241,7 +249,9 @@ def reflect_reply_brief(
         lines.append(STEP_GUIDANCE[step])
     if re_anchor is not None:
         lines.append(re_anchor)
-    by_name = {move.name: move for move in moves}
+    if inviting:
+        lines.append(INVITATION_BRIEF_LINE)
+    by_name = {move.name: move for move in ([] if inviting else moves)}
     return ReplyBrief(
         direction=Direction.REFLECT,
         aim="\n".join(lines),
@@ -428,7 +438,7 @@ class ReflectStagePlanner:
             describe_journey_list(journeys, names),
             journey,
             name,
-            describe_step_notes(journey, terms, snapshot.user.time_zone),
+            describe_step_notes(journey, terms, snapshot),
             formulation,
             self._step_reader.describe(snapshot, journey, step.step, formulations),
             describe_journey_gap_notes(self._repositories, user_id, journey),
@@ -461,6 +471,7 @@ class ReflectStagePlanner:
                 moves,
                 understanding,
                 re_anchor_note(journey, earlier, recent.conversation_id),
+                awaits_invitation(journey) and not stage_plan.form.starts_now,
             ),
             knowledge=knowledge,
             journey=journey,
@@ -470,16 +481,17 @@ class ReflectStagePlanner:
     def record_after_reply(
         self, snapshot: UserSnapshot, conversation_id: UUID, planned: PlannedStage
     ) -> None:
-        """Keep the step the sent reply worked on, as a step the Casual Planner took.
+        """Keep the step the sent reply worked on, or the invitation it asked.
 
-        Nothing is kept on a Journey not started yet: its invitation is what
-        was asked, and Journey judging starts it at Conversation end on
-        their yes. Otherwise the step is kept as a Journey ask and moves to
-        in progress, so Journey judging still applies a time, "no",
-        brush-offs and Origins avoided at Conversation end. A step the
-        Director could pick only because they raised it (paused by
-        brush-offs, a time still to come, the weekly cap used) is raised by
-        the User; one whose agreed time has come is a Follow-up woven into
+        On a Journey not started yet the reply asked its stage invitation:
+        it is kept as an ask on the first step, and Journey judging applies
+        their answer at Conversation end; when they had already said yes to
+        now, the step moves to in progress too. Otherwise the step is kept
+        as a Journey ask and moves to in progress, so Journey judging still
+        applies a time, "no", brush-offs and Origins avoided at Conversation
+        end. A step the Director could pick only because they raised it
+        (paused by brush-offs, a time still to come, the weekly cap used) is
+        raised by the User; one whose agreed time has come is a Follow-up woven into
         the reply, so it isn't also sent on its own.
 
         Args:
@@ -487,6 +499,8 @@ class ReflectStagePlanner:
             conversation_id: The Conversation it was sent in.
             planned: What the planner planned for the reply.
         """
+        if record_invitation_reply(self._steering, snapshot, conversation_id, planned):
+            return
         terms = planned.step_terms
         if terms is None or terms.step.step != planned.stage_plan.step:
             return

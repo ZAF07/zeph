@@ -108,7 +108,7 @@ def listed(*stages: JourneyStage) -> list[ListedJourney]:
             step=JourneyStepName.MEANING,
             status=JourneyStatus.ACTIVE,
             ready=False,
-            invited=False,
+            awaits_invitation=False,
         )
         for number, stage in enumerate(stages, start=1)
     ]
@@ -158,12 +158,17 @@ def test_an_ended_journey_is_never_listed() -> None:
     assert listed_ids([ended]) == []
 
 
-def test_a_reflect_journey_not_started_is_listed_only_while_invited() -> None:
-    journey = new_journey(USER_ID, uuid4(), JourneyStage.REFLECT, NOW)
+def test_a_reflect_or_act_journey_not_started_is_listed_as_invited() -> None:
+    reflect = new_journey(USER_ID, uuid4(), JourneyStage.REFLECT, NOW)
+    act = new_journey(USER_ID, uuid4(), JourneyStage.ACT, NOW)
 
-    assert listed_ids([journey]) == []
-    assert listed_ids([journey], facts=ListingFacts({}, invited_ids={journey.id})) == [
-        journey.id
+    items = journeys_to_list(
+        [reflect, act], ListingFacts({}), Tier.ACT, NOW, False, None
+    )
+
+    assert [(item.journey_id, item.awaits_invitation) for item in items] == [
+        (reflect.id, True),
+        (act.id, True),
     ]
 
 

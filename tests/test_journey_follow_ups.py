@@ -179,7 +179,7 @@ def test_during_a_check_in_pause_it_is_held_and_the_next_reply_asks_a_new_time(
     )
 
     assert ASK_NEW_TIME in shown
-    [ask] = rows(world, "SELECT raised_by FROM journey_asks")
+    *_, ask = rows(world, "SELECT raised_by FROM journey_asks ORDER BY asked_at")
     assert ask["raised_by"] == "follow_up"
     meaning = journey_steps(world)["meaning"]
     assert not meaning["follow_up_held"]
@@ -251,7 +251,10 @@ def test_a_reply_to_it_starts_a_conversation_with_it_and_is_judged(
     [follow_up] = follow_ups(world)
     assert follow_up["replied_at"] is not None
     assert follow_up["conversation_id"] is not None
-    [ask] = rows(world, "SELECT raised_by, conversation_id FROM journey_asks")
+    *_, ask = rows(
+        world,
+        "SELECT raised_by, conversation_id FROM journey_asks ORDER BY asked_at",
+    )
     assert ask == {
         "raised_by": "follow_up",
         "conversation_id": follow_up["conversation_id"],
