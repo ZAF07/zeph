@@ -484,3 +484,18 @@ Prod is at 0166 (checked 10 Dec 2026, read-only). Its stored prompt (hash `acff1
 3. Save.
 
 Without them, prod's planner keeps asking for "one real moment" or "one specific friend" after the User already gave some, as in the 10 Dec chat. Wrapped answers (prose before the JSON, or ```json marks) are read either way: that part is code.
+
+**Done in prod (10 Dec 2026, at the owner's request):** these rules were added to prod's stored `understand_stage_planner_prompt` by a guarded SQL update over `ssh zeph-deploy` (only if the stored hash was still `acff1603…`), together with issue 17's "Just revised" point. New stored hash `f29d264d…`, `updated_by` the owner. Nothing left to paste after the deploy.
+
+
+### 0171: the Casual Planner thinks with the full knowledge item and writes a point (10 Dec 2026)
+
+0171 changes `casual_planner_prompt` (knowledge-steering issue 01). It reloads only if you never edited it.
+
+Prod is at 0166 (checked 10 Dec 2026, read-only). Its stored prompt (hash `8c366a22…`) is the seed before 0168, so 0168 reloads it and then 0171 reloads it again. Nothing to merge by hand. If you edit it before deploying, the release keeps your text and you merge these by hand (step 6):
+
+1. Replace the whole `### knowledge` section with the seed's `### knowledge`, `### knowledge_point`, `### point_names_idea` and `### knowledge_claims` sections.
+2. In the JSON example, after `"knowledge": null,` add `"knowledge_point": null,`, `"point_names_idea": false,` and `"knowledge_claims": [],`.
+3. In the key list, after the `knowledge` line, add the seed's three lines for `knowledge_point`, `point_names_idea` and `knowledge_claims`.
+
+Without them, the Casual Planner writes no knowledge point, so no knowledge reaches Casual replies at all (the reply no longer gets raw entries). `reply_knowledge_intro` is unchanged: only Journey replies read it now, until knowledge-steering issues 04 to 06.

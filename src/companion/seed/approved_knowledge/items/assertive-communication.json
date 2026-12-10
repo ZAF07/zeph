@@ -1,0 +1,1050 @@
+{
+  "framework": {
+    "slug": "cognitive-behavioural-therapy",
+    "name": "Cognitive behavioural therapy",
+    "domain": "psychology",
+    "description": "A family of psychological approaches that examines how interpretations of situations, automatic thoughts, underlying beliefs, emotions, physical responses and behaviours interact and reinforce one another.",
+    "purpose": "Identify recurring thinking and behavioural patterns that maintain difficulties, uncover underlying beliefs and assumptions, and explore whether alternative interpretations or behaviours could lead to more constructive outcomes.",
+    "limitations": "Does not explain every aspect of human behaviour or establish the origins of beliefs with certainty. Negative emotions and thoughts are not necessarily irrational. Biological, environmental, social and historical factors must also be considered. Inferred beliefs and cognitive distortions should be treated as hypotheses rather than established facts."
+  },
+  "item": {
+    "slug": "assertive-communication",
+    "name": "Asking and saying no clearly",
+    "type": "practice"
+  },
+  "version": {
+    "definition": "Saying what you want, feel or won't do openly and directly while still respecting the other person: not overriding them (the aggressive way) and not giving up your own needs (the passive way). As a practice, it means planning a short, clear sentence, rehearsing it, and trying it in real situations, easier ones first.",
+    "explanation": "From the inside, a request or a no can feel risky, so people go along, say nothing, or let it build up and then snap. The training's own view, not a tested finding, is that thoughts like \"saying no is selfish\" or \"they won't like me\", too little practice and nerves in the moment keep people from speaking up. Two findings may also help: in studies of asking for help, people underestimated how often others would say yes, and in negotiation studies many people thought they had come across as pushier than they had. Zeph could explore which situation the person wants to handle differently, what they fear will happen, what they usually do instead, and whether speaking up is safe and worth it to them in this case. Speaking up is a choice they make each time, not a duty.",
+    "mechanism": "How it works is not settled, and the main account is the training's own view. On that view, people stay quiet because of unhelpful beliefs, missing skills and anxiety in the moment; questioning the belief and practising a short, clear statement in feared situations, starting with easier ones, is thought to weaken the anxiety. The trials did not test what made it work. Two findings fit with why trying it can surprise people: people asking for help tend to expect fewer yeses than they get, partly because they overlook how awkward it is for the other person to refuse, and in negotiation studies people often believed they had seemed too pushy when others saw them as about right. Asserting also has a cost: in old studies where people rated scripted scenes, observers rated it as less polite than going along, so it is a balance, not a free win.",
+    "components": [
+      {
+        "name": "A clear request or refusal",
+        "description": "One short sentence that says what happened, how it affects you and what you would like, or a clear no without long excuses."
+      },
+      {
+        "name": "Questioning the stopping thought",
+        "description": "Noticing the thought that holds you back, like \"they'll think I'm selfish\", and writing a fairer one."
+      },
+      {
+        "name": "Rehearsal",
+        "description": "Saying the sentence out loud beforehand, alone or with someone you trust, paying attention to tone and body."
+      },
+      {
+        "name": "Practice in real life, easiest first",
+        "description": "Listing situations from easiest to hardest and trying the easier ones first, then reviewing how each went."
+      }
+    ],
+    "indicators": [
+      "says they want to be able to say no, ask for something, or raise a problem with someone, but don't know how",
+      "agrees to favours or extra work, then says they didn't want to and feels resentful or overloaded",
+      "turns someone down with long apologies and excuses, then still feels guilty",
+      "doesn't ask for help or for what they need, saying people will refuse or be annoyed",
+      "says \"I didn't want to make a fuss\" or \"they'll think I'm selfish\" when explaining why they kept quiet",
+      "says they keep quiet until it builds up and then snap at someone"
+    ],
+    "applicability": [
+      "When someone says they want to turn something down, ask for something or raise a problem, a specific situation is coming up, and nothing suggests that speaking up would put them in danger.",
+      "When they keep agreeing and then feel resentful, or swing from saying nothing to snapping. In one trial, the snapping, overriding kind of assertion went down during the programme.",
+      "When they recognise a pattern such as putting others first (people-pleasing) or giving things up to head off a fight (giving to avoid conflict), and say they want to try doing it differently.",
+      "When they recognise keeping their views to themselves in a close relationship (self-silencing): first ask gently whether the quiet keeps them safe. If the partner or family member may be dangerous, speaking up may raise the risk of harm, so Zeph does not suggest this practice and points to proper help instead.",
+      "When they don't ask for help because they expect a no: in studies of direct requests for help, people underestimated how often others said yes. This is about asking for help only, not about how people take a refusal.",
+      "When nerves in social situations hold them back, such as speaking up in a group or making a call: a review of 12 small trials found the training reduced social anxiety more than in groups who did not get the training."
+    ],
+    "limitations": [
+      "The evidence is moderate. A 2026 review of 12 small trials (503 people) found a medium drop in social anxiety compared with groups who did not get the training, measured only for social anxiety. The main modern trial was about 200 Swedish adults, mostly educated women found through social media ads, and its material was written by one of its authors. Most other studies are old, small and rely on what people report about themselves.",
+      "Speaking up has a social cost as well as benefits. In old rating studies of scripted scenes, assertive replies were seen as more effective than going along but less polite and less pleasant to receive, and in workplace studies both too little and too much assertiveness were rated as less effective. Zeph never promises the person will get what they want or that the other person won't mind.",
+      "Correction to a common belief: \"assertive is just a polite word for aggressive\". Assertion states your needs while respecting the other person, and observers rate it as less hostile than aggression. Aggression, by contrast, overrides the other person with blame, threats or a raised voice.",
+      "Going along or keeping quiet is not always a problem. Whether to speak up depends on the setting, and what counts as acceptable directness differs between cultures, families and workplaces. Choosing not to assert can be wise, protective or a fair fit with someone's values; Zeph lets the person decide and does not treat quiet as a flaw to fix.",
+      "Not the same as the patterns it may help with. People-pleasing and self-silencing are lasting habits; this practice is one skill a person might try to change them. Saying yes often can also just be kindness or wanting to help, so a person who agrees a lot doesn't need this unless they say it costs them.",
+      "Often confused with Nonviolent Communication, a popular approach with similar steps (say what happened, the feeling, the need, the request). Its own evidence is thin: a 2026 review of 31 studies found most had no fair comparison group of people who didn't take the training and relied almost entirely on self-report.",
+      "The finding about expecting too few yeses comes from requests for help, and the finding about feeling too pushy comes from negotiation studies in one lab. Zeph should use them as \"it may go better than you fear\", never as a guarantee about friends, family or partners."
+    ],
+    "aliases": [
+      "assertiveness",
+      "assertiveness training",
+      "assertion training",
+      "being assertive",
+      "speaking up for yourself",
+      "saying no",
+      "standing up for yourself"
+    ],
+    "content": {},
+    "steps": [
+      {
+        "do": "Pick one situation you want to handle differently, where speaking up feels safe and worth it to you, and notice what you usually do: go along, go quiet, or snap. If there are several, list them from easiest to hardest and start with the easiest.",
+        "how_long": "about 10 minutes, once",
+        "notice": "Which situations and which people feel hardest, and whether you tend to give in or push too hard, and whether speaking up there could cost you more than it's worth."
+      },
+      {
+        "do": "Write down the thought that stops you, such as \"if I say no they'll think I'm selfish\", and then a fairer one, such as \"I'm turning down a request, not rejecting a person\".",
+        "how_long": "about 5 minutes",
+        "notice": "How strongly you believe each thought, from 0 to 100."
+      },
+      {
+        "do": "Plan one short sentence that says what happened without blaming, how it affects you, and what you would like. For a no, say it clearly, with at most a short honest reason and no long apology. For example: \"When plans change at the last minute I end up stuck; I'd like a day's notice.\" or \"Thanks for asking, but I can't take this on.\"",
+        "how_long": "about 5 minutes",
+        "notice": "Any padding, extra apologies or blaming words you could cut."
+      },
+      {
+        "do": "If it fits, add one line showing you see their side, such as \"I know you're busy\", and the training suggests not following it with \"but\", which can undo it; use \"and\" or start a new sentence.",
+        "how_long": "a few seconds",
+        "notice": "Whether it sounds like you mean it, rather than a set phrase."
+      },
+      {
+        "do": "Say the sentence out loud a few times, alone or with someone you trust, with a calm voice, normal volume and steady eye contact.",
+        "how_long": "2 to 5 minutes",
+        "notice": "Your tone and your body, since the same words can sound timid or harsh depending on how they are said."
+      },
+      {
+        "do": "Say it in the real situation. If they push back, calmly repeat your main sentence instead of arguing each point or adding new excuses. If they get angry or threatening, stop and get yourself safe.",
+        "how_long": "a minute or two",
+        "notice": "The urge to give in, over-explain or raise your voice."
+      },
+      {
+        "do": "Afterwards, write what went well and one thing to change, and compare what actually happened with what you feared. Move to the next situation on your list once this one feels easier.",
+        "how_long": "about 5 minutes",
+        "notice": "Whether the other person reacted the way you predicted, or better or worse."
+      }
+    ],
+    "dose": {
+      "how_long": "the request or refusal itself takes a minute or two, plus about 20 minutes to plan, rehearse and review; this is an estimate, not a trial figure",
+      "how_often": "each time one of your chosen situations comes up; trying a few times a week is a suggestion, as no trial set how often to practise in daily life",
+      "try_for": "about 8 weeks, the length of the tested programmes (an online programme with weekly modules, and a group course of eight 90-minute sessions)",
+      "fact_check_id": "FC-020"
+    },
+    "signs_its_working": [
+      "They turn down a request they don't want without a long apology, and feel less guilty afterwards.",
+      "They ask for help or for what they need more often than before.",
+      "They raise a problem calmly before it builds up into snapping or sulking.",
+      "They say speaking up in a group or making a phone call feels a bit less nerve-racking.",
+      "A situation that felt very hard at first now feels easier, and they move on to a harder one.",
+      "They say they feel more in charge of their own time and choices."
+    ],
+    "obstacles": [
+      {
+        "obstacle": "Nerves in the moment",
+        "feels_like": "Their heart races, their mind goes blank and the words just won't come out.",
+        "way_through": "Pick an easier situation from the list, rehearse the exact sentence, and slow your breathing before you start."
+      },
+      {
+        "obstacle": "Guilt after saying no",
+        "feels_like": "They feel mean and selfish afterwards and want to take it back or make it up to the person.",
+        "way_through": "Reread the fairer thought you wrote, such as \"they can ask and I can refuse\", and look at what actually happened."
+      },
+      {
+        "obstacle": "The other person keeps pushing",
+        "feels_like": "They argue, plead or guilt-trip, and giving in starts to feel like the easiest way out.",
+        "way_through": "Repeat the same calm sentence without adding new excuses; if they become threatening, leave and get safe."
+      },
+      {
+        "obstacle": "Fear of having come across as rude",
+        "feels_like": "They keep replaying it afterwards, sure the other person is now offended with them.",
+        "way_through": "Remember that people often think they came across as pushier than they did, and check with the person rather than assume."
+      },
+      {
+        "obstacle": "It comes out wrong at first",
+        "feels_like": "Their voice was too soft or too sharp, and the whole thing feels like a failure.",
+        "way_through": "Note one thing to change and try again in an easier situation; first tries often don't go to plan."
+      },
+      {
+        "obstacle": "The setting punishes directness",
+        "feels_like": "A boss, a family or a community where a flat no carries a real cost, so speaking up feels reckless.",
+        "way_through": "Weigh what speaking up could cost against what keeping quiet costs, try a softer version, or decide not to this time."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "They describe a partner or family member who hits, threatens, controls or frightens them.",
+        "why": "Speaking up or refusing may raise the risk of harm, and keeping quiet can be a way of staying safe. Zeph never pushes them to confront this person and does not coach them to; it doesn't praise the silence either, and gently points to domestic abuse services or emergency help.",
+        "fact_check_id": "FC-013"
+      },
+      {
+        "situation": "The other person in the situation is angry, drunk or violent right now, such as a stranger or a housemate.",
+        "why": "The training itself says asserting with someone like this may put you at risk; Zeph puts getting safe first and does not suggest speaking up in that moment.",
+        "fact_check_id": "FC-014"
+      },
+      {
+        "situation": "Saying no could cost them their job, housing or visa, or clash with values they hold in their culture or family.",
+        "why": "Whether to speak up is their own call, and going along may be the wiser choice this time; Zeph helps them weigh it rather than urging them to assert.",
+        "fact_check_id": "FC-015"
+      },
+      {
+        "situation": "They sound very low or hopeless, or fear of other people is stopping most of their life.",
+        "why": "The tested programme left out people with more severe depression, so it wasn't tested for them; Zeph suggests talking to a professional before or alongside trying this.",
+        "fact_check_id": "FC-017"
+      }
+    ]
+  },
+  "links": {
+    "targets": [
+      "people-pleasing",
+      "giving-to-avoid-conflict",
+      "self-silencing"
+    ]
+  },
+  "sources": [
+    {
+      "key": "apa-assertiveness",
+      "title": "Assertiveness",
+      "authors": [
+        "American Psychological Association"
+      ],
+      "publication_year": 2018,
+      "type": "website",
+      "doi": null,
+      "url": "https://dictionary.apa.org/assertiveness",
+      "publisher": "American Psychological Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "APA Dictionary of Psychology"
+      }
+    },
+    {
+      "key": "apa-assertiveness-training",
+      "title": "Assertiveness training",
+      "authors": [
+        "American Psychological Association"
+      ],
+      "publication_year": 2018,
+      "type": "website",
+      "doi": null,
+      "url": "https://dictionary.apa.org/assertiveness-training",
+      "publisher": "American Psychological Association",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "APA Dictionary of Psychology"
+      }
+    },
+    {
+      "key": "ames-lee-wazlawek-2017",
+      "title": "Interpersonal assertiveness: Inside the balancing act",
+      "authors": [
+        "Daniel Ames",
+        "Alice Lee",
+        "Abbie Wazlawek"
+      ],
+      "publication_year": 2017,
+      "type": "review",
+      "doi": "10.1111/spc3.12317",
+      "url": "https://doi.org/10.1111/spc3.12317",
+      "publisher": "Wiley",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Social and Personality Psychology Compass",
+        "note": "Abstract only."
+      }
+    },
+    {
+      "key": "hagberg-2023",
+      "title": "Efficacy of transdiagnostic cognitive-behavioral therapy for assertiveness: A randomized controlled trial",
+      "authors": [
+        "Tobias Hagberg",
+        "Patrik Manhem",
+        "Martin Oscarsson",
+        "Fiona Michel",
+        "Gerhard Andersson",
+        "Per Carlbring"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1016/j.invent.2023.100629",
+      "url": "https://doi.org/10.1016/j.invent.2023.100629",
+      "publisher": "Elsevier BV",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Internet Interventions",
+        "note": "Full text read via Europe PMC (PMC10235435). The abstract says aggressive assertiveness increased; Table 2 and the results text show a decrease."
+      }
+    },
+    {
+      "key": "speed-2018",
+      "title": "Assertiveness training: A forgotten evidence-based treatment",
+      "authors": [
+        "Brittany C. Speed",
+        "Brandon L. Goldstein",
+        "Marvin R. Goldfried"
+      ],
+      "publication_year": 2018,
+      "type": "review",
+      "doi": "10.1111/cpsp.12216",
+      "url": "https://doi.org/10.1111/cpsp.12216",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology: Science and Practice",
+        "note": "Abstract only."
+      }
+    },
+    {
+      "key": "hede-2026",
+      "title": "A Meta-Analysis of Randomised Controlled Trials on the Efficacy of Assertiveness Training for Social Anxiety",
+      "authors": [
+        "James P. Hede",
+        "John M. Malouff",
+        "Jai Meynadier"
+      ],
+      "publication_year": 2026,
+      "type": "meta_analysis",
+      "doi": "10.1007/s41042-026-00297-7",
+      "url": "https://doi.org/10.1007/s41042-026-00297-7",
+      "publisher": "Springer Science and Business Media LLC",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Applied Positive Psychology",
+        "note": "Abstract only. An earlier version (6 trials, g = 1.21) is not cited."
+      }
+    },
+    {
+      "key": "flynn-lake-2008",
+      "title": "If you need help, just ask: Underestimating compliance with direct requests for help",
+      "authors": [
+        "Francis J. Flynn",
+        "Vanessa K. B. Lake"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.95.1.128",
+      "url": "https://doi.org/10.1037/0022-3514.95.1.128",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology",
+        "author_note": "Vanessa K. B. Lake now publishes as Vanessa K. Bohns.",
+        "note": "Abstract only."
+      }
+    },
+    {
+      "key": "ames-wazlawek-2014",
+      "title": "Pushing in the Dark: Causes and Consequences of Limited Self-Awareness for Interpersonal Assertiveness",
+      "authors": [
+        "Daniel R. Ames",
+        "Abbie S. Wazlawek"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1177/0146167214525474",
+      "url": "https://doi.org/10.1177/0146167214525474",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin",
+        "note": "Abstract only."
+      }
+    },
+    {
+      "key": "woolfolk-dever-1979",
+      "title": "Perceptions of assertion: An empirical analysis",
+      "authors": [
+        "Robert L. Woolfolk",
+        "Sharon Dever"
+      ],
+      "publication_year": 1979,
+      "type": "journal_article",
+      "doi": "10.1016/s0005-7894(79)80028-3",
+      "url": "https://doi.org/10.1016/s0005-7894(79)80028-3",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavior Therapy",
+        "note": "Abstract only."
+      }
+    },
+    {
+      "key": "ames-flynn-2007",
+      "title": "What breaks a leader: The curvilinear relation between assertiveness and leadership",
+      "authors": [
+        "Daniel R. Ames",
+        "Francis J. Flynn"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.92.2.307",
+      "url": "https://doi.org/10.1037/0022-3514.92.2.307",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology",
+        "note": "Abstract only."
+      }
+    },
+    {
+      "key": "goodman-2005",
+      "title": "Women's Resources and Use of Strategies as Risk and Protective Factors for Reabuse Over Time",
+      "authors": [
+        "Lisa Goodman",
+        "Mary Ann Dutton",
+        "Natalie Vankos",
+        "Kevin Weinfurt"
+      ],
+      "publication_year": 2005,
+      "type": "journal_article",
+      "doi": "10.1177/1077801204273297",
+      "url": "https://doi.org/10.1177/1077801204273297",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Violence Against Women",
+        "note": "Abstract only."
+      }
+    },
+    {
+      "key": "samardzic-2024",
+      "title": "Young Women's Silencing-Type Behaviors in Heterosexual Relationships",
+      "authors": [
+        "Tanja Samardzic",
+        "Paula C. Barata",
+        "Mavis Morton",
+        "Jeffery Yen"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.1177/08862605241265417",
+      "url": "https://doi.org/10.1177/08862605241265417",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Interpersonal Violence",
+        "note": "Abstract only. Online 2024; issue 40(13-14), 2025."
+      }
+    },
+    {
+      "key": "baeza-2024",
+      "title": "Bearing (Aguantando) With Intimate Partner Violence: A Grounded Theory Study of Self-Silencing Among Hispanic Women Who Experienced Intimate Partner Violence",
+      "authors": [
+        "María José Baeza",
+        "Joseph P. De Santis",
+        "Rosina Cianelli",
+        "Nicholas Metheny",
+        "Natalia Villegas"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.1177/10497323231225144",
+      "url": "https://doi.org/10.1177/10497323231225144",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Qualitative Health Research",
+        "note": "Abstract only."
+      }
+    },
+    {
+      "key": "lazzari-2026",
+      "title": "A systematic review of quantitative studies testing Nonviolent Communication training interventions",
+      "authors": [
+        "Giorgio Lazzari",
+        "Bérénice R. Jean",
+        "Roxane de la Sablonnière",
+        "Floris Tijmen van Vugt"
+      ],
+      "publication_year": 2026,
+      "type": "review",
+      "doi": "10.3389/fpsyg.2026.1800455",
+      "url": "https://doi.org/10.3389/fpsyg.2026.1800455",
+      "publisher": "Frontiers Media SA",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology",
+        "note": "Abstract only."
+      }
+    },
+    {
+      "key": "elbarazi-2024",
+      "title": "Efficiency of assertiveness training on the stress, anxiety, and depression levels of college students (Randomized control trial)",
+      "authors": [
+        "Amani Safwat ElBarazi",
+        "Farah Mohamed",
+        "Maram Mabrok",
+        "Ahmed Adel",
+        "Ahmed Abouelkheir",
+        "Rana Ayman",
+        "Maram Mustfa",
+        "Mohamed Elmosallamy",
+        "Raneem Yasser",
+        "Fatima Mohamed"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.4103/jehp.jehp_264_23",
+      "url": "https://doi.org/10.4103/jehp.jehp_264_23",
+      "publisher": "Ovid Technologies (Wolters Kluwer Health)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Education and Health Promotion",
+        "note": "Abstract only. The training blended DBT skills with assertiveness."
+      }
+    },
+    {
+      "key": "cci-assert-yourself-1",
+      "title": "Assert Yourself! Module 1: What is assertiveness?",
+      "authors": [
+        "F. Michel",
+        "A. Fursland"
+      ],
+      "publication_year": 2008,
+      "type": "website",
+      "doi": null,
+      "url": "https://cci.health.wa.gov.au/~/media/CCI/Consumer%20Modules/Assert%20Yourself/Assert%20Yourself%20-%2001%20-%20What%20is%20Assertiveness.pdf",
+      "publisher": "Centre for Clinical Interventions",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Centre for Clinical Interventions, Western Australia",
+        "note": "Self-help workbook from a state health service. Same origin as the Hagberg 2023 trial, which adapts it."
+      }
+    },
+    {
+      "key": "cci-assert-yourself-4",
+      "title": "Assert Yourself! Module 4: How to behave more assertively",
+      "authors": [
+        "F. Michel",
+        "A. Fursland"
+      ],
+      "publication_year": 2008,
+      "type": "website",
+      "doi": null,
+      "url": "https://cci.health.wa.gov.au/~/media/CCI/Consumer%20Modules/Assert%20Yourself/Assert%20Yourself%20-%2004%20-%20How%20to%20Behave%20More%20Assertively.pdf",
+      "publisher": "Centre for Clinical Interventions",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Centre for Clinical Interventions, Western Australia",
+        "note": "Self-help workbook from a state health service. Same origin as the Hagberg 2023 trial, which adapts it."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Assertiveness is stating your needs, feelings, opinions or refusals openly and directly while respecting the other person. Aggression overrides the other person's rights; passivity gives up your own.",
+      "scope": "How the term is used in psychology; research treats it as a range rather than three boxes.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The passive, assertive and aggressive split is a teaching frame; research sees assertiveness as a continuum from giving in to overriding."
+      ],
+      "evidence": [
+        {
+          "source": "apa-assertiveness",
+          "stance": "supports",
+          "source_locator": "Entry: assertiveness",
+          "evidence_summary": "Defines assertiveness as a style of communication that expresses feelings and needs directly.",
+          "source_excerpt": "an adaptive style of communication in which individuals express their feelings and needs directly"
+        },
+        {
+          "source": "ames-lee-wazlawek-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes interpersonal assertiveness as how much someone stands up for their own positions, on a range from accommodation to aggression.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hagberg-2023",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Cites Alberti and Emmons: standing up for ourselves without undue anxiety and without denying the rights of others.",
+          "source_excerpt": "without denying the rights of others"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "Assertiveness training is a skills-based behaviour therapy from the early days of behaviour therapy: people learn to tell assertive replies from passive and aggressive ones, rehearse short statements, often by role play, and practise them in real situations.",
+      "scope": "Assertiveness training as described in psychology references and trials.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The Speed 2018 review was read in abstract only, so its account of the parts of the training is unchecked."
+      ],
+      "evidence": [
+        {
+          "source": "apa-assertiveness-training",
+          "stance": "supports",
+          "source_locator": "Entry: assertiveness training",
+          "evidence_summary": "A method of teaching people to change verbal and nonverbal signals; role play or rehearsal prepares for real-life situations.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hagberg-2023",
+          "stance": "supports",
+          "source_locator": "Introduction; Intervention",
+          "evidence_summary": "Dates the training to the earliest behaviour therapies; the programme covers styles of assertion, real-life practice, questioning thoughts, relaxation and saying no.",
+          "source_excerpt": null
+        },
+        {
+          "source": "speed-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes assertiveness training as a once popular, now neglected transdiagnostic intervention.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "definition",
+      "statement": "The tested programme's method: list situations from easiest to hardest, notice and question the thought that stops you, plan a short clear statement or a clear no without long excuses, rehearse it, try it for real starting with easier ones, and review how it went.",
+      "scope": "The CCI \"Assert Yourself\" workbook as adapted in one internet trial.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The step-by-step detail comes from the workbook, written by one of the trial's authors, so the steps and the trial are not independent."
+      ],
+      "evidence": [
+        {
+          "source": "hagberg-2023",
+          "stance": "supports",
+          "source_locator": "Intervention",
+          "evidence_summary": "The programme adapts the CCI workbook: real-life practice, questioning thoughts with behavioural experiments, relaxation, saying no and handling criticism.",
+          "source_excerpt": null
+        },
+        {
+          "source": "apa-assertiveness-training",
+          "stance": "supports",
+          "source_locator": "Entry: assertiveness training",
+          "evidence_summary": "Role play or behaviour rehearsal is used to prepare for real-life situations.",
+          "source_excerpt": null
+        },
+        {
+          "source": "cci-assert-yourself-4",
+          "stance": "supports",
+          "source_locator": "Module 4",
+          "evidence_summary": "Start in neutral situations; basic and empathic assertion, with a warning that \"but\" cancels the empathic part; repeating your point calmly; steady eye contact and an even pace.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "mechanism",
+      "statement": "In the training's own account, people stay unassertive because of unhelpful beliefs (\"saying no is selfish\", \"they won't like me\"), missing skills and anxiety in the moment; practising assertion in feared situations is thought to weaken that anxiety.",
+      "scope": "The training's own model, not a tested mechanism.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The trial did not test what made the programme work.",
+        "The trial and the workbook share an author, so the two sources are not independent."
+      ],
+      "evidence": [
+        {
+          "source": "hagberg-2023",
+          "stance": "supports",
+          "source_locator": "Introduction; Intervention",
+          "evidence_summary": "Links stress, anxiety and avoidance to gaps in assertive behaviour, and gives a conditioning rationale for practising in real situations.",
+          "source_excerpt": null
+        },
+        {
+          "source": "cci-assert-yourself-1",
+          "stance": "supports",
+          "source_locator": "Module 1, \"What stops us\"",
+          "evidence_summary": "Lists self-defeating beliefs, missing skills, and anxiety and stress as what holds people back.",
+          "source_excerpt": "It is uncaring, rude and selfish to say what you want"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "finding",
+      "statement": "A 2026 review pooling 12 randomised trials (503 people) found assertiveness training reduced social anxiety more than control groups, a medium effect (g = 0.62). Gender, length of training and region did not explain differences between trials.",
+      "scope": "Trials measuring social anxiety only; the kind of control group is not given in the abstract.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One review of small trials, read in abstract only.",
+        "Says nothing about outcomes other than social anxiety."
+      ],
+      "evidence": [
+        {
+          "source": "hede-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "12 trials, 503 participants, g = 0.62 (95% CI 0.32 to 0.92), no sign of publication bias; gender, length and region did not explain the spread.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "finding",
+      "statement": "In a trial of about 200 Swedish adults, an 8-week internet self-help programme raised healthy assertiveness and well-being compared with a waitlist; social anxiety fell in the guided version. Assertiveness gains were still there a year later, compared with untreated scores.",
+      "scope": "Adults recruited online in Sweden, mostly university-educated women.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One trial using self-report.",
+        "The one-year follow-up had no control group, since the waitlist had been treated by then.",
+        "Social anxiety fell clearly only in the guided version."
+      ],
+      "evidence": [
+        {
+          "source": "hagberg-2023",
+          "stance": "supports",
+          "source_locator": "Table 2; Results",
+          "evidence_summary": "Healthy assertiveness ES 1.00 and 0.95, well-being 0.70 and 0.76 at post; social anxiety 0.67 in the guided arm; assertiveness gains at one year compared with the waitlist's post scores.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "finding",
+      "statement": "In the same trial, aggressive ways of asserting, such as snapping or overriding, went down during the programme; the guided and unguided versions worked about equally well, and there was no clear effect on general worry.",
+      "scope": "The same Swedish internet trial.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One trial; the paper's abstract wrongly says aggressive assertiveness increased."
+      ],
+      "evidence": [
+        {
+          "source": "hagberg-2023",
+          "stance": "supports",
+          "source_locator": "Table 2; Results",
+          "evidence_summary": "Aggressive assertiveness ES -0.72 and -0.62 at post, -0.90 and -0.84 at follow-up; no significant guided versus unguided differences; general worry not significant.",
+          "source_excerpt": "Large negative effects"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "statement": "People asking for help underestimate how often others will say yes, by as much as half in some studies, partly because they overlook how awkward it is for the other person to refuse.",
+      "scope": "Direct requests for help, mostly by students in lab and field studies; not refusals.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "About asking for help only; it does not show that people won't mind being told no."
+      ],
+      "evidence": [
+        {
+          "source": "flynn-lake-2008",
+          "stance": "supports",
+          "source_locator": "Abstract; Studies 1-3",
+          "evidence_summary": "Six studies; help seekers underestimated compliance by as much as 50% and overlooked the social cost of refusing.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "People often misjudge how they came across: in negotiation studies, many who were seen as appropriately assertive wrongly believed they had come across as too pushy.",
+      "scope": "Negotiation studies from one lab.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Applying it to friends, family or partners goes beyond what was studied."
+      ],
+      "evidence": [
+        {
+          "source": "ames-wazlawek-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Four studies; many seen as appropriately assertive believed they were seen as over-assertive, called the line crossing illusion.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "statement": "Observers rate assertive replies as more appropriate and effective than passive or aggressive ones, but less polite than going along; adding a short sign of consideration for the other person made assertion seem kinder with no loss of effectiveness.",
+      "scope": "People rating scripted replies in a 1979 study.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Old study of ratings of written scenes, not real relationships."
+      ],
+      "evidence": [
+        {
+          "source": "woolfolk-dever-1979",
+          "stance": "supports",
+          "source_locator": "Abstract; Experiment 2",
+          "evidence_summary": "Assertion more appropriate and effective but less polite than nonassertion; assertion plus extra consideration was as effective and seen as kinder.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "statement": "Both too little and too much assertiveness carry costs: in leadership studies, people seen as very low or very high in assertiveness were rated less effective; too much tended to hurt relationships, too little to hold back results.",
+      "scope": "Workplace leaders rated by colleagues.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The study and the review come from the same lab."
+      ],
+      "evidence": [
+        {
+          "source": "ames-flynn-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A curvilinear link: high assertiveness harms relationships, low assertiveness hinders getting things done.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ames-lee-wazlawek-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Consequences of assertiveness are curvilinear; too little and too much are both problems.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "limitation",
+      "statement": "Assertion has a social cost as well as benefits: in rating studies it came across as less polite and less pleasant to receive than going along, and the balance is hard to get right. The research is old and mostly ratings of scripted scenes.",
+      "scope": "Rating studies and a review of assertiveness research.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Costs in real relationships were not measured."
+      ],
+      "evidence": [
+        {
+          "source": "woolfolk-dever-1979",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Assertion rated less polite, more hostile and less satisfying than nonassertion.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ames-lee-wazlawek-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes assertiveness as a balancing act with costs at both ends.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "statement": "Common belief: \"assertive is just a polite word for aggressive\". Correction: assertion states your needs while respecting the other person, and observers rate it as less hostile than aggression.",
+      "scope": "A common misreading of the idea.",
+      "epistemic_status": "theoretical",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "woolfolk-dever-1979",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Assertion rated more polite and less hostile than aggression.",
+          "source_excerpt": null
+        },
+        {
+          "source": "apa-assertiveness",
+          "stance": "supports",
+          "source_locator": "Entry: assertiveness",
+          "evidence_summary": "Defines assertiveness as an adaptive style that expresses feelings and needs directly.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "statement": "With a partner or family member who is violent or may be dangerous, speaking up or refusing may raise the risk of harm, and keeping quiet can be a way of staying safe. Zeph never pushes someone to confront such a person.",
+      "scope": "Studies of women experiencing partner abuse, mostly in the US and Canada.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The main study is correlational, and its resistance strategies include fighting back, not only calm speaking up.",
+        "The studies of silence are small or interview-based."
+      ],
+      "evidence": [
+        {
+          "source": "goodman-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "406 women followed for a year; some resistance strategies were linked with higher risk of further abuse.",
+          "source_excerpt": null
+        },
+        {
+          "source": "samardzic-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Silencing was more common where abuse was present and was described as strategic.",
+          "source_excerpt": null
+        },
+        {
+          "source": "baeza-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-silencing was the main strategy women used to deal with violence while staying in the relationship.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "Assertiveness is a choice, not a duty: what fits depends on the situation, and the training itself says there are moments, such as facing someone aggressive or violent right now, when a quieter approach is wiser.",
+      "scope": "General point about assertion; the violent-stranger example is a self-help workbook's advice.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The in-the-moment danger example comes only from the workbook; the research support is general."
+      ],
+      "evidence": [
+        {
+          "source": "hagberg-2023",
+          "stance": "supports",
+          "source_locator": "Full text, remark on assertion being situation-specific",
+          "evidence_summary": "Describes assertion as situation-specific and judged in context.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ames-lee-wazlawek-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Too much assertion can backfire; assertiveness is a balancing act.",
+          "source_excerpt": null
+        },
+        {
+          "source": "cci-assert-yourself-1",
+          "stance": "supports",
+          "source_locator": "Module 1, Myth 3",
+          "evidence_summary": "Knowing how to assert gives you the choice of when; with someone very aggressive or violent, asserting may put you at risk.",
+          "source_excerpt": "being assertive may place you at risk"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "What counts as acceptable directness differs between cultures, families and workplaces, and a direct no can carry real costs, to a job, a relationship or one's values; whether to assert is the person's own call.",
+      "scope": "A cautious point; no strong cross-cultural study was found.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Does not show that any particular culture is less assertive."
+      ],
+      "evidence": [
+        {
+          "source": "hagberg-2023",
+          "stance": "supports",
+          "source_locator": "Full text, remark on cultural influences",
+          "evidence_summary": "Notes cultural influences on what is considered acceptable behaviour in a family, community or society.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ames-flynn-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "High assertiveness can damage working relationships.",
+          "source_excerpt": null
+        },
+        {
+          "source": "cci-assert-yourself-1",
+          "stance": "supports",
+          "source_locator": "Module 1",
+          "evidence_summary": "Notes that some cultures value assertiveness less than Western society and advises weighing pros and cons.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "statement": "Most of the evidence is old, small and self-reported; research mostly stopped after the early 1980s, and the main modern trial drew mostly educated women through social media ads.",
+      "scope": "The assertiveness training research as a whole.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "hagberg-2023",
+          "stance": "supports",
+          "source_locator": "Introduction; Limitations",
+          "evidence_summary": "Few studies since the early 1980s; sample recruited via social media, 79-91% female, 70-74% university educated.",
+          "source_excerpt": null
+        },
+        {
+          "source": "speed-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Research on assertiveness training has diminished drastically.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "statement": "The tested programme left out people with more severe depression or already in treatment, so for someone who sounds very low or hopeless, or whose social fear stops most of their life, talking to a professional comes before or alongside this.",
+      "scope": "The internet trial's exclusion rules.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Being left out of a trial shows the practice was untested for these people, not that it harms them."
+      ],
+      "evidence": [
+        {
+          "source": "hagberg-2023",
+          "stance": "supports",
+          "source_locator": "Method, participants",
+          "evidence_summary": "Excluded people with PHQ-9 of 15 or more, those in other psychological treatment and recent medication changes.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "statement": "Nonviolent Communication, a popular cousin with overlapping steps, has thin evidence: a 2026 review of 31 studies found most lacked proper control groups and relied almost entirely on self-report, with modest benefits.",
+      "scope": "Quantitative studies of Nonviolent Communication training.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "lazzari-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "31 studies; most lacked adequate controls or randomisation; almost entirely self-report; benefits more modest than assumed.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "finding",
+      "statement": "The tested programmes ran for about 8 weeks: an internet trial over 8 weeks with practice homework, and a group trial of eight 90-minute sessions. No trial set how often to practise in daily life, and training length did not change results across trials.",
+      "scope": "One Swedish internet trial, one trial of Cairo students, and one review.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The group trial blended other skills with assertiveness.",
+        "Any weekly practice frequency is a suggestion, not something trials tested."
+      ],
+      "evidence": [
+        {
+          "source": "hagberg-2023",
+          "stance": "supports",
+          "source_locator": "Method, intervention",
+          "evidence_summary": "8 weeks of modules with homework; the guided arm got about 15 minutes of support a week; no practice frequency stated.",
+          "source_excerpt": null
+        },
+        {
+          "source": "elbarazi-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Eight 90-minute sessions of skills training including assertiveness for 100 students.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hede-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Length of training did not explain differences between trials.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-10T13:28:40.511460+00:00"
+  }
+}

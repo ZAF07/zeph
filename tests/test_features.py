@@ -20,7 +20,7 @@ from tests.fakes import (
     casual_planner_answer,
     without_times,
 )
-from tests.knowledge_base_helpers import BREATH_DEFINITION, publish_breath_entry
+from tests.knowledge_base_helpers import publish_breath_entry
 from tests.telegram_helpers import (
     OWNER_TELEGRAM_USER_ID,
     TELEGRAM_CHAT_ID,
@@ -599,9 +599,14 @@ def test_with_stickers_off_admins_still_add_stickers_in_chat(
     assert sticker["emoji"] == "🌊"
 
 
+BREATH_POINT = "Ask what the breath gives them that nothing else does."
+
+
 def choose_breath_entry(chat_model: ScriptedChatModel) -> None:
-    """Have the next Casual Plan choose the first knowledge entry listed."""
-    chat_model.script_casual_planner(casual_planner_answer(knowledge=[1]))
+    """Have the next Casual Plan choose the first knowledge entry and a point."""
+    chat_model.script_casual_planner(
+        casual_planner_answer(knowledge=[1], knowledge_point=BREATH_POINT)
+    )
 
 
 def test_with_knowledge_off_no_knowledge_goes_into_the_reply(
@@ -616,7 +621,6 @@ def test_with_knowledge_off_no_knowledge_goes_into_the_reply(
     admin = owner_headers(client, auth_verifier)
     publish_breath_entry(engine, embedder)
     connect_telegram(client, auth_verifier, chat_channel)
-    intro = seeded_settings["reply_knowledge_intro"]
     note = unavailable_note(seeded_settings, "Knowledge")
 
     choose_breath_entry(chat_model)
@@ -632,13 +636,12 @@ def test_with_knowledge_off_no_knowledge_goes_into_the_reply(
     choose_breath_entry(chat_model)
     back_on = reply_call(client, chat_model, "the breath helps me")
 
-    assert BREATH_DEFINITION in on.instructions
+    assert BREATH_POINT in on.instructions
     assert note not in on.instructions
-    assert BREATH_DEFINITION not in off.instructions
-    assert intro not in off.instructions
+    assert BREATH_POINT not in off.instructions
     assert knowledge_searches_while_off == 0
     assert note in off.instructions
-    assert BREATH_DEFINITION in back_on.instructions
+    assert BREATH_POINT in back_on.instructions
     assert note not in back_on.instructions
 
 
@@ -663,8 +666,8 @@ def test_with_knowledge_off_for_one_user_others_still_get_knowledge(
 
     assert status["works"] is False
     assert status["reason"] == "off_for_user"
-    assert BREATH_DEFINITION not in maya_call.instructions
-    assert BREATH_DEFINITION in owner_call.instructions
+    assert BREATH_POINT not in maya_call.instructions
+    assert BREATH_POINT in owner_call.instructions
 
 
 def test_check_ins_say_when_the_user_turned_them_off(

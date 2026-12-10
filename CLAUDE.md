@@ -63,6 +63,7 @@ The Dashboard UI design lives in `web/design/`. Its `README.md` is the build con
 - Read secrets and settings via `config.py`.
 - A migration that reloads a seed prompt uses `reload_prompt_unless_edited`, never a plain delete, so an Admin's edit is kept. See `src/companion/adapters/postgres/migrations/README.md`.
 - Checks: `pytest`, `ruff`, `ruff format` and `mypy`.
+- **Run only the related tests while working** (e.g. `uv run pytest tests/test_x.py tests/adapters/test_y.py`). Run the full suite (`uv run pytest` with no paths) **once**, after the rebase and before pushing or merging. A full run takes many minutes and loads the machine, and full runs from different worktrees take turns, so each extra one also holds up the other agents.
 
 ### TypeScript / Next.js (Dashboard, `web/`)
 
@@ -116,7 +117,7 @@ Every piece of work — feature, refactor, or bug — gets an issue file in `.sc
   1. Commit with clear messages.
   2. git fetch origin && git rebase origin/main
   3. Resolve any conflicts, keeping both sides' intent.
-  4. Run the full test suite and build. Fix failures.
+  4. Run the full test suite and build (the one full run for this task). Fix failures.
   5. git push -u origin HEAD
   6. Open a PR with `gh pr create --fill` (or tell me the branch is pushed).
   7. Clean up what you started: `cleanup.sh` for any run-dashboard session, then `make worktree-teardown`, which stops the worktree's stack and deletes its containers, images, network and database, and clears Docker build cache older than 48 hours. Leave nothing running.

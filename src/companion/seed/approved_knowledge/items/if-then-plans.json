@@ -1,0 +1,1375 @@
+{
+  "framework": {
+    "slug": "motivation-research",
+    "name": "Motivation research",
+    "domain": "psychology",
+    "description": "Research on how people set, pursue and avoid goals, including achievement motivation, fear of failure and how plans turn intentions into action (for example Elliot, Conroy, Gollwitzer).",
+    "purpose": "Explain why people hold back from or stall on what they want, and offer tested ways to turn an intention into action.",
+    "limitations": "Findings are average effects from studies, often with students and short follow-ups; they do not say why one person acts as they do, and motives are inferred, not seen."
+  },
+  "item": {
+    "slug": "if-then-plans",
+    "name": "If-then plans (\"when X happens, I'll do Y\")",
+    "type": "practice"
+  },
+  "version": {
+    "definition": "An if-then plan links one moment a person expects (\"If it's 9am and I sit at my desk…\") to one specific action (\"…then I'll open the report and write one line\"), in service of a goal they already want. Unlike a resolution, it names the moment and the action; unlike a timetable (\"gym, Tuesday 6pm\"), it is worded as \"if this happens, then I do that\".",
+    "explanation": "Many people know what they want to do but lose it in the moment: the day slips by, or the old habit wins when the moment comes. An if-then plan decides ahead of time what to do at one moment; the developers think this leaves less to decide when it arrives. On average it helps a little, more for goals the person really wants and much less for goals they feel they \"should\" do. Zeph could explore which goal matters most to them right now, what moment usually knocks them off course, and what small action they would like to do instead at that moment.",
+    "mechanism": "The developers' account (Gollwitzer and colleagues) is that the plan makes the \"if\" moment easier to notice and ties it firmly to the \"then\" action, so the action can start with little deliberation when the moment comes; their tests of this are mostly lab tasks. Across 642 tests, plans helped what people did by a small amount on average (d = .27), and after correcting for studies that likely went unpublished the true average may be smaller still (about d = .15). Effects were smaller in daily life than in the lab, and smaller when plans were made on paper or online than with a person; they were close to nothing for exercise when people only weakly wanted the goal, and an independent gym trial found a planning prompt made no difference to visits.",
+    "components": [
+      {
+        "name": "The goal",
+        "description": "Something the person already wants to reach; the plan serves it and does not replace it."
+      },
+      {
+        "name": "The \"if\"",
+        "description": "One clear moment they will recognise: a time and place, or the moment the usual obstacle shows up."
+      },
+      {
+        "name": "The \"then\"",
+        "description": "One small action they will do at that moment, worded as something to do."
+      }
+    ],
+    "indicators": [
+      "says \"I keep meaning to start, but the day just goes by\" about a task they really want done",
+      "has made the same resolution several times, still wants it, and says it fades within days",
+      "describes the same predictable moment knocking them off course each time (\"every time my mum calls, my evening is gone\") and says they want to keep that time for something else",
+      "says they know what they want to do at a tricky moment, but do the old thing when it comes, like opening their phone or reaching for snacks",
+      "says worry or self-doubt takes over at one set moment, like walking into an exam or opening a hard email, and wants to handle it differently"
+    ],
+    "applicability": [
+      "When someone names a goal they clearly want but keep not starting, or a habit they want to swap at a particular moment, and they ask for something practical to try.",
+      "When the same predictable moment, feeling or distraction keeps knocking them off course, and the obstacle is something they can respond to rather than a real lack of time, money or access.",
+      "When someone keeps putting off a task, as one small step to try: plans helped people who often procrastinate turn up as much as others, but no study tested plans on the bad-feeling loop behind putting things off.",
+      "When fear of failing or self-doubt hits at a set moment, plans like \"then I'll tell myself I can solve it\" raised test scores, and plans to ignore distractions helped test-anxious students, in a few studies; no study measured fear of failing itself. Go gently: plans backfired in one study for people who feel others expect them to be perfect, and \"focus harder\" plans hurt very anxious students in another."
+    ],
+    "limitations": [
+      "A common belief is that if-then plans have big effects for almost anyone. In fact the average effect is small to moderate, smaller after allowing for studies that likely went unpublished (studies that found nothing are less often published, which makes the average look bigger), smaller in daily life than in the lab, smaller on paper or online than with a person, and close to nothing without real wanting. Zeph offers it as something that may help a little, not a sure fix.",
+      "More detail is not better: comparing studies, adding how or for how long went with a smaller effect, and planning for several goals at once can lower commitment. A short plan seems to work at least as well.",
+      "Plans to \"ignore my feelings\" helped in some lab studies, but results varied widely; Zeph never suggests pushing feelings away in general. For worry or distraction, the \"then\" can be \"carry on with the next step\", \"set the distraction aside\" or \"tell myself to keep calm\".",
+      "Not the same as a resolution (\"I'll exercise more\"), which names the goal but not the moment, or a timetable (\"gym, Tuesday 6pm\"), which tended to do less well than true if-then wording. For a repeated habit like exercise, one quick plan may not be enough: an independent gym trial found a planning prompt made no difference.",
+      "A goal that stalls, or a plan that doesn't fire, says nothing about someone's willpower or character. Goals stall for many reasons, including real limits on time or money, or a goal that isn't really theirs; Zeph explores which it is rather than assuming.",
+      "Most of the research comes from the method's developers; independent reviews also find benefits, but smaller or limited to some areas. No study tested plans made in a chat with an AI, and plans made with a person did better than on paper or online, so Zeph doesn't expect the larger sizes.",
+      "One large online trial found it helped learners in individualist countries but not collectivist ones (an exploratory finding), so Zeph doesn't assume this way of planning suits everyone's life or values.",
+      "No trial tested how long to keep using a plan before judging it; looking back after the moment has come a few times is a sensible check, not a tested time."
+    ],
+    "aliases": [
+      "implementation intentions",
+      "implementation intention",
+      "if-then planning",
+      "when-then plan",
+      "if-then plan"
+    ],
+    "content": {},
+    "steps": [
+      {
+        "do": "Pick one goal you really want to reach, not one you feel you \"should\" want. If it turns out to be a should, pause and talk about what you do want first.",
+        "how_long": "about 1 minute",
+        "notice": "How much you actually want this, in your own words, not how much you think you ought to."
+      },
+      {
+        "do": "Picture for a moment the best thing about reaching it, then the main thing that usually gets in the way: a moment, a feeling or a habit.",
+        "how_long": "2 to 3 minutes",
+        "notice": "Whether the obstacle is predictable and something you can respond to, rather than a hard limit like no time or no money."
+      },
+      {
+        "do": "Choose the \"if\": a clear time and place (\"at 9am when I sit at my desk\") or the obstacle moment itself (\"when I feel the pull to check my phone\"). Zeph can offer a few example moments for you to pick from or change.",
+        "how_long": "about 1 minute",
+        "notice": "Whether you would clearly recognise that moment when it comes, without having to think about it."
+      },
+      {
+        "do": "Choose the \"then\": one small action you will do. Wording it as something to do, rather than a \"won't\", tends to be the safer choice. For worry or distraction, try \"carry on with the next step\", \"set the distraction aside\" or \"tell myself to keep calm\".",
+        "how_long": "about 1 minute",
+        "notice": "If your \"then\" says \"won't\", an action you will do may be the safer choice; if it says \"focus harder\", one small study found this can backfire when very anxious."
+      },
+      {
+        "do": "Put both halves into one short sentence: \"If [moment], then I will [action].\" Leave out extra detail about exactly how or for how long.",
+        "how_long": "under a minute",
+        "notice": "That the sentence is short enough to remember without looking it up."
+      },
+      {
+        "do": "Say the plan to yourself once, picturing the moment and then the action.",
+        "how_long": "about 30 seconds",
+        "notice": "Whether you can picture the moment clearly; saying it over many times didn't seem to add anything."
+      },
+      {
+        "do": "When the moment comes, do the action. Keep to this one plan for now, rather than making plans for several goals at once.",
+        "how_long": "each time the moment comes",
+        "notice": "Whether the action starts without much arguing with yourself, and any sense that it is all getting too much."
+      },
+      {
+        "do": "After the moment has come a few times, look back: did the plan fire? If not, change the \"if\" or make the \"then\" smaller.",
+        "how_long": "a few minutes",
+        "notice": "What actually happened at the moment, treating a miss as information about the plan, not about you."
+      }
+    ],
+    "dose": {
+      "how_long": "about 5 to 10 minutes to make one plan, then a few seconds each time it is used",
+      "how_often": "use it each time the \"if\" moment comes",
+      "try_for": "no tested period: studies mostly checked results within a few weeks, so look back after the moment has come a few times",
+      "fact_check_id": "FC-021"
+    },
+    "signs_its_working": [
+      "They start the planned action when the moment comes, without a long argument with themselves first.",
+      "They notice the trigger moment more often, like \"I caught myself reaching for my phone at nine.\"",
+      "They get going on the task they used to put off, or turn up when they said they would.",
+      "They stay on track when the usual craving, distraction or worry shows up.",
+      "They feel a little calmer at a moment that used to throw them, when their plan was to tell themselves to keep calm."
+    ],
+    "obstacles": [
+      {
+        "obstacle": "The goal isn't really theirs",
+        "feels_like": "The plan sits there and never fires, and they feel vaguely guilty about it.",
+        "way_through": "Go back to the goal: pick one they actually want, or let this one go for now."
+      },
+      {
+        "obstacle": "Too many plans at once",
+        "feels_like": "Planning for everything at once makes it all feel heavier, and they drop the lot.",
+        "way_through": "Make one plan for the one thing that matters most this week."
+      },
+      {
+        "obstacle": "A vague \"if\"",
+        "feels_like": "The moment slips by unnoticed, because \"in the evening\" never quite arrives.",
+        "way_through": "Tie the \"if\" to a clear time and place, or to a feeling they reliably notice."
+      },
+      {
+        "obstacle": "A \"won't\" plan",
+        "feels_like": "They keep thinking about the thing they said they wouldn't do, and the pull gets stronger.",
+        "way_through": "Change the \"then\" to something to do instead, like \"then I'll make a cup of tea\", which tends to be the safer choice."
+      },
+      {
+        "obstacle": "A hard limit in the way",
+        "feels_like": "There is no time, money or access, so the plan feels pointless from the start.",
+        "way_through": "A plan can't create time or money; deal with the practical problem first, or make the goal smaller."
+      },
+      {
+        "obstacle": "Missing the moment feels like failing",
+        "feels_like": "One missed moment turns into \"I'm hopeless at this\" and they want to give up.",
+        "way_through": "Treat the miss as information: was the moment unclear, or the action too big? Change the plan and try again."
+      },
+      {
+        "obstacle": "A repeated habit doesn't budge",
+        "feels_like": "They made one plan for exercise, and a few weeks later nothing has changed.",
+        "way_through": "One quick plan often isn't enough for a repeated habit; look at the plan again and add other support."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "They say they feel others expect them to be perfect, or talk about their goals with harsh self-criticism.",
+        "why": "One study found plans may backfire for people who feel this way and raise bad feelings; go gently, explore the pressure first, and offer a plan only lightly, if at all.",
+        "fact_check_id": "FC-023"
+      },
+      {
+        "situation": "The goal is one they say they should do but don't really want.",
+        "why": "Plans seem to do little without real wanting; explore what they actually want before making any plan.",
+        "fact_check_id": "FC-030"
+      },
+      {
+        "situation": "What gets in the way is a real-world limit, like no time, money, internet or childcare.",
+        "why": "In one large trial plans didn't help with these obstacles; a plan can't create time or money, so help with the practical problem or point to practical support.",
+        "fact_check_id": "FC-027"
+      },
+      {
+        "situation": "They are in crisis, at risk of harm, or say their distress feels overwhelming.",
+        "why": "If-then plans have not been tested as crisis help and may not suit this moment; follow Zeph's safety path and suggest professional support.",
+        "fact_check_id": "FC-029"
+      },
+      {
+        "situation": "They want to plan to \"not do\" a strong habit, like \"if I see biscuits, I won't eat them\".",
+        "why": "Evidence is mixed: in eating studies such plans strengthened the habit, though across many studies they helped a little; suggest naming something to do instead, as the safer choice.",
+        "fact_check_id": "FC-024"
+      },
+      {
+        "situation": "They feel very anxious under test-like pressure and want a plan to \"try harder to focus\".",
+        "why": "In one small study this kind of plan may have hurt highly anxious students more; suggest a plan to set the distraction aside and carry on instead.",
+        "fact_check_id": "FC-025"
+      }
+    ]
+  },
+  "links": {
+    "targets": [
+      "procrastination-as-mood-repair",
+      "fear-of-failure"
+    ]
+  },
+  "sources": [
+    {
+      "key": "gollwitzer-1999",
+      "title": "Implementation intentions: Strong effects of simple plans",
+      "authors": [
+        "Peter M. Gollwitzer"
+      ],
+      "publication_year": 1999,
+      "type": "review",
+      "doi": "10.1037/0003-066x.54.7.493",
+      "url": "https://doi.org/10.1037/0003-066x.54.7.493",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "American Psychologist",
+        "note": "Abstract and opening read."
+      }
+    },
+    {
+      "key": "hagger-luszczynska-2014",
+      "title": "Implementation intention and action planning interventions in health contexts: State of the research and proposals for the way forward",
+      "authors": [
+        "Martin S. Hagger",
+        "Aleksandra Luszczynska"
+      ],
+      "publication_year": 2014,
+      "type": "review",
+      "doi": "10.1111/aphw.12017",
+      "url": "https://doi.org/10.1111/aphw.12017",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Applied Psychology: Health and Well-Being",
+        "note": "Independent of the method's developers."
+      }
+    },
+    {
+      "key": "sheeran-webb-gollwitzer-2005",
+      "title": "The interplay between goal intentions and implementation intentions",
+      "authors": [
+        "Paschal Sheeran",
+        "Thomas L. Webb",
+        "Peter M. Gollwitzer"
+      ],
+      "publication_year": 2005,
+      "type": "journal_article",
+      "doi": "10.1177/0146167204271308",
+      "url": "https://doi.org/10.1177/0146167204271308",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "wieber-thurmer-gollwitzer-2015",
+      "title": "Promoting the translation of intentions into action by implementation intentions: Behavioral effects and physiological correlates",
+      "authors": [
+        "Frank Wieber",
+        "J. Lukas Thürmer",
+        "Peter M. Gollwitzer"
+      ],
+      "publication_year": 2015,
+      "type": "review",
+      "doi": "10.3389/fnhum.2015.00395",
+      "url": "https://doi.org/10.3389/fnhum.2015.00395",
+      "publisher": "Frontiers Media SA",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Human Neuroscience"
+      }
+    },
+    {
+      "key": "sheeran-listrom-gollwitzer-2024",
+      "title": "The when and how of planning: Meta-analysis of the scope and components of implementation intentions in 642 tests",
+      "authors": [
+        "Paschal Sheeran",
+        "Olivia Listrom",
+        "Peter M. Gollwitzer"
+      ],
+      "publication_year": 2025,
+      "type": "meta_analysis",
+      "doi": "10.1080/10463283.2024.2334563",
+      "url": "https://doi.org/10.1080/10463283.2024.2334563",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "European Review of Social Psychology",
+        "note": "Online 2024, issue 2025. Full text read from the open copy; by the method's developers."
+      }
+    },
+    {
+      "key": "webb-sheeran-2007",
+      "title": "How do implementation intentions promote goal attainment? A test of component processes",
+      "authors": [
+        "Thomas L. Webb",
+        "Paschal Sheeran"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1016/j.jesp.2006.02.001",
+      "url": "https://doi.org/10.1016/j.jesp.2006.02.001",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Experimental Social Psychology",
+        "note": "Metadata only; result as described in Sheeran et al. 2024."
+      }
+    },
+    {
+      "key": "belanger-gravel-2013",
+      "title": "A meta-analytic review of the effect of implementation intentions on physical activity",
+      "authors": [
+        "Ariane Bélanger-Gravel",
+        "Gaston Godin",
+        "Steve Amireault"
+      ],
+      "publication_year": 2013,
+      "type": "meta_analysis",
+      "doi": "10.1080/17437199.2011.560095",
+      "url": "https://doi.org/10.1080/17437199.2011.560095",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Health Psychology Review",
+        "note": "Online 2011, issue 2013. Independent of the method's developers."
+      }
+    },
+    {
+      "key": "wang-wang-gai-2021",
+      "title": "A meta-analysis of the effects of mental contrasting with implementation intentions on goal attainment",
+      "authors": [
+        "Guoxia Wang",
+        "Yi Wang",
+        "Xiaosong Gai"
+      ],
+      "publication_year": 2021,
+      "type": "meta_analysis",
+      "doi": "10.3389/fpsyg.2021.565202",
+      "url": "https://doi.org/10.3389/fpsyg.2021.565202",
+      "publisher": "Frontiers Media SA",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology",
+        "note": "Independent of the method's developers."
+      }
+    },
+    {
+      "key": "carrera-2018",
+      "title": "The limits of simple implementation intentions: Evidence from a field experiment on making plans to exercise",
+      "authors": [
+        "Mariana Carrera",
+        "Heather Royer",
+        "Mark Stehr",
+        "Justin Sydnor",
+        "Dmitry Taubinsky"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1016/j.jhealeco.2018.09.002",
+      "url": "https://doi.org/10.1016/j.jhealeco.2018.09.002",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Health Economics",
+        "note": "Abstract read from the authors' copy; independent of the method's developers."
+      }
+    },
+    {
+      "key": "oettingen-2012",
+      "title": "Future thought and behaviour change",
+      "authors": [
+        "Gabriele Oettingen"
+      ],
+      "publication_year": 2012,
+      "type": "review",
+      "doi": "10.1080/10463283.2011.643698",
+      "url": "https://doi.org/10.1080/10463283.2011.643698",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "European Review of Social Psychology",
+        "note": "Abstract only."
+      }
+    },
+    {
+      "key": "achtziger-2008",
+      "title": "Implementation intentions and shielding goal striving from unwanted thoughts and feelings",
+      "authors": [
+        "Anja Achtziger",
+        "Peter M. Gollwitzer",
+        "Paschal Sheeran"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1177/0146167207311201",
+      "url": "https://doi.org/10.1177/0146167207311201",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "kizilcec-cohen-2017",
+      "title": "Eight-minute self-regulation intervention raises educational attainment at scale in individualist but not collectivist cultures",
+      "authors": [
+        "René F. Kizilcec",
+        "Geoffrey L. Cohen"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1073/pnas.1611898114",
+      "url": "https://doi.org/10.1073/pnas.1611898114",
+      "publisher": "National Academy of Sciences",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Proceedings of the National Academy of Sciences",
+        "note": "Full text read; independent of the method's developers."
+      }
+    },
+    {
+      "key": "powers-koestner-topciu-2005",
+      "title": "Implementation intentions, perfectionism, and goal progress: Perhaps the road to hell is paved with good intentions",
+      "authors": [
+        "Theodore A. Powers",
+        "Richard Koestner",
+        "Raluca A. Topciu"
+      ],
+      "publication_year": 2005,
+      "type": "journal_article",
+      "doi": "10.1177/0146167204272311",
+      "url": "https://doi.org/10.1177/0146167204272311",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin",
+        "note": "Abstract only."
+      }
+    },
+    {
+      "key": "adriaanse-2011",
+      "title": "Planning what not to eat: Ironic effects of implementation intentions negating unhealthy habits",
+      "authors": [
+        "Marieke A. Adriaanse",
+        "Johanna M. F. van Oosten",
+        "Denise T. D. de Ridder",
+        "John B. F. de Wit",
+        "Catharine Evers"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1177/0146167210390523",
+      "url": "https://doi.org/10.1177/0146167210390523",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "parks-stamm-2010",
+      "title": "Implementation intentions and test anxiety: Shielding academic performance from distraction",
+      "authors": [
+        "Elizabeth J. Parks-Stamm",
+        "Peter M. Gollwitzer",
+        "Gabriele Oettingen"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1016/j.lindif.2009.09.001",
+      "url": "https://doi.org/10.1016/j.lindif.2009.09.001",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Learning and Individual Differences",
+        "note": "Author copy read."
+      }
+    },
+    {
+      "key": "dalton-spiller-2012",
+      "title": "Too much of a good thing: The benefits of implementation intentions depend on the number of goals",
+      "authors": [
+        "Amy N. Dalton",
+        "Stephen A. Spiller"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1086/664500",
+      "url": "https://doi.org/10.1086/664500",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consumer Research"
+      }
+    },
+    {
+      "key": "toli-webb-hardy-2016",
+      "title": "Does forming implementation intentions help people with mental health problems to achieve goals? A meta-analysis of experimental studies with clinical and analogue samples",
+      "authors": [
+        "Agoro Toli",
+        "Thomas L. Webb",
+        "Gillian E. Hardy"
+      ],
+      "publication_year": 2016,
+      "type": "meta_analysis",
+      "doi": "10.1111/bjc.12086",
+      "url": "https://doi.org/10.1111/bjc.12086",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "British Journal of Clinical Psychology"
+      }
+    },
+    {
+      "key": "bayer-gollwitzer-2007",
+      "title": "Boosting scholastic test scores by willpower: The role of implementation intentions",
+      "authors": [
+        "Ute C. Bayer",
+        "Peter M. Gollwitzer"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1080/15298860600662056",
+      "url": "https://doi.org/10.1080/15298860600662056",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Self and Identity",
+        "note": "Abstract only."
+      }
+    },
+    {
+      "key": "owens-bowman-dill-2008",
+      "title": "Overcoming procrastination: The effect of implementation intentions",
+      "authors": [
+        "Shane Gregory Owens",
+        "Christine G. Bowman",
+        "Charles A. Dill"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1111/j.1559-1816.2007.00309.x",
+      "url": "https://doi.org/10.1111/j.1559-1816.2007.00309.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Applied Social Psychology",
+        "note": "Abstract only; independent of the method's developers."
+      }
+    },
+    {
+      "key": "oettingen-2015",
+      "title": "Self-regulation of time management: Mental contrasting with implementation intentions",
+      "authors": [
+        "Gabriele Oettingen",
+        "Heather Barry Kappes",
+        "Katie B. Guttenberg",
+        "Peter M. Gollwitzer"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1002/ejsp.2090",
+      "url": "https://doi.org/10.1002/ejsp.2090",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "European Journal of Social Psychology",
+        "note": "Abstract only."
+      }
+    },
+    {
+      "key": "varley-webb-sheeran-2011",
+      "title": "Making self-help more helpful: A randomized controlled trial of the impact of augmenting self-help materials with implementation intentions on promoting the effective self-management of anxiety symptoms",
+      "authors": [
+        "Rachel Varley",
+        "Thomas L. Webb",
+        "Paschal Sheeran"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1037/a0021889",
+      "url": "https://doi.org/10.1037/a0021889",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consulting and Clinical Psychology",
+        "note": "Abstract only."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "An if-then plan links a moment you expect (\"If situation X comes up…\") to one specific action (\"…then I will do Y\"), in service of a goal you already hold.",
+      "scope": "How the term \"implementation intention\" is used across research groups.",
+      "epistemic_status": "well_established",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "gollwitzer-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines implementation intentions as plans that link expected critical situations to goal-directed responses.",
+          "source_excerpt": "Whenever situation x arises, I will initiate the goal-directed response y!"
+        },
+        {
+          "source": "hagger-luszczynska-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An independent review defines implementation intentions and action planning and recommends the if-then form.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "An if-then plan serves a goal and does not replace it: the goal says what you want to reach; the plan says when, where and what you will do to get there.",
+      "scope": "Drawn mainly by the method's developers.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The goal-versus-plan distinction comes mostly from one research group."
+      ],
+      "evidence": [
+        {
+          "source": "gollwitzer-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Contrasts goal intentions (\"I strongly intend to do x\") with implementation intentions.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sheeran-webb-gollwitzer-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Shows the effects of plans depend on the goal intentions they serve.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "mechanism",
+      "statement": "The developers' account: the plan makes the \"if\" moment easier to notice and ties it firmly to the \"then\" action, so the action can start with little deliberation when the moment comes.",
+      "scope": "Mostly lab tasks, tested by the developers and close co-authors.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "This is the researchers' explanation; the tests that support it are lab studies from the same group."
+      ],
+      "evidence": [
+        {
+          "source": "gollwitzer-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Plans hand control of the response to expected cues, which then trigger it automatically.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wieber-thurmer-gollwitzer-2015",
+          "stance": "supports",
+          "source_locator": "Review",
+          "evidence_summary": "Proposes high accessibility of the situation and a strong situation-action link, with behavioural and physiological support.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sheeran-listrom-gollwitzer-2024",
+          "stance": "supports",
+          "source_locator": "Mechanisms section",
+          "evidence_summary": "Reports that cue accessibility and cue-response links mediate the effect of plans.",
+          "source_excerpt": "direct evidence that cue accessibility and cue-response links mediate the impact"
+        },
+        {
+          "source": "webb-sheeran-2007",
+          "stance": "supports",
+          "source_locator": "Whole paper (metadata only)",
+          "evidence_summary": "The mediation test itself, as described in Sheeran et al. 2024.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "finding",
+      "statement": "Across 642 tests, making if-then plans helped on average: a small effect on what people did (d = .27), larger effects on thinking tasks (d = .47) and on managing feelings (d = .66); the overall average was d = .36.",
+      "scope": "Mixed lab and field studies, mostly adults and students.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Always read with the publication-bias correction (FC-006): the true average may be smaller.",
+        "The review is by the method's developers."
+      ],
+      "evidence": [
+        {
+          "source": "sheeran-listrom-gollwitzer-2024",
+          "stance": "supports",
+          "source_locator": "Results; Table 1",
+          "evidence_summary": "d = .36 across 642 tests; behaviour change .27, cognitive .47, affect .66.",
+          "source_excerpt": null
+        },
+        {
+          "source": "belanger-gravel-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Independent review of 26 physical activity studies: d = .31 after the intervention, .24 at follow-up, small to medium.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "limitation",
+      "statement": "The 642-test review found a lot of publication bias. A method that corrects for it still found plans help, but put the average effect at about d = .15, which is small, with big differences between studies.",
+      "scope": "The 642-test review; an independent review of a related method found the same pattern.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Different correction methods gave different sizes, so the true size is uncertain."
+      ],
+      "evidence": [
+        {
+          "source": "sheeran-listrom-gollwitzer-2024",
+          "stance": "supports",
+          "source_locator": "Publication bias; Limitations",
+          "evidence_summary": "Egger's test showed substantial bias; the bias-robust estimate was d = .15, small and highly varied; the authors say caution is warranted.",
+          "source_excerpt": "caution is warranted"
+        },
+        {
+          "source": "wang-wang-gai-2021",
+          "stance": "supports",
+          "source_locator": "Publication bias",
+          "evidence_summary": "Independent review of mental contrasting with plans also found publication bias; g fell from .34 to .24.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "statement": "If-then plans help mainly when the person really wants the goal: in experiments they helped with strong goal intentions but not weak ones, and in exercise studies they did little for people with weak intentions.",
+      "scope": "Lab experiments and exercise studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Across all outcomes the effect with weak intentions is much smaller, not proven to be zero."
+      ],
+      "evidence": [
+        {
+          "source": "sheeran-webb-gollwitzer-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Plans raised goal attainment when goal intentions were strong but not when they were weak.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sheeran-listrom-gollwitzer-2024",
+          "stance": "supports",
+          "source_locator": "Moderators",
+          "evidence_summary": "Motivation moderated the effect; for physical activity, strong intentions d = .31, weak about zero.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "Effects were smaller in everyday settings than in the lab (d = .27 vs .49), and smaller when plans were made on paper or online than with a person; plans did not reliably raise vaccination or voting.",
+      "scope": "Comparisons across studies; no study tested plans made with a chatbot.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "These are comparisons between different studies, not head-to-head tests."
+      ],
+      "evidence": [
+        {
+          "source": "sheeran-listrom-gollwitzer-2024",
+          "stance": "supports",
+          "source_locator": "Table 2",
+          "evidence_summary": "Lab .49, field .27; paper .35, online .31, in person .53; vaccination and voting not reliably above zero.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wang-wang-gai-2021",
+          "stance": "supports",
+          "source_locator": "Moderators",
+          "evidence_summary": "Independent: sessions led by a person did better (g = .465) than written ones (g = .277).",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "limitation",
+      "statement": "In a field trial with 877 gym members, a simple prompt to plan which days and times to go had no effect on gym visits, even though most believed planning helps.",
+      "scope": "One trial, gym members, visits measured from check-in records.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The plan was a schedule of days and times, not a true if-then plan."
+      ],
+      "evidence": [
+        {
+          "source": "carrera-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A planning prompt had no effect on gym attendance.",
+          "source_excerpt": "a tightly estimated null effect even though the majority of subjects believed that planning is helpful"
+        },
+        {
+          "source": "sheeran-listrom-gollwitzer-2024",
+          "stance": "supports",
+          "source_locator": "Health behaviours",
+          "evidence_summary": "Physical activity had a lower effect (d = .14) than other behaviours.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "statement": "Plans worded as a true \"If… then I will…\" tended to do better than plans written as a timetable (d = .43 vs .29), and an independent review recommends the if-then form.",
+      "scope": "Comparisons across studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Not tested head to head."
+      ],
+      "evidence": [
+        {
+          "source": "sheeran-listrom-gollwitzer-2024",
+          "stance": "supports",
+          "source_locator": "Table 3",
+          "evidence_summary": "Contingent plans .43 vs schedule plans .29.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hagger-luszczynska-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Recommends that planning interventions use if-then plans.",
+          "source_excerpt": "Optimally effective planning interventions should adopt 'if-then' plans"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "finding",
+      "statement": "Comparing studies, plans naming both a time and a place did better, saying the plan over at least once went with larger effects (more often added nothing), and adding how or for how long went with a smaller effect.",
+      "scope": "Subgroup comparisons across studies in one review.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Tips, not proven rules: the authors call for experiments that test them directly."
+      ],
+      "evidence": [
+        {
+          "source": "sheeran-listrom-gollwitzer-2024",
+          "stance": "supports",
+          "source_locator": "Table 4 and text",
+          "evidence_summary": "Time and place .46; time, place and how or how long .24; any rehearsal .45 vs none .33, no gain from more rehearsals.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "finding",
+      "statement": "When people chose the \"if\" moment entirely by themselves, plans had a small effect on average; researchers suggest guiding people, for example by offering example moments to pick from.",
+      "scope": "20 tests compared across studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "People naming their own obstacle still works in mental contrasting (FC-013), so self-made plans can help too."
+      ],
+      "evidence": [
+        {
+          "source": "sheeran-listrom-gollwitzer-2024",
+          "stance": "supports",
+          "source_locator": "Table 4; Discussion",
+          "evidence_summary": "Cues specified by the participant d = .16; suggests a curated list of cues to select from.",
+          "source_excerpt": "present a curated list of cues from which participants can select"
+        },
+        {
+          "source": "hagger-luszczynska-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Recommends plans include examples of cues and be guided rather than user-defined.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "finding",
+      "statement": "Picturing the wished-for outcome, then the main obstacle, then making an if-then plan for it (mental contrasting, or WOOP) helped people reach goals in 21 studies (g = .34, about .24 after correcting for bias).",
+      "scope": "21 studies; many from the developer's lab.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Publication bias was found; sessions led by a person worked better than written ones."
+      ],
+      "evidence": [
+        {
+          "source": "wang-wang-gai-2021",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "21 studies, 15,907 participants; g = .336; trim-and-fill g = .242.",
+          "source_excerpt": null
+        },
+        {
+          "source": "oettingen-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Theory and intervention studies of mental contrasting.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "finding",
+      "statement": "Plans can help with feelings in the moment: plans set off by feeling worried, or whose action was \"tell myself to keep calm\", helped on average, and two field studies found plans protected diet and sport goals from cravings.",
+      "scope": "Mostly lab studies by the developers; two field experiments.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The keep-calm figure rests on 14 tests, mostly in the lab."
+      ],
+      "evidence": [
+        {
+          "source": "sheeran-listrom-gollwitzer-2024",
+          "stance": "supports",
+          "source_locator": "Table 4",
+          "evidence_summary": "Cue of feeling threatened or worried .44 (18 tests); response \"I will keep calm\" .69 (14 tests).",
+          "source_excerpt": null
+        },
+        {
+          "source": "achtziger-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Two field experiments: plans aimed at cravings and disruptive inner states raised goal attainment.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "finding",
+      "statement": "As studies used them, a plan was made once in a short session (an online version took a median of about 7 to 8 minutes), sometimes said over once or twice, and results were mostly checked within about a month.",
+      "scope": "What trials did, across many studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Describes what trials did, not a tested best dose; no trial compared doses."
+      ],
+      "evidence": [
+        {
+          "source": "kizilcec-cohen-2017",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Two trials with 17,963 learners; median 8.0 and 6.6 minutes.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wang-wang-gai-2021",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Most studies applied the method only during the session; few asked for daily practice.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sheeran-listrom-gollwitzer-2024",
+          "stance": "supports",
+          "source_locator": "Method; Table 2",
+          "evidence_summary": "539 of 636 tests measured outcomes within 4 weeks; rehearsal once to three times.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "statement": "No trial tested how long to keep using a plan or when to judge whether it is working; reviewing or remaking the plan later is a recommendation, not a tested dose.",
+      "scope": "The research as a whole.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "An absence of evidence."
+      ],
+      "evidence": [
+        {
+          "source": "hagger-luszczynska-2014",
+          "stance": "supports",
+          "source_locator": "Abstract; proposals",
+          "evidence_summary": "Recommends boosters and calls for long-term follow-up.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sheeran-listrom-gollwitzer-2024",
+          "stance": "supports",
+          "source_locator": "Table 2",
+          "evidence_summary": "Follow-up periods ranged from immediate to months; no comparison of doses.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "In two studies, if-then plans backfired for people who feel others demand perfection of them: they made less progress on personal goals and planning raised bad feelings.",
+      "scope": "One paper, two studies, students' self-reported goal progress.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Not replicated either way; a caution, not a rule.",
+        "The authors suggest plans may not suit people with self-critical tendencies."
+      ],
+      "evidence": [
+        {
+          "source": "powers-koestner-topciu-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Found a backfire effect for people high in socially prescribed perfectionism; planning aroused negative feelings.",
+          "source_excerpt": "may be contra-indicated for individuals with self-critical tendencies"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "statement": "Findings on \"won't\" plans are mixed: in eating studies, \"If X, then I won't do Y\" strengthened the habit, most when it was strong; across many studies, though, \"don't do\" plans helped a little on average.",
+      "scope": "The backfire comes from eating-habit studies; the average from a large review.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Contested; naming a replacement action is the safer choice, not a rule."
+      ],
+      "evidence": [
+        {
+          "source": "adriaanse-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Negation plans produced ironic rebound in thoughts and behaviour compared with replacement plans, most with strong habits.",
+          "source_excerpt": "cognitive ironic rebound effects as well as behavioral ironic rebound effects"
+        },
+        {
+          "source": "sheeran-listrom-gollwitzer-2024",
+          "stance": "supports",
+          "source_locator": "Table 4",
+          "evidence_summary": "\"Do not perform a behaviour\" responses d = .29 (18 tests), small but positive.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "limitation",
+      "statement": "In one study of test-anxious students, plans to ignore distractions helped more the more anxious they were, while plans to \"focus harder on the task\" hurt their performance more the more anxious they were.",
+      "scope": "One small study, one maths task, by the developers.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "A single study; a caution, not a rule."
+      ],
+      "evidence": [
+        {
+          "source": "parks-stamm-2010",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Ignore-distraction plans helped more with rising anxiety; task-focus plans increasingly hurt.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "limitation",
+      "statement": "Planning for several goals at once can backfire: in lab and field experiments, detailed plans for several goals made it all seem harder and lowered commitment.",
+      "scope": "One paper's experiments.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "No best number of plans has been found."
+      ],
+      "evidence": [
+        {
+          "source": "dalton-spiller-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Benefits of planning for one goal did not extend to several; planning highlighted difficulty and weakened commitment.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sheeran-listrom-gollwitzer-2024",
+          "stance": "supports",
+          "source_locator": "Moderators",
+          "evidence_summary": "Number of plans was confounded with outcome type; no best number found.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "statement": "In two large online-course trials, mental contrasting with plans helped only when the main obstacle was a predictable everyday duty, not lack of time or a practical limit, and helped in individualist but not collectivist countries.",
+      "scope": "Online learners worldwide; the culture split was exploratory.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "No overall effect across all learners; the obstacle analysis used one trial."
+      ],
+      "evidence": [
+        {
+          "source": "kizilcec-cohen-2017",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Effects in individualist countries only; everyday obligations the only obstacle type helped; lack of time and practical barriers not.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "limitation",
+      "statement": "Most research on if-then plans, including the biggest reviews, comes from the method's developers and co-workers; independent reviews also find benefits, but smaller or limited to some areas.",
+      "scope": "The research as a whole.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Working on your own method is not proof of bias; independent work mostly agrees there is a small effect."
+      ],
+      "evidence": [
+        {
+          "source": "sheeran-listrom-gollwitzer-2024",
+          "stance": "supports",
+          "source_locator": "Authors",
+          "evidence_summary": "The 642-test review is by the method's developers.",
+          "source_excerpt": null
+        },
+        {
+          "source": "belanger-gravel-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Independent: small-to-medium effect on physical activity.",
+          "source_excerpt": null
+        },
+        {
+          "source": "carrera-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Independent: no effect on gym attendance.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "limitation",
+      "statement": "If-then plans have not been tested as help in a crisis or with overwhelming distress; trials with people with mental health problems tested everyday goals.",
+      "scope": "Inferred from what trials included.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "An absence of evidence, not a finding of harm."
+      ],
+      "evidence": [
+        {
+          "source": "toli-webb-hardy-2016",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Clinical and analogue samples working on everyday goals and lab tasks; no crisis testing.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "limitation",
+      "statement": "If-then plans do little when the goal is one the person feels they should do but doesn't really want.",
+      "scope": "Lab experiments and exercise studies.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "sheeran-webb-gollwitzer-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "No benefit when goal intentions were weak.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sheeran-listrom-gollwitzer-2024",
+          "stance": "supports",
+          "source_locator": "Moderators",
+          "evidence_summary": "Weak intentions to exercise d about zero; low motivation suggested for the vaccination and voting nulls.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "limitation",
+      "statement": "Plans to \"ignore my own thoughts or feelings\" helped on average in lab studies, but results varied widely, so they should not be suggested as a general way to push feelings away.",
+      "scope": "16 lab tests.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "No study looked at longer-term costs of such plans."
+      ],
+      "evidence": [
+        {
+          "source": "sheeran-listrom-gollwitzer-2024",
+          "stance": "supports",
+          "source_locator": "Table 4",
+          "evidence_summary": "Ignore own thoughts or feelings .35 (16 tests, wide interval, high variation); keep calm .69.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "limitation",
+      "statement": "Myth: \"If-then plans have a big effect for almost anyone.\" In fact the average effect is small to moderate, smaller after correcting for bias, smaller in daily life, and close to nothing without real commitment.",
+      "scope": "Correction of a popular belief that grew from an early, often quoted figure.",
+      "epistemic_status": "contested",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "sheeran-listrom-gollwitzer-2024",
+          "stance": "supports",
+          "source_locator": "Results; Table 2",
+          "evidence_summary": "d = .36 overall, bias-corrected d = .15, field .27, weak intentions about zero for exercise.",
+          "source_excerpt": null
+        },
+        {
+          "source": "carrera-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Independent trial found no effect on gym attendance.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-033",
+      "type": "limitation",
+      "statement": "Myth: \"The more detailed your plan, the better.\" Comparing studies, adding how or for how long went with a smaller effect, and planning for several goals at once can lower commitment.",
+      "scope": "Comparisons across studies plus one paper.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "A short plan seems to work at least as well; not proven head to head."
+      ],
+      "evidence": [
+        {
+          "source": "sheeran-listrom-gollwitzer-2024",
+          "stance": "supports",
+          "source_locator": "Table 4",
+          "evidence_summary": "Time and place .46 vs time, place and how or how long .24.",
+          "source_excerpt": null
+        },
+        {
+          "source": "dalton-spiller-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Planning for several goals lowered commitment.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-036",
+      "type": "finding",
+      "statement": "An independent review recommends that plans use the if-then form, relevant moments, examples of moments, guidance rather than leaving it all to the person, and later boosters.",
+      "scope": "Recommendations from a narrative review of health studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Not each tested head to head."
+      ],
+      "evidence": [
+        {
+          "source": "hagger-luszczynska-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Lists the five recommendations.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-037",
+      "type": "limitation",
+      "statement": "No study asked people what changes they notice; signs it is working come from what studies measured: starting quickly at the moment, noticing the trigger more, getting started, and staying on track when cravings or worry show up.",
+      "scope": "Inferred from measured outcomes.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Everyday signs are worded from study outcomes, not from what people reported."
+      ],
+      "evidence": [
+        {
+          "source": "varley-webb-sheeran-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Better detection of anxiety triggers explained the benefit.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wieber-thurmer-gollwitzer-2015",
+          "stance": "supports",
+          "source_locator": "Review",
+          "evidence_summary": "Quicker, less effortful starting of the action at the cue.",
+          "source_excerpt": null
+        },
+        {
+          "source": "achtziger-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Plans shielded goals from cravings and disruptive feelings.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-039",
+      "type": "finding",
+      "statement": "In two studies, plans like \"If I start a new problem, then I'll tell myself: I can solve it!\" raised maths and reasoning test scores, and plans to ignore distractions helped test-anxious students; no study measured fear of failure itself.",
+      "scope": "Students, developers' lab, test tasks.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The perfection backfire (FC-023) and the \"focus harder\" finding (FC-025) point the other way for some people."
+      ],
+      "evidence": [
+        {
+          "source": "bayer-gollwitzer-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-efficacy plans outperformed goal intentions in both studies.",
+          "source_excerpt": null
+        },
+        {
+          "source": "parks-stamm-2010",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Ignore-distraction plans helped more as anxiety rose.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-040",
+      "type": "finding",
+      "statement": "Plans for starting a put-off task may help with procrastination: they helped people who often procrastinate turn up as much as others, and a plan-based method improved self-reported time management; no study tested the mood-repair loop itself.",
+      "scope": "Students; indirect outcomes (turning up, self-reported time management).",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Indirect evidence; a possible help, not a tested fix for procrastination."
+      ],
+      "evidence": [
+        {
+          "source": "owens-bowman-dill-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Plans raised appointment attendance; no difference in benefit between high and low procrastinators.",
+          "source_excerpt": null
+        },
+        {
+          "source": "oettingen-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Mental contrasting with plans improved self-reported time management.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-10T13:28:40.511460+00:00"
+  }
+}

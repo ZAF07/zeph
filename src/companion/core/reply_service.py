@@ -290,7 +290,9 @@ class ReplyService:
             plan.memory_categories,
             understanding.form.look_up_past,
         )
-        knowledge = self._knowledge_retrieval.recall(snapshot, plan.knowledge)
+        knowledge_point = self._knowledge_retrieval.recall_point(
+            snapshot, plan.knowledge, understanding.form.struggling
+        )
         offered = (
             self._woven_check_ins.save(snapshot, planned.check_in)
             if planned.check_in is not None
@@ -298,7 +300,7 @@ class ReplyService:
         )
         brief = replace(
             planned.brief,
-            knowledge=knowledge,
+            knowledge_point=knowledge_point,
             woven_check_in=(
                 format_woven_check_in_for_reply(offered.woven)
                 if offered is not None

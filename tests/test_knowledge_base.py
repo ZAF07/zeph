@@ -18,7 +18,8 @@ from companion.adapters.postgres.tables import (
     knowledge_items,
     knowledge_versions,
 )
-from companion.core.knowledge_retrieval import fuse_rankings
+from companion.core.casual_planner import KNOWLEDGE_HEADING
+from companion.core.knowledge_retrieval import REPLY_KNOWLEDGE_LINE, fuse_rankings
 from companion.core.models import KnowledgeEntry, KnowledgeType
 from tests.conftest import KNOWLEDGE_BASE_SEED_FILE
 from tests.fakes import (
@@ -39,9 +40,8 @@ from tests.telegram_helpers import (
 )
 
 SEED_CLOCK = FakeClock(datetime(2026, 12, 1, tzinfo=UTC))
-NO_KNOWLEDGE = (
-    "Knowledge entries that match their latest message, with what each is:\nNone."
-)
+NO_KNOWLEDGE = f"{KNOWLEDGE_HEADING}\nNone."
+POINT = "Ask what finished would look like to them."
 
 
 def seed(engine: Engine, embedder: FakeEmbedder) -> None:
@@ -59,15 +59,18 @@ def answer(
     chat_model: ScriptedChatModel,
     message: str,
     knowledge: object = None,
+    knowledge_point: str = POINT,
 ) -> tuple[str, ChatModelCall]:
-    """Send a message with the Casual Plan choosing `knowledge`.
+    """Send a message with the Casual Plan choosing `knowledge` and its point.
 
     Returns:
         What the Casual Planner was shown, and the reply call.
     """
     chat_model.calls.clear()
     chat_model.casual_planner_calls.clear()
-    chat_model.script_casual_planner(casual_planner_answer(knowledge=knowledge))
+    chat_model.script_casual_planner(
+        casual_planner_answer(knowledge=knowledge, knowledge_point=knowledge_point)
+    )
     chat_model.script("mm, I see")
     assert send_to_webhook(client, telegram_text_update(message)) == 200
     [reply_call] = chat_model.calls
@@ -243,23 +246,19 @@ def test_a_seeded_idea_is_offered_and_the_chosen_entry_reaches_the_reply(
             )
             .where(knowledge_items.c.slug == "perfectionism")
         ).one()
-    assert "[1] Perfectionism (construct): Judging your own worth largely by" in shown
-    assert seeded_settings["knowledge_entries_per_reply"] == 3
-    listed = shown.split("with what each is:\n")[1].split("\n\n")[0]
-    assert 1 <= len(listed.splitlines()) <= 3
-    instructions = reply_call.instructions
-    assert seeded_settings["reply_knowledge_intro"] in instructions
     assert (
-        f"Perfectionism (construct, knowledge version {perfectionism.id}, v1, "
-        in instructions
+        f"[1] Perfectionism (construct, knowledge version {perfectionism.id}, v1, "
+        in shown
     )
-    assert f"How it works: {perfectionism.mechanism}" in instructions
-    assert "- Clinical perfectionism is the over-dependence of self-evaluation" in (
-        instructions
-    )
-    assert "Sources: Clinical perfectionism: a cognitive-behavioural analysis" in (
-        instructions
-    )
+    assert f"How it works: {perfectionism.mechanism}" in shown
+    assert seeded_settings["knowledge_entries_per_reply"] == 3
+    listed = shown.split(f"{KNOWLEDGE_HEADING}\n")[1].split("\n\nEarlier Casual")[0]
+    assert 1 <= listed.count(", knowledge version ") <= 3
+    instructions = reply_call.instructions
+    assert REPLY_KNOWLEDGE_LINE in instructions
+    assert POINT in instructions
+    assert seeded_settings["reply_knowledge_intro"] not in instructions
+    assert perfectionism.mechanism not in instructions
     assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == ["mm, I see"]
 
 
@@ -282,10 +281,11 @@ def test_only_the_published_version_is_offered_never_a_retired_one_or_a_draft(
         client, chat_model, "how does the lantern breath go?", knowledge=[1]
     )
 
-    assert "[1] Lantern Breath (mechanism): Breathe in for four counts." in shown
+    assert f"[1] Lantern Breath (mechanism, knowledge version {second_id}, v2" in shown
+    assert "What it is: Breathe in for four counts." in shown
     assert "seven counts" not in shown + reply_call.instructions
     assert "nine counts" not in shown + reply_call.instructions
-    assert f"knowledge version {second_id}, v2" in reply_call.instructions
+    assert POINT in reply_call.instructions
 
 
 def test_a_chosen_entry_retired_or_made_inactive_since_is_no_longer_read(
@@ -329,7 +329,8 @@ def test_a_number_not_listed_or_an_odd_answer_puts_no_knowledge_in_the_reply(
         client, chat_model, "how does the lantern breath go?", knowledge=knowledge
     )
 
-    assert seeded_settings["reply_knowledge_intro"] not in reply_call.instructions
+    assert REPLY_KNOWLEDGE_LINE not in reply_call.instructions
+    assert POINT not in reply_call.instructions
     assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == ["mm, I see"]
 
 
@@ -350,7 +351,7 @@ def test_a_question_the_knowledge_base_does_not_cover_still_has_web_search(
     )
 
     assert NO_KNOWLEDGE in shown
-    assert seeded_settings["reply_knowledge_intro"] not in reply_call.instructions
+    assert REPLY_KNOWLEDGE_LINE not in reply_call.instructions
     assert "web_search" in [tool.name for tool in reply_call.tools]
 
 

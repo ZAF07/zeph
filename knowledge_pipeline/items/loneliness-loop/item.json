@@ -1,0 +1,1115 @@
+{
+  "framework": {
+    "slug": "interpersonal-psychology",
+    "name": "Interpersonal and personality psychology",
+    "domain": "psychology",
+    "description": "Research on the stable ways people tend to think, feel and act across situations, and on how they relate to others: how they seek approval, handle conflict, give and take care, and protect their sense of worth in relationships.",
+    "purpose": "Identify recurring patterns in how a person relates to others and sees themselves, what each pattern protects or gains for them, and where it costs them, across work, friendships, family and partners.",
+    "limitations": "Traits describe tendencies, not fixed facts about a person, and behaviour depends heavily on the situation and culture. A pattern seen in one relationship may not hold in others. Zeph should not label a person's personality or assume why they relate as they do."
+  },
+  "item": {
+    "slug": "loneliness-loop",
+    "name": "The loneliness loop",
+    "type": "mechanism"
+  },
+  "version": {
+    "definition": "In Cacioppo and Hawkley's model, the loneliness loop is how feeling cut off can keep itself going: a lonely person expects worse from others, reads unclear social moments more harshly and pulls back to protect themselves, which keeps them lonely. In the studies, the harsh readings show up mostly in loneliness that has lasted or is very strong, not in a brief lonely moment.",
+    "explanation": "From the inside, these readings feel true, and sometimes they are: a friend's short reply or a quiet table at a gathering can seem to confirm that people don't really want them around, while a warm moment feels like luck or politeness. Holding back can feel safer than reaching out and being let down; the model's authors describe this as wanting connection while also protecting oneself. Zeph could first ask what actually happened in a recent social moment, then explore with the person how else it could be read. It could also explore how long they have felt cut off, what they expected beforehand, how they read the warm moments compared with the cold ones, and what they did afterwards, such as reaching out, waiting or pulling back.",
+    "mechanism": "In the model's account, feeling cut off is felt as being unsafe, so a lonely person braces for rejection. Independent studies find lonely people, on average, expect rejection and see partners, friends and family as caring less than those people say they do; in one study, teens who stayed lonely for years put being left out down to something lasting about themselves. One large study, though, tied negative readings to anxiety and low mood instead of chronic loneliness. In another, seeing less care predicted less openness and support toward others, and more loneliness later. In the model's account, holding back protects people from hurt in the moment but means fewer chances to feel close, so the loneliness can last; one lab's 10-year study found loneliness and turning inward predicted each other. The authors also suggest that others may respond in kind, but this step has not been directly tested, and whether lonely people really watch harder for threat is contested.",
+    "components": [
+      {
+        "name": "Expecting the worst",
+        "description": "Expecting rejection or a bad time before a social moment, and seeing friends, family or a partner as caring less than they say they do."
+      },
+      {
+        "name": "Harsh readings of social moments",
+        "description": "Reading unclear moments as hostile, and putting being included down to luck but being left out down to something lasting about oneself."
+      },
+      {
+        "name": "Pulling back",
+        "description": "Holding back from closeness, sharing less, or turning inward, while still wanting connection."
+      },
+      {
+        "name": "Watching for threat (contested)",
+        "description": "The model's proposed extra watchfulness for social threat. Most direct tests found no difference, but a tiny brain study and studies of the very loneliest children did find more watchfulness, so it stays debated."
+      }
+    ],
+    "indicators": [
+      "says a friendly invite or a good evening was \"just luck\" or \"they were only being polite\", but takes being left out as proof something is wrong with them",
+      "reads a short or late reply from a friend as a sign they aren't wanted, during a stretch when they already feel cut off",
+      "says a partner, friend or family member \"doesn't really care\" about them, while describing that person regularly checking in or showing up",
+      "expects a new class, group or meetup to go badly before it starts, saying things like \"they'll already have their friends\"",
+      "says they want to be closer to people, yet turns down invitations or shares less with friends, then feels more alone"
+    ],
+    "applicability": [
+      "When a person says they have felt cut off or lonely for a while and also describes reading social moments as proof that people don't want them.",
+      "When they discount warm moments (\"they were only being polite\") but treat a cold one as the real truth about themselves.",
+      "When they describe wanting closeness while holding back from it, and feeling lonelier afterwards.",
+      "When loneliness that has lasted a while, or feels very strong, is the clear background to the story, as opposed to a worry about rejection that the person describes as long-standing and showing across all their relationships."
+    ],
+    "limitations": [
+      "Little is known about how this develops. One study found that teens who stayed lonely for years went on to show its harsh readings; other known factors predict loneliness itself, not the loop. Zeph never suggests or guesses where the loop came from beyond the one route listed in origins.",
+      "Not the same as loneliness itself (the painful feeling of having less connection than you want). Loneliness is often brief and the urge to reconnect usually works, so being lonely does not mean someone is caught in this loop.",
+      "Often confused with rejection sensitivity, a lasting tendency to expect, see and react strongly to rejection across relationships. This loop is described as part of feeling lonely, in the studies mostly loneliness that has lasted or is very strong. The two overlap, and a person may fit both.",
+      "Overlaps with worry about being judged and with low mood. In one large study, anxiety and low mood, not chronic loneliness, went with more negative readings, and in another, worry about being judged came before loneliness. If fear of judgement is the bigger thread, that framing may fit better.",
+      "The 'watching for threat' step is contested: most direct tests of where lonely people look found no difference, but a tiny brain study (19 people) and studies of the very loneliest children did find more watchfulness, so it stays debated. Zeph should not say a lonely person is constantly on alert or scanning for threat.",
+      "The step where others respond coolly to a lonely person's expectations is the authors' untested suggestion. Zeph must never tell someone that people are pulling away because of them.",
+      "Myth: lonely people just lack social skills. Lonely people read emotions about as well as others, they tend to do worse mainly when a moment feels like a test, and skills training barely helped in the few trials that tested it.",
+      "Myth: the cure for loneliness is simply more contact. In the few trials that tested it, more chances for contact barely helped, and loneliness depends more on how relationships feel than on how many there are. Reconnecting still does end loneliness for many people.",
+      "Loneliness is not the same as being alone: someone who enjoys time alone or has few contacts is not lonely, and the loop can run in a busy social life or a couple.",
+      "A harsh reading may be accurate: sometimes people really are being left out or treated coolly. Zeph never tells someone their reading is wrong or that they imagined it. It asks what happened and explores other readings with them, and pulling back after real unkindness can be a sensible choice.",
+      "Most evidence links loneliness and these readings at one point in time, from mostly US and European samples, so it shows links more than causes. One review found help that works on unhelpful social thinking did best, but from only 4 trials, and a later review only partly backs this."
+    ],
+    "aliases": [
+      "loneliness cycle",
+      "cycle of loneliness",
+      "loneliness trap",
+      "self-reinforcing loneliness loop",
+      "Cacioppo's loneliness model"
+    ],
+    "content": {},
+    "origins": [
+      {
+        "route": "Loneliness that lasted through the teenage years",
+        "looked_like": "As a teenager they may have felt left out year after year; in one study, teens like this later tended to see a friendly invite as luck and a snub as proof about themselves.",
+        "fact_check_id": "FC-023"
+      }
+    ]
+  },
+  "links": {},
+  "sources": [
+    {
+      "key": "hawkley-cacioppo-2010",
+      "title": "Loneliness Matters: A Theoretical and Empirical Review of Consequences and Mechanisms",
+      "authors": [
+        "Louise C. Hawkley",
+        "John T. Cacioppo"
+      ],
+      "publication_year": 2010,
+      "type": "review",
+      "doi": "10.1007/s12160-010-9210-8",
+      "url": "https://doi.org/10.1007/s12160-010-9210-8",
+      "publisher": "Oxford University Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Annals of Behavioral Medicine"
+      }
+    },
+    {
+      "key": "cacioppo-hawkley-2009",
+      "title": "Perceived social isolation and cognition",
+      "authors": [
+        "John T. Cacioppo",
+        "Louise C. Hawkley"
+      ],
+      "publication_year": 2009,
+      "type": "review",
+      "doi": "10.1016/j.tics.2009.06.005",
+      "url": "https://doi.org/10.1016/j.tics.2009.06.005",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Trends in Cognitive Sciences"
+      }
+    },
+    {
+      "key": "spithoven-2017",
+      "title": "It is all in their mind: A review on information processing bias in lonely individuals",
+      "authors": [
+        "Annette W.M. Spithoven",
+        "Patricia Bijttebier",
+        "Luc Goossens"
+      ],
+      "publication_year": 2017,
+      "type": "review",
+      "doi": "10.1016/j.cpr.2017.10.003",
+      "url": "https://doi.org/10.1016/j.cpr.2017.10.003",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "vanhalst-2015",
+      "title": "Why do the lonely stay lonely? Chronically lonely adolescents' attributions and emotions in situations of social inclusion and exclusion",
+      "authors": [
+        "Janne Vanhalst",
+        "Bart Soenens",
+        "Koen Luyckx",
+        "Stijn Van Petegem",
+        "Molly S. Weeks",
+        "Steven R. Asher"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1037/pspp0000051",
+      "url": "https://doi.org/10.1037/pspp0000051",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "cacioppo-2014-evolutionary",
+      "title": "Evolutionary mechanisms for loneliness",
+      "authors": [
+        "John T. Cacioppo",
+        "Stephanie Cacioppo",
+        "Dorret I. Boomsma"
+      ],
+      "publication_year": 2014,
+      "type": "review",
+      "doi": "10.1080/02699931.2013.837379",
+      "url": "https://doi.org/10.1080/02699931.2013.837379",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognition and Emotion"
+      }
+    },
+    {
+      "key": "jones-1983",
+      "title": "Loneliness and Interpersonal Judgments",
+      "authors": [
+        "Warren H. Jones",
+        "Carol Sansone",
+        "Bob Helm"
+      ],
+      "publication_year": 1983,
+      "type": "journal_article",
+      "doi": "10.1177/0146167283093014",
+      "url": "https://doi.org/10.1177/0146167283093014",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "qualter-2013",
+      "title": "Investigating Hypervigilance for Social Threat of Lonely Children",
+      "authors": [
+        "Pamela Qualter",
+        "Ken Rotenberg",
+        "Louise Barrett",
+        "Peter Henzi",
+        "Alexandra Barlow",
+        "Maria Stylianou",
+        "Rebecca A. Harris"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1007/s10802-012-9676-x",
+      "url": "https://doi.org/10.1007/s10802-012-9676-x",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Abnormal Child Psychology"
+      }
+    },
+    {
+      "key": "knowles-2015",
+      "title": "Choking Under Social Pressure: Social Monitoring Among the Lonely",
+      "authors": [
+        "Megan L. Knowles",
+        "Gale M. Lucas",
+        "Roy F. Baumeister",
+        "Wendi L. Gardner"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1177/0146167215580775",
+      "url": "https://doi.org/10.1177/0146167215580775",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "lodder-2016",
+      "title": "Loneliness and the social monitoring system: Emotion recognition and eye gaze in a real-life conversation",
+      "authors": [
+        "Gerine M. A. Lodder",
+        "Ron H. J. Scholte",
+        "Luc Goossens",
+        "Rutger C. M. E. Engels",
+        "Maaike Verhagen"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1111/bjop.12131",
+      "url": "https://doi.org/10.1111/bjop.12131",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "British Journal of Psychology"
+      }
+    },
+    {
+      "key": "layden-2018",
+      "title": "Loneliness predicts a preference for larger interpersonal distance within intimate space",
+      "authors": [
+        "Elliot A. Layden",
+        "John T. Cacioppo",
+        "Stephanie Cacioppo"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0203491",
+      "url": "https://doi.org/10.1371/journal.pone.0203491",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLOS ONE"
+      }
+    },
+    {
+      "key": "cacioppo-2017-self-centeredness",
+      "title": "Reciprocal Influences Between Loneliness and Self-Centeredness: A Cross-Lagged Panel Analysis in a Population-Based Sample of African American, Hispanic, and Caucasian Adults",
+      "authors": [
+        "John T. Cacioppo",
+        "Hsi Yuan Chen",
+        "Stephanie Cacioppo"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1177/0146167217705120",
+      "url": "https://doi.org/10.1177/0146167217705120",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "masi-2011",
+      "title": "A Meta-Analysis of Interventions to Reduce Loneliness",
+      "authors": [
+        "Christopher M. Masi",
+        "Hsi-Yuan Chen",
+        "Louise C. Hawkley",
+        "John T. Cacioppo"
+      ],
+      "publication_year": 2011,
+      "type": "meta_analysis",
+      "doi": "10.1177/1088868310377394",
+      "url": "https://doi.org/10.1177/1088868310377394",
+      "publisher": "SAGE Publications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Review"
+      }
+    },
+    {
+      "key": "hickin-2021",
+      "title": "The effectiveness of psychological interventions for loneliness: A systematic review and meta-analysis",
+      "authors": [
+        "Nisha Hickin",
+        "Anton Käll",
+        "Roz Shafran",
+        "Sebastian Sutcliffe",
+        "Grazia Manzotti",
+        "Dean Langan"
+      ],
+      "publication_year": 2021,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.cpr.2021.102066",
+      "url": "https://doi.org/10.1016/j.cpr.2021.102066",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Clinical Psychology Review"
+      }
+    },
+    {
+      "key": "lodder-2015",
+      "title": "Loneliness and Hypervigilance to Social Cues in Females: An Eye-Tracking Study",
+      "authors": [
+        "Gerine M. A. Lodder",
+        "Ron H. J. Scholte",
+        "Ivar A. H. Clemens",
+        "Rutger C. M. E. Engels",
+        "Luc Goossens",
+        "Maaike Verhagen"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0125141",
+      "url": "https://doi.org/10.1371/journal.pone.0125141",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLOS ONE"
+      }
+    },
+    {
+      "key": "restrepo-2025",
+      "title": "Loneliness is not associated with attention interference of negative social information: Evidence from four studies",
+      "authors": [
+        "Anita Restrepo",
+        "Emily M. Silver",
+        "Karen E. Smith",
+        "Sabina Raja",
+        "Frederica Rockwood",
+        "Colleen Wohlrab",
+        "Kelly E. Faig",
+        "Greg J. Norman"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0333167",
+      "url": "https://doi.org/10.1371/journal.pone.0333167",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLOS ONE"
+      }
+    },
+    {
+      "key": "cacioppo-2016-eeg",
+      "title": "Loneliness and implicit attention to social threat: A high-performance electrical neuroimaging study",
+      "authors": [
+        "Stephanie Cacioppo",
+        "Munirah Bangee",
+        "Stephen Balogh",
+        "Carlos Cardenas-Iniguez",
+        "Pamela Qualter",
+        "John T. Cacioppo"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1080/17588928.2015.1070136",
+      "url": "https://doi.org/10.1080/17588928.2015.1070136",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Neuroscience"
+      }
+    },
+    {
+      "key": "grocott-2024",
+      "title": "Associations of state and chronic loneliness with interpretation bias: The role of internalizing symptoms",
+      "authors": [
+        "Bronwen Grocott",
+        "Maital Neta",
+        "Frances Chen",
+        "Joelle LeMoult"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2024.104603",
+      "url": "https://doi.org/10.1016/j.brat.2024.104603",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "lim-2016",
+      "title": "Loneliness over time: The crucial role of social anxiety",
+      "authors": [
+        "Michelle H. Lim",
+        "Thomas L. Rodebaugh",
+        "Michael J. Zyphur",
+        "John F. M. Gleeson"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1037/abn0000162",
+      "url": "https://doi.org/10.1037/abn0000162",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Abnormal Psychology"
+      }
+    },
+    {
+      "key": "cacioppo-2009-network",
+      "title": "Alone in the crowd: The structure and spread of loneliness in a large social network",
+      "authors": [
+        "John T. Cacioppo",
+        "James H. Fowler",
+        "Nicholas A. Christakis"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1037/a0016076",
+      "url": "https://doi.org/10.1037/a0016076",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "lemay-2024",
+      "title": "How loneliness undermines close relationships and persists over time: The role of perceived regard and care",
+      "authors": [
+        "Edward P. Lemay",
+        "Jennifer Cutri",
+        "Nadya Teneva"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.1037/pspi0000451",
+      "url": "https://doi.org/10.1037/pspi0000451",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "qualter-2015",
+      "title": "Loneliness Across the Life Span",
+      "authors": [
+        "Pamela Qualter",
+        "Janne Vanhalst",
+        "Rebecca Harris",
+        "Eeske Van Roekel",
+        "Gerine Lodder",
+        "Munirah Bangee",
+        "Marlies Maes",
+        "Maaike Verhagen"
+      ],
+      "publication_year": 2015,
+      "type": "review",
+      "doi": "10.1177/1745691615568999",
+      "url": "https://doi.org/10.1177/1745691615568999",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Perspectives on Psychological Science"
+      }
+    },
+    {
+      "key": "boivin-1995",
+      "title": "The roles of social withdrawal, peer rejection, and victimization by peers in predicting loneliness and depressed mood in childhood",
+      "authors": [
+        "Michel Boivin",
+        "Shelley Hymel",
+        "William M. Bukowski"
+      ],
+      "publication_year": 1995,
+      "type": "journal_article",
+      "doi": "10.1017/s0954579400006830",
+      "url": "https://doi.org/10.1017/s0954579400006830",
+      "publisher": "Cambridge University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Development and Psychopathology"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "In Cacioppo and Hawkley's model, loneliness (feeling cut off, whatever the number of contacts) can keep itself going: it makes people more wary of social threat, expect worse from others and pull back to protect themselves, which keeps them lonely.",
+      "scope": "A model from one US lab, used and tested by independent teams in Europe; samples are mostly teens, students and older adults in the US and Europe.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "It is one lab's model, and its parts are tested unevenly: expecting the worst is well supported, threat-watching is contested and the self-fulfilling step is untested."
+      ],
+      "evidence": [
+        {
+          "source": "hawkley-cacioppo-2010",
+          "stance": "supports",
+          "source_locator": "The Loneliness Model",
+          "evidence_summary": "Describes loneliness as feeling unsafe, which sets off watchfulness for threat, negative expectations and a self-reinforcing loop.",
+          "source_excerpt": "This self-reinforcing loneliness loop"
+        },
+        {
+          "source": "cacioppo-hawkley-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Links loneliness to heightened sensitivity to social threat and a self-protective but self-defeating bias in social thinking.",
+          "source_excerpt": "a confirmatory bias in social cognition that is self-protective and paradoxically self-defeating"
+        },
+        {
+          "source": "spithoven-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An independent review that tests the idea of a negative bias in lonely people stage by stage.",
+          "source_excerpt": null
+        },
+        {
+          "source": "vanhalst-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An independent team finds chronically lonely teens respond to social situations in ways that may keep their loneliness going.",
+          "source_excerpt": "respond to social situations in ways that may perpetuate rather than reduce their loneliness"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "mechanism",
+      "statement": "The model's authors propose that feeling cut off is felt as being unsafe, and that this sets off automatic watchfulness for more social threat. This is their view, argued from evolution.",
+      "scope": "A theoretical proposal from the model's own lab.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Direct tests of the watchfulness step mostly found no difference (see FC-012), so this stays a proposal."
+      ],
+      "evidence": [
+        {
+          "source": "hawkley-cacioppo-2010",
+          "stance": "supports",
+          "source_locator": "The Loneliness Model",
+          "evidence_summary": "States the model's starting idea: isolation feels unsafe and sets off watchfulness for more social threat.",
+          "source_excerpt": "perceived social isolation is tantamount to feeling unsafe"
+        },
+        {
+          "source": "cacioppo-2014-evolutionary",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The same lab sets out an evolutionary theory of loneliness with possible adaptive value.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "mechanism",
+      "statement": "The model's authors also suggest a self-fulfilling step: negative expectations draw cooler responses from others, and lonely people pull away while believing the distance is others' doing. This has not been directly tested.",
+      "scope": "A proposal from the model's own lab; the only partner-rating study is of US students in brief chats with strangers in 1983.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "No study shows others treat lonely people worse because of their expectations.",
+        "In the 1983 study, partners rated lonely men a little more harshly but not lonely women, and the cause was not tested."
+      ],
+      "evidence": [
+        {
+          "source": "hawkley-cacioppo-2010",
+          "stance": "supports",
+          "source_locator": "The Loneliness Model",
+          "evidence_summary": "Proposes that negative expectations elicit confirming behaviour from others, a self-fulfilling prophecy in which lonely people distance themselves.",
+          "source_excerpt": "setting in motion a self-fulfilling prophecy"
+        },
+        {
+          "source": "jones-1983",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "After brief chats with strangers, high-lonely men were rated more negatively by partners; the effect was not found for women.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "finding",
+      "statement": "A review found lonely people tend to read social moments more harshly: seeing hostile intent, expecting rejection, judging themselves and others more negatively, and feeling less confident socially. The bias seems specific to social situations.",
+      "scope": "A narrative review of mostly questionnaire studies measured at one time, plus one UK study of children.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Most studies measured loneliness and bias at the same time, so they show links, not causes.",
+        "One large study found no such link for chronic loneliness once anxiety and low mood were looked at (FC-014)."
+      ],
+      "evidence": [
+        {
+          "source": "spithoven-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Finds negative bias in lonely people at all stages of handling social information, specific to the social context.",
+          "source_excerpt": "expect rejection, evaluate themselves and others negatively"
+        },
+        {
+          "source": "qualter-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The loneliest children showed more hostility to unclear exclusion and more rejection sensitivity.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "finding",
+      "statement": "In a 4-year study of 730 Belgian teenagers, those who stayed lonely felt worse when left out and less lifted when included. They put inclusion down to circumstance and exclusion to something lasting about themselves, which partly explained their feelings.",
+      "scope": "Belgian teenagers; feelings and explanations were measured with short written scenarios.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The explanations were measured once, at the end, so the study shows long loneliness came first but not that it caused them."
+      ],
+      "evidence": [
+        {
+          "source": "vanhalst-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Chronically lonely teens were hypersensitive to exclusion and hyposensitive to inclusion, and their attribution style partly mediated their emotions.",
+          "source_excerpt": "attribute social inclusion to circumstantial factors and social exclusion to internal and stable characteristics"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "finding",
+      "statement": "In three studies of 8- to 12-year-olds, only the very loneliest children showed more hostility to unclear exclusion, more rejection sensitivity and trouble looking away from rejecting images, with low mood taken into account.",
+      "scope": "UK children aged 8 to 12, measured at one time.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The bias appeared only at the top of the loneliness range, so it may belong to very high loneliness, not everyday loneliness.",
+        "Children only; it may not carry over to adults."
+      ],
+      "evidence": [
+        {
+          "source": "qualter-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Quadratic links: only children in the upper range of loneliness showed the hostility, rejection sensitivity and disengagement difficulties.",
+          "source_excerpt": "only children in the upper range of loneliness demonstrated elevated hostility"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "statement": "Across four lab studies, lonely adults did worse at reading social cues when the task was framed as a test of social skill, but as well or better when the same task was framed as academic; anxiety helped explain the drop.",
+      "scope": "Lab tasks with US students.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The framing effect has not been independently repeated so far.",
+        "A separate team found lonely students recognised emotions as well as others."
+      ],
+      "evidence": [
+        {
+          "source": "knowles-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Lonely participants did worse on social sensitivity tasks framed as social aptitude tests, and as well or better when framed as academic.",
+          "source_excerpt": "performed just as well or better"
+        },
+        {
+          "source": "lodder-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Independent team: loneliness was unrelated to emotion recognition.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "In two survey studies, lonelier adults said they would prefer more distance from others within close personal space, beyond anxiety, low mood and actual isolation. The authors read this as wanting connection while also protecting oneself.",
+      "scope": "Two online surveys of adults (N = 175 and 405), from the model's own lab.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "A stated preference on a survey, not observed behaviour.",
+        "The 'wanting and protecting' reading is the authors' interpretation."
+      ],
+      "evidence": [
+        {
+          "source": "layden-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Loneliness predicted preferences for larger interpersonal distance within intimate space, net of isolation, anxiety and depressive symptoms; replicated in Study 2.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "statement": "In a 10-year study of 229 middle-aged and older US adults, loneliness one year predicted more turning inward (self-focus) the next, and self-focus predicted more loneliness, a two-way link that may help keep loneliness going.",
+      "scope": "Middle-aged and older US adults, including African American and Hispanic adults; one sample from the model's own lab.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Self-focus here is a questionnaire measure of chronic self-focus, not selfishness.",
+        "Shows prediction over time, not cause."
+      ],
+      "evidence": [
+        {
+          "source": "cacioppo-2017-self-centeredness",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Loneliness and self-centeredness predicted each other across years, a reciprocal relationship that could contribute to the maintenance of loneliness.",
+          "source_excerpt": "a reciprocal relationship that could potentially contribute to the maintenance of loneliness"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "statement": "One meta-analysis of 20 randomised trials found help that worked on unhelpful social thinking reduced loneliness most (effect about 0.6, from only 4 trials), compared with social support (about 0.16), skills training and more chances for contact (both near 0).",
+      "scope": "Randomised trials up to 2009, mostly small; the review is from the model's own lab.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The headline figure rests on only 4 small trials.",
+        "A later independent meta-analysis only partly backs it (FC-011)."
+      ],
+      "evidence": [
+        {
+          "source": "masi-2011",
+          "stance": "supports",
+          "source_locator": "Results, studies with a randomized group comparison design",
+          "evidence_summary": "The four social cognitive training trials had a mean effect of -0.598, against -0.162 for social support, 0.017 for skills and -0.062 for more contact.",
+          "source_excerpt": "there were only four studies of this type"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "limitation",
+      "statement": "Later evidence only partly backs the 'work on thinking' lead: a 2021 meta-analysis of 28 randomised trials found psychological help reduced loneliness by a small-to-medium amount, but the type of help only approached significance as a factor.",
+      "scope": "28 randomised trials, 3,039 people, of mixed quality.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The trials differed a lot from one another."
+      ],
+      "evidence": [
+        {
+          "source": "hickin-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Psychological interventions reduced loneliness (g = 0.43); intervention type was only approaching significance as a moderator.",
+          "source_excerpt": "type of psychological intervention was approaching significance as a moderator"
+        },
+        {
+          "source": "masi-2011",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "The earlier lead rested on only four trials of this type.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "statement": "The 'watching for threat' step is contested. Direct tests of where lonely people look, and of whether threatening social words distract them more, mostly found no difference; positive results come from a tiny brain study (19 people) and the very loneliest children.",
+      "scope": "Small studies on both sides, except a pooled analysis of four samples.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Few direct tests exist on either side."
+      ],
+      "evidence": [
+        {
+          "source": "lodder-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In four eye-tracking tasks, lonely and non-lonely women did not differ in where or how long they looked.",
+          "source_excerpt": "No differences occurred between lonely and nonlonely participants"
+        },
+        {
+          "source": "restrepo-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A pooled analysis of four samples found no support for more attention interference from negative social information.",
+          "source_excerpt": "we found no support"
+        },
+        {
+          "source": "cacioppo-2016-eeg",
+          "stance": "contradicts",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 19 people, lonely brains told social from non-social threat images apart faster.",
+          "source_excerpt": null
+        },
+        {
+          "source": "qualter-2013",
+          "stance": "contradicts",
+          "source_locator": "Abstract",
+          "evidence_summary": "Only the loneliest children had trouble looking away from rejecting images.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "statement": "Most evidence links loneliness with these biases at one point in time, often by questionnaire, so it shows links more than causes; support from studies over time exists but is thinner.",
+      "scope": "Across the studies cleared for this item.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A judgement about study designs, not a single source's conclusion."
+      ],
+      "evidence": [
+        {
+          "source": "spithoven-2017",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Notes current models remain vague on how the bias is expressed and calls for more research.",
+          "source_excerpt": null
+        },
+        {
+          "source": "vanhalst-2015",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Loneliness was tracked over four years, but the biases were measured once at the end.",
+          "source_excerpt": null
+        },
+        {
+          "source": "qualter-2013",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Cross-sectional studies of children.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "One large study of 591 adults found chronic loneliness was not linked to more negative readings of unclear scenes; anxiety and low mood were. A brief induced feeling of loneliness did not make readings more negative either.",
+      "scope": "One study with one lab task of interpretation.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One study; it cuts against the review in FC-004 rather than settling the question."
+      ],
+      "evidence": [
+        {
+          "source": "grocott-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Only state, not chronic, loneliness was linked to interpretations (more positive ones of non-social pictures); anxiety and depressive symptoms predicted more negative readings.",
+          "source_excerpt": "with greater anxiety and depressive symptoms predicting more negative interpretations"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "Worry about being judged overlaps heavily with the loop: in a 6-month study of 1,010 adults, earlier social anxiety was the only measure that predicted later loneliness, while loneliness predicted later social anxiety, paranoia and low mood.",
+      "scope": "Adults aged 18 to 87, online self-report, three waves over 6 months.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "When fear of being judged is the bigger thread, a framing about that fear may fit better than this item."
+      ],
+      "evidence": [
+        {
+          "source": "lim-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Earlier loneliness predicted later social anxiety, paranoia and depression; earlier social anxiety was the only predictor of later loneliness.",
+          "source_excerpt": "earlier social anxiety was the only predictor of future loneliness"
+        },
+        {
+          "source": "knowles-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Anxiety helped explain lonely people's drop in performance under social pressure.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "statement": "Loneliness is not the same as being alone or having few contacts: the model is about feeling disconnected, so the loop can run in a busy social life or within a couple.",
+      "scope": "Adults; the definition comes from the model's lab, and an independent team studied loneliness within close relationships.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "hawkley-cacioppo-2010",
+          "stance": "supports",
+          "source_locator": "Loneliness section",
+          "evidence_summary": "Loneliness is perceived, not objective, isolation; people can have a rich social life and still feel lonely.",
+          "source_excerpt": "Loneliness is synonymous with perceived social isolation, not with objective social isolation"
+        },
+        {
+          "source": "cacioppo-2009-network",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Notes the well documented gap between loneliness and the number of connections in a network.",
+          "source_excerpt": null
+        },
+        {
+          "source": "lemay-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Measures loneliness in people with partners, friends and family and links it to how they see those people.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "finding",
+      "statement": "In three studies of about 1,200 adults, lonelier people underestimated how much partners, friends and family valued and cared for them, compared with what those people and observers reported. Seeing less care predicted less openness and support, and more loneliness later.",
+      "scope": "US students and couples, including couples tracked daily; one team.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Shows prediction over time, not proof of cause.",
+        "It did not test whether the partners then changed how they acted."
+      ],
+      "evidence": [
+        {
+          "source": "lemay-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Loneliness went with seeing others as less admiring and caring, independent of their own reports and observers; these perceptions predicted later loneliness.",
+          "source_excerpt": "predicted subsequent loneliness"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "statement": "It's a common belief that lonely people just lack social skills. The evidence doesn't support this: they read emotions about as well as others, do worse mainly when a moment feels like a test, and skills training barely helped in the few trials of it.",
+      "scope": "Lab studies of students and 2 randomised skills trials.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The skills-training figure rests on only 2 trials.",
+        "This does not mean lonely people always come across exactly like everyone else."
+      ],
+      "evidence": [
+        {
+          "source": "masi-2011",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "The two social skills trials had a mean effect of 0.017 (p = 0.90).",
+          "source_excerpt": null
+        },
+        {
+          "source": "knowles-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Lonely people did as well or better on the same tasks framed as academic.",
+          "source_excerpt": "may not need to acquire social skills to escape loneliness"
+        },
+        {
+          "source": "lodder-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Loneliness was unrelated to emotion recognition.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "statement": "It's a common belief that the cure for loneliness is simply more contact. In the few randomised trials that tested it, more chances for contact barely helped, and loneliness depends more on how relationships feel than on how many there are.",
+      "scope": "2 randomised trials of more contact, plus the model's definition.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Only 2 trials; reconnecting does end loneliness for many people (FC-029), so contact is not useless."
+      ],
+      "evidence": [
+        {
+          "source": "masi-2011",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "The two trials that increased chances for social contact had a mean effect of -0.062 (p = 0.67).",
+          "source_excerpt": null
+        },
+        {
+          "source": "hawkley-cacioppo-2010",
+          "stance": "supports",
+          "source_locator": "Loneliness section",
+          "evidence_summary": "Loneliness is not simply being alone.",
+          "source_excerpt": "Loneliness is not simply being alone"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "finding",
+      "statement": "Loneliness that lasts across the teenage years is linked to the loop's harsh readings: teens who stayed lonely for four years were the ones who later explained inclusion as luck and being left out as something lasting about themselves.",
+      "scope": "One study of 730 Belgian teenagers.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The explanations were measured only at the end, so it shows the order (long loneliness first), not the cause."
+      ],
+      "evidence": [
+        {
+          "source": "vanhalst-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The chronic loneliness trajectory, not the others, was characterised by this way of explaining inclusion and exclusion.",
+          "source_excerpt": "Why do the lonely stay lonely?"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "limitation",
+      "statement": "Loneliness is often brief: for most people the urge to reconnect works and the feeling passes. The loop describes what can happen when it doesn't, so being lonely does not mean someone is caught in it.",
+      "scope": "A life-span review and one later study's summary of the evidence.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "How often loneliness lasts is not settled."
+      ],
+      "evidence": [
+        {
+          "source": "qualter-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Loneliness is often transient because the urge to reconnect leads to reconnection, but it can fail.",
+          "source_excerpt": "Loneliness is often a transient experience"
+        },
+        {
+          "source": "grocott-2024",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Loneliness is common and generally transient, though it persists for some.",
+          "source_excerpt": "while generally transient"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-031",
+      "type": "limitation",
+      "statement": "Little is known about how this loop develops in a person. The clearest evidence is one study in which teens who stayed lonely for years went on to show its harsh readings; other known factors predict loneliness itself rather than the loop.",
+      "scope": "The sources checked for this item.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A statement about a gap in the evidence."
+      ],
+      "evidence": [
+        {
+          "source": "vanhalst-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The one study over time that links long loneliness to the loop's way of explaining social events.",
+          "source_excerpt": null
+        },
+        {
+          "source": "spithoven-2017",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Current models remain vague on how the bias is expressed.",
+          "source_excerpt": null
+        },
+        {
+          "source": "boivin-1995",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An example of an early factor (withdrawal, then peer rejection) that predicts loneliness, not the loop.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-10T13:28:40.511460+00:00"
+  }
+}

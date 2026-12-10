@@ -134,6 +134,8 @@ When the idea is only a "why" (e.g. bad faith: lying to yourself to escape a cho
 - Start with a verb or "says…". Use concrete situations: work, friends, family, partners, health, money.
 - Each indicator must follow from a green-lit definition or mechanism claim. Don't invent signs the research doesn't support.
 - Make them distinct from look-alikes. "Says no to plans" fits many items; "says no to plans and feels relief, then lonely" is specific.
+- Write what can be seen or heard, not a guess at why. "Gives in so their partner won't be upset" is fine when the person says that is why; "gives in to avoid conflict" as a reading of bare behaviour is not.
+- Keep the context that tells the sign apart from ordinary behaviour. "Splits bills to the cent" is normal for many flatmates; "splits bills to the cent and feels wronged when a friend doesn't" is the sign.
 - For a practice or concept, the indicators are signs the idea **fits the moment**: e.g. for `urge-surfing`, "says they keep giving in to a craving they want to stop".
 
 **`components`**: the parts research names (e.g. the three parts of self-compassion), as `{name, description}`. Otherwise `[]`.

@@ -115,6 +115,7 @@ from companion.core.models import (
     CheckInSettings,
     CheckInShape,
     ChosenCheckIn,
+    ChosenClaim,
     ChosenKnowledge,
     ConnectionToken,
     Conversation,
@@ -2874,10 +2875,11 @@ def _casual_plan_form_values(form: CasualPlanForm) -> dict[str, Any]:
         for item in values["curiosities"]
     ]
     if values["knowledge"] is not None:
-        values["knowledge"]["entries"] = [
-            {**item, "version_id": str(item["version_id"])}
-            for item in values["knowledge"]["entries"]
-        ]
+        for list_name in ("entries", "claims"):
+            values["knowledge"][list_name] = [
+                {**item, "version_id": str(item["version_id"])}
+                for item in values["knowledge"][list_name]
+            ]
     if values["learning_aim"] is not None:
         aim = values["learning_aim"]
         for id_name in ("curiosity_id", "thread_id"):
@@ -2889,7 +2891,8 @@ def _to_knowledge_lookup(stored: dict[str, Any] | None) -> KnowledgeLookup | Non
     """Turn a saved knowledge lookup back into one.
 
     A lookup saved before the knowledge base, which named Knowledge
-    Documents, reads as none.
+    Documents, reads as none. One saved before Planners wrote a knowledge
+    point reads as having no point and no claims.
 
     Args:
         stored: The lookup as saved; None if no knowledge was chosen.
@@ -2906,7 +2909,16 @@ def _to_knowledge_lookup(stored: dict[str, Any] | None) -> KnowledgeLookup | Non
     )
     if not entries:
         return None
-    return KnowledgeLookup(entries=entries)
+    return KnowledgeLookup(
+        entries=entries,
+        point=stored.get("point") or "",
+        names_idea=stored.get("names_idea") is True,
+        claims=tuple(
+            ChosenClaim(version_id=UUID(item["version_id"]), number=item["number"])
+            for item in stored.get("claims") or []
+            if isinstance(item, dict)
+        ),
+    )
 
 
 def _to_casual_plan_form(stored: dict[str, Any]) -> CasualPlanForm:

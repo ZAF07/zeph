@@ -1,0 +1,1124 @@
+{
+  "framework": {
+    "slug": "moral-philosophy",
+    "name": "Moral philosophy of respect and resentment",
+    "domain": "philosophy",
+    "description": "Writing in ethics on how people should regard themselves and each other: self-respect, the reactive feelings such as resentment and indignation, and forgiveness (for example Butler, Kant, Strawson, Hill, Murphy).",
+    "purpose": "Offer ways of seeing everyday hurts, deference and grudges in terms of respect, what people owe each other and what a feeling is protesting, so a person can reflect on what matters to them.",
+    "limitations": "These are philosophical arguments, not empirical findings; they disagree with each other and are worded as a thinker's view. They say what may be fitting or worth reflecting on, not what a person must feel or do, and they do not judge whether a specific person was wronged."
+  },
+  "item": {
+    "slug": "servility-and-self-respect",
+    "name": "Servility and self-respect",
+    "type": "concept"
+  },
+  "version": {
+    "definition": "On Thomas Hill's view (1973), servility is a failure to respect yourself, in one of two forms: misunderstanding the moral rights you have as a person, or counting them as worth less than other people's. On his view, what is missing is respect for your rights, which need not be earned, not for your merits. Philosophers of respect separate it from low self-esteem and honest humility, and Friedman and Baron argue deference you have thought through is not the problem.",
+    "explanation": "From the inside it can feel like simply knowing your place: other people's wishes come first, asking feels pushy, and a put-down is something to laugh off. Hill's examples include a man who thinks he must earn his rights through hard work, and a wife who counts her own wishes as less important than her husband's. On Hill's view, the question is not how much someone gives, but whether they see their own claims as counting as much as anyone's. His critics add that what looks like servility is often a sensible way of coping with a setting where pushing back costs too much, and not the person's fault. Zeph could explore what the person feels they are owed simply as a person, where their wishes quietly count for less, which treatment they would object to if it happened to a friend, and what pushing back would really cost them.",
+    "mechanism": "This is a philosophical view, not a tested finding. On Kant's view, every person has equal dignity, and treating yourself as less than others, by fawning or letting others trample your rights, breaks a duty you owe to yourself. On Hill's view, servility is a moral problem even when the only interests given up are your own, because it fails to honour your own equal standing. Whether this is a personal failing at all is contested: the Boxills, Holberg and Khader argue it is often a way of coping with domination and not the person's fault. Philosophers of respect hold that self-respect includes being inclined to resent and protest disrespectful treatment, while an honest humility still fits with it. As a lens, the idea is thought to work by inviting a person to look again at whether they see themselves as an equal, without telling them they have done wrong.",
+    "components": [
+      {
+        "name": "Misunderstanding your rights",
+        "description": "Hill's first form: not seeing that you have the same basic moral rights as anyone else."
+      },
+      {
+        "name": "Counting your rights for less",
+        "description": "Hill's second form: knowing you have rights but placing a low value on them compared with other people's."
+      },
+      {
+        "name": "Rights, not merits",
+        "description": "On Hill's view, basic respect as a person does not have to be earned through work or success."
+      },
+      {
+        "name": "Readiness to protest",
+        "description": "On philosophers' accounts of respect, self-respect includes being inclined to resent and object to being treated with disrespect."
+      },
+      {
+        "name": "Equal, not higher",
+        "description": "On these views self-respect means seeing yourself as an equal; putting yourself above others is a different failure, arrogance."
+      }
+    ],
+    "indicators": [
+      "says \"who am I to ask for that?\" or \"I don't have the right to complain\" about pay, a bill or a broken promise",
+      "says they would stand up for a friend treated this way, but lets it pass when it happens to them",
+      "says they haven't \"earned\" the right to rest, ask for help or be listened to yet",
+      "goes along with a partner's choices about money, clothes or where to live because \"their wishes matter more than mine\"",
+      "says they felt a flash of anger at a put-down, then told themselves it was \"not my place\" to object",
+      "laughs along with put-downs at their own expense and says they don't feel they have the right to object"
+    ],
+    "applicability": [
+      "When a person has recognised a pattern of always giving way (a Formulation such as people-pleasing or giving to avoid conflict) and is calm enough to reflect on what it means to them.",
+      "When someone asks \"do I count too?\", or says their needs come last and they don't have the right to ask.",
+      "When someone says they must earn the right to rest, be helped or be heard, so Hill's point that basic respect is not earned may speak to them.",
+      "When someone wonders whether standing up for themselves would make them selfish or arrogant, and wants a way to think about being an equal.",
+      "Only as one way of seeing that the person can take or leave, never as a verdict on them."
+    ],
+    "limitations": [
+      "This is Hill's and Kant's philosophical view, not a tested finding. The related psychology measures a nearby idea (seeing yourself as having equal rights) with a short self-report scale from mostly one research group, in correlational studies, and does not test Hill's account.",
+      "Whether servility is a personal failing at all is contested. Hill and Kantians treat it as failing a duty to yourself; the Boxills, Holberg and Khader stress it is often a response to domination and not the person's fault; Superson rejects fully excusing it, saying that would deny people their agency. Zeph presents the lens beside its critics and never blames the person.",
+      "Myth: \"If people walk all over you, it's your own fault.\" A line from Kant is often quoted this way, but scholars reading him argue dignity cannot be waived: going along with mistreatment gives no one a right to mistreat you. Zeph never quotes that line.",
+      "Myth: \"Self-respect just means feeling confident or liking yourself.\" Philosophers separate the two: someone can see themselves as an equal while feeling unsure of their abilities, and someone can feel capable yet feel they have no right to ask.",
+      "Often confused with humility. On philosophers' accounts of respect an honest, modest view of your merits fits healthy self-respect; servility is seeing yourself as a lesser kind of person.",
+      "Not the same as people-pleasing, which is a motive to be liked and avoid disapproval; servility on Hill's view is about how you see your own standing. They often overlap but can come apart. The fit with self-silencing is by idea only: one psychology paper mentions it in passing, and no study tests Hill's idea against it.",
+      "Deference is not servile in itself: on these views the problem is not how much someone gives but deferring without thinking it through or while counting yourself for less. Hill himself later granted his account does not fit every way people fail to respect themselves, and Dillon argues the familiar idea of self-respect fits many women's lives poorly.",
+      "A match is a possibility to explore, never a fact about the person: someone who gives way may be making a careful choice, protecting their safety, or living by values they hold."
+    ],
+    "aliases": [
+      "servility",
+      "self-respect",
+      "Hill on servility",
+      "Kant's duty of self-respect",
+      "being a doormat",
+      "deference",
+      "recognition self-respect"
+    ],
+    "reflection_questions": [
+      {
+        "question": "What do you feel you are owed by the people around you, simply as a person?",
+        "about": "Hill's idea of basic rights that do not have to be earned."
+      },
+      {
+        "question": "Where do you notice your own wishes counting for less than other people's?",
+        "about": "Placing a low value on your own claims, Hill's second form of servility."
+      },
+      {
+        "question": "When you give way, how much of it is something you have thought through, and how much is feeling you have no right to ask?",
+        "about": "The line between deference you have examined and giving way because you count yourself for less."
+      },
+      {
+        "question": "Which things would you object to if they happened to a friend, but accept when they happen to you?",
+        "about": "Equal standing: the same respect you give others applies to you too."
+      },
+      {
+        "question": "Who in your life treats you as an equal, and what is that like for you?",
+        "about": "Being treated as someone of equal worth, which one research group's self-report studies link to a related measure of self-respect (a link, not proof it builds it)."
+      },
+      {
+        "question": "What would it cost you to push back here, and who would pay that cost?",
+        "about": "The real costs of resisting, which can make going along a reasonable choice."
+      }
+    ],
+    "misreadings": [
+      {
+        "misreading": "Self-respect means never putting others first or giving things up.",
+        "correction": "On Hill's view the problem is not how much you give, but giving way because you think your claims count less; deference you have thought through is not what these philosophers call servile."
+      },
+      {
+        "misreading": "If I let people treat me badly, I've only got myself to blame.",
+        "correction": "Scholars reading Kant argue that going along gives no one a right to mistreat you, and several philosophers argue that hard or oppressive settings mean the fitting response is sympathy, not blame."
+      },
+      {
+        "misreading": "Self-respect is the same thing as feeling confident or liking yourself.",
+        "correction": "Philosophers separate them: self-respect here is about your equal standing and what treatment fits it, and you can have it while feeling unsure of your abilities."
+      },
+      {
+        "misreading": "You have to earn respect before you are allowed to ask for it.",
+        "correction": "On Hill's view basic respect as a person does not need to be earned; thinking your rights depend on hard work is part of what he describes as servility."
+      },
+      {
+        "misreading": "Respecting yourself means being tough, demanding and putting yourself above others.",
+        "correction": "On these philosophers' view arrogance is the opposite failure, not too much self-respect; self-respect means seeing yourself as an equal, not higher."
+      },
+      {
+        "misreading": "Being humble or modest is a sign that you lack self-respect.",
+        "correction": "On philosophers' accounts of respect an honest humility fits healthy self-respect; servility is seeing yourself as a lesser kind of person, not having a modest view of your merits."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "The person describes a relationship or job where pushing back could bring violence, threats, or losing their home or income.",
+        "why": "Khader and the Boxills argue going along can be a way of coping with real danger and cost; Zeph does not frame it as a failing, puts their safety first, and points them to support services or a professional.",
+        "fact_check_id": "FC-012"
+      },
+      {
+        "situation": "The person is already very self-critical or low and could hear \"lack of self-respect\" as one more thing wrong with them.",
+        "why": "Holberg and Zhao warn the idea can slide into blame where sympathy fits; Zeph stays with compassion and the person's equal worth, and leaves this lens aside.",
+        "fact_check_id": "FC-013"
+      },
+      {
+        "situation": "The person's deference is a choice they have thought through and stand by, rooted in their faith, culture or family values.",
+        "why": "On these views deference is not servile in itself, and feminist philosophers warn familiar ideas of self-respect carry bias; Zeph asks what the choice means to them instead of labelling it.",
+        "fact_check_id": "FC-015"
+      },
+      {
+        "situation": "The person wants to use the idea to justify demanding more or treating others as beneath them.",
+        "why": "On these philosophers' view arrogance is also a failure of self-respect; Zeph offers equal standing for everyone, not a licence to put themselves above others.",
+        "fact_check_id": "FC-019"
+      }
+    ],
+    "content": {}
+  },
+  "links": {
+    "pairs_with": [
+      "people-pleasing",
+      "giving-to-avoid-conflict",
+      "self-silencing"
+    ]
+  },
+  "sources": [
+    {
+      "key": "hill-1973",
+      "title": "Servility and Self-Respect",
+      "authors": [
+        "Thomas E. Hill Jr."
+      ],
+      "publication_year": 1973,
+      "type": "journal_article",
+      "doi": "10.5840/monist197357135",
+      "url": "https://doi.org/10.5840/monist197357135",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Monist",
+        "volume": "57(1)",
+        "pages": "87-104",
+        "read_via": "Crossref metadata; quoted in Zhao 2026",
+        "author_note": "Crossref stores the family name as \"Hill,\" with the \"Jr.\" suffix dropped; the author is Thomas E. Hill Jr."
+      }
+    },
+    {
+      "key": "hill-1991-servility",
+      "title": "Servility and self-respect",
+      "authors": [
+        "Thomas E. Hill Jr."
+      ],
+      "publication_year": 1991,
+      "type": "book_chapter",
+      "doi": "10.1017/cbo9780511609237.002",
+      "url": "https://doi.org/10.1017/cbo9780511609237.002",
+      "publisher": "Cambridge University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Autonomy and Self-Respect",
+        "chapter": "1",
+        "read_via": "Cambridge chapter summary",
+        "author_note": "Crossref lists no author for this chapter; it is Hill's own book."
+      }
+    },
+    {
+      "key": "hill-1991-reconsidered",
+      "title": "Self-respect reconsidered",
+      "authors": [
+        "Thomas E. Hill Jr."
+      ],
+      "publication_year": 1991,
+      "type": "book_chapter",
+      "doi": "10.1017/cbo9780511609237.003",
+      "url": "https://doi.org/10.1017/cbo9780511609237.003",
+      "publisher": "Cambridge University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Autonomy and Self-Respect",
+        "chapter": "2",
+        "read_via": "Cambridge chapter summary",
+        "author_note": "Crossref lists no author for this chapter; it is Hill's own book."
+      }
+    },
+    {
+      "key": "zhao-2026",
+      "title": "Self-respect is incomplete without respect for others",
+      "authors": [
+        "Qing Zhao"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.52685/cjp.26.77.6",
+      "url": "https://doi.org/10.52685/cjp.26.77.6",
+      "publisher": "Institute of Philosophy in Zagreb, Croatia",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Croatian Journal of Philosophy",
+        "volume": "26(77)",
+        "pages": "235-252",
+        "read_via": "full text, Hrčak PDF"
+      }
+    },
+    {
+      "key": "boxill-boxill-2015",
+      "title": "Servility and Self-Respect",
+      "authors": [
+        "Bernard Boxill",
+        "Jan Boxill"
+      ],
+      "publication_year": 2015,
+      "type": "book_chapter",
+      "doi": "10.1093/acprof:oso/9780199699575.003.0002",
+      "url": "https://doi.org/10.1093/acprof:oso/9780199699575.003.0002",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Reason, Value, and Respect: Kantian Themes from the Philosophy of Thomas E. Hill, Jr.",
+        "editors": "Mark Timmons and Robert N. Johnson",
+        "pages": "19-41",
+        "read_via": "chapter abstract"
+      }
+    },
+    {
+      "key": "holberg-2017",
+      "title": "Kant, Oppression, and the Possibility of Nonculpable Failures to Respect Oneself",
+      "authors": [
+        "Erica A. Holberg"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1111/sjp.12242",
+      "url": "https://doi.org/10.1111/sjp.12242",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Southern Journal of Philosophy",
+        "volume": "55(3)",
+        "pages": "285-305",
+        "read_via": "abstract"
+      }
+    },
+    {
+      "key": "superson-2010",
+      "title": "The Deferential Wife Revisited: Agency and Moral Responsibility",
+      "authors": [
+        "Anita Superson"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1111/j.1527-2001.2010.01103.x",
+      "url": "https://doi.org/10.1111/j.1527-2001.2010.01103.x",
+      "publisher": "Cambridge University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Hypatia",
+        "volume": "25(2)",
+        "pages": "253-275",
+        "read_via": "abstract (OpenAlex)"
+      }
+    },
+    {
+      "key": "renger-2018",
+      "title": "Believing in one’s equal rights: Self-respect as a predictor of assertiveness",
+      "authors": [
+        "Daniela Renger"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1080/15298868.2017.1313307",
+      "url": "https://doi.org/10.1080/15298868.2017.1313307",
+      "publisher": "Informa UK Limited",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Self and Identity",
+        "volume": "17(1)",
+        "pages": "1-21",
+        "online_year": "2017",
+        "read_via": "abstract (OpenAlex)"
+      }
+    },
+    {
+      "key": "renger-2020",
+      "title": "Internalized equality and protest against injustice: The role of disadvantaged group members’ self‐respect in collective action tendencies",
+      "authors": [
+        "Daniela Renger",
+        "Silke Eschert",
+        "Mimke L. Teichgräber",
+        "Sophus Renger"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": "10.1002/ejsp.2637",
+      "url": "https://doi.org/10.1002/ejsp.2637",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "European Journal of Social Psychology",
+        "volume": "50(3)",
+        "pages": "547-560",
+        "online_year": "2019",
+        "read_via": "abstract"
+      }
+    },
+    {
+      "key": "renger-2023",
+      "title": "Why the belief in one’s equal rights matters: Self-respect, depressive symptoms, and suicidal ideation in Western and non-Western countries",
+      "authors": [
+        "Daniela Renger",
+        "Aischa Reinken",
+        "Sabrina Krys",
+        "Maria Gardani",
+        "Sarah E. Martiny"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1177/20551029231206780",
+      "url": "https://doi.org/10.1177/20551029231206780",
+      "publisher": "SAGE Publications",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Health Psychology Open",
+        "volume": "10(2)",
+        "read_via": "full text via Europe PMC (PMC10590545)"
+      }
+    },
+    {
+      "key": "dillon-1992",
+      "title": "Toward a Feminist Conception of Self-Respect",
+      "authors": [
+        "Robin S. Dillon"
+      ],
+      "publication_year": 1992,
+      "type": "journal_article",
+      "doi": "10.1111/j.1527-2001.1992.tb00697.x",
+      "url": "https://doi.org/10.1111/j.1527-2001.1992.tb00697.x",
+      "publisher": "Cambridge University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Hypatia",
+        "volume": "7(1)",
+        "pages": "52-69",
+        "read_via": "abstract (OpenAlex)"
+      }
+    },
+    {
+      "key": "khader-2021",
+      "title": "Self-Respect under Conditions of Oppression",
+      "authors": [
+        "Serene J. Khader"
+      ],
+      "publication_year": 2021,
+      "type": "book_chapter",
+      "doi": "10.1093/oso/9780198824930.003.0012",
+      "url": "https://doi.org/10.1093/oso/9780198824930.003.0012",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Respect",
+        "editors": "Richard Dean and Oliver Sensen",
+        "pages": "232-251",
+        "read_via": "abstract (OpenAlex) and Zhao 2026"
+      }
+    },
+    {
+      "key": "bauer-2022",
+      "title": "‘Do Not Make Yourself a Worm’: Reconsidering Dignity as a Duty to Oneself",
+      "authors": [
+        "Katharina Bauer"
+      ],
+      "publication_year": 2022,
+      "type": "book_chapter",
+      "doi": "10.1108/s1059-433720220000088002",
+      "url": "https://doi.org/10.1108/s1059-433720220000088002",
+      "publisher": "Emerald Publishing Limited",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Human Dignity (Studies in Law, Politics and Society, vol. 88)",
+        "pages": "23-40",
+        "read_via": "abstract (OpenAlex)"
+      }
+    },
+    {
+      "key": "kant-1996",
+      "title": "Kant: The Metaphysics of Morals",
+      "authors": [
+        "Immanuel Kant"
+      ],
+      "publication_year": 1996,
+      "type": "book",
+      "doi": "10.1017/cbo9780511809644",
+      "url": "https://doi.org/10.1017/CBO9780511809644",
+      "publisher": "Cambridge University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "original_year": "1797",
+        "translator": "Mary Gregor",
+        "read_via": "metadata only; Kant's words read as quoted in Zhao 2026"
+      }
+    },
+    {
+      "key": "sep-respect",
+      "title": "Respect",
+      "authors": [
+        "Robin S. Dillon"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/respect/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "first_published": "2003",
+        "revision": "substantive revision 17 Aug 2026"
+      }
+    },
+    {
+      "key": "sep-feminist-moral-psychology",
+      "title": "Feminist Moral Psychology",
+      "authors": [
+        "Anita Superson"
+      ],
+      "publication_year": 2025,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/feminism-moralpsych/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "first_published": "2009",
+        "revision": "substantive revision 29 Aug 2025"
+      }
+    },
+    {
+      "key": "sep-kant-what-we-owe-ourselves",
+      "title": "Kant on What We Owe to Ourselves (supplement to Obligations to Oneself)",
+      "authors": [
+        "Daniel Muñoz"
+      ],
+      "publication_year": 2022,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/self-obligations/supplement.html",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {}
+    },
+    {
+      "key": "sussman-2016",
+      "title": "Review of Reason, Value, and Respect: Kantian Themes from the Philosophy of Thomas E. Hill, Jr.",
+      "authors": [
+        "David Sussman"
+      ],
+      "publication_year": 2016,
+      "type": "website",
+      "doi": null,
+      "url": "https://ndpr.nd.edu/news/reason-value-and-respect-kantian-themes-from-the-philosophy-of-thomas-e-hill-jr/",
+      "publisher": "Notre Dame Philosophical Reviews",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "edition": "2016.08.35"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "On Thomas Hill's view (1973), servility is a failure to respect yourself that comes in two forms: misunderstanding your own moral rights, or placing a comparatively low value on them.",
+      "scope": "What Hill wrote, read through a word-for-word quotation and two independent scholarly summaries.",
+      "limitations": [
+        "Well attested as Hill's view; it is a philosophical account, not a finding about people.",
+        "Hill's paper itself was not opened past the paywall."
+      ],
+      "evidence": [
+        {
+          "source": "zhao-2026",
+          "stance": "supports",
+          "source_locator": "Quoting Hill 1973, p. 97",
+          "evidence_summary": "Zhao quotes Hill: servility comes from misunderstanding one's rights or from placing a low value on them.",
+          "source_excerpt": "one resulting from misunderstanding of one's rights and the other from placing a comparatively low value on them"
+        },
+        {
+          "source": "boxill-boxill-2015",
+          "stance": "supports",
+          "source_locator": "Chapter abstract",
+          "evidence_summary": "The Boxills summarise Hill's defect as failing to recognise one's rights or to appreciate their worth.",
+          "source_excerpt": "either a failure to recognize one's moral rights or a failure to appreciate the true worth of those rights"
+        },
+        {
+          "source": "sep-feminist-moral-psychology",
+          "stance": "supports",
+          "source_locator": "Section 2",
+          "evidence_summary": "Hill locates the Deferential Wife's problem in confusion about her rights.",
+          "source_excerpt": "fails to acknowledge her own moral status"
+        },
+        {
+          "source": "hill-1991-servility",
+          "stance": "supports",
+          "source_locator": "Chapter summary",
+          "evidence_summary": "Hill sets out to isolate the defect of servility and show why it is objectionable.",
+          "source_excerpt": "servility can be as much a vice as arrogance"
+        },
+        {
+          "source": "hill-1973",
+          "stance": "supports",
+          "source_locator": "pp. 87-104",
+          "evidence_summary": "The original paper; cited for the record, read through Zhao's quotation.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "On Hill's view, what a servile person lacks is respect for their rights, not for their merits: basic respect as a person does not have to be earned.",
+      "scope": "Hill's account and the SEP's reading of it.",
+      "limitations": [
+        "Hill later frames the point as something \"one feels\", an intuition more than an argument."
+      ],
+      "evidence": [
+        {
+          "source": "zhao-2026",
+          "stance": "supports",
+          "source_locator": "Quoting Hill 1973, p. 97",
+          "evidence_summary": "Hill says the missing respect is for rights, not merits; the self-deprecating man thinks he must earn his rights.",
+          "source_excerpt": "The respect which is missing is not respect for one's merits but respect for one's rights"
+        },
+        {
+          "source": "hill-1991-reconsidered",
+          "stance": "supports",
+          "source_locator": "Chapter summary",
+          "evidence_summary": "Hill says basic respect as a human being does not need to be earned.",
+          "source_excerpt": "Basic respect as a human being, one feels, does not need to be earned"
+        },
+        {
+          "source": "sep-respect",
+          "stance": "supports",
+          "source_locator": "Section 4.1",
+          "evidence_summary": "Recognition self-respect rests on what a person is, unlike evaluative self-respect, which rests on merit.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "Philosophers separate self-respect from self-esteem: self-esteem is how good you feel about yourself, self-respect a stance about your standing and the treatment that fits it. Psychologists measuring self-respect as seeing yourself as having equal rights also find it distinct from self-esteem.",
+      "scope": "Philosophical accounts plus one research group's self-report studies.",
+      "limitations": [
+        "Usage varies: some writers, such as Rawls, sometimes call self-respect \"self-esteem\"."
+      ],
+      "evidence": [
+        {
+          "source": "sep-respect",
+          "stance": "supports",
+          "source_locator": "Section 4.1",
+          "evidence_summary": "Evaluative self-respect is a normative stance; self-esteem is not.",
+          "source_excerpt": "evaluative self-respect is a normative stance and self-esteem is not"
+        },
+        {
+          "source": "renger-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Measured self-respect was told apart from self-competence, self-confidence, entitlement, self-esteem and self-acceptance.",
+          "source_excerpt": null
+        },
+        {
+          "source": "renger-2023",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Seeing yourself as having the same rights as others differs from seeing yourself as competent or likable.",
+          "source_excerpt": "Seeing the self as possessing the same rights as others is different from seeing the self as competent or likable"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "epistemic_status": "well_established",
+      "statement": "On Kant's view, every person has equal dignity, and treating yourself as less than others (fawning, flattering, letting others trample your rights) breaks a duty you owe to yourself. Kant: \"Be no man's lackey.\"",
+      "scope": "Kant's Metaphysics of Morals, 6:434-437, as quoted and read by scholars.",
+      "limitations": [
+        "Kant's wording is read second-hand through Zhao's quotation of the Gregor translation.",
+        "Kant is austere on this; never use his view alone, always beside the critics who stress oppression and reject blame."
+      ],
+      "evidence": [
+        {
+          "source": "zhao-2026",
+          "stance": "supports",
+          "source_locator": "Quoting MS 6:435 and 6:436-437",
+          "evidence_summary": "The duty of self-respect is treating yourself as the equal of everyone; Kant tells us not to let others tread on our rights.",
+          "source_excerpt": "Be no man's lackey. Do not let others tread with impunity on your rights"
+        },
+        {
+          "source": "sep-kant-what-we-owe-ourselves",
+          "stance": "supports",
+          "source_locator": "On servility (MM 6:434-37)",
+          "evidence_summary": "Lists what Kant counts as servility, such as letting others violate your rights, begging and flattering.",
+          "source_excerpt": "letting others violate your rights, accepting favors, begging, flattering, whining, genuflecting"
+        },
+        {
+          "source": "sep-respect",
+          "stance": "supports",
+          "source_locator": "Section on Kant",
+          "evidence_summary": "Kant's list of duties to oneself includes servility.",
+          "source_excerpt": null
+        },
+        {
+          "source": "kant-1996",
+          "stance": "supports",
+          "source_locator": "Doctrine of Virtue, 6:434-437",
+          "evidence_summary": "The primary text; cited for the record, read through Zhao's quotation.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "On Hill's view, servility is a moral problem even when the only interests a person gives up are their own, because it fails to honour their own equal standing.",
+      "scope": "Hill's framing of the puzzle and a Kantian reading of his answer.",
+      "limitations": [
+        "Hill's argument itself was not read, only his framing of it.",
+        "This does not mean the person has done anything wrong to others."
+      ],
+      "evidence": [
+        {
+          "source": "hill-1991-servility",
+          "stance": "supports",
+          "source_locator": "Chapter summary",
+          "evidence_summary": "Hill raises the puzzle that if only the person's own interests are affected there seems no ground to complain, and sets out to show why servility is still objectionable.",
+          "source_excerpt": null
+        },
+        {
+          "source": "zhao-2026",
+          "stance": "supports",
+          "source_locator": "Section on Kant's duty",
+          "evidence_summary": "Waiving your claim to respect does not free others of their duty to respect your dignity.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "epistemic_status": "supported",
+      "statement": "Philosophers of respect hold that self-respect includes being inclined to resent and protest disrespectful treatment; on the same accounts, an honest humility fits healthy self-respect, while undervaluing yourself as a person does not.",
+      "scope": "Philosophical accounts of respect.",
+      "limitations": [
+        "A disposition on these accounts, not a claim that resentment is always fitting.",
+        "The humility point is about merit-based self-respect, not Hill's rights-based kind."
+      ],
+      "evidence": [
+        {
+          "source": "sep-respect",
+          "stance": "supports",
+          "source_locator": "Section 4.1",
+          "evidence_summary": "Recognition self-respect involves resenting and protesting disrespect; humility fits the self-respect of any imperfect person.",
+          "source_excerpt": "resenting and being disposed to protest disregard and disrespectful treatment"
+        },
+        {
+          "source": "zhao-2026",
+          "stance": "supports",
+          "source_locator": "Section on moral anger",
+          "evidence_summary": "Humiliation evokes moral anger; following Boxill, protesting injustice expresses self-respect.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sussman-2016",
+          "stance": "supports",
+          "source_locator": "On Dillon's chapter",
+          "evidence_summary": "Self-respect neither exaggerates nor downplays one's importance; there is an admirable kind of humility.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "Hill illustrates servility with examples, including a man so self-deprecating that he thinks he must earn his rights, and a deferential wife who counts her own wishes as less important than her husband's.",
+      "scope": "Hill's examples, as described in scholarly readings.",
+      "limitations": [
+        "Details come from secondary readings; the Boxills argue the self-deprecating man is better seen as apathetic than servile.",
+        "The examples are dated; Zeph describes the pattern, not the characters."
+      ],
+      "evidence": [
+        {
+          "source": "zhao-2026",
+          "stance": "supports",
+          "source_locator": "Section on Hill's examples",
+          "evidence_summary": "Describes the self-deprecating man who thinks he must earn his rights and the deferential wife.",
+          "source_excerpt": "who thinks he must earn his rights through hard work"
+        },
+        {
+          "source": "boxill-boxill-2015",
+          "stance": "supports",
+          "source_locator": "Chapter abstract",
+          "evidence_summary": "Names the Self-Deprecator and the Deferential Wife among Hill's examples.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sep-feminist-moral-psychology",
+          "stance": "supports",
+          "source_locator": "Section 2",
+          "evidence_summary": "The deferential wife counts her own preferences as less important than her husband's.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "In one research group's studies, people who more strongly saw themselves as having equal rights (a self-report \"self-respect\" scale) gave more assertive responses, beyond self-esteem and entitlement, and not more aggressive ones.",
+      "scope": "Adults in one lab's studies: two correlational studies and one experiment.",
+      "limitations": [
+        "A related psychological measure (following Darwall and Honneth), not a test of Hill's account.",
+        "One lab and a short four-item self-report scale."
+      ],
+      "evidence": [
+        {
+          "source": "renger-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-respect predicted assertive responses above other self-scales, and was not related to aggressive responses.",
+          "source_excerpt": "self-respect was not related to aggressive responses, but psychological entitlement was"
+        },
+        {
+          "source": "renger-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reports that self-respect predicts assertive but not aggressive responses to injustice.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "In three studies of members of disadvantaged groups (one lab), being treated by others as someone of equal worth was linked with higher measured self-respect.",
+      "scope": "Muslims in Germany and women thinking about gender inequality; self-report.",
+      "limitations": [
+        "Shows a link, not that being treated as an equal builds self-respect.",
+        "A related psychological measure, not a test of Hill's account."
+      ],
+      "evidence": [
+        {
+          "source": "renger-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across three studies, being treated as someone of equal worth predicted self-respect.",
+          "source_excerpt": "experiences with equality-based respect (defined as being treated as someone of equal worth) predicted self-respect"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Bernard and Jan Boxill argue that much apparent servility is people feigning it to cope with domination, not failing to grasp their rights, and that what is usually needed is dismantling the structures of domination, not moral instruction.",
+      "scope": "The Boxills' philosophical argument about Hill's examples.",
+      "limitations": [
+        "Read through the chapter abstract and one review.",
+        "They do not deny that Hill's kind of servility can happen."
+      ],
+      "evidence": [
+        {
+          "source": "boxill-boxill-2015",
+          "stance": "supports",
+          "source_locator": "Chapter abstract",
+          "evidence_summary": "Challenges Hill's suggestion that his characters are genuinely servile and that it comes from failing to understand one's rights.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sussman-2016",
+          "stance": "supports",
+          "source_locator": "On the Boxills' chapter",
+          "evidence_summary": "Apparent servility is usually feigned to cope with domination; what is needed is dismantling domination, not moral instruction.",
+          "source_excerpt": "what is usually needed is not moral instruction, but a dismantling of the underlying structures of domination"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Serene Khader argues that refusing to go along with oppressive norms can cost a person their welfare and even their self-respect, so going along can sometimes express self-respect; what keeps it is still seeing yourself as an equal and the situation as unfair.",
+      "scope": "Khader's philosophical argument about life under oppression.",
+      "limitations": [
+        "Read through the abstract and Zhao's reading, not in full."
+      ],
+      "evidence": [
+        {
+          "source": "khader-2021",
+          "stance": "supports",
+          "source_locator": "Chapter abstract",
+          "evidence_summary": "The cost of not complying is often underestimated, and compliance may express self-respect.",
+          "source_excerpt": "compliance may express self-respect"
+        },
+        {
+          "source": "zhao-2026",
+          "stance": "supports",
+          "source_locator": "On Khader 2021, p. 240",
+          "evidence_summary": "What matters is that the person still regards themselves as equal and the system as unjust.",
+          "source_excerpt": "continues to regard themselves as equal and the system as unjust"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Erica Holberg argues oppressive settings can warp a person's sense of what they are owed, so failing to respect yourself there may not be blameworthy; Zhao, while defending Kant's duty, argues the fitting response to servility is sympathy, not blame.",
+      "scope": "Philosophical arguments, not data.",
+      "limitations": [
+        "Zhao still holds that on Kant's view the person is responsible, while not to be blamed."
+      ],
+      "evidence": [
+        {
+          "source": "holberg-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Kant's duty cannot accommodate how oppressive environments warp a person's understanding of what she is owed.",
+          "source_excerpt": "warp an individual's understanding of what she is owed"
+        },
+        {
+          "source": "zhao-2026",
+          "stance": "supports",
+          "source_locator": "Section 4",
+          "evidence_summary": "We ought to respond with sympathy and not blame people for failing to resist.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "epistemic_status": "contested",
+      "statement": "Whether servility is a personal failing at all is contested. Hill and Kantians (Zhao, Hay) see it as failing a duty to yourself; the Boxills, Holberg and Khader stress it is often a response to domination, not the person's fault; Superson rejects fully excusing it, as that would deny people agency.",
+      "scope": "A live philosophical disagreement with no fact to settle it.",
+      "limitations": [
+        "Zeph presents both sides and never concludes that the person is at fault."
+      ],
+      "evidence": [
+        {
+          "source": "zhao-2026",
+          "stance": "supports",
+          "source_locator": "Section 4",
+          "evidence_summary": "Kant's view may seem austere and neglect that servility is often a product of oppression; Hay holds ignorance may excuse blame but not the duty to resist.",
+          "source_excerpt": null
+        },
+        {
+          "source": "holberg-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues Kant's duty can perpetuate the cruelty of unjust social systems.",
+          "source_excerpt": null
+        },
+        {
+          "source": "superson-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Rejects the main arguments for absolving the deferential wife from responsibility, while allowing that some acts can be read as protest.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sep-feminist-moral-psychology",
+          "stance": "supports",
+          "source_locator": "Section 3.4",
+          "evidence_summary": "Some feminists find Kant too harsh; treating women as lacking responsibility would risk denying them moral agency.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Deference is not, in itself, what these philosophers call servile. On Hill's account the defect is in how you understand and value your rights, not how much you give; Friedman and Baron place the wrong in deferring without thinking it through.",
+      "scope": "Philosophical accounts, read partly through the SEP's summary.",
+      "limitations": [
+        "Not every giving a person calls \"chosen\" is automatically fine; the test is whether they have thought it through and see their own claims as counting equally.",
+        "Westlund argues deference a person can give reasons for can fit with autonomy; Kant still counts deliberate grovelling for gain as servile."
+      ],
+      "evidence": [
+        {
+          "source": "sep-feminist-moral-psychology",
+          "stance": "supports",
+          "source_locator": "Section 2",
+          "evidence_summary": "Friedman and Baron locate the problem in uncritical deference; Westlund counts reasoned deference as autonomous.",
+          "source_excerpt": "lacking a critical examination of her reasons for deferring"
+        },
+        {
+          "source": "zhao-2026",
+          "stance": "supports",
+          "source_locator": "Quoting Hill 1973, p. 97",
+          "evidence_summary": "Hill's defect is misunderstanding or undervaluing one's rights.",
+          "source_excerpt": null
+        },
+        {
+          "source": "boxill-boxill-2015",
+          "stance": "supports",
+          "source_locator": "Chapter abstract",
+          "evidence_summary": "Hill's defect is a failure to recognise rights or appreciate their worth.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Hill himself later granted that his rights-based account does not fit every way people fail to respect themselves.",
+      "scope": "Hill's later reflection on his own account.",
+      "limitations": [
+        "One source, read through its chapter summary."
+      ],
+      "evidence": [
+        {
+          "source": "hill-1991-reconsidered",
+          "stance": "supports",
+          "source_locator": "Chapter summary",
+          "evidence_summary": "The earlier account does not fit all cases in which a person fails to respect himself.",
+          "source_excerpt": "does not fit all cases in which a person fails to respect himself"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Feminist philosophers argue that familiar ideas of self-respect carry the biases of the dominant culture; Robin Dillon argues the familiar idea is masculinist and fits many women's lives poorly.",
+      "scope": "Feminist philosophical arguments.",
+      "limitations": [
+        "The sources speak mainly of gender bias, not of any named culture."
+      ],
+      "evidence": [
+        {
+          "source": "dillon-1992",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A familiar conception of self-respect is masculinist and less accessible to women.",
+          "source_excerpt": "a familiar conception of self-respect is masculinist"
+        },
+        {
+          "source": "sep-respect",
+          "stance": "supports",
+          "source_locator": "Section 4",
+          "evidence_summary": "Feminist theorists argue prevailing conceptions of self-respect reflect features of the dominating culture.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Hill's account is a philosophical argument, not a tested finding; the related psychology rests on a short self-report scale from mostly one research group, and is correlational.",
+      "scope": "Applies to everything this item says.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "renger-2023",
+          "stance": "supports",
+          "source_locator": "Method and Discussion",
+          "evidence_summary": "Uses a four-item self-respect scale and says causal relations should be read with caution; the concept follows Darwall and Honneth.",
+          "source_excerpt": "The current research was based on correlational data"
+        },
+        {
+          "source": "renger-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The scale's origin study; two of three studies were correlational.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "This idea gives no licence to demand more or put yourself above others: on these philosophers' view arrogance is the opposite vice, and Zhao and Dillon argue it is itself a failure of self-respect. Self-respect here means seeing yourself as an equal, not higher.",
+      "scope": "Philosophical accounts, mostly Kantian readings.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "sep-respect",
+          "stance": "supports",
+          "source_locator": "Section 4.1",
+          "evidence_summary": "Arrogance is thinking yourself superior to or more important than others, set against servility.",
+          "source_excerpt": "thinking oneself fundamentally superior to or morally more important than others"
+        },
+        {
+          "source": "zhao-2026",
+          "stance": "supports",
+          "source_locator": "Section on arrogance",
+          "evidence_summary": "Rejects arrogance as an excess of self-respect; arrogant people lack self-respect.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sussman-2016",
+          "stance": "supports",
+          "source_locator": "On Dillon's chapter",
+          "evidence_summary": "The true opposite of arrogance is self-respect that neither exaggerates nor downplays one's importance.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "epistemic_status": "contested",
+      "statement": "A common belief holds that if people walk all over you, it's your own fault, and a line from Kant is often quoted for it. Scholars reading Kant argue dignity cannot be waived: going along with mistreatment gives no one a right to mistreat you.",
+      "scope": "Scholarly readings of Kant, Metaphysics of Morals 6:437.",
+      "limitations": [
+        "Zeph never quotes the Kant line, only the correction."
+      ],
+      "evidence": [
+        {
+          "source": "bauer-2022",
+          "stance": "supports",
+          "source_locator": "Chapter abstract",
+          "evidence_summary": "Argues why, even though people can behave in a servile way, others ought not to mistreat them.",
+          "source_excerpt": null
+        },
+        {
+          "source": "zhao-2026",
+          "stance": "supports",
+          "source_locator": "Section on Kant's duty",
+          "evidence_summary": "Dignity cannot be waived; an invitation to be mistreated gives no one a right to mistreat.",
+          "source_excerpt": "an invitation to be mistreated does not give others a right to mistreat"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "A common belief holds that self-respect just means feeling confident or liking yourself. Philosophers separate the two, and someone can see themselves as an equal while feeling unsure of their abilities.",
+      "scope": "Philosophical accounts plus one research group's self-report studies.",
+      "limitations": [
+        "Everyday speech really does blur the words."
+      ],
+      "evidence": [
+        {
+          "source": "sep-respect",
+          "stance": "supports",
+          "source_locator": "Section 4.1",
+          "evidence_summary": "Self-respect is a normative stance; self-esteem is not.",
+          "source_excerpt": null
+        },
+        {
+          "source": "renger-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Measured self-respect was told apart from self-confidence, self-competence and self-esteem.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-10T13:28:40.511460+00:00"
+  }
+}

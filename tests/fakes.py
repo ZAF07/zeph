@@ -740,6 +740,9 @@ def casual_planner_answer(
     curiosity_taken: object = None,
     follow_up_curiosity: object = False,
     learning_aim: object = None,
+    knowledge_point: object = None,
+    point_names_idea: object = None,
+    knowledge_claims: object = None,
 ) -> str:
     """Build the form the Casual Planner model answers with.
 
@@ -782,6 +785,12 @@ def casual_planner_answer(
             {"aim": "...", "from": "conversation", "status": "learning"},
             or anything else a model might write there; None leaves it out
             of the answer.
+        knowledge_point: The point it wants made from the knowledge
+            chosen; None leaves it out of the answer.
+        point_names_idea: Whether the point names an idea; None leaves it
+            out of the answer.
+        knowledge_claims: The claims to state, e.g. ["1.2"]; None leaves
+            it out of the answer.
 
     Returns:
         The form as JSON.
@@ -813,6 +822,12 @@ def casual_planner_answer(
         answer["ask_why"] = ask_why
     if learning_aim is not None:
         answer["learning_aim"] = learning_aim
+    if knowledge_point is not None:
+        answer["knowledge_point"] = knowledge_point
+    if point_names_idea is not None:
+        answer["point_names_idea"] = point_names_idea
+    if knowledge_claims is not None:
+        answer["knowledge_claims"] = knowledge_claims
     return json.dumps(answer)
 
 

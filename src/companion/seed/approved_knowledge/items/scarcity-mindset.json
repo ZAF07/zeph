@@ -1,0 +1,1438 @@
+{
+  "framework": {
+    "slug": "behavioural-science",
+    "name": "Behavioural science",
+    "domain": "psychology",
+    "description": "Research at the meeting point of psychology and economics on how people decide and pay attention under real limits such as short money or time (for example Mullainathan and Shafir).",
+    "purpose": "Show how circumstances, not character, can shape attention and choices, so a person can see pressure for what it is.",
+    "limitations": "Several well-known lab effects have failed to replicate; effects are average and context-bound, and it describes pressures on decisions, not a person's worth or ability."
+  },
+  "item": {
+    "slug": "scarcity-mindset",
+    "name": "Scarcity: when running short pulls attention onto the shortfall",
+    "type": "mechanism"
+  },
+  "version": {
+    "definition": "A state tied to circumstances, not a trait or attitude: when someone has, or feels they have, too little money or time to meet their needs, researchers propose their attention gets pulled onto the shortfall and other things get less of it. Unlike plain worry, it starts from a real or felt shortfall happening now, it can ease when the pressure eases, and the account is contested.",
+    "explanation": "From the inside it can feel like the rent, a debt or a deadline is always on their mind, even at work or with friends, while plans further ahead quietly slip. People in this squeeze are often sharp about the pressing problem, weighing small costs with care, so it is not a sign that they think badly in general. Zeph could explore what is running short right now, how long it has been like this, and what has dropped out of view while they handle it. It is also worth asking whether the shortfall is real hardship, a crunch of demands on their time, or a sense that nothing is ever enough once needs are met, because these call for very different conversations. The aim is to see the pressure for what it is, never to treat their focus as a personal fault.",
+    "mechanism": "Researchers propose a loop: a pressing shortfall pulls attention onto it, which helps with the urgent problem (people weigh trade-offs more carefully) but leaves other things neglected. In lab games, players on tight budgets borrowed from later rounds and ended up worse off, though whether narrowed attention or the design of the games explains this is disputed. In one Dutch study, feeling short of money predicted later putting off money matters, like not opening statements, and the two may feed each other. A further proposal, that worry takes up mental capacity (a \"bandwidth tax\"), has not held up in large lab replications, though the original authors dispute that audit. The best support comes from two field studies of real, ongoing money pressure: early pay went with more careful work in one, and debt relief with better test results and less anxiety in the other, though studies around payday found no change.",
+    "components": [
+      {
+        "name": "Judging there isn't enough",
+        "description": "The sense that the money they have won't cover what they need."
+      },
+      {
+        "name": "Feeling no control over it",
+        "description": "The sense that nothing they do changes their money situation right now."
+      },
+      {
+        "name": "Worry that won't switch off",
+        "description": "Dwelling on money or bills, including when they are meant to be doing something else."
+      },
+      {
+        "name": "Attention pulled onto the shortfall",
+        "description": "The researchers' proposal, which is disputed, that the pressing need takes attention away from other things."
+      }
+    ],
+    "indicators": [
+      "says they can't stop thinking about the rent or the bill due on Friday, even at work or with friends, while money really is tight",
+      "says the next payment or deadline has been all they can think about for weeks now, while money or time really is short, and that they have stopped planning further ahead",
+      "says the overdraft or loan they took to get through this month has made the next month even tighter, and that it keeps happening",
+      "leaves bank letters or statements unopened and puts off bills during a stretch when money feels short",
+      "forgets things outside the crunch, like an appointment, a form or a friend's birthday, while handling the urgent money or time problem carefully",
+      "says nothing they do changes their money situation right now, while describing bills and debts that really are due"
+    ],
+    "applicability": [
+      "When a person describes real, ongoing money pressure (bills or debts falling due before money arrives) and says it fills their thoughts or that other things are slipping.",
+      "When they are juggling several debts or bills at once and say keeping track of them all weighs on them.",
+      "When they describe more demands than hours and keep pushing work into tomorrow; hold this more loosely, because the time evidence is mostly lab games.",
+      "When they blame their character or ability for choices made under money or time pressure, so Zeph can offer a reading that puts the weight on the situation.",
+      "With needs met, when they say nothing ever feels like enough money (Epicurus's view) or that their time is always being claimed by others (Seneca's view); offer these only as views."
+    ],
+    "limitations": [
+      "It is about situations, not people. Nothing in this research shows that being short of money or time reflects a person's ability or character, and some studies find people weigh trade-offs more consistently when squeezed. Zeph never suggests otherwise.",
+      "The theory is contested. An audit of 20 lab studies found that brief reminders of money problems or of being short (\"prompts\") had minimal effect on thinking, a study pooling many studies (a meta-analysis) found moderate evidence against the effect, and the original authors dispute the audit. A 2026 reanalysis also says the lab borrowing results may come from how the games were built, not narrowed attention.",
+      "Studies of real changes in money are mixed: payday studies found no change in thinking or mindset, while cash grants lean positive. The two supportive field studies are few, and one had no comparison group, so Zeph says real money pressure \"is linked to\" worse focus, never that it causes worse thinking.",
+      "Myth: \"being poor lowers your IQ.\" This came from press coverage of one 2013 lab study about a short-term test drop after a brief reminder of money problems, and the method has not held up. Zeph never repeats it, except to correct it.",
+      "Myth: \"scarcity always makes you think worse.\" The same research describes sharper focus on the pressing problem and more consistent trade-offs, and effects on money decisions hold up better than effects on general thinking.",
+      "Myth: \"a scarcity mindset is a negative attitude you can drop by choosing abundance.\" In the research it is a response anyone's attention can have to a real or felt shortfall. Zeph never tells someone in real hardship to think differently about it.",
+      "Part of what looks like scarcity may be stress and negative feelings, and the two are hard to separate. Much of the evidence on feeling short of money is questionnaires taken at one time, so it shows links, not causes.",
+      "The time side rests mainly on lab games with students and has much less real-world evidence than the money side.",
+      "Often confused with plain worry (which needs no real or felt shortfall now), with \"willpower running out\" (an idea that failed a large replication, so Zeph does not use it), with learned helplessness (a hopelessness carried across situations, not tied to money now), and with marketing \"scarcity\" like \"only 3 left!\", which is about products seeming rare.",
+      "Little is known about how a lasting tendency to narrow in on a shortfall develops: the evidence is about present circumstances, and a childhood route did not hold up. Zeph offers only the routes listed, as circumstances, never suggests that growing up with less made someone this way, and never assumes any route above applies to this person unless they say so themselves.",
+      "Epicurus's and Seneca's ideas are views, not findings. They are about a felt shortfall once needs are met, or time given away to others, and Zeph never applies them to someone short of rent or food or to a workload imposed on them.",
+      "A match is a possibility to explore, not a fact about the person. Borrowing, an extension or putting off a bill can be the only or the sensible choice, and focusing hard on an urgent bill is often exactly right."
+    ],
+    "aliases": [
+      "scarcity mindset",
+      "scarcity mentality",
+      "scarcity trap",
+      "tunneling",
+      "tunnelling",
+      "financial scarcity",
+      "time poverty",
+      "bandwidth tax"
+    ],
+    "origins": [
+      {
+        "route": "An ongoing money shortage",
+        "looked_like": "Bills and debts often fell due before the wage or benefit arrived, so getting through this week could fill their thoughts at work and at home; in field studies, easing it went with more careful work and less anxiety.",
+        "fact_check_id": "FC-013"
+      },
+      {
+        "route": "Juggling many separate debts",
+        "looked_like": "Several cards, loans or overdue bills were open at once, each one more thing to keep track of; one small study found that clearing each extra account went with better results on thinking tests and less anxiety.",
+        "fact_check_id": "FC-014"
+      },
+      {
+        "route": "More demands than hours",
+        "looked_like": "A stretch with more work than time, where a deadline could often be met only by pushing the next one back; this rests on lab games and has not been tested in real life.",
+        "fact_check_id": "FC-015"
+      },
+      {
+        "route": "Wanting without a natural limit (Epicurus's view)",
+        "looked_like": "On Epicurus's view, once real needs are met, wanting great wealth or more without limit can keep \"enough\" out of reach; he did not apply this to people in real hardship.",
+        "fact_check_id": "FC-028"
+      },
+      {
+        "route": "Time given away (Seneca's view)",
+        "looked_like": "On Seneca's view, time can feel short partly because we let others claim it, even people who guard their money closely; this is about time handed over, not workloads imposed on someone.",
+        "fact_check_id": "FC-029"
+      }
+    ],
+    "content": {}
+  },
+  "links": {},
+  "sources": [
+    {
+      "key": "auger-2024",
+      "title": "The Perceived Economic Scarcity Scale: A valid tool with greater predictive utility than income",
+      "authors": [
+        "Victor Auger",
+        "Nicolas Sommet",
+        "Alice Normand"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.1111/bjso.12719",
+      "url": "https://doi.org/10.1111/bjso.12719",
+      "publisher": "Wiley",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "British Journal of Social Psychology",
+        "volume": "63",
+        "issue": "3",
+        "pages": "1112-1136"
+      }
+    },
+    {
+      "key": "van-dijk-2022",
+      "title": "The Psychological Inventory of Financial Scarcity (PIFS): A psychometric evaluation",
+      "authors": [
+        "Wilco W. van Dijk",
+        "Minou M. B. van der Werf",
+        "Lotte F. van Dillen"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1016/j.socec.2022.101939",
+      "url": "https://doi.org/10.1016/j.socec.2022.101939",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Behavioral and Experimental Economics",
+        "volume": "101"
+      }
+    },
+    {
+      "key": "shah-2012",
+      "title": "Some consequences of having too little",
+      "authors": [
+        "Anuj K. Shah",
+        "Sendhil Mullainathan",
+        "Eldar Shafir"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1126/science.1222426",
+      "url": "https://doi.org/10.1126/science.1222426",
+      "publisher": "American Association for the Advancement of Science",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Science",
+        "volume": "338",
+        "issue": "6107",
+        "pages": "682-685"
+      }
+    },
+    {
+      "key": "de-bruijn-antonides-2022",
+      "title": "Poverty and economic decision making: a review of scarcity theory",
+      "authors": [
+        "Ernst-Jan de Bruijn",
+        "Gerrit Antonides"
+      ],
+      "publication_year": 2022,
+      "type": "review",
+      "doi": "10.1007/s11238-021-09802-7",
+      "url": "https://doi.org/10.1007/s11238-021-09802-7",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Theory and Decision",
+        "volume": "92",
+        "issue": "1",
+        "pages": "5-37",
+        "note": "Published online March 2021."
+      }
+    },
+    {
+      "key": "tho-pesch-2026",
+      "title": "Revisiting evidence for an attentional tunneling effect caused by scarcity",
+      "authors": [
+        "Fiona tho Pesch",
+        "Antonia F. Langenhoff",
+        "Mahesh Srinivasan"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.1038/s41467-026-78074-y",
+      "url": "https://doi.org/10.1038/s41467-026-78074-y",
+      "publisher": "Springer Nature",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Nature Communications",
+        "volume": "17"
+      }
+    },
+    {
+      "key": "mani-2013",
+      "title": "Poverty impedes cognitive function",
+      "authors": [
+        "Anandi Mani",
+        "Sendhil Mullainathan",
+        "Eldar Shafir",
+        "Jiaying Zhao"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1126/science.1238041",
+      "url": "https://doi.org/10.1126/science.1238041",
+      "publisher": "American Association for the Advancement of Science",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Science",
+        "volume": "341",
+        "issue": "6149",
+        "pages": "976-980"
+      }
+    },
+    {
+      "key": "szecsi-szaszi-2024",
+      "title": "Financial-scarcity-related cues' impact on the cognitive performance of the poor: A meta-analysis",
+      "authors": [
+        "Peter Szecsi",
+        "Barnabas Szaszi"
+      ],
+      "publication_year": 2024,
+      "type": "meta_analysis",
+      "doi": "10.1525/collabra.122943",
+      "url": "https://doi.org/10.1525/collabra.122943",
+      "publisher": "University of California Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Collabra: Psychology",
+        "volume": "10",
+        "issue": "1"
+      }
+    },
+    {
+      "key": "shah-2015",
+      "title": "Scarcity frames value",
+      "authors": [
+        "Anuj K. Shah",
+        "Eldar Shafir",
+        "Sendhil Mullainathan"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1177/0956797614563958",
+      "url": "https://doi.org/10.1177/0956797614563958",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science",
+        "volume": "26",
+        "issue": "4",
+        "pages": "402-412"
+      }
+    },
+    {
+      "key": "fehr-2022",
+      "title": "Poor and rational: Decision-making under scarcity",
+      "authors": [
+        "Dietmar Fehr",
+        "Günther Fink",
+        "B. Kelsey Jack"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1086/720466",
+      "url": "https://doi.org/10.1086/720466",
+      "publisher": "University of Chicago Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Political Economy",
+        "volume": "130",
+        "issue": "11",
+        "pages": "2862-2897"
+      }
+    },
+    {
+      "key": "camerer-2018",
+      "title": "Evaluating the replicability of social science experiments in Nature and Science between 2010 and 2015",
+      "authors": [
+        "Colin F. Camerer",
+        "Anna Dreber",
+        "Felix Holzmeister"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1038/s41562-018-0399-z",
+      "url": "https://doi.org/10.1038/s41562-018-0399-z",
+      "publisher": "Springer Nature",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Nature Human Behaviour",
+        "volume": "2",
+        "issue": "9",
+        "pages": "637-644",
+        "author_note": "First 3 of 24 authors listed."
+      }
+    },
+    {
+      "key": "odonnell-2021",
+      "title": "Empirical audit and review and an assessment of evidentiary value in research on the psychological consequences of scarcity",
+      "authors": [
+        "Michael O'Donnell",
+        "Amelia S. Dev",
+        "Stephen Antonoplis"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1073/pnas.2103313118",
+      "url": "https://doi.org/10.1073/pnas.2103313118",
+      "publisher": "National Academy of Sciences",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Proceedings of the National Academy of Sciences",
+        "volume": "118",
+        "issue": "44",
+        "author_note": "First 3 of 24 authors listed. A correction was issued in 2022 (10.1073/pnas.2217321119); it was not opened."
+      }
+    },
+    {
+      "key": "shah-2023",
+      "title": "A scarcity literature mischaracterized with an empirical audit",
+      "authors": [
+        "Anuj K. Shah",
+        "Jiaying Zhao",
+        "Sendhil Mullainathan",
+        "Eldar Shafir"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1073/pnas.2206054120",
+      "url": "https://doi.org/10.1073/pnas.2206054120",
+      "publisher": "National Academy of Sciences",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Proceedings of the National Academy of Sciences",
+        "volume": "120",
+        "issue": "26",
+        "note": "Letter replying to O'Donnell et al. 2021."
+      }
+    },
+    {
+      "key": "carvalho-2016",
+      "title": "Poverty and economic decision-making: Evidence from changes in financial resources at payday",
+      "authors": [
+        "Leandro S. Carvalho",
+        "Stephan Meier",
+        "Stephanie W. Wang"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1257/aer.20140481",
+      "url": "https://doi.org/10.1257/aer.20140481",
+      "publisher": "American Economic Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "American Economic Review",
+        "volume": "106",
+        "issue": "2",
+        "pages": "260-284"
+      }
+    },
+    {
+      "key": "madsen-2023",
+      "title": "Scarcity and the mindsets of social welfare recipients: Evidence from a field experiment",
+      "authors": [
+        "Jonas Krogh Madsen",
+        "Martin Baekgaard",
+        "Jon Kvist"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1093/jopart/muac043",
+      "url": "https://doi.org/10.1093/jopart/muac043",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Public Administration Research and Theory",
+        "volume": "33",
+        "issue": "4",
+        "pages": "675-687",
+        "note": "Published online 2022."
+      }
+    },
+    {
+      "key": "szecsi-2025",
+      "title": "The impact of financial resources on cognitive performance: A systematic review and meta-analysis",
+      "authors": [
+        "Peter Szecsi",
+        "Pal Kolumban",
+        "Aikaterini Taka",
+        "Barnabas Szaszi"
+      ],
+      "publication_year": 2025,
+      "type": "meta_analysis",
+      "doi": "10.1525/collabra.147236",
+      "url": "https://doi.org/10.1525/collabra.147236",
+      "publisher": "University of California Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Collabra: Psychology",
+        "volume": "11",
+        "issue": "1"
+      }
+    },
+    {
+      "key": "kaur-2025",
+      "title": "Do financial concerns make workers less productive?",
+      "authors": [
+        "Supreet Kaur",
+        "Sendhil Mullainathan",
+        "Suanna Oh",
+        "Frank Schilbach"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1093/qje/qjae038",
+      "url": "https://doi.org/10.1093/qje/qjae038",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Quarterly Journal of Economics",
+        "volume": "140",
+        "issue": "1",
+        "pages": "635-689",
+        "note": "Published online November 2024."
+      }
+    },
+    {
+      "key": "ong-2019",
+      "title": "Reducing debt improves psychological functioning and changes decision-making in the poor",
+      "authors": [
+        "Qiyan Ong",
+        "Walter Theseira",
+        "Irene Y. H. Ng"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1073/pnas.1810901116",
+      "url": "https://doi.org/10.1073/pnas.1810901116",
+      "publisher": "National Academy of Sciences",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Proceedings of the National Academy of Sciences",
+        "volume": "116",
+        "issue": "15",
+        "pages": "7244-7249"
+      }
+    },
+    {
+      "key": "hilbert-2022",
+      "title": "The prospective associations between financial scarcity and financial avoidance",
+      "authors": [
+        "Leon P. Hilbert",
+        "Marret K. Noordewier",
+        "Wilco W. van Dijk"
+      ],
+      "publication_year": 2022,
+      "type": "journal_article",
+      "doi": "10.1016/j.joep.2021.102459",
+      "url": "https://doi.org/10.1016/j.joep.2021.102459",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Economic Psychology",
+        "volume": "88"
+      }
+    },
+    {
+      "key": "hilbert-2024",
+      "title": "Financial scarcity and financial avoidance: an eye-tracking and behavioral experiment",
+      "authors": [
+        "Leon P. Hilbert",
+        "Marret K. Noordewier",
+        "Lisa Seck",
+        "Wilco W. van Dijk"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.1007/s00426-024-02019-7",
+      "url": "https://doi.org/10.1007/s00426-024-02019-7",
+      "publisher": "Springer",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Research",
+        "volume": "88",
+        "issue": "8",
+        "pages": "2211-2220"
+      }
+    },
+    {
+      "key": "haushofer-fehr-2014",
+      "title": "On the psychology of poverty",
+      "authors": [
+        "Johannes Haushofer",
+        "Ernst Fehr"
+      ],
+      "publication_year": 2014,
+      "type": "review",
+      "doi": "10.1126/science.1232491",
+      "url": "https://doi.org/10.1126/science.1232491",
+      "publisher": "American Association for the Advancement of Science",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Science",
+        "volume": "344",
+        "issue": "6186",
+        "pages": "862-867"
+      }
+    },
+    {
+      "key": "pepper-2017",
+      "title": "The influence of mortality and socioeconomic status on risk and delayed rewards: a replication with British participants",
+      "authors": [
+        "Gillian V. Pepper",
+        "D. Helen Corby",
+        "Rachel Bamber",
+        "Holly Smith",
+        "Nicky Wong",
+        "Daniel Nettle"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.7717/peerj.3580",
+      "url": "https://doi.org/10.7717/peerj.3580",
+      "publisher": "PeerJ",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PeerJ",
+        "volume": "5"
+      }
+    },
+    {
+      "key": "de-almeida-2024",
+      "title": "Financial scarcity and cognitive performance: A meta-analysis",
+      "authors": [
+        "Filipa de Almeida",
+        "Ian J. Scott",
+        "Jerônimo C. Soro"
+      ],
+      "publication_year": 2024,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.joep.2024.102702",
+      "url": "https://doi.org/10.1016/j.joep.2024.102702",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Economic Psychology",
+        "volume": "101",
+        "author_note": "First 3 of 8 authors listed."
+      }
+    },
+    {
+      "key": "hagger-2016",
+      "title": "A multilab preregistered replication of the ego-depletion effect",
+      "authors": [
+        "M. S. Hagger",
+        "N. L. D. Chatzisarantis",
+        "H. Alberts"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1177/1745691616652873",
+      "url": "https://doi.org/10.1177/1745691616652873",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Perspectives on Psychological Science",
+        "volume": "11",
+        "issue": "4",
+        "pages": "546-573",
+        "author_note": "Crossref gives only initials for first names, so initials are kept. First 3 of 64 authors listed."
+      }
+    },
+    {
+      "key": "goldsmith-2020",
+      "title": "Scarcity and consumer decision making: Is scarcity a mindset, a threat, a reference point, or a journey?",
+      "authors": [
+        "Kelly Goldsmith",
+        "Vladas Griskevicius",
+        "Rebecca Hamilton"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": "10.1086/710531",
+      "url": "https://doi.org/10.1086/710531",
+      "publisher": "University of Chicago Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of the Association for Consumer Research",
+        "volume": "5",
+        "issue": "4",
+        "pages": "358-364",
+        "note": "Special-issue editorial."
+      }
+    },
+    {
+      "key": "warwick-2013",
+      "title": "Poverty and cognitive function",
+      "authors": [
+        "University of Warwick Department of Economics"
+      ],
+      "publication_year": 2013,
+      "type": "website",
+      "doi": null,
+      "url": "https://warwick.ac.uk/fac/soc/economics/news/2013/9/poverty",
+      "publisher": "University of Warwick",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "University news release about its own researcher's study. Cited only as the origin of a myth."
+      }
+    },
+    {
+      "key": "epicurus-menoeceus-hicks",
+      "title": "Letter to Menoeceus (tr. R. D. Hicks)",
+      "authors": [
+        "Epicurus"
+      ],
+      "publication_year": 1925,
+      "type": "book",
+      "doi": null,
+      "url": "https://en.wikisource.org/wiki/Letter_to_Menoeceus",
+      "publisher": "Wikisource",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "R. D. Hicks",
+        "note": "Preserved in Diogenes Laertius, Lives X.122-135."
+      }
+    },
+    {
+      "key": "konstan-sep-epicurus",
+      "title": "Epicurus",
+      "authors": [
+        "David Konstan"
+      ],
+      "publication_year": 2022,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/epicurus/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "First published 2005; substantive revision 2022."
+      }
+    },
+    {
+      "key": "seneca-brevitate-basore",
+      "title": "On the Shortness of Life (tr. John W. Basore)",
+      "authors": [
+        "Lucius Annaeus Seneca"
+      ],
+      "publication_year": 1932,
+      "type": "book",
+      "doi": null,
+      "url": "https://en.wikisource.org/wiki/On_the_shortness_of_life/Chapter_I",
+      "publisher": "Wikisource",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "John W. Basore",
+        "note": "Loeb Classical Library translation; chapters I and III read."
+      }
+    },
+    {
+      "key": "vogt-sep-seneca",
+      "title": "Seneca",
+      "authors": [
+        "Katja Vogt"
+      ],
+      "publication_year": 2024,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/seneca/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "First published 2007; substantive revision 2024."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "In this research, scarcity is a felt state: the sense of having too little money or time to meet your needs. For money it covers judging that what you have isn't enough, feeling no control over it, and worrying or dwelling on it.",
+      "scope": "Adults in recent questionnaire studies in France and the Netherlands; the scales measure money only.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Both scales are recent and money-only; the time side has no matching scale here."
+      ],
+      "evidence": [
+        {
+          "source": "auger-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines perceived economic scarcity as the feeling of having too few financial resources to meet one's needs; three preregistered studies.",
+          "source_excerpt": "the feeling of having insufficient financial resources to meet one's needs"
+        },
+        {
+          "source": "van-dijk-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes experienced financial scarcity as a subjective experience with several aspects, including not enough resources, lack of control and money worry; nine studies, N = 12,249.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "mechanism",
+      "statement": "Shah, Mullainathan and Shafir propose that scarcity changes how people spend attention: they engage more with the pressing shortfall and neglect other things. They offered this instead of explaining poor people's choices by personal traits. This account is disputed.",
+      "scope": "The direct tests are lab games, mostly with students.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "A 2026 reanalysis of the same game data says the game's design, not shifting attention, explains the results.",
+        "A review finds the theory lacks precision."
+      ],
+      "evidence": [
+        {
+          "source": "shah-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Proposes that having too little shifts attention and contrasts this with explanations based on traits such as impatience.",
+          "source_excerpt": null
+        },
+        {
+          "source": "de-bruijn-antonides-2022",
+          "stance": "qualifies",
+          "source_locator": "Abstract",
+          "evidence_summary": "Finds the attention-and-neglect proposition mostly supported, but methodological problems prevent firm conclusions.",
+          "source_excerpt": null
+        },
+        {
+          "source": "tho-pesch-2026",
+          "stance": "contradicts",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues the behavioural differences are better explained by the game's structure than by attention narrowing.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "mechanism",
+      "statement": "Mani and colleagues further propose a \"bandwidth tax\": worry about the shortfall takes up mental capacity, leaving less for other tasks. This is the most disputed part of the theory.",
+      "scope": "Lab studies with lower-income shoppers and a field study of farmers; the lab method is the disputed part.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "A meta-analysis of the lab method found moderate evidence against any effect."
+      ],
+      "evidence": [
+        {
+          "source": "mani-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Proposes that poverty-related concerns use up mental resources, leaving less for other tasks.",
+          "source_excerpt": null
+        },
+        {
+          "source": "szecsi-szaszi-2024",
+          "stance": "contradicts",
+          "source_locator": "Abstract",
+          "evidence_summary": "Finds moderate evidence that the effect of money prompts on poorer people's test scores does not exist.",
+          "source_excerpt": null
+        },
+        {
+          "source": "de-bruijn-antonides-2022",
+          "stance": "qualifies",
+          "source_locator": "Abstract",
+          "evidence_summary": "Finds the evidence that reduced bandwidth raises impatience or risk aversion inconclusive.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "finding",
+      "statement": "Scarcity can sharpen some choices. Under constraint, people weighed trade-offs more and were less swayed by irrelevant context. Zambian farmers traded more consistently when more short of money, and this was not explained by test scores.",
+      "scope": "Lab studies by the theory's authors, and one large field sample of over 3,000 Zambian farmers.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The field result is one sample in one country."
+      ],
+      "evidence": [
+        {
+          "source": "shah-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Under scarcity people focus on pressing needs and trade-offs, so they are less prone to context effects.",
+          "source_excerpt": null
+        },
+        {
+          "source": "fehr-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In over 3,000 Zambian farmers, trading asymmetries shrank when farmers were more constrained, not mediated by cognitive performance.",
+          "source_excerpt": null
+        },
+        {
+          "source": "de-bruijn-antonides-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Finds the proposition on trade-off thinking and more consistent decisions mostly supported.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "finding",
+      "statement": "In lab games, players given smaller budgets of time or turns borrowed more from future rounds and ended up worse off than when borrowing wasn't allowed. A replication project failed on the first study; the authors' own re-run replicated the overborrowing.",
+      "scope": "Lab games with students or online samples.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Links to real payday loans or deadline extensions are the authors' analogy, not tested.",
+        "Why the borrowing happens is disputed."
+      ],
+      "evidence": [
+        {
+          "source": "shah-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Lab experiments simulating scarcity found people with less borrowed more and did worse.",
+          "source_excerpt": null
+        },
+        {
+          "source": "camerer-2018",
+          "stance": "qualifies",
+          "source_locator": "Results",
+          "evidence_summary": "Shah et al. study 1 failed to replicate; the original authors' re-run of all five studies replicated overborrowing but again not study 1.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "limitation",
+      "statement": "A 2026 reanalysis of the original game data, with a new experiment, argues that the gap between \"rich\" and \"poor\" players comes from how the games were built, not from attention narrowing. Its authors say the tunneling idea needs stating more clearly.",
+      "scope": "The Shah et al. (2012) lab games.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "One paper; the original authors have not yet replied in print."
+      ],
+      "evidence": [
+        {
+          "source": "tho-pesch-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reanalysis finds behavioural differences better explained by the game's structure; a supporting experiment; calls for clarity about what tunneling claims.",
+          "source_excerpt": null
+        },
+        {
+          "source": "de-bruijn-antonides-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "States that scarcity theory lacks precision.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "limitation",
+      "statement": "An audit re-ran 20 published scarcity-prompt studies online with 2.5 times the samples and found 4 significant results. It concluded brief prompts had minimal influence on thinking ability or well-being, though feeling poor may still affect money decisions.",
+      "scope": "Online replications of brief lab prompts; it excluded field studies and did not test real hardship.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "The original authors dispute its study choice and analysis.",
+        "A correction was issued in 2022."
+      ],
+      "evidence": [
+        {
+          "source": "odonnell-2021",
+          "stance": "supports",
+          "source_locator": "Abstract; Results",
+          "evidence_summary": "Four of 20 replications were significant; effects were smaller for 80% and reversed for 30%; prompts had minimal influence on cognitive ability or well-being.",
+          "source_excerpt": "scarcity primes have a minimal influence on cognitive ability, product attitudes, or well being"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "limitation",
+      "statement": "Pooling 14 effects from 10 studies that used money prompts and then test scores in poorer people, a meta-analysis found moderate evidence against any effect. If one exists it is small, and the authors say the evidence is too limited for strong conclusions.",
+      "scope": "Lab and online studies of the money-prompt method.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Few, similar studies; the result depends on the statistical assumptions chosen."
+      ],
+      "evidence": [
+        {
+          "source": "szecsi-szaszi-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "14 effects from 10 studies; moderate evidence for no effect; g = 0.09; describes the literature as extremely limited.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "limitation",
+      "statement": "The theory's original authors dispute the audit, saying it mischaracterises the scarcity research.",
+      "scope": "A published letter replying to the 2021 audit.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Only the letter's title and summary were checked."
+      ],
+      "evidence": [
+        {
+          "source": "shah-2023",
+          "stance": "supports",
+          "source_locator": "Title and abstract",
+          "evidence_summary": "The original authors argue the audit mischaracterised the scarcity literature.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "limitation",
+      "statement": "Studies of real changes in money are mixed. Before versus after payday showed no difference in thinking tests or mindsets. A 2025 meta-analysis of 14 studies was inconclusive overall: modest support with cash grants, modest evidence against in payday designs.",
+      "scope": "Low-income US households, Danish welfare recipients, and pooled field studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Studies differ in the size and timing of the money change, which may explain the split."
+      ],
+      "evidence": [
+        {
+          "source": "carvalho-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Before payday, more present bias for money but no difference in cognitive tasks or decision quality.",
+          "source_excerpt": null
+        },
+        {
+          "source": "madsen-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 2,637 Danish welfare recipients, the timing of benefit payment had no effect on mindsets.",
+          "source_excerpt": null
+        },
+        {
+          "source": "szecsi-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "26 effects from 14 studies, N = 30,341; inconclusive overall; cash transfers lean positive, payday designs lean null.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "finding",
+      "statement": "In field studies of real, ongoing money pressure, easing it went with better attention. Indian factory workers paid part of their wages early made fewer costly mistakes; Singapore debtors whose debts were paid off showed better test results and less anxiety.",
+      "scope": "Low-income workers in India (randomised) and 196 low-income debtors in Singapore (before and after, no comparison group).",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Two studies; one shares an author with the theory; payday studies of similar pressure found nothing."
+      ],
+      "evidence": [
+        {
+          "source": "kaur-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Early pay was used to clear debts and buy essentials; output rose about 7% with fewer costly mistakes, mostly among the most constrained workers.",
+          "source_excerpt": "work faster but also more attentively"
+        },
+        {
+          "source": "ong-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "After one-time debt relief, 196 debtors showed better cognitive functioning, less anxiety and less present bias three months later.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "finding",
+      "statement": "Living with an ongoing money shortage, where bills and debts fall due before money arrives, is linked to a squeeze on attention for other things. In field studies, easing it went with more careful work and less anxiety.",
+      "scope": "Low-income workers and debtors in India and Singapore.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A present circumstance, not a learned or lasting tendency.",
+        "Same two field studies as the finding above."
+      ],
+      "evidence": [
+        {
+          "source": "kaur-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Early pay cleared debts and went with more output and fewer mistakes, concentrated among the most constrained.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ong-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Debt relief went with better cognitive functioning and less anxiety.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "finding",
+      "statement": "One study found that, holding the amount of relief the same, each extra debt account paid off went with better test results and less anxiety. The authors read this as each open account taking up mental space.",
+      "scope": "196 low-income debtors in Singapore, before and after relief, with no comparison group.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One study; the mental-space reading is the authors' interpretation."
+      ],
+      "evidence": [
+        {
+          "source": "ong-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Each additional debt account paid off improved cognitive functioning by about a quarter of a standard deviation and reduced anxiety, holding relief amount constant.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "finding",
+      "statement": "In lab games, people given small time budgets borrowed time from later rounds and did worse overall when borrowing was allowed. The authors liken this to an overloaded person who keeps taking extensions, but that has not been tested in real life.",
+      "scope": "Lab games with students.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The real-world comparison is untested.",
+        "The explanation is disputed."
+      ],
+      "evidence": [
+        {
+          "source": "shah-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Lab scarcity games in which tighter budgets led to overborrowing.",
+          "source_excerpt": null
+        },
+        {
+          "source": "camerer-2018",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "The original authors' own re-run replicated overborrowing.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "finding",
+      "statement": "In a Dutch panel measured twice over 22 months, feeling short of money predicted more avoidance of money matters later, such as not opening statements or putting off bills. The two may feed each other.",
+      "scope": "837 Dutch adults, self-report, plus a lab follow-up by the same group.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Two time points from one research group; the reverse direction is less certain."
+      ],
+      "evidence": [
+        {
+          "source": "hilbert-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Financial scarcity predicted later financial avoidance over two waves 22 months apart.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hilbert-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In a lab experiment, scarcity led to more postponing of bills.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "statement": "Feeling short of money predicts anxiety and lower well-being beyond actual income, but this evidence is mostly questionnaires taken at one time, so it shows links, not causes.",
+      "scope": "Adults in France, the Netherlands and Denmark.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "auger-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Perceived scarcity predicts anxiety and depressive symptoms beyond income.",
+          "source_excerpt": null
+        },
+        {
+          "source": "van-dijk-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Experienced scarcity explains mental health and life satisfaction beyond income.",
+          "source_excerpt": null
+        },
+        {
+          "source": "madsen-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Felt scarcity linked to lower well-being; the authors say causation is not established.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "statement": "Scarcity theory is about situations, not people. It was offered instead of explaining poor people's choices by their traits, and some studies find people decide more consistently when constrained. Nothing here shows being short of money reflects ability or character.",
+      "scope": "Applies to the whole item.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "shah-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Contrasts its account with explanations based on traits such as impatience.",
+          "source_excerpt": null
+        },
+        {
+          "source": "fehr-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "More constrained farmers traded more rationally.",
+          "source_excerpt": null
+        },
+        {
+          "source": "odonnell-2021",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Calls scarcity a real and enduring societal problem with many causes.",
+          "source_excerpt": "Scarcity is a real and enduring societal problem"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "statement": "Part of what looks like a scarcity effect may be stress and negative feelings. A major review traces poverty's effect on decisions through stress and negative emotion, and the two are hard to separate.",
+      "scope": "Reviews of poverty research across countries.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Few studies separate stress from scarcity."
+      ],
+      "evidence": [
+        {
+          "source": "haushofer-fehr-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Poverty may cause stress and negative feelings, which may lead to short-sighted, risk-averse decisions.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "statement": "The time half of the theory rests mainly on lab games with students; it has much less real-world evidence than the money half.",
+      "scope": "Judged from the sources found, not a systematic search.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "shah-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The time and turn budgets were lab simulations.",
+          "source_excerpt": null
+        },
+        {
+          "source": "de-bruijn-antonides-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The review frames scarcity theory around poverty and money decisions.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "statement": "Little is known about how a lasting tendency to \"tunnel\" might develop. The evidence is about present circumstances. The childhood route rests on a finding that failed three replications, and childhood scarcity was less strongly linked than adult scarcity.",
+      "scope": "Judged from the sources found.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "pepper-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Three British replications did not reproduce the childhood-income by mortality-prompt effect.",
+          "source_excerpt": null
+        },
+        {
+          "source": "de-almeida-2024",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Adult and lifetime scarcity showed larger effects than childhood scarcity.",
+          "source_excerpt": null
+        },
+        {
+          "source": "odonnell-2021",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Real-life scarcity likely has many causes and consequences not yet identified.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "It is a myth that scarcity always makes you think worse. The same research describes sharper focus on the pressing problem and more consistent trade-offs, and effects on money decisions hold up better than effects on general thinking.",
+      "scope": "Applies to the popular reading of the theory.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "shah-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Scarcity makes people less prone to context effects.",
+          "source_excerpt": null
+        },
+        {
+          "source": "fehr-2022",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "More rational trades under constraint.",
+          "source_excerpt": null
+        },
+        {
+          "source": "odonnell-2021",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "The replications that succeeded mostly linked money constraint to money decisions.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "statement": "It is a myth that being poor lowers your IQ. That idea came from press coverage of one 2013 lab study, which described a short-term drop on a test after a money prompt, not a lasting change in ability, and the method has since failed to hold up.",
+      "scope": "Applies to the popular claim.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Never repeat the press figure as if it were true."
+      ],
+      "evidence": [
+        {
+          "source": "warwick-2013",
+          "stance": "qualifies",
+          "source_locator": "News release",
+          "evidence_summary": "Press release that reported the drop as IQ points; cited only as where the myth came from.",
+          "source_excerpt": null
+        },
+        {
+          "source": "szecsi-szaszi-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Moderate evidence against the effect of money prompts on poorer people's test scores.",
+          "source_excerpt": null
+        },
+        {
+          "source": "odonnell-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Scarcity prompts had minimal influence on cognitive ability.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "limitation",
+      "statement": "It is a myth that a scarcity mindset is a negative attitude you can drop by choosing \"abundance\". In the research it is a response anyone's attention can have to a real or felt shortfall, and it tracks the situation.",
+      "scope": "Applies to the popular self-help idea.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Never tell someone to think abundantly about real hardship."
+      ],
+      "evidence": [
+        {
+          "source": "shah-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Treats scarcity as a bias arising from the situation, not a trait.",
+          "source_excerpt": null
+        },
+        {
+          "source": "auger-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Perceived scarcity tracks the situation, such as how far away the next pay is.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "limitation",
+      "statement": "Scarcity should not be framed as willpower running out: the ego-depletion effect behind that idea failed a large multi-lab replication.",
+      "scope": "23 labs, preregistered.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "hagger-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A 23-lab preregistered replication found an ego-depletion effect close to zero.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "statement": "\"Scarcity\" in marketing, such as \"only 3 left!\", is a different idea: products seeming more valuable when rare. It is not about people being short of money or time.",
+      "scope": "Consumer research.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "goldsmith-2020",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Separates scarcity of a person's resources from scarcity of products.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "finding",
+      "statement": "On Epicurus's view, some desires are natural and necessary and others are empty. On his view, desires for great wealth can never be satisfied, so wanting without a natural limit keeps \"enough\" out of reach. He applies this once real want is met, not to hardship.",
+      "scope": "A philosophical view, not tested evidence.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "A view, not a finding.",
+        "Never apply it to someone short of rent or food."
+      ],
+      "evidence": [
+        {
+          "source": "epicurus-menoeceus-hicks",
+          "stance": "supports",
+          "source_locator": "Letter to Menoeceus",
+          "evidence_summary": "Divides desires into natural and groundless; plain fare satisfies once the pain of want is removed.",
+          "source_excerpt": "Plain fare gives as much pleasure as a costly diet, when once the pain of want has been removed"
+        },
+        {
+          "source": "konstan-sep-epicurus",
+          "stance": "supports",
+          "source_locator": "Section on desires",
+          "evidence_summary": "Reads empty desires, such as for great wealth, as never satisfiable.",
+          "source_excerpt": "Such desires, accordingly, can never be satisfied"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "finding",
+      "statement": "On Seneca's view, time feels short partly because of how it is given away: \"the life we receive is not short, but we make it so\". He wrote that people who guard their money closely still let others claim their time.",
+      "scope": "A philosophical view, not tested evidence.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "A view, not a finding.",
+        "Not about workloads imposed on someone, and never a reason to blame overworked people."
+      ],
+      "evidence": [
+        {
+          "source": "seneca-brevitate-basore",
+          "stance": "supports",
+          "source_locator": "Chapters I and III",
+          "evidence_summary": "Argues life is long enough but people make it short, letting others trespass upon their time while guarding their money.",
+          "source_excerpt": "the life we receive is not short, but we make it so"
+        },
+        {
+          "source": "vogt-sep-seneca",
+          "stance": "supports",
+          "source_locator": "Section on time and therapy",
+          "evidence_summary": "Reads time as a theme of Seneca's therapy: time can be regained by making good use of the present.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-10T13:28:40.511460+00:00"
+  }
+}

@@ -1,0 +1,934 @@
+{
+  "framework": {
+    "slug": "interpersonal-psychology",
+    "name": "Interpersonal and personality psychology",
+    "domain": "psychology",
+    "description": "Research on the stable ways people tend to think, feel and act across situations, and on how they relate to others: how they seek approval, handle conflict, give and take care, and protect their sense of worth in relationships.",
+    "purpose": "Identify recurring patterns in how a person relates to others and sees themselves, what each pattern protects or gains for them, and where it costs them, across work, friendships, family and partners.",
+    "limitations": "Traits describe tendencies, not fixed facts about a person, and behaviour depends heavily on the situation and culture. A pattern seen in one relationship may not hold in others. Zeph should not label a person's personality or assume why they relate as they do."
+  },
+  "item": {
+    "slug": "self-silencing",
+    "name": "Keeping yourself quiet to keep the peace (self-silencing)",
+    "type": "construct"
+  },
+  "version": {
+    "definition": "A lasting habit of holding back your own needs, hurts, views and anger inside a close relationship, mostly with a partner, because saying them feels likely to start a fight or lose the relationship. It often comes with a \"divided self\": going along on the outside while disagreeing or feeling angry inside, so the partner never meets the real you.",
+    "explanation": "From the inside it can feel like being the sensible one: the hurt or the complaint gets swallowed because raising it seems riskier than living with it. Over time there can be a gap between the agreeable person the partner sees and the one who is upset or disagrees inside, and some people say their partner does not really know them. Someone might do this because closeness feels fragile, and keeping quiet seems like the price of keeping it safe. Zeph could explore what goes unsaid, with this person or with others too, what the person fears would happen if they said it, whether the silence is a choice made in some moments or a rule they live by, and how it feels to be known only in part.",
+    "mechanism": "On Dana Jack's theory, keeping quiet buys a relationship that feels safe and free of conflict, but over time costs a growing \"loss of self\" and hidden anger; this is her view, built from interviews with depressed women. Studies fit parts of it: in couples who saw their marriage as full of conflict, hiding anger while going along was linked to lower mood. In one study of teenage couples, high self-silencers said they gave in more, and their partners felt more frustrated talking with them, so the quiet meant to protect the relationship may also strain it.",
+    "components": [
+      {
+        "name": "Judging yourself through others' eyes",
+        "description": "Measuring your own worth by how you think other people, especially a partner, see and judge you."
+      },
+      {
+        "name": "Care as putting the other first",
+        "description": "Believing that caring for someone means putting their needs ahead of your own, every time."
+      },
+      {
+        "name": "Silencing yourself",
+        "description": "Not saying feelings, needs or views to a partner when you expect them to cause disagreement."
+      },
+      {
+        "name": "Divided self",
+        "description": "Going along on the outside while feeling angry or different inside, so you can't be your real self."
+      }
+    ],
+    "indicators": [
+      "keeps a hurt from their partner to themselves because bringing it up \"isn't worth the fight\"",
+      "says their partner doesn't really know what they think, or who they really are",
+      "agrees with a partner's plan out loud, then tells a friend how much they disagreed with it",
+      "says they can see clearly what their partner is doing but have never said it to them",
+      "makes themselves smaller or quieter around their partner so as not to annoy them",
+      "deals with upset about the relationship alone, as their \"own safe space\", instead of raising it with the partner",
+      "says they never tell their partner when they are angry with them, to keep things calm, though they often are"
+    ],
+    "applicability": [
+      "When someone describes keeping hurts, complaints or disagreements from a partner (or another very close person) to avoid a row or to avoid losing them.",
+      "When they say they look fine on the outside but feel angry, resentful or unseen inside the relationship, or that their partner doesn't know the real them.",
+      "When they describe handling relationship upset entirely alone, or shrinking themselves around a partner, and the fear of conflict or loss is what keeps them quiet."
+    ],
+    "limitations": [
+      "Safety first: with a partner who is violent or may be dangerous, keeping quiet can be a way of coping and staying safe. Zeph never pushes someone to speak up to such a partner and never coaches them to confront; if danger comes up, Zeph points them to proper help. Zeph does not praise the silence either.",
+      "Little is known about how this develops: there is one small study of men recalling their fathers, a few weak single studies and theory, and no study follows it from childhood into adult life. Zeph never suggests or guesses where someone's silence came from beyond the one route listed, offers that only as a possibility for men who recognise it, and never blames a parent. In the same study the current relationship mattered more than the past.",
+      "Not every silence is this pattern. In one survey of young women, many described keeping quiet as a choice made in some moments, while still feeling they could be themselves. Choosing your moment, or deciding something is not worth raising, is different from a standing belief that your voice puts the relationship at risk. How much people expect to voice disagreement differs between cultures, families and couples; Zeph lets the person say whether the quiet costs them anything, and does not treat keeping some things unsaid as a problem in itself.",
+      "This can belong to one relationship more than to the person. It shows up most where there is a lot of conflict, a power gap or little give-and-take, and in one study it went with seeing the current partner as critical. Zeph asks whether they speak up more easily with other people or in past relationships, and does not treat it as a fixed part of who they are. This never means the partner is abusive: hurtful settings go with more silence, but keeping quiet is no sign of abuse.",
+      "Often confused with people-pleasing, emotional suppression and self-concealment. People-pleasing is a broad habit of putting others' wishes and approval first with anyone, colleagues and strangers included; self-silencing is narrower: what goes unsaid inside a close relationship, and the split between outer agreement and inner disagreement. Emotional suppression is hiding the outward signs of a feeling in the moment, in any setting; self-concealment is keeping distressing secrets from people in general. It is also not avoidant attachment (pulling away from closeness) or the silent treatment (silence used against a partner): self-silencing aims to keep closeness and avoid conflict.",
+      "Myth: self-silencing is a women's thing. The theory and the questionnaire came from work with women, but men often report as much or more of it, though for men the questionnaire may partly pick up wanting to keep independence and avoid closeness. Jack's view that gender roles and inequality teach people to silence themselves is a theory whose fit depends on culture. Zeph never assumes someone's gender from this pattern.",
+      "A common belief is that keeping quiet keeps the peace and protects the relationship. In one study of teenage couples, partners of high self-silencers felt more frustration and the couples reported poorer communication. Zeph can gently raise this as something to look at, not as proof about this person's relationship.",
+      "Most evidence is one-time questionnaires, so the links with low mood and poorer relationships do not show that self-silencing causes them. Zeph never tells someone their silence is making them depressed, never links keeping quiet to illness or death, and never implies that someone who keeps quiet is being abused. A match is a possibility to explore, not a fact about the person."
+    ],
+    "aliases": [
+      "silencing the self",
+      "self silencing",
+      "keeping the peace",
+      "not rocking the boat",
+      "biting your tongue",
+      "divided self"
+    ],
+    "origins": [
+      {
+        "route": "A father remembered as cold or rejecting (found in men)",
+        "looked_like": "Some men who remember a father who felt cold or rejecting while they grew up find, as adults, that saying what they need to a partner feels unsafe. This was found in men only, from their memories, and no such link was found in women.",
+        "fact_check_id": "FC-017"
+      }
+    ],
+    "content": {}
+  },
+  "links": {},
+  "sources": [
+    {
+      "key": "jack-1991",
+      "title": "Silencing the Self: Women and Depression",
+      "authors": [
+        "Dana Crowley Jack"
+      ],
+      "publication_year": 1991,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.hup.harvard.edu/books/9780674808157",
+      "publisher": "Harvard University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "isbn": "9780674808157",
+        "note": "Publisher page only; the book was not opened. Cited for Jack's theory, worded as her view."
+      }
+    },
+    {
+      "key": "jack-dill-1992",
+      "title": "The Silencing the Self Scale: Schemas of Intimacy Associated With Depression in Women",
+      "authors": [
+        "Dana Crowley Jack",
+        "Diana Dill"
+      ],
+      "publication_year": 1992,
+      "type": "journal_article",
+      "doi": "10.1111/j.1471-6402.1992.tb00242.x",
+      "url": "https://doi.org/10.1111/j.1471-6402.1992.tb00242.x",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychology of Women Quarterly"
+      }
+    },
+    {
+      "key": "emerge-stss",
+      "title": "Silencing the Self Scale (STSS)",
+      "authors": [
+        "Dana Crowley Jack",
+        "Diana Dill"
+      ],
+      "publication_year": 1992,
+      "type": "website",
+      "doi": null,
+      "url": "https://emerge.ucsd.edu/?p=26945",
+      "publisher": "EMERGE, University of California San Diego",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "EMERGE measures repository",
+        "note": "Reposts the 31 items of Jack and Dill's 1992 scale with its four subscales."
+      }
+    },
+    {
+      "key": "jack-brody-sikov-2026",
+      "title": "Advancing the Next Generation of Research on Self-Silencing and Depression: A Narrative Review and Synthesis of Three Decades of Research",
+      "authors": [
+        "Dana C. Jack",
+        "Leslie R. Brody",
+        "Jennifer Sikov"
+      ],
+      "publication_year": 2026,
+      "type": "review",
+      "doi": "10.1007/s11199-025-01637-8",
+      "url": "https://doi.org/10.1007/s11199-025-01637-8",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Sex Roles"
+      }
+    },
+    {
+      "key": "shulman-2018",
+      "title": "Changes in Self-Silencing From Adolescence to Emerging Adulthood and Associations With Relationship Quality and Coping With Relationship Stressors",
+      "authors": [
+        "Shmuel Shulman",
+        "Jerika C. Norona",
+        "Miri Scharf",
+        "Ido Ziv",
+        "Deborah P. Welsh"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1017/jrr.2018.20",
+      "url": "https://doi.org/10.1017/jrr.2018.20",
+      "publisher": "Cambridge University Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Relationships Research"
+      }
+    },
+    {
+      "key": "remen-2002",
+      "title": "Gender Differences in the Construct Validity of the Silencing the Self Scale",
+      "authors": [
+        "Anna L. Remen",
+        "Dianne L. Chambless",
+        "Thomas L. Rodebaugh"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.1111/1471-6402.00053",
+      "url": "https://doi.org/10.1111/1471-6402.00053",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychology of Women Quarterly"
+      }
+    },
+    {
+      "key": "whiffen-2007",
+      "title": "Self-silencing mediates the link between marital conflict and depression",
+      "authors": [
+        "Valerie E. Whiffen",
+        "Meredith L. Foot",
+        "Janice M. Thompson"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1177/0265407507084813",
+      "url": "https://doi.org/10.1177/0265407507084813",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Social and Personal Relationships"
+      }
+    },
+    {
+      "key": "thompson-2001",
+      "title": "Does Self-Silencing Link Perceptions of Care from Parents and Partners with Depressive Symptoms?",
+      "authors": [
+        "Janice M. Thompson",
+        "Valerie E. Whiffen",
+        "Jennifer A. Aubé"
+      ],
+      "publication_year": 2001,
+      "type": "journal_article",
+      "doi": "10.1177/0265407501184004",
+      "url": "https://doi.org/10.1177/0265407501184004",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Social and Personal Relationships",
+        "author_note": "Crossref spells the third author's family name \"Aube\" without the accent; her published name is Aubé, so the accent is kept."
+      }
+    },
+    {
+      "key": "pintea-gatea-2021",
+      "title": "The Relationship Between Self-Silencing and Depression: A Meta-Analysis",
+      "authors": [
+        "Sebastian Pintea",
+        "Andreea Gatea"
+      ],
+      "publication_year": 2021,
+      "type": "meta_analysis",
+      "doi": "10.1521/jscp.2021.40.4.333",
+      "url": "https://doi.org/10.1521/jscp.2021.40.4.333",
+      "publisher": "Guilford Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Social and Clinical Psychology"
+      }
+    },
+    {
+      "key": "harper-welsh-2007",
+      "title": "Keeping quiet: Self-silencing and its association with relational and individual functioning among adolescent romantic couples",
+      "authors": [
+        "Melinda S. Harper",
+        "Deborah P. Welsh"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1177/0265407507072601",
+      "url": "https://doi.org/10.1177/0265407507072601",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Social and Personal Relationships"
+      }
+    },
+    {
+      "key": "samardzic-2024",
+      "title": "Young Women's Silencing-Type Behaviors in Heterosexual Relationships",
+      "authors": [
+        "Tanja Samardzic",
+        "Paula C. Barata",
+        "Mavis Morton",
+        "Jeffery Yen"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.1177/08862605241265417",
+      "url": "https://doi.org/10.1177/08862605241265417",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Interpersonal Violence",
+        "volume_year": 2025
+      }
+    },
+    {
+      "key": "baeza-2024",
+      "title": "Bearing (Aguantando) With Intimate Partner Violence: A Grounded Theory Study of Self-Silencing Among Hispanic Women Who Experienced Intimate Partner Violence",
+      "authors": [
+        "María José Baeza",
+        "Joseph P. De Santis",
+        "Rosina Cianelli",
+        "Nicholas Metheny",
+        "Natalia Villegas"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.1177/10497323231225144",
+      "url": "https://doi.org/10.1177/10497323231225144",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Qualitative Health Research"
+      }
+    },
+    {
+      "key": "smolak-2010",
+      "title": "Gender as Culture: The Meanings of Self-Silencing in Women and Men",
+      "authors": [
+        "Linda Smolak"
+      ],
+      "publication_year": 2010,
+      "type": "book_chapter",
+      "doi": "10.1093/acprof:oso/9780195398090.003.0007",
+      "url": "https://doi.org/10.1093/acprof:oso/9780195398090.003.0007",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Silencing the Self Across Cultures",
+        "editors": "Dana C. Jack and Alisha Ali"
+      }
+    },
+    {
+      "key": "jack-ali-2010",
+      "title": "Introduction: Culture, Self-Silencing, and Depression: A Contextual-Relational Perspective",
+      "authors": [
+        "Dana C. Jack",
+        "Alisha Ali"
+      ],
+      "publication_year": 2010,
+      "type": "book_chapter",
+      "doi": "10.1093/acprof:oso/9780195398090.003.0001",
+      "url": "https://doi.org/10.1093/acprof:oso/9780195398090.003.0001",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Silencing the Self Across Cultures",
+        "editors": "Dana C. Jack and Alisha Ali"
+      }
+    },
+    {
+      "key": "granski-2020",
+      "title": "Gender Differences in the Relationship Between Self-Silencing, Trauma, and Mental Health Among Juvenile Legal System-Involved Youth",
+      "authors": [
+        "Megan Granski",
+        "Shabnam Javdani",
+        "Corianna E. Sichel",
+        "Morgan Rentko"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": "10.1177/1557085120955234",
+      "url": "https://doi.org/10.1177/1557085120955234",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Feminist Criminology"
+      }
+    },
+    {
+      "key": "larson-chastain-1990",
+      "title": "Self-Concealment: Conceptualization, Measurement, and Health Implications",
+      "authors": [
+        "Dale G. Larson",
+        "Robert L. Chastain"
+      ],
+      "publication_year": 1990,
+      "type": "journal_article",
+      "doi": "10.1521/jscp.1990.9.4.439",
+      "url": "https://doi.org/10.1521/jscp.1990.9.4.439",
+      "publisher": "Guilford Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Social and Clinical Psychology"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Self-silencing is holding back your own thoughts, feelings and needs in close relationships, mostly with a partner, because saying them feels likely to cause conflict or lose the relationship. Jack framed it as beliefs about how to keep closeness safe.",
+      "scope": "Adults and teenagers in romantic relationships; first studied in women.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The questionnaire was built from work with depressed women, so it may fit some people less well."
+      ],
+      "evidence": [
+        {
+          "source": "jack-dill-1992",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The scale measures beliefs about how to make and keep closeness in a relationship.",
+          "source_excerpt": "measures specific schemas about how to make and maintain intimacy"
+        },
+        {
+          "source": "jack-brody-sikov-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes self-silencing beliefs as aimed at safe relationships and avoiding conflict and loss, leading people to silence their thoughts and feelings.",
+          "source_excerpt": "toward ensuring safe, secure relationships and avoiding conflict and loss"
+        },
+        {
+          "source": "shulman-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An independent group defines it as holding back thoughts and opinions from a partner for fear the relationship would end.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "Its questionnaire has four parts: judging yourself through others' eyes, care as putting the other first, silencing yourself (not saying feelings that would cause disagreement), and a divided self (feeling you can't be your real self in the relationship).",
+      "scope": "The Silencing the Self Scale, 31 items, used in adults and teenagers.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The four parts held up only partly in one factor study, and less well for men, so they are not cleanly separate."
+      ],
+      "evidence": [
+        {
+          "source": "emerge-stss",
+          "stance": "supports",
+          "source_locator": "Scale items and subscales (items 1-31)",
+          "evidence_summary": "Lists the four subscales: Externalized Self-Perception, Care as Self-Sacrifice, Silencing the Self and Divided Self.",
+          "source_excerpt": null
+        },
+        {
+          "source": "jack-brody-sikov-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Names the parts: silencing thoughts and feelings, putting others' needs first, and judging yourself by outside standards.",
+          "source_excerpt": null
+        },
+        {
+          "source": "remen-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Tests the scale's four subscales, finding only limited support for them as separate parts.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "statement": "The divided self is a gap between an outward self that goes along and an inner self that disagrees. Scale items include \"Often I look happy on the outside, but inwardly I feel angry and rebellious\" and \"I feel that my partner does not know my real self\".",
+      "scope": "Adults in romantic relationships; item wording from one scale.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The item wording comes from one questionnaire."
+      ],
+      "evidence": [
+        {
+          "source": "emerge-stss",
+          "stance": "supports",
+          "source_locator": "Items 27 and 31",
+          "evidence_summary": "The two divided-self items quoted in the statement.",
+          "source_excerpt": "Often I look happy on the outside, but inwardly I feel angry and rebellious."
+        },
+        {
+          "source": "whiffen-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People tended to hide their anger while pretending to go along with their partner.",
+          "source_excerpt": "tended to hide their anger while pretending to go along with their partner's opinions or wishes"
+        },
+        {
+          "source": "thompson-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes a compliant front kept up while feeling angry.",
+          "source_excerpt": "a compliant façade while feeling angry"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "On Jack's theory, keeping quiet buys a relationship that feels safe and free of conflict, but over time costs a growing \"loss of self\" and hidden anger. Her theory came from a long-term interview study of depressed women.",
+      "scope": "A theory built from a small clinical sample of women.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "This is Jack's view; both research sources are by her, and the book itself was not read.",
+        "The theory grew from a small group of depressed women and may not fit everyone."
+      ],
+      "evidence": [
+        {
+          "source": "jack-brody-sikov-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-silencing beliefs aim at safe relationships free of conflict and loss and create a vulnerability to low mood.",
+          "source_excerpt": null
+        },
+        {
+          "source": "jack-dill-1992",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The scale came from a long-term study of clinically depressed women.",
+          "source_excerpt": "derived from a longitudinal study of clinically depressed women"
+        },
+        {
+          "source": "jack-1991",
+          "stance": "supports",
+          "source_locator": "Publisher description",
+          "evidence_summary": "The book that sets out Jack's theory of silencing the self.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "finding",
+      "statement": "In married couples who saw their marriage as full of conflict, both men and women tended to hide their anger while going along with the partner, and this was linked to lower mood.",
+      "scope": "Community couples and adults in Canada, measured once.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One-time questionnaires from one lab; the link is statistical and does not show cause."
+      ],
+      "evidence": [
+        {
+          "source": "whiffen-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 115 couples, self-silencing statistically linked marital conflict with low mood in both men and women.",
+          "source_excerpt": null
+        },
+        {
+          "source": "thompson-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Women who saw their partner as critical showed a compliant front while angry, linked to more low mood.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "finding",
+      "statement": "Self-silencing goes with low mood at a moderate level (42 studies, 10,108 people). The authors point to judging yourself through others' eyes and the divided self as the parts most worth attention. Most studies measured both at one time.",
+      "scope": "Mostly adults, many of them women, across 42 studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Correlations only, and results vary a lot between studies; it does not show that self-silencing causes low mood."
+      ],
+      "evidence": [
+        {
+          "source": "pintea-gatea-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Meta-analysis of 31 published and 11 unpublished studies found r = 0.391 between self-silencing and depression symptoms.",
+          "source_excerpt": null
+        },
+        {
+          "source": "jack-brody-sikov-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Supports self-silencing as a link between relationship and social settings and low mood.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "statement": "In 211 teenage couples, high self-silencers said they gave in more during disagreements and reported poorer communication; their partners reported more frustration and discomfort when talking with them.",
+      "scope": "US teenage couples, one study, measured once.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One study of teenagers; giving in was the self-silencer's own report."
+      ],
+      "evidence": [
+        {
+          "source": "harper-welsh-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "High self-silencers reported conceding more, and their partners reported more frustration and discomfort.",
+          "source_excerpt": "Partners of self-silencers reported more frustration and discomfort"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "Self-silencing shows up most in relationships marked by conflict, power gaps and little give-and-take; one study found higher scores among young women in abusive relationships.",
+      "scope": "Adults and young women; mostly same-time studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "It runs one way only: hurtful settings go with more silencing, but keeping quiet does not mean someone is being abused.",
+        "The review is by the scale's author, and the abuse comparison was one online sample with a small comparison group."
+      ],
+      "evidence": [
+        {
+          "source": "jack-brody-sikov-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-silencing is most likely in unequal, hurtful settings and in relationships with conflict, power gaps and little mutuality.",
+          "source_excerpt": "relationships characterized by conflict, power inequities, and a lack of mutuality"
+        },
+        {
+          "source": "samardzic-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Young women in abusive relationships (108) scored higher on self-silencing than a comparison group (38).",
+          "source_excerpt": null
+        },
+        {
+          "source": "whiffen-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Marriages seen as full of conflict went with more self-silencing.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "statement": "In one community sample, women's self-silencing went with seeing their current partner as critical and intolerant, not with how they remembered their parents.",
+      "scope": "99 women in a community sample, measured once.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One study, one time; it shows the two go together, not that a critical partner causes it."
+      ],
+      "evidence": [
+        {
+          "source": "thompson-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Among women, only current romantic relationships were linked with self-silencing.",
+          "source_excerpt": "among women, only current romantic relationships were associated with self-silencing"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "statement": "Self-silencing tends to carry forward: in 144 Israeli teenagers, self-silencing at 16 predicted more hiding of things from romantic partners at 23.",
+      "scope": "Israeli teenagers followed for 7 years.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One study in one country; it shows the pattern can last, not where it comes from."
+      ],
+      "evidence": [
+        {
+          "source": "shulman-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-silencing at 16 predicted more concealment from partners at 23; change over time went with partner support.",
+          "source_excerpt": "self-silencing at age 16 predicted more concealment"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "limitation",
+      "statement": "The scale was built from work with women. Men often report equal or higher scores, but its structure holds less well for men, and for them it may partly measure wanting to keep independence and avoid closeness.",
+      "scope": "Studies of adult women and men, mostly students.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The men's meaning comes from one student study; the equal-or-higher point comes from a book chapter's summary."
+      ],
+      "evidence": [
+        {
+          "source": "remen-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Evidence for the scale was weaker for men, and for men it partly taps a wish to avoid closeness that limits independence.",
+          "source_excerpt": null
+        },
+        {
+          "source": "smolak-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Notes the frequent finding that men report equal or higher self-silencing.",
+          "source_excerpt": "men self-report equal or higher levels of self-silencing"
+        },
+        {
+          "source": "jack-dill-1992",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The scale came from work with depressed women and was tested in three samples of women.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "statement": "Most evidence is one-time self-report questionnaires, so links with low mood and poorer relationships do not show that self-silencing causes them.",
+      "scope": "The research as a whole; a few studies follow people over time.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "pintea-gatea-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The meta-analysis pools correlations, mostly from one-time studies.",
+          "source_excerpt": null
+        },
+        {
+          "source": "jack-brody-sikov-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Calls for a next generation of research beyond current designs.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "statement": "Keeping quiet is not always a fixed belief: in a survey of 146 young women, many described their silence as situational and strategic, chosen in some moments, while still feeling they could be themselves.",
+      "scope": "Young women in an online survey, open-ended answers.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One sample, and the reading of open-ended answers is the authors'."
+      ],
+      "evidence": [
+        {
+          "source": "samardzic-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Silencing may be situational and strategic, nuancing the idea that it is always harmful.",
+          "source_excerpt": "their silencing may be situational and strategic in nature"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "With a partner who is violent or may be dangerous, keeping quiet can be a way of coping and staying safe. Zeph never pushes someone to speak up to such a partner.",
+      "scope": "Women who experienced partner violence; small and qualitative studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The studies describe silence as coping, not as proven protection; silence can also harm health, so Zeph does not praise it, and points to proper help if danger comes up."
+      ],
+      "evidence": [
+        {
+          "source": "baeza-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "For 25 Hispanic women, self-silencing (bearing it) was the main way they dealt with violence while staying in the relationship.",
+          "source_excerpt": null
+        },
+        {
+          "source": "samardzic-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Silencing was more common where abuse was present and was described as strategic.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "Jack's view is that traditional gender roles and social inequality teach people, especially women, to silence themselves to keep relationships. This is a theory, and how well it fits depends on culture and setting.",
+      "scope": "A theory from the scale's author and colleagues.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The sources are the theory's own authors; it is not a tested account of where it comes from."
+      ],
+      "evidence": [
+        {
+          "source": "jack-brody-sikov-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "States that traditional gender roles and social inequality foster self-silencing beliefs.",
+          "source_excerpt": null
+        },
+        {
+          "source": "jack-ali-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Calls for looking at how gender norms and inequality affect self-silencing across cultures.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "statement": "Little is known about how self-silencing develops: there is one small recall study in men, a few weak single studies, and theory; no study follows it from childhood into adult life.",
+      "scope": "The research as a whole.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One study of detained youth found girls with more trauma exposure self-silenced less, so an easy trauma story does not hold."
+      ],
+      "evidence": [
+        {
+          "source": "thompson-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The only direct earlier-life finding, in men only, with no parent link in women.",
+          "source_excerpt": null
+        },
+        {
+          "source": "jack-brody-sikov-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Lists what goes with self-silencing and where it shows up, with no developmental pathway.",
+          "source_excerpt": null
+        },
+        {
+          "source": "granski-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 206 detained youth, girls with more trauma exposure were less likely to self-silence.",
+          "source_excerpt": "girls with greater trauma exposure were less likely to self-silence"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "finding",
+      "statement": "Among 47 men in committed relationships, self-silencing was linked to remembering their father as cold and rejecting while growing up. No such link with parents was found in the 99 women in the same study.",
+      "scope": "Adult men in one community study, recalling childhood.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One small study, measured once, resting on memories that can be coloured by current mood; a possible route, not a cause, and never a reason to blame a father."
+      ],
+      "evidence": [
+        {
+          "source": "thompson-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Among men, self-silencing went with seeing the father as cold and rejecting and the partner as critical.",
+          "source_excerpt": "Among men, self-silencing was associated both with perceptions of the father as cold and rejecting"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "limitation",
+      "statement": "Self-silencing is not just a women's thing: men report it too, often at equal or higher levels, though the scale may mean something partly different for them.",
+      "scope": "Studies of adult women and men.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "What the scale means for men is still unclear."
+      ],
+      "evidence": [
+        {
+          "source": "smolak-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Men often report equal or higher levels of self-silencing.",
+          "source_excerpt": null
+        },
+        {
+          "source": "whiffen-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Both men and women in conflicted marriages hid anger while going along.",
+          "source_excerpt": null
+        },
+        {
+          "source": "remen-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The scale works differently for men.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "limitation",
+      "statement": "Keeping quiet is usually meant to protect the relationship, but in one study of teenage couples the partners of high self-silencers felt more frustration and the couples reported poorer communication.",
+      "scope": "US teenage couples, one study, measured once.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One teenage sample; it may not hold for adult couples."
+      ],
+      "evidence": [
+        {
+          "source": "harper-welsh-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Partners reported more frustration and discomfort, and self-silencers reported poorer overall communication.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "statement": "Self-silencing is narrower than people-pleasing and different from emotional suppression or self-concealment: it is about not voicing needs, hurts and disagreement in a close relationship, not doing things for people in general, hiding a facial expression, or keeping secrets.",
+      "scope": "A boundary drawn by comparing definitions.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "No study has tested these ideas side by side; the care-as-self-sacrifice part overlaps people-pleasing."
+      ],
+      "evidence": [
+        {
+          "source": "emerge-stss",
+          "stance": "supports",
+          "source_locator": "Silencing the Self and Divided Self items (16-31)",
+          "evidence_summary": "Every silencing and divided-self item is about a partner or close relationship.",
+          "source_excerpt": null
+        },
+        {
+          "source": "larson-chastain-1990",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines self-concealment as actively hiding negative or distressing personal information from others.",
+          "source_excerpt": "the active concealment from others of personal information that one perceives as negative or distressing"
+        },
+        {
+          "source": "jack-dill-1992",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The scale measures beliefs about how to make and keep closeness.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-10T13:28:40.511460+00:00"
+  }
+}
