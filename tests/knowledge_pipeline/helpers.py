@@ -2,6 +2,9 @@ import copy
 import json
 from pathlib import Path
 from typing import Any
+from uuid import uuid4
+
+from sqlalchemy import Engine, text
 
 from knowledge_pipeline.scripts.paths import PIPELINE_DIR, TIERS_FILE
 from knowledge_pipeline.scripts.tiers import TierMap
@@ -59,3 +62,17 @@ def write_item_folder(
     (folder / "item.json").write_text(json.dumps(item), "utf-8")
     (folder / "fact-check.md").write_text(ledger, "utf-8")
     return folder
+
+
+def add_user(engine: Engine) -> str:
+    """Add a User, written straight into the table."""
+    user_id = str(uuid4())
+    with engine.begin() as connection:
+        connection.execute(
+            text(
+                "INSERT INTO users (id, auth_id, role, created_at) "
+                "VALUES (:id, :auth_id, 'user', now())"
+            ),
+            {"id": user_id, "auth_id": f"auth_{user_id}"},
+        )
+    return user_id
