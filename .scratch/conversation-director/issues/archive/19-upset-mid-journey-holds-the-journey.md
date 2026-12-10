@@ -106,4 +106,4 @@ Spec, kept on purpose:
 ## Completion
 
 - Completed: 2026-12-10
-- Commit: <to be filled in after merge>
+- Commit: 25346738 (merge "Merge conversation-director issue 19: being upset mid-Journey holds the Journey"; work in 008df0e7, 24e4ab35, f5148492)
