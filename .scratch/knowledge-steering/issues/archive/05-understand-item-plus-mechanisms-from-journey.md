@@ -73,6 +73,16 @@ Worktree stack (backend 8010, my migration applied (numbered 0173 then; renumber
 
 **Checks (worktree, after the review fix; main had not moved, so no rebase):** `uv run ruff check .` all passed; `uv run ruff format --check .` 1480 files already formatted; `uv run mypy` no issues in 398 files; `uv run pytest` 3459 passed in 8m19s.
 
+### 10 Dec 2026 — after rebasing on issue 06
+
+Issue 06 merged first (483a5021). Rebased; conflicts resolved keeping both sides: issue 06 also used migration number 0173, so this issue's migration is now **0174** (`Revises: 0173`, test `BEFORE = "0173"`, saved prompt in `tests/seed_prompts_before_0174/`, guide entry `### 0174`); `reply_service.py`, the message-pipeline README, `CONTEXT.md` and ADR-0047 now say all three stages find their own knowledge.
+
+The "For issue 06" note above is overtaken: 06 is done. After the merge every Stage Planner found its own knowledge, so the unused `knowledge_candidates` argument was removed from the Understand, Reflect and Act `plan` methods, the reply path no longer runs the Casual search for them, and `STAGES_WITH_OWN_KNOWLEDGE` (now every stage) became `voices_point=True` on Journey replies. The Act Direct ask is unchanged (still raw practices). Still left from issue 01: `format_knowledge_entry_for_choosing`, `KnowledgeRetrieval.recall`, `ReplyBrief.knowledge` and `reply_knowledge_intro`, which the Act Direct ask still uses.
+
+**Checks after the rebase:** `uv run ruff check .` all passed; `uv run ruff format --check .` 1483 files already formatted; `uv run mypy` no issues in 399 files; `uv run pytest` 3467 passed in 7m21s.
+
+**Running app after the rebase** (fresh worktree stack on the merged code, migration 0174, same seed and message as above): planner input `[1] Rejection sensitivity`, `[2] Mind-reading`, `[3] "Should" statements`, in full, nothing else; it chose `[1]` with the point "Ask, as a could-it-be, what happens with a friend who does check in: do they let them in, or do they keep something back as if bracing to be let down?…"; the reply instructions held that point and the "Never say" lines only (no "What it is:", no "Knowledge passages"); Zeph sent "Yeah, that's fair. Wanting to be asked how you're doing is a pretty low bar, honestly. That's like friendship basics." and a follow-up question.
+
 ## Completion
 
 - Completed: 2026-12-10
