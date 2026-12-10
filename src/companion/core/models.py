@@ -3748,6 +3748,7 @@ class ModelStep(StrEnum):
     REFLECT_STAGE_PLANNER = "reflect_stage_planner"
     ACT_STAGE_PLANNER = "act_stage_planner"
     STEP_CHECK = "step_check"
+    KNOWLEDGE_FIT_CHECK = "knowledge_fit_check"
     REPLY = "reply"
     PHOTO = "photo"
     CHECK_IN = "check_in"

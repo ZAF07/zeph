@@ -48,3 +48,42 @@ Measured on the worktree stack with the 50 items from the main DB:
 - [ ] Follow-up issue 08 filed (done at triage).
 
 ## Comments
+
+### 11 Dec 2026 — measured, built, checked in the running app (agent)
+
+**Measuring set** (`scripts/measure_knowledge_search.py`, cases in `scripts/knowledge_search_cases.yaml`): 77 approved items, real bge-small, no database. 15 Casual cases (issue 03's examples, ok / haha thanks / brb, the 3-text Message, 7 real prod turns from 10 Dec labelled by the owner), 3 Journey stage guards (issue 05's Validate example, a Reflect case, D7's Act example) and 4 Formulation guards (real prod Patterns). Meaning search only: the word search needs Postgres. `--check top|catalog` adds the Fit Check (a real model call per Casual case; a few cents per run, agreed by the owner).
+
+**Numbers per fix** (bar 60; 8 off-topic, 6 on-topic, 6 guards that expect something):
+
+| Fix | Off-topic find nothing | On-topic: a should-find in top 3 | No must-not-find | Guards |
+|---|---|---|---|---|
+| Today | 1/8 | 4/6 | no | 6/6 |
+| A, stand-out 10 | 7/8 | 3/6 | no | 6/6 |
+| A, stand-out 12 | 8/8 | 2/6 | no | 6/6 |
+| B, embed name + "When it fits" | 1/8 | 1/2 (before prod cases) | — | 3/6 |
+| B variants (name+definition, +aliases, +indicators, a per-item baseline) | no better | D6's "Should" statements ranks 26th–51st in all | | |
+| D, bge-base, bar 55 | 5/8 | 5/6 | yes | 5/6 |
+| D, bge-large / mxbai-large, bar 50–55 | 0–3/8 | 4–5/6 | yes | 5/6 |
+| E, Fit Check on the best 10, stand-out 0 (2 runs) | 8/8 | 5/6 | yes | 6/6 — **met** both runs |
+| E, Fit Check on all 77 items | 8/8 | 4/6 | yes | 6/6 |
+| E, best 10, stand-out 4 | 8/8 | 4–5/6 | once no | 6/6 |
+| E, best 10, stand-out 8 | 8/8 | 4/6 | no | 6/6 |
+
+- C was not tried: it can't help. Even searching on D6's "They mean" alone ("They hold their girlfriend to a standard they don't meet themselves.") puts "Should" statements 51st.
+- D6 is the one miss in every setup: the embedder never links "a standard they don't meet themselves" to "should", and even shown all 77 items the model picks self-silencing.
+- Owner decision (11 Dec 2026): prod labels approved as proposed; try E. E on the best 10 is shipped.
+- Stand-out start value: **0 (off)**. With the Fit Check, a stand-out cut saved no calls (every off-topic case still had items past the bar) and only took fitting items from the pool.
+
+**Built:**
+- G3: `message_texts_to_search` (every text since Zeph's last reply, each after its Replied-to Text) in `core/knowledge_retrieval.py`; `KnowledgeRetrieval.candidates` uses it.
+- G7: `knowledge_stand_out_points` (Admin setting with hint, Platform settings → Knowledge, Dashboard field). `casual_min_closeness` keeps the closeness bar as the floor; `average_closeness` on the knowledge base port and Postgres; Casual only (Journey and Formulation searches untouched).
+- E: `core/knowledge_fit_check.py` (`KnowledgeFitCheck`, `describe_for_fit_check`, `read_fit_check`), Model Call Log step `knowledge_fit_check`, settings `knowledge_fit_check_prompt`/`_model` (deepseek flash)/`_thinking` (off), a Core service. Pool of 10 (`FIT_CHECK_POOL`); keeps at most 3, then `knowledge_entries_per_reply`. A failed call or unreadable answer keeps none. New keys load from the seed: no migration.
+- The `knowledge_closeness_percent` comment and hint are corrected.
+
+**Tests:** pure tests for `message_texts_to_search`, `casual_min_closeness`, `describe_for_fit_check`, `read_fit_check`; unit tests for `candidates` (stand-out floor, average not asked when off, pool of 10, cap); Postgres tests for `average_closeness`; webhook tests: a 3-text Message is searched whole (red on the old code, green now), the Fit Check sees the Message and only what it keeps is shown, a failed Fit Check shows none and the reply still goes out. Dashboard: the stand-out field shows and saves.
+
+**/run** (worktree stack, real models, 77 approved items loaded on start, `CHAT_CHANNEL_ADAPTER=load_test`, Admin run Users, read from `model_calls`):
+- Friends chat, then "the 'i' was just a typo 😁": the Fit Check was shown 10 items (Emotional suppression, Labelling, Loneliness, …) and answered `{"fits": []}`; the Casual Planner's knowledge section was "None." ✓
+- "maybe my friends just don't care that much" + "friends are supposed to show up for each other" came as one Message; both texts reached the search and the Fit Check ✓. On-topic turns got Keeping score, Loneliness, Three kinds of friendship; Opening up a little at a time and Avoidant attachment, shown on every friends turn in prod, were dropped every time.
+- Girlfriend-lateness chat, then "Hmm say more": **not met.** "Should" statements was in the pool (9th) but the Fit Check kept none. In this run Zeph's reply before it asked *why* they are late, so "They mean" was about that ("expand on … losing track of time"), not the double standard. Same miss as D6 on the measuring set.
+- Cost: one small deepseek flash call on every Casual reply whose search finds anything (9 of 9 turns in the run).

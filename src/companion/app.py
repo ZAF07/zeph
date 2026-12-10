@@ -51,6 +51,7 @@ from companion.core.intelligence_backfill import IntelligenceBackfill
 from companion.core.journey_follow_ups import JourneyFollowUps
 from companion.core.journey_judging import JourneyJudge
 from companion.core.journeys import StageJourneyMaker
+from companion.core.knowledge_fit_check import KnowledgeFitCheck
 from companion.core.knowledge_retrieval import KnowledgeRetrieval
 from companion.core.life_map import LifeMapKeeper, LifeMapService
 from companion.core.life_threads import LifeThreadKeeper, ThreadReminder
@@ -369,6 +370,7 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
         knowledge_retrieval=KnowledgeRetrieval(
             repositories=dependencies.repositories,
             embedder=dependencies.embedder,
+            fit_check=KnowledgeFitCheck(chat_model=chat_model),
         ),
         response_composer=ResponseComposer(
             repositories=dependencies.repositories,

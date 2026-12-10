@@ -390,6 +390,11 @@ const fieldSections: {
         label: "Knowledge closeness bar",
         unit: "%",
       },
+      {
+        key: "knowledge_stand_out_points",
+        label: "Knowledge stand-out points",
+        unit: "points",
+      },
     ],
   },
   {
