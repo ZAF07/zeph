@@ -145,6 +145,35 @@ def test_a_plain_name_is_the_hypothesis_subject(
     assert plain_name_from(hypothesis) == plain_name
 
 
+@pytest.mark.parametrize(
+    ("hypothesis", "plain_name"),
+    [
+        (
+            "One way to see it: when they finish a run, they notice what was good.",
+            "when they finish a run",
+        ),
+        (
+            "One way to see it is that the freeze lands on tasks that stir up "
+            "something unpleasant, such as feeling like a failure.",
+            "the freeze lands on tasks that stir up",
+        ),
+        (
+            "It may be that they come back lifted because they go out anyway.",
+            "they come back lifted",
+        ),
+        (
+            "Another possibility: because her children no longer need her, she "
+            "may be on alert for signs of not being wanted.",
+            "be on alert for signs of not being",
+        ),
+    ],
+)
+def test_a_plain_name_leaves_out_the_hypothesis_framing(
+    hypothesis: str, plain_name: str
+) -> None:
+    assert plain_name_from(hypothesis) == plain_name
+
+
 def test_a_plain_name_is_kept_short() -> None:
     name = plain_name_from(" ".join(["word"] * 30))
 
