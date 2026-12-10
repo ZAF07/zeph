@@ -27,6 +27,7 @@ from tests.test_conversation_director import directions, director_sees
 from tests.test_due_journey import (
     PULL_BACK_HYPOTHESIS,
     PULL_BACK_NAME,
+    YES_NAME,
     chat,
     number_of,
     two_unstarted_journeys,
@@ -254,7 +255,9 @@ def test_a_check_in_now_never_offers_the_due_journey_kind(world: World) -> None:
     assert DUE_JOURNEY_KIND not in offered_kinds(told)
 
 
-def test_the_weekly_cap_counts_a_check_in_start(world: World) -> None:
+def test_a_check_in_start_fills_the_weekly_cap_and_carrying_on_still_goes_out(
+    world: World,
+) -> None:
     onboard(world, check_ins_enabled=True)
     set_platform_setting(world.engine, "journey_asks_per_week", 1)
     due_id = two_unstarted_journeys(world)
@@ -272,9 +275,50 @@ def test_the_weekly_cap_counts_a_check_in_start(world: World) -> None:
     check_in_due(world, send_answer("hey, how's your week going?"))
 
     told = check_in_model_calls(world)[-1]
-    assert DUE_JOURNEY_KIND not in offered_kinds(told)
+    assert DUE_JOURNEY_KIND in offered_kinds(told)
+    assert f"start or carry on: {PULL_BACK_NAME} (understand)" in told
+    assert YES_NAME not in told
     starts = [ask for ask in journey_asks(world) if ask["starts_journey"]]
     assert len(starts) == 1
+
+
+def test_an_unanswered_check_in_start_counts_toward_the_weekly_cap(
+    world: World,
+) -> None:
+    onboard(world, check_ins_enabled=True)
+    set_platform_setting(world.engine, "journey_asks_per_week", 1)
+    two_unstarted_journeys(world)
+    check_in_due(world, journey_answer(EXPLORE_MESSAGE))
+
+    world.clock.advance(timedelta(days=1))
+    check_in_due(world, send_answer("hey, how's your week going?"))
+
+    [first, _] = stored_check_ins(world)
+    assert first["starts_journey"] is True
+    told = check_in_model_calls(world)[-1]
+    assert DUE_JOURNEY_KIND not in offered_kinds(told)
+
+
+def test_a_reply_after_the_journey_started_resting_starts_casual(
+    world: World,
+) -> None:
+    onboard(world, check_ins_enabled=True)
+    due_id = two_unstarted_journeys(world)
+    check_in_due(world, journey_answer(EXPLORE_MESSAGE))
+    with world.engine.begin() as connection:
+        connection.execute(
+            text(
+                "UPDATE journeys SET status = 'paused', no_count = 1, "
+                "pause_until = :until WHERE id = :id"
+            ),
+            {"id": due_id, "until": world.clock.now() + timedelta(days=7)},
+        )
+    world.clock.advance(timedelta(hours=1))
+
+    chat(world, "all fine thanks", director_answer("casual", None, "Chatting."))
+
+    assert CHECK_IN_REASON not in [record["reason"] for record in directions(world)]
+    assert journey_asks(world) == []
 
 
 def test_a_due_journey_kind_with_no_due_journey_is_not_offered(world: World) -> None:

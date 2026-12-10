@@ -17,6 +17,7 @@ from companion.core.direction_rules import (
     ListingFacts,
     due_is_overdue,
     due_journey,
+    journey_name,
     journeys_to_list,
     mark_due,
     marked_due_id,
@@ -155,10 +156,9 @@ class DueJourneyFinder:
         journey = next((item for item in journeys if item.id == due_id), None)
         if journey is None:
             return None
-        [item] = [item for item in listed if item.journey_id == due_id]
         return DueJourney(
             journey=journey,
-            name=item.name,
+            name=journey_name(journey.stage, names.get(journey.id)),
             formulation=(
                 formulations.get(journey.formulation_id)
                 if journey.formulation_id is not None

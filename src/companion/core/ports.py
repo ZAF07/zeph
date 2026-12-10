@@ -3389,6 +3389,22 @@ class CheckInRepository(Protocol):
         """
         ...
 
+    def count_unanswered_journey_starts_since(
+        self, user_id: UUID, since: datetime
+    ) -> int:
+        """Count a User's sent Check-ins that start a Journey and got no reply.
+
+        A reply's Journey ask counts an answered one instead.
+
+        Args:
+            user_id: The User's ID.
+            since: Only Check-ins sent after this are counted.
+
+        Returns:
+            How many were sent with no Conversation opened by a reply.
+        """
+        ...
+
     def list_recent(self, user_id: UUID, limit: int) -> list[CheckIn]:
         """List a User's newest Check-in decisions, newest first.
 

@@ -31,6 +31,7 @@ from companion.core.due_journey_check_ins import (
 )
 from companion.core.due_journeys import DueJourney, DueJourneyFinder
 from companion.core.features import FeatureService
+from companion.core.journey_rules import is_started
 from companion.core.learning_aims import (
     HeldAim,
     describe_unfinished_aim_for_check_in,
@@ -1203,6 +1204,10 @@ class CheckInService:
                 decision.due_journey.journey.id
                 if decision.due_journey is not None
                 else None
+            ),
+            starts_journey=(
+                decision.due_journey is not None
+                and not is_started(decision.due_journey.journey)
             ),
         )
         was_sent = self._save_then_send(

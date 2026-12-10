@@ -5,8 +5,10 @@ Zeph-leads-journeys issue 05 (GRILL Q4). A Check-in Kind with
 Check-in records the Journey it was about, so the User's reply starts the
 Conversation on it. An existing install gets the new Kind last in its list,
 unless a Kind already has its name; a fresh install has no Kinds yet and gets
-it from the seed file. The Director's and the Check-in model's prompts are
-reloaded where no Admin edited them.
+it from the seed file. A sent Check-in that starts a Journey counts toward
+the weekly cap (`starts_journey`) until a reply's Journey ask counts it. The
+Director's and the Check-in model's prompts are reloaded where no Admin
+edited them.
 
 Revision ID: 0165
 Revises: 0164
@@ -59,6 +61,12 @@ def upgrade() -> None:
             sa.ForeignKey("journeys.id", ondelete="SET NULL"),
         ),
     )
+    op.add_column(
+        "check_ins",
+        sa.Column(
+            "starts_journey", sa.Boolean, nullable=False, server_default=sa.false()
+        ),
+    )
     connection = op.get_bind()
     connection.execute(
         sa.text(
@@ -81,6 +89,7 @@ def downgrade() -> None:
     Past Check-ins of those Kinds keep no Kind, as when an Admin removes one.
     Reloaded prompts stay.
     """
+    op.drop_column("check_ins", "starts_journey")
     op.drop_column("check_ins", "journey_id")
     op.execute("DELETE FROM check_in_kinds WHERE starts_due_journey")
     op.drop_column("check_in_kinds", "starts_due_journey")

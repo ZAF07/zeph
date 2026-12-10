@@ -465,12 +465,15 @@ def test_carrying_on_a_started_journey_doesnt_count_toward_the_weekly_cap(
     assert take_step(world)
 
 
-def test_the_invitation_counts_toward_the_weekly_cap(world: World) -> None:
+def test_the_invitation_counts_toward_the_weekly_cap_and_carrying_on_doesnt(
+    world: World,
+) -> None:
     set_platform_setting(world.engine, "journey_asks_per_week", 1)
     started(world)
 
-    assert take_step(world) == ""
-    assert len(rows(world, "SELECT * FROM journey_asks")) == 1
+    assert take_step(world) != ""
+    asks = rows(world, "SELECT starts_journey FROM journey_asks ORDER BY asked_at")
+    assert [ask["starts_journey"] for ask in asks] == [True, False]
 
 
 def test_no_journey_step_is_shown_while_the_user_is_struggling(world: World) -> None:

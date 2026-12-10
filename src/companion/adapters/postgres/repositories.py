@@ -5643,6 +5643,32 @@ class PostgresCheckInRepository:
             ).all()
         return {row.user_id: row.sent_count for row in rows}
 
+    def count_unanswered_journey_starts_since(
+        self, user_id: UUID, since: datetime
+    ) -> int:
+        """Count a User's sent Check-ins that start a Journey and got no reply.
+
+        Args:
+            user_id: The User's ID.
+            since: Only Check-ins sent after this are counted.
+
+        Returns:
+            How many were sent with no Conversation opened by a reply.
+        """
+        with self._database.connect() as connection:
+            count = connection.execute(
+                select(func.count())
+                .select_from(check_ins)
+                .where(
+                    check_ins.c.user_id == user_id,
+                    check_ins.c.outcome == CheckInOutcome.SENT.value,
+                    check_ins.c.decided_at > since,
+                    check_ins.c.starts_journey,
+                    check_ins.c.replied_in_conversation_id.is_(None),
+                )
+            ).scalar_one()
+        return int(count)
+
     def list_log(self, since: datetime) -> list[CheckInLogEntry]:
         """List every User's Check-in decisions since a time, newest first.
 
@@ -5776,6 +5802,7 @@ class PostgresCheckInRepository:
                 woven_in=check_in.woven_in,
                 learning_aim_casual_plan_id=check_in.learning_aim_casual_plan_id,
                 journey_id=check_in.journey_id,
+                starts_journey=check_in.starts_journey,
             )
         )
 
@@ -5816,6 +5843,7 @@ class PostgresCheckInRepository:
             woven_in=row.woven_in,
             learning_aim_casual_plan_id=row.learning_aim_casual_plan_id,
             journey_id=row.journey_id,
+            starts_journey=row.starts_journey,
         )
 
     def delete_for_user(self, user_id: UUID) -> None:

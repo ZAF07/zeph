@@ -334,8 +334,12 @@ def journey_cap_reached(
 ) -> bool:
     """Say whether Zeph has used up its Journey asks for the week.
 
+    Journeys Zeph started in chat count through their Journey asks; a Due
+    Journey Check-in that starts one counts once it is sent, and through
+    its Journey ask once a reply answers it.
+
     Args:
-        repositories: Where Journey asks are stored.
+        repositories: Where Journey asks and Check-ins are stored.
         snapshot: The User.
         now: The current time.
 
@@ -343,11 +347,14 @@ def journey_cap_reached(
         True at or over the Admin-set weekly cap.
     """
     since = now - WEEK
+    started_in_chat = zeph_asks_this_week(
+        repositories.journeys.list_asks_since(snapshot.user.id, since), now
+    )
+    started_by_check_in = repositories.check_ins.count_unanswered_journey_starts_since(
+        snapshot.user.id, since
+    )
     return weekly_cap_reached(
-        zeph_asks_this_week(
-            repositories.journeys.list_asks_since(snapshot.user.id, since),
-            now,
-        ),
+        started_in_chat + started_by_check_in,
         limits_from(snapshot.settings).asks_per_week,
     )
 

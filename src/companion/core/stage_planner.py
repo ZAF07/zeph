@@ -88,9 +88,8 @@ INVITATION_NOTE = (
     'the step, and leave "check_step_exit" and "starts_now" false. If their '
     "latest message already says yes to starting now (e.g. to the invitation "
     "in your earlier plans, or in the Check-in Zeph sent), go straight into "
-    'the step and set "starts_now" '
-    "true. If they say not now, ask when would suit them, a day and time, in "
-    "the spirit of:\n{time_lines}"
+    'the step and set "starts_now" true. If they say not now, ask when would '
+    "suit them, a day and time, in the spirit of:\n{time_lines}"
 )
 ASK_ONCE_MORE_NOTE = (
     "They said no to this once before: ask once more, gently, and make it "

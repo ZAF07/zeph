@@ -4,7 +4,11 @@ from datetime import datetime
 from uuid import UUID, uuid4
 
 from companion.core.companion_reactions import Reaction, reaction_message_text
-from companion.core.direction_rules import check_in_direction, follow_up_direction
+from companion.core.direction_rules import (
+    answers_check_in,
+    check_in_direction,
+    follow_up_direction,
+)
 from companion.core.journey_rules import ask_for, next_step
 from companion.core.models import (
     ChannelPhoto,
@@ -460,9 +464,7 @@ class ConversationService:
                 sent_at=check_in.decided_at,
             )
             if check_in.journey_id is not None:
-                self._start_on_due_journey(
-                    conversation_id, check_in, check_in.journey_id, message_id, now
-                )
+                self._start_on_due_journey(conversation_id, check_in, message_id, now)
         if check_in.shared_photo_id is None:
             return
         photo = self._repositories.user_memory.get_shared_photo(
@@ -481,7 +483,6 @@ class ConversationService:
         self,
         conversation_id: UUID,
         check_in: CheckIn,
-        journey_id: UUID,
         message_id: UUID,
         now: datetime,
     ) -> None:
@@ -491,29 +492,33 @@ class ConversationService:
         Director holds it for the User's reply. Its next step counts as
         raised in this Conversation by Zeph, so Journey judging reads their
         answer when it ends, and on a Journey not started yet it counts as a
-        start toward the weekly cap.
+        start toward the weekly cap. Nothing is kept when the Journey is
+        gone, resting, ended or has no step left.
 
         Args:
             conversation_id: The Conversation that answers the Check-in.
-            check_in: The Check-in it answers.
-            journey_id: The Due Journey the Check-in was about.
+            check_in: The Check-in it answers, about a Journey.
             message_id: The Check-in's text, saved in the Conversation.
             now: When the User replied.
         """
-        journeys = self._repositories.journeys.list_for_user(check_in.user_id)
-        record = check_in_direction(
-            journeys, journey_id, check_in.user_id, conversation_id, message_id, now
+        journey = next(
+            (
+                item
+                for item in self._repositories.journeys.list_for_user(check_in.user_id)
+                if item.id == check_in.journey_id
+            ),
+            None,
         )
-        if record is None:
+        step = next_step(journey) if journey is not None else None
+        if journey is None or step is None or not answers_check_in(journey):
             return
-        self._repositories.directions.add(record)
-        journey = next(item for item in journeys if item.id == journey_id)
-        step = next_step(journey)
-        if step is not None:
-            self._repositories.journeys.record_ask(
-                check_in.user_id,
-                ask_for(journey, step, conversation_id, now, JourneyAskRaiser.ZEPH),
-            )
+        self._repositories.directions.add(
+            check_in_direction(journey, conversation_id, message_id, now)
+        )
+        self._repositories.journeys.record_ask(
+            check_in.user_id,
+            ask_for(journey, step, conversation_id, now, JourneyAskRaiser.ZEPH),
+        )
 
     def _save(
         self,

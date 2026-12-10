@@ -1495,6 +1495,7 @@ check_ins = Table(
         index=True,
     ),
     Column("journey_id", Uuid, ForeignKey("journeys.id", ondelete="SET NULL")),
+    Column("starts_journey", Boolean, nullable=False, server_default="false"),
 )
 
 feature_switches = Table(

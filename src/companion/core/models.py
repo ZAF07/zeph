@@ -2800,6 +2800,9 @@ class CheckIn:
             that Casual Plan was deleted since.
         journey_id: The Due Journey its message starts or carries on; None
             if it is about none or that Journey was deleted since.
+        starts_journey: Whether its message starts that Journey, not started
+            yet when it was sent, so it counts toward the weekly cap until
+            a reply's Journey ask counts it instead.
     """
 
     id: UUID
@@ -2817,6 +2820,7 @@ class CheckIn:
     woven_in: bool = False
     learning_aim_casual_plan_id: UUID | None = None
     journey_id: UUID | None = None
+    starts_journey: bool = False
 
     @property
     def was_sent(self) -> bool:
