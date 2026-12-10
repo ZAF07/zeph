@@ -299,6 +299,11 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
     journey_nudger = JourneyNudger(
         repositories=dependencies.repositories, clock=dependencies.clock
     )
+    curiosity_raiser = CuriosityRaiser(
+        repositories=dependencies.repositories,
+        chat_model=chat_model,
+        clock=dependencies.clock,
+    )
     reply_service = ReplyService(
         reply_gate=reply_gate,
         conversations=conversation_service,
@@ -307,11 +312,7 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             embedder=dependencies.embedder,
             clock=dependencies.clock,
         ),
-        curiosity_raiser=CuriosityRaiser(
-            repositories=dependencies.repositories,
-            chat_model=chat_model,
-            clock=dependencies.clock,
-        ),
+        curiosity_raiser=curiosity_raiser,
         model_call_log=model_call_log,
         move_outcome_finder=MoveOutcomeFinder(
             repositories=dependencies.repositories, embedder=dependencies.embedder
@@ -327,6 +328,7 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             chat_model=chat_model,
             clock=dependencies.clock,
             nudger=journey_nudger,
+            curiosity_raiser=curiosity_raiser,
         ),
         journey_nudger=journey_nudger,
         gap_matcher=GapMatcher(

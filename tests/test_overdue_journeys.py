@@ -26,6 +26,7 @@ from tests.test_due_journey import (
 )
 from tests.test_formulation_sharing import the_user_id
 from tests.test_journeys import World, end_now, world
+from tests.test_recent_messages import change_settings
 from tests.test_understand_stage_planner import step_status, stored_journey
 
 __all__ = ["world"]
@@ -195,6 +196,20 @@ def test_a_commitment_follow_up_due_tomorrow_does_not_hold_the_journey_back(
             text("UPDATE curiosities SET not_after = not_after + 1 WHERE id = :id"),
             {"id": curiosity_id},
         )
+
+    chat(world, "hey!", director_answer("casual", None, "A hello."))
+
+    assert DUE_NOTE in journey_line(director_sees(world), PULL_BACK_NAME)
+
+
+def test_a_commitment_follow_up_the_casual_reply_may_not_ask_does_not_hold_it_back(
+    world: World,
+) -> None:
+    unstarted_understand_journey(world, PULL_BACK_NAME, PULL_BACK_HYPOTHESIS, 1)
+    add_commitment_due_today(world)
+    change_settings(
+        world.client, world.auth_verifier, {"curiosities_per_conversation": 0}
+    )
 
     chat(world, "hey!", director_answer("casual", None, "A hello."))
 

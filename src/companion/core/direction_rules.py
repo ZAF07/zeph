@@ -437,6 +437,31 @@ def mark_due(
     ]
 
 
+def marked_due_id(listed: Sequence[ListedJourney]) -> UUID | None:
+    """Find the Journey marked due in the list the Director is shown.
+
+    Args:
+        listed: The Journeys the Director may pick.
+
+    Returns:
+        The marked Due Journey's ID; None when none is marked.
+    """
+    return next((item.journey_id for item in listed if item.due), None)
+
+
+def due_is_overdue(journeys: Sequence[Journey], due_id: UUID | None) -> bool:
+    """Say whether the Due Journey is overdue.
+
+    Args:
+        journeys: The User's Journeys.
+        due_id: The Due Journey's ID; None for none.
+
+    Returns:
+        True when there is a Due Journey and it is overdue.
+    """
+    return any(journey.id == due_id and is_overdue(journey) for journey in journeys)
+
+
 def worked_on(journey_id: UUID, records: Sequence[DirectionRecord]) -> bool:
     """Say whether a Conversation's replies worked on a Journey.
 
@@ -494,11 +519,12 @@ def commitment_goes_first(waiting: Sequence[Curiosity], today: date) -> bool:
     loses to the Due Journey.
 
     Args:
-        waiting: The User's Curiosities.
+        waiting: The Curiosities the Casual reply may ask now; only a
+            waiting one counts.
         today: Today, in the User's time zone.
 
     Returns:
-        True when one such commitment follow-up may be asked today.
+        True when one such commitment follow-up may be asked now.
     """
     return any(
         curiosity.aim == CuriosityAim.COMMITMENT

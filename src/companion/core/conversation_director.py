@@ -25,6 +25,7 @@ from collections.abc import Mapping, Sequence
 from datetime import datetime
 from uuid import UUID, uuid4
 
+from companion.core.curiosities import CuriosityRaiser
 from companion.core.direction_rules import (
     NATURAL_STOP_NOTE,
     SUMMARY_REASON,
@@ -37,12 +38,13 @@ from companion.core.direction_rules import (
     decide_drift,
     describe_direction_record,
     describe_listed_journey,
+    due_is_overdue,
     due_journey,
     fallback_choice,
     handoff_choice,
-    is_overdue,
     journeys_to_list,
     mark_due,
+    marked_due_id,
     name_direction,
     reached_natural_stop,
     read_director_choice,
@@ -69,7 +71,6 @@ from companion.core.models import (
     ChatRole,
     Direction,
     DirectionRecord,
-    Feature,
     Formulation,
     Journey,
     JourneyNudge,
@@ -83,7 +84,6 @@ from companion.core.platform_settings import (
     CONVERSATION_DIRECTOR_MODEL,
     CONVERSATION_DIRECTOR_PROMPT,
     CONVERSATION_DIRECTOR_THINKING,
-    CURIOSITIES_PER_CONVERSATION,
     JOURNEY_DRIFT_LIMIT,
     thinking_to_use,
 )
@@ -235,6 +235,7 @@ class ConversationDirector:
         chat_model: UsageRecordingChatModel,
         clock: Clock,
         nudger: JourneyNudger,
+        curiosity_raiser: CuriosityRaiser,
     ) -> None:
         """Set up the Director.
 
@@ -245,11 +246,14 @@ class ConversationDirector:
             clock: Tells the current time.
             nudger: Finds a Journey nudge the last reply made, and keeps the
                 Journey the User picked from it.
+            curiosity_raiser: Lists the Curiosities the Casual reply may ask
+                now, so a commitment follow-up to ask by today goes first.
         """
         self._repositories = repositories
         self._chat_model = chat_model
         self._clock = clock
         self._nudger = nudger
+        self._curiosity_raiser = curiosity_raiser
 
     def direct(
         self,
@@ -381,7 +385,7 @@ class ConversationDirector:
             made_at=now,
             drifted=drift.counted,
             direct_ask=choice.direct_ask,
-            due_journey_id=next((item.journey_id for item in listed if item.due), None),
+            due_journey_id=marked_due_id(listed),
         )
         self._repositories.directions.add(record)
         return record
@@ -500,36 +504,31 @@ class ConversationDirector:
             ),
             now,
         )
-        overdue = any(
-            journey.id == due_id and is_overdue(journey) for journey in journeys
-        )
-        return mark_due(listed, due_id, overdue)
+        return mark_due(listed, due_id, due_is_overdue(journeys, due_id))
 
     def _commitment_goes_first(
         self, snapshot: UserSnapshot, conversation_id: UUID
     ) -> bool:
         """Say whether a commitment follow-up goes before the Due Journey now.
 
-        Only while the Casual reply may still ask it: Curiosities work for
-        the User and the Conversation hasn't raised as many as it may.
+        Only while the Casual reply may ask it: it is among the Curiosities
+        the Curiosity raiser offers now, so the Curiosities Feature, the
+        per-Conversation limit, the pace and the back-off after brush-offs
+        all allow it. Struggling never gets here: code goes Casual first.
 
         Args:
             snapshot: The User being answered.
             conversation_id: The Conversation being replied in.
 
         Returns:
-            True when a waiting commitment follow-up's "ask by" day is
-            today in their time zone.
+            True when an offered, waiting commitment follow-up's "ask by"
+            day is today in their time zone.
         """
-        if not snapshot.works(Feature.CURIOSITIES):
-            return False
-        store = self._repositories.curiosities
-        if len(store.list_raised_in(conversation_id)) >= snapshot.settings.get(
-            CURIOSITIES_PER_CONVERSATION
-        ):
-            return False
+        offered = self._curiosity_raiser.due(
+            snapshot, conversation_id, struggling=False
+        ).offered
         return commitment_goes_first(
-            store.list_waiting(snapshot.user.id), snapshot.today
+            [item.curiosity for item in offered], snapshot.today
         )
 
     def _ready_ids(
