@@ -1,6 +1,6 @@
 # 01 — Casual: the planner thinks with the full item, the Composer only voices it
 
-Status: ready-for-agent
+Status: in-progress
 Blocked by: —
 
 PRD: `.scratch/knowledge-steering/PRD.md`. Decisions D1, D4, D5 in `GRILL.md`. ADR-0047. Read `docs/message-pipeline/README.md` first.
@@ -40,3 +40,9 @@ Knowledge becomes something the Casual Planner thinks with. The Response Compose
 - Stage planners (issues 04–06)
 
 ## Comments
+
+### 10 Dec 2026 — prod's stored prompts (read-only, `ssh zeph-deploy`)
+
+- Prod `alembic_version` is 0166.
+- `casual_planner_prompt` hash `8c366a22…` = the seed before 0168, which 0168 (not yet deployed) reloads to `fdc9f475…`. Unedited, so this issue's migration reloads it too. No hand-merge.
+- `reply_knowledge_intro` (`02dc608f…`) and `response_prompt` (`62eea2ef…`) aren't changed by this issue. The Composer's knowledge wording is a code constant. The stage planners still read `reply_knowledge_intro` until issues 04–06, so it isn't retired yet.

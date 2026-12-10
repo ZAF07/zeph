@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
 
 from companion.adapters.postgres.approved_knowledge import load_approved_knowledge
+from companion.core.casual_planner import KNOWLEDGE_HEADING
 from companion.core.knowledge_retrieval import (
     KnowledgeField,
     format_knowledge_entry,
@@ -393,28 +394,32 @@ ASK_ABOUT_ALL_THREE = (
 )
 
 
-def reply_knowledge(
-    client: TestClient, chat_model: ScriptedChatModel, intro: str
+def planner_knowledge(
+    client: TestClient, chat_model: ScriptedChatModel
 ) -> dict[str, str]:
-    """Ask about all three entries and read each one as the reply was given it.
+    """Ask about all three entries and read each one as the Casual Planner saw it.
 
     Returns:
         Each entry's written text, by its name.
     """
-    shown, reply_call = answer(client, chat_model, ASK_ABOUT_ALL_THREE, [1, 2, 3])
-    assert shown.count(" (practice): ") == 1, shown
-    entries = reply_call.instructions.split(intro)[1].strip().split("\n\n")
-    return {entry.split(" (")[0]: entry for entry in entries if ", knowledge " in entry}
+    shown, _ = answer(client, chat_model, ASK_ABOUT_ALL_THREE, [1, 2, 3])
+    entries = shown.split(KNOWLEDGE_HEADING)[1].strip().split("\n\n")
+    written = {
+        entry.split("] ", 1)[1].split(" (")[0]: entry
+        for entry in entries
+        if entry.startswith("[") and ", knowledge version " in entry
+    }
+    assert sum(" (practice, " in entry for entry in written.values()) == 1, shown
+    return written
 
 
-def test_each_tier_gets_only_its_knowledge_fields_in_the_reply(
+def test_each_tier_casual_planner_sees_only_its_knowledge_fields(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
     chat_model: ScriptedChatModel,
     embedder: FakeEmbedder,
     engine: Engine,
-    seeded_settings: dict[str, Any],
     tmp_path: Path,
 ) -> None:
     admin = owner_headers(client, auth_verifier)
@@ -422,13 +427,12 @@ def test_each_tier_gets_only_its_knowledge_fields_in_the_reply(
     load_approved_knowledge(engine, tmp_path, embedder)
     connect_telegram(client, auth_verifier, chat_channel)
     user_id = maya_id(client, auth_verifier)
-    intro = seeded_settings["reply_knowledge_intro"]
 
-    understand = reply_knowledge(client, chat_model, intro)
+    understand = planner_knowledge(client, chat_model)
     set_user_tier(client, admin, user_id, "reflect")
-    reflect = reply_knowledge(client, chat_model, intro)
+    reflect = planner_knowledge(client, chat_model)
     set_user_tier(client, admin, user_id, "act")
-    act = reply_knowledge(client, chat_model, intro)
+    act = planner_knowledge(client, chat_model)
 
     assert headings_shown(understand["Body scan"]) == {SAFETY_HEADING}
     assert "What it is:" in understand["Body scan"]
