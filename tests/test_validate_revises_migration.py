@@ -10,8 +10,8 @@ from tests.test_curiosity_goals import store_prompts
 from tests.test_photo_viewing import stored_setting
 from tests.test_understanding_migrations import downgrade_to
 
-BEFORE = "0167"
-SEED_PROMPTS_BEFORE = Path(__file__).parent / "seed_prompts_before_0168"
+BEFORE = "0168"
+SEED_PROMPTS_BEFORE = Path(__file__).parent / "seed_prompts_before_0169"
 RELOADED_PROMPTS = (
     "exit_criteria_validate",
     "step_check_prompt",

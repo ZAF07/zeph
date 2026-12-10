@@ -7,8 +7,8 @@ User's words (`formulations.revised_because`), so the reply right after a
 revise names it. Validate's Exit criteria, the Step Check's prompt and the
 Understand Stage Planner's prompt are reloaded where no Admin edited them.
 
-Revision ID: 0168
-Revises: 0167
+Revision ID: 0169
+Revises: 0168
 Create Date: 2026-12-10
 """
 
@@ -19,8 +19,8 @@ from alembic import op
 
 from companion.adapters.postgres.prompt_reload import reload_prompt_unless_edited
 
-revision: str = "0168"
-down_revision: str | None = "0167"
+revision: str = "0169"
+down_revision: str | None = "0168"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
