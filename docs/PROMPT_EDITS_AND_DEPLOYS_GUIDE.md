@@ -501,6 +501,15 @@ Prod is at 0166 (checked 10 Dec 2026, read-only). Its stored prompt (hash `8c366
 Without them, the Casual Planner writes no knowledge point, so no knowledge reaches Casual replies at all (the reply no longer gets raw entries). `reply_knowledge_intro` is unchanged: only Journey replies read it now, until knowledge-steering issues 04 to 06.
 
 
+### 0172: the Reflect Stage Planner thinks with linked and matched concepts (10 Dec 2026)
+
+0172 changes `reflect_stage_planner_prompt` (knowledge-steering issue 04). It reloads only if you never edited it.
+
+Deployed 10 Dec 2026: prod's stored prompt had no Admin edit, so it reloaded (new hash `0d08daa0…`, matching the seed). Nothing to merge by hand. If you edit it before a future redeploy of this migration, merge the seed's knowledge rules and its `"knowledge_point"`, `"point_names_idea"` and `"knowledge_claims"` JSON lines by hand (step 6).
+
+Without them, the Reflect Stage Planner writes no knowledge point, so no concept reaches Reflect replies (they no longer get raw entries).
+
+
 ### 0173: the Act Stage Planner thinks with full practices and writes a point (10 Dec 2026)
 
 0173 changes `act_stage_planner_prompt` (knowledge-steering issue 06). It reloads only if you never edited it.
@@ -542,3 +551,5 @@ Prod is at 0171 (checked 10 Dec 2026, read-only). Its stored prompt (hash `f29d2
    ```
 
 Without them, the Understand Stage Planner writes no knowledge point, so no knowledge reaches Understand replies at all (they no longer get raw entries). The planner still sees its item and up to 2 mechanisms in full either way: that part is code.
+
+**Done in prod (10 Dec 2026, at the owner's request):** after the deploy, 0174 kept the stored prompt as expected. The three changes above were added to it by a guarded SQL update over `ssh zeph-deploy` (only if the stored hash was still `f29d264d…`). New stored hash `56c06595…`, `updated_by` the owner. Nothing left to paste.
