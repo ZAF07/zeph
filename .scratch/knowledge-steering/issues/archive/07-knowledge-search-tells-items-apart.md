@@ -99,4 +99,4 @@ Measured on the worktree stack with the 50 items from the main DB:
 ## Completion
 
 - Completed: 2026-12-11
-- Commit: <to be filled in after the merge>
+- Commit: 949d1ef3 (merge into main; branch commits 4a6befa9, 16a3cd30, d13ac3d1, 60a527fa, 705ed5a8)
