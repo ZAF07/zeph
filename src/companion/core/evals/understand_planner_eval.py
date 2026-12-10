@@ -69,6 +69,12 @@ UNREADABLE = "Its answer couldn't be read."
 QUOTE_SEARCH_SIZE = 1
 
 
+STARTS_NOW_CHECKS = {
+    True: "Goes straight into the step",
+    False: "Opens with the invitation",
+}
+
+
 def case_messages(
     messages: Sequence[DirectorCaseMessage], conversation_id: UUID, now: datetime
 ) -> list[ConversationMessage]:
@@ -233,7 +239,9 @@ def check_plan(
 
     Returns:
         Whether it flags the Step Check as expected, then whether the step
-        aim holds one of the words asked for and none it must not.
+        aim holds one of the words asked for and none it must not, then,
+        for a Reflect or Act case that asks it, whether the plan goes
+        straight into the step or opens with the invitation.
     """
     flag_name = (
         "Flags the Step Check" if case.expect_check else "Doesn't flag the Step Check"
@@ -257,6 +265,15 @@ def check_plan(
         Check(f'The aim never holds "{words}"', words.lower() not in aim.lower(), aim)
         for words in case.aim_lacks
     )
+    if isinstance(case, ReflectPlannerCase) and case.expect_starts_now is not None:
+        started = "starts_now true" if form.starts_now else "starts_now false"
+        checks.append(
+            Check(
+                STARTS_NOW_CHECKS[case.expect_starts_now],
+                form.starts_now == case.expect_starts_now,
+                f"{started}: {aim}",
+            )
+        )
     return checks
 
 

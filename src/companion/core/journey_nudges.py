@@ -25,10 +25,12 @@ from companion.core.journey_nudge_rules import (
     record_nudge_action,
     unpause_picked,
 )
-from companion.core.journey_rules import is_resting_after_brush_offs, is_started
+from companion.core.journey_rules import (
+    awaits_invitation,
+    is_resting_after_brush_offs,
+)
 from companion.core.journeys import (
     formulations_by_id,
-    invited_journey_ids,
     journey_cap_reached,
     journey_names,
 )
@@ -116,20 +118,19 @@ class NudgeOptions:
 NO_NUDGE_OPTIONS = NudgeOptions()
 
 
-def describe_journey_for_casual(journey: Journey, name: str, invited: bool) -> str:
+def describe_journey_for_casual(journey: Journey, name: str) -> str:
     """Write one Journey as the Casual Planner reads it: no step details.
 
     Args:
         journey: The Journey.
         name: Its plain name.
-        invited: Whether its stage invitation is waiting or asked.
 
     Returns:
         E.g. "- Saying yes before checking: Reflect, they're on it."
     """
     if is_resting_after_brush_offs(journey):
         where = "paused for a while"
-    elif invited and not is_started(journey):
+    elif awaits_invitation(journey):
         where = "invited, not started yet"
     else:
         where = "they're on it"
@@ -255,10 +256,8 @@ class JourneyNudger:
         if not journeys:
             return NO_NUDGE_OPTIONS
         now = self._clock.now()
-        invited = invited_journey_ids(self._repositories, user_id, journeys)
         nudgeable = nudgeable_journeys(
             journeys,
-            invited,
             snapshot.tier,
             now,
         )
@@ -285,9 +284,7 @@ class JourneyNudger:
             pending,
         )
         lines = "\n".join(
-            describe_journey_for_casual(
-                journey, names[journey.id], journey.id in invited
-            )
+            describe_journey_for_casual(journey, names[journey.id])
             for journey in nudgeable
         )
         note = nudge_note(allowed, pending)

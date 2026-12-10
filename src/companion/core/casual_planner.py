@@ -19,7 +19,6 @@ from companion.core.curiosities import (
 )
 from companion.core.journey_nudge_rules import read_nudge_action
 from companion.core.journey_nudges import NO_NUDGE_OPTIONS, NudgeOptions, nudge_brief
-from companion.core.journeys import describe_invitation_time_lines
 from companion.core.learning_aims import (
     describe_carried_aim,
     describe_learning_aim_shape,
@@ -50,7 +49,6 @@ from companion.core.models import (
     CheckInKind,
     ChosenCheckIn,
     ChosenKnowledge,
-    CuriosityAim,
     CuriosityToRaise,
     CuriosityTreatment,
     Direction,
@@ -392,7 +390,6 @@ def describe_message_for_casual_planner(
     previous_conversation_aim: LearningAim | None = None,
     check_in_aim: LearningAim | None = None,
     life_areas: Sequence[LifeAreaDetails] = (),
-    journey_section: str = "",
     nudge_section: str = "",
 ) -> str:
     """Write what the Casual Planner model is given about the Message.
@@ -425,8 +422,6 @@ def describe_message_for_casual_planner(
             carried; None unless this is the Conversation's first Casual Plan.
         life_areas: Every life area's wording, for a Learning Aim's area
             and each due Curiosity's target; empty to leave them out.
-        journey_section: The example lines for picking a time, when a stage
-            invitation is due; "" for none.
         nudge_section: Their Journeys at a high level and what it may do
             about a Journey nudge; "" for none.
 
@@ -436,9 +431,8 @@ def describe_message_for_casual_planner(
         Need allows, past Move Outcomes with their days, User Portrait, Goals,
         Memory Categories, recent Conversations, reminded Life Threads, the
         User's open Curiosities whose time has come and how each Need treats
-        them, the topics they asked to drop, the lines for picking a time
-        for a stage invitation, their Journeys at a high level and the
-        Journey nudge, the knowledge entries found, the due
+        them, the topics they asked to drop, their Journeys at a high level
+        and the Journey nudge, the knowledge entries found, the due
         Check-in's Kinds when one is due, where the previous Conversation
         was, the Learning Aim carried over a break or by a Check-in, earlier
         Casual Plans, earlier messages across Conversations and
@@ -507,7 +501,6 @@ def describe_message_for_casual_planner(
         f"{describe_following_up(due)}"
         f"{describe_dropped_topics(due)}"
         f"{describe_life_areas_for_aims(life_areas)}"
-        f"{journey_section}"
         f"{nudge_section}"
         f"\n\nHow each Need treats them:\n{describe_curiosity_treatments(needs)}"
         f"\n\nKnowledge entries that match their latest message, with what each "
@@ -1254,22 +1247,6 @@ def describe_casual_plan_shape(
     )
 
 
-def stage_invitation_offered(due: DueCuriosities) -> bool:
-    """Say whether a stage invitation is due or followed up in this reply.
-
-    Args:
-        due: The Curiosities offered to the reply.
-
-    Returns:
-        True when one of them, or the one followed up, is a Journey
-        invitation.
-    """
-    asked = [item.curiosity for item in due.offered]
-    if due.following_up is not None:
-        asked.append(due.following_up)
-    return any(curiosity.aim == CuriosityAim.JOURNEY_INVITATION for curiosity in asked)
-
-
 class CasualPlanner:
     """Makes the Casual Plan of each Message, after the Understanding.
 
@@ -1408,9 +1385,6 @@ class CasualPlanner:
                 previous_aim.aim if previous_aim is not None else None,
                 check_in_aim,
                 life_areas=list_life_areas(self._repositories),
-                journey_section=describe_invitation_time_lines(
-                    snapshot, stage_invitation_offered(due)
-                ),
                 nudge_section=nudge.section,
             ),
             reminded,

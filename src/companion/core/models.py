@@ -1627,10 +1627,10 @@ class CuriosityAim(StrEnum):
     still asked only when the User's own message opens the topic.
     Learning aim is what a Learning Aim still missed when its Conversation
     ended (ADR-0037): code writes it, and the keeping step judges it like
-    the ones the model writes. A Journey invitation
-    asks whether the User wants to start a Journey's stage, or, after a
-    pause for a first "no", whether they want to go on: code writes it, the
-    Journey judging step judges it, and it is never asked in a Check-in.
+    the ones the model writes. A Journey invitation asked whether the User
+    wanted to start a Reflect or Act stage; it is retired (the Director and
+    the Stage Planners ask the stage invitation now), none is written, and
+    the ones saved are closed. The aim stays so they still read.
     """
 
     COMMITMENT = "commitment"
@@ -1648,7 +1648,8 @@ class CuriosityPurpose(StrEnum):
 
     Every Curiosity saved since Curiosity purposes has one, with a Goal and
     a target; one saved before has none and still works until it closes.
-    The only Journey ones are the Reflect and Act invitations (ADR-0044).
+    The only Journey ones were the Reflect and Act invitations, now retired:
+    none is written and the ones saved are closed.
     """
 
     LIFE_MAP = "life_map"
@@ -3426,6 +3427,9 @@ class StagePlanForm:
         support_move: The name of the Move that supports it; None for none.
         check_step_exit: Whether the Step Check should judge the step once
             the reply is sent.
+        starts_now: Whether, on a Reflect or Act Journey not started yet,
+            their latest message said yes to starting now, so the reply goes
+            straight into the first step instead of inviting them.
     """
 
     step_aim: str
@@ -3434,6 +3438,7 @@ class StagePlanForm:
     lead_move: str | None = None
     support_move: str | None = None
     check_step_exit: bool = False
+    starts_now: bool = False
 
 
 @dataclass(frozen=True)

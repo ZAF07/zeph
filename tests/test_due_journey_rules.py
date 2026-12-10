@@ -1,8 +1,10 @@
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
 from companion.core.act_planner import act_reply_brief
 from companion.core.direction_rules import (
+    AWAITS_INVITATION_NOTE,
     DUE_NOTE,
     DueFacts,
     ListingFacts,
@@ -17,9 +19,11 @@ from companion.core.journey_rules import (
     apply_no,
     counts_toward_active,
     end_journey,
+    is_paused_by_no,
     may_start_another,
     new_journey,
     reach_step,
+    rest_until,
     schedule_step,
     start_step,
 )
@@ -30,13 +34,22 @@ from companion.core.models import (
     JourneyStage,
     JourneyStepName,
     MoodIntensity,
+    Move,
     StagePlan,
     StagePlanForm,
     Tier,
     Understanding,
     UnderstandingForm,
 )
-from companion.core.stage_planner import RE_ANCHOR_NOTE, re_anchor_note
+from companion.core.reflect_planner import reflect_reply_brief
+from companion.core.stage_planner import (
+    INVITATION_BRIEF_LINE,
+    RE_ANCHOR_NOTE,
+    re_anchor_note,
+)
+from companion.core.understand_planner import reflect_journey_to_offer
+from tests.test_formulation_rules import SUPPORTED
+from tests.test_formulation_rules import formulation as formulation_fixture
 
 NOW = datetime(2026, 12, 10, 12, 0, tzinfo=UTC)
 REST = timedelta(days=3)
@@ -56,7 +69,6 @@ def journey(
 def due(
     journeys: list[Journey],
     supporting: dict[UUID, int] | None = None,
-    invited: frozenset[UUID] = frozenset(),
     tier: Tier = Tier.ACT,
     active_at_once: int = ROOMY,
     natural_stop: bool = False,
@@ -64,7 +76,7 @@ def due(
     """The Due Journey, from the Journeys the Director may pick."""
     listed = journeys_to_list(
         journeys,
-        ListingFacts(names={}, invited_ids=invited),
+        ListingFacts(names={}),
         tier,
         NOW,
         False,
@@ -83,24 +95,16 @@ def test_carrying_on_comes_before_a_waiting_invitation_and_understand() -> None:
     invited = journey(JourneyStage.REFLECT, made_days_ago=8)
     carrying_on = journey(JourneyStage.ACT, made_days_ago=1, started=True)
 
-    assert (
-        due(
-            [understand, invited, carrying_on],
-            {understand.id: 9},
-            frozenset({invited.id}),
-        )
-        == carrying_on.id
-    )
+    assert due([understand, invited, carrying_on], {understand.id: 9}) == carrying_on.id
 
 
 def test_a_waiting_invitation_comes_before_an_unstarted_understand_journey() -> None:
     understand = journey(JourneyStage.UNDERSTAND, made_days_ago=9)
-    invited = journey(JourneyStage.REFLECT, made_days_ago=1)
+    reflect = journey(JourneyStage.REFLECT, made_days_ago=1)
+    act = journey(JourneyStage.ACT, made_days_ago=2)
 
-    assert (
-        due([understand, invited], {understand.id: 9}, frozenset({invited.id}))
-        == invited.id
-    )
+    assert due([understand, reflect], {understand.id: 9}) == reflect.id
+    assert due([understand, reflect, act], {understand.id: 9}) == act.id
 
 
 def test_understand_goes_by_most_supporting_observations_then_oldest() -> None:
@@ -147,8 +151,10 @@ def test_a_paused_journey_is_never_due() -> None:
     assert due([resting]) is None
 
 
-def test_a_reflect_journey_not_started_and_not_invited_is_never_due() -> None:
-    assert due([journey(JourneyStage.REFLECT)]) is None
+def test_a_reflect_journey_resting_until_tomorrow_after_not_now_is_not_due() -> None:
+    resting = rest_until(journey(JourneyStage.REFLECT), NOW + timedelta(hours=9), NOW)
+
+    assert due([resting]) is None
 
 
 def test_a_journey_waiting_for_an_agreed_time_to_come_is_not_due() -> None:
@@ -175,7 +181,6 @@ def test_no_unstarted_journey_is_due_while_the_active_limit_is_full() -> None:
         due(
             [unstarted, invited, started_understand],
             {unstarted.id: 9},
-            frozenset({invited.id}),
             active_at_once=1,
         )
         == started_understand.id
@@ -203,20 +208,18 @@ def test_no_journey_is_due_after_a_natural_stop_in_the_conversation() -> None:
     assert due([journey(JourneyStage.UNDERSTAND)], natural_stop=True) is None
 
 
-def test_a_waiting_invitation_is_due_but_not_marked_for_the_director() -> None:
+def test_a_waiting_invitation_is_marked_due_for_the_director() -> None:
     invited = journey(JourneyStage.REFLECT)
     listed = journeys_to_list(
-        [invited],
-        ListingFacts(names={}, invited_ids={invited.id}),
-        Tier.ACT,
-        NOW,
-        False,
-        None,
+        [invited], ListingFacts(names={}), Tier.ACT, NOW, False, None
     )
 
     [item] = mark_due(listed, invited.id)
 
-    assert not item.due
+    assert item.due and item.awaits_invitation
+    assert describe_listed_journey(item).endswith(
+        f"active, {AWAITS_INVITATION_NOTE}, {DUE_NOTE}."
+    )
 
 
 def test_the_due_journey_is_marked_and_described_for_the_director() -> None:
@@ -377,3 +380,98 @@ def test_the_act_brief_carries_the_re_anchor_note() -> None:
 
     assert RE_ANCHOR_NOTE in with_note.aim
     assert RE_ANCHOR_NOTE not in without.aim
+
+
+def test_an_invitation_brief_makes_no_move_so_the_invitation_is_its_question() -> None:
+    move = Move(
+        id=uuid4(),
+        name="Get curious",
+        when_it_fits="When they say little.",
+        how_to_do_it="Ask one short, light question.",
+        sort_order=1,
+        needed_feature=None,
+        asks_a_question=True,
+    )
+    form = StagePlanForm(step_aim="Invite them, now or later.", lead_move=move.name)
+    understanding = Understanding(
+        id=uuid4(),
+        user_id=USER_ID,
+        conversation_id=uuid4(),
+        message_id=uuid4(),
+        form=UnderstandingForm(
+            mood="", intensity=MoodIntensity.LOW, cause_known=False, means="haha yeah"
+        ),
+        made_at=NOW,
+    )
+    formulation = formulation_fixture(status=SUPPORTED)
+
+    reflect = reflect_reply_brief(
+        "Saying yes",
+        JourneyStepName.MEANING,
+        form,
+        formulation,
+        [move],
+        understanding,
+        inviting=True,
+    )
+    act = act_reply_brief(
+        "Saying yes",
+        JourneyStepName.CHOOSE_A_CHANGE,
+        form,
+        formulation,
+        [move],
+        understanding,
+        inviting=True,
+    )
+    on_the_step = reflect_reply_brief(
+        "Saying yes",
+        JourneyStepName.MEANING,
+        form,
+        formulation,
+        [move],
+        understanding,
+    )
+
+    for brief in (reflect, act):
+        assert INVITATION_BRIEF_LINE in brief.aim
+        assert brief.lead_move is None
+    assert INVITATION_BRIEF_LINE not in on_the_step.aim
+    assert on_the_step.lead_move == move
+
+
+def test_a_rest_after_not_now_is_listed_as_resting_but_never_due() -> None:
+    resting = rest_until(journey(JourneyStage.REFLECT), NOW + timedelta(hours=9), NOW)
+    after_no = apply_no(journey(JourneyStage.REFLECT), NOW, timedelta(days=7))
+    assert after_no is not None
+
+    [item] = journeys_to_list(
+        [resting, after_no], ListingFacts(names={}), Tier.ACT, NOW, False, None
+    )
+
+    assert item.journey_id == resting.id
+    assert "resting, only if they raise it" in describe_listed_journey(item)
+    assert not is_paused_by_no(resting)
+    assert due([resting]) is None
+
+
+def test_the_recognition_summary_offers_reflect_only_within_the_journey_rules() -> None:
+    reflect = journey(JourneyStage.REFLECT)
+    assert reflect.formulation_id is not None
+    formulation = replace(
+        formulation_fixture(status=SUPPORTED), id=reflect.formulation_id
+    )
+    on_it = journey(JourneyStage.ACT, started=True)
+
+    def offered(
+        tier: Tier = Tier.REFLECT,
+        cap_reached: bool = False,
+        others: tuple[Journey, ...] = (),
+    ) -> Journey | None:
+        return reflect_journey_to_offer(
+            [reflect, *others], formulation, tier, 1, cap_reached
+        )
+
+    assert offered() == reflect
+    assert offered(tier=Tier.UNDERSTAND) is None
+    assert offered(cap_reached=True) is None
+    assert offered(others=(on_it,)) is None

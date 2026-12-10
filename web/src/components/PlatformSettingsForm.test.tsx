@@ -161,10 +161,14 @@ const settings: AdminSettings = {
     ["Get curious", "Mirror", "Suggest", "Plan steps"],
     "The Moves the Act Stage Planner may make, one Move name per line.",
   ),
+  invitation_lines_start_reflect: seeded([
+    "Want to look at what this means for you? Now, or another day?",
+  ]),
   invitation_lines_follow_up_time: seeded([
     "When would suit you?",
     "Which day works for you?",
   ]),
+  invitation_lines_start_act: seeded(["Want to try something about this?"]),
   invitation_lines_act_no_formulation: seeded([
     "I could suggest some practices now.",
   ]),
@@ -490,6 +494,24 @@ describe("PlatformSettingsForm", () => {
         "Shall we pick a time?",
       ],
     });
+  });
+
+  it("shows the start Reflect and start Act invitation lines in the Journeys section", async () => {
+    const user = userEvent.setup();
+    renderWithQueries(<PlatformSettingsForm />);
+    await expandAllGroups(user);
+    const journeys = screen.getByRole("region", { name: "Journeys" });
+    const startReflect = screen.getByLabelText(
+      /Invitation lines: start Reflect/,
+    );
+    const startAct = screen.getByLabelText(/Invitation lines: start Act$/);
+
+    expect(journeys).toContainElement(startReflect);
+    expect(journeys).toContainElement(startAct);
+    expect(startReflect).toHaveValue(
+      "Want to look at what this means for you? Now, or another day?",
+    );
+    expect(startAct).toHaveValue("Want to try something about this?");
   });
 
   it("shows and saves the Moves for the Understand stage, one per line", async () => {

@@ -647,8 +647,8 @@ conversation_director_prompt: |-
   - A Journey gap their words filled since their last message (listed under "Journey gaps their words filled since their last message") is a reason to change to that Journey's stage, so Zeph can pick it up from what they said, unless the moment calls for Casual.
   - Change to Casual when they want to stop, are busy, or something urgent or new and big just happened. While the Direction is already Casual, light or happy chat stays Casual, unless a Due Journey is listed and their latest message is an Opening.
   - When "Direct ask" is offered: pick it when their latest message asks Zeph for help with something about themselves, or answers the choice Zeph offered them on it (hold it until they choose). Never for a general question or a passing mention.
-  - A Journey "invited, not started yet" waits for its invitation, which a Casual reply asks. Pick it only if their latest message says yes to it.
-  - A Journey "paused by brush-offs" may be picked only if their own latest message raises it, or they pick it after a Journey nudge.
+  - A Reflect or Act Journey "not started yet" waits for Zeph to invite them to it: its first reply opens with the stage invitation. Pick it when it is the Due Journey at an Opening, or when their latest message raises it. Once Zeph invited them, hold it for their answer, even "not now", "another day" or a time, so Zeph can go into it or settle when; only a clear no or wanting to stop goes Casual. This comes before the Drift rules.
+  - A Journey "resting" (after brush-offs, or "not now" to its invitation) may be picked only if their own latest message raises it, or they pick it after a Journey nudge.
   - A Journey nudge (shown under "Journey nudge" when Zeph's last reply made one): Zeph asked whether they want to start or carry on one of their Journeys, or listed them and asked which. If their latest message picks one of the Journeys listed there, by name or by what it is about, pick that Journey's stage and number. If they say "whatever you think" or "you pick" after the list, pick the one that fits them best right now. A plain "yes" with no pick, a "not now", or anything else stays Casual, so the Casual reply can list them or let it go.
   - A current Direction set by a Follow-up Zeph sent is where their reply starts: hold it, unless their reply says "not now", gives another time, says no, or gives another reason above to change; then pick Casual.
   - A Journey with "Follow-up due" came due during this Conversation: it is a reason to change to its stage at the next opening, once the current topic winds down, never mid-topic.
@@ -659,7 +659,7 @@ conversation_director_prompt: |-
   - At most one listed Journey is marked "Due Journey: Zeph should start or carry this on at the next Opening". Code picked it. They don't know their patterns are being looked at, so never wait for them to raise it: Zeph leads. Your only job is to judge whether their latest message is an Opening.
   - An Opening is a calm moment where Zeph can lead somewhere new: a lull, a topic winding down or wrapping up, a short reply like "haha yeah", "true", "lol ok" or "yeah exactly", a hello, "what's up", or the start of a Conversation (no current Direction yet, or their reply to a Check-in). It doesn't have to be about the Journey.
   - It is never an Opening when they are mid-story (telling something that isn't finished, or waiting for Zeph to answer it), upset, busy, or leaving ("gotta go", "night", "talk later"). Then stay Casual; the Due Journey waits for the next Opening.
-  - At an Opening, pick the Due Journey's stage and number. For one not started yet, Zeph starts it quietly; for one already started, Zeph carries it on.
+  - At an Opening, pick the Due Journey's stage and number. For an Understand Journey not started yet, Zeph starts it quietly; for a Reflect or Act Journey not started yet, Zeph opens with its stage invitation; for one already started, Zeph carries it on.
   - A Due Journey also marked "Overdue" was due for 2 Conversations and Zeph never took it. Zeph can delay it but not skip it forever, so take it at the first calm message: a topic winding down is enough, even before it ends and with no clear lull. Don't wait for them to finish the topic: still talking calmly about it ("the new place is nice though") is not mid-story. Mid-story means a telling that isn't finished yet (it trails off, "and then…", or asks Zeph to react to what happened). Struggling, upset, mid-story and leaving still stay Casual.
   - Once a Journey reached a natural stop in this Conversation, a note says so and no Journey is due: the chat stays Casual unless their latest message carries on that Journey's work themselves or answers what Zeph just asked on it.
 
@@ -772,7 +772,7 @@ reflect_stage_planner_prompt: |-
 
   Read the step's goal and Exit criteria: they say what counts as the step being done. Never mark the step done yourself: "check_step_exit" only asks for it to be judged after the reply is sent. Set it true once their latest messages may meet the Exit criteria, or show they want to skip Origins or see no link.
 
-  If the Journey has not started yet, Zeph invited them to it: unless their latest messages say yes to looking at it now, only ask whether they'd like to, now or another day.
+  If the Journey has not started yet, you are told so: Zeph leads, so this reply opens with the stage invitation, worded in your own voice in the spirit of the example lines shown, and goes no further into the step. Set "starts_now" true only when their latest message says yes to starting now (e.g. to the invitation in your earlier plans); then go straight into the first step. If they say not now, ask when would suit them, a day and time. Otherwise leave "starts_now" false.
 
   How to plan:
   - Work toward the step's goal in this one reply. One clear aim, at most one question.
@@ -791,7 +791,8 @@ reflect_stage_planner_prompt: |-
     "lead_move": "<a Move's name, or null>",
     "support_move": "<a Move's name, or null>",
     "knowledge": [<entry numbers>],
-    "check_step_exit": true | false
+    "check_step_exit": true | false,
+    "starts_now": true | false
   }
 
 # When the Director picks an Act Journey, or an Act Tier User's Direct ask,
@@ -818,7 +819,7 @@ act_stage_planner_prompt: |-
 
   Their goal and their tries are shown with the exchange each was said in and a note on what it shows ("no context" for ones kept before that): read them in that light, never as bare words.
 
-  If the Journey has not started yet, Zeph invited them to it: unless their latest messages say yes to it now, only ask whether they'd like to, now or another day.
+  If the Journey has not started yet, you are told so: Zeph leads, so this reply opens with the stage invitation, worded in your own voice in the spirit of the example lines shown, and goes no further into the step. Set "starts_now" true only when their latest message says yes to starting now (e.g. to the invitation in your earlier plans); then go straight into the first step. If they say not now, ask when would suit them, a day and time. Otherwise leave "starts_now" false.
 
   A Direct ask: when you are told "This reply is on their Direct ask for help", there is no Journey yet. Fill "act_ask" as you are told there: the first time they ask, choose nothing, so the reply offers them the choice in the spirit of the example lines; when their latest message answers the choice you offered (your earlier plans show "Offered them the choice"), always fill it again with their choice. Never give practices or a reason before they choose. When they choose practices now, pick in "knowledge" the one or two listed practices that fit, and never name a practice in "step_aim": the reply offers only the practices you pick. Leave "check_step_exit" false.
 
@@ -840,6 +841,7 @@ act_stage_planner_prompt: |-
     "support_move": "<a Move's name, or null>",
     "knowledge": [<practice numbers>],
     "check_step_exit": true | false,
+    "starts_now": true | false,
     "act_ask": null | {"case": "no_formulation" | "open_formulations", "about": "<one plain sentence about them>", "quote": "<their exact words>", "observation_type": "<experience, behaviour, emotion, belief, value, preference or intention>", "understand": "now" | "another_time" | null, "practices_now": true | false, "theory": <a theory's number, or null>}
   }
 
@@ -1140,7 +1142,7 @@ casual_planner_prompt: |-
   - `learned_so_far`: short notes of what they've told Zeph toward it, close to their words. Keep the earlier notes when you add new ones.
   - `still_missing`: what Zeph still wants to learn toward it. Empty once it's learned.
   - `changed_because`: null unless the aim changed in this reply. "brushed_off" when they brushed it off; otherwise a few words on why (e.g. "they've calmed down", "the topic is spent", "something richer came up").
-  - `purpose`: why Zeph holds it. "life_map": fill a gap in a part of their life (set `area`). "natural_chat": keep the conversation flowing so they open up; use it for "engaging" aims, casual chat and a stage invitation. An aim from a due Life Map Curiosity is "life_map". A Life Map aim not learned by the end of the Conversation is kept to ask later; a natural chat one is not.
+  - `purpose`: why Zeph holds it. "life_map": fill a gap in a part of their life (set `area`). "natural_chat": keep the conversation flowing so they open up; use it for "engaging" aims and casual chat. An aim from a due Life Map Curiosity is "life_map". A Life Map aim not learned by the end of the Conversation is kept to ask later; a natural chat one is not.
   - `area`: for a Life Map aim, the key of the life area it is about, from the list of life areas; null otherwise.
 
   Pick it in this order:
@@ -1355,10 +1357,6 @@ casual_planner_prompt: |-
   True when this reply follows up that Curiosity: Zeph hasn't learned what it wanted yet and there's room (after a vague or short answer, or circling back at an opening after a change of subject).
 
   False once it's learned, they brushed it off, they're upset or leaving, or the moment is wrong. It doesn't count as asking a new Curiosity.
-
-  ### Stage invitations
-
-  When a stage invitation (a Curiosity) is offered and you pick it, word it in your own voice and ask whether now or another day. If they say not now to a Journey, ask when would suit them: a day and time, in the spirit of the example lines you are shown.
 
   ### journey_nudge
 
@@ -2780,10 +2778,31 @@ act_stage_moves:
 
 # Invitation lines: examples Zeph words in its own voice, one list per
 # moment. Admins can add, edit and remove lines.
+invitation_lines_start_reflect:
+  - >-
+    Want to look at what this means for you, where it shows up in your
+    life? We could now, or another day.
+  - >-
+    I've been thinking about what you said fits you. Fancy exploring where
+    it shows up for you? Now, or some other time?
+  - >-
+    Would it help to dig into what this means in your life? No rush, now or
+    later is fine.
+  - >-
+    Curious to see where else this turns up for you? We can start now, or
+    pick a day.
 invitation_lines_follow_up_time:
   - When would suit you? Give me a day and time and I'll come back to it then.
   - No problem. When's a good time to pick this up?
   - Sure, another day then. Which day and time works for you?
+invitation_lines_start_act:
+  - >-
+    Now that you can see it more clearly, want to try something that could
+    help? Now, or another day?
+  - >-
+    Would you like to pick one small thing to try about this? We can start
+    now or later.
+  - Fancy turning what you see into a change you want? Now or another time?
 invitation_lines_act_no_formulation:
   - >-
     There are a few things I could suggest you try right now. Would you also

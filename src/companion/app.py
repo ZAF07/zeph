@@ -51,7 +51,7 @@ from companion.core.intelligence_backfill import IntelligenceBackfill
 from companion.core.journey_follow_ups import JourneyFollowUps
 from companion.core.journey_judging import JourneyJudge
 from companion.core.journey_nudges import JourneyNudger
-from companion.core.journeys import JourneyInviter
+from companion.core.journeys import StageJourneyMaker
 from companion.core.knowledge_retrieval import KnowledgeRetrieval
 from companion.core.life_map import LifeMapKeeper, LifeMapService
 from companion.core.life_threads import LifeThreadKeeper, ThreadReminder
@@ -280,7 +280,7 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
         past_day_tool=PastDayTool(repositories=dependencies.repositories),
         clock=dependencies.clock,
     )
-    journey_inviter = JourneyInviter(
+    journey_maker = StageJourneyMaker(
         repositories=dependencies.repositories,
         clock=dependencies.clock,
     )
@@ -292,7 +292,7 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
         recognition=Recognition(
             repositories=dependencies.repositories,
             clock=dependencies.clock,
-            journey_inviter=journey_inviter,
+            journey_maker=journey_maker,
         ),
         embedder=dependencies.embedder,
     )
@@ -482,7 +482,7 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             embedder=dependencies.embedder,
             clock=dependencies.clock,
         ),
-        journey_inviter=journey_inviter,
+        journey_maker=journey_maker,
         step_check=step_check,
         move_outcome_keeper=MoveOutcomeKeeper(
             repositories=dependencies.repositories,

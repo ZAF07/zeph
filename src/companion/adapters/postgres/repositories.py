@@ -2754,6 +2754,7 @@ class PostgresStagePlanRepository:
                         "lead_move": form.lead_move,
                         "support_move": form.support_move,
                         "check_step_exit": form.check_step_exit,
+                        "starts_now": form.starts_now,
                     },
                     made_at=stage_plan.made_at,
                 )
@@ -2820,6 +2821,7 @@ def _to_stage_plan(row: Row[Any]) -> StagePlan:
             lead_move=form.get("lead_move"),
             support_move=form.get("support_move"),
             check_step_exit=bool(form.get("check_step_exit", False)),
+            starts_now=bool(form.get("starts_now", False)),
         ),
         made_at=row.made_at,
     )
@@ -3889,50 +3891,6 @@ class PostgresCuriosityRepository:
                 select(curiosities)
                 .where(curiosities.c.raised_conversation_id == conversation_id)
                 .order_by(curiosities.c.raised_at, curiosities.c.position)
-            ).all()
-        return [_to_curiosity(row) for row in rows]
-
-    def list_invitations_raised_since(
-        self, user_id: UUID, since: datetime
-    ) -> list[datetime]:
-        """List when a User's stage invitation Curiosities were asked since a time.
-
-        Args:
-            user_id: The User.
-            since: The earliest time to include.
-
-        Returns:
-            When each was raised, oldest first.
-        """
-        with self._database.connect() as connection:
-            rows = connection.execute(
-                select(curiosities.c.raised_at)
-                .where(
-                    curiosities.c.user_id == user_id,
-                    curiosities.c.aim == CuriosityAim.JOURNEY_INVITATION.value,
-                    curiosities.c.raised_at >= since,
-                )
-                .order_by(curiosities.c.raised_at)
-            ).all()
-        return [row.raised_at for row in rows]
-
-    def list_journey_invitations(self, user_id: UUID) -> list[Curiosity]:
-        """List every one of a User's Journey invitation Curiosities.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            The Curiosities, whatever their state, the first made first.
-        """
-        with self._database.connect() as connection:
-            rows = connection.execute(
-                select(curiosities)
-                .where(
-                    curiosities.c.user_id == user_id,
-                    curiosities.c.aim == CuriosityAim.JOURNEY_INVITATION,
-                )
-                .order_by(curiosities.c.created_at, curiosities.c.position)
             ).all()
         return [_to_curiosity(row) for row in rows]
 

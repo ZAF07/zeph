@@ -62,7 +62,6 @@ from companion.core.journey_nudges import JourneyNudger, describe_nudge_for_dire
 from companion.core.journey_rules import limits_from as journey_limits_from
 from companion.core.journeys import (
     formulations_by_id,
-    invited_journey_ids,
     journey_cap_reached,
     journey_names,
 )
@@ -481,9 +480,6 @@ class ConversationDirector:
                 names=names,
                 ready_ids=self._ready_ids(
                     snapshot, journeys, formulations, counts_by_id
-                ),
-                invited_ids=invited_journey_ids(
-                    self._repositories, snapshot.user.id, journeys
                 ),
                 nudged_ids=nudge.journey_ids if nudge is not None else (),
             ),

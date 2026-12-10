@@ -474,6 +474,22 @@ def is_started(journey: Journey) -> bool:
     return any(step.status != JourneyStepStatus.PENDING for step in journey.steps)
 
 
+def awaits_invitation(journey: Journey) -> bool:
+    """Say whether a Journey waits for its stage invitation.
+
+    A Reflect or Act Journey is made with every step pending. Zeph invites
+    the User to it at an Opening, through its Stage Planner, and it starts
+    once they say yes.
+
+    Args:
+        journey: The Journey.
+
+    Returns:
+        True for a Reflect or Act Journey not started yet.
+    """
+    return journey.stage != JourneyStage.UNDERSTAND and not is_started(journey)
+
+
 def with_step(
     journey: Journey,
     step_id: UUID,
@@ -952,6 +968,29 @@ def apply_brush_off(journey: Journey, now: datetime, rest_for: timedelta) -> Jou
     )
 
 
+def rest_until(journey: Journey, until: datetime, now: datetime) -> Journey:
+    """Rest a Journey until a time, e.g. after "not now" to its invitation.
+
+    Its "no" count and brush-offs stay as they are, so the rest isn't a
+    "no".
+
+    Args:
+        journey: The Journey.
+        until: When the rest ends.
+        now: When it starts.
+
+    Returns:
+        The Journey paused until then.
+    """
+    return replace(
+        journey,
+        status=JourneyStatus.PAUSED,
+        pause_until=until,
+        paused_at=now,
+        updated_at=now,
+    )
+
+
 def is_paused_by_no(journey: Journey) -> bool:
     """Say whether a Journey is resting after a first "no".
 
@@ -959,10 +998,13 @@ def is_paused_by_no(journey: Journey) -> bool:
         journey: The Journey.
 
     Returns:
-        True when it is paused and not by brush-offs: a "no" clears them.
+        True when it is paused after a "no" was recorded and not by
+        brush-offs (a "no" clears them); False for a rest after "not now"
+        to its invitation, which has no "no".
     """
     return (
         journey.status == JourneyStatus.PAUSED
+        and journey.no_count >= 1
         and journey.brush_offs < FEWEST_BRUSH_OFFS_TO_PAUSE
     )
 
@@ -1048,26 +1090,6 @@ def apply_no(journey: Journey, now: datetime, pause_for: timedelta) -> Journey |
         pause_until=now + pause_for,
         paused_at=now,
         updated_at=now,
-    )
-
-
-def is_due_to_invite_again(journey: Journey) -> bool:
-    """Say whether a Reflect or Act Journey's invitation is to be asked again.
-
-    Only checked once no invitation is open: a Journey not started whose
-    invitation was closed (by a first "no" or two brush-offs) is active
-    again once its rest is over, and never waits for the User to raise it.
-
-    Args:
-        journey: The Journey.
-
-    Returns:
-        True for a Reflect or Act Journey that is active and not started.
-    """
-    return (
-        journey.stage in (JourneyStage.REFLECT, JourneyStage.ACT)
-        and journey.status == JourneyStatus.ACTIVE
-        and not is_started(journey)
     )
 
 
@@ -1185,7 +1207,6 @@ def ask_for(
 
 def zeph_asks_this_week(
     asks: Sequence[JourneyAsk],
-    invitations_raised: Sequence[datetime],
     now: datetime,
 ) -> int:
     """Count the Journeys Zeph started on its own in the last 7 days.
@@ -1196,17 +1217,15 @@ def zeph_asks_this_week(
     agreed Follow-ups don't count.
 
     Args:
-        asks: The User's recent Journey asks.
-        invitations_raised: When each recent stage invitation was asked.
+        asks: The User's recent Journey asks, a stage invitation's among
+            them.
         now: The current time.
 
     Returns:
         How many count toward the weekly cap.
     """
     week_ago = now - WEEK
-    starts = sum(ask.starts_journey and ask.asked_at > week_ago for ask in asks)
-    invitations = sum(raised_at > week_ago for raised_at in invitations_raised)
-    return starts + invitations
+    return sum(ask.starts_journey and ask.asked_at > week_ago for ask in asks)
 
 
 def weekly_cap_reached(asks_this_week: int, asks_per_week: int) -> bool:

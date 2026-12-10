@@ -31,6 +31,7 @@ from companion.core.models import (
 from companion.core.recent_messages import RecentMessages
 from companion.core.reflect_planner import describe_for_reflect_planner
 from companion.core.stage_planner import (
+    describe_invitation,
     describe_journey_list,
     read_stage_plan_form,
 )
@@ -46,9 +47,10 @@ def describe_reflect_planner_case(
     """Write the case as the reply path writes what the planner is given.
 
     The Understanding's means is the User's latest message, with no mood;
-    the Journey counts as started, with no agreed time; there is no User
-    Portrait, Life Thread, Gap note, step reading, Knowledge or earlier
-    plan.
+    the Journey counts as started, with no agreed time, unless the case
+    says it isn't started yet: then the planner is told to open with its
+    stage invitation. There is no User Portrait, Life Thread, Gap note,
+    step reading, Knowledge or earlier plan.
 
     Args:
         case: The case.
@@ -89,7 +91,7 @@ def describe_reflect_planner_case(
         describe_journey_list([journey], {journey.id: case.plain_name}),
         journey,
         case.plain_name,
-        "",
+        describe_invitation(journey, snapshot) if case.not_started else "",
         formulation,
         "",
         "",

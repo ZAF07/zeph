@@ -4,6 +4,7 @@ from uuid import UUID
 
 from companion.adapters.postgres.repositories import build_postgres_repositories
 from companion.core.direction_rules import (
+    AWAITS_INVITATION_NOTE,
     DUE_NOTE,
     FAILED_KEEP_REASON,
     NO_JOURNEY_REASON,
@@ -250,13 +251,14 @@ def test_an_admin_sets_the_directors_model_and_its_step_is_logged(
     assert director["thinking_key"] == "conversation_director_thinking"
 
 
-def test_the_director_is_never_shown_a_waiting_curiosity(world: World) -> None:
+def test_a_reflect_journey_not_started_is_shown_as_waiting_for_its_invitation(
+    world: World,
+) -> None:
     invited(world)
-    [invitation] = invitations(world)
 
     send(world.client, world.chat_model, world.clock, "work was a lot today")
 
     shown = director_sees(world)
-    assert "invited, not started yet" in shown
-    assert invitation["question"] not in shown
-    assert invitation["question"].split(":")[0] not in shown
+    assert AWAITS_INVITATION_NOTE in shown
+    assert "Curiosit" not in shown
+    assert invitations(world) == []

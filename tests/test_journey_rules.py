@@ -13,10 +13,10 @@ from companion.core.journey_rules import (
     apply_no,
     apply_user_raised,
     ask_for,
+    awaits_invitation,
     finish_change,
     follow_up_step_of,
     hold_follow_up,
-    is_due_to_invite_again,
     is_resting,
     is_started,
     is_woven_follow_up,
@@ -28,6 +28,7 @@ from companion.core.journey_rules import (
     reach_step,
     record_try,
     reopen_from,
+    rest_until,
     schedule_step,
     skip_links_when_alone,
     skip_step,
@@ -241,38 +242,24 @@ def test_a_no_to_the_first_invitation_pauses_a_journey_not_yet_started() -> None
     assert not is_started(first)
 
 
-def rest_over(journey: Journey) -> Journey:
-    """A Journey as the scheduler leaves it once its rest is over: active again."""
-    return replace(
-        journey,
-        status=JourneyStatus.ACTIVE,
-        pause_until=None,
-        paused_at=None,
-        brush_offs=0,
+def test_only_a_reflect_or_act_journey_not_started_awaits_its_invitation() -> None:
+    assert awaits_invitation(reflect_journey())
+    assert not awaits_invitation(started())
+    understand = new_journey(uuid4(), uuid4(), JourneyStage.UNDERSTAND, NOW)
+    assert not awaits_invitation(understand)
+
+
+def test_a_rest_until_a_time_pauses_without_counting_a_no() -> None:
+    until = NOW + timedelta(hours=10)
+
+    resting = rest_until(reflect_journey(), until, NOW)
+
+    assert (resting.status, resting.pause_until, resting.paused_at) == (
+        JourneyStatus.PAUSED,
+        until,
+        NOW,
     )
-
-
-def test_an_unstarted_reflect_journey_is_invited_again_once_its_rest_is_over() -> None:
-    after_no = apply_no(reflect_journey(), NOW, LIMITS.pause_after_no)
-    after_brush_offs = apply_brush_off(
-        apply_brush_off(reflect_journey(), NOW, REST), NOW, REST
-    )
-    assert after_no is not None
-
-    assert not is_due_to_invite_again(after_no)
-    assert not is_due_to_invite_again(after_brush_offs)
-    assert is_due_to_invite_again(rest_over(after_no))
-    assert is_due_to_invite_again(rest_over(after_brush_offs))
-
-
-def test_a_started_or_understand_journey_is_never_invited_again() -> None:
-    understand = new_journey(USER_ID, uuid4(), JourneyStage.UNDERSTAND, NOW)
-
-    assert not is_due_to_invite_again(started())
-    assert not is_due_to_invite_again(understand)
-    assert not is_due_to_invite_again(
-        replace(reflect_journey(), status=JourneyStatus.ENDED)
-    )
+    assert (resting.no_count, resting.brush_offs) == (0, 0)
 
 
 def test_saying_yes_when_asked_once_more_resumes_the_journey() -> None:
@@ -317,11 +304,10 @@ def test_the_weekly_cap_counts_only_starts_zeph_made_in_the_last_week() -> None:
         ask(3, JourneyAskRaiser.FOLLOW_UP, starts_journey=False),
         ask(8, JourneyAskRaiser.ZEPH),
     ]
-    invitations_raised = [NOW - timedelta(days=1), NOW - timedelta(days=9)]
 
-    count = zeph_asks_this_week(asks, invitations_raised, NOW)
+    count = zeph_asks_this_week(asks, NOW)
 
-    assert count == 2
+    assert count == 1
     assert not weekly_cap_reached(count, LIMITS.asks_per_week)
     assert weekly_cap_reached(3, LIMITS.asks_per_week)
 
@@ -333,7 +319,7 @@ def test_carrying_on_a_started_journey_doesnt_count_toward_the_cap() -> None:
         ask(3, JourneyAskRaiser.FOLLOW_UP, starts_journey=False),
     ]
 
-    assert zeph_asks_this_week(carrying_on, [], NOW) == 0
+    assert zeph_asks_this_week(carrying_on, NOW) == 0
 
 
 def test_an_ask_starts_a_journey_only_when_zeph_raises_its_first_step() -> None:

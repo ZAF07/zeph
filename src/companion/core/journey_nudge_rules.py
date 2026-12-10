@@ -14,6 +14,7 @@ from uuid import UUID, uuid4
 
 from companion.core.journey_rules import (
     apply_user_raised,
+    awaits_invitation,
     is_out_of_reach,
     is_resting,
     is_resting_after_brush_offs,
@@ -35,28 +36,28 @@ NEXT_STATES = {
 }
 
 
-def may_nudge(journey: Journey, invited: bool, tier: Tier, now: datetime) -> bool:
+def may_nudge(journey: Journey, tier: Tier, now: datetime) -> bool:
     """Say whether the Casual Planner may nudge a Journey now.
 
     Args:
         journey: The Journey.
-        invited: Whether its stage invitation is waiting or asked.
         tier: The User's Tier.
         now: The current time.
 
     Returns:
-        True for a started or invited Journey that isn't resting; never
-        for one `is_out_of_reach` names, nor one neither started nor
-        invited.
+        True for a started Journey, or a Reflect or Act Journey waiting for
+        its invitation, that isn't resting; never for one `is_out_of_reach`
+        names, nor an Understand Journey not started.
     """
-    if is_out_of_reach(journey, tier) or not (invited or is_started(journey)):
+    if is_out_of_reach(journey, tier) or not (
+        awaits_invitation(journey) or is_started(journey)
+    ):
         return False
     return not is_resting(journey, now)
 
 
 def nudgeable_journeys(
     journeys: Sequence[Journey],
-    invited_ids: Collection[UUID],
     tier: Tier,
     now: datetime,
 ) -> list[Journey]:
@@ -64,18 +65,13 @@ def nudgeable_journeys(
 
     Args:
         journeys: The User's Journeys.
-        invited_ids: The Journeys with a stage invitation waiting or asked.
         tier: The User's Tier.
         now: The current time.
 
     Returns:
         Those `may_nudge` allows, in the Journeys' order.
     """
-    return [
-        journey
-        for journey in journeys
-        if may_nudge(journey, journey.id in invited_ids, tier, now)
-    ]
+    return [journey for journey in journeys if may_nudge(journey, tier, now)]
 
 
 def may_offer_nudge(

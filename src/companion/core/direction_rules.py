@@ -19,9 +19,9 @@ from uuid import UUID, uuid4
 
 from companion.core.journey_rules import (
     STEP_NAMES,
+    awaits_invitation,
     is_direct_ask_journey,
     is_out_of_reach,
-    is_resting_after_brush_offs,
     is_started,
     may_start_another,
     next_step,
@@ -63,6 +63,9 @@ PULL_BACK_NOTE = (
     "on what they just said, then bring them back to the step's work."
 )
 CHOICE_REASON = "They chose on their Direct ask: {direction}."
+AWAITS_INVITATION_NOTE = (
+    "not started yet: its first reply opens with the stage invitation"
+)
 DUE_NOTE = "Due Journey: Zeph should start or carry this on at the next Opening"
 COMMITMENT_FIRST_REASON = (
     "A commitment follow-up to ask by today goes first: Casual, so it is "
@@ -99,14 +102,12 @@ class ListingFacts:
     Attributes:
         names: Each Journey's short plain name, by Journey ID.
         ready_ids: The Journeys whose Formulation is ready to share.
-        invited_ids: The Journeys with a stage invitation waiting or asked.
         nudged_ids: The Journeys a Journey nudge the last reply made named,
             which may be picked even past the weekly cap.
     """
 
     names: Mapping[UUID, str]
     ready_ids: Collection[UUID] = frozenset()
-    invited_ids: Collection[UUID] = frozenset()
     nudged_ids: Collection[UUID] = frozenset()
 
 
@@ -122,7 +123,9 @@ class ListedJourney:
         step: Its next step.
         status: Active or paused (by brush-offs).
         ready: Whether its Formulation is ready to share.
-        invited: Whether its stage invitation is waiting or asked.
+        awaits_invitation: Whether it is a Reflect or Act Journey not
+            started yet, waiting for its stage invitation, which its Stage
+            Planner asks.
         follow_up_due: Whether its step's agreed time has come, so a
             Follow-up is due.
         direct_ask: Whether it is the Understand Journey of a Direct ask
@@ -141,7 +144,7 @@ class ListedJourney:
     step: JourneyStepName
     status: JourneyStatus
     ready: bool
-    invited: bool
+    awaits_invitation: bool
     follow_up_due: bool = False
     direct_ask: bool = False
     due: bool = False
@@ -235,7 +238,6 @@ def may_list(
     now: datetime,
     cap_reached: bool,
     current_journey_id: UUID | None,
-    invited: bool,
     nudged: bool = False,
 ) -> bool:
     """Say whether the Director may pick a Journey now.
@@ -247,26 +249,17 @@ def may_list(
         cap_reached: Whether Zeph used up its Journey asks for the week.
         current_journey_id: The Journey the current Direction works on;
             None for Casual.
-        invited: Whether its stage invitation is waiting or asked.
         nudged: Whether a Journey nudge the last reply made named it.
 
     Returns:
         False for a Journey ended, resting after a "no", above the Tier or
         with no step left; for the Understand Journey of a Direct ask when
-        the User isn't on the Act Tier; for a Reflect or Act Journey not
-        started that is neither invited nor resting after brush-offs; and, with
-        the weekly cap reached, for one that is neither the current
-        Direction's, nor named by the nudge, nor has an agreed time come.
+        the User isn't on the Act Tier; and, with the weekly cap reached,
+        for one that is neither the current Direction's, nor named by the
+        nudge, nor has an agreed time come.
     """
     step = next_step(journey)
     if step is None or is_out_of_reach(journey, tier):
-        return False
-    if (
-        journey.stage != JourneyStage.UNDERSTAND
-        and not is_started(journey)
-        and not invited
-        and not is_resting_after_brush_offs(journey)
-    ):
         return False
     if not cap_reached or journey.id == current_journey_id or nudged:
         return True
@@ -285,7 +278,7 @@ def journeys_to_list(
 
     Args:
         journeys: The User's Journeys.
-        facts: Their names, and which are ready or invited.
+        facts: Their names, and which are ready to share or nudged.
         tier: The User's Tier.
         now: The current time.
         cap_reached: Whether Zeph used up its Journey asks for the week.
@@ -305,7 +298,6 @@ def journeys_to_list(
             now,
             cap_reached,
             current_journey_id,
-            journey.id in facts.invited_ids,
             journey.id in facts.nudged_ids,
         )
     ]
@@ -318,7 +310,7 @@ def journeys_to_list(
             step=step.step,
             status=journey.status,
             ready=journey.id in facts.ready_ids,
-            invited=journey.id in facts.invited_ids,
+            awaits_invitation=awaits_invitation(journey),
             follow_up_due=step.scheduled_at is not None and step.scheduled_at <= now,
             direct_ask=is_direct_ask_journey(journey),
         )
@@ -337,7 +329,7 @@ def due_journey(
     Only a Journey the Director may pick can be due, so it is never above
     the Tier, ended or paused after a "no". The order is: a started, active
     Journey whose next step is waiting (carrying on), oldest first; then a
-    Reflect or Act Journey not started whose invitation is waiting, oldest
+    Reflect or Act Journey not started, waiting for its invitation, oldest
     first; then a Formulation's Understand Journey not started, with the
     most supporting Observations, oldest first on a tie. An agreed
     Follow-up time wins over everything, so none is due while one has come,
@@ -363,7 +355,7 @@ def due_journey(
         or any(item.follow_up_due for item in listed)
     ):
         return None
-    shown = {item.journey_id: item for item in listed}
+    shown = {item.journey_id for item in listed}
     room = may_start_another(journeys, facts.active_at_once)
     candidates = [
         journey
@@ -374,12 +366,8 @@ def due_journey(
         and (room or is_started(journey))
     ]
     carrying_on = [journey for journey in candidates if is_started(journey)]
-    invited = [
-        journey
-        for journey in candidates
-        if not is_started(journey)
-        and journey.stage != JourneyStage.UNDERSTAND
-        and shown[journey.id].invited
+    awaiting_invitation = [
+        journey for journey in candidates if awaits_invitation(journey)
     ]
     to_understand = [
         journey
@@ -388,7 +376,7 @@ def due_journey(
         and journey.stage == JourneyStage.UNDERSTAND
         and journey.formulation_id is not None
     ]
-    for group in (carrying_on, invited):
+    for group in (carrying_on, awaiting_invitation):
         if group:
             return min(group, key=lambda journey: journey.created_at).id
     if not to_understand:
@@ -420,10 +408,6 @@ def mark_due(
 ) -> list[ListedJourney]:
     """Mark the Due Journey in the list the Director is shown.
 
-    A Reflect or Act Journey whose invitation is waiting is not marked:
-    the Casual reply asks its invitation, so the Director stays Casual for
-    it.
-
     Args:
         listed: The Journeys the Director may pick.
         due_id: The Due Journey's ID; None for none.
@@ -434,9 +418,7 @@ def mark_due(
         is.
     """
     return [
-        replace(item, due=True, overdue=overdue)
-        if item.journey_id == due_id and not item.invited
-        else item
+        replace(item, due=True, overdue=overdue) if item.journey_id == due_id else item
         for item in listed
     ]
 
@@ -821,13 +803,13 @@ def describe_listed_journey(item: ListedJourney) -> str:
 
     Returns:
         E.g. "[1] Saying yes before checking: Reflect, step Meaning,
-        active, invited.", never the step's goal or details.
+        active, not started yet: ...", never the step's goal or details.
     """
     notes = [
         note
         for note, applies in (
             ("ready to share", item.ready),
-            ("invited, not started yet", item.invited),
+            (AWAITS_INVITATION_NOTE, item.awaits_invitation),
             (
                 "Follow-up due at the time they agreed (switch to it at the "
                 "next opening)",
@@ -843,7 +825,7 @@ def describe_listed_journey(item: ListedJourney) -> str:
         if applies
     ]
     status = (
-        "paused by brush-offs, only if they raise it"
+        "resting, only if they raise it"
         if item.status == JourneyStatus.PAUSED
         else item.status.value
     )

@@ -8,7 +8,7 @@ from tests.fakes import stage_plan_answer, step_check_answer
 from tests.telegram_helpers import send_to_webhook, telegram_text_update
 from tests.test_curiosities import end_current_conversation
 from tests.test_formulation_sharing import PLEASING_HYPOTHESIS, stored_formulation
-from tests.test_journeys import World, give_tier, rows, world
+from tests.test_journeys import World, end_now, give_tier, rows, world
 from tests.test_reflect_steps import home
 from tests.test_understand_stage_planner import (
     at_validate,
@@ -243,14 +243,29 @@ def test_reflect_tier_gets_the_reflect_invitation_offered_in_the_summary(
 
     [journey] = reflect_journeys(world)
     assert journey["formulation_id"] == formulation_id
-    [invitation] = invitations(world)
-    assert invitation["state"] == "waiting"
+    assert invitations(world) == []
 
     answer_after(world, "yeah, that's exactly it")
 
-    assert "Reflect" in world.chat_model.calls[-1].instructions
-    [raised] = invitations(world)
-    assert raised["state"] == "raised"
+    assert "(Reflect)" in world.chat_model.calls[-1].instructions
+    meaning = rows(
+        world,
+        "SELECT * FROM journey_steps WHERE journey_id = "
+        f"'{journey['id']}' AND step = 'meaning'",
+    )[0]
+    asked = rows(
+        world,
+        f"SELECT * FROM journey_asks WHERE journey_step_id = '{meaning['id']}'",
+    )
+    assert (len(asked), meaning["status"]) == (1, "pending")
+
+    end_now(world, {"item": 1, "answer": "now", "time": None, "outcome": None})
+
+    judged = world.chat_model.journey_judging_calls[-1].history[0].text
+    assert "[1] Stage invitation: start Reflect" in judged
+    assert rows(
+        world, f"SELECT status FROM journey_steps WHERE id = '{meaning['id']}'"
+    ) == [{"status": "in_progress"}]
 
 
 def test_act_tier_gets_the_reflect_invitation_too(world: World) -> None:
@@ -258,9 +273,11 @@ def test_act_tier_gets_the_reflect_invitation_too(world: World) -> None:
     at_validate(world)
 
     recognised_at_validate(world)
+    answer_after(world, "yeah, that's exactly it")
 
     assert len(reflect_journeys(world)) == 1
-    assert len(invitations(world)) == 1
+    assert "(Reflect)" in world.chat_model.calls[-1].instructions
+    assert invitations(world) == []
 
 
 def test_understand_tier_ends_there_with_no_upsell(world: World) -> None:

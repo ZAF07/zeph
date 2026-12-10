@@ -630,8 +630,9 @@ def stage_plan_answer(
     read: str = "",
     lead_move: str | None = None,
     knowledge: Sequence[int] = (),
+    starts_now: bool = False,
 ) -> str:
-    """Write an Understand Stage Planner answer.
+    """Write a Stage Planner answer.
 
     Args:
         step_aim: What the reply says or asks toward the step's goal.
@@ -639,6 +640,8 @@ def stage_plan_answer(
         read: The Read about the possible reason; "" for none.
         lead_move: The Move to lead with; None for none.
         knowledge: The Knowledge entry numbers picked.
+        starts_now: Whether they said yes to starting a Journey not started
+            yet, so the reply goes straight into its first step.
 
     Returns:
         The answer as JSON.
@@ -651,6 +654,7 @@ def stage_plan_answer(
             "support_move": None,
             "knowledge": list(knowledge),
             "check_step_exit": check_step_exit,
+            "starts_now": starts_now,
         }
     )
 

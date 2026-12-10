@@ -58,7 +58,7 @@ def listed_journeys(case: ConversationDirectorCase) -> list[ListedJourney]:
             step=journey.step,
             status=journey.status,
             ready=journey.ready,
-            invited=journey.invited,
+            awaits_invitation=journey.invited,
             due=journey.due,
             overdue=journey.overdue,
         )

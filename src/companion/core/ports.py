@@ -2266,31 +2266,6 @@ class CuriosityRepository(Protocol):
         """
         ...
 
-    def list_invitations_raised_since(
-        self, user_id: UUID, since: datetime
-    ) -> list[datetime]:
-        """List when a User's stage invitation Curiosities were asked since a time.
-
-        Args:
-            user_id: The User.
-            since: The earliest time to include.
-
-        Returns:
-            When each was raised, oldest first.
-        """
-        ...
-
-    def list_journey_invitations(self, user_id: UUID) -> list[Curiosity]:
-        """List every one of a User's Journey invitation Curiosities.
-
-        Args:
-            user_id: The User's ID.
-
-        Returns:
-            The Curiosities, whatever their state, the first made first.
-        """
-        ...
-
     def list_asked_to_drop(self, user_id: UUID) -> list[Curiosity]:
         """List the Curiosities a User asked Zeph to drop, newest raised first.
 
