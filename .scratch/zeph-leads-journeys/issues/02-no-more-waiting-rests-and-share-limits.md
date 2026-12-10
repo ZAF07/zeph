@@ -46,7 +46,7 @@ None. Can start immediately.
 - Explore is now kept as a Journey ask, so Journey judging reads it. There, only a "no" or a time applies. A brush-off at quiet Explore means nothing. The judging prompt says so (reloaded with `reload_prompt_unless_edited`).
 - Weekly cap: `JourneyAsk.starts_journey` (new column) is set by `ask_for` when Zeph raises a step of a Journey not started. The cap counts those plus invitations raised. Carrying on, nudges, User-raised steps and Follow-ups don't count.
 - Share limits: `ready_to_share` no longer reads other Formulations. The three settings are gone from the seed, `platform_settings.py`, the Admin page and the database (values logged first).
-- Migration 0161; docs: `CONTEXT.md` (Journey, Formulation, Journey nudge) and `docs/message-pipeline/README.md` (new "Journey rests ending" section).
+- Migration 0162 (renumbered after issue 01 took 0161); docs: `CONTEXT.md` (Journey, Formulation, Journey nudge) and `docs/message-pipeline/README.md` (new "Journey rests ending" section).
 
 **Decisions not spelled out in the issue**
 - GRILL Q5 says a first "no" is followed by Zeph raising it "through the normal start path". For a started Journey that is carrying it on, not a new "ask once more" invitation. For an unstarted Reflect or Act Journey it is the invitation asked once more. Issue 03 moves invitations to the Director.
@@ -68,7 +68,7 @@ None. Can start immediately.
    - The real `journey_judging` call answered `"no"`. Its reasoning quotes the new Explore rule. The Journey became `paused, no_count 1, pause_until = +7 days`. After shifting the rest into the past, the tick made it `active` with `no_count` 1.
    - Caveat: the Director did not pick Explore on its own, so the Explore ask was recorded by hand. Making Zeph lead at an Opening is issue 01.
 3. Migration (criterion 3), on the stack's database:
-   - Downgraded to 0160 and stored `journey_pause_after_no_days` 30, `journey_nudge_wait_days` 4, the three share limits, and a Journey paused by brush-offs with no end time. Then upgraded.
+   - Downgraded to the revision before it and stored `journey_pause_after_no_days` 30, `journey_nudge_wait_days` 4, the three share limits, and a Journey paused by brush-offs with no end time. Then upgraded.
    - Result: 30 became 7. The key was renamed to `journey_rest_after_brush_offs_days`, keeping 4. The paused Journey got `pause_until = paused_at + 4 days`. The three share limits were deleted, and "Deleting the retired setting … it held" was logged for each. The `starts_journey` column exists.
    - The judging prompt was kept, with the expected warning, because the stored text was already the new seed.
    - Keeping an Admin's own `journey_pause_after_no_days` is in `test_an_admins_pause_after_no_is_kept`.
