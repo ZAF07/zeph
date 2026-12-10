@@ -4,7 +4,11 @@ from uuid import UUID, uuid4
 from sqlalchemy import text
 
 from companion.adapters.postgres.repositories import build_postgres_repositories
-from companion.core.direction_rules import DUE_NOTE, OVERDUE_NOTE
+from companion.core.direction_rules import (
+    COMMITMENT_FIRST_REASON,
+    DUE_NOTE,
+    OVERDUE_NOTE,
+)
 from companion.core.models import (
     Curiosity,
     CuriosityAim,
@@ -160,11 +164,18 @@ def test_a_commitment_follow_up_due_today_goes_first_then_the_journey_starts(
     )
     world.chat_model.script_asked_check("yes")
 
-    chat(world, "hey!", director_answer("casual", None, "A hello, no Due Journey."))
+    chat(world, "hey!", director_answer("understand", 1, "A hello: an Opening."))
 
     assert DUE_NOTE not in director_sees(world)
     first = directions(world)[-1]
-    assert (first["direction"], first["due_journey_id"]) == ("casual", None)
+    assert (first["direction"], first["due_journey_id"], first["reason"]) == (
+        "casual",
+        None,
+        COMMITMENT_FIRST_REASON,
+    )
+    assert step_status(stored_journey(world, journey_id), JourneyStepName.EXPLORE) == (
+        JourneyStepStatus.PENDING
+    )
     assert curiosity_state(world, curiosity_id) == "raised"
 
     chat(

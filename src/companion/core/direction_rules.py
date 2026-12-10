@@ -64,6 +64,10 @@ PULL_BACK_NOTE = (
 )
 CHOICE_REASON = "They chose on their Direct ask: {direction}."
 DUE_NOTE = "Due Journey: Zeph should start or carry this on at the next Opening"
+COMMITMENT_FIRST_REASON = (
+    "A commitment follow-up to ask by today goes first: Casual, so it is "
+    "asked; the Journey waits for the next Opening."
+)
 OVERDUE_AFTER = 2
 OVERDUE_NOTE = (
     f"Overdue: it was due for {OVERDUE_AFTER} Conversations and not taken, so "
@@ -508,6 +512,35 @@ def is_overdue(journey: Journey) -> bool:
         being started or carried on.
     """
     return journey.due_conversations >= OVERDUE_AFTER
+
+
+def hold_for_commitment(
+    choice: DirectionChoice,
+    current: DirectionRecord | None,
+    commitment_first: bool,
+) -> DirectionChoice:
+    """Keep the reply Casual while a commitment follow-up goes first.
+
+    Args:
+        choice: The Direction the Director picked.
+        current: The Conversation's latest Direction record; None for none.
+        commitment_first: Whether a commitment follow-up to ask by today
+            goes first.
+
+    Returns:
+        Casual when it goes first and the choice would start or move to a
+        Journey other than the current one, so the Casual reply asks it;
+        the choice otherwise. A Direct ask, and holding the Journey already
+        under way, are never changed.
+    """
+    if (
+        not commitment_first
+        or choice.direct_ask
+        or choice.journey_id is None
+        or (current is not None and current.journey_id == choice.journey_id)
+    ):
+        return choice
+    return DirectionChoice(Direction.CASUAL, None, COMMITMENT_FIRST_REASON)
 
 
 def commitment_goes_first(waiting: Sequence[Curiosity], today: date) -> bool:

@@ -3,13 +3,16 @@ from datetime import UTC, date, datetime, timedelta
 from uuid import UUID, uuid4
 
 from companion.core.direction_rules import (
+    COMMITMENT_FIRST_REASON,
     DUE_NOTE,
     OVERDUE_NOTE,
+    DirectionChoice,
     DueFacts,
     ListingFacts,
     commitment_goes_first,
     describe_listed_journey,
     due_journey,
+    hold_for_commitment,
     is_overdue,
     journeys_to_list,
     mark_due,
@@ -90,7 +93,8 @@ def test_the_count_resets_when_the_journey_is_worked_on() -> None:
 
 def test_the_count_resets_when_the_journey_rests() -> None:
     journey = understand_journey(due_conversations=1)
-    resting = apply_brush_off(apply_brush_off(journey, NOW), NOW)
+    rest_for = timedelta(days=3)
+    resting = apply_brush_off(apply_brush_off(journey, NOW, rest_for), NOW, rest_for)
 
     assert next_due_count(resting, [record(due_journey_id=journey.id)]) == 0
 
@@ -182,3 +186,27 @@ def test_no_journey_is_due_while_a_commitment_follow_up_goes_first() -> None:
         due_journey([journey], listed, DueFacts({}, 5, commitment_first=True), NOW)
         is None
     )
+
+
+def test_a_pick_of_another_journey_goes_casual_while_a_commitment_goes_first() -> None:
+    journey = understand_journey()
+    picked = DirectionChoice(Direction.UNDERSTAND, journey.id, "An Opening.")
+
+    held = hold_for_commitment(picked, None, commitment_first=True)
+
+    assert (held.direction, held.journey_id, held.reason) == (
+        Direction.CASUAL,
+        None,
+        COMMITMENT_FIRST_REASON,
+    )
+    assert hold_for_commitment(picked, None, commitment_first=False) == picked
+
+
+def test_holding_the_current_journey_or_a_direct_ask_is_kept() -> None:
+    journey = understand_journey()
+    holding = DirectionChoice(Direction.UNDERSTAND, journey.id, "Holding it.")
+    current = record(Direction.UNDERSTAND, journey.id)
+    direct_ask = DirectionChoice(Direction.ACT, None, "Asks for help.", direct_ask=True)
+
+    assert hold_for_commitment(holding, current, commitment_first=True) == holding
+    assert hold_for_commitment(direct_ask, None, commitment_first=True) == direct_ask

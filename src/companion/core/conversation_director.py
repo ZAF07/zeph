@@ -42,6 +42,7 @@ from companion.core.direction_rules import (
     due_journey,
     fallback_choice,
     handoff_choice,
+    hold_for_commitment,
     journeys_to_list,
     mark_due,
     marked_due_id,
@@ -277,7 +278,8 @@ class ConversationDirector:
         weekly cap, and a pick of one accepts the nudge and un-pauses it.
         The Due Journey is marked in the list, so the Director starts or
         carries it on at an Opening; none after a natural stop, nor while a
-        commitment follow-up goes first. An overdue one is marked so, and
+        commitment follow-up goes first, when a pick that would start or
+        move to another Journey becomes Casual. An overdue one is marked so, and
         the record keeps which Journey was due, so the Conversation-end step
         can count it.
 
@@ -320,14 +322,14 @@ class ConversationDirector:
         )
         drift_limit = snapshot.settings.get(JOURNEY_DRIFT_LIMIT)
         natural_stop = reached_natural_stop(journeys, earlier, drift_limit)
+        may_list_journeys = not (
+            struggling or safeguard_set_off or not journeys or owed_summary or handoff
+        )
+        commitment_first = may_list_journeys and self._commitment_goes_first(
+            snapshot, conversation_id
+        )
         listed = (
-            []
-            if struggling
-            or safeguard_set_off
-            or not journeys
-            or owed_summary
-            or handoff
-            else self._list(
+            self._list(
                 snapshot,
                 journeys,
                 formulations,
@@ -336,8 +338,10 @@ class ConversationDirector:
                 now,
                 nudge,
                 natural_stop,
-                conversation_id,
+                commitment_first,
             )
+            if may_list_journeys
+            else []
         )
         reason = skip_reason(struggling, safeguard_set_off, listed, may_direct_ask)
         if owed_summary is not None:
@@ -362,10 +366,12 @@ class ConversationDirector:
                 natural_stop,
             )
             asked = self._ask(snapshot, description, listed, may_direct_ask)
-            choice = (
+            choice = hold_for_commitment(
                 asked
                 if asked is not None
-                else fallback_choice(current, listed, may_direct_ask)
+                else fallback_choice(current, listed, may_direct_ask),
+                current,
+                commitment_first,
             )
         drift = decide_drift(choice, current, earlier, listed, drift_limit)
         choice = drift.choice
@@ -444,7 +450,7 @@ class ConversationDirector:
         now: datetime,
         nudge: JourneyNudge | None,
         natural_stop: bool,
-        conversation_id: UUID,
+        commitment_first: bool,
     ) -> list[ListedJourney]:
         """List the Journeys the Director may pick now, the Due Journey marked.
 
@@ -459,7 +465,8 @@ class ConversationDirector:
                 Its Journeys may be picked past the weekly cap.
             natural_stop: Whether a Journey reached a natural stop in this
                 Conversation, so none is due.
-            conversation_id: The Conversation being replied in.
+            commitment_first: Whether a commitment follow-up to ask by today
+                goes first, so no Journey is due.
 
         Returns:
             The Journeys code allows, numbered from 1, with the Due Journey
@@ -500,7 +507,7 @@ class ConversationDirector:
                 supporting,
                 journey_limits_from(snapshot.settings).active_at_once,
                 natural_stop,
-                self._commitment_goes_first(snapshot, conversation_id),
+                commitment_first,
             ),
             now,
         )
