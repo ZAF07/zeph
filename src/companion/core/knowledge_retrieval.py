@@ -39,9 +39,7 @@ class KnowledgeSearchText:
     words: str
 
 
-def casual_search_text(
-    means: str, latest_message: Sequence[str]
-) -> KnowledgeSearchText:
+def casual_search_text(means: str, latest_texts: Sequence[str]) -> KnowledgeSearchText:
     """Build the text the Casual knowledge search is run on.
 
     Only the latest message is searched, never earlier texts, so a long
@@ -51,14 +49,14 @@ def casual_search_text(
 
     Args:
         means: The Understanding's "They mean" line; "" if it failed.
-        latest_message: The User's latest text, after its Replied-to Text
+        latest_texts: The User's latest text, after its Replied-to Text
             if it has one; empty if they sent no words.
 
     Returns:
         "They mean" plus the latest message to search by meaning, and the
         latest message alone to search by words.
     """
-    words = "\n".join(latest_message)
+    words = "\n".join(latest_texts)
     meaning = "\n".join(text for text in [means.strip(), words] if text)
     return KnowledgeSearchText(meaning=meaning, words=words)
 
@@ -572,23 +570,24 @@ class KnowledgeRetrieval:
         self._embedder = embedder
 
     def candidates(
-        self, snapshot: UserSnapshot, conversation_id: UUID, meaning: str
+        self, snapshot: UserSnapshot, conversation_id: UUID, means: str
     ) -> list[KnowledgeEntry]:
-        """Find the knowledge entries the Casual Planner may choose from.
+        """Find the knowledge entries a Planner may choose from.
 
-        The search uses `casual_search_text`: published versions are
-        matched by meaning to what the User means plus their latest text
-        (at least as close as the Admin-set bar), and by the words they
-        share with that latest text, each after the text it replies to.
-        The two lists are merged;
-        at most `knowledge_entries_per_reply` are kept. Nothing is found when
+        The Casual Planner uses them, and the Stage Planners too until they
+        search for their own (knowledge-steering issues 04 to 06). The
+        search uses `casual_search_text`: published versions are matched by
+        meaning to what the User means plus their latest text (at least as
+        close as the Admin-set bar), and by the words they share with that
+        latest text, each after the text it replies to. The two lists are
+        merged; at most `knowledge_entries_per_reply` are kept. Nothing is found when
         Knowledge doesn't work for the User or they sent no words. If the
         search fails the reply goes ahead without them.
 
         Args:
             snapshot: The User being replied to.
             conversation_id: The Conversation the Message is in.
-            meaning: What the Understanding says they mean; "" if it failed.
+            means: What the Understanding says they mean; "" if it failed.
 
         Returns:
             The entries, best match first.
@@ -596,7 +595,7 @@ class KnowledgeRetrieval:
         if not snapshot.works(Feature.KNOWLEDGE):
             return []
         search = casual_search_text(
-            meaning,
+            means,
             recent_texts_to_search(
                 self._repositories.conversations.list_messages(conversation_id),
                 count=1,

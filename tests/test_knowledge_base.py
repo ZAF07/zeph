@@ -19,7 +19,11 @@ from companion.adapters.postgres.tables import (
     knowledge_versions,
 )
 from companion.core.casual_planner import KNOWLEDGE_HEADING
-from companion.core.knowledge_retrieval import REPLY_KNOWLEDGE_LINE, fuse_rankings
+from companion.core.knowledge_retrieval import (
+    REPLY_KNOWLEDGE_LINE,
+    casual_search_text,
+    fuse_rankings,
+)
 from companion.core.models import KnowledgeEntry, KnowledgeType
 from tests.conftest import KNOWLEDGE_BASE_SEED_FILE
 from tests.fakes import (
@@ -437,6 +441,12 @@ def answer_meaning(
 ) -> str:
     """Send a message the Understanding reads as `means`.
 
+    Args:
+        client: The app.
+        chat_model: The scripted model.
+        message: The User's text.
+        means: The Understanding's "They mean" line.
+
     Returns:
         What the Casual Planner was shown.
     """
@@ -482,7 +492,6 @@ def test_a_short_say_more_finds_what_they_mean(
     embedder: FakeEmbedder,
     engine: Engine,
 ) -> None:
-    add_knowledge(engine, embedder, FRIENDSHIP)
     add_knowledge(engine, embedder, SHOULD_STATEMENTS)
     connect_telegram(client, auth_verifier, chat_channel)
 
@@ -495,4 +504,32 @@ def test_a_short_say_more_finds_what_they_mean(
     )
 
     assert '"Should" statements (mechanism, knowledge version' in shown
-    assert "Three kinds of friendship" not in shown
+
+
+def test_the_knowledge_base_searched_with_the_casual_text_finds_only_what_fits(
+    engine: Engine, embedder: FakeEmbedder
+) -> None:
+    add_knowledge(engine, embedder, FRIENDSHIP)
+    should_id = add_knowledge(engine, embedder, SHOULD_STATEMENTS)
+    knowledge_base = PostgresKnowledgeBaseRepository(engine)
+    typo = casual_search_text(
+        "They're saying the 'i' was a typo.", ["the 'i' was just a typo 😁"]
+    )
+    say_more = casual_search_text(
+        "They hold their girlfriend to a rigid standard of how she should act, "
+        "one they don't meet.",
+        ["Hmm say more"],
+    )
+
+    def closest(text: str) -> list[UUID]:
+        return [
+            entry.version_id
+            for entry in knowledge_base.closest_in_meaning(
+                embedder.embed_query(text), min_closeness=0.6, limit=3
+            )
+        ]
+
+    assert closest(typo.meaning) == []
+    assert knowledge_base.matching_words(typo.words, limit=3) == []
+    assert closest(say_more.meaning) == [should_id]
+    assert knowledge_base.matching_words(say_more.words, limit=3) == []
