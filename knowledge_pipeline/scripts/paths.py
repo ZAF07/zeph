@@ -8,6 +8,8 @@ ENV_FILE = REPO_ROOT / ".env"
 APPROVED_DIR = REPO_ROOT / "src" / "companion" / "seed" / "approved_knowledge"
 FRAMEWORKS_FILE = APPROVED_DIR / "frameworks.json"
 APPROVED_ITEMS_DIR = APPROVED_DIR / "items"
+GAP_LIST_FILE = PIPELINE_DIR / "gap-list.md"
+QUERIES_DIR = PIPELINE_DIR / "queries"
 
 ITEM_FILE_NAME = "item.json"
 LEDGER_FILE_NAME = "fact-check.md"

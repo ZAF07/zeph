@@ -1,5 +1,5 @@
 #!/bin/sh
-# Run a pipeline script from anywhere: ./kp <tier|lint|load|publish> [args]
+# Run a pipeline script from anywhere: ./kp <tier|lint|load|approve|items|frameworks|gaps|measure> [args]
 # Runs from the repo root so the app's packages and .env are found.
 set -e
 pipeline_dir="$(cd "$(dirname "$0")" && pwd)"

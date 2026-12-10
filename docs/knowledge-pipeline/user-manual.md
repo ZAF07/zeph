@@ -58,9 +58,11 @@ A batch of 20 ideas is 20 of these packages.
 
 ### 1. Pick
 
-Say: **"find new items"**
+First, see what Users need: run **`./kp gaps`**. It reads production (read-only) and writes `gap-list.md`: each Pattern Zeph found in a User but had no knowledge item to explain. Only the Pattern's name and description, nothing else about the User. The file is git-ignored: never commit it or paste it anywhere.
 
-You get `batches/<date>.md`: a table of proposed ideas across the three domains, with what was cut and why. Remove any you don't want.
+Then say: **"find new items"**
+
+You get `batches/<date>.md`: a table of proposed ideas across the three domains, each saying which gaps it would close (by theme, so no User's words go in git), with what was cut and why. The agent's reply names the exact gaps each idea closes, and the gaps it left out (e.g. a steady routine, which isn't a problem to explain). Remove any ideas you don't want.
 
 ### 2. Build and review
 
@@ -106,12 +108,27 @@ The agents run these for you. You only need them by hand to check something.
 | `./kp load --checks` | Shows the database checks and row counts |
 | `./kp load <slug>` | Loads a hidden draft locally, to try it out (never reaches production) |
 | `./kp tier --audit <slug>` | Re-runs the fact-check gate |
+| `./kp gaps` | Reads the gap list from production (read-only) into `gap-list.md` |
+| `./kp measure [--since YYYY-MM-DD]` | Runs the measuring queries against production (read-only); default: the last 7 days |
+
+## Is knowledge reaching Users?
+
+About once a week, run `./kp measure`. It's free: no model calls, no evals. It prints four results, each with a "Good:" line saying what to hope for:
+
+| Query | Baseline (6–10 Dec 2026) |
+|---|---|
+| Casual plans that used an item, out of those shown candidates | 1 of 75 |
+| Understand, Reflect and Act plans that used an item | 5 of 24 (all Understand) |
+| Gap list size | 74 |
+| The 5 most recent turns that used an item, with the reply sent | read them: does the item fit, and did its point reach the reply? |
+
+The last one shows Users' words. Read it on screen only. The queries are in `queries/`; see `README.md`.
 
 ## Good to know
 
 - **Safe to re-run.** Approving the same content twice changes nothing; nothing is ever duplicated.
 - **Seeded items** (e.g. `perfectionism`) are improved by approving a new version; the seeded one is retired.
-- **Local only.** The scripts write only to the database of the folder they run in (its `.env`), and refuse anything that isn't local or is production's.
+- **Local only.** The scripts write only to the database of the folder they run in (its `.env`), and refuse anything that isn't local or is production's. The one exception is `./kp gaps` and `./kp measure`: they only read production, over `ssh zeph-deploy`, refuse any query but a single select, and run it in a read-only transaction.
 
 ## If something goes wrong
 
@@ -119,6 +136,8 @@ The agents run these for you. You only need them by hand to check something.
 |---|---|
 | `Refusing host ...` / `this .env is production's` | The safety check stopped a write to a non-local database. Working as intended. |
 | `connection refused` | The stack isn't running. Run `make up`. |
+| `Refusing: only a select ...` / `'<word>' may write` | The production safety check stopped a query that wasn't a plain select. Working as intended. |
+| `The production select failed: ...` | `ssh zeph-deploy` or the query failed; the message after it says why. |
 | `FAIL ... does not pass lint; nothing approved` | Fix the item (see the FAIL lines), or ask the agent to. |
 | `FAIL ... version.<field> is required for a <type>` | The item was built before each type had its own fields. Ask the agent to build it again. |
 | `FAIL ... links <slug>, not approved yet` | The item links one that isn't approved. Approve them together, e.g. `./kp approve body-scan rumination`. |
