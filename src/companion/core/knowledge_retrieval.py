@@ -170,18 +170,35 @@ def format_knowledge_entry(entry: KnowledgeEntry, tier: Tier, step_reads: Tier) 
     return format_knowledge_fields(entry, tier, fields_through(step_reads))
 
 
+def knowledge_header(entry: KnowledgeEntry) -> str:
+    """Write a knowledge entry's first line: its name, type and version.
+
+    It names the knowledge version, so the Model Call Log shows which one a
+    prompt used.
+
+    Args:
+        entry: The published knowledge version.
+
+    Returns:
+        E.g. "Perfectionism (construct, knowledge version ..., v1, CBT)".
+    """
+    framework = f", {entry.framework}" if entry.framework else ""
+    return (
+        f"{entry.name} ({entry.type.value}, knowledge version {entry.version_id}, "
+        f"v{entry.version}{framework})"
+    )
+
+
 def format_knowledge_fields(
     entry: KnowledgeEntry, tier: Tier, fields: frozenset[KnowledgeField]
 ) -> str:
     """Write one knowledge entry for a prompt, with only the fields allowed.
 
-    This is the only place knowledge fields are gated by Tier: a field
-    reaches the prompt only when the step reads it and the User's Tier
+    Fields are gated by Tier through `allowed_fields`, the one Tier gate: a
+    field reaches the prompt only when the step reads it and the User's Tier
     includes its stage (Reflect for `origins`, `reflection_questions`,
     `misreadings`; Act for `steps`, `dose`, `signs_its_working`,
-    `obstacles`). `not_when` is always added: safety is never held back. It
-    names the knowledge version, so the Model Call Log shows which one a
-    prompt used.
+    `obstacles`). `not_when` is always added: safety is never held back.
 
     Args:
         entry: The published knowledge version.
@@ -193,11 +210,7 @@ def format_knowledge_fields(
         one per line or list.
     """
     allowed = allowed_fields(tier, fields)
-    framework = f", {entry.framework}" if entry.framework else ""
-    lines = [
-        f"{entry.name} ({entry.type.value}, knowledge version {entry.version_id}, "
-        f"v{entry.version}{framework})"
-    ]
+    lines = [knowledge_header(entry)]
     if KnowledgeField.DEFINITION in allowed:
         lines.append(f"What it is: {entry.definition}")
     if KnowledgeField.EXPLANATION in allowed:
@@ -212,7 +225,7 @@ def format_knowledge_fields(
         lines.append("Claims:")
         lines.extend(
             f"- {claim.statement} ({claim.type}, "
-            f"{claim.epistemic_status.replace('_', ' ')})"
+            f"{readable_status(claim.epistemic_status)})"
             for claim in entry.claims
         )
     if KnowledgeField.SOURCES in allowed and entry.sources:
@@ -318,35 +331,28 @@ def readable_status(epistemic_status: str) -> str:
     return epistemic_status.replace("_", " ")
 
 
-def format_knowledge_for_planner(
-    number: int, entry: KnowledgeEntry, tier: Tier, step_reads: Tier = Tier.ACT
-) -> str:
+def format_knowledge_for_planner(number: int, entry: KnowledgeEntry, tier: Tier) -> str:
     """Write one knowledge entry in full, as a Planner thinks with it.
 
     The Planner sees what it needs to judge fit and use it as a lens: the
     definition, when it fits, how it works, when it doesn't fit and each
     claim, numbered so it can name the ones to state. The Reflect and Act
-    fields are gated by `allowed_fields`, the one Tier gate; `not_when` is
-    always shown. The version is named so the Model Call Log shows which one
-    it saw. Sources are left out: code adds them to the claims it names.
+    fields the User's Tier includes are shown, gated by `allowed_fields`;
+    `not_when` is always shown. The version is named so the Model Call Log
+    shows which one it saw. Sources are left out: code adds them to the
+    claims it names.
 
     Args:
         number: The number the Planner chooses it by.
         entry: The published knowledge version.
         tier: The User's Tier.
-        step_reads: The deepest stage whose fields the Planner reads.
 
     Returns:
         E.g. "[1] Should statements (mechanism, knowledge version ..., v1,
         REBT)" then a line per filled field, with claims as "[1.2] ...".
     """
-    allowed = allowed_fields(tier, stage_fields(step_reads))
-    framework = f", {entry.framework}" if entry.framework else ""
-    lines = [
-        f"[{number}] {entry.name} ({entry.type.value}, knowledge version "
-        f"{entry.version_id}, v{entry.version}{framework})",
-        f"What it is: {entry.definition}",
-    ]
+    allowed = allowed_fields(tier, stage_fields(Tier.ACT))
+    lines = [f"[{number}] {knowledge_header(entry)}", f"What it is: {entry.definition}"]
     if entry.applicability:
         lines.append(f"When it fits: {' '.join(entry.applicability)}")
     if entry.mechanism:
@@ -456,7 +462,8 @@ def format_knowledge_for_reply(
     "never say" lines of the entries behind it and, when the User asked
     where an idea comes from, the claims chosen with their sources and how
     sure each is. While the User is struggling a point that names an idea
-    is dropped, so nothing goes; a point that only shapes a question stays.
+    is dropped; a point that only shapes a question stays, and claims they
+    asked about still go.
 
     Args:
         lookup: What the Planner chose.
@@ -468,14 +475,15 @@ def format_knowledge_for_reply(
         or claim to give, no entry is still published, or the point was
         dropped.
     """
-    if not entries or (struggling and point_names_an_idea(lookup)):
+    if not entries:
         return ""
+    point = "" if struggling and point_names_an_idea(lookup) else lookup.point
     claim_lines = chosen_claim_lines(lookup.claims, entries)
-    if not lookup.point and not claim_lines:
+    if not point and not claim_lines:
         return ""
     parts = [REPLY_KNOWLEDGE_LINE]
-    if lookup.point:
-        parts.append(lookup.point)
+    if point:
+        parts.append(point)
     never_say = never_say_lines(entries)
     if never_say:
         parts.append("\n".join([NEVER_SAY_HEADING, *never_say]))

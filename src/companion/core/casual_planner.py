@@ -783,7 +783,8 @@ def read_chosen_claims(
         entry_part, _, claim_part = str(listed).strip().partition(".")
         if not entry_part.isdigit() or not claim_part.isdigit():
             continue
-        entry, claim_number = by_number.get(int(entry_part)), int(claim_part)
+        entry = by_number.get(int(entry_part))
+        claim_number = int(claim_part)
         if entry is not None and 1 <= claim_number <= len(entry.claims):
             chosen.append(ChosenClaim(version_id=entry.version_id, number=claim_number))
     return tuple(dict.fromkeys(chosen))

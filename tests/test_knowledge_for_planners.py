@@ -162,6 +162,19 @@ def test_a_point_that_names_an_idea_is_dropped_while_they_struggle() -> None:
     assert by_name == ""
 
 
+def test_claims_they_asked_about_still_go_when_the_point_is_dropped() -> None:
+    entry = should_statements()
+    chosen = (ChosenClaim(version_id=entry.version_id, number=1),)
+
+    written = format_knowledge_for_reply(
+        lookup_of(entry, names_idea=True, claims=chosen), [entry], struggling=True
+    )
+
+    assert POINT not in written
+    assert CLAIM in written
+    assert LIMITATION in written
+
+
 def test_a_point_that_only_shapes_a_question_stays_while_they_struggle() -> None:
     entry = should_statements()
 

@@ -822,13 +822,12 @@ def casual_planner_answer(
         answer["ask_why"] = ask_why
     if learning_aim is not None:
         answer["learning_aim"] = learning_aim
-    for key, value in (
-        ("knowledge_point", knowledge_point),
-        ("point_names_idea", point_names_idea),
-        ("knowledge_claims", knowledge_claims),
-    ):
-        if value is not None:
-            answer[key] = value
+    if knowledge_point is not None:
+        answer["knowledge_point"] = knowledge_point
+    if point_names_idea is not None:
+        answer["point_names_idea"] = point_names_idea
+    if knowledge_claims is not None:
+        answer["knowledge_claims"] = knowledge_claims
     return json.dumps(answer)
 
 
