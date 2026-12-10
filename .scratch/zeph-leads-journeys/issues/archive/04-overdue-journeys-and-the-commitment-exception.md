@@ -1,6 +1,6 @@
 # 04 — Overdue Journeys and the commitment exception
 
-Status: in-progress
+Status: completed
 Type: feature
 Track: B
 Blocked by: 01
@@ -16,11 +16,11 @@ Update the Director prompt with `reload_prompt_unless_edited`.
 
 ## Acceptance criteria
 
-- [ ] Rules test: the due-in-Conversations count goes up only for a Conversation where the Journey was due and not worked on. It resets when the Journey is worked on or rests. It is overdue at 2.
-- [ ] Running-app test: an overdue Journey is taken at a topic winding down, which would not count as an Opening without overdue. An upset message still stays Casual.
-- [ ] Running-app test: a commitment follow-up whose ask-by day is today is asked at the first Opening. The Due Journey starts at the next one.
-- [ ] Director Eval cases added for overdue. Not run.
-- [ ] `/run`: shift a Journey's due count to 2 in the DB, then a winding-down message starts it.
+- [x] Rules test: the due-in-Conversations count goes up only for a Conversation where the Journey was due and not worked on. It resets when the Journey is worked on or rests. It is overdue at 2.
+- [x] Running-app test: an overdue Journey is taken at a topic winding down, which would not count as an Opening without overdue. An upset message still stays Casual. *Caveat: issue 01's prompt already counts "a topic winding down" as an Opening, so in `/run` a clearly winding-down message started a Journey that was not overdue too. With a subtler calm message still on the topic, the real model was mixed when not overdue; once overdue, after the prompt fix, it was taken 3 times out of 3. The Seam 1 test scripts the Director, so it checks the Overdue note and the flow, not the model's judgement; the Director Eval cases check that (not run). See Comments.*
+- [x] Running-app test: a commitment follow-up whose ask-by day is today is asked at the first Opening. The Due Journey starts at the next one.
+- [x] Director Eval cases added for overdue. Not run.
+- [x] `/run`: shift a Journey's due count to 2 in the DB, then a winding-down message starts it.
 
 ## Blocked by
 
@@ -71,3 +71,8 @@ Worktree DB rebuilt from scratch (migrations up to 0163), same seeded Users, rea
 - **Found and fixed:** commitment User, "hey! just got home": no Due Journey was marked, but the Director still picked the listed unstarted Understand Journey ("First reply … an Opening"), so the follow-up wasn't asked first. Before the rebase the model happened to pick Casual. Now code decides: while a commitment follow-up goes first, a pick that would start or move to a Journey other than the current one becomes Casual (`hold_for_commitment`, `COMMITMENT_FIRST_REASON`); a Direct ask and holding a Journey already under way are kept. Rules tests and the Seam 1 test (the Director scripted to pick the Journey on the hello) cover it.
 - Rerun with a fresh commitment User: "hey! just got home" → Casual, "A commitment follow-up to ask by today goes first: Casual, so it is asked; the Journey waits for the next Opening."; Zeph: "Heyy welcome back! 😄 / How'd it go — and did you end up calling your mum like you were planning to?"; Curiosity raised, Explore pending. "haha yeah I did, she was happy" → Understand, "Due Journey at an Opening: their reply winds down the call topic calmly…"; Explore in progress; Zeph: "Aw good, glad it landed well… / Random one — when a mate goes quiet on you for a few days, no reply, does that get to you or are you easy about it?" (reason not said).
 - Conversation end: overdue User whose Journey was taken 2 → 0; a count-0 User who stayed Casual mid-story 0 → 1; the struggling User's Journey stayed at 2 (no Due Journey is recorded while struggling). That User also got a second Understand Journey from a new Formulation the Conversation-end models wrote (count 0), as normal.
+
+## Completion
+
+- Completed: 2026-12-10
+- Commit: <to be filled in after merge>
