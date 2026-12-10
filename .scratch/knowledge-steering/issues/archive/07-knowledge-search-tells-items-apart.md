@@ -1,6 +1,6 @@
 # 07 — Knowledge search can't tell items apart
 
-Status: ready-for-agent
+Status: completed
 Blocked by: —
 
 Found in issue 03's running-app check (see the archived issue 03, Comments). Read `docs/message-pipeline/README.md` (Recall) first.
@@ -39,13 +39,13 @@ Measured on the worktree stack with the 50 items from the main DB:
 
 ## Acceptance criteria
 
-- [ ] Measuring set: case file + script, scores the approved items with the real embedder, prints pass/fail per case and the score gap. Cases as in G2.
-- [ ] Casual search uses every text of the current Message (G3), with a test.
-- [ ] Stand-out check: new Admin setting with a hint, closeness bar kept as a floor, Casual only (G7), with tests.
-- [ ] Pass bar G5 met on the measuring set; the numbers for each fix tried (A, B, then C/D/E if needed) are recorded under Comments.
-- [ ] /run: the typo turn after a friends chat shows the Casual Planner no items; "Hmm say more" after the girlfriend-standard chat shows "Should" statements.
-- [ ] The `knowledge_closeness_percent` comment in `platform_settings.yaml` is corrected ("unrelated ones about 50" is wrong with 50 items); `docs/message-pipeline/README.md` (5. Recall) and ADR-0047 are updated.
-- [ ] Follow-up issue 08 filed (done at triage).
+- [x] Measuring set: case file + script, scores the approved items with the real embedder, prints pass/fail per case and the score gap. Cases as in G2.
+- [x] Casual search uses every text of the current Message (G3), with a test.
+- [x] Stand-out check: new Admin setting with a hint, closeness bar kept as a floor, Casual only (G7), with tests.
+- [x] Pass bar G5 met on the measuring set; the numbers for each fix tried (A, B, then C/D/E if needed) are recorded under Comments.
+- [ ] /run: the typo turn after a friends chat shows the Casual Planner no items; "Hmm say more" after the girlfriend-standard chat shows "Should" statements. — **half met**: the typo turn shows no items (✓); "Hmm say more" did not show "Should" statements (see Comments). The owner chose to merge with the miss noted; the case moves to issue 08.
+- [x] The `knowledge_closeness_percent` comment in `platform_settings.yaml` is corrected ("unrelated ones about 50" is wrong with 50 items); `docs/message-pipeline/README.md` (5. Recall) and ADR-0047 are updated.
+- [x] Follow-up issue 08 filed (done at triage).
 
 ## Comments
 
@@ -87,3 +87,16 @@ Measured on the worktree stack with the 50 items from the main DB:
 - "maybe my friends just don't care that much" + "friends are supposed to show up for each other" came as one Message; both texts reached the search and the Fit Check ✓. On-topic turns got Keeping score, Loneliness, Three kinds of friendship; Opening up a little at a time and Avoidant attachment, shown on every friends turn in prod, were dropped every time.
 - Girlfriend-lateness chat, then "Hmm say more": **not met.** "Should" statements was in the pool (9th) but the Fit Check kept none. In this run Zeph's reply before it asked *why* they are late, so "They mean" was about that ("expand on … losing track of time"), not the double standard. Same miss as D6 on the measuring set.
 - Cost: one small deepseek flash call on every Casual reply whose search finds anything (9 of 9 turns in the run).
+
+**Owner decision (11 Dec 2026):** merge with the "Hmm say more" miss noted; that case goes into issue 08's scope.
+
+**Code review (11 Dec 2026):** Standards: no hard violations. Fixed: the reply-ordering loop is now one helper (`texts_after_what_they_reply_to` in `core/life_threads.py`) used by both searches. Kept: the Fit Check is a concrete class (as other core steps), the stand-out "off" check sits in `candidates` too so no average query runs at 0. Spec: fixed the ADR's rank wording and the Core service text (it covers the Direct ask). Known: the word search isn't in the offline measuring set (needs Postgres); the shipped setup is measured only with paid `--check` runs; a Fit Check outage means no knowledge in Casual replies (logged).
+
+**Checks after rebasing on main (6493a4f0):** `uv run pytest` gave 3496 passed, 1 failed (`test_every_core_service_has_a_thinking_setting`: the test's list of thinking settings lacked the new one; fixed, file 55 passed). `ruff check`, `ruff format --check`, `mypy` pass. Dashboard: `pnpm lint`, `format:check`, `typecheck` pass; `pnpm test` 943 passed.
+
+**Deploy notes:** no migration. The new settings (`knowledge_stand_out_points`, `knowledge_fit_check_prompt`/`_model`/`_thinking`) load from the seed on the next start, since prod has none stored. No prompt hand-merge. Each Casual reply that finds any item now makes one small deepseek flash call. Nothing changes for the friend's data.
+
+## Completion
+
+- Completed: 2026-12-11
+- Commit: <to be filled in after the merge>
