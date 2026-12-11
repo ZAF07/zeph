@@ -1,6 +1,6 @@
 # 03 — Promised Topic in chats
 
-Status: in-progress
+Status: completed
 Type: feature
 Track: B
 Blocked by: conversation-director 22
@@ -26,20 +26,20 @@ When a User asks to come back to a topic ("can we talk about my daughter and twi
 
 ## Acceptance criteria
 
-- [ ] Migration adds `promised` and `raise_from`, with its own test; old Curiosities unchanged
-- [ ] A chat where the User asks to continue tomorrow ends with a `promised` Curiosity, `raise_from` = tomorrow in their time zone (World test, Singapore User)
-- [ ] Rule tests: "tomorrow" at 01:00 local = same date; at 22:00 = next date; "tomorrow morning" sets a time; vague sets none; a User in London vs Singapore
-- [ ] Next day's first calm Opening raises it, even with a Due Journey waiting (World test)
-- [ ] "Not today" moves it to the next chat; a second "not now" makes it ordinary (test)
-- [ ] Urgent first message → handled first; the topic comes at the next calm moment (test)
-- [ ] The User raises it first → marked raised, not raised again (test)
-- [ ] Skips the pace; only one Promised push per chat (tests)
-- [ ] `promised_topic_first` accepted as a hold-back reason for the Stage Planner (test)
-- [ ] Curiosity keeping Eval cases for catching promises (not run; ask the owner)
-- [ ] Prompt migrations use `reload_prompt_unless_edited`; hand-merge steps for prod-edited prompts
-- [ ] CONTEXT.md Promised Topic marked built (chats part)
-- [ ] `/run`: replay "can we talk about this tomorrow?", shift timestamps a day (don't wait), send "morning!": the reply raises the topic; evidence in Comments
-- [ ] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src` and the related `uv run pytest` tests pass
+- [x] Migration adds `promised` and `raise_from`, with its own test; old Curiosities unchanged
+- [x] A chat where the User asks to continue tomorrow ends with a `promised` Curiosity, `raise_from` = tomorrow in their time zone (World test, Singapore User)
+- [x] Rule tests: "tomorrow" at 01:00 local = same date; at 22:00 = next date; "tomorrow morning" sets a time; vague sets none; a User in London vs Singapore
+- [x] Next day's first calm Opening raises it, even with a Due Journey waiting (World test)
+- [x] "Not today" moves it to the next chat; a second "not now" makes it ordinary (test)
+- [x] Urgent first message → handled first; the topic comes at the next calm moment (test)
+- [x] The User raises it first → marked raised, not raised again (test)
+- [x] Skips the pace; only one Promised push per chat (tests)
+- [x] `promised_topic_first` accepted as a hold-back reason for the Stage Planner (test)
+- [x] Curiosity keeping Eval cases for catching promises (not run; ask the owner)
+- [x] Prompt migrations use `reload_prompt_unless_edited`; hand-merge steps for prod-edited prompts
+- [x] CONTEXT.md Promised Topic marked built (chats part)
+- [x] `/run`: replay "can we talk about this tomorrow?", shift timestamps a day (don't wait), send "morning!": the reply raises the topic; evidence in Comments
+- [x] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src` and the related `uv run pytest` tests pass
 
 ## Blocked by
 
@@ -85,3 +85,24 @@ Prod check (read-only, 11 Dec 2026): prod is at 0176 and its `curiosity_keeping_
 - Shifted a day (chat times 21 hours back, `raise_from` to 11 Dec 09:00), then 14:44 SGT "morning!" → "Morning! Well, afternoon now — I see you took the resting bit seriously 😄" / "Can I go back to something from yesterday? About the support you were giving them — what did that actually look like, day to day? And how long had it been going on?" The Curiosity is `raised`, `times_raised = 1`.
 - 14:44 SGT "not today please, maybe another day" → "Of course. Not today then." The Casual Plan read `curiosity_taken: brushed_off`.
 - That Conversation ended (times moved back): the Curiosity is `waiting`, still `promised`, `raise_from` empty (next chat), `promise_put_offs = 1`.
+
+**Evidence per criterion (post-implement, 11 Dec 2026):**
+1. Migration 0179 (`0179_promised_topics.py`) adds `promised`, `raise_from` and `promise_put_offs`; `tests/test_promised_topics_migration.py` (4 tests; old rows: not promised, no time, 0 put-offs).
+2. `test_asking_to_continue_tomorrow_ends_with_a_promised_topic_in_their_time_zone` (Singapore User, said 04:01 SGT → next date); both /runs above.
+3. `tests/test_promised_topic_rules.py`: tomorrow at 01:00 and 03:59 = same date, at 04:00 and 22:00 = next date, "tomorrow morning" sets 09:00, vague or past sets none, the same moment read in London vs Singapore.
+4. `test_the_next_days_first_opening_raises_it_even_with_a_due_journey_waiting` (the Director picked the Due Journey; code made it Casual, no Journey marked due); /run "morning!".
+5. `test_not_today_moves_it_to_the_next_chat_and_a_second_not_now_makes_it_ordinary`, `test_not_today_said_before_zeph_asks_counts_as_the_first_not_today`, `test_a_curiosity_zeph_asked_before_keeps_its_first_not_today`; second /run.
+6. `test_something_urgent_comes_first_and_it_is_raised_at_the_next_calm_moment`, `test_after_two_urgent_replies_in_a_row_code_raises_it`.
+7. `test_raised_by_the_user_first_it_counts_as_raised_and_is_not_raised_again`.
+8. `test_it_skips_the_pace_and_only_one_is_pushed_per_chat`, `test_the_model_cannot_drop_it`.
+9. `test_promised_topic_first_holds_the_journey_back_while_one_waits`, `test_promised_topic_first_with_none_waiting_counts_as_no_reason`, `test_a_stage_planner_may_hold_its_journey_back_for_a_promised_topic`.
+10. New Eval kind and 9 cases (`seed/evals/cases/curiosity_keeping.yaml`); **not run**.
+11. Migration 0179 uses `reload_prompt_unless_edited` for `curiosity_keeping_prompt`; reload and edit-kept tests pass; prod's copy is unedited, so no hand-merge.
+12. CONTEXT.md Promised Topic entry: "Built for chats 11 Dec 2026, moment-to-journey issue 03 …"; the Eval entry names the Curiosity keeping Eval.
+13. Two /runs above (the second on the final code).
+14. `uv run ruff check .` → All checks passed; `uv run ruff format --check .` → 1529 files already formatted; `uv run mypy src` → no issues in 382 files. Full suite after the rebase on main (with issue 02): `uv run pytest` → **3691 passed in 19m46s**. Dashboard: `pnpm typecheck`, `pnpm lint`, `pnpm format:check` clean; `pnpm test` 944 passed.
+
+## Completion
+
+- Completed: 2026-12-11
+- Commit: <to be filled in after the merge>
