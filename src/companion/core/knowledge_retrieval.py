@@ -1,5 +1,4 @@
 import logging
-import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 from enum import StrEnum
@@ -487,36 +486,6 @@ def format_knowledge_for_planner(number: int, entry: KnowledgeEntry, tier: Tier)
     return "\n".join(lines)
 
 
-def plain_words(text: str) -> str:
-    """Write text as lower-case words only, for matching a name in it.
-
-    Args:
-        text: E.g. '"Should" statements'.
-
-    Returns:
-        E.g. " should statements ", with a space at each end.
-    """
-    return f" {' '.join(re.findall(r'[a-z0-9]+', text.lower()))} "
-
-
-def point_names_an_idea(lookup: KnowledgeLookup) -> bool:
-    """Say whether a Planner's knowledge point names an idea.
-
-    It does when the Planner said so, or when the point uses a chosen
-    entry's name, whatever its case or punctuation.
-
-    Args:
-        lookup: What the Planner chose.
-
-    Returns:
-        True if the point names an idea.
-    """
-    point = plain_words(lookup.point)
-    return lookup.names_idea or any(
-        plain_words(chosen.name) in point for chosen in lookup.entries
-    )
-
-
 def never_say_lines(entries: Sequence[KnowledgeEntry]) -> list[str]:
     """List the lines a reply must never break: limitations and `not_when`.
 
@@ -574,9 +543,9 @@ def format_knowledge_for_reply(
     The reply never gets a raw entry. It gets the Planner's point, the
     "never say" lines of the entries behind it and, when the User asked
     where an idea comes from, the claims chosen with their sources and how
-    sure each is. While the User is overwhelmed a point that names an idea
-    is dropped; a point that only shapes a question stays, and claims they
-    asked about still go.
+    sure each is. While the User is overwhelmed every point is dropped,
+    named or not: they get company, not ideas. Claims they asked about
+    still go.
 
     Args:
         lookup: What the Planner chose.
@@ -590,7 +559,7 @@ def format_knowledge_for_reply(
     """
     if not entries:
         return ""
-    point = "" if overwhelmed and point_names_an_idea(lookup) else lookup.point
+    point = "" if overwhelmed else lookup.point
     claim_lines = chosen_claim_lines(lookup.claims, entries)
     if not point and not claim_lines:
         return ""

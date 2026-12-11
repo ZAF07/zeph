@@ -44,3 +44,32 @@ Target (owner, Q5, works the same in Casual):
 ## Blocked by
 
 None - can start immediately. Rebase on issue 03 if it lands first (shared Overwhelmed rule).
+
+## Comments
+
+### 11 Dec 2026 — built, branch `worktree-casual-says-substance`
+
+**What changed**
+- `casual_planner_prompt` (seed): "silent lens" and the "fit is strong" naming rule are gone. New "Say the substance" paragraph with both examples (Yes: "You can drop the expectation and keep the wish." / No, unless asked: "That's what the Stoics call the dichotomy of control."). One idea per reply, never mid-story, Read first all kept. The practice type rule reads the new input line. `knowledge_point` example and `point_names_idea` text updated. "What you are given" lists the practice line.
+- `core/casual_planner.py`: `describe_practice_use(tier)` adds one line after the knowledge entries: `PRACTICES_MAY_BE_TRIED` on a Tier with Act, `PRACTICES_EXPLAIN_ONLY` otherwise.
+- `core/knowledge_retrieval.py`: `format_knowledge_for_reply` drops every point while Overwhelmed; claims asked about still go. `point_names_an_idea` and `plain_words` removed (no other callers). Shared with the stage replies; issue 03's `may_voice_the_point` already blocks the Understand point while Overwhelmed, so both rules agree.
+- Migration 0187 reloads `casual_planner_prompt` with `reload_prompt_unless_edited` (previous seed hash `8b098c56…`). Renumbered from 0186 after issue 03 (0186) landed first.
+- Persona Eval: rules `says_the_substance` and `free_tier_practice_explains_only`, conversations `letting-friends-be` and `musts-on-the-free-tier` (the Eval User is on the starting, free Tier). **Not run** (Evals cost money; ask the owner).
+- Docs: ADR-0047 status, ADR-0050 status, CONTEXT.md (Knowledge Point, Knowledge Item, Knowledge Base type rule), `docs/message-pipeline/README.md` step 6.
+- Not changed: the Reflect and Act Stage Planner prompts still say "a point that names an idea is dropped" while Overwhelmed. Still true (now every point is), just less complete; left alone to stay in Track B's lane.
+
+**Prod prompt check (read-only, `ssh zeph-deploy`)**: prod at migration 0183; stored `casual_planner_prompt` sha256 = `6033577b…c19`, which is the seed migration 0185 replaces. Not edited by an Admin, so 0185 then 0187 reload it; no hand-merge steps needed.
+
+**Tests**: `tests/test_casual_knowledge_point.py` (new: practices line on free vs Act Tier; no point named or not while Overwhelmed; plain-words point in the reply's guidance; Hurting keeps the point), `tests/test_knowledge_for_planners.py` (claims still go while Overwhelmed; old "only a naming point is dropped" tests removed), `tests/test_typed_knowledge.py` (practice rule wording). Related run: 74 passed. `ruff check`, `ruff format --check`, `mypy src`: all pass.
+
+**/run evidence (worktree stack, real models, `CHAT_CHANNEL_ADAPTER=load_test`, Admin run User on the starting free Tier, no `user_tiers` row)**
+- Sent "my friends never check in on me unless they need something", then "I shouldn't be setting expectations on them. Gotta let them be who they are."
+- Model Call Log, second `casual_planner` call input: entries "The loneliness loop", "\"Should\" statements", "Solitude is not loneliness", then `Practices: explain only. Use a practice only to explain what is going on; never offer it as something to try.`
+- Plan: `knowledge` [2] ("Should" statements), `knowledge_point` "Say that wanting friends to check in is a wish, not a demand — what stings is the rule that they must — and they can drop the rule without having to drop the wish; letting people be who they are doesn't mean expecting nothing.", `point_names_idea` false, `opening` taken.
+- Reply: "I hear it, and I get why you'd go there. But wanting a friend to check in isn't the same as putting a demand on them. That's just... a wish. You can let people be who they are and still want more from them — letting go of the demand doesn't mean dropping the wish." / "Honestly it sounds like the hurt has quietly turned into a rule you're holding yourself to. Like the wanting itself is the thing you're not allowed." / "If it were allowed — if you didn't have to talk yourself out of it — what would you have wanted a friend to do?"
+- Says what the idea means for them, names no school, gives nothing to try. ✔
+
+**Code review (11 Dec 2026)**: Standards, no hard violations; Spec, no blocking gaps. Fixed: the Act-Tier practice line had an extra condition ("when they want help changing something") the spec didn't ask for; now just "Practices: you may offer one as something to try." Left as follow-ups, outside this issue's lane:
+- `point_names_idea` / `names_idea` is still asked for in four planner prompts and stored on plans, but no code reads it any more (the only reader was the Overwhelmed rule). Drop it, or keep it as a log of when a point names an idea.
+- The Understand, Reflect and Act Stage Planner prompts still say "while Overwhelmed, a point that names an idea is dropped". Still true (every point is now), just incomplete. Understand is Track A's.
+- "Never mid-story" is held by the prompt only, as before; no code drops a point mid-story.
