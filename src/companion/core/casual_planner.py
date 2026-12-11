@@ -75,7 +75,12 @@ from companion.core.models import (
     UserSnapshot,
 )
 from companion.core.move_outcomes import describe_move_outcome
-from companion.core.openings import read_opening_call, retry_note, settle_opening
+from companion.core.openings import (
+    prompt_asks_for_opening,
+    read_opening_call,
+    retry_note,
+    settle_opening,
+)
 from companion.core.past_day import PastDayTool
 from companion.core.platform_settings import (
     CASUAL_PLANNER_MODEL,
@@ -960,6 +965,7 @@ def take_the_opening(
     needs: Sequence[Need],
     due: DueCuriosities,
     overwhelmed: bool,
+    opening_asked_for: bool,
 ) -> CasualPlanForm | None:
     """Ask the Casual Planner for a plan that takes an Opening or validly holds back.
 
@@ -967,7 +973,8 @@ def take_the_opening(
     it but passes over a Life Map Curiosity that waited long enough
     (`retry_note`), is asked for once more, with a note. The second plan is
     used whatever it says; one that still holds back without a valid reason
-    keeps that as its Opening call, for the log.
+    keeps that as its Opening call, for the log. When the second call fails
+    or can't be read, the first plan is used.
 
     Args:
         ask_planner: Makes the planner's call with a description and reads
@@ -977,6 +984,9 @@ def take_the_opening(
         due: The Curiosities it may bring up.
         overwhelmed: Whether the Understanding reads them as Overwhelmed,
             which makes Overwhelmed a valid reason.
+        opening_asked_for: Whether the prompt in use asks the plan for its
+            Opening call; when it does, a plan that leaves it out counts
+            as holding back without a valid reason.
 
     Returns:
         The form to use, its Opening call settled (`settle_opening`); None
@@ -985,7 +995,7 @@ def take_the_opening(
     first = ask_planner(description)
     if first is None:
         return None
-    form = replace(first, opening=settle_opening(first.opening, overwhelmed))
+    form = with_settled_opening(first, overwhelmed, opening_asked_for)
     offered = offered_under(find_need(needs, form.need), due).offered
     note = retry_note(form, offered)
     if note is None:
@@ -993,7 +1003,26 @@ def take_the_opening(
     retried = ask_planner(f"{description}\n\n{note}")
     if retried is None:
         return form
-    return replace(retried, opening=settle_opening(retried.opening, overwhelmed))
+    return with_settled_opening(retried, overwhelmed, opening_asked_for)
+
+
+def with_settled_opening(
+    form: CasualPlanForm, overwhelmed: bool, opening_asked_for: bool
+) -> CasualPlanForm:
+    """Give a Casual Plan form the Opening call code agrees with.
+
+    Args:
+        form: The form, as read.
+        overwhelmed: Whether the Understanding reads them as Overwhelmed.
+        opening_asked_for: Whether the prompt in use asks for the call.
+
+    Returns:
+        The form with its Opening call settled (`settle_opening`).
+    """
+    return replace(
+        form,
+        opening=settle_opening(form.opening, overwhelmed, opening_asked_for),
+    )
 
 
 def settle_curiosities(
@@ -1551,8 +1580,10 @@ class CasualPlanner:
             needs,
             due,
             understanding.form.overwhelmed,
+            prompt_asks_for_opening(snapshot.settings.get(CASUAL_PLANNER_PROMPT)),
         )
         if model_form is None:
+            logger.warning("No Casual Plan could be made; using the fallback Need")
             need = fallback_need(needs)
             form = fallback_form(need)
         else:
@@ -1733,7 +1764,7 @@ class CasualPlanner:
                 tools=[self._past_day.tool_for(snapshot, on_past_day_read)],
             )
         except Exception:
-            logger.exception("The Casual Planner call failed; using the fallback Need")
+            logger.exception("The Casual Planner call failed")
             return None
         form = read_casual_plan_form(
             answer,
@@ -1743,7 +1774,5 @@ class CasualPlanner:
             check_in_kinds,
         )
         if form is None:
-            logger.warning(
-                "The Casual Plan form couldn't be read; using the fallback Need"
-            )
+            logger.warning("The Casual Plan form couldn't be read")
         return form

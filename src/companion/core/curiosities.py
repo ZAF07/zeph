@@ -103,7 +103,7 @@ from companion.core.usage import UsageRecordingChatModel
 logger = logging.getLogger(__name__)
 
 RECENTLY_RAISED_TO_SHOW = 10
-RAISED_FOR_PACE = 20
+RAISED_FOR_BACKING_OFF = 20
 CURIOSITY_WAIT_AGAIN_BY_DIRECTNESS: Mapping[Directness, Setting[timedelta]] = {
     Directness.GENTLE: CURIOSITY_WAIT_AGAIN_GENTLE,
     Directness.BALANCED: CURIOSITY_WAIT_AGAIN,
@@ -654,7 +654,9 @@ def waited_long_first(
         The Curiosities numbered from 1: first those that waited long
         enough, then the rest, each group in the order given.
     """
-    ordered = sorted(due, key=lambda curiosity: curiosity.id not in chats_waited)
+    waited_long = [curiosity for curiosity in due if curiosity.id in chats_waited]
+    the_rest = [curiosity for curiosity in due if curiosity.id not in chats_waited]
+    ordered = [*waited_long, *the_rest]
     return [
         NumberedCuriosity(number, curiosity, chats_waited.get(curiosity.id))
         for number, curiosity in enumerate(ordered, start=1)
@@ -994,7 +996,7 @@ class CuriosityRaiser:
         if (
             overwhelmed
             or len(raised_here) >= per_conversation
-            or self._backed_off(snapshot, conversation_id)
+            or not self._may_offer(snapshot, conversation_id)
         ):
             return due_here
         waiting = [
@@ -1007,21 +1009,21 @@ class CuriosityRaiser:
             due_here, offered=tuple(waited_long_first(waiting, chats_waited))
         )
 
-    def _backed_off(self, snapshot: UserSnapshot, conversation_id: UUID) -> bool:
-        """Check whether Zeph backed off for the rest of this Conversation.
+    def _may_offer(self, snapshot: UserSnapshot, conversation_id: UUID) -> bool:
+        """Check that Zeph hasn't backed off for the rest of this Conversation.
 
         Args:
             snapshot: The User being answered.
             conversation_id: The Conversation the Message is in.
 
         Returns:
-            True when the Admin-set number of Curiosities were brushed off
+            False when the Admin-set number of Curiosities were brushed off
             in a row, the last of them in this Conversation.
         """
         recently_raised = self._repositories.curiosities.list_recently_raised(
-            snapshot.user.id, RAISED_FOR_PACE
+            snapshot.user.id, RAISED_FOR_BACKING_OFF
         )
-        return not may_offer_curiosity(
+        return may_offer_curiosity(
             recently_raised,
             conversation_id,
             snapshot.settings.get(CURIOSITY_BRUSH_OFFS_TO_BACK_OFF),
@@ -1035,8 +1037,10 @@ class CuriosityRaiser:
     ) -> dict[UUID, int]:
         """Find the Life Map Curiosities that waited long enough to go first.
 
-        At most one Life Map Curiosity waits per User, so this is one count
-        query per reply.
+        One count query per waiting Life Map Curiosity: code keeps one per
+        User, plus any a Life Map Learning Aim left behind. Every
+        Conversation started since counts, also one where it couldn't be
+        asked.
 
         Args:
             snapshot: The User being answered.

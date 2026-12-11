@@ -763,7 +763,7 @@ def casual_planner_answer(
     point_names_idea: object = None,
     knowledge_claims: object = None,
     promised_topic: object = None,
-    opening: object = LEFT_OUT,
+    opening: object = "taken",
 ) -> str:
     """Build the form the Casual Planner model answers with.
 
@@ -815,8 +815,8 @@ def casual_planner_answer(
         promised_topic: What the reply does with the waiting Promised
             Topic, e.g. "not_today"; None leaves it out of the answer.
         opening: What it did about an Opening, e.g. "taken" or "mid_story",
-            or anything else a model might write there; left out of the
-            answer unless given.
+            or anything else a model might write there; `LEFT_OUT` leaves
+            it out of the answer.
 
     Returns:
         The form as JSON.

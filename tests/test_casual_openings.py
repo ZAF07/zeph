@@ -6,6 +6,7 @@ from fastapi.testclient import TestClient
 
 from companion.core.openings import LIFE_MAP_WAITED_NOTE, TAKE_THE_OPENING_NOTE
 from tests.fakes import (
+    LEFT_OUT,
     FakeAuthVerifier,
     FakeChatChannel,
     FakeClock,
@@ -22,6 +23,7 @@ from tests.telegram_helpers import (
 )
 from tests.test_curiosities import end_conversation, end_current_conversation
 from tests.test_model_call_log import list_traces, open_trace
+from tests.test_older_summaries import set_settings
 
 ASK_HIS_ENERGY = "Enjoy the news with them, then ask how his energy has been."
 ASK_WHAT_CHANGED = "Say it's a good sign, then ask what they think turned it around."
@@ -257,7 +259,7 @@ def test_overwhelmed_is_a_reason_only_when_the_understanding_says_so(
     assert logged_opening(client, auth_verifier) == "overwhelmed"
 
 
-def test_a_plan_that_says_nothing_about_the_opening_is_used_and_logs_none(
+def test_a_plan_that_leaves_the_opening_out_is_asked_again(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -266,9 +268,64 @@ def test_a_plan_that_says_nothing_about_the_opening_is_used_and_logs_none(
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
 
-    send(client, chat_model, clock, "hey", casual_planner_answer())
+    told = send(
+        client,
+        chat_model,
+        clock,
+        "hey",
+        casual_planner_answer(guidance=LIGHT_AND_ASK_NOTHING, opening=LEFT_OUT),
+        casual_planner_answer(guidance=ASK_WHAT_CHANGED, opening="taken"),
+    )
+
+    assert (
+        chat_model.casual_planner_calls[-1]
+        .history[0]
+        .text.endswith(TAKE_THE_OPENING_NOTE)
+    )
+    assert ASK_WHAT_CHANGED in told
+    assert logged_opening(client, auth_verifier) == "taken"
+
+
+def test_an_admins_prompt_without_the_opening_field_is_used_as_it_is(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    clock: FakeClock,
+    seeded_settings: dict[str, Any],
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    without_the_field = seeded_settings["casual_planner_prompt"].replace(
+        '"opening"', "the opening"
+    )
+    set_settings(client, auth_verifier, {"casual_planner_prompt": without_the_field})
+    chat_model.casual_planner_prompt = without_the_field
+
+    send(client, chat_model, clock, "hey", casual_planner_answer(opening=LEFT_OUT))
 
     assert logged_opening(client, auth_verifier) is None
+    assert len(chat_model.casual_planner_calls) == 1
+
+
+def test_while_they_are_overwhelmed_the_log_never_says_the_opening_was_taken(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    clock: FakeClock,
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    chat_model.script_understanding(understanding_answer(distress="overwhelmed"))
+
+    send(
+        client,
+        chat_model,
+        clock,
+        "I can't stop crying, it's too much",
+        casual_planner_answer(need="Be heard", opening="taken"),
+    )
+
+    assert logged_opening(client, auth_verifier) == "overwhelmed"
     assert len(chat_model.casual_planner_calls) == 1
 
 
@@ -284,7 +341,7 @@ def test_a_life_map_curiosity_that_waited_three_chats_gets_the_first_free_openin
     connect_telegram(client, auth_verifier, chat_channel)
     for chat in ("long day", "one", "two"):
         have_a_chat(client, chat_model, clock, scheduler, seeded_settings, chat)
-    send(client, chat_model, clock, "third chat", casual_planner_answer())
+    send(client, chat_model, clock, "third chat", casual_planner_answer(opening="busy"))
     third_chat_saw = chat_model.casual_planner_calls[-1].history[0].text
     end_current_conversation(chat_model, clock, scheduler, seeded_settings, [])
 

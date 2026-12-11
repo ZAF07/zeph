@@ -665,11 +665,11 @@ If you edit either before this deploys, your edit is kept. Then add by hand (ste
 4. Replace the whole "### 8. Hold a learning aim lightly" section with the seed's "### 8. Take every Opening" (the Opening definition with the prod examples, what is never an Opening, "two Openings in a row get two questions", the three reasons to hold back, and the new meaning of "never chase").
 5. In "### learning_aim", after the paragraph that ends "…deserves an opening today if any comes.", add the seed's paragraph that starts "One exception: a Life Map Curiosity marked "Has waited N chats"…".
 6. Add the seed's whole "### opening" section before "### guidance", and in "### guidance" replace the last paragraph ("When this reply takes an opening…") with the seed's ("At an Opening (`opening` is "taken")…").
-7. In "### bring_up", at the end of the Life Map paragraph, add "One marked "Has waited N chats" must be picked at the first free Opening: Zeph asks about every part of their life, not only what they bring up." (the seed also says "Overwhelmed" there where it said "upset").
+7. In "### bring_up", replace the Life Map paragraph ("A Life Map Curiosity is about a part of their life…") with the seed's: "You may also pick it at a calm, natural pause…" becomes "Pick it too at an Opening where nothing they raised is left unanswered…", and it ends "One marked "Has waited N chats" must be picked at the first free Opening: Zeph asks about every part of their life, not only what they bring up."
 8. In "## Final decision check", replace point 10 with the seed's, and add to the last paragraph "Asking toward the learning aim at an Opening is natural conversation, not an intervention."
 9. In "## Output", add `"opening": "taken",` after the `learning_aim` object, and the line "- `opening` is "taken", "mid_story", "busy", "leaving", "overwhelmed", "asked_to_stop" or "urgent_new_topic"." to the list under it.
 
-Without step 6 and 9 the plan has no `opening`, so code checks nothing and the Model Call Log shows no Opening line. Nothing breaks.
+Code holds a plan to its Opening call only when the stored prompt names the `"opening"` field. So without steps 6 and 9 code checks nothing and the Model Call Log shows no Opening line; nothing breaks. With them, a plan that leaves `opening` out counts as holding back without a valid reason.
 
 **Check-in prompt**
 

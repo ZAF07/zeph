@@ -19,6 +19,7 @@ from companion.core.models import (
 from companion.core.openings import (
     LIFE_MAP_WAITED_NOTE,
     TAKE_THE_OPENING_NOTE,
+    prompt_asks_for_opening,
     read_opening_call,
     retry_note,
     settle_opening,
@@ -87,10 +88,39 @@ def test_the_model_cannot_claim_the_code_only_value_as_a_reason() -> None:
 
 
 def test_overwhelmed_is_a_reason_only_while_the_understanding_says_so() -> None:
-    assert settle_opening(OpeningCall.OVERWHELMED, overwhelmed=True) == (
+    assert settle_opening(
+        OpeningCall.OVERWHELMED, overwhelmed=True, asked_for=True
+    ) == (OpeningCall.OVERWHELMED)
+    assert (
+        settle_opening(OpeningCall.OVERWHELMED, overwhelmed=False, asked_for=True)
+        == HELD_BACK
+    )
+
+
+@pytest.mark.parametrize("call", [OpeningCall.TAKEN, OpeningCall.MID_STORY, HELD_BACK])
+def test_while_overwhelmed_it_is_never_an_opening_whatever_the_plan_says(
+    call: OpeningCall,
+) -> None:
+    assert settle_opening(call, overwhelmed=True, asked_for=True) == (
         OpeningCall.OVERWHELMED
     )
-    assert settle_opening(OpeningCall.OVERWHELMED, overwhelmed=False) == HELD_BACK
+
+
+def test_a_plan_that_leaves_the_opening_out_holds_back_when_the_prompt_asks() -> None:
+    assert settle_opening(None, overwhelmed=False, asked_for=True) == HELD_BACK
+    assert settle_opening(None, overwhelmed=True, asked_for=True) == (
+        OpeningCall.OVERWHELMED
+    )
+
+
+@pytest.mark.parametrize("overwhelmed", [True, False])
+def test_a_prompt_without_the_field_is_never_held_to_it(overwhelmed: bool) -> None:
+    assert settle_opening(None, overwhelmed=overwhelmed, asked_for=False) is None
+
+
+def test_only_a_prompt_naming_the_field_asks_for_the_opening() -> None:
+    assert prompt_asks_for_opening('Answer with {"need": "...", "opening": "taken"}')
+    assert not prompt_asks_for_opening("Take every opening. Answer with JSON.")
 
 
 @pytest.mark.parametrize(
@@ -102,13 +132,12 @@ def test_overwhelmed_is_a_reason_only_while_the_understanding_says_so() -> None:
         OpeningCall.LEAVING,
         OpeningCall.ASKED_TO_STOP,
         OpeningCall.URGENT_NEW_TOPIC,
-        None,
     ],
 )
-def test_the_other_calls_stand_whatever_the_understanding_says(
-    call: OpeningCall | None,
+def test_the_other_calls_stand_while_they_are_not_overwhelmed(
+    call: OpeningCall,
 ) -> None:
-    assert settle_opening(call, overwhelmed=False) == call
+    assert settle_opening(call, overwhelmed=False, asked_for=True) == call
 
 
 def test_a_hold_back_with_no_valid_reason_is_asked_for_again() -> None:
@@ -154,7 +183,21 @@ def test_a_life_map_one_that_has_not_waited_long_never_forces_a_retry() -> None:
     assert retry_note(form, offered=(not_long,)) is None
 
 
-def test_asking_any_saved_curiosity_at_the_opening_is_enough() -> None:
+def test_asking_another_saved_curiosity_still_passes_the_life_map_one_over() -> None:
+    waited = NumberedCuriosity(1, life_map_curiosity(), chats_waited=3)
+    other = NumberedCuriosity(2, life_map_curiosity())
+    form = CasualPlanForm(
+        need="Just chatting",
+        opening=OpeningCall.TAKEN,
+        curiosities=(asked(other.curiosity),),
+    )
+
+    assert retry_note(form, offered=(waited, other)) == LIFE_MAP_WAITED_NOTE.format(
+        number=1, chats=3
+    )
+
+
+def test_asking_the_life_map_one_or_following_one_up_is_enough() -> None:
     waited = NumberedCuriosity(1, life_map_curiosity(), chats_waited=4)
     form = CasualPlanForm(
         need="Just chatting",

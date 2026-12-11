@@ -107,8 +107,8 @@ CHECK_INS_TOLD_TO_MODEL = 5
 CHECK_INS_LOOKED_BACK_FOR_LAST_SENT = 100
 MEMORY_INTRO = "What you remember about them:"
 BLOCKED_SKIP_REASON = "User has blocked the Companion on Telegram"
-FOLLOW_UP_SKIP_REASON = "A Journey Follow-up went out within the last {hours} hours"
-FOLLOW_UP_SKIP_REASON_START = FOLLOW_UP_SKIP_REASON.split(" within")[0]
+FOLLOW_UP_SKIP_REASON_START = "A Journey Follow-up went out"
+FOLLOW_UP_SKIP_REASON = FOLLOW_UP_SKIP_REASON_START + " within the last {hours} hours"
 NOT_SENT = "Zeph didn't send one"
 NOT_SENT_REASON_WORDS = {
     DAILY_LIMIT_SKIP_REASON: "daily limit reached",

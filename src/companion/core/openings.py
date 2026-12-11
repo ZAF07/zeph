@@ -5,6 +5,7 @@ from companion.core.curiosities import NumberedCuriosity
 from companion.core.models import CasualPlanForm, OpeningCall
 
 OPENING_KEY = "opening"
+OPENING_FIELD_IN_PROMPT = f'"{OPENING_KEY}"'
 CALLS_A_PLAN_MAY_MAKE = frozenset(OpeningCall) - {
     OpeningCall.HELD_BACK_WITHOUT_VALID_REASON
 }
@@ -26,6 +27,20 @@ LIFE_MAP_WAITED_NOTE = (
 )
 
 
+def prompt_asks_for_opening(prompt: str) -> bool:
+    """Say whether a Casual Planner prompt asks the plan for its Opening call.
+
+    An Admin-edited prompt without the field can't be held to it.
+
+    Args:
+        prompt: The Casual Planner prompt in use.
+
+    Returns:
+        True when the prompt names the "opening" field.
+    """
+    return OPENING_FIELD_IN_PROMPT in prompt
+
+
 def read_opening_call(parsed: Mapping[str, Any]) -> OpeningCall | None:
     """Read what a Casual Plan says it did about an Opening.
 
@@ -33,9 +48,9 @@ def read_opening_call(parsed: Mapping[str, Any]) -> OpeningCall | None:
         parsed: The Casual Planner model's JSON form.
 
     Returns:
-        None when the form has no "opening" at all (a prompt without the
-        field); the listed value it gave; otherwise held back without a
-        valid reason, since anything else is not a reason to hold back.
+        None when the form has no "opening" at all; the listed value it
+        gave; otherwise held back without a valid reason, since anything
+        else is not a reason to hold back.
     """
     if OPENING_KEY not in parsed:
         return None
@@ -51,18 +66,29 @@ def read_opening_call(parsed: Mapping[str, Any]) -> OpeningCall | None:
     return call
 
 
-def settle_opening(call: OpeningCall | None, overwhelmed: bool) -> OpeningCall | None:
+def settle_opening(
+    call: OpeningCall | None, overwhelmed: bool, asked_for: bool
+) -> OpeningCall | None:
     """Keep a plan's Opening call only when code agrees it holds.
 
     Args:
         call: What the plan said; None when it didn't say.
         overwhelmed: Whether the Understanding reads them as Overwhelmed.
+        asked_for: Whether the prompt in use asks the plan for its Opening
+            call (`prompt_asks_for_opening`).
 
     Returns:
-        The call; held back without a valid reason when it said Overwhelmed
-        and the Understanding doesn't.
+        None when the prompt doesn't ask for it and the plan didn't say.
+        Otherwise: Overwhelmed whenever the Understanding says so, since
+        that is never an Opening; held back without a valid reason when the
+        plan left it out, or said Overwhelmed and the Understanding
+        doesn't; the plan's call in every other case.
     """
-    if call == OpeningCall.OVERWHELMED and not overwhelmed:
+    if call is None and not asked_for:
+        return None
+    if overwhelmed:
+        return OpeningCall.OVERWHELMED
+    if call is None or call == OpeningCall.OVERWHELMED:
         return OpeningCall.HELD_BACK_WITHOUT_VALID_REASON
     return call
 
@@ -78,18 +104,21 @@ def retry_note(
 
     Returns:
         A note when it held back without a valid reason, or took the Opening
-        but asked no saved Curiosity while a Life Map one that waited long
-        enough was offered; None when the plan is used as it is.
+        but passed over a Life Map Curiosity that waited long enough; None
+        when the plan is used as it is. Following up a Curiosity already
+        asked in the Conversation comes before the Life Map one.
     """
     if form.opening == OpeningCall.HELD_BACK_WITHOUT_VALID_REASON:
         return TAKE_THE_OPENING_NOTE
-    asks_a_saved_one = bool(form.curiosities) or form.follow_up_curiosity
-    if form.opening != OpeningCall.TAKEN or asks_a_saved_one:
+    if form.opening != OpeningCall.TAKEN or form.follow_up_curiosity:
         return None
     waited_long = next(
         (item for item in offered if item.chats_waited is not None), None
     )
     if waited_long is None:
+        return None
+    asked_ids = {chosen.curiosity_id for chosen in form.curiosities}
+    if waited_long.curiosity.id in asked_ids:
         return None
     return LIFE_MAP_WAITED_NOTE.format(
         number=waited_long.number, chats=waited_long.chats_waited
