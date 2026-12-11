@@ -15,8 +15,8 @@ that gap. Backing off after brush-offs in a row stays
 (`curiosity_brush_offs_to_back_off`). The new `life_map_chats_to_wait` loads
 from the seed.
 
-Revision ID: 0179
-Revises: 0178
+Revision ID: 0180
+Revises: 0179
 Create Date: 2026-12-11
 """
 
@@ -28,8 +28,8 @@ from alembic import op
 
 from companion.adapters.postgres.prompt_reload import reload_prompt_unless_edited
 
-revision: str = "0179"
-down_revision: str | None = "0178"
+revision: str = "0180"
+down_revision: str | None = "0179"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 

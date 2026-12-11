@@ -649,11 +649,11 @@ Without them, the Understand planner isn't told that Hurting is no reason to hol
 
 No other prompt changes. The Director, the Casual Planner and the Stage Planners are told about a waiting Promised Topic by a note code adds to what they are given, so their prompts (your edited Understand Stage Planner prompt included) stay as they are.
 
-### 0179: the Casual Planner takes every Opening (11 Dec 2026)
+### 0180: the Casual Planner takes every Opening (11 Dec 2026)
 
-0179 changes two prompts (moment-to-journey issue 04): `casual_planner_prompt` and `check_in_prompt`. Each reloads only if you never edited it.
+0180 changes two prompts (moment-to-journey issue 04): `casual_planner_prompt` and `check_in_prompt`. Each reloads only if you never edited it.
 
-Checked read-only on 11 Dec 2026 (prod at 0176): prod's `casual_planner_prompt` is `8ee524cc…`, the seed 0178 replaces, so 0178 reloads it to `1643dc49…` and 0179 reloads it again. Prod's `check_in_prompt` is `79fb9bdf…`, the seed 0179 replaces. So both load by themselves and there is nothing to merge. After the deploy, check the log says nothing for them: `docker compose logs backend | grep "Kept the stored"`.
+Checked read-only on 11 Dec 2026 (prod at 0176): prod's `casual_planner_prompt` is `8ee524cc…`, the seed 0178 replaces, so 0178 reloads it to `1643dc49…` and 0180 reloads it again (0179, Promised Topics, doesn't touch it). Prod's `check_in_prompt` is `79fb9bdf…`, the seed 0180 replaces. So both load by themselves and there is nothing to merge. After the deploy, check the log says nothing for them: `docker compose logs backend | grep "Kept the stored"`.
 
 If you edit either before this deploys, your edit is kept. Then add by hand (step 6):
 
@@ -675,6 +675,6 @@ Code holds a plan to its Opening call only when the stored prompt names the `"op
 
 Add after "…including their recent Conversations.": "A recent Check-in shown as "Zeph didn't send one" was Zeph's own choice, for the reason given: they never saw it, so it says nothing about them. Only "no reply" means they didn't answer."
 
-0179 also deletes four settings (their stored values are logged first: `docker compose logs backend | grep "retired setting"`): `curiosity_replies_between`, `curiosity_replies_between_gentle`, `curiosity_replies_between_direct` and `curiosity_back_off_days`. Prod holds 3, 4, 2 and 3. There is no fixed gap between Curiosities any more. The new setting `life_map_chats_to_wait` (3) loads from the seed.
+0180 also deletes four settings (their stored values are logged first: `docker compose logs backend | grep "retired setting"`): `curiosity_replies_between`, `curiosity_replies_between_gentle`, `curiosity_replies_between_direct` and `curiosity_back_off_days`. Prod holds 3, 4, 2 and 3. There is no fixed gap between Curiosities any more. The new setting `life_map_chats_to_wait` (3) loads from the seed.
 
 Prod note: `curiosities_per_conversation` is 5 and `curiosities_per_reply` is 5 there (read 11 Dec 2026). With no gap, a chat can now ask up to 5 saved Curiosities, one Opening after another. Lower `curiosities_per_conversation` on the Dashboard if that feels like too many.

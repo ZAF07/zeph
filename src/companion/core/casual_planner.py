@@ -65,8 +65,8 @@ from companion.core.models import (
     Move,
     MoveOutcome,
     Need,
-    PromisedTopicChoice,
     OpeningCall,
+    PromisedTopicChoice,
     ThreadLeftAlone,
     ThreadReaction,
     ThreadToBringUp,
@@ -997,7 +997,7 @@ def take_the_opening(
         return None
     form = with_settled_opening(first, overwhelmed, opening_asked_for)
     offered = offered_under(find_need(needs, form.need), due).offered
-    note = retry_note(form, offered)
+    note = retry_note(form, offered, due.promised is not None)
     if note is None:
         return form
     retried = ask_planner(f"{description}\n\n{note}")
@@ -1087,7 +1087,7 @@ def put_promised_topic_in_plan(
     """Make the reply raise the waiting Promised Topic, whatever the form chose.
 
     Code does this, so the model can't drop it: the Need's way with
-    Curiosities, the pace and a reply that asks why don't hold it back.
+    Curiosities, backing off and a reply that asks why don't hold it back.
 
     Args:
         form: The form, its Curiosities settled.
@@ -1487,8 +1487,8 @@ class CasualPlanner:
         or, while Admins hold Curiosities back then, in a reply that asks why;
         under a Need that asks by default, why none was asked is saved
         with the form. A waiting Promised Topic is put in the plan by code
-        (`put_promised_topic_in_plan`). A plan that holds back at an Opening without a
-        listed reason, or passes over a Life Map Curiosity that waited long
+        (`put_promised_topic_in_plan`). A plan that holds back at an Opening
+        without a listed reason, or passes over a Life Map Curiosity that waited long
         enough, is asked for once more (`take_the_opening`); one that still
         holds back is logged as held back without a valid reason. An
         unreadable form or a

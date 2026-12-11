@@ -94,23 +94,33 @@ def settle_opening(
 
 
 def retry_note(
-    form: CasualPlanForm, offered: Sequence[NumberedCuriosity]
+    form: CasualPlanForm,
+    offered: Sequence[NumberedCuriosity],
+    promised_topic_waits: bool = False,
 ) -> str | None:
     """Say what to tell the Casual Planner when its plan must be made again.
 
     Args:
         form: The plan's form, its Opening call settled (`settle_opening`).
         offered: The Curiosities it could ask under the Need it picked.
+        promised_topic_waits: Whether a Promised Topic waits to be raised in
+            this reply; it comes first, so the Opening isn't free.
 
     Returns:
         A note when it held back without a valid reason, or took the Opening
         but passed over a Life Map Curiosity that waited long enough; None
-        when the plan is used as it is. Following up a Curiosity already
-        asked in the Conversation comes before the Life Map one.
+        when the plan is used as it is. A waiting Promised Topic, and
+        following up a Curiosity already asked in the Conversation, come
+        before the Life Map one.
     """
     if form.opening == OpeningCall.HELD_BACK_WITHOUT_VALID_REASON:
         return TAKE_THE_OPENING_NOTE
-    if form.opening != OpeningCall.TAKEN or form.follow_up_curiosity:
+    opening_is_free = (
+        form.opening == OpeningCall.TAKEN
+        and not form.follow_up_curiosity
+        and not promised_topic_waits
+    )
+    if not opening_is_free:
         return None
     waited_long = next(
         (item for item in offered if item.chats_waited is not None), None

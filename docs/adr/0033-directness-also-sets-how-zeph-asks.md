@@ -2,7 +2,7 @@
 
 Status: accepted (the owner, 25 and 26 Nov 2026). Built: pattern pipeline issue 40.
 
-Changed by ADR-0049 (11 Dec 2026, built in moment-to-journey issue 04, migration 0179): there is no fixed gap between Curiosities any more, so directness no longer sets how often Zeph asks (the fourth point below, and the doubling after brush-offs). It still sets how Zeph asks. Backing off after brush-offs in a row stays, for the rest of that Conversation.
+Changed by ADR-0049 (11 Dec 2026, built in moment-to-journey issue 04, migration 0180): there is no fixed gap between Curiosities any more, so directness no longer sets how often Zeph asks (the fourth point below, and the doubling after brush-offs). It still sets how Zeph asks. Backing off after brush-offs in a row stays, for the rest of that Conversation.
 
 A User sets how direct Zeph is: gentle, balanced or direct. It was only about the **Read**: how soon and how plainly Zeph says its view (decision 7 of the pattern pipeline grill). The Agenda never read it, so a gentle User and a direct one got the same questions, in the same order, at the same pace. A User who picks "direct" expects it to cover how Zeph asks too, and a gentle one deserves more room.
 

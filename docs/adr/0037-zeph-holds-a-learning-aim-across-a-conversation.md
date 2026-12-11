@@ -2,7 +2,7 @@
 
 Status: accepted (the owner, 1 Dec 2026, zeph-more-intentional grill). Built in part: issue 01 (the Learning Aim held across a Conversation, `reply_plan_prompt` rebuilt on the owner's prod prompt, 1 Dec 2026), issue 02 (due Curiosities weighed, 1 Dec 2026), issue 03 (the aim carried over a break and into Check-ins, 1 Dec 2026) issue 04 (what an aim learns is kept at Conversation end and a learned Curiosity is never asked again, 2 Dec 2026) and issue 05 (the aim's word-free shape and the Conversation end's counts on the trace page, 2 Dec 2026). Amends ADR-0026 and ADR-0036. Every decision: `.scratch/zeph-more-intentional/grill-decisions.md`.
 
-Changed by ADR-0049 (11 Dec 2026, built in moment-to-journey issue 04, migration 0179): the aim is no longer asked toward "only at an opening" and left to wait. At every Opening the reply asks toward it unless a listed reason holds, and code checks the plan. "Never chase" now means not again after a brush-off and never cutting in mid-story. A Life Map Curiosity that waited 3 Conversations gets the first free Opening.
+Changed by ADR-0049 (11 Dec 2026, built in moment-to-journey issue 04, migration 0180): the aim is no longer asked toward "only at an opening" and left to wait. At every Opening the reply asks toward it unless a listed reason holds, and code checks the plan. "Never chase" now means not again after a brush-off and never cutting in mid-story. A Life Map Curiosity that waited 3 Conversations gets the first free Opening.
 
 Changed by ADR-0038 (4 Dec 2026): there are no Agenda aims any more. Due Curiosities are ordered last day today, then tomorrow, then guesses, then the rest, with Fill a gap ones last in their group. The rest stands.
 

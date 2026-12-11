@@ -11,7 +11,7 @@ from tests.test_photo_viewing import stored_setting
 from tests.test_planner_split_cleanup_migration import run
 from tests.test_understanding_migrations import downgrade_to
 
-BEFORE = "0178"
+BEFORE = "0179"
 NEW_TEXT = {
     "casual_planner_prompt": "### 8. Take every Opening",
     "check_in_prompt": "was Zeph's own choice",
@@ -44,7 +44,7 @@ OLD_LEARNING_AIM_RULE = (
 def previous_prompt(key: str) -> str:
     """The seed text the migration replaces."""
     return (
-        Path(__file__).parent / "seed_prompts_before_0179" / f"{key}.txt"
+        Path(__file__).parent / "seed_prompts_before_0180" / f"{key}.txt"
     ).read_text()
 
 

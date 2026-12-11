@@ -176,6 +176,13 @@ def test_a_taken_opening_that_skips_a_long_waited_life_map_one_is_asked_again() 
     )
 
 
+def test_a_waiting_promised_topic_comes_before_the_life_map_one() -> None:
+    waited = NumberedCuriosity(1, life_map_curiosity(), chats_waited=3)
+    form = CasualPlanForm(need="Just chatting", opening=OpeningCall.TAKEN)
+
+    assert retry_note(form, offered=(waited,), promised_topic_waits=True) is None
+
+
 def test_a_life_map_one_that_has_not_waited_long_never_forces_a_retry() -> None:
     not_long = NumberedCuriosity(1, life_map_curiosity())
     form = CasualPlanForm(need="Just chatting", opening=OpeningCall.TAKEN)

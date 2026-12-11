@@ -957,7 +957,7 @@ class CuriosityRaiser:
             topics they asked to drop are always there; while they are
             overwhelmed it may not be followed up. A Promised Topic whose
             time has come is there unless they are overwhelmed or this
-            Conversation already raised one: it skips the pace and the
+            Conversation already raised one: it skips backing off and the
             per-Conversation limit.
         """
         store = self._repositories.curiosities
