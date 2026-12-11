@@ -264,8 +264,14 @@ class ReplyService:
                 ),
                 director_reason=direction.reason,
                 promised_topic=describe_promised_topic_for_stage_planner(due.promised),
-                lead=describe_lead_for_stage_planner(
-                    self._curiosity_raiser.lead_of_chat(due, message.conversation_id)
+                lead=(
+                    ""
+                    if direction.journey_id == direction.due_journey_id
+                    else describe_lead_for_stage_planner(
+                        self._curiosity_raiser.lead_of_chat(
+                            due, message.conversation_id
+                        )
+                    )
                 ),
             )
             if isinstance(planned_stage, HeldBack):

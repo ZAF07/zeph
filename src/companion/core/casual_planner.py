@@ -1884,7 +1884,7 @@ class CasualPlanner:
         knowledge_entries: dict[int, KnowledgeEntry],
         check_in_kinds: Sequence[CheckInKind],
         on_past_day_read: Callable[[str], None],
-        patterns: Collection[int] = (),
+        pattern_numbers: Collection[int] = (),
     ) -> CasualPlanForm | None:
         """Ask the model to fill in the form, with the Outlook before the prompt.
 
@@ -1900,7 +1900,7 @@ class CasualPlanner:
             check_in_kinds: The Check-in Kinds it was offered.
             on_past_day_read: Called with what each call of the past-day
                 tool read.
-            patterns: The numbers of the Patterns it was shown.
+            pattern_numbers: The numbers of the Patterns it was shown.
 
         Returns:
             The form; None if the call failed or the answer can't be read.
@@ -1930,7 +1930,7 @@ class CasualPlanner:
             due,
             knowledge_entries,
             check_in_kinds,
-            patterns,
+            pattern_numbers,
         )
         if form is None:
             logger.warning("The Casual Plan form couldn't be read")

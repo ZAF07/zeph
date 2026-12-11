@@ -310,6 +310,32 @@ def lead_aim_is_closed(aim: LearningAim) -> bool:
     )
 
 
+def is_own_lead_aim(aim: LearningAim | None) -> bool:
+    """Say whether a Learning Aim holds a Lead the chat set itself.
+
+    Args:
+        aim: The Learning Aim; None for none.
+
+    Returns:
+        True for a Lead's aim that points at no carried-over Lead Curiosity.
+    """
+    return aim is not None and is_lead_aim(aim) and aim.curiosity_id is None
+
+
+def lead_was_brushed_off(casual_plans: Sequence[CasualPlan]) -> bool:
+    """Say whether a plan of the chat said they brushed its Lead off.
+
+    Args:
+        casual_plans: The Conversation's Casual Plans, oldest first.
+
+    Returns:
+        True when one of them holds the choice "asked to stop".
+    """
+    return any(
+        plan.form.lead_choice == LeadChoice.ASKED_TO_STOP for plan in casual_plans
+    )
+
+
 def chat_lead(
     earlier: Sequence[CasualPlan],
     carried: Curiosity | None,
@@ -341,15 +367,19 @@ def chat_lead(
     last_aim = lead_aims[-1] if lead_aims else None
     asked = carried is None and any(choice in PUSHES for choice in choices)
     not_asking = choices if not asked else []
+    raised_moments = [
+        item.moment for plan in earlier for item in plan.form.curiosities if item.lead
+    ]
     return ChatLead(
         moment=(last_aim.moment if last_aim else "")
         or (carried.moment if carried and carried.moment else "")
+        or (raised_moments[-1] if raised_moments else "")
         or (last_aim.aim if last_aim else ""),
         learned_so_far=last_aim.learned_so_far if last_aim else (),
         carried=carried,
         replies_without_asking=len(not_asking),
         asked=asked,
-        closed=LeadChoice.ASKED_TO_STOP in choices
+        closed=lead_was_brushed_off(earlier)
         or (last_aim is not None and lead_aim_is_closed(last_aim)),
         waits_for_promised_topic=promised_topic_takes_the_push,
     )
@@ -464,21 +494,21 @@ def settle_lead(
         one Lead per chat. With one open (or set by this form), it says
         what the reply does with it (`decide_lead_choice`); a brush-off,
         also of a Lead already asked, closes it and sets the Lead's aim
-        aside as brushed off; a push is the reply's
-        only question, so it asks no other Curiosity; and a push on a
-        carried-over Lead puts its Curiosity in the plan, with the aim
-        pointing at it.
+        aside as brushed off; while a carried-over Lead is open, the
+        Lead's aim points at its Curiosity, so the chat's end never
+        writes a second one; a push is the reply's only question, so it
+        asks no other Curiosity; and a push on a carried-over Lead puts
+        its Curiosity in the plan.
     """
     aim = form.learning_aim
     sets_lead = is_lead_aim(aim)
     if lead is None and not sets_lead:
         return replace(form, lead_choice=None)
     if lead is not None and lead.closed:
-        second_lead = aim is not None and sets_lead
         return replace(
             form,
             lead_choice=None,
-            learning_aim=without_lead(aim) if second_lead and aim else aim,
+            learning_aim=without_lead(aim) if aim is not None and sets_lead else aim,
         )
     brushed_off = form.lead_choice == LeadChoice.ASKED_TO_STOP and not overwhelmed
     if lead is not None and lead.asked and not brushed_off:
@@ -494,29 +524,23 @@ def settle_lead(
         aim = replace(
             aim, status=LearningAimStatus.SET_ASIDE, changed_because=BRUSHED_OFF
         )
+    carried = lead.carried if lead is not None else None
+    if carried is not None and aim is not None and sets_lead:
+        aim = replace(
+            aim,
+            source=LearningAimSource.CURIOSITY,
+            curiosity_id=carried.id,
+            curiosity_question=carried.question,
+            moment=aim.moment or carried.moment or "",
+        )
     settled = replace(form, lead_choice=choice, learning_aim=aim)
     if choice not in PUSHES:
         return settled
-    pushing = replace(
-        settled, curiosities=(), curiosity_not_asked_why="", follow_up_curiosity=False
-    )
-    carried = lead.carried if lead is not None else None
-    if carried is None:
-        return pushing
     return replace(
-        pushing,
-        curiosities=(lead_in_plan(carried),),
-        learning_aim=(
-            replace(
-                aim,
-                source=LearningAimSource.CURIOSITY,
-                curiosity_id=carried.id,
-                curiosity_question=carried.question,
-                moment=aim.moment or carried.moment or "",
-            )
-            if aim is not None and sets_lead
-            else aim
-        ),
+        settled,
+        curiosities=() if carried is None else (lead_in_plan(carried),),
+        curiosity_not_asked_why="",
+        follow_up_curiosity=False,
     )
 
 

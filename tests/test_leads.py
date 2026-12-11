@@ -586,3 +586,55 @@ def test_a_promised_topic_takes_the_chats_one_push_and_the_lead_waits(
     assert LEAD_CARRIED not in reply_told(world)
     lead = stored(world, LEAD_QUESTION)
     assert (lead["state"], lead["times_raised"]) == ("waiting", 0)
+
+
+def test_a_carried_lead_held_for_a_reply_is_still_raised_as_its_curiosity(
+    world: World,
+) -> None:
+    store_lead(world)
+    chat(world, "and then guess what", learning_aim=lead_aim(), lead="mid_story")
+    aim = plans(world)[-1]["learning_aim"]
+    assert aim["source"] == "curiosity"
+
+    planner_saw = chat(world, "so that was that", learning_aim=lead_aim(), lead="ask")
+
+    assert LEAD_FROM_EARLIER_CHAT in planner_saw
+    assert LEAD_CARRIED in reply_told(world)
+    lead = stored(world, LEAD_QUESTION)
+    assert (lead["state"], lead["times_raised"]) == ("raised", 1)
+    end_chat(world)
+    assert len(leads(world)) == 1
+
+
+def test_a_carried_lead_never_raised_in_a_chat_is_not_written_twice(
+    world: World,
+) -> None:
+    store_lead(world)
+    chat(world, "and then guess what", learning_aim=lead_aim(), lead="mid_story")
+
+    end_chat(world)
+
+    [lead] = leads(world)
+    assert (lead["state"], lead["times_raised"]) == ("waiting", 0)
+
+
+def test_after_a_carried_lead_is_asked_the_planner_is_told_its_moment(
+    world: World,
+) -> None:
+    store_lead(world)
+    chat(world, "morning!", lead="ask")
+
+    planner_saw = chat(world, "hmm", curiosity_taken="changed_subject")
+
+    assert LEAD_ASKED_FOR_CASUAL_PLANNER.format(moment=MOMENT) in planner_saw
+
+
+def test_a_brush_off_said_on_a_reply_with_another_aim_saves_no_curiosity(
+    world: World,
+) -> None:
+    share_the_moment(world, lead="ask")
+
+    chat(world, "I'd rather not get into it", lead="asked_to_stop")
+    end_chat(world)
+
+    assert leads(world) == []

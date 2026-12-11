@@ -29,7 +29,9 @@ from companion.core.leads import (
     describe_lead_why,
     is_lead,
     is_lead_aim,
+    is_own_lead_aim,
     lead_to_raise,
+    lead_was_brushed_off,
     settle_raised_lead,
 )
 from companion.core.life_map import list_life_areas, read_life_area, whole_life_map
@@ -1009,7 +1011,8 @@ class CuriosityRaiser:
             else promised_topic_to_raise(all_waiting, raised_here, snapshot.local_now)
         )
         lead_set_here = any(
-            is_lead_aim(casual_plan.form.learning_aim) for casual_plan in casual_plans
+            is_own_lead_aim(casual_plan.form.learning_aim)
+            for casual_plan in casual_plans
         )
         due_here = DueCuriosities(
             offered=(),
@@ -2103,6 +2106,31 @@ def describe_promise(curiosity: Curiosity) -> str:
     return f"; a Promised Topic, to raise {when}"
 
 
+def with_lead_brush_off(
+    held_aims: Sequence[AimAsItLastStood], lead_brushed_off: bool
+) -> list[AimAsItLastStood]:
+    """Mark a chat's Lead aims brushed off when a plan said they brushed it off.
+
+    A plan may say so in its "lead" choice alone, on a reply that holds
+    another aim.
+
+    Args:
+        held_aims: The Learning Aims held in the Conversation.
+        lead_brushed_off: Whether a plan said they brushed the Lead off
+            (`lead_was_brushed_off`).
+
+    Returns:
+        The aims, each Lead's marked brushed off when they did, so no
+        Curiosity is written for it.
+    """
+    return [
+        replace(held, brushed_off=True)
+        if lead_brushed_off and is_lead_aim(held.aim)
+        else held
+        for held in held_aims
+    ]
+
+
 def describe_lead(curiosity: Curiosity) -> str:
     """Say that a Curiosity is a Lead, for the keeping model.
 
@@ -2574,7 +2602,10 @@ class CuriosityKeeper:
                 enumerate(
                     [
                         held
-                        for held in aims_held_in(casual_plans)
+                        for held in with_lead_brush_off(
+                            aims_held_in(casual_plans),
+                            lead_was_brushed_off(casual_plans),
+                        )
                         if held.aim.source != LearningAimSource.ENGAGING
                     ],
                     start=1,
