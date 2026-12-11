@@ -340,20 +340,13 @@ CURIOSITIES_PER_CONVERSATION = Setting(
 )
 CURIOSITIES_WAITING_LIMIT = Setting("curiosities_waiting_limit", read_whole_number)
 CURIOSITY_ASK_BY = Setting("curiosity_ask_by_days", read_days)
-CURIOSITY_REPLIES_BETWEEN = Setting("curiosity_replies_between", read_whole_number)
-CURIOSITY_REPLIES_BETWEEN_GENTLE = Setting(
-    "curiosity_replies_between_gentle", read_whole_number
-)
-CURIOSITY_REPLIES_BETWEEN_DIRECT = Setting(
-    "curiosity_replies_between_direct", read_whole_number
-)
 CURIOSITIES_PER_REPLY = Setting("curiosities_per_reply", read_whole_number)
 CURIOSITY_HELD_WHEN_ASKING_WHY = Setting("curiosity_held_when_asking_why", read_on_off)
 FOLLOW_UPS_PER_CONVERSATION = Setting("follow_ups_per_conversation", read_whole_number)
 CURIOSITY_BRUSH_OFFS_TO_BACK_OFF = Setting(
     "curiosity_brush_offs_to_back_off", read_whole_number
 )
-CURIOSITY_BACK_OFF = Setting("curiosity_back_off_days", read_days)
+LIFE_MAP_CHATS_TO_WAIT = Setting("life_map_chats_to_wait", read_whole_number)
 CURIOSITY_CHECK_INS_PER_WEEK = Setting(
     "curiosity_check_ins_per_week", read_whole_number
 )
@@ -2077,42 +2070,6 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         ),
     ),
     EditableSetting(
-        CURIOSITY_REPLIES_BETWEEN.key,
-        "Fewest replies between Curiosities: balanced",
-        SettingKind.WHOLE_NUMBER,
-        minimum=1,
-        maximum=50,
-        hint=(
-            "How many replies must pass after a Curiosity is raised, in any "
-            "Conversation, before another is offered to the Casual Planner. For a "
-            "User set to balanced; gentle and direct have their own."
-        ),
-    ),
-    EditableSetting(
-        CURIOSITY_REPLIES_BETWEEN_GENTLE.key,
-        "Fewest replies between Curiosities: gentle",
-        SettingKind.WHOLE_NUMBER,
-        minimum=1,
-        maximum=50,
-        hint=(
-            "The same number for a User set to gentle: higher means Zeph's "
-            "own questions come further apart. It still doubles while Zeph "
-            "backs off after brush-offs."
-        ),
-    ),
-    EditableSetting(
-        CURIOSITY_REPLIES_BETWEEN_DIRECT.key,
-        "Fewest replies between Curiosities: direct",
-        SettingKind.WHOLE_NUMBER,
-        minimum=1,
-        maximum=50,
-        hint=(
-            "The same number for a User set to direct: lower means Zeph's "
-            "own questions come closer together. It still doubles while Zeph "
-            "backs off after brush-offs."
-        ),
-    ),
-    EditableSetting(
         FOLLOW_UPS_PER_CONVERSATION.key,
         "Most follow-up questions per Conversation",
         SettingKind.WHOLE_NUMBER,
@@ -2131,19 +2088,20 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         maximum=10,
         hint=(
             "After this many Curiosities brushed off in a row, none is offered for "
-            "the rest of the Conversation and the spacing doubles. One engaged "
-            "answer ends it."
+            "the rest of the Conversation. The next Conversation may ask again, "
+            "and one engaged answer ends it."
         ),
     ),
     EditableSetting(
-        CURIOSITY_BACK_OFF.key,
-        "Days of doubled spacing",
+        LIFE_MAP_CHATS_TO_WAIT.key,
+        "Chats a Life Map Curiosity waits",
         SettingKind.WHOLE_NUMBER,
         minimum=1,
-        maximum=60,
+        maximum=20,
         hint=(
-            "How long the fewest replies between Curiosities stays doubled after "
-            "Zeph backs off, counted from the last brush-off."
+            "Once a Life Map Curiosity has waited through this many "
+            "Conversations without being asked, Zeph asks it at the first "
+            "free Opening."
         ),
     ),
     EditableSetting(

@@ -677,6 +677,7 @@ class CasualPlanShapeResponse(BaseModel):
     curiosities_offered: int | None
     curiosity_asked: bool | None
     learning_aim: LearningAimShapeResponse | None
+    opening: str | None
 
 
 class CheckInShapeResponse(BaseModel):
@@ -1153,6 +1154,7 @@ def to_casual_plan_shape_response(shape: CasualPlanShape) -> CasualPlanShapeResp
             if shape.learning_aim
             else None
         ),
+        opening=shape.opening.value if shape.opening else None,
     )
 
 

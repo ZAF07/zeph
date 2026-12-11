@@ -196,6 +196,7 @@ from companion.core.models import (
     ObservationType,
     OccasionFacts,
     OfferedTool,
+    OpeningCall,
     OwnTier,
     Pattern,
     PatternEvidence,
@@ -1467,6 +1468,33 @@ class PostgresConversationRepository:
             ).all()
         return {row.user_id: _to_conversation(row) for row in rows}
 
+    def count_started_since(
+        self, user_id: UUID, since: datetime, except_conversation_id: UUID
+    ) -> int:
+        """Count a User's Conversations started after a time, but for one.
+
+        Args:
+            user_id: The User's ID.
+            since: The time; Conversations started at it or before are left
+                out.
+            except_conversation_id: A Conversation never counted: the one
+                being answered.
+
+        Returns:
+            How many there are.
+        """
+        with self._database.connect() as connection:
+            count = connection.execute(
+                select(func.count())
+                .select_from(conversations)
+                .where(
+                    conversations.c.user_id == user_id,
+                    conversations.c.started_at > since,
+                    conversations.c.id != except_conversation_id,
+                )
+            ).scalar_one()
+        return int(count)
+
     def add(self, conversation: Conversation) -> None:
         """Save a new Conversation.
 
@@ -2598,27 +2626,6 @@ class PostgresCasualPlanRepository:
                 )
             )
 
-    def count_since(self, user_id: UUID, since: datetime) -> int:
-        """Count the Casual Plans made for a User after a time, in any Conversation.
-
-        Args:
-            user_id: The User's ID.
-            since: The time; Casual Plans made at it or before are left out.
-
-        Returns:
-            How many there are.
-        """
-        with self._database.connect() as connection:
-            count = connection.execute(
-                select(func.count())
-                .select_from(casual_plans)
-                .where(
-                    casual_plans.c.user_id == user_id,
-                    casual_plans.c.made_at > since,
-                )
-            ).scalar_one()
-        return int(count)
-
     def list_for_conversation(self, conversation_id: UUID) -> list[CasualPlan]:
         """List a Conversation's Casual Plans, oldest first.
 
@@ -3044,6 +3051,7 @@ def _to_casual_plan_form(stored: dict[str, Any]) -> CasualPlanForm:
             if stored.get("promised_topic")
             else None
         ),
+        opening=OpeningCall(stored["opening"]) if stored.get("opening") else None,
     )
 
 
@@ -6380,7 +6388,7 @@ def _to_casual_plan_shape(values: dict[str, Any]) -> CasualPlanShape:
 
     A shape saved before Casual Plans formed a Read, or weighed a Check-in,
     reads as forming none and being offered none; one saved before
-    Curiosities or Learning Aims were recorded has none
+    Curiosities, Learning Aims or Openings were recorded has none
     recorded.
 
     Args:
@@ -6410,6 +6418,7 @@ def _to_casual_plan_shape(values: dict[str, Any]) -> CasualPlanShape:
             if values.get("learning_aim")
             else None
         ),
+        opening=OpeningCall(values["opening"]) if values.get("opening") else None,
     )
 
 

@@ -2219,6 +2219,27 @@ class ActAsk:
         )
 
 
+class OpeningCall(StrEnum):
+    """What a Casual Plan did about an Opening in the User's latest message.
+
+    An Opening is a calm moment where Zeph can lead somewhere new. At one,
+    the reply asks toward its Learning Aim (taken). Mid-story, busy and
+    leaving are never Openings. Overwhelmed, asked to stop and an urgent new
+    topic are the only reasons to hold back at one; Overwhelmed counts only
+    while the Understanding reads them so. Anything else is held back
+    without a valid reason, which only code sets.
+    """
+
+    TAKEN = "taken"
+    MID_STORY = "mid_story"
+    BUSY = "busy"
+    LEAVING = "leaving"
+    OVERWHELMED = "overwhelmed"
+    ASKED_TO_STOP = "asked_to_stop"
+    URGENT_NEW_TOPIC = "urgent_new_topic"
+    HELD_BACK_WITHOUT_VALID_REASON = "held_back_without_valid_reason"
+
+
 @dataclass(frozen=True)
 class CasualPlanForm:
     """The form the Casual Planner model fills in: what the reply does.
@@ -2264,6 +2285,9 @@ class CasualPlanForm:
             carried across the Conversation's replies; None for none.
         promised_topic: What the reply does with the waiting Promised
             Topic; None when none waits.
+        opening: Whether the reply took an Opening to ask toward its
+            Learning Aim, or why not; None when the plan didn't say (a
+            fallback, or a prompt without the field).
     """
 
     need: str
@@ -2291,6 +2315,7 @@ class CasualPlanForm:
     follow_up_curiosity: bool = False
     learning_aim: LearningAim | None = None
     promised_topic: PromisedTopicChoice | None = None
+    opening: OpeningCall | None = None
 
 
 @dataclass(frozen=True)
@@ -4004,6 +4029,9 @@ class CasualPlanShape:
             a shape saved before this was recorded.
         learning_aim: The shape of the Learning Aim it held; None when it
             held none, or on a shape saved before this was recorded.
+        opening: Whether the reply took an Opening, or why not (the reason,
+            or held back without a valid reason); None when the plan didn't
+            say, or on a shape saved before this was recorded.
     """
 
     need: str
@@ -4022,6 +4050,7 @@ class CasualPlanShape:
     curiosities_offered: int | None = None
     curiosity_asked: bool | None = None
     learning_aim: LearningAimShape | None = None
+    opening: OpeningCall | None = None
 
 
 @dataclass(frozen=True)

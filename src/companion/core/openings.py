@@ -1,0 +1,96 @@
+from collections.abc import Mapping, Sequence
+from typing import Any
+
+from companion.core.curiosities import NumberedCuriosity
+from companion.core.models import CasualPlanForm, OpeningCall
+
+OPENING_KEY = "opening"
+CALLS_A_PLAN_MAY_MAKE = frozenset(OpeningCall) - {
+    OpeningCall.HELD_BACK_WITHOUT_VALID_REASON
+}
+TAKE_THE_OPENING_NOTE = (
+    'Your plan for this reply gave no listed value in "opening", or said '
+    '"overwhelmed" when the Understanding does not. Holding back at an '
+    "Opening without a listed reason is not allowed. Plan again. Either ask "
+    'toward the learning aim in this reply ("opening": "taken", and say in '
+    '"guidance" what to ask), or give the one listed value that is true: '
+    "mid_story, busy, leaving, overwhelmed, asked_to_stop or "
+    "urgent_new_topic. A light or happy mood, a short or closing reply, a "
+    'late hour and "keep it light" are not reasons.'
+)
+LIFE_MAP_WAITED_NOTE = (
+    "Your plan took the Opening but left out Curiosity [{number}], a Life Map "
+    "one that has waited {chats} chats. It gets the first free Opening. Plan "
+    'again and ask it in this reply: put it in "bring_up" and make it the '
+    "learning aim."
+)
+
+
+def read_opening_call(parsed: Mapping[str, Any]) -> OpeningCall | None:
+    """Read what a Casual Plan says it did about an Opening.
+
+    Args:
+        parsed: The Casual Planner model's JSON form.
+
+    Returns:
+        None when the form has no "opening" at all (a prompt without the
+        field); the listed value it gave; otherwise held back without a
+        valid reason, since anything else is not a reason to hold back.
+    """
+    if OPENING_KEY not in parsed:
+        return None
+    value = parsed[OPENING_KEY]
+    if not isinstance(value, str):
+        return OpeningCall.HELD_BACK_WITHOUT_VALID_REASON
+    try:
+        call = OpeningCall(value.strip().lower())
+    except ValueError:
+        return OpeningCall.HELD_BACK_WITHOUT_VALID_REASON
+    if call not in CALLS_A_PLAN_MAY_MAKE:
+        return OpeningCall.HELD_BACK_WITHOUT_VALID_REASON
+    return call
+
+
+def settle_opening(call: OpeningCall | None, overwhelmed: bool) -> OpeningCall | None:
+    """Keep a plan's Opening call only when code agrees it holds.
+
+    Args:
+        call: What the plan said; None when it didn't say.
+        overwhelmed: Whether the Understanding reads them as Overwhelmed.
+
+    Returns:
+        The call; held back without a valid reason when it said Overwhelmed
+        and the Understanding doesn't.
+    """
+    if call == OpeningCall.OVERWHELMED and not overwhelmed:
+        return OpeningCall.HELD_BACK_WITHOUT_VALID_REASON
+    return call
+
+
+def retry_note(
+    form: CasualPlanForm, offered: Sequence[NumberedCuriosity]
+) -> str | None:
+    """Say what to tell the Casual Planner when its plan must be made again.
+
+    Args:
+        form: The plan's form, its Opening call settled (`settle_opening`).
+        offered: The Curiosities it could ask under the Need it picked.
+
+    Returns:
+        A note when it held back without a valid reason, or took the Opening
+        but asked no saved Curiosity while a Life Map one that waited long
+        enough was offered; None when the plan is used as it is.
+    """
+    if form.opening == OpeningCall.HELD_BACK_WITHOUT_VALID_REASON:
+        return TAKE_THE_OPENING_NOTE
+    asks_a_saved_one = bool(form.curiosities) or form.follow_up_curiosity
+    if form.opening != OpeningCall.TAKEN or asks_a_saved_one:
+        return None
+    waited_long = next(
+        (item for item in offered if item.chats_waited is not None), None
+    )
+    if waited_long is None:
+        return None
+    return LIFE_MAP_WAITED_NOTE.format(
+        number=waited_long.number, chats=waited_long.chats_waited
+    )

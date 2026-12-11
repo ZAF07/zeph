@@ -66,6 +66,7 @@ from companion.core.models import (
     MoveOutcome,
     Need,
     PromisedTopicChoice,
+    OpeningCall,
     ThreadLeftAlone,
     ThreadReaction,
     ThreadToBringUp,
@@ -74,6 +75,7 @@ from companion.core.models import (
     UserSnapshot,
 )
 from companion.core.move_outcomes import describe_move_outcome
+from companion.core.openings import read_opening_call, retry_note, settle_opening
 from companion.core.past_day import PastDayTool
 from companion.core.platform_settings import (
     CASUAL_PLANNER_MODEL,
@@ -882,6 +884,8 @@ def read_casual_plan_form(
     allowed, and a missing or odd "ask_why" as not said. The Read is said
     only when there is one and "say_read" is true. A Check-in is chosen only
     from the Kinds offered. A missing or odd Learning Aim reads as none.
+    A missing "opening" reads as not said; one outside the listed values as
+    held back without a valid reason.
 
     Args:
         answer: The model's answer.
@@ -945,8 +949,51 @@ def read_casual_plan_form(
         promised_topic=read_promised_topic_choice(
             parsed.get("promised_topic"), due.promised
         ),
+        opening=read_opening_call(parsed),
     )
     return keep_held_back_threads_alone(form, reminded)
+
+
+def take_the_opening(
+    ask_planner: Callable[[str], CasualPlanForm | None],
+    description: str,
+    needs: Sequence[Need],
+    due: DueCuriosities,
+    overwhelmed: bool,
+) -> CasualPlanForm | None:
+    """Ask the Casual Planner for a plan that takes an Opening or validly holds back.
+
+    A plan that holds back at an Opening without a listed reason, or takes
+    it but passes over a Life Map Curiosity that waited long enough
+    (`retry_note`), is asked for once more, with a note. The second plan is
+    used whatever it says; one that still holds back without a valid reason
+    keeps that as its Opening call, for the log.
+
+    Args:
+        ask_planner: Makes the planner's call with a description and reads
+            its form; None when the call failed or can't be read.
+        description: What the planner is given.
+        needs: Every Need, in order.
+        due: The Curiosities it may bring up.
+        overwhelmed: Whether the Understanding reads them as Overwhelmed,
+            which makes Overwhelmed a valid reason.
+
+    Returns:
+        The form to use, its Opening call settled (`settle_opening`); None
+        when the first call failed or can't be read.
+    """
+    first = ask_planner(description)
+    if first is None:
+        return None
+    form = replace(first, opening=settle_opening(first.opening, overwhelmed))
+    offered = offered_under(find_need(needs, form.need), due).offered
+    note = retry_note(form, offered)
+    if note is None:
+        return form
+    retried = ask_planner(f"{description}\n\n{note}")
+    if retried is None:
+        return form
+    return replace(retried, opening=settle_opening(retried.opening, overwhelmed))
 
 
 def settle_curiosities(
@@ -1304,8 +1351,8 @@ def describe_casual_plan_shape(
         Threads were reminded, brought up, left alone and held back,
         whether a Read was formed and said, how many Check-in Kinds were
         offered and which it chose, how many Curiosities were offered and
-        whether one is asked, and the Learning Aim's shape; never any
-        words.
+        whether one is asked, the Learning Aim's shape, and whether it took
+        an Opening or why not; never any words.
     """
     ways = [item.how for item in form.bring_up]
     held_back = [item for item in reminded if item.hold_back]
@@ -1330,6 +1377,7 @@ def describe_casual_plan_shape(
             if form.learning_aim
             else None
         ),
+        opening=form.opening,
     )
 
 
@@ -1346,7 +1394,10 @@ class CasualPlanner:
     which Life Threads to bring up or leave alone, which Curiosity to ask
     (as the picked Need treats them), whether a
     Shared Photo may be sent, whether to ask why and, when a Check-in is
-    due, whether one of its Kinds fits this reply. It sees this
+    due, whether one of its Kinds fits this reply. It also says whether
+    the reply takes an Opening to ask toward its Learning Aim, or why not;
+    a plan that holds back without a listed reason is asked for once more.
+    It sees this
     Conversation's earlier Casual Plans with where the Conversation was, the
     Reads formed and their Moves, so it knows whether it already asked why,
     gave a Read and which Move it had in mind next. It sees the Recent Messages
@@ -1407,7 +1458,11 @@ class CasualPlanner:
         or, while Admins hold Curiosities back then, in a reply that asks why;
         under a Need that asks by default, why none was asked is saved
         with the form. A waiting Promised Topic is put in the plan by code
-        (`put_promised_topic_in_plan`). An unreadable form or a
+        (`put_promised_topic_in_plan`). A plan that holds back at an Opening without a
+        listed reason, or passes over a Life Map Curiosity that waited long
+        enough, is asked for once more (`take_the_opening`); one that still
+        holds back is logged as held back without a valid reason. An
+        unreadable form or a
         failed call falls back to the fallback Need with no Moves and no
         Memory Categories, so the reply still goes, with no Life Thread,
         no Curiosity brought up and no Check-in.
@@ -1458,8 +1513,16 @@ class CasualPlanner:
             None if earlier else self._aim_carried_by_check_in(conversation_id)
         )
         past_days: list[str] = []
-        model_form = self._ask(
-            snapshot,
+        model_form = take_the_opening(
+            lambda description: self._ask(
+                snapshot,
+                description,
+                reminded,
+                due,
+                knowledge_entries,
+                check_in_kinds,
+                past_days.append,
+            ),
             describe_message_for_casual_planner(
                 snapshot,
                 understanding.form,
@@ -1485,11 +1548,9 @@ class CasualPlanner:
                     held_because,
                 ),
             ),
-            reminded,
+            needs,
             due,
-            knowledge_entries,
-            check_in_kinds,
-            past_days.append,
+            understanding.form.overwhelmed,
         )
         if model_form is None:
             need = fallback_need(needs)
@@ -1497,6 +1558,10 @@ class CasualPlanner:
         else:
             form = model_form
             need = find_need(needs, form.need)
+        if form.opening == OpeningCall.HELD_BACK_WITHOUT_VALID_REASON:
+            logger.warning(
+                "The Casual Planner held back at an Opening without a valid reason"
+            )
         asked_why = should_ask_why(understanding.form, form, earlier)
         due_under_need = offered_under(need, due)
         held_by_asking_why = asked_why and snapshot.settings.get(

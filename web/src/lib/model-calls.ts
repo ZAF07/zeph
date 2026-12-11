@@ -6,6 +6,7 @@ import type {
   LearningAimStatus,
   ModelStep,
   CasualPlanShape,
+  OpeningCall,
   TraceKind,
   UnderstandingShape,
 } from "@/lib/api-client";
@@ -249,6 +250,34 @@ function learningAimFacts(
   ];
 }
 
+const OPENING_LABELS: Record<OpeningCall, string> = {
+  taken: "Taken",
+  mid_story: "No Opening: mid-story",
+  busy: "No Opening: busy",
+  leaving: "No Opening: leaving",
+  overwhelmed: "Held back: Overwhelmed",
+  asked_to_stop: "Held back: asked to stop",
+  urgent_new_topic: "Held back: urgent new topic",
+  held_back_without_valid_reason: "Held back without a valid reason",
+};
+
+/**
+ * Says whether the Casual Plan took an Opening, or why not.
+ *
+ * @param shape - The Casual Plan's shape.
+ * @returns "Opening: Taken", "Opening: No Opening: mid-story" or "Opening:
+ * Held back without a valid reason"; nothing when the plan didn't say, or
+ * on a trace saved before it was recorded.
+ */
+function openingFacts(
+  shape: CasualPlanShape,
+): { label: string; value: string }[] {
+  if (!shape.opening) {
+    return [];
+  }
+  return [{ label: "Opening", value: OPENING_LABELS[shape.opening] }];
+}
+
 /**
  * Lists the facts of a Casual Plan's shape, as labels and values.
  *
@@ -257,7 +286,7 @@ function learningAimFacts(
  * up: 2 (1 lead, 1 weave)", "Read formed: Yes", "Read said: No", "Check-in
  * Kinds offered: 2", "Check-in Kind chosen: None", "Curiosities offered: 2",
  * "Curiosity asked: Yes", "Learning aim: From curiosity · learning · 1
- * learned, 2 missing".
+ * learned, 2 missing", "Opening: Taken".
  */
 export function casualPlanShapeFacts(
   shape: CasualPlanShape,
@@ -287,5 +316,6 @@ export function casualPlanShapeFacts(
     { label: "Check-in Kind chosen", value: shape.check_in_kind ?? "None" },
     ...curiosityFacts(shape),
     ...learningAimFacts(shape),
+    ...openingFacts(shape),
   ];
 }

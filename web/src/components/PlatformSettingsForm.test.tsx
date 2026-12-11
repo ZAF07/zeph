@@ -113,12 +113,9 @@ const settings: AdminSettings = {
     "When Curiosity keeping gives no “ask by” date, a new Curiosity can be asked for this many days.",
   ),
   curiosity_check_ins_per_week: seeded(1),
-  curiosity_replies_between_gentle: seeded(4),
-  curiosity_replies_between: seeded(3),
-  curiosity_replies_between_direct: seeded(2),
   follow_ups_per_conversation: seeded(3),
   curiosity_brush_offs_to_back_off: seeded(2),
-  curiosity_back_off_days: seeded(3),
+  life_map_chats_to_wait: seeded(3),
   knowledge_entries_per_reply: seeded(3),
   knowledge_closeness_percent: seeded(60),
   knowledge_stand_out_points: seeded(0),
@@ -743,47 +740,38 @@ describe("PlatformSettingsForm", () => {
     });
   });
 
-  it("shows and saves the Curiosity pace and backing off", async () => {
+  it("shows and saves backing off and the Life Map wait, with no fixed gap", async () => {
     const user = userEvent.setup();
     renderWithQueries(<PlatformSettingsForm />);
-    const between = await screen.findByLabelText(
-      "Fewest replies between Curiosities: balanced",
-    );
-    const betweenForDirect = screen.getByLabelText(
-      "Fewest replies between Curiosities: direct",
-    );
-    const followUps = screen.getByLabelText(
+    const followUps = await screen.findByLabelText(
       "Most follow-up questions per Conversation",
     );
     const brushOffs = screen.getByLabelText("Brush-offs before backing off");
-    const days = screen.getByLabelText("Days of doubled spacing");
+    const chatsToWait = screen.getByLabelText(
+      "Chats a Life Map Curiosity waits",
+    );
     expect(
-      screen.getByLabelText("Fewest replies between Curiosities: gentle"),
-    ).toHaveValue(4);
-    expect(between).toHaveValue(3);
-    expect(betweenForDirect).toHaveValue(2);
+      screen.queryByLabelText(/Fewest replies between Curiosities/),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByLabelText("Days of doubled spacing"),
+    ).not.toBeInTheDocument();
     expect(followUps).toHaveValue(3);
     expect(brushOffs).toHaveValue(2);
-    expect(days).toHaveValue(3);
+    expect(chatsToWait).toHaveValue(3);
 
-    await user.clear(between);
-    await user.type(between, "4");
-    await user.clear(betweenForDirect);
-    await user.type(betweenForDirect, "1");
     await user.clear(followUps);
     await user.type(followUps, "2");
     await user.clear(brushOffs);
     await user.type(brushOffs, "3");
-    await user.clear(days);
-    await user.type(days, "5");
+    await user.clear(chatsToWait);
+    await user.type(chatsToWait, "4");
     await user.click(screen.getByRole("button", { name: "Save settings" }));
 
     expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
-      curiosity_replies_between: 4,
-      curiosity_replies_between_direct: 1,
       follow_ups_per_conversation: 2,
       curiosity_brush_offs_to_back_off: 3,
-      curiosity_back_off_days: 5,
+      life_map_chats_to_wait: 4,
     });
   });
 

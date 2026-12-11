@@ -1,6 +1,6 @@
 # 04 — Casual Planner takes every Opening
 
-Status: ready-for-agent
+Status: in-progress
 Type: feature
 Track: A
 Blocked by: conversation-director 22

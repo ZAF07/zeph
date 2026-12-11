@@ -648,3 +648,33 @@ Without them, the Understand planner isn't told that Hurting is no reason to hol
 - the three example entries with `"promised": true` in the JSON shape at the end
 
 No other prompt changes. The Director, the Casual Planner and the Stage Planners are told about a waiting Promised Topic by a note code adds to what they are given, so their prompts (your edited Understand Stage Planner prompt included) stay as they are.
+
+### 0179: the Casual Planner takes every Opening (11 Dec 2026)
+
+0179 changes two prompts (moment-to-journey issue 04): `casual_planner_prompt` and `check_in_prompt`. Each reloads only if you never edited it.
+
+Checked read-only on 11 Dec 2026 (prod at 0176): prod's `casual_planner_prompt` is `8ee524cc…`, the seed 0178 replaces, so 0178 reloads it to `1643dc49…` and 0179 reloads it again. Prod's `check_in_prompt` is `79fb9bdf…`, the seed 0179 replaces. So both load by themselves and there is nothing to merge. After the deploy, check the log says nothing for them: `docker compose logs backend | grep "Kept the stored"`.
+
+If you edit either before this deploys, your edit is kept. Then add by hand (step 6):
+
+**Casual Planner prompt**
+
+1. In "### 1.", replace "It needn't show in every reply. A light chat or a practical answer can be all a reply is." with "While they are mid-story, a reply can simply follow them. At every Opening, Zeph asks toward it (principle 8)."
+2. In "### 5.", after the sentence about short replies ("…when the context is insufficient."), add "A short reply is usually an Opening (principle 8), never a reason to hold back." and replace "A good conversation does not need to end with a question." with "A reply to someone mid-story does not need to end with a question. At an Opening, Zeph leads (principle 8)."
+3. In "### 7.", replace the last line ("When unsure whether an intervention is welcome…") with the seed's line, which adds that asking toward the learning aim at an Opening is not an intervention.
+4. Replace the whole "### 8. Hold a learning aim lightly" section with the seed's "### 8. Take every Opening" (the Opening definition with the prod examples, what is never an Opening, "two Openings in a row get two questions", the three reasons to hold back, and the new meaning of "never chase").
+5. In "### learning_aim", after the paragraph that ends "…deserves an opening today if any comes.", add the seed's paragraph that starts "One exception: a Life Map Curiosity marked "Has waited N chats"…".
+6. Add the seed's whole "### opening" section before "### guidance", and in "### guidance" replace the last paragraph ("When this reply takes an opening…") with the seed's ("At an Opening (`opening` is "taken")…").
+7. In "### bring_up", at the end of the Life Map paragraph, add "One marked "Has waited N chats" must be picked at the first free Opening: Zeph asks about every part of their life, not only what they bring up." (the seed also says "Overwhelmed" there where it said "upset").
+8. In "## Final decision check", replace point 10 with the seed's, and add to the last paragraph "Asking toward the learning aim at an Opening is natural conversation, not an intervention."
+9. In "## Output", add `"opening": "taken",` after the `learning_aim` object, and the line "- `opening` is "taken", "mid_story", "busy", "leaving", "overwhelmed", "asked_to_stop" or "urgent_new_topic"." to the list under it.
+
+Without step 6 and 9 the plan has no `opening`, so code checks nothing and the Model Call Log shows no Opening line. Nothing breaks.
+
+**Check-in prompt**
+
+Add after "…including their recent Conversations.": "A recent Check-in shown as "Zeph didn't send one" was Zeph's own choice, for the reason given: they never saw it, so it says nothing about them. Only "no reply" means they didn't answer."
+
+0179 also deletes four settings (their stored values are logged first: `docker compose logs backend | grep "retired setting"`): `curiosity_replies_between`, `curiosity_replies_between_gentle`, `curiosity_replies_between_direct` and `curiosity_back_off_days`. Prod holds 3, 4, 2 and 3. There is no fixed gap between Curiosities any more. The new setting `life_map_chats_to_wait` (3) loads from the seed.
+
+Prod note: `curiosities_per_conversation` is 5 and `curiosities_per_reply` is 5 there (read 11 Dec 2026). With no gap, a chat can now ask up to 5 saved Curiosities, one Opening after another. Lower `curiosities_per_conversation` on the Dashboard if that feels like too many.
