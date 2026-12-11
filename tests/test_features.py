@@ -1,12 +1,9 @@
 from datetime import timedelta
 from typing import Any
 
-from alembic import command
-from alembic.config import Config
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
 
-from companion.adapters.postgres.database import MIGRATIONS_DIR, migrate
 from tests.conftest import DASHBOARD_URL
 from tests.fakes import (
     ChatModelCall,
@@ -225,40 +222,6 @@ def test_the_web_search_switch_is_no_longer_a_platform_setting(
     assert "web_search_enabled" not in settings
     assert "web_search_daily_limit" in settings
     assert refused.status_code == 422
-
-
-def test_the_migration_keeps_an_existing_installs_web_search_switch(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    engine: Engine,
-    database_url: str,
-) -> None:
-    admin = owner_headers(client, auth_verifier)
-    config = Config()
-    config.set_main_option("script_location", str(MIGRATIONS_DIR))
-    config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
-    command.downgrade(config, "0014")
-    try:
-        with engine.begin() as connection:
-            connection.execute(
-                text(
-                    "UPDATE platform_settings SET value = 'false', "
-                    "updated_at = '2026-11-01T08:00:00Z', "
-                    "updated_by = (SELECT id FROM users WHERE email = :email) "
-                    "WHERE key = 'web_search_enabled'"
-                ),
-                {"email": "owner@example.com"},
-            )
-    finally:
-        migrate(database_url)
-
-    web_search = features_by_key(client, admin)["web_search"]
-    settings = client.get("/api/admin/settings", headers=admin).json()["settings"]
-
-    assert web_search["on"] is False
-    assert web_search["changed_by_email"] == "owner@example.com"
-    assert web_search["changed_at"] == "2026-11-01T08:00:00Z"
-    assert "web_search_enabled" not in settings
 
 
 def maya_id(client: TestClient, auth_verifier: FakeAuthVerifier) -> str:

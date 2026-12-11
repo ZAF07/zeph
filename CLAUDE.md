@@ -55,6 +55,18 @@ The Dashboard UI design lives in `web/design/`. Its `README.md` is the build con
 - New code comes with tests, and isn't done until that language's checks pass — say so explicitly, with output, if any of them fail.
 - Follow the ports-and-adapters pattern (https://8thlight.com/insights/a-color-coded-guide-to-ports-and-adapters)
 
+### Tests (fewer, better)
+
+Every test costs time on every full run, for every agent. Add a test only when it would catch a real break.
+
+- Test behaviour a User or Admin would notice, through the public entry point (the use case or API route). One test per behaviour in the acceptance criteria; add edge cases only where the code branches.
+- Before adding a test, look for one that already covers the behaviour. Extend it instead of adding a near copy.
+- Don't write tests that only check a column exists, a setting's starting value or a prompt's wording.
+- **Migrations get no test by default.** Every test run already applies every migration to a fresh database, and `tests/test_migrations_round_trip.py` takes every migration down and back up. Exceptions:
+  - A migration that rewrites existing rows (a backfill or data move) may get one test.
+  - A prompt reload gets none: `reload_prompt_unless_edited` is tested once in `tests/test_prompt_reload.py`.
+- **Delete a migration's tests once prod has run it**, with any `tests/seed_prompts_before_*` folder only they use. Each test that moves the database back walks every migration in between, so old ones get slower with every new migration. Prod's migration: a read-only `SELECT version_num FROM alembic_version` over `ssh zeph-deploy`.
+
 ### Python (backend, `src/`)
 
 - Type-annotate all public functions; `mypy` must pass on `src/`.

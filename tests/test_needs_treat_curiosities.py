@@ -1,12 +1,10 @@
 from datetime import timedelta
 from typing import Any
-from uuid import uuid4
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import Engine, text
+from sqlalchemy import Engine
 
-from companion.adapters.postgres.database import migrate
 from companion.core.casual_planner import ASKS_WHY_INSTEAD, NO_CASUAL_PLAN
 from companion.core.curiosities import NO_REASON_GIVEN
 from companion.core.response_composition import (
@@ -37,9 +35,7 @@ from tests.test_curiosities import (
     reply_instructions,
     stored_curiosities,
 )
-from tests.test_features import maya_id
 from tests.test_model_call_log import newest_call
-from tests.test_moves_migration import downgrade_to
 from tests.test_older_summaries import set_settings
 from tests.test_understanding import saved_casual_plans
 
@@ -485,79 +481,6 @@ def test_the_casual_planner_prompt_lists_the_only_reasons_to_skip_a_curiosity(
     assert '"The reply already asks a question" is not a reason.' in prompt
     assert "give which of these reasons in `no_curiosity_why`" in prompt
     assert '"no_curiosity_why": null' in prompt
-
-
-def test_the_migration_gives_saved_curiosities_an_aim_and_needs_their_treatment(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    chat_channel: FakeChatChannel,
-    engine: Engine,
-    database_url: str,
-) -> None:
-    connect_telegram(client, auth_verifier, chat_channel)
-    user_id = maya_id(client, auth_verifier)
-    downgrade_to(database_url, "0079")
-    try:
-        with engine.begin() as connection:
-            for question, guess, state in (
-                ("Plain and waiting?", None, "waiting"),
-                ("Guess and waiting?", "They live by the sea.", "waiting"),
-                ("Plain and raised?", None, "raised"),
-            ):
-                connection.execute(
-                    text(
-                        "INSERT INTO curiosities (id, user_id, question, why, "
-                        "sensitivity, state, created_at, guess, how_sure) VALUES "
-                        "(:id, :user_id, :question, 'Why.', 'low', :state, now(), "
-                        ":guess, :how_sure)"
-                    ),
-                    {
-                        "id": uuid4(),
-                        "user_id": user_id,
-                        "question": question,
-                        "state": state,
-                        "guess": guess,
-                        "how_sure": "low" if guess else None,
-                    },
-                )
-            connection.execute(
-                text(
-                    "INSERT INTO needs (id, name, when_it_fits, how_to_reply, "
-                    "sort_order) VALUES (:id, 'Celebrate', 'Good news.', "
-                    "'Cheer.', 99)"
-                ),
-                {"id": uuid4()},
-            )
-            connection.execute(
-                text("UPDATE needs SET name = 'BE HEARD' WHERE name = 'Be heard'")
-            )
-    finally:
-        migrate(database_url)
-
-    aims = {row["question"]: row["aim"] for row in stored_curiosities(engine)}
-    with engine.begin() as connection:
-        treatments = dict(
-            connection.execute(text("SELECT name, curiosities FROM needs")).all()
-        )
-        connection.execute(text("DELETE FROM needs WHERE name = 'Celebrate'"))
-        connection.execute(
-            text("UPDATE needs SET name = 'Be heard' WHERE name = 'BE HEARD'")
-        )
-    assert aims == {
-        "Plain and waiting?": "look_back",
-        "Guess and waiting?": "guess",
-        "Plain and raised?": "look_back",
-    }
-    assert treatments == {
-        "BE HEARD": "never",
-        "Think it through": "ask_by_default",
-        "Advice": "only_if_it_fits",
-        "Accountability": "ask_by_default",
-        "Get it done": "never",
-        "Ask more": "only_if_it_fits",
-        "Just chatting": "test_the_water",
-        "Celebrate": "only_if_it_fits",
-    }
 
 
 def test_under_test_the_water_a_second_curiosity_in_a_chat_is_asked_and_raised(

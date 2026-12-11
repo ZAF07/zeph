@@ -2,18 +2,10 @@ from datetime import timedelta
 from typing import Any
 
 import pytest
-from alembic import command
-from alembic.config import Config
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
 
-from companion.adapters.postgres.database import (
-    MIGRATIONS_DIR,
-    migrate,
-    seed_platform_settings,
-)
 from companion.adapters.postgres.repositories import build_postgres_repositories
-from tests.conftest import SEED_FILE
 from tests.fakes import (
     FakeAuthVerifier,
     FakeChatChannel,
@@ -452,36 +444,3 @@ def stored_setting(engine: Engine, key: str) -> Any:
             text("SELECT value FROM platform_settings WHERE key = :key"),
             {"key": key},
         ).scalar_one()
-
-
-def test_an_existing_install_keeps_photo_viewing_on_and_reloads_settings_instructions(
-    engine: Engine,
-    database_url: str,
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    seeded_settings: dict[str, Any],
-) -> None:
-    maya = auth_headers(auth_verifier, "user_maya")
-    me(client, maya)
-    config = Config()
-    config.set_main_option("script_location", str(MIGRATIONS_DIR))
-    config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
-    command.downgrade(config, "0020")
-    try:
-        with engine.begin() as connection:
-            connection.execute(
-                text(
-                    "INSERT INTO platform_settings (key, value, updated_at) "
-                    "VALUES ('reply_settings_instructions', '\"The old one.\"', "
-                    "now()) ON CONFLICT (key) DO UPDATE SET value = excluded.value"
-                )
-            )
-    finally:
-        migrate(database_url)
-
-    seed_platform_settings(engine, SEED_FILE)
-
-    assert me(client, maya)["photo_viewing_enabled"] is True
-    instructions = stored_setting(engine, "reply_settings_instructions")
-    assert instructions == seeded_settings["reply_settings_instructions"]
-    assert "photos" in instructions

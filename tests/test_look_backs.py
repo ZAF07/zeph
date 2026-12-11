@@ -2,9 +2,8 @@ from datetime import date
 from typing import Any
 
 from fastapi.testclient import TestClient
-from sqlalchemy import Engine, text
+from sqlalchemy import Engine
 
-from companion.adapters.postgres.database import migrate
 from tests.fakes import (
     FakeAuthVerifier,
     FakeChatChannel,
@@ -14,7 +13,6 @@ from tests.fakes import (
 )
 from tests.telegram_helpers import connect_telegram
 from tests.test_curiosities import end_conversation, new_curiosity, stored_curiosities
-from tests.test_moves_migration import downgrade_to
 from tests.test_user_portrait import end_conversation_with_portrait
 
 BOSS_LOOK_BACK = "How are you feeling about the thing with your boss now?"
@@ -90,28 +88,3 @@ def test_the_portrait_is_written_from_what_zeph_is_sure_of_without_open_question
 
     assert "open questions" not in call.instructions.lower()
     assert "fairly sure" in call.instructions
-
-
-def test_the_look_backs_migration_reloads_the_keeping_and_portrait_prompts(
-    engine: Engine, database_url: str
-) -> None:
-    downgrade_to(database_url, "0059")
-    try:
-        with engine.begin() as connection:
-            connection.execute(
-                text(
-                    "UPDATE platform_settings SET value = to_jsonb('Old prompt'::text) "
-                    "WHERE key IN ('curiosity_keeping_prompt', 'portrait_prompt')"
-                )
-            )
-    finally:
-        migrate(database_url)
-
-    with engine.connect() as connection:
-        prompts = connection.execute(
-            text(
-                "SELECT key FROM platform_settings "
-                "WHERE key IN ('curiosity_keeping_prompt', 'portrait_prompt')"
-            )
-        ).all()
-    assert prompts == []

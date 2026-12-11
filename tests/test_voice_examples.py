@@ -2,48 +2,11 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from sqlalchemy import Engine
-
-from companion.adapters.postgres.database import migrate, seed_platform_settings
-from tests.conftest import SEED_FILE
-from tests.test_curiosity_goals import store_prompts
-from tests.test_photo_viewing import stored_setting
-from tests.test_understanding_migrations import downgrade_to
 
 SEED_PROMPTS_BEFORE_0128 = Path(__file__).parent / "seed_prompts_before_0128"
 VOICE_HEADING = (
     "How you sound (the examples below are for feel only, never reuse these words):"
 )
-
-
-def test_the_migration_reloads_the_persona_where_unedited(
-    engine: Engine, database_url: str, seeded_settings: dict[str, Any]
-) -> None:
-    downgrade_to(database_url, "0127")
-    try:
-        store_prompts(
-            engine,
-            {"persona": (SEED_PROMPTS_BEFORE_0128 / "persona.txt").read_text()},
-        )
-    finally:
-        migrate(database_url)
-    seed_platform_settings(engine, SEED_FILE)
-
-    assert stored_setting(engine, "persona") == seeded_settings["persona"]
-    assert VOICE_HEADING in stored_setting(engine, "persona")
-
-
-def test_the_migration_keeps_a_persona_an_admin_edited(
-    engine: Engine, database_url: str
-) -> None:
-    downgrade_to(database_url, "0127")
-    try:
-        store_prompts(engine, {"persona": "Our own Persona."})
-    finally:
-        migrate(database_url)
-    seed_platform_settings(engine, SEED_FILE)
-
-    assert stored_setting(engine, "persona") == "Our own Persona."
 
 
 def test_the_seed_persona_keeps_its_old_text_and_adds_the_voice_after_it(

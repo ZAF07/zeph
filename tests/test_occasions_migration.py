@@ -7,11 +7,14 @@ from sqlalchemy import Engine, text
 
 from companion.adapters.postgres.database import migrate, seed_platform_settings
 from tests.conftest import SEED_FILE
+from tests.migration_helpers import (
+    add_user_with_a_message,
+    column_names,
+    downgrade_to,
+    run,
+)
 from tests.test_curiosity_goals import store_prompts
-from tests.test_overdue_journeys_migration import column_names
 from tests.test_photo_viewing import stored_setting
-from tests.test_planner_split_cleanup_migration import add_user_with_a_message, run
-from tests.test_understanding_migrations import downgrade_to
 
 SEED_PROMPTS_BEFORE_0177 = Path(__file__).parent / "seed_prompts_before_0177"
 NEW_LINES = {
