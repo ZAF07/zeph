@@ -67,14 +67,12 @@ def should_statements() -> KnowledgeEntry:
 def lookup_of(
     entry: KnowledgeEntry,
     point: str = POINT,
-    names_idea: bool = False,
     claims: tuple[ChosenClaim, ...] = (),
 ) -> KnowledgeLookup:
     """The Casual Planner's pick of one entry, with its point."""
     return KnowledgeLookup(
         entries=(ChosenKnowledge(version_id=entry.version_id, name=entry.name),),
         point=point,
-        names_idea=names_idea,
         claims=claims,
     )
 
@@ -146,51 +144,17 @@ def test_a_chosen_claim_reaches_the_reply_with_its_sources_and_how_sure() -> Non
     assert SECOND_CLAIM not in written
 
 
-def test_a_point_that_names_an_idea_is_dropped_while_they_struggle() -> None:
-    entry = should_statements()
-
-    flagged = format_knowledge_for_reply(
-        lookup_of(entry, names_idea=True), [entry], overwhelmed=True
-    )
-    by_name = format_knowledge_for_reply(
-        lookup_of(entry, point="Tell them about should statements."),
-        [entry],
-        overwhelmed=True,
-    )
-
-    assert flagged == ""
-    assert by_name == ""
-
-
 def test_claims_they_asked_about_still_go_when_the_point_is_dropped() -> None:
     entry = should_statements()
     chosen = (ChosenClaim(version_id=entry.version_id, number=1),)
 
     written = format_knowledge_for_reply(
-        lookup_of(entry, names_idea=True, claims=chosen), [entry], overwhelmed=True
+        lookup_of(entry, claims=chosen), [entry], overwhelmed=True
     )
 
     assert POINT not in written
     assert CLAIM in written
     assert LIMITATION in written
-
-
-def test_a_point_that_only_shapes_a_question_stays_while_they_struggle() -> None:
-    entry = should_statements()
-
-    written = format_knowledge_for_reply(lookup_of(entry), [entry], overwhelmed=True)
-
-    assert POINT in written
-
-
-def test_a_point_that_names_an_idea_stays_when_they_are_not_overwhelmed() -> None:
-    entry = should_statements()
-
-    written = format_knowledge_for_reply(
-        lookup_of(entry, names_idea=True), [entry], overwhelmed=False
-    )
-
-    assert POINT in written
 
 
 def test_nothing_reaches_the_reply_without_a_point_or_a_claim() -> None:

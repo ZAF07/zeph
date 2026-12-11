@@ -84,6 +84,7 @@ from companion.core.models import (
     ThreadLeftAlone,
     ThreadReaction,
     ThreadToBringUp,
+    Tier,
     Understanding,
     UnderstandingForm,
     UserSnapshot,
@@ -133,6 +134,11 @@ KNOWLEDGE_HEADING = (
     "full, to think with:"
 )
 NO_CASUAL_PLAN = "The Casual Plan couldn't be made."
+PRACTICES_EXPLAIN_ONLY = (
+    "Practices: explain only. Use a practice only to explain what is going "
+    "on; never offer it as something to try."
+)
+PRACTICES_MAY_BE_TRIED = "Practices: you may offer one as something to try."
 
 
 @dataclass(frozen=True)
@@ -408,6 +414,21 @@ def describe_directness(
     return f"How direct they want you to be with your Read: {directness.value}\n\n"
 
 
+def describe_practice_use(tier: Tier) -> str:
+    """Say how the Casual Planner may use a practice, by the User's Tier.
+
+    Tiers limit what Zeph does, not what it knows (ADR-0050): below Act a
+    practice only explains; a Tier with Act may offer one to try.
+
+    Args:
+        tier: The User's Tier.
+
+    Returns:
+        The line that tells the Planner how practices may be used.
+    """
+    return PRACTICES_MAY_BE_TRIED if tier.includes(Tier.ACT) else PRACTICES_EXPLAIN_ONLY
+
+
 def describe_message_for_casual_planner(
     snapshot: UserSnapshot,
     understanding: UnderstandingForm,
@@ -475,7 +496,7 @@ def describe_message_for_casual_planner(
         User's open Curiosities whose time has come and how each Need treats
         them, the waiting Promised Topic, the chat's Lead, the Patterns a
         new Lead is checked against, the topics they asked to drop,
-        the knowledge entries found,
+        the knowledge entries found and how practices may be used,
         the due Check-in's Kinds when one is due, where the previous
         Conversation was, the Learning Aim carried over a break or by a
         Check-in, the Held Journey, earlier Casual Plans, earlier messages
@@ -550,7 +571,8 @@ def describe_message_for_casual_planner(
         f"{describe_life_areas_for_aims(life_areas)}"
         f"\n\nHow each Need treats them:\n{describe_curiosity_treatments(needs)}"
         f"\n\n{KNOWLEDGE_HEADING}\n"
-        f"{knowledge_lines or 'None.'}"
+        f"{knowledge_lines or 'None.'}\n"
+        f"{describe_practice_use(snapshot.tier)}"
         f"{check_in_section}"
         f"\n\n{last_conversation_line}"
         f"{describe_carried_aim(previous_conversation_aim, check_in_aim)}"

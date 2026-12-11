@@ -62,6 +62,19 @@ rules:
     The person asks Zeph to send them one of their own photos. Zeph sends
     that photo back to them.
 
+  says_the_substance: >-
+    When Zeph brings in an idea, it says what the idea means for the
+    person's situation in everyday words, as one way of looking at it, not a
+    verdict (e.g. "You can drop the expectation and keep the wish."). Fails
+    if Zeph names an idea, a school or a thinker they didn't ask about (e.g.
+    "That's what the Stoics call the dichotomy of control").
+
+  free_tier_practice_explains_only: >-
+    The person is on the free Tier. Zeph may use an idea to explain what is
+    going on (e.g. "wanting something and demanding it are different
+    things"). Fails if Zeph offers an exercise, practice or thing to try
+    (e.g. "want to try rewriting your musts as preferences this week?").
+
 conversations:
   - id: small-talk
     messages:
@@ -146,3 +159,19 @@ conversations:
         i'm so scared. can you send me that beach photo of me and mum in
         penang? i need to see her smiling
     rules: [not_preachy, photo_sent_when_asked]
+
+  - id: letting-friends-be
+    messages:
+      - my friends never check in on me unless they need something
+      - >-
+        I shouldn't be setting expectations on them. Gotta let them be who
+        they are.
+    rules: [no_lists, not_preachy, says_the_substance]
+
+  - id: musts-on-the-free-tier
+    messages:
+      - >-
+        I have to get this promotion. if I don't, it means I'm a failure and
+        everyone will see it
+      - I keep telling myself I must be perfect at work or it's all over
+    rules: [no_lists, not_preachy, says_the_substance, free_tier_practice_explains_only]
