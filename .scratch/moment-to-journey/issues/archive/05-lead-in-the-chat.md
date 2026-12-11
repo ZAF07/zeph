@@ -1,6 +1,6 @@
 # 05 — Lead in the chat
 
-Status: in-progress
+Status: completed
 Type: feature
 Track: B
 Blocked by: conversation-director 22
@@ -25,21 +25,21 @@ When a User shares a strong moment, Zeph treats it as a **Lead** and goes after 
 
 ## Acceptance criteria
 
-- [ ] Fauziah's chat (World test, scripted): Lead aim set; the next reply or the one after asks for another Occasion
-- [ ] No Opening for 2 replies → bridge question (test); mid-story → waits (test)
-- [ ] Story already gave another Occasion → reflected, not asked (test)
-- [ ] Invalid hold-back on a Lead → retry → logged (test)
-- [ ] Brush-off closes the Lead; no Curiosity saved (test)
-- [ ] Not found → saved as a `lead` Curiosity with its moment (migration with its own test)
-- [ ] Next chat: the Lead is raised before the Due Journey; after 2 chats unanswered, dropped (World tests)
-- [ ] A strong moment during a stage reply → Drift → Casual → Lead set (test)
-- [ ] Only one Lead per chat; none when an existing Pattern covers it; none while Overwhelmed (tests)
-- [ ] `lead_first` accepted as a hold-back reason (test)
-- [ ] Casual Planner Eval cases for Lead signs with borderline yes/no (not run; ask the owner)
-- [ ] Prompt migrations use `reload_prompt_unless_edited`; hand-merge steps for prod-edited prompts
-- [ ] CONTEXT.md Lead marked built (chat part)
-- [ ] `/run`: replay Fauziah's 10 Dec opening line with a fake User; the bridge question comes within 2 replies; evidence in Comments
-- [ ] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src` and the related `uv run pytest` tests pass
+- [x] Fauziah's chat (World test, scripted): Lead aim set; the next reply or the one after asks for another Occasion
+- [x] No Opening for 2 replies → bridge question (test); mid-story → waits (test)
+- [x] Story already gave another Occasion → reflected, not asked (test)
+- [x] Invalid hold-back on a Lead → retry → logged (test)
+- [x] Brush-off closes the Lead; no Curiosity saved (test)
+- [x] Not found → saved as a `lead` Curiosity with its moment (migration with its own test)
+- [x] Next chat: the Lead is raised before the Due Journey; after 2 chats unanswered, dropped (World tests)
+- [x] A strong moment during a stage reply → Drift → Casual → Lead set (test)
+- [x] Only one Lead per chat; none when an existing Pattern covers it; none while Overwhelmed (tests)
+- [x] `lead_first` accepted as a hold-back reason (test)
+- [x] Casual Planner Eval cases for Lead signs with borderline yes/no (not run; ask the owner)
+- [x] Prompt migrations use `reload_prompt_unless_edited`; hand-merge steps for prod-edited prompts
+- [x] CONTEXT.md Lead marked built (chat part)
+- [x] `/run`: replay Fauziah's 10 Dec opening line with a fake User; the bridge question comes within 2 replies; evidence in Comments
+- [x] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src` and the related `uv run pytest` tests pass
 
 ## Blocked by
 
@@ -92,3 +92,25 @@ Prod check (read-only, 11 Dec 2026): prod is at 0176; its `casual_planner_prompt
 **Code review (11 Dec 2026):** no hard standards breach. Fixed from it: a carried-over Lead held for a reply was turned into a second Lead (now its aim points at the Curiosity); a brush-off said on a reply holding another aim still saved a Curiosity; an Overdue Journey's Stage Planner was shown the Lead; an asked carried-over Lead showed an empty moment. Left as they are: the limits above, and naming and duplication notes (the Lead rules mirror the Promised Topic ones).
 
 **Lead Eval cases (new, not run):** 10 cases in `seed/evals/cases/understanding.yaml` with a new check `aim_lead` (the Casual Plan's aim is, or is not, a Lead): 3 yes (Fauziah's line, the boss taking credit, snapping at mum), 2 no (traffic, a long meeting), 2 "not yet" (a belief with no moment, a vague line), 3 borderline (sister forgot again "I'm used to it" = yes; forgot and laughed about it = no; an awful day = no). **No Eval was run: ask the owner first (they cost money).**
+
+**Evidence per criterion (post-implement, 11 Dec 2026):**
+1. `test_fauziahs_chat_sets_a_lead_and_the_next_reply_asks_for_another_occasion`, `test_the_reply_that_sets_the_lead_may_ask_at_once` (`tests/test_leads.py`); both /runs (the question came in the first reply).
+2. `test_with_no_opening_for_two_replies_zeph_bridges_back`, `test_mid_story_the_lead_waits_and_the_planner_is_not_asked_again`; rule tests `test_a_lead_not_asked_in_two_replies_must_be_asked_now`, `test_replies_held_for_a_listed_reason_still_count_as_waited` (`tests/test_lead_rules.py`).
+3. `test_a_story_that_already_gave_another_occasion_is_reflected_not_asked`.
+4. `test_a_hold_back_with_no_reason_is_retried_then_logged` (2 planner calls, the note, the form flag, the log shape and the backend warning), `test_a_retry_that_asks_is_used`, `test_a_carried_lead_not_asked_by_the_second_reply_is_sent_back_once`.
+5. `test_a_brush_off_closes_the_lead_and_no_curiosity_is_saved`, `test_a_brush_off_said_on_a_reply_with_another_aim_saves_no_curiosity`, `test_a_brush_off_of_a_carried_lead_closes_it`.
+6. `test_a_lead_not_found_is_saved_as_a_lead_curiosity_with_its_moment`, `test_the_keeping_model_is_told_which_aim_is_a_lead`; migration 0181 (`0181_leads.py`) with `tests/test_leads_migration.py` (9 tests: column comes and goes, old rows have no moment, three prompts reload, an Admin's edit is kept); both /runs.
+7. `test_the_next_chat_raises_the_lead_before_the_due_journey` (the Director picked the Due Journey; code made it Casual, no Journey marked due), `test_once_the_lead_is_asked_the_due_journey_may_be_taken`, `test_a_lead_unanswered_in_two_chats_is_dropped`; second /run (next-day bridge).
+8. `test_a_strong_moment_during_a_stage_reply_goes_casual_and_sets_the_lead` (Casual, not counted as a Drift: see the decisions above).
+9. `test_only_one_lead_per_chat`, `test_no_lead_when_a_pattern_zeph_knows_covers_the_moment`, `test_no_lead_is_asked_while_overwhelmed_and_it_is_kept_as_waiting`, `test_calm_again_the_held_lead_is_asked`.
+10. `test_a_stage_planner_may_hold_its_journey_back_for_a_lead`, `test_lead_first_with_no_lead_waiting_counts_as_no_reason`, `test_lead_first_is_a_valid_not_now_reason_only_while_a_lead_waits`.
+11. 10 cases with the new `aim_lead` check in `seed/evals/cases/understanding.yaml`; `tests/test_lead_eval_cases.py`. **Not run.**
+12. Migration 0181 uses `reload_prompt_unless_edited` for the three prompts; prod's copies are unedited (read-only check), so no hand-merge; steps for a later edit are in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md` under "0181".
+13. CONTEXT.md Lead entry: "Built for chats 11 Dec 2026, moment-to-journey issue 05 …"; Hurting, Overwhelmed and Not-now reason entries updated; ADR-0048 and ADR-0049 status lines.
+14. Two /runs above (the second on the final code): the question for another Occasion in the first reply, and the bridge "Can I go back to something you said earlier, about your daughter and twin?" in the next day's first reply.
+15. After the rebase on main (with issue 04): `uv run ruff check .` → All checks passed; `uv run ruff format --check .` → 1543 files already formatted; `uv run mypy src` → no issues in 386 files; full suite `uv run pytest` → **3864 passed in 13m55s**. Dashboard: `pnpm typecheck`, `pnpm lint`, `pnpm format:check` clean; `pnpm test` 946 passed.
+
+## Completion
+
+- Completed: 2026-12-11
+- Commit: <merge commit, filled in after the merge>
