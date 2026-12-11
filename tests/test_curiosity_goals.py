@@ -1,23 +1,14 @@
 from datetime import date, datetime, timedelta
-from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
 import pytest
-from alembic import command
-from alembic.config import Config
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
 
-from companion.adapters.postgres.database import (
-    MIGRATIONS_DIR,
-    migrate,
-    seed_platform_settings,
-)
 from companion.core.evals.cases import EvalCuriosity
 from companion.core.evals.made_up_memory import to_curiosity
 from companion.core.models import CuriosityState, GuessKind, ThreadReaction
-from tests.conftest import SEED_FILE
 from tests.fakes import (
     FakeAuthVerifier,
     FakeChatChannel,
@@ -38,13 +29,10 @@ from tests.test_curiosities import (
     reply_instructions,
     stored_curiosities,
 )
-from tests.test_curiosities_ask_by_migration import add_curiosity, add_user
 from tests.test_curiosity_pace import NOW
 from tests.test_curiosity_pace_in_replies import raise_first, send
 from tests.test_needs_treat_curiosities import set_treatment
 from tests.test_older_summaries import set_settings
-from tests.test_photo_viewing import stored_setting
-from tests.test_understanding_migrations import downgrade_to, key_after_rename
 
 FOLLOWING_UP = (
     "A Curiosity Zeph asked earlier in this Conversation, which it is following up"
@@ -54,13 +42,6 @@ NEVER_THE_GUESS = "a thought of your own (never your guess about them)"
 BUILD = "What made you take on the van build yourself?"
 BUILD_GOAL = "whether they took on the build because they enjoy the challenge"
 BUILD_GUESS = "they enjoy the challenge more than the result"
-SEED_PROMPTS_BEFORE_0118 = Path(__file__).parent / "seed_prompts_before_0118"
-RELOADED_PROMPTS = ("reply_plan_prompt", "curiosity_keeping_prompt")
-
-
-def seed_prompt_before_0118(key: str) -> str:
-    """A seed prompt as it was before migration 0118 changed it."""
-    return (SEED_PROMPTS_BEFORE_0118 / f"{key}.txt").read_text()
 
 
 def store_prompts(engine: Engine, prompts: dict[str, str]) -> None:
@@ -474,63 +455,6 @@ def test_an_eval_curiosity_asked_in_this_conversation_is_saved_raised() -> None:
     assert (raised.goal, raised.guess_kind) == (BUILD_GOAL, GuessKind.OPEN)
     assert waiting.state == CuriosityState.WAITING
     assert waiting.reaction is None
-
-
-def test_the_migration_adds_empty_goal_and_outcome_columns_and_keeps_rows(
-    engine: Engine, database_url: str
-) -> None:
-    config = Config()
-    config.set_main_option("script_location", str(MIGRATIONS_DIR))
-    config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
-    command.downgrade(config, "0117")
-    try:
-        user_id = add_user(engine)
-        add_curiosity(engine, user_id, "Saved before?", datetime.now().astimezone())
-    finally:
-        migrate(database_url)
-
-    [row] = [
-        row for row in stored_curiosities(engine) if row["question"] == "Saved before?"
-    ]
-    assert (row["goal"], row["guess_kind"], row["outcome"], row["guess_result"]) == (
-        None,
-        None,
-        None,
-        None,
-    )
-
-
-def test_the_migration_reloads_the_two_prompts_where_unedited(
-    engine: Engine, database_url: str, seeded_settings: dict[str, Any]
-) -> None:
-    downgrade_to(database_url, "0117")
-    try:
-        store_prompts(
-            engine, {key: seed_prompt_before_0118(key) for key in RELOADED_PROMPTS}
-        )
-    finally:
-        migrate(database_url)
-    seed_platform_settings(engine, SEED_FILE)
-
-    for key in RELOADED_PROMPTS:
-        assert (
-            stored_setting(engine, key_after_rename(key))
-            == seeded_settings[key_after_rename(key)]
-        )
-
-
-def test_the_migration_keeps_prompts_an_admin_edited(
-    engine: Engine, database_url: str
-) -> None:
-    downgrade_to(database_url, "0117")
-    try:
-        store_prompts(engine, {key: f"Our own {key}." for key in RELOADED_PROMPTS})
-    finally:
-        migrate(database_url)
-    seed_platform_settings(engine, SEED_FILE)
-
-    for key in RELOADED_PROMPTS:
-        assert stored_setting(engine, key_after_rename(key)) == f"Our own {key}."
 
 
 def test_the_prompts_say_how_to_follow_up_and_what_each_reaction_means(

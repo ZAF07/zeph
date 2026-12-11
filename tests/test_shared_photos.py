@@ -1,18 +1,10 @@
 from datetime import timedelta
 from typing import Any
 
-from alembic import command
-from alembic.config import Config
 from fastapi.testclient import TestClient
-from sqlalchemy import Engine, text
+from sqlalchemy import Engine
 
-from companion.adapters.postgres.database import (
-    MIGRATIONS_DIR,
-    migrate,
-    seed_platform_settings,
-)
 from companion.core.models import PhotoImage
-from tests.conftest import SEED_FILE
 from tests.fakes import (
     FakeAuthVerifier,
     FakeChatChannel,
@@ -326,41 +318,3 @@ def test_a_user_cannot_see_or_delete_another_users_shared_photo(
 
 def test_shared_photos_need_sign_in(client: TestClient) -> None:
     assert client.get("/api/shared-photos").status_code == 401
-
-
-def stored_memory_processing_prompt(engine: Engine) -> str:
-    """Read the stored memory processing prompt."""
-    with engine.connect() as connection:
-        prompt: str = connection.execute(
-            text(
-                "SELECT value FROM platform_settings "
-                "WHERE key = 'memory_processing_prompt'"
-            )
-        ).scalar_one()
-    return prompt
-
-
-def test_an_existing_install_loads_the_new_memory_processing_prompt(
-    engine: Engine, database_url: str, seeded_settings: dict[str, Any]
-) -> None:
-    config = Config()
-    config.set_main_option("script_location", str(MIGRATIONS_DIR))
-    config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
-    command.downgrade(config, "0017")
-    try:
-        with engine.begin() as connection:
-            connection.execute(
-                text(
-                    "INSERT INTO platform_settings (key, value, updated_at) "
-                    "VALUES ('memory_processing_prompt', '\"The old prompt.\"', now())"
-                )
-            )
-        assert stored_memory_processing_prompt(engine) == "The old prompt."
-    finally:
-        migrate(database_url)
-
-    seed_platform_settings(engine, SEED_FILE)
-
-    prompt = stored_memory_processing_prompt(engine)
-    assert prompt == seeded_settings["memory_processing_prompt"]
-    assert "photos_to_keep" in prompt

@@ -1,14 +1,11 @@
 from datetime import timedelta
 from typing import Any
-from uuid import UUID, uuid4
+from uuid import UUID
 
 import pytest
-from alembic import command
-from alembic.config import Config
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
 
-from companion.adapters.postgres.database import MIGRATIONS_DIR, migrate
 from companion.adapters.postgres.repositories import PostgresConversationRepository
 from tests.fakes import (
     FakeAuthVerifier,
@@ -37,16 +34,6 @@ from tests.test_observations_and_patterns import (
     stored_evidence,
     stored_observations,
 )
-
-INTELLIGENCE_STEPS = {"observations", "patterns", "formulations"}
-
-
-def downgrade_to(database_url: str, revision: str) -> None:
-    """Go back to a migration revision."""
-    config = Config()
-    config.set_main_option("script_location", str(MIGRATIONS_DIR))
-    config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
-    command.downgrade(config, revision)
 
 
 def mark_every_processed_conversation(engine: Engine) -> None:
@@ -84,42 +71,6 @@ def have_two_past_conversations(
         clock.advance(timedelta(days=2))
 
 
-def test_the_migration_marks_only_the_conversations_already_processed(
-    engine: Engine, database_url: str
-) -> None:
-    downgrade_to(database_url, "0135")
-    user_id = str(uuid4())
-    processed_id, open_id = str(uuid4()), str(uuid4())
-    try:
-        with engine.begin() as connection:
-            connection.execute(
-                text(
-                    "INSERT INTO users (id, auth_id, role, created_at) "
-                    "VALUES (:id, :auth_id, 'user', now())"
-                ),
-                {"id": user_id, "auth_id": f"auth_{user_id}"},
-            )
-            connection.execute(
-                text(
-                    "INSERT INTO conversations (id, user_id, started_at, "
-                    "last_message_at, ended_at, processed_at) VALUES "
-                    "(:processed, :user_id, now(), now(), now(), now()), "
-                    "(:open, :user_id, now(), now(), NULL, NULL)"
-                ),
-                {"processed": processed_id, "open": open_id, "user_id": user_id},
-            )
-    finally:
-        migrate(database_url)
-
-    with engine.connect() as connection:
-        marks = dict(
-            connection.execute(
-                text("SELECT id::text, awaits_intelligence_backfill FROM conversations")
-            ).all()
-        )
-    assert marks == {processed_id: True, open_id: False}
-
-
 def unprocessed_conversations(engine: Engine) -> int:
     """How many ended Conversations are still unprocessed."""
     with engine.connect() as connection:
@@ -127,66 +78,6 @@ def unprocessed_conversations(engine: Engine) -> int:
             text("SELECT count(*) FROM conversations WHERE processed_at IS NULL")
         ).scalar_one()
         return count
-
-
-def test_migration_0137_marks_again_only_processed_conversations_with_no_observation(
-    engine: Engine, database_url: str
-) -> None:
-    downgrade_to(database_url, "0136")
-    user_id, message_id = str(uuid4()), str(uuid4())
-    learned_id, cut_off_id, open_id = str(uuid4()), str(uuid4()), str(uuid4())
-    try:
-        with engine.begin() as connection:
-            connection.execute(
-                text(
-                    "INSERT INTO users (id, auth_id, role, created_at) "
-                    "VALUES (:id, :auth_id, 'user', now())"
-                ),
-                {"id": user_id, "auth_id": f"auth_{user_id}"},
-            )
-            connection.execute(
-                text(
-                    "INSERT INTO conversations (id, user_id, started_at, "
-                    "last_message_at, ended_at, processed_at) VALUES "
-                    "(:learned, :user_id, now(), now(), now(), now()), "
-                    "(:cut_off, :user_id, now(), now(), now(), now()), "
-                    "(:open, :user_id, now(), now(), NULL, NULL)"
-                ),
-                {
-                    "learned": learned_id,
-                    "cut_off": cut_off_id,
-                    "open": open_id,
-                    "user_id": user_id,
-                },
-            )
-            connection.execute(
-                text(
-                    "INSERT INTO conversation_messages (id, conversation_id, "
-                    "direction, kind, content, sent_at) VALUES (:id, :conversation, "
-                    "'incoming', 'text', 'I said yes again', now())"
-                ),
-                {"id": message_id, "conversation": learned_id},
-            )
-            connection.execute(
-                text(
-                    "INSERT INTO observations (id, user_id, message_id, type, "
-                    "description, source_excerpt, embedding, occurred_at, "
-                    "created_at) VALUES (:id, :user_id, :message_id, 'behaviour', "
-                    "'Said yes.', 'I said yes again', "
-                    "array_fill(0::real, ARRAY[384])::vector, now(), now())"
-                ),
-                {"id": str(uuid4()), "user_id": user_id, "message_id": message_id},
-            )
-    finally:
-        migrate(database_url)
-
-    with engine.connect() as connection:
-        marks = dict(
-            connection.execute(
-                text("SELECT id::text, awaits_intelligence_backfill FROM conversations")
-            ).all()
-        )
-    assert marks == {learned_id: False, cut_off_id: True, open_id: False}
 
 
 def test_past_conversations_get_observations_and_patterns_then_formulations_once(

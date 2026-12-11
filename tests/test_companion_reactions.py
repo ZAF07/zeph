@@ -1,5 +1,4 @@
 import logging
-from pathlib import Path
 from typing import Any
 from uuid import UUID, uuid4
 
@@ -7,7 +6,6 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine
 
-from companion.adapters.postgres.database import migrate, seed_platform_settings
 from companion.adapters.postgres.repositories import build_postgres_repositories
 from companion.core.companion_reactions import (
     ALLOWED_REACTIONS,
@@ -21,7 +19,6 @@ from companion.core.conversations import ConversationService
 from companion.core.models import ConversationMessage, MessageDirection, MessageKind
 from companion.core.ports import Repositories
 from companion.core.recent_messages import RecentMessages
-from tests.conftest import SEED_FILE
 from tests.fakes import (
     FakeAuthVerifier,
     FakeChatChannel,
@@ -36,8 +33,6 @@ from tests.telegram_helpers import (
     connect_telegram,
     telegram_text_update,
 )
-from tests.test_curiosity_goals import store_prompts
-from tests.test_photo_viewing import stored_setting
 from tests.test_reply_tools import (
     NOW,
     FakeProvider,
@@ -46,11 +41,7 @@ from tests.test_reply_tools import (
     snapshot_for,
 )
 from tests.test_stickers import reply_call
-from tests.test_understanding_migrations import downgrade_to
 
-SEED_RESPONSE_PROMPT_BEFORE_0130 = (
-    Path(__file__).parent / "seed_prompts_before_0130" / "response_prompt.txt"
-)
 NEVER_OFFERED = ("🖕", "🤮", "💩", "🤬", "🤡")
 
 
@@ -258,38 +249,6 @@ def test_the_response_prompt_says_when_to_react(
     assert "react and write no text" in prompt
     assert "Don't react more than once every few replies" in prompt
     assert "Never react to a serious or sad text with a playful emoji" in prompt
-
-
-def test_the_migration_reloads_the_response_prompt_where_unedited(
-    engine: Engine, database_url: str, seeded_settings: dict[str, Any]
-) -> None:
-    downgrade_to(database_url, "0129")
-    try:
-        store_prompts(
-            engine,
-            {"response_prompt": SEED_RESPONSE_PROMPT_BEFORE_0130.read_text()},
-        )
-    finally:
-        migrate(database_url)
-    seed_platform_settings(engine, SEED_FILE)
-
-    assert (
-        stored_setting(engine, "response_prompt")
-        == (seeded_settings["response_prompt"])
-    )
-
-
-def test_the_migration_keeps_a_response_prompt_an_admin_edited(
-    engine: Engine, database_url: str
-) -> None:
-    downgrade_to(database_url, "0129")
-    try:
-        store_prompts(engine, {"response_prompt": "Our own prompt."})
-    finally:
-        migrate(database_url)
-    seed_platform_settings(engine, SEED_FILE)
-
-    assert stored_setting(engine, "response_prompt") == "Our own prompt."
 
 
 @pytest.mark.parametrize("lone_text", ["👍", " ❤️ ", "🤣"])

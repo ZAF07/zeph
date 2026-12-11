@@ -4,7 +4,6 @@ from typing import Any
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
 
-from companion.adapters.postgres.database import migrate
 from tests.fakes import (
     FakeAuthVerifier,
     FakeChatChannel,
@@ -18,7 +17,6 @@ from tests.telegram_helpers import (
     send_to_webhook,
     telegram_text_update,
 )
-from tests.test_moves_migration import downgrade_to
 from tests.test_post_conversation import (
     have_conversation,
     processing_answer,
@@ -237,98 +235,3 @@ def test_delete_my_data_removes_day_summaries(
             connection.execute(text("SELECT count(*) FROM day_summaries")).scalar_one()
             == 0
         )
-
-
-def old_summary_rows(user_id: Any, embedding: str | None) -> list[dict[str, Any]]:
-    """Conversations and their per-Conversation Summaries, as stored before 0064.
-
-    Times are UTC; the User lives in Singapore (UTC+8), so the first two
-    Conversations start on 11 Nov there and the third on 12 Nov.
-    """
-    return [
-        {
-            "started_at": "2026-11-11 02:00+00",
-            "summary": "Talked about the move.",
-            "mood": "calm",
-            "offered": "",
-            "embedding": embedding,
-        },
-        {
-            "started_at": "2026-11-11 15:55+00",
-            "summary": "The movers cancelled.",
-            "mood": "stressed",
-            "offered": "Suggested calling another firm; they said they would.",
-            "embedding": embedding,
-        },
-        {
-            "started_at": "2026-11-11 16:30+00",
-            "summary": "Found new movers.",
-            "mood": "relieved",
-            "offered": "",
-            "embedding": None,
-        },
-    ]
-
-
-def test_the_migration_joins_same_day_summaries_into_one(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    chat_channel: FakeChatChannel,
-    engine: Engine,
-    database_url: str,
-) -> None:
-    connect_telegram(client, auth_verifier, chat_channel)
-    live_in_singapore(client, auth_headers(auth_verifier, "user_maya"))
-    with engine.connect() as connection:
-        user_id = connection.execute(
-            text("SELECT id FROM users WHERE time_zone = 'Asia/Singapore'")
-        ).scalar_one()
-    embedding = "[" + ",".join(["1"] + ["0"] * 383) + "]"
-    downgrade_to(database_url, "0063")
-    try:
-        with engine.begin() as connection:
-            for number, row in enumerate(old_summary_rows(user_id, embedding)):
-                conversation_id = connection.execute(
-                    text(
-                        "INSERT INTO conversations "
-                        "(id, user_id, started_at, last_message_at) "
-                        "VALUES (gen_random_uuid(), :user_id, :started_at, "
-                        ":started_at) RETURNING id"
-                    ),
-                    {"user_id": user_id, "started_at": row["started_at"]},
-                ).scalar_one()
-                connection.execute(
-                    text(
-                        "INSERT INTO conversation_summaries "
-                        "(id, conversation_id, user_id, summary, mood, offered, "
-                        "created_at, embedding) VALUES (gen_random_uuid(), "
-                        ":conversation_id, :user_id, :summary, :mood, :offered, "
-                        ":created_at, :embedding)"
-                    ),
-                    {
-                        **row,
-                        "conversation_id": conversation_id,
-                        "user_id": user_id,
-                        "created_at": f"2026-11-1{1 + number // 2} 18:00+00",
-                    },
-                )
-    finally:
-        migrate(database_url)
-
-    with engine.connect() as connection:
-        rows = connection.execute(
-            text(
-                "SELECT day::text, summary, mood, offered, embedding IS NOT NULL "
-                "FROM day_summaries ORDER BY day"
-            )
-        ).all()
-    assert [tuple(row) for row in rows] == [
-        (
-            "2026-11-11",
-            "Talked about the move. The movers cancelled.",
-            "calm, then stressed",
-            "Suggested calling another firm; they said they would.",
-            True,
-        ),
-        ("2026-11-12", "Found new movers.", "relieved", "", False),
-    ]

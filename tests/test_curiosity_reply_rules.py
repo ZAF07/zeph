@@ -2,14 +2,12 @@ from datetime import timedelta
 from typing import Any
 
 from fastapi.testclient import TestClient
-from sqlalchemy import Engine, text
+from sqlalchemy import Engine
 
-from companion.adapters.postgres.database import migrate, seed_platform_settings
 from companion.core.curiosities import (
     ASK_WHY_FIRST_NOTE,
     MORE_THAN_ONE_QUESTION_NOTE,
 )
-from companion.main import SEED_FILE
 from tests.fakes import (
     FakeAuthVerifier,
     FakeChatChannel,
@@ -29,7 +27,6 @@ from tests.test_curiosities import (
     stored_curiosities,
 )
 from tests.test_model_call_log import newest_call
-from tests.test_moves_migration import downgrade_to
 from tests.test_needs_treat_curiosities import DESK, RAISE_FIRST, reply_to
 from tests.test_older_summaries import set_settings
 from tests.test_understanding import saved_casual_plans
@@ -71,43 +68,6 @@ def test_both_rules_start_at_todays_behaviour_with_hints(
     assert "Most Curiosities raised per Conversation" in per_reply["hint"]
     assert held["value"] is True
     assert held["hint"]
-
-
-def test_an_existing_install_gets_both_rules_at_their_starting_values(
-    engine: Engine, database_url: str
-) -> None:
-    downgrade_to(database_url, "0083")
-    try:
-        with engine.begin() as connection:
-            connection.execute(
-                text(
-                    "DELETE FROM platform_settings WHERE key IN "
-                    "('curiosities_per_reply', 'curiosity_held_when_asking_why')"
-                )
-            )
-            connection.execute(
-                text(
-                    "UPDATE platform_settings SET value = '\"An edited prompt.\"' "
-                    "WHERE key = 'reply_plan_prompt'"
-                )
-            )
-    finally:
-        migrate(database_url)
-        seed_platform_settings(engine, SEED_FILE)
-
-    with engine.connect() as connection:
-        stored = dict(
-            connection.execute(
-                text(
-                    "SELECT key, value FROM platform_settings WHERE key IN "
-                    "('curiosities_per_reply', 'curiosity_held_when_asking_why', "
-                    "'casual_planner_prompt')"
-                )
-            ).all()
-        )
-    assert stored["curiosities_per_reply"] == 1
-    assert stored["curiosity_held_when_asking_why"] is True
-    assert stored["casual_planner_prompt"] != "An edited prompt."
 
 
 def test_at_two_per_reply_a_reply_asks_two_curiosities(

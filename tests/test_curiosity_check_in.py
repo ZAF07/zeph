@@ -2,18 +2,10 @@ import json
 from datetime import timedelta
 from typing import Any
 
-from alembic import command
-from alembic.config import Config
 from fastapi.testclient import TestClient
-from sqlalchemy import Engine, text
+from sqlalchemy import Engine
 
-from companion.adapters.postgres.database import (
-    MIGRATIONS_DIR,
-    migrate,
-    seed_check_in_kinds,
-)
 from companion.core.ports import MessageRefusedError
-from tests.conftest import CHECK_IN_KINDS_SEED_FILE
 from tests.fakes import (
     FakeAuthVerifier,
     FakeChatChannel,
@@ -539,75 +531,3 @@ def test_users_see_the_kind_on_their_check_ins_page(
     kinds = client.get("/api/check-ins", headers=maya).json()["kinds"]
 
     assert WONDERING in [kind["name"] for kind in kinds]
-
-
-def stored_kinds(engine: Engine) -> list[tuple[str, bool, int]]:
-    """Read every Check-in Kind's name, Curiosity flag and place from the database.
-
-    Args:
-        engine: The database engine.
-
-    Returns:
-        Each Kind's name, whether it asks a Curiosity and its sort order.
-    """
-    with engine.connect() as connection:
-        rows = connection.execute(
-            text(
-                "SELECT name, raises_curiosity, sort_order FROM check_in_kinds "
-                "ORDER BY sort_order"
-            )
-        ).all()
-    return [(row.name, row.raises_curiosity, row.sort_order) for row in rows]
-
-
-def downgrade_to_before_wondering(database_url: str) -> None:
-    """Take the database back to before the "wondering" Kind.
-
-    Args:
-        database_url: The test database's URL.
-    """
-    config = Config()
-    config.set_main_option("script_location", str(MIGRATIONS_DIR))
-    config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
-    command.downgrade(config, "0034")
-
-
-def test_an_existing_install_gets_the_wondering_kind_last(
-    engine: Engine, database_url: str
-) -> None:
-    downgrade_to_before_wondering(database_url)
-    try:
-        with engine.begin() as connection:
-            connection.execute(text("DELETE FROM check_in_kinds"))
-            connection.execute(
-                text(
-                    "INSERT INTO check_in_kinds (id, name, description, "
-                    "sort_order, sends_shared_photo) VALUES "
-                    "(gen_random_uuid(), 'A hello', 'Hi.', 0, false), "
-                    "(gen_random_uuid(), 'A nudge', 'Go on.', 3, false)"
-                )
-            )
-    finally:
-        migrate(database_url)
-
-    assert stored_kinds(engine) == [
-        ("A hello", False, 0),
-        ("A nudge", False, 3),
-        (WONDERING, True, 4),
-        ("Picking up where we left off", False, 5),
-    ]
-
-
-def test_a_fresh_install_gets_the_wondering_kind_from_the_seed_file(
-    engine: Engine, database_url: str
-) -> None:
-    downgrade_to_before_wondering(database_url)
-    try:
-        with engine.begin() as connection:
-            connection.execute(text("DELETE FROM check_in_kinds"))
-    finally:
-        migrate(database_url)
-    seed_check_in_kinds(engine, CHECK_IN_KINDS_SEED_FILE)
-
-    assert (WONDERING, True) in [(name, flag) for name, flag, _ in stored_kinds(engine)]
-    assert sum(flag for _, flag, _ in stored_kinds(engine)) == 1

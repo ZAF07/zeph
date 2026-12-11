@@ -6,9 +6,9 @@ from sqlalchemy import Engine
 
 from companion.adapters.postgres.database import migrate, seed_platform_settings
 from tests.conftest import SEED_FILE
+from tests.migration_helpers import downgrade_to
 from tests.test_curiosity_goals import store_prompts
 from tests.test_photo_viewing import stored_setting
-from tests.test_understanding_migrations import downgrade_to
 
 BEFORE = "0177"
 NEW_TEXT = {

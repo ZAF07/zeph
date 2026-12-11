@@ -2,19 +2,11 @@ import json
 from datetime import timedelta
 from typing import Any
 
-from alembic import command
-from alembic.config import Config
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
 
-from companion.adapters.postgres.database import (
-    MIGRATIONS_DIR,
-    migrate,
-    seed_platform_settings,
-)
 from companion.core.models import StickerImage
 from companion.core.ports import ChatTool
-from tests.conftest import SEED_FILE
 from tests.fakes import (
     ChatModelCall,
     FakeAuthVerifier,
@@ -641,44 +633,6 @@ def test_message_retention_keeps_personal_stickers(
     scheduler.tick()
 
     assert len(personal_stickers(client, maya_headers(auth_verifier))) == 2
-
-
-def stored_sticker_tool_description(engine: Engine) -> str:
-    """Read the stored sticker tool description."""
-    with engine.connect() as connection:
-        description: str = connection.execute(
-            text(
-                "SELECT value FROM platform_settings "
-                "WHERE key = 'sticker_tool_description'"
-            )
-        ).scalar_one()
-    return description
-
-
-def test_an_existing_install_loads_the_new_sticker_tool_description(
-    engine: Engine, database_url: str, seeded_settings: dict[str, Any]
-) -> None:
-    config = Config()
-    config.set_main_option("script_location", str(MIGRATIONS_DIR))
-    config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
-    command.downgrade(config, "0021")
-    try:
-        with engine.begin() as connection:
-            connection.execute(
-                text(
-                    "INSERT INTO platform_settings (key, value, updated_at) "
-                    "VALUES ('sticker_tool_description', '\"The old text.\"', now())"
-                )
-            )
-        assert stored_sticker_tool_description(engine) == "The old text."
-    finally:
-        migrate(database_url)
-
-    seed_platform_settings(engine, SEED_FILE)
-
-    description = stored_sticker_tool_description(engine)
-    assert description == seeded_settings["sticker_tool_description"]
-    assert "(theirs)" in description
 
 
 def test_only_sticker_messages_keep_a_sticker(

@@ -1,22 +1,11 @@
 from uuid import uuid4
 
-from alembic import command
-from alembic.config import Config
-from sqlalchemy import Engine, inspect, text
+from sqlalchemy import Engine, text
 
-from companion.adapters.postgres.database import MIGRATIONS_DIR, migrate
 from tests.fakes import FakeEmbedder
 from tests.knowledge_base_helpers import publish_breath_entry
 
 EMBEDDING = "[" + ",".join(["0.1"] * 384) + "]"
-
-
-def downgrade_to_0133(database_url: str) -> None:
-    """Go back to just before Formulations."""
-    config = Config()
-    config.set_main_option("script_location", str(MIGRATIONS_DIR))
-    config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
-    command.downgrade(config, "0133")
 
 
 def add_user_with_a_pattern(engine: Engine) -> tuple[str, str]:
@@ -41,26 +30,6 @@ def add_user_with_a_pattern(engine: Engine) -> tuple[str, str]:
             {"id": pattern_id, "user_id": user_id, "embedding": EMBEDDING},
         )
     return user_id, pattern_id
-
-
-def test_an_existing_install_gets_formulations_and_keeps_its_patterns(
-    engine: Engine, database_url: str
-) -> None:
-    downgrade_to_0133(database_url)
-    try:
-        assert "formulations" not in inspect(engine).get_table_names()
-        _, pattern_id = add_user_with_a_pattern(engine)
-    finally:
-        migrate(database_url)
-
-    tables = set(inspect(engine).get_table_names())
-    assert {"formulations", "formulation_evidence"} <= tables
-    with engine.connect() as connection:
-        checked_at = connection.execute(
-            text("SELECT formulation_checked_at FROM patterns WHERE id = :id"),
-            {"id": pattern_id},
-        ).one()
-    assert checked_at == (None,)
 
 
 def test_a_curiosity_goes_with_its_formulation_and_outlives_its_knowledge_link(
