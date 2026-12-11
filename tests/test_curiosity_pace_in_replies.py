@@ -122,7 +122,8 @@ def test_an_admin_can_set_a_need_to_test_the_water_and_the_casual_planner_is_tol
         "test_the_water"
     )
     assert (
-        "- Just chatting: test the water: one light opener in a Conversation at most"
+        "- Just chatting: test the water: ask lightly, in passing, as something "
+        "they can let go"
     ) in saw
 
 
@@ -149,7 +150,7 @@ def test_under_test_the_water_the_opener_is_asked_lightly(
     assert f"- {PRESENTATION}" in instructions
 
 
-def test_under_test_the_water_none_is_asked_once_they_let_the_opener_pass(
+def test_under_test_the_water_one_brush_off_does_not_stop_the_next_curiosity(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -178,13 +179,13 @@ def test_under_test_the_water_none_is_asked_once_they_let_the_opener_pass(
     assert "If Zeph's messages did ask it" in after_opener
     assert reactions(engine)[PRESENTATION] == "brushed_off"
     assert f"[1] {DESK}" in saw
-    assert (shape["curiosities_offered"], shape["curiosity_asked"]) == (0, False)
+    assert shape["curiosity_asked"] is True
     assert {row["question"]: row["state"] for row in stored_curiosities(engine)}[
         DESK
-    ] == "waiting"
+    ] == "raised"
 
 
-def test_under_test_the_water_none_more_is_asked_even_after_an_engaged_opener(
+def test_under_test_the_water_another_is_asked_after_an_engaged_opener(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -208,7 +209,7 @@ def test_under_test_the_water_none_more_is_asked_even_after_an_engaged_opener(
 
     states = {row["question"]: row["state"] for row in stored_curiosities(engine)}
     assert reactions(engine)[PRESENTATION] == "engaged"
-    assert states[DESK] == "waiting"
+    assert states[DESK] == "raised"
 
 
 @pytest.mark.parametrize("directness", ["gentle", "balanced", "direct"])
