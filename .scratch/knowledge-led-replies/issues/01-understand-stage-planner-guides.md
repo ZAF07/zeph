@@ -57,3 +57,23 @@ None - can start immediately
 - **The knowledge heading in code** (`KNOWLEDGE_HEADING`, "up to 2 mechanisms") is Track B's (issue 02 changes the search); this issue changes only the prompt's paragraphs, written as they'll be after 02.
 - **Migration tests:** none. The owner's new test rules (11 Dec 2026, mid-task) say a migration that only adds a column and reloads a prompt gets no test; `reload_prompt_unless_edited` has its own tests. This replaces the criterion's "with its own test".
 - **Eval check:** `expect_no_either_or` adds "Asks no either/or": the aim must not "ask … whether/if … or …" nor hold a question with "or" in it (`asks_either_or`). Tested with the owner's guiding and pinning examples.
+
+### /run evidence (11 Dec 2026, 19:43–19:53 SGT, worktree stack on ports 8020/3020)
+
+Setup: backend with only the chat channel swapped for the logging one (`CHAT_CHANNEL_ADAPTER=load_test`, no Telegram webhook). A fake Admin User "Sam" (Asia/Singapore) on a Validate Journey "getting sharp or going quiet", seeded with prod's Formulation text and 3 of its evidence gaps (its "what Zeph could ask" set to the prod-style "relief, or something sadder?" question, so it would show if still listed). Models as prod (read-only check): Understanding, Director, Understand Stage Planner and Step Check on Claude Haiku 5.5 with thinking; reply and Casual Planner on Claude Sonnet 5.5 with thinking. The Conversation's start (the owner's thanks and Zeph's 13:06:29 housewarming question) was seeded, then the owner's real texts from 13:07 to 13:16 SGT were posted to the webhook in order.
+
+Replies (times are the run's, SGT):
+- 13:07 burst ("…accept that they're like that" / "I shouldn't be setting expectations on them" / "Gotta let them be who they are" …) → "Accepting them as they are doesn't mean the sting has to disappear. You can take your friends as they are and still wish they'd reached out after you made the effort. And wanting closer friends isn't the same as demanding it." plus an observation. **No question.** Plan `asks_question` false.
+- 13:09 "No no I just meant that I said stuff along those lines" → owns the misread, then one open question: "Outside the housewarming, how are things with the Singapore people in general?" Plan `asks_question` true.
+- 13:11 "I'm still inconclusive on whether I am right or wrong… if you can help then great" → the Director went Casual this time (Director unchanged in this issue). **Answered first**: "you don't have to settle right or wrong to use your conclusion…", then practical ideas. No question, no talk of the theory.
+- 13:13 "I still want it but stopped expecting…" → "Wanting it is just real… Dropping the expectation means you stop waiting on them to deliver it. It doesn't mean the wish goes away." **No question** (the owner's target shape). Plan `asks_question` false.
+- 13:16 "Yeah" / "No 'relief' haha…" → owns that it put a feeling on them, then one open question. `asks_question` true.
+- Extra turn, "Honestly I figured they were just busy…" → **no question**. The plan says: "No question; the last reply asked one, so offer the observation and leave room."
+
+Result: 5 Journey replies plus 1 Casual, **never two question-led replies in a row, no either/or anywhere** (prod's chat had 4 either/or questions and 7 of 9 replies ending in a question). The planner kept the rule itself, so the code's retry wasn't needed live; it's covered by `test_two_plans_in_a_row_that_ask_ask_the_planner_again_then_ask_nothing` and `test_a_second_answer_that_asks_nothing_is_used`. The two turns with 2 planner calls were the existing "move the step" retry (`asked_again` stayed false).
+
+Planner input (from the Model Call Log content, last call): "What Zeph could ask" appears 0 times. "What Zeph doesn't know yet (background only: …)" lists the 3 gaps and "Recognition point not yet shown: Understands it / Recognises it in their own experiences / Connects it to specific behaviours, thoughts or emotions". "Recognition points met already" is its own section.
+
+Model Call Log (Dashboard, signed in as an Admin): trace `ebcdc51e…` shows 2 Understand Stage Planner cards; the second reads "Asked a question: Yes · Asked again: No · Told to ask nothing: No". No page errors. `stage_plan_shape` rows: `{"asked_a_question": false, …}` on the plans that didn't ask, `true` on the two that did.
+
+Seen, not in this issue's scope: the Casual reply at 13:11 gave Act-style advice ("start something once a month… coffee Saturday?"). Issue 03 / the Casual knowledge work should look at it. Also, the "move the step" retry fired on 2 of 5 Journey turns (the first plan had no lead Move); worth a look in issue 05's prod counts.
