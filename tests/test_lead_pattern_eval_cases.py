@@ -26,6 +26,7 @@ PATTERN_NOT_MADE = {
     "lead-same-moment-told-twice-is-not-enough",
     "lead-a-belief-is-not-a-second-occasion",
     "lead-a-different-response-is-not-an-occasion-of-it",
+    "lead-what-they-did-after-a-moment-is-the-same-occasion",
 }
 MESSAGES = [{"who": "person", "expect": "experience", "text": "She didn't come."}]
 

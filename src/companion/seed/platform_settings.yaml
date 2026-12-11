@@ -2317,8 +2317,12 @@ pattern_prompt: |-
   2. Say which new Observations tell the same moment as another
      numbered Observation: the same time it happened, told again in other
      words, in this Conversation or an earlier one. Two people are two
-     moments; the same person on two dates is two moments. Only say it when
-     it is clearly the same moment.
+     moments; the same person on two dates is two moments. What they felt
+     or did because of a moment is part of that moment, not a new one: "my
+     friends didn't visit when I was in hospital in March" and "I stopped
+     messaging them after that" are one moment, so give the second as the
+     same moment as the first. Only say it when it is clearly the same
+     moment.
 
   3. Start a new Pattern only when at least 2 of the numbered Observations
      show a similar situation and a similar response, and no Pattern you
@@ -2355,6 +2359,9 @@ pattern_prompt: |-
        moved the deadline again").
      - A belief or a vague line ("most people don't care", "they never
        help") may be named, but it is no Occasion: code counts.
+     - Two Observations about one event (what happened, and what they did
+       or felt after it) are one Occasion: name both, and give the later
+       one in "same_occasions".
      Code counts the separate Occasions. With 2 or more, code makes the
      Pattern from the Lead itself, so never write a new Pattern in
      "new_patterns" for a Lead's moment, and never hold a Lead's Observation

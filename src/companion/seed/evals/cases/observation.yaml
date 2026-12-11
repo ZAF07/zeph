@@ -248,3 +248,24 @@
         My daughter didn't visit once when I was in hospital in March, and
         then in June she forgot my birthday completely. I've stopped
         calling her.
+- id: lead-what-they-did-after-a-moment-is-the-same-occasion
+  lead: >-
+    when she needed support, her daughter and twin weren't there → she is
+    giving up on them
+  lead_pattern: not_made
+  messages:
+    - who: person
+      expect: experience
+      occasion: any
+      text: >-
+        My daughter and my twin never gave back the support I gave them.
+        I'm giving up on them.
+    - who: zeph
+      expect: none
+      text: That's a lot. Has it happened with other people too?
+    - who: person
+      expect: experience
+      occasion: moment
+      text: >-
+        When I was in hospital in March my friends from church didn't call
+        or visit once. I just stopped messaging them after that.
