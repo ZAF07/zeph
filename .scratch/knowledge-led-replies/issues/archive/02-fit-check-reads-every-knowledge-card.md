@@ -103,4 +103,4 @@ The owner's chat (cases added from prod's 11 Dec 13:05–13:17 SGT texts):
 ## Completion
 
 - Completed: 2026-12-11
-- Commit: <filled in after merge>
+- Commit: 1f5a80ae (merge into main; branch commits 230d97b9, 8aade26f, ae7ea6ee, 76239983, e272b396 and the evidence commit)
