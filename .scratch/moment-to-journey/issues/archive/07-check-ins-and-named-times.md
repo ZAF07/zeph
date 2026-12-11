@@ -1,6 +1,6 @@
 # 07 — Check-ins and named times
 
-Status: in-progress
+Status: completed
 Type: feature
 Track: B
 Blocked by: 03, 05
@@ -22,16 +22,16 @@ Zeph picks up promised topics and fresh Leads on its own, even when the User doe
 
 ## Acceptance criteria
 
-- [ ] A due Check-in with a Promised Topic opens with it (World test, Singapore User, clock moved)
-- [ ] Named time with no chat by then → sent at that time, inside Quiet Hours too (test); the User raised it first → not sent (test)
-- [ ] A User who moved to London gets it at London's morning (test)
-- [ ] Next-day Check-in opens feeling-first on a Lead; not two days later; not after a brush-off; counts as a try (tests)
-- [ ] Check-in Eval cases: feeling-first Lead opener vs a probing first message (not run; ask the owner)
-- [ ] Prompt migrations use `reload_prompt_unless_edited`; hand-merge steps for prod-edited prompts
-- [ ] Prod measure selects written and run once read-only on prod; results in Comments (baseline)
-- [ ] CONTEXT.md Promised Topic fully marked built
-- [ ] `/run`: chat promising "tomorrow morning", shift timestamps to the next morning (don't wait): the Check-in or named-time message raises it; a Lead chat → next morning's Check-in is feeling-first; evidence in Comments
-- [ ] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src` and the related `uv run pytest` tests pass
+- [x] A due Check-in with a Promised Topic opens with it (World test, Singapore User, clock moved)
+- [x] Named time with no chat by then → sent at that time, inside Quiet Hours too (test); the User raised it first → not sent (test)
+- [x] A User who moved to London gets it at London's morning (test)
+- [x] Next-day Check-in opens feeling-first on a Lead; not two days later; not after a brush-off; counts as a try (tests)
+- [x] Check-in Eval cases: feeling-first Lead opener vs a probing first message (not run; ask the owner)
+- [x] Prompt migrations use `reload_prompt_unless_edited`; hand-merge steps for prod-edited prompts
+- [x] Prod measure selects written and run once read-only on prod; results in Comments (baseline)
+- [x] CONTEXT.md Promised Topic fully marked built
+- [x] `/run`: chat promising "tomorrow morning", shift timestamps to the next morning (don't wait): the Check-in or named-time message raises it; a Lead chat → next morning's Check-in is feeling-first; evidence in Comments
+- [x] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src` and the related `uv run pytest` tests pass
 
 ## Blocked by
 
@@ -93,3 +93,20 @@ Prod check (read-only, 11 Dec 2026): prod is at 0176; its `curiosity_keeping_pro
 - **Standards**: the named-time rules moved to their own module (`core/named_time_rules.py`); `OpenerKind` lives in `models.py`, `CheckIn.opener` uses it, and the Eval reuses it (no copy); a repeated Feature check was removed; the prompt examples and Eval seed cases no longer use the real testing friend's name or family (made-up Sam, Nadia, sister, son and brother).
 
 Left as they are: a Lead opener also goes past the weekly Curiosity limit (Q14 doesn't say it should, but grill Q11 removed the pace for Leads and Promised Topics in chats, so the same applies here); the named-time send and the opener read the latest Understanding with one query per User or promise (only Users due one); the hold reasons are kept for the tests; and the limits listed above.
+
+**Evidence per criterion (post-implement, 11 Dec 2026):**
+1. `test_a_due_check_in_opens_with_the_promised_topic` (`tests/test_check_in_openers.py`; Singapore User, clock moved to Thu 12 Nov 07:30 SGT; only "Something I've been wondering" offered, the opener note shown, the Curiosity raised, `check_ins.opener` promised_topic); rules in `tests/test_check_in_opener_rules.py`; /run (Mei's Check-in).
+2. `test_at_the_named_time_with_no_chat_it_is_sent_inside_quiet_hours` (23:00 SGT, Quiet Hours 22:00–07:30), `test_raised_by_the_user_first_in_a_chat_nothing_is_sent`, `test_talked_about_before_its_time_and_closed_nothing_is_sent`, `test_before_the_named_time_nothing_is_sent` (`tests/test_named_time_sends.py`); /run (Fauziah 17:53 SGT inside Quiet Hours 17:00–23:59; Mei 18:11 SGT).
+3. `test_a_user_who_moved_to_london_gets_it_at_londons_morning` (not sent at 09:00 Singapore time, sent at 09:00 London time); rule test of the same.
+4. `test_a_lead_from_yesterdays_chat_opens_it_feeling_first` (raised, `times_raised` 1 = a try), `test_a_lead_two_days_later_does_not_open_it`, `test_a_lead_last_brushed_off_does_not_open_it`, `test_after_the_lead_check_in_the_chat_asks_for_another_occasion`, `test_an_unanswered_lead_check_in_counts_as_a_try_and_waits`; /run (Arjun).
+5. New Eval kind "Check-in opener", 4 cases in `seed/evals/cases/check_in_opener.yaml` (3 feeling-first Lead openers with a never-probing rule, 1 Promised Topic); `tests/test_check_in_opener_eval.py` (a feeling-first opener passes, a probing first message fails, a skip fails). **Not run: ask the owner.**
+6. Migration 0183 (`0183_check_in_openers.py`) reloads `curiosity_keeping_prompt` with `reload_prompt_unless_edited`; reload and edit-kept tests in `tests/test_check_in_openers_migration.py`; prod's copy is unedited (read-only check), so no hand-merge; steps for a later edit in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md` under "0183".
+7. Six selects in `scripts/moment_to_journey_measures/`, run by `scripts/measure_moment_to_journey.py` (the knowledge pipeline's `run_prod_select`); `tests/test_moment_to_journey_measures.py` checks each is one read-only select that runs. Run once on prod; baseline above (prod at 0176, so two selects wait for 0177/0183 to deploy).
+8. CONTEXT.md Promised Topic: "Fully built 11 Dec 2026, moment-to-journey issue 07 …"; Lead: "Day-after Check-in built …"; Journey Follow-up names named-time sends.
+9. /run evidence above (named time, Promised Topic Check-in, Lead Check-in feeling-first and the chat after it, an unanswered send settled).
+10. After the rebase on issue 06: `uv run ruff check .` → All checks passed; `uv run ruff format --check .` → 1560 files already formatted; `uv run mypy src` → no issues in 392 source files. Full suite `uv run pytest` → 3988 passed, 10 errors in `tests/test_lead_to_pattern_migration.py` (issue 06's saved Pattern prompt had moved with my renamed `seed_prompts_before_0182` folder; moved back in 01b5b5ea, then that file and this issue's migration test: 11 passed). Dashboard: `pnpm typecheck`, `pnpm lint`, `pnpm format:check` clean; `pnpm test` 947 passed.
+
+## Completion
+
+- Completed: 2026-12-11
+- Commit: <to be filled in after the merge>
