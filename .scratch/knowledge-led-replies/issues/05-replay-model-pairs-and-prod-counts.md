@@ -79,12 +79,12 @@ Models found on prod (read-only, 11 Dec 2026, ~22:30 SGT): Understand Stage Plan
 
 ### Prod counts baseline (read-only, 11 Dec 2026, ~22:40 SGT; weeks start Monday in each User's time zone, both Asia/Singapore)
 
-`uv run python -m scripts.measure_knowledge_led_replies --since 2026-11-30`. Prod is at 0183, so none of issues 01–06 are live yet.
+`uv run python -m scripts.measure_knowledge_led_replies --since 2026-11-30`, re-run after the code review (12 Dec 2026, ~00:35 SGT) with selects 1 and 2 counting only Stage Plans that got a reply. Prod is at 0183, so none of issues 01–06 are live yet. Limits: `since` is a date read in UTC, so the first week may be partial; select 4 is a rough guide (see its "Good:" line); select 5 counts Admins only.
 
 | Measure | Owner, week of 7 Dec | The friend, week of 7 Dec | Target |
 |---|---|---|---|
-| Journey replies whose plan made a point from a Knowledge Item | 1 of 68 (validate 1/64, share 0/4) | 0 of 12 | most |
-| Question-led Journey replies two in a row | 17 (34 of 68 asked) | 7 (11 of 12 asked) | 0 |
+| Journey replies whose plan made a point from a Knowledge Item | 1 of 49 (validate 1/46, share 0/3) | 0 of 12 | most |
+| Question-led Journey replies two in a row | 22 (34 of 49 asked) | 7 (11 of 12 asked) | 0 |
 | Offer a perspective picked / Move Outcomes | 0 / 0 (not live) | 0 / 0 | tracked |
 | Understand step verdicts at Conversation end | 1 of 5 (reached); week of 30 Nov: 1 of 1 (rejected) | 0 of 2 | every settled step |
 | Fit Check picked nothing (Admins only) | 13 of 18 | not counted (not an Admin) | rare |
@@ -133,3 +133,9 @@ Wait from the owner's last text to Zeph's first reply was 27–51 s in every run
 - No Eval run: none (the owner approved the replay spend; no `make eval`).
 - Prod deploy notes: "Prod deploy notes" above, 0184 to 0188 in order.
 - `/post-implement` on issues 01 to 04: all four (and 06) are archived with Status completed, criteria ticked and merge commits recorded (checked 12 Dec 2026).
+
+### Code review (12 Dec 2026)
+
+Standards: no hard violations. Fixed: select 4 now measures the gap from the User's own last text (it counted Zeph's messages too), and its "Good:" line names its limits (latest revision only, a reaction can also reject); select 3's `moments` renamed `picks_and_outcomes`. Kept: `scripts/measure_knowledge_led_replies.py` copies `measure_moment_to_journey.py` (only the folder and names differ). Folding both into one shared runner would touch another feature's script and test, for about 30 lines; left as is to match the surrounding style. The test keeps only the read-only-select check (CLAUDE.md "fewer, better"). The replay helpers read `.env` themselves and build one SQL string with an f-string; they are one-off tools in the issue folder, not product code.
+
+Spec: fixed selects 1 and 2, which counted Stage Plans saved for texts superseded in a burst (the issue 07 effect). They now count only plans that got a reply, and "in a row" is per Journey in a Conversation, as the rule reads it. Baseline re-run read-only (table above). REPLAY.md now says that in a burst the last plan listed is the one the sent reply used. Noted, not changed: select 5 counts Admins only (the Fit Check's answer is kept only for them) and doesn't tell small talk from a real topic.

@@ -24,7 +24,10 @@ PAIRS = (
     ("haiku-sonnet", "Haiku / Sonnet (the grill's 'today')"),
     ("haikuhigh-sonnet", "Haiku on high thinking effort / Sonnet"),
     ("sonnet-sonnet", "Sonnet / Sonnet (prod today)"),
-    ("fix-sonnet-sonnet", "Sonnet / Sonnet again, with a prompt line later dropped (0189)"),
+    (
+        "fix-sonnet-sonnet",
+        "Sonnet / Sonnet again, with a prompt line later dropped (0189)",
+    ),
     ("sonnet-haiku", "Sonnet / Haiku"),
     ("haiku-haiku", "Haiku / Haiku"),
 )

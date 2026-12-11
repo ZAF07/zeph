@@ -1,6 +1,6 @@
 -- Offer a perspective picked, and its Move Outcomes, per User per week (weeks start Monday, in the User's time zone)
 -- Good: picked where they are working something out, and mostly helped. Picked counts Stage Plans and Casual Plans that lead or support with it; Move Outcomes kept before knowledge-led-replies issue 03 deployed judge Casual Moves only.
-with moments as (
+with picks_and_outcomes as (
   select plan.user_id, plan.made_at, 1 as picked, 0 as helped, 0 as mixed, 0 as didnt_help
   from stage_plans plan
   where 'Offer a perspective' in (plan.form ->> 'lead_move', plan.form ->> 'support_move')
@@ -20,13 +20,13 @@ with moments as (
 )
 select person.name,
        coalesce(person.time_zone, 'UTC') as time_zone,
-       date_trunc('week', moments.made_at at time zone coalesce(person.time_zone, 'UTC'))::date as week_from,
-       sum(moments.picked) as picked,
-       sum(moments.helped) as helped,
-       sum(moments.mixed) as mixed,
-       sum(moments.didnt_help) as didnt_help
-from moments
-join users person on person.id = moments.user_id
-where moments.made_at >= :'since'
+       date_trunc('week', picks_and_outcomes.made_at at time zone coalesce(person.time_zone, 'UTC'))::date as week_from,
+       sum(picks_and_outcomes.picked) as picked,
+       sum(picks_and_outcomes.helped) as helped,
+       sum(picks_and_outcomes.mixed) as mixed,
+       sum(picks_and_outcomes.didnt_help) as didnt_help
+from picks_and_outcomes
+join users person on person.id = picks_and_outcomes.user_id
+where picks_and_outcomes.made_at >= :'since'
 group by person.name, person.time_zone, week_from
 order by week_from, person.name

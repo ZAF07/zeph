@@ -10,7 +10,7 @@
 | Haiku / Haiku | $0.09 |
 
 
-Replayed 11 Dec 2026, 22:45–23:30 SGT (Asia/Singapore), on this branch's seed prompts, with a seeded look-alike of the owner's Journey (setup in the issue's Comments). Each pair is a fresh User: replies differ from turn 1 on, so later owner texts fit some replies better than others (e.g. turn 3's "No no I just meant…" answers a misreading that only some pairs made).
+Replayed 11 Dec 2026, 22:45–23:30 SGT (Asia/Singapore), on this branch's seed prompts, with a seeded look-alike of the owner's Journey (setup in the issue's Comments). Each pair is a fresh User: replies differ from turn 1 on, so later owner texts fit some replies better than others (e.g. turn 3's "No no I just meant…" answers a misreading that only some pairs made). When a burst of texts gives several Fit Checks and plans in one turn, they are listed in the order made; the last plan is the one the sent reply used, and the earlier ones were superseded by the next text.
 
 ## Summary against the target (judged by Claude; the owner's verdict goes in the issue)
 

@@ -1,5 +1,5 @@
 -- Understand step verdicts applied at Conversation end, per User per week (weeks start Monday, in the User's time zone)
--- Good: every step settled in the chat (zaf on 11 Dec 2026: 0). A verdict is at Conversation end when it lands 10 minutes or more after the User's last Message before it (the Step Check lands seconds after a reply): a step reached, a Formulation revised, or one rejected.
+-- Good: every step settled in the chat (zaf on 11 Dec 2026: 0). A verdict is at Conversation end when it lands 10 minutes or more after the User's own last text before it (the Step Check lands seconds after a reply): an Understand step reached, a Formulation revised (latest revision only) or rejected (a reaction can also reject one). A rough guide, not an exact split.
 with verdicts as (
   select journey.user_id, step.reached_at as applied_at, 'reached' as verdict
   from journey_steps step
@@ -21,6 +21,7 @@ timed as (
            from conversation_messages message
            join conversations conversation on conversation.id = message.conversation_id
            where conversation.user_id = verdicts.user_id
+             and message.direction = 'incoming'
              and message.sent_at <= verdicts.applied_at
          ) as last_message_at
   from verdicts
