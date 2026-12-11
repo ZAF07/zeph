@@ -13,7 +13,7 @@ from tests.test_photo_viewing import stored_setting
 from tests.test_planner_split_cleanup_migration import add_user_with_a_message, run
 from tests.test_understanding_migrations import downgrade_to
 
-SEED_PROMPTS_BEFORE_0175 = Path(__file__).parent / "seed_prompts_before_0175"
+SEED_PROMPTS_BEFORE_0176 = Path(__file__).parent / "seed_prompts_before_0176"
 NEW_LINES = {
     "observation_prompt": '"occasion": always give it.',
     "pattern_prompt": '"same_occasions": [',
@@ -28,12 +28,12 @@ OCCASION_COLUMNS = {
 
 
 def previous_prompt(key: str) -> str:
-    """A prompt as seeded before migration 0175."""
-    return (SEED_PROMPTS_BEFORE_0175 / f"{key}.txt").read_text()
+    """A prompt as seeded before migration 0176."""
+    return (SEED_PROMPTS_BEFORE_0176 / f"{key}.txt").read_text()
 
 
 def add_observation(engine: Engine, user_id: str, message_id: str | None) -> str:
-    """Add an Observation in SQL, as at revision 0174."""
+    """Add an Observation in SQL, as at revision 0175."""
     observation_id = str(uuid4())
     run(
         engine,
@@ -65,7 +65,7 @@ def stored_observation(engine: Engine, observation_id: str) -> dict[str, Any]:
 def test_the_prompt_is_reloaded_where_unedited(
     engine: Engine, database_url: str, seeded_settings: dict[str, Any], key: str
 ) -> None:
-    downgrade_to(database_url, "0174")
+    downgrade_to(database_url, "0175")
     try:
         store_prompts(engine, {key: previous_prompt(key)})
     finally:
@@ -81,7 +81,7 @@ def test_the_prompt_is_reloaded_where_unedited(
 def test_an_admins_edit_of_the_prompt_is_kept(
     engine: Engine, database_url: str, key: str
 ) -> None:
-    downgrade_to(database_url, "0174")
+    downgrade_to(database_url, "0175")
     try:
         store_prompts(engine, {key: EDITED})
     finally:
@@ -94,7 +94,7 @@ def test_an_admins_edit_of_the_prompt_is_kept(
 def test_old_observations_get_no_occasion_and_keep_their_conversation(
     engine: Engine, database_url: str
 ) -> None:
-    downgrade_to(database_url, "0174")
+    downgrade_to(database_url, "0175")
     try:
         ids = add_user_with_a_message(engine)
         with_message = add_observation(engine, ids["user"], ids["message"])
@@ -119,7 +119,7 @@ def test_old_observations_get_no_occasion_and_keep_their_conversation(
 def test_the_open_formulations_cap_is_deleted(
     engine: Engine, database_url: str
 ) -> None:
-    downgrade_to(database_url, "0174")
+    downgrade_to(database_url, "0175")
     try:
         run(
             engine,
@@ -141,7 +141,7 @@ def test_the_open_formulations_cap_is_deleted(
 
 
 def test_the_occasion_columns_come_and_go(engine: Engine, database_url: str) -> None:
-    downgrade_to(database_url, "0174")
+    downgrade_to(database_url, "0175")
     try:
         assert not OCCASION_COLUMNS & column_names(engine, "observations")
     finally:

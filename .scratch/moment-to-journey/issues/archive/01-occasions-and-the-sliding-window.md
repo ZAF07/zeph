@@ -48,12 +48,12 @@ None - can start immediately
 **11 Dec 2026, implemented** (branch `worktree-occasions-sliding-window`).
 
 Decisions made while building:
-- **How "same Occasion" is stored.** Observations get `occasion`, `occasion_judged`, `conversation_id` and `same_occasion_as` (migration 0175). The Observation step writes `occasion` (or `null`). The Pattern step answers a new `same_occasions` list (`{observation, same_as}`) for a new Observation that retells a shown one; code saves it as `same_occasion_as`. `count_occasions` (pure, `core/patterns.py`) groups: a retelling joins what it retells; an unjudged (old) Observation joins the others of its Conversation; a judged one with no Occasion (belief, vague line) is left out. Words are never compared.
+- **How "same Occasion" is stored.** Observations get `occasion`, `occasion_judged`, `conversation_id` and `same_occasion_as` (migration 0176). The Observation step writes `occasion` (or `null`). The Pattern step answers a new `same_occasions` list (`{observation, same_as}`) for a new Observation that retells a shown one; code saves it as `same_occasion_as`. `count_occasions` (pure, `core/patterns.py`) groups: a retelling joins what it retells; an unjudged (old) Observation joins the others of its Conversation; a judged one with no Occasion (belief, vague line) is left out. Words are never compared.
 - **Old data.** `occasion_judged` is false for every old row (none backfilled), and also when the model's entry leaves the `occasion` key out, so those count one per Conversation. The migration filled `conversation_id` for old rows whose message was still kept; a row whose message is gone counts once per (UTC) day instead.
 - **Any Conversations.** A new Pattern needs 2+ Occasions from any Conversations; no Observation from the chat that just ended is required (the code review caught that the first version still asked for one).
 - **Act Tier ask Observations** stay unjudged, so they count as before (once per Conversation).
 - **Sliding window.** `understand_journey_to_start` in `core/direction_rules.py` is the one place that picks the unstarted Understand Journey; it skips Faded ones (`DueFacts.faded_journey_ids`, filled in `core/due_journeys.py` from `shown_status`). Issues 03 and 06 add their order there.
-- **Prompts in prod (read-only check, 11 Dec 2026):** `observation_prompt` and `pattern_prompt` in prod still equal the old seed (hashes `0b6790b3…`, `7ae31963…`; prod at 0174), so 0175 reloads both. No hand-merge needed. Noted in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`.
+- **Prompts in prod (read-only check, 11 Dec 2026):** `observation_prompt` and `pattern_prompt` in prod still equal the old seed (hashes `0b6790b3…`, `7ae31963…`; prod at 0174; issue 22's 0175 does not touch them), so 0176 reloads both. No hand-merge needed. Noted in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`.
 - **Eval:** the Observation Eval can check each message's Occasion (`occasion`: `moment` / `none` / `any`); 4 drafted cases in `seed/evals/cases/observation.yaml`. **Not run**: the owner decides (Evals cost money).
 
 Evidence per criterion:
@@ -67,7 +67,7 @@ Evidence per criterion:
 8. `test_an_unstarted_understand_journey_whose_pattern_faded_is_never_due` (rules) and `test_an_unstarted_journey_whose_pattern_faded_is_never_the_due_journey` (World); `/run` below.
 9. Rule tests in `tests/test_pattern_rules.py` (two people, same person on two dates, same moment twice, retold in a later chat, vague, belief, old per Conversation, per day) and `tests/test_due_journey_rules.py`.
 10. 4 cases added; runner test `test_an_observation_case_checks_each_messages_occasion`; not run.
-11. Migration 0175 uses `reload_prompt_unless_edited`; reload and edit-kept tests pass; prod not edited.
+11. Migration 0176 uses `reload_prompt_unless_edited`; reload and edit-kept tests pass; prod not edited.
 12. CONTEXT.md Observation, Occasion (built), Pattern, Formulation and Due Journey entries; intelligence-engine issue 13 part 2 ticked; `docs/message-pipeline/README.md` notes.
 13. `/run` below.
 14. `uv run ruff check .` → All checks passed; `uv run ruff format --check .` → 1506 files already formatted; `uv run mypy src` → no issues in 376 files; related tests: 298 passed (migration, observations-and-patterns, due journey, formulations, formulation sharing, eval runner, eval cases, admin settings) and 58 passed (direct ask, data deletion, intelligence backfill, settings reads, Due Journey Check-ins, overdue). Dashboard: `pnpm typecheck`, `pnpm lint`, `pnpm format:check` pass; `PlatformSettingsForm.test.tsx` 55 passed (one earlier run timed out while other agents' suites loaded the machine; the rerun passed).
