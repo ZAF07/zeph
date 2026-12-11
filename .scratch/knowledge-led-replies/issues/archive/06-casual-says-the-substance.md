@@ -1,6 +1,6 @@
 # 06 — Casual replies say the substance of an idea
 
-Status: ready-for-agent
+Status: completed
 Type: feature
 Track: B
 Blocked by: —
@@ -31,15 +31,15 @@ Target (owner, Q5, works the same in Casual):
 
 ## Acceptance criteria
 
-- [ ] The Casual Planner prompt has the "say the substance" rules and both examples. "silent lens" and the "fit is strong" naming rule are gone.
-- [ ] A free-Tier User's Casual Planner input says practices only explain; an Act-Tier User's says they may be offered to try (World test, both Tiers)
-- [ ] While Overwhelmed, no knowledge point reaches the reply, named or not; claims they asked about still do; Hurting keeps the point (tests)
-- [ ] A Casual reply carries the planner's plain-words point when the User is neither Overwhelmed nor mid-story (World test)
-- [ ] Eval cases (not run; ask the owner). These pass: a Casual point that says the substance plainly, and a free-Tier practice used to explain. These fail: a point that names the school unasked, and a free-Tier practice offered as a thing to try.
-- [ ] Prompt migration uses `reload_prompt_unless_edited`; check prod's stored `casual_planner_prompt` hash read-only and write hand-merge steps if it was edited
-- [ ] ADR-0047 status notes the Casual change (ADR-0050). CONTEXT.md's **Knowledge Item** and **Knowledge Point** notes are updated. `docs/message-pipeline/README.md` step 6 is updated.
-- [ ] `/run`: a free-Tier fake User sends "I shouldn't be setting expectations on them. Gotta let them be who they are." in Casual. The reply says what an idea means for them, names no school and gives nothing to try. The Casual Planner's input and plan are in the Model Call Log; evidence in Comments.
-- [ ] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src` and the related `uv run pytest` tests pass
+- [x] The Casual Planner prompt has the "say the substance" rules and both examples. "silent lens" and the "fit is strong" naming rule are gone.
+- [x] A free-Tier User's Casual Planner input says practices only explain; an Act-Tier User's says they may be offered to try (World test, both Tiers)
+- [x] While Overwhelmed, no knowledge point reaches the reply, named or not; claims they asked about still do; Hurting keeps the point (tests)
+- [x] A Casual reply carries the planner's plain-words point when the User is neither Overwhelmed nor mid-story (World test)
+- [x] Eval cases (not run; ask the owner). These pass: a Casual point that says the substance plainly, and a free-Tier practice used to explain. These fail: a point that names the school unasked, and a free-Tier practice offered as a thing to try.
+- [x] Prompt migration uses `reload_prompt_unless_edited`; check prod's stored `casual_planner_prompt` hash read-only and write hand-merge steps if it was edited
+- [x] ADR-0047 status notes the Casual change (ADR-0050). CONTEXT.md's **Knowledge Item** and **Knowledge Point** notes are updated. `docs/message-pipeline/README.md` step 6 is updated.
+- [x] `/run`: a free-Tier fake User sends "I shouldn't be setting expectations on them. Gotta let them be who they are." in Casual. The reply says what an idea means for them, names no school and gives nothing to try. The Casual Planner's input and plan are in the Model Call Log; evidence in Comments.
+- [x] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src` and the related `uv run pytest` tests pass
 
 ## Blocked by
 
@@ -75,3 +75,8 @@ None - can start immediately. Rebase on issue 03 if it lands first (shared Overw
 - "Never mid-story" is held by the prompt only, as before; no code drops a point mid-story.
 
 **After rebase on issue 03 (11 Dec 2026)**: migration renumbered 0187 (issue 03 took 0186; it doesn't touch `casual_planner_prompt`, whose seed hash on main is still `8b098c56…`). Doc conflicts in CONTEXT.md, ADR-0047 and ADR-0050 kept both issues' notes. Full suite after rebase: **3822 passed** (590 s). Re-ran `/run` on a fresh worktree database (at 0187, issue 03's Move "Offer a perspective" present), free-Tier Admin run User: entries offered "\"Should\" statements", "Trying to control the uncontrollable", "Dichotomy of control"; input line `Practices: explain only…`; plan `knowledge` [1], `point_names_idea` false, point "…the 'shouldn't' is the demand, and they can drop it and keep the wish…". Reply: "Hm, wait. A minute ago you were hurt about it, and now you've flipped to telling yourself off for wanting them to ask." / "Wanting a friend to check in on you isn't the same as putting expectations on them. The \"shouldn't\" is the demand. The wish can stay." / "If the shouldn't weren't there — what would you actually want from them?" No school named (Dichotomy of control was offered and not named), nothing to try. ✔
+
+## Completion
+
+- Completed: 2026-12-11
+- Commit: <to be filled in after merge>
