@@ -440,6 +440,10 @@ A step judged now is described with any time still to come it has ("They agreed 
 
 `uv run python -m scripts.measure_moment_to_journey [--since YYYY-MM-DD]` runs the read-only selects in `scripts/moment_to_journey_measures/` on prod (`ssh zeph-deploy`, the knowledge pipeline's `run_prod_select`), per User per week in their time zone: Openings where Zeph moved the Journey or aim; Promised Topics raised and missed; Leads finding a 2nd Occasion within 2 chats; Leads becoming a Journey; hold-backs logged with no valid reason; Life Map aims waiting more than 3 chats. Baseline in `.scratch/moment-to-journey/issues/archive/07-check-ins-and-named-times.md`.
 
+### Prod measures (knowledge-led-replies)
+
+`uv run python -m scripts.measure_knowledge_led_replies [--since YYYY-MM-DD]` runs the read-only selects in `scripts/knowledge_led_replies_measures/` the same way, per User per week in their time zone: Journey replies whose Stage Plan made a point from a Knowledge Item (by step); question-led Journey replies two in a row on the same Journey (a "?" in Zeph's messages for the reply); both count only Stage Plans that got a reply, not those for a text superseded by the next one. Then Offer a perspective picked (Stage and Casual Plans) and its Move Outcomes; Understand step verdicts applied at Conversation end (a rough guide: landing 10 minutes or more after the User's own last text); the Fit Check picking nothing (Admins only, from the Model Call Log's kept answer). Baseline in `.scratch/knowledge-led-replies/issues/archive/05-replay-model-pairs-and-prod-counts.md`.
+
 ### Journey rests ending (on the scheduler, not a Conversation-end step)
 
 - **What:** makes a Journey active again once its rest is over.
