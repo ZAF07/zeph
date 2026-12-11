@@ -338,6 +338,7 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             chat_model=chat_model,
             embedder=dependencies.embedder,
             clock=dependencies.clock,
+            model_call_log=model_call_log,
         ),
         reflect_planner=ReflectStagePlanner(
             repositories=dependencies.repositories,

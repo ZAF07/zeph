@@ -3635,6 +3635,8 @@ class StagePlanForm:
         not_now_reason: Why the reply holds the Journey back and goes
             Casual; None when it works on the step. Never saved: a held-back
             plan is not kept.
+        asks_question: Whether the reply asks the User a question; False
+            on a plan saved before this was kept.
     """
 
     step_aim: str
@@ -3648,6 +3650,7 @@ class StagePlanForm:
     point_names_idea: bool = False
     knowledge_claims: tuple[ChosenClaim, ...] = ()
     not_now_reason: NotNowReason | None = None
+    asks_question: bool = False
 
 
 @dataclass(frozen=True)
@@ -4173,6 +4176,24 @@ class CuriosityKeepingShape:
 
 
 @dataclass(frozen=True)
+class StagePlanShape:
+    """The shape of a Stage Plan's question, kept for every User. Never any words.
+
+    Attributes:
+        asked_a_question: Whether the planner's plan asked the User a
+            question.
+        asked_again: Whether the planner was asked once more because its
+            plan made two question-led replies in a row on the Journey.
+        told_to_ask_nothing: Whether it still asked, so the Reply Brief told
+            the reply to ask nothing.
+    """
+
+    asked_a_question: bool
+    asked_again: bool
+    told_to_ask_nothing: bool
+
+
+@dataclass(frozen=True)
 class ModelCall:
     """One model call in the Model Call Log.
 
@@ -4202,6 +4223,9 @@ class ModelCall:
             call's Conversation end wrote from Learning Aims and how many
             aims it skipped as brushed off, kept for every User; None for
             other steps.
+        stage_plan_shape: Whether an Understand Stage Plan asked a question
+            and whether its planner was asked again, kept for every User;
+            None for other steps.
     """
 
     id: UUID
@@ -4221,6 +4245,7 @@ class ModelCall:
     check_in_shape: CheckInShape | None = None
     casual_plan_shape: CasualPlanShape | None = None
     curiosity_keeping_shape: CuriosityKeepingShape | None = None
+    stage_plan_shape: StagePlanShape | None = None
 
 
 @dataclass(frozen=True)

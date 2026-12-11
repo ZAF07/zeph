@@ -1313,6 +1313,9 @@ def _eval_model_call_values(case_result_id: UUID, call: ModelCall) -> dict[str, 
             if call.curiosity_keeping_shape
             else None
         ),
+        "stage_plan_shape": (
+            asdict(call.stage_plan_shape) if call.stage_plan_shape else None
+        ),
     }
 
 

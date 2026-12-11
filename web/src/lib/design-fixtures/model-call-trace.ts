@@ -54,6 +54,7 @@ function drawnCall(
     understanding_shape: null,
     check_in_shape: null,
     curiosity_keeping_shape: null,
+    stage_plan_shape: null,
     casual_plan_shape: null,
     ...call,
   };

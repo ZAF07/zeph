@@ -6,6 +6,7 @@ import { StatusPill } from "@/components/StatusPill";
 import type { ModelCall } from "@/lib/api-client";
 import {
   checkInShapeFacts,
+  stagePlanShapeFacts,
   curiosityKeepingShapeFacts,
   formatDuration,
   formatTokens,
@@ -47,6 +48,9 @@ export function ModelCallCard({ call }: { call: ModelCall }) {
     ...(call.check_in_shape ? checkInShapeFacts(call.check_in_shape) : []),
     ...(call.curiosity_keeping_shape
       ? curiosityKeepingShapeFacts(call.curiosity_keeping_shape)
+      : []),
+    ...(call.stage_plan_shape
+      ? stagePlanShapeFacts(call.stage_plan_shape)
       : []),
   ];
   return (

@@ -236,10 +236,50 @@ def summary_aim(
     return "\n".join(lines)
 
 
+def describe_points_met(
+    points: Sequence[RecognitionPointMet], formulation: Formulation
+) -> str:
+    """Write the Recognition points met since the Formulation was last shared.
+
+    Args:
+        points: The points kept for the Formulation.
+        formulation: The Formulation.
+
+    Returns:
+        A heading, then each point met with its quote and context.
+    """
+    counted = points_counted(points, formulation.shared_at)
+    met_lines = "\n".join(
+        describe_evidence(POINT_NAMES[point.point], point.quote, point.context)
+        for point in counted
+    )
+    return (
+        f"Recognition points met already, in their own words, {WITH_CONTEXT}:\n"
+        f"{met_lines or 'None yet.'}"
+    )
+
+
+def points_not_yet_shown(
+    points: Sequence[RecognitionPointMet], formulation: Formulation
+) -> list[str]:
+    """Name the Recognition points not met since the Formulation was last shared.
+
+    Args:
+        points: The points kept for the Formulation.
+        formulation: The Formulation.
+
+    Returns:
+        Each missing point's name, in order.
+    """
+    counted = points_counted(points, formulation.shared_at)
+    met = points_met(counted, formulation.shared_at)
+    return [POINT_NAMES[point] for point in missing_points(met)]
+
+
 def describe_points(
     points: Sequence[RecognitionPointMet], formulation: Formulation
 ) -> str:
-    """Write the Recognition points met and still missing, for a model.
+    """Write the Recognition points met and still missing, for the Step Check.
 
     Args:
         points: The points kept for the Formulation.
@@ -249,15 +289,8 @@ def describe_points(
         Each point met since it was last shared, with its quote and context,
         then the points still missing.
     """
-    counted = points_counted(points, formulation.shared_at)
-    met = points_met(counted, formulation.shared_at)
-    met_lines = "\n".join(
-        describe_evidence(POINT_NAMES[point.point], point.quote, point.context)
-        for point in counted
-    )
-    missing = ", ".join(POINT_NAMES[point] for point in missing_points(met))
+    missing = ", ".join(points_not_yet_shown(points, formulation))
     return (
-        f"Recognition points met already, in their own words, {WITH_CONTEXT}:\n"
-        f"{met_lines or 'None yet.'}\n"
+        f"{describe_points_met(points, formulation)}\n"
         f"Recognition points still missing: {missing or 'none'}."
     )

@@ -2160,6 +2160,8 @@ class UnderstandPlannerCase:
         earlier_aims: The step aims of its earlier plans, oldest first.
         expect_opening: "moves" when the plan should move the step, or the
             "not now" reason it should give; None for no such check.
+        expect_no_either_or: Whether the step aim must not ask an either/or
+            question with two prepared answers.
     """
 
     id: str
@@ -2175,6 +2177,7 @@ class UnderstandPlannerCase:
     director_reason: str = ""
     earlier_aims: list[str] = field(default_factory=list)
     expect_opening: str | None = None
+    expect_no_either_or: bool = False
 
 
 def read_understand_planner_case(
@@ -2188,8 +2191,8 @@ def read_understand_planner_case(
             `missing_evidence` and `supporting` count; the Journey's `step`;
             the recent `messages` (each `{who, text}`); the optional
             `director_reason` and `earlier_aims`; and what the plan should
-            do: `expect_check`, `aim_has_one_of`, `aim_lacks` and
-            `expect_opening`.
+            do: `expect_check`, `aim_has_one_of`, `aim_lacks`,
+            `expect_opening` and `expect_no_either_or`.
 
     Returns:
         The case.
@@ -2217,6 +2220,7 @@ def read_understand_planner_case(
         director_reason=(content.get("director_reason") or "").strip(),
         earlier_aims=read_text_lines(content.get("earlier_aims")),
         expect_opening=content.get("expect_opening") or None,
+        expect_no_either_or=bool(content.get("expect_no_either_or")),
     )
 
 

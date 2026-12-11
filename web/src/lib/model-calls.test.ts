@@ -9,6 +9,7 @@ import {
   modelStepLabel,
   traceKindLabel,
   casualPlanShapeFacts,
+  stagePlanShapeFacts,
   understandingShapeFacts,
 } from "@/lib/model-calls";
 
@@ -307,6 +308,22 @@ describe("curiosityKeepingShapeFacts", () => {
     ).toEqual([
       { label: "Curiosities from aims", value: "1" },
       { label: "Aims skipped as brushed off", value: "2" },
+    ]);
+  });
+});
+
+describe("stagePlanShapeFacts", () => {
+  it("says whether the plan asked, was asked again and was told to ask nothing", () => {
+    expect(
+      stagePlanShapeFacts({
+        asked_a_question: true,
+        asked_again: true,
+        told_to_ask_nothing: false,
+      }),
+    ).toEqual([
+      { label: "Asked a question", value: "Yes" },
+      { label: "Asked again", value: "Yes" },
+      { label: "Told to ask nothing", value: "No" },
     ]);
   });
 });

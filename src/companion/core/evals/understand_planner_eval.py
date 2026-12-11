@@ -9,6 +9,7 @@ Check is given it. No Judge: code reads each answer as the reply path does
 and checks it.
 """
 
+import re
 from collections.abc import Sequence
 from datetime import datetime, timedelta
 from uuid import UUID, uuid4
@@ -50,6 +51,7 @@ from companion.core.models import (
     UserSnapshot,
 )
 from companion.core.recent_messages import RecentMessages
+from companion.core.recognition_rules import points_not_yet_shown
 from companion.core.stage_planner import (
     describe_journey_list,
     moves_the_step,
@@ -62,6 +64,7 @@ from companion.core.step_check_rules import (
     read_step_verdict,
 )
 from companion.core.understand_planner import (
+    POINT_STEPS,
     describe_for_understand_planner,
     describe_formulation_for_stage,
 )
@@ -71,6 +74,23 @@ MESSAGE_GAP = timedelta(minutes=1)
 UNREADABLE = "Its answer couldn't be read."
 QUOTE_SEARCH_SIZE = 1
 MOVES_THE_STEP = "moves"
+NO_EITHER_OR = "Asks no either/or"
+ASKED_EITHER_OR = re.compile(r"\bask\w*\b[^.?!]*\b(whether|if)\b[^.?!]*\bor\b")
+QUESTION_WITH_OR = re.compile(r"[^.?!]*\bor\b[^.?!]*\?")
+
+
+def asks_either_or(aim: str) -> bool:
+    """Say whether a step aim asks an either/or question with two prepared answers.
+
+    Args:
+        aim: The plan's step aim.
+
+    Returns:
+        True when it asks whether or if one thing or another, or holds a
+        question with "or" in it; False otherwise.
+    """
+    lowered = aim.lower()
+    return bool(ASKED_EITHER_OR.search(lowered) or QUESTION_WITH_OR.search(lowered))
 
 
 def earlier_plans(
@@ -277,7 +297,12 @@ def describe_planner_case(
         describe_journey_list([journey], {journey.id: case.plain_name}),
         journey,
         case.plain_name,
-        describe_formulation_for_stage(formulation, case.supporting, 0),
+        describe_formulation_for_stage(
+            formulation,
+            case.supporting,
+            0,
+            points_not_yet_shown([], formulation) if case.step in POINT_STEPS else (),
+        ),
         {},
         moves,
         earlier_plans(case.earlier_aims, journey, conversation_id, now),
@@ -301,8 +326,8 @@ def check_plan(
         aim holds one of the words asked for and none it must not, then,
         for a Reflect or Act case that asks it, whether the plan goes
         straight into the step or opens with the invitation, and, for an
-        Understand case that asks it, whether it moves the step or holds
-        back for the reason expected.
+        Understand case that asks them, whether it moves the step or holds
+        back for the reason expected and whether it asks no either/or.
     """
     flag_name = (
         "Flags the Step Check" if case.expect_check else "Doesn't flag the Step Check"
@@ -328,6 +353,8 @@ def check_plan(
     )
     if isinstance(case, UnderstandPlannerCase) and case.expect_opening is not None:
         checks.append(check_opening(case.expect_opening, form))
+    if isinstance(case, UnderstandPlannerCase) and case.expect_no_either_or:
+        checks.append(Check(NO_EITHER_OR, not asks_either_or(aim), aim))
     if isinstance(case, ReflectPlannerCase) and case.expect_starts_now is not None:
         started = "starts_now true" if form.starts_now else "starts_now false"
         checks.append(

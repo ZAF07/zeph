@@ -8,6 +8,7 @@ import type {
   ModelStep,
   CasualPlanShape,
   OpeningCall,
+  StagePlanShape,
   TraceKind,
   UnderstandingShape,
 } from "@/lib/api-client";
@@ -359,5 +360,26 @@ export function casualPlanShapeFacts(
     ...learningAimFacts(shape),
     ...openingFacts(shape),
     ...leadAndPromisedTopicFacts(shape),
+  ];
+}
+
+/**
+ * Lists the facts of an Understand Stage Plan's question, as labels and
+ * values.
+ *
+ * @param shape - The plan's shape.
+ * @returns E.g. "Asked a question: Yes", "Asked again: Yes", "Told to ask
+ *   nothing: No".
+ */
+export function stagePlanShapeFacts(
+  shape: StagePlanShape,
+): { label: string; value: string }[] {
+  return [
+    { label: "Asked a question", value: shape.asked_a_question ? "Yes" : "No" },
+    { label: "Asked again", value: shape.asked_again ? "Yes" : "No" },
+    {
+      label: "Told to ask nothing",
+      value: shape.told_to_ask_nothing ? "Yes" : "No",
+    },
   ];
 }
