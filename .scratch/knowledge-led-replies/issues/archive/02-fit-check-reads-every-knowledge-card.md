@@ -47,7 +47,7 @@ None - can start immediately
 
 ## Comments
 
-**Built (11 Dec 2026).** `core/knowledge_cards.py` (card per published version: name, type, the definition's first sentence, the first "When it fits" line; `KnowledgeCards` builds a card only for a version it hasn't seen, reading just `published_version_ids()` per reply; trimming rules). `KnowledgeRetrieval.candidates` now gives the Fit Check "They mean", the last 4 User texts before Zeph's last reply and the current Message, plus every card (search trims to 100 only past `knowledge_cards_trim_past`, 300). The Understand Stage Planner gets the same picks after the Formulation's own item (`own_item_then_picked`); `UNDERSTAND_EXTRA_TYPES` and its stage search are gone. Reflect and Act untouched. Migration 0184 reloads `knowledge_fit_check_prompt` and `casual_planner_prompt` (`reload_prompt_unless_edited`) and deletes `knowledge_stand_out_points` (logged first). New Eval "Knowledge Fit Check" (4 seed cases; not run). Dashboard: the settings form swaps stand-out points for "Knowledge cards trimmed past"; the Evals list gains the new Eval.
+**Built (11 Dec 2026).** `core/knowledge_cards.py` (card per published version: name, type, the definition's first sentence, the first "When it fits" line; `KnowledgeCards` builds a card only for a version it hasn't seen, reading just `published_version_ids()` per reply; trimming rules). `KnowledgeRetrieval.candidates` now gives the Fit Check "They mean", the last 4 User texts before Zeph's last reply and the current Message, plus every card (search trims to 100 only past `knowledge_cards_trim_past`, 300). The Understand Stage Planner gets the same picks after the Formulation's own item (`own_item_then_picked`); `UNDERSTAND_EXTRA_TYPES` and its stage search are gone. Reflect and Act untouched. Migration 0185 reloads `knowledge_fit_check_prompt` and `casual_planner_prompt` (`reload_prompt_unless_edited`) and deletes `knowledge_stand_out_points` (logged first). New Eval "Knowledge Fit Check" (4 seed cases; not run). Dashboard: the settings form swaps stand-out points for "Knowledge cards trimmed past"; the Evals list gains the new Eval.
 
 **Decisions and differences from the issue:**
 - Cards are about 71 words (median), not 40: the first sentence plus the first fit line. Cutting to 40 cut fit lines mid-sentence. 89 cards ≈ 6,350 words ≈ 8,800 tokens in per Fit Check call (seen in the Model Call Log: 8,792 and 8,808 tokens in, 13 out). On the cheap Fit Check model that is a fraction of a cent per reply.
@@ -56,7 +56,7 @@ None - can start immediately
 - The Act Direct ask reuses `candidates`, so it now gets the Fit Check's picks from every card too (before: from the search's best 10).
 - Not changed here (no issue owns it yet): the Casual Planner prompt still says "Knowledge is a silent lens by default" (grill Q5 changes ADR-0047's Casual rule). Issue 03 covers Understand only.
 
-**Prod (read-only, 11 Dec 2026):** `alembic_version` 0183; stored `knowledge_fit_check_prompt` and `casual_planner_prompt` hashes equal main's seed (`0af72a2e…`, `6033577b…`), so 0184 reloads both. No hand-merge needed. `knowledge_stand_out_points` holds 0.
+**Prod (read-only, 11 Dec 2026):** `alembic_version` 0183; stored `knowledge_fit_check_prompt` and `casual_planner_prompt` hashes equal main's seed (`0af72a2e…`, `6033577b…`), so 0185 reloads both. No hand-merge needed. `knowledge_stand_out_points` holds 0.
 
 **Measured (11 Dec 2026, `scripts/measure_knowledge_search.py`, real bge-small and the seed Fit Check model, 89 approved items; a few cents).** `--cards` (free): 89 cards, 6,349 words, median 71, most 123.
 
@@ -71,7 +71,7 @@ The owner's chat (cases added from prod's 11 Dec 13:05–13:17 SGT texts):
 - Typo note and small talk after the owner's chat: both paths pick nothing.
 - Both paths miss D6 ("Hmm say more" → "Should" statements) and "prod, the decision itself". The 80% bar from knowledge-steering 07 is not met by either: 6/8 = 75%.
 
-**`/run` (11 Dec 2026, worktree stack, real models, chat channel logging instead of sending; Admin run User in Asia/Singapore; run at about 19:58–20:07 SGT).** 89 published items, migration 0184 applied, `knowledge_cards_trim_past` 300, stand-out setting gone.
+**`/run` (11 Dec 2026, worktree stack, real models, chat channel logging instead of sending; Admin run User in Asia/Singapore; run at about 19:58–20:07 SGT).** 89 published items, migration 0184 applied (renumbered 0185 after issue 01 merged its own 0184), `knowledge_cards_trim_past` 300, stand-out setting gone.
 - Casual, the owner's five 13:07 texts as one Message: calls safeguard ×5 → understanding → `knowledge_fit_check` (8,792 in) → casual_planner → reply. The Fit Check read 89 cards and answered `{"fits": [65, 17, 78]}` = "Should" statements, Cognitive reappraisal (practice), Trying to control the uncontrollable. The Casual Planner's input listed exactly those three in full under "Knowledge entries picked as fitting what they are going through" (it chose none this time).
 - Validate Journey (seeded Formulation on Rejection sensitivity, "when someone they count on seems to pull back", Explore and Share reached), same texts in a new Conversation: the Director picked the Journey; `knowledge_fit_check` (89 cards) ran before `understand_stage_planner` and picked Trying to control the uncontrollable, "Should" statements, Emotional suppression. The planner was shown "[1] Rejection sensitivity (construct…)" then those three, under the new heading, chose [2] and wrote a point.
 - The 13:11 text next in that Conversation: the Fit Check's input held "They mean", "Their texts just before, oldest first:" with the 4 earlier texts, and the latest message. It picked The golden mean (concept), Servility and self-respect (concept), Trying to control the uncontrollable. The planner chose the concept Servility and self-respect; the reply said "Wanting them to meet you halfway isn't something you have to earn or justify… you don't need to be right to want it."
@@ -84,7 +84,7 @@ The owner's chat (cases added from prod's 11 Dec 13:05–13:17 SGT texts):
 - When the Understand planner holds a Journey back (rare), the Casual Planner runs and the Fit Check is called a second time on the same Message.
 - Picks show in the Model Call Log as numbers next to the numbered cards, and by name in the planner's input.
 
-**Full checks (11 Dec 2026, before merge, on main 079671d4, nothing to rebase):** `uv run pytest` 3994 passed in 12 min 35 s. `ruff check .`, `ruff format --check .`, `mypy src` pass. Dashboard: `pnpm lint`, `format:check`, `typecheck` pass; `pnpm test` 948 passed.
+**Full checks (11 Dec 2026, first run on main 079671d4):** `uv run pytest` 3994 passed in 12 min 35 s. `ruff check .`, `ruff format --check .`, `mypy src` pass. Dashboard: `pnpm lint`, `format:check`, `typecheck` pass; `pnpm test` 948 passed.
 
 **Evidence per criterion:**
 - Every card shown, Casual and Understand: `test_the_fit_check_reads_every_card_and_only_what_it_picks_is_shown` (`tests/test_knowledge_base.py`), `test_the_fit_check_reads_a_card_for_every_published_item` (`tests/test_understand_stage_knowledge.py`).
@@ -92,11 +92,11 @@ The owner's chat (cases added from prod's 11 Dec 13:05–13:17 SGT texts):
 - Own item first, then a practice and a concept: `test_the_planner_sees_its_own_item_then_the_picks_of_any_type`.
 - They mean, the Message and earlier texts: `test_the_fit_check_reads_they_mean_the_message_and_their_texts_before`, `test_the_fit_check_reads_a_message_of_several_texts_and_the_texts_before`, `test_the_earlier_texts_are_the_last_few_before_zephs_last_reply`.
 - Reflect and Act unchanged: `tests/test_reflect_stage_knowledge.py`, `tests/test_act_stage_knowledge.py`, `tests/test_act_tier_direct_ask.py` pass unedited. One Casual-call test in `tests/test_act_stage_planner.py` now scripts the Fit Check to pick none for "hello again".
-- Trimming: `test_cards_are_trimmed_only_past_the_setting`, `test_trimming_keeps_the_cards_search_found_in_its_order_at_most_100`, `test_past_the_setting_search_trims_the_cards_first`, `test_search_is_needed_only_past_the_trim_setting_and_a_failed_one_picks_none`. The setting has a hint (`platform_settings.py`) and migration 0184 (no test, by the new test rules).
+- Trimming: `test_cards_are_trimmed_only_past_the_setting`, `test_trimming_keeps_the_cards_search_found_in_its_order_at_most_100`, `test_past_the_setting_search_trims_the_cards_first`, `test_search_is_needed_only_past_the_trim_setting_and_a_failed_one_picks_none`. The setting has a hint (`platform_settings.py`) and migration 0185 (no test, by the new test rules).
 - Not rebuilt per reply: `test_cards_are_built_once_per_version_not_on_every_reply`, `test_a_version_no_longer_published_loses_its_card`.
 - Rule tests: `tests/test_knowledge_cards.py`, `tests/test_knowledge_fit_check.py` (cap 3, unknown numbers, none, unreadable).
 - Eval cases: `src/companion/seed/evals/cases/knowledge_fit_check.yaml` (4 cases), not run.
-- Measured: table above. Prompt migration: 0184 uses `reload_prompt_unless_edited`; prod unedited, no hand-merge. Docs: CONTEXT.md, `docs/message-pipeline/README.md` 4c and 5, ADR-0050 status. `/run`: above.
+- Measured: table above. Prompt migration: 0185 uses `reload_prompt_unless_edited`; prod unedited, no hand-merge. Docs: CONTEXT.md, `docs/message-pipeline/README.md` 4c and 5, ADR-0050 status. `/run`: above.
 
 ## Completion
 
