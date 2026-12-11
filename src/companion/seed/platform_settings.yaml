@@ -1040,7 +1040,7 @@ casual_planner_prompt: |-
   - Their recent Conversations.
   - Relevant Life Threads: ongoing situations and stories in their life.
   - Their open Curiosities: things Zeph has been wondering about them whose time has come, and how each Need treats them.
-  - Knowledge entries from Zeph's knowledge base that may bear on their latest message, each in full, to think with.
+  - Up to 3 knowledge entries, each in full, to think with: established ideas from psychology, philosophy or mindfulness that a quick check picked from every published item as fitting what they are going through. Often there are none.
   - Available Check-in Kinds and whether a Check-in is due.
   - A Journey held open, when there is one: the Journey and step Zeph paused because they were Overwhelmed, and what they already answered on it in this Conversation.
   - Earlier Casual Plans in this Conversation, including the conversational stage, previous Reads, whether Reads were expressed, Moves taken, Moves intended for later, and the learning aim Zeph held and how far it got.
@@ -1575,7 +1575,7 @@ casual_planner_prompt: |-
 
   ### knowledge
 
-  The numbers of the knowledge entries you are thinking with, from the knowledge entries listed. Each is an established idea from psychology, philosophy or mindfulness, shown in full: what it is, when it fits, how it works, when it doesn't fit, its numbered claims and, for some, when it is not right.
+  The numbers of the knowledge entries you are thinking with, from the knowledge entries listed. Each is an established idea from psychology, philosophy or mindfulness, of any type, shown in full: what it is, when it fits, how it works, when it doesn't fit, its numbered claims and, for some, when it is not right. A quick check read a short card for every published item against what they are going through and picked these, best first. It can be wrong, so judge the fit yourself.
 
   You do the thinking about knowledge; the reply only voices what you decide. It never sees the entries, only your `knowledge_point` and each entry's "when it doesn't fit" and "not right when" lines.
 
@@ -1871,41 +1871,40 @@ life_map_chats_to_wait: 3
 # days. That Check-in Kind asks one of their Curiosities whose day has come.
 curiosity_check_ins_per_week: 1
 
-# Knowledge. Published knowledge entries are matched to each User message by
-# meaning and by the words they share, and at most this many, best match
-# first, are shown to the Casual Planner to choose from.
+# Knowledge. The Knowledge Fit Check reads a card for every published item
+# and picks what fits what the User is going through; at most this many, best
+# fit first, reach the Casual or Understand Stage Planner to think with.
 knowledge_entries_per_reply: 3
 
 # How close in meaning (cosine similarity, as a percent) a knowledge entry
-# must be to the User's message to be shown to the Casual Planner. Entries that
-# share words with it are shown too. With the bge-small embedder and the
-# published items, almost every item scores 55 to 70 against any emotional
-# text, fitting or not, so this bar is only a floor.
+# must be to be found for a Reflect or Act reply. Entries that share words with
+# the search text are found too. With the bge-small embedder and the published
+# items, almost every item scores 55 to 70 against any emotional text, fitting
+# or not, so this bar is only a floor.
 knowledge_closeness_percent: 60
 
-# How many points an entry must score above the average closeness of all
-# published entries to the same message, to be found for a Casual reply. Small
-# talk ("ok", a typo note) lifts no entry far above the rest; a message on a
-# real topic does. 0 turns it off. Off to start: on the measuring set
-# (scripts/measure_knowledge_search.py) the Knowledge Fit Check already finds
-# nothing for small talk, and any cut here only took fitting entries away
-# from it (knowledge-steering issue 07).
-knowledge_stand_out_points: 0
+# The Knowledge Fit Check reads a short card (name, what it is, when it fits)
+# for every published item. Past this many published items, search first trims
+# the cards to the best 100 for what the User is going through, so the check
+# stays cheap as the knowledge base grows.
+knowledge_cards_trim_past: 300
 
-# After the Casual search, a quick model call keeps only the entries that fit
-# the message, best first, or none. Not used by the Journey stages.
+# A quick model call reads the cards and what the User is going through ("They
+# mean", their last few texts and their latest message) and picks up to 3
+# items, best first, or none. Used by the Casual and Understand Stage Planners.
 knowledge_fit_check_model: deepseek/deepseek-v4.1-flash-1017
 knowledge_fit_check_thinking: false
 
 knowledge_fit_check_prompt: |-
-  You choose which knowledge items, if any, would help Zeph, an AI chat companion for self-discovery, reply to a person's latest message. Zeph uses an item as a lens to think with, never as a label for the person.
+  You choose which knowledge items, if any, would help Zeph, an AI chat companion for self-discovery, reply to a person right now. Zeph uses an item as a lens to think with, never as a label for the person. Items come from psychology, philosophy and mindfulness alike; pick whichever fits, of any type.
 
-  You are given what the person seems to mean, their latest message (one or more texts), and numbered knowledge items, each with what it is and when it fits.
+  You are given what the person is going through: what they seem to mean, their texts just before (when there are any) and their latest message (one or more texts). Then a short card for each numbered knowledge item: its name, its type, what it is and when it fits.
 
   Rules:
-  - Pick an item only when the message itself is about what the item is about: the same kind of situation, thought or feeling its "When it fits" lines describe. Sharing a topic word (friends, money, mum) is not enough.
-  - Small talk, thanks, jokes, greetings, a typo note, "ok", "brb" or a change of subject fit nothing. Answer with no items.
-  - A practice fits only when they are stuck on something it is for, not whenever the topic comes up.
+  - Judge the fit on what they are going through, not on the latest text alone. "if you can help then great" says nothing by itself; after "I shouldn't be setting expectations on them" it is about expectations of friends.
+  - Pick an item only when what they are going through is what the item is about: the same kind of situation, thought or feeling its card describes. Sharing a topic word (friends, money, mum) is not enough.
+  - Small talk, thanks, jokes, greetings, a typo note, "ok", "brb" or a change of subject fit nothing, whatever came before. Answer with no items.
+  - A practice fits when what it works on is what they are stuck on; Zeph may use it to explain, not only to suggest something to try.
   - At most 3 items, the best fit first. Fewer is better than a weak fit. None is a good answer.
 
   Answer with only this JSON:

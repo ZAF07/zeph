@@ -6,6 +6,13 @@ from enum import StrEnum
 from itertools import takewhile
 from uuid import UUID
 
+from companion.core.knowledge_cards import (
+    TRIMMED_CARDS,
+    KnowledgeCard,
+    KnowledgeCards,
+    needs_trimming,
+    trimmed_cards,
+)
 from companion.core.knowledge_fit_check import KnowledgeFitCheck
 from companion.core.life_threads import (
     incoming_messages,
@@ -22,9 +29,8 @@ from companion.core.models import (
     UserSnapshot,
 )
 from companion.core.platform_settings import (
-    KNOWLEDGE_CLOSENESS_PERCENT,
+    KNOWLEDGE_CARDS_TRIM_PAST,
     KNOWLEDGE_ENTRIES_PER_REPLY,
-    KNOWLEDGE_STAND_OUT_POINTS,
     REPLY_KNOWLEDGE_INTRO,
 )
 from companion.core.ports import Embedder, Repositories
@@ -32,7 +38,7 @@ from companion.core.ports import Embedder, Repositories
 logger = logging.getLogger(__name__)
 
 RANK_FUSION_OFFSET = 60
-FIT_CHECK_POOL = 10
+EARLIER_TEXTS_SHOWN = 4
 
 
 @dataclass(frozen=True)
@@ -48,14 +54,37 @@ class KnowledgeSearchText:
     words: str
 
 
+def split_at_last_reply(
+    messages: Sequence[ConversationMessage],
+) -> tuple[list[ConversationMessage], list[ConversationMessage]]:
+    """Split a Conversation's messages at Zeph's last reply.
+
+    Args:
+        messages: The Conversation's messages, oldest first.
+
+    Returns:
+        The messages up to and including Zeph's last reply, and the ones
+        after it (the current Message), each oldest first.
+    """
+    since_last_reply = len(
+        list(
+            takewhile(
+                lambda message: message.direction != MessageDirection.OUTGOING,
+                reversed(messages),
+            )
+        )
+    )
+    split = len(messages) - since_last_reply
+    return list(messages[:split]), list(messages[split:])
+
+
 def message_texts_to_search(messages: Sequence[ConversationMessage]) -> list[str]:
-    """List the texts of the User's current Message, to search knowledge with.
+    """List the texts of the User's current Message.
 
     The Message is every text the User sent since Zeph's last reply, so
     "my friends never ask / like i always reach out first / anyway lol"
-    is searched whole, not by "anyway lol" alone. Earlier texts are never
-    included, so a long chat's topic doesn't bring the same entries back
-    every turn.
+    is read whole, not by "anyway lol" alone. The texts before it are
+    listed apart (`earlier_texts_for_fit_check`).
 
     Args:
         messages: The Conversation's messages, oldest first.
@@ -64,60 +93,50 @@ def message_texts_to_search(messages: Sequence[ConversationMessage]) -> list[str
         The Message's texts, oldest first, each after its Replied-to Text
         if it has one with words; none if they sent no words since.
     """
-    since_last_reply = list(
-        takewhile(
-            lambda message: message.direction != MessageDirection.OUTGOING,
-            reversed(messages),
-        )
-    )[::-1]
-    return texts_after_what_they_reply_to(incoming_messages(since_last_reply))
+    _, current_message = split_at_last_reply(messages)
+    return texts_after_what_they_reply_to(incoming_messages(current_message))
 
 
-def casual_search_text(means: str, latest_texts: Sequence[str]) -> KnowledgeSearchText:
-    """Build the text the Casual knowledge search is run on.
+def earlier_texts_for_fit_check(
+    messages: Sequence[ConversationMessage], count: int = EARLIER_TEXTS_SHOWN
+) -> list[str]:
+    """List the User's last few texts before their current Message.
 
-    Only the current Message is searched (`message_texts_to_search`). The
-    meaning search adds what the Understanding says the User means, so a
-    short "say more" still finds what the chat is about.
+    The current Message alone can say little: "if you can help then great"
+    is plain once "I shouldn't be setting expectations on them" comes
+    before it.
+
+    Args:
+        messages: The Conversation's messages, oldest first.
+        count: How many earlier texts to list.
+
+    Returns:
+        Their last `count` texts before Zeph's last reply, oldest first;
+        none when they have none or `count` is 0.
+    """
+    if count < 1:
+        return []
+    before, _ = split_at_last_reply(messages)
+    return [message.content for message in incoming_messages(before)[-count:]]
+
+
+def fit_search_text(
+    means: str, earlier_texts: Sequence[str], message_texts: Sequence[str]
+) -> KnowledgeSearchText:
+    """Build the text search trims the cards with, when there are too many.
 
     Args:
         means: The Understanding's "They mean" line; "" if it failed.
-        latest_texts: The texts of the User's current Message, each after
-            its Replied-to Text; empty if they sent no words.
+        earlier_texts: Their last few texts before the current Message.
+        message_texts: The texts of the current Message.
 
     Returns:
-        "They mean" plus the Message to search by meaning, and the Message
+        "They mean" and their texts to search by meaning, and their texts
         alone to search by words.
     """
-    words = "\n".join(latest_texts)
+    words = "\n".join([*earlier_texts, *message_texts])
     meaning = "\n".join(text for text in [means.strip(), words] if text)
     return KnowledgeSearchText(meaning=meaning, words=words)
-
-
-def casual_min_closeness(
-    bar_percent: int, average_closeness: float, stand_out_points: int
-) -> float:
-    """Work out how close an item must be to come up in the Casual search.
-
-    The real embedder puts most items fairly close to any emotional text, so
-    passing the closeness bar alone says little. An item must also stand
-    out: score at least `stand_out_points` above the average closeness of
-    every published item to the same search text. The bar stays the floor.
-
-    Args:
-        bar_percent: The Admin-set closeness bar, e.g. 60.
-        average_closeness: The average closeness, from 0 to 1, of every
-            published item to the search text.
-        stand_out_points: How many points above that average an item must
-            score; 0 turns the check off.
-
-    Returns:
-        The lowest closeness, from 0 to 1, an item may have.
-    """
-    bar = bar_percent / 100
-    if stand_out_points <= 0:
-        return bar
-    return max(bar, average_closeness + stand_out_points / 100)
 
 
 def fuse_rankings(
@@ -613,9 +632,10 @@ def format_knowledge(entries: Sequence[KnowledgeEntry], intro: str, tier: Tier) 
 
 
 class KnowledgeRetrieval:
-    """Finds knowledge entries for a reply, by meaning and by keyword.
+    """Finds the knowledge a Casual or Understand reply thinks with.
 
-    Only published knowledge versions are ever found.
+    The Knowledge Fit Check reads a card for every published item and picks
+    what fits. Only published knowledge versions are ever found.
     """
 
     def __init__(
@@ -623,35 +643,38 @@ class KnowledgeRetrieval:
         repositories: Repositories,
         embedder: Embedder,
         fit_check: KnowledgeFitCheck,
+        cards: KnowledgeCards,
     ) -> None:
         """Set up knowledge retrieval.
 
         Args:
-            repositories: Where the knowledge base is stored.
-            embedder: Embeds the text searched with.
-            fit_check: Keeps only the entries found that fit the Message.
+            repositories: Where the knowledge base and Conversations are
+                stored.
+            embedder: Embeds the text search trims the cards with.
+            fit_check: Picks the items that fit what the User is going
+                through.
+            cards: A card for every published item, built once per version.
         """
         self._repositories = repositories
         self._embedder = embedder
         self._fit_check = fit_check
+        self._cards = cards
 
     def candidates(
         self, snapshot: UserSnapshot, conversation_id: UUID, means: str
     ) -> list[KnowledgeEntry]:
-        """Find the knowledge entries the Casual Planner may choose from.
+        """Find the items the Casual or Understand Stage Planner thinks with.
 
-        The Act Direct ask uses them too. The search uses
-        `casual_search_text` on the current Message
-        (`message_texts_to_search`): published versions are matched by
-        meaning to what the User means plus the Message, and by the words
-        they share with the Message. A meaning match must pass the
-        Admin-set closeness bar and stand out from the average of every
-        published version by `knowledge_stand_out_points`
-        (`casual_min_closeness`). The two lists are merged into a pool of
-        `FIT_CHECK_POOL`, the Knowledge Fit Check keeps the ones that fit,
-        and at most `knowledge_entries_per_reply` of those are kept. Nothing
-        is found when Knowledge doesn't work for the User or they sent no
-        words. If the search fails the reply goes ahead without them.
+        The Act Direct ask uses them too. The Knowledge Fit Check reads a
+        card for every published item and what the User is going through:
+        "They mean", their last few texts in this Conversation
+        (`earlier_texts_for_fit_check`) and the current Message
+        (`message_texts_to_search`). Past `knowledge_cards_trim_past`
+        published items, search first trims the cards to the best
+        `TRIMMED_CARDS`. At most `knowledge_entries_per_reply` of the items
+        it picks are kept. Nothing is found when Knowledge doesn't work for
+        the User or they sent no words. If the cards can't be read the
+        reply goes ahead without them.
 
         Args:
             snapshot: The User being replied to.
@@ -659,43 +682,59 @@ class KnowledgeRetrieval:
             means: What the Understanding says they mean; "" if it failed.
 
         Returns:
-            The entries, best fit first.
+            The items picked, best fit first.
         """
         if not snapshot.works(Feature.KNOWLEDGE):
             return []
-        message_texts = message_texts_to_search(
-            self._repositories.conversations.list_messages(conversation_id)
-        )
-        search = casual_search_text(means, message_texts)
-        if not search.words.strip():
-            return []
-        settings = snapshot.settings
-        limit = settings.get(KNOWLEDGE_ENTRIES_PER_REPLY)
+        limit = snapshot.settings.get(KNOWLEDGE_ENTRIES_PER_REPLY)
         if limit < 1:
             return []
-        pool_size = max(limit, FIT_CHECK_POOL)
-        stand_out_points = settings.get(KNOWLEDGE_STAND_OUT_POINTS)
-        knowledge_base = self._repositories.knowledge_base
-        try:
-            embedding = self._embedder.embed_query(search.meaning)
-            average = (
-                knowledge_base.average_closeness(embedding)
-                if stand_out_points > 0
-                else 0.0
-            )
-            by_meaning = knowledge_base.closest_in_meaning(
-                embedding,
-                min_closeness=casual_min_closeness(
-                    settings.get(KNOWLEDGE_CLOSENESS_PERCENT), average, stand_out_points
-                ),
-                limit=pool_size,
-            )
-            by_words = knowledge_base.matching_words(search.words, limit=pool_size)
-        except Exception:
-            logger.exception("Knowledge retrieval could not search the knowledge base")
+        messages = self._repositories.conversations.list_messages(conversation_id)
+        message_texts = message_texts_to_search(messages)
+        if not "".join(message_texts).strip():
             return []
-        pool = fuse_rankings([by_meaning, by_words], pool_size)
-        return self._fit_check.keep(snapshot, means, message_texts, pool)[:limit]
+        earlier_texts = earlier_texts_for_fit_check(messages)
+        try:
+            cards = self._cards.current()
+            if needs_trimming(
+                len(cards), snapshot.settings.get(KNOWLEDGE_CARDS_TRIM_PAST)
+            ):
+                cards = self._trim(
+                    cards, fit_search_text(means, earlier_texts, message_texts)
+                )
+        except Exception:
+            logger.exception("Knowledge retrieval could not read the knowledge cards")
+            return []
+        return self._fit_check.pick(
+            snapshot, means, earlier_texts, message_texts, cards
+        )[:limit]
+
+    def _trim(
+        self, cards: Sequence[KnowledgeCard], search: KnowledgeSearchText
+    ) -> list[KnowledgeCard]:
+        """Trim the cards to those search finds best for what they're going through.
+
+        Args:
+            cards: Every published item's card.
+            search: What to search with.
+
+        Returns:
+            At most `TRIMMED_CARDS` cards, best match first.
+        """
+        knowledge_base = self._repositories.knowledge_base
+        by_meaning = knowledge_base.closest_in_meaning(
+            self._embedder.embed_query(search.meaning),
+            min_closeness=0.0,
+            limit=TRIMMED_CARDS,
+        )
+        by_words = knowledge_base.matching_words(search.words, limit=TRIMMED_CARDS)
+        return trimmed_cards(
+            cards,
+            [
+                entry.version_id
+                for entry in fuse_rankings([by_meaning, by_words], TRIMMED_CARDS)
+            ],
+        )
 
     def recall(self, snapshot: UserSnapshot, lookup: KnowledgeLookup | None) -> str:
         """Write the knowledge entries a Stage Planner chose, in full.

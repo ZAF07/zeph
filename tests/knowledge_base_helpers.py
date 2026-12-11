@@ -1,8 +1,9 @@
+import json
 from datetime import UTC, datetime
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import Engine
+from sqlalchemy import Engine, text
 
 from companion.adapters.postgres.knowledge_base_seed import (
     VersionStatus,
@@ -64,3 +65,23 @@ def publish_breath_entry(engine: Engine, embedder: FakeEmbedder) -> UUID:
             indicators=("says the breath helps them settle",),
         ),
     )
+
+
+def published_names(engine: Engine) -> list[str]:
+    """The published items' names, in the order the Fit Check's cards come."""
+    with engine.connect() as connection:
+        return list(
+            connection.execute(
+                text(
+                    "SELECT i.name FROM knowledge_versions v JOIN knowledge_items i "
+                    "ON i.id = v.knowledge_item_id WHERE v.status = 'published' "
+                    "AND i.is_active ORDER BY i.name, v.id"
+                )
+            ).scalars()
+        )
+
+
+def fit_check_picks(engine: Engine, *names: str) -> str:
+    """The Knowledge Fit Check's answer picking the named items, best first."""
+    order = published_names(engine)
+    return json.dumps({"fits": [order.index(name) + 1 for name in names]})

@@ -6,16 +6,21 @@ with the real embedder against the cases in
 the score gap. No database. Only the meaning search is measured: the word
 search needs Postgres.
 
-`--check top` adds the Knowledge Fit Check (fix E): the model reads the
-search's best `--pool` matches and keeps those that fit. `--check catalog`
-shows it every item instead. Both make one real model call per Casual case
+`--check catalog` runs the Knowledge Fit Check as the app does now
+(knowledge-led-replies issue 02): the model reads a card for every item
+(`knowledge_cards.build_card`) and what the User is going through, and picks
+what fits. `--check top` shows it only the search's best `--pool` matches, the
+old Casual path, to compare. Both make one real model call per Casual case
 (OpenRouter, from `.env`), so they cost a little money; the rest is free.
+`--cards` prints the cards' size (free).
 
     uv run python -m scripts.measure_knowledge_search
     uv run python -m scripts.measure_knowledge_search --stand-out 4 --bar 60
     uv run python -m scripts.measure_knowledge_search --embed applicability
     uv run python -m scripts.measure_knowledge_search --model BAAI/bge-base-en-v1.5
     uv run python -m scripts.measure_knowledge_search --check top --stand-out 6
+    uv run python -m scripts.measure_knowledge_search --check catalog
+    uv run python -m scripts.measure_knowledge_search --cards
 
 Loading the model takes a few seconds, so this is not part of `pytest`.
 """
@@ -35,8 +40,9 @@ import yaml
 from companion.adapters.fastembed.embedder import DEFAULT_MODEL, FastEmbedEmbedder
 from companion.adapters.postgres.approved_knowledge import version_search_text
 from companion.config import Settings
+from companion.core.knowledge_cards import KnowledgeCard, build_card
 from companion.core.knowledge_fit_check import describe_for_fit_check, read_fit_check
-from companion.core.knowledge_retrieval import casual_min_closeness, casual_search_text
+from companion.core.knowledge_retrieval import fit_search_text
 from companion.core.models import (
     ChatLine,
     ChatRole,
@@ -188,8 +194,11 @@ def casual_found(
         At most `limit` items past both the bar and the stand-out check,
         closest first.
     """
-    floor = casual_min_closeness(
-        bar_percent, average_closeness(scored), stand_out_points
+    floor = max(
+        bar_percent / 100,
+        average_closeness(scored) + stand_out_points / 100
+        if stand_out_points > 0
+        else 0.0,
     )
     return [found for found in scored if found.closeness >= floor][:limit]
 
@@ -244,8 +253,12 @@ def fit_check(
                 role=ChatRole.USER,
                 text=describe_for_fit_check(
                     case.get("means", ""),
+                    case.get("earlier", []),
                     case["texts"],
-                    [found.entry for found in pool],
+                    [
+                        KnowledgeCard(found.entry, build_card(found.entry))
+                        for found in pool
+                    ],
                 ),
             )
         ],
@@ -377,7 +390,9 @@ def run_case(
     """
     kind = case["kind"]
     if kind == "casual":
-        text = casual_search_text(case.get("means", ""), case["texts"]).meaning
+        text = fit_search_text(
+            case.get("means", ""), case.get("earlier", []), case["texts"]
+        ).meaning
         scored = score(unit(embedder.embed_query(text)), items)
         if chat_model is None:
             found = casual_found(scored, args.bar, args.stand_out, CASUAL_SHOWN)
@@ -417,6 +432,22 @@ def run_case(
         notes=notes,
         average=average_closeness(scored),
         best=scored[0].closeness if scored else 0.0,
+    )
+
+
+def describe_cards(items: Sequence[Item]) -> str:
+    """Write how big the Fit Check's cards are.
+
+    Args:
+        items: The items.
+
+    Returns:
+        The number of cards, words per card and words in all.
+    """
+    words = [len(build_card(item.entry).split()) for item in items]
+    return (
+        f"{len(words)} cards, {sum(words)} words in all, "
+        f"median {sorted(words)[len(words) // 2]} words, most {max(words)}"
     )
 
 
@@ -466,9 +497,15 @@ def main() -> int:
     parser.add_argument(
         "--pool", type=int, default=10, help="matches the Fit Check reads, for top"
     )
+    parser.add_argument(
+        "--cards", action="store_true", help="print the cards' size and stop"
+    )
     args = parser.parse_args()
     embedder = FastEmbedEmbedder(args.model)
     items = load_items(embedder, args.embed)
+    if args.cards:
+        print(describe_cards(items))
+        return 0
     cases = yaml.safe_load(CASES_FILE.read_text("utf-8"))["cases"]
     chat_model = None if args.check == "none" else build_chat_model(Settings())
     outcomes = [run_case(case, items, embedder, chat_model, args) for case in cases]

@@ -94,6 +94,11 @@ export const evalDetails: Record<EvalName, { label: string; checks: string }> =
       checks:
         "Runs the Check-in call alone on a made-up due Check-in that opens with a Lead from yesterday’s chat or a Promised Topic. It opens with the topic, and the Judge checks the message: feeling-first for a Lead, never a probing question. A skip or an unreadable answer fails.",
     },
+    knowledge_fit_check: {
+      label: "Knowledge Fit Check",
+      checks:
+        "Runs the Knowledge Fit Check call alone on what a made-up User is going through and a card for every approved Knowledge Item. It picks one of the items expected and none never to pick, or nothing for small talk and typo notes. An unreadable answer fails.",
+    },
   };
 
 /**

@@ -1,12 +1,9 @@
 from datetime import UTC, datetime
 from uuid import uuid4
 
-import pytest
-
 from companion.core.knowledge_retrieval import (
     KnowledgeSearchText,
-    casual_min_closeness,
-    casual_search_text,
+    fit_search_text,
     message_texts_to_search,
 )
 from companion.core.models import (
@@ -18,65 +15,22 @@ from companion.core.models import (
 )
 
 
-def test_meaning_is_they_mean_plus_the_latest_message_and_words_the_message_only() -> (
-    None
-):
-    search = casual_search_text(
-        "They hold their girlfriend to a standard they don't meet.", ["Hmm say more"]
+def test_the_trim_search_reads_they_mean_and_their_texts_and_words_the_texts() -> None:
+    search = fit_search_text(
+        "They wonder if expecting friends to reach out is wrong.",
+        ["I shouldn't be setting expectations on them"],
+        ["if you can help then great"],
     )
 
     assert search == KnowledgeSearchText(
-        meaning="They hold their girlfriend to a standard they don't meet.\n"
-        "Hmm say more",
-        words="Hmm say more",
+        meaning="They wonder if expecting friends to reach out is wrong.\n"
+        "I shouldn't be setting expectations on them\nif you can help then great",
+        words="I shouldn't be setting expectations on them\nif you can help then great",
     )
 
 
-def test_the_replied_to_text_is_searched_with_the_latest_message() -> None:
-    search = casual_search_text(
-        "They mean the plan to call mum.", ["call mum tonight?", "not yet"]
-    )
-
-    assert (
-        search.meaning == "They mean the plan to call mum.\ncall mum tonight?\nnot yet"
-    )
-    assert search.words == "call mum tonight?\nnot yet"
-
-
-def test_with_no_they_mean_the_latest_message_alone_is_searched() -> None:
-    search = casual_search_text("", ["the 'i' was just a typo 😁"])
-
-    assert search == KnowledgeSearchText(
-        meaning="the 'i' was just a typo 😁", words="the 'i' was just a typo 😁"
-    )
-
-
-def test_a_blank_they_mean_is_left_out() -> None:
-    assert casual_search_text("  ", ["hello"]).meaning == "hello"
-
-
-def test_with_no_latest_message_nothing_is_searched_by_words() -> None:
-    assert casual_search_text("They're saying hi.", []) == KnowledgeSearchText(
-        meaning="They're saying hi.", words=""
-    )
-
-
-def test_an_item_must_stand_out_from_the_average_by_the_set_points() -> None:
-    assert casual_min_closeness(60, average_closeness=0.58, stand_out_points=6) == (
-        pytest.approx(0.64)
-    )
-
-
-def test_the_closeness_bar_stays_the_floor_when_the_average_is_low() -> None:
-    assert casual_min_closeness(60, average_closeness=0.40, stand_out_points=6) == (
-        pytest.approx(0.60)
-    )
-
-
-def test_zero_stand_out_points_turns_the_check_off() -> None:
-    assert casual_min_closeness(60, average_closeness=0.70, stand_out_points=0) == (
-        pytest.approx(0.60)
-    )
+def test_a_blank_they_mean_is_left_out_of_the_trim_search() -> None:
+    assert fit_search_text("  ", [], ["hello"]).meaning == "hello"
 
 
 SENT_AT = datetime(2026, 12, 10, 18, tzinfo=UTC)

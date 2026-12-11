@@ -30,6 +30,7 @@ EVAL_TITLES = {
     EvalName.ACT_STAGE_PLANNER: "Act Stage Planner",
     EvalName.CURIOSITY_KEEPING: "Curiosity keeping",
     EvalName.CHECK_IN_OPENER: "Check-in opener",
+    EvalName.KNOWLEDGE_FIT_CHECK: "Knowledge Fit Check",
 }
 OUTCOME_MARKS = {
     CaseOutcome.PASS: "PASS",
@@ -271,6 +272,7 @@ SCORES: dict[EvalName, Callable[[Sequence[CaseResult]], str]] = {
     EvalName.ACT_STAGE_PLANNER: checks_score("Act Stage Planner", "checks passed"),
     EvalName.CURIOSITY_KEEPING: checks_score("Curiosity keeping", "checks passed"),
     EvalName.CHECK_IN_OPENER: checks_score("Check-in opener", "checks passed"),
+    EvalName.KNOWLEDGE_FIT_CHECK: checks_score("Knowledge Fit Check", "checks passed"),
 }
 
 

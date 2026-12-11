@@ -1,6 +1,6 @@
 from collections.abc import Callable, Sequence
 from datetime import UTC, datetime, timedelta
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 from typing import Any, Protocol
 from uuid import UUID, uuid4
 
@@ -20,6 +20,7 @@ from companion.adapters.evals.stand_ins import (
     RunningClock,
     TokenCounter,
 )
+from companion.adapters.postgres.approved_knowledge import load_approved_knowledge
 from companion.adapters.postgres.eval_repositories import (
     PostgresEvalCaseRepository,
     PostgresEvalImageRepository,
@@ -43,6 +44,12 @@ from companion.core.evals.models import EvalImage, ModelTokens, Replies
 from companion.core.evals.ports import EvalSetupError
 from companion.core.formulations import FormulationKeeper
 from companion.core.journey_judging import JourneyJudge
+from companion.core.knowledge_cards import KnowledgeCards
+from companion.core.knowledge_fit_check import (
+    ask_knowledge_fit_check_model,
+    describe_for_fit_check,
+    picked_entries,
+)
 from companion.core.model_call_log import ModelCallLog, start_trace
 from companion.core.models import (
     KnowledgeLinkKind,
@@ -73,6 +80,10 @@ from companion.core.step_check import ask_step_check_model
 from companion.core.understand_planner import ask_understand_stage_planner_model
 from companion.core.usage import UsageLimiter, UsageRecordingChatModel
 from companion.core.user_snapshot import UserSnapshotLoader
+
+APPROVED_KNOWLEDGE_DIR = (
+    Path(__file__).resolve().parents[2] / "seed" / "approved_knowledge"
+)
 
 WEBHOOK_SECRET = "eval-webhook-secret"
 BOT_USERNAME = "zeph_eval_bot"
@@ -899,6 +910,39 @@ class InProcessCompanion:
         return ask_check_in_model(
             self._logged_chat_model(), snapshot, describe(snapshot)
         )
+
+    def pick_knowledge(
+        self, means: str, earlier: Sequence[str], texts: Sequence[str]
+    ) -> list[str] | None:
+        """Make the Knowledge Fit Check call alone, on every approved item.
+
+        The approved items are loaded into the Eval database first, as on
+        every start of the app. The call is made as a Casual or Understand
+        reply makes it, with the Model Call Log keeping full content, in its
+        own Message trace. Nothing is saved or sent.
+
+        Args:
+            means: The Understanding's "They mean" line; "" for none.
+            earlier: The User's last few texts before Zeph's last reply.
+            texts: The texts of their current Message.
+
+        Returns:
+            The names of the items picked, best first; None when the answer
+            can't be read.
+
+        Raises:
+            EvalSetupError: If no User is connected.
+        """
+        snapshot = self._snapshot_in_trace(TraceKind.MESSAGE)
+        load_approved_knowledge(self._engine, APPROVED_KNOWLEDGE_DIR, self._embedder)
+        cards = KnowledgeCards(self._repositories.knowledge_base).current()
+        answer = ask_knowledge_fit_check_model(
+            self._logged_chat_model(),
+            snapshot,
+            describe_for_fit_check(means, earlier, texts, cards),
+        )
+        picked = picked_entries(answer, cards)
+        return None if picked is None else [entry.name for entry in picked]
 
     def ask_curiosity_keeping(
         self, describe: Callable[[UserSnapshot], str]

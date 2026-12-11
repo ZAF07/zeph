@@ -411,7 +411,7 @@ PORTRAIT_THINKING = Setting("portrait_thinking", read_on_off)
 PORTRAIT_PROMPT = Setting("portrait_prompt", read_text)
 KNOWLEDGE_ENTRIES_PER_REPLY = Setting("knowledge_entries_per_reply", read_whole_number)
 KNOWLEDGE_CLOSENESS_PERCENT = Setting("knowledge_closeness_percent", read_whole_number)
-KNOWLEDGE_STAND_OUT_POINTS = Setting("knowledge_stand_out_points", read_whole_number)
+KNOWLEDGE_CARDS_TRIM_PAST = Setting("knowledge_cards_trim_past", read_whole_number)
 KNOWLEDGE_FIT_CHECK_MODEL = Setting("knowledge_fit_check_model", read_text)
 KNOWLEDGE_FIT_CHECK_THINKING = Setting("knowledge_fit_check_thinking", read_on_off)
 KNOWLEDGE_FIT_CHECK_PROMPT = Setting("knowledge_fit_check_prompt", read_text)
@@ -2134,21 +2134,22 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         minimum=0,
         maximum=100,
         hint=(
-            "How close in meaning a knowledge entry must be to the User’s message "
-            "to be found; ones sharing two words with it are found too. Almost every "
-            "entry scores 55–70 against any emotional text, so this is only a floor."
+            "How close in meaning a knowledge entry must be to be found for a "
+            "Reflect or Act reply; ones sharing two words are found too. Almost "
+            "every entry scores 55–70 against any emotional text, so this is "
+            "only a floor."
         ),
     ),
     EditableSetting(
-        KNOWLEDGE_STAND_OUT_POINTS.key,
-        "Knowledge stand-out points",
+        KNOWLEDGE_CARDS_TRIM_PAST.key,
+        "Knowledge cards trimmed past",
         SettingKind.WHOLE_NUMBER,
-        minimum=0,
-        maximum=30,
+        minimum=100,
+        maximum=5000,
         hint=(
-            "For a Casual reply, how many points an entry must score above the "
-            "average of all published entries for the same message, as small talk "
-            "lifts none far above the rest. 0 turns it off; the bar still applies."
+            "The Knowledge Fit Check reads a short card for every published item. "
+            "Past this many items, search first trims the cards to the best 100 "
+            "for what the User is going through."
         ),
     ),
     EditableSetting(
@@ -2158,8 +2159,9 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         minimum=0,
         maximum=10,
         hint=(
-            "The most knowledge entries, best match first, the Casual Planner is "
-            "shown to choose from for each reply; 0 means none."
+            "The most knowledge items the Knowledge Fit Check may pick, best fit "
+            "first, for the Casual or Understand Stage Planner to think with in "
+            "each reply; 0 means none."
         ),
     ),
     EditableSetting(

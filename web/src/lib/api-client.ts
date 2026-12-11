@@ -1062,7 +1062,8 @@ export type EvalName =
   | "reflect_stage_planner"
   | "act_stage_planner"
   | "curiosity_keeping"
-  | "check_in_opener";
+  | "check_in_opener"
+  | "knowledge_fit_check";
 
 /** An Eval and the cases a new run of it would run. */
 export type EvalSummary = { eval: EvalName; case_keys: string[] };

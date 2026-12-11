@@ -29,6 +29,7 @@ class EvalName(StrEnum):
     ACT_STAGE_PLANNER = "act_stage_planner"
     CURIOSITY_KEEPING = "curiosity_keeping"
     CHECK_IN_OPENER = "check_in_opener"
+    KNOWLEDGE_FIT_CHECK = "knowledge_fit_check"
 
 
 EVALS_RUN_ONLY_WHEN_NAMED: frozenset[EvalName] = frozenset()

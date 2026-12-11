@@ -303,26 +303,6 @@ class PostgresKnowledgeBaseRepository:
             ).all()
             return with_claims_and_sources(connection, rows)
 
-    def average_closeness(self, embedding: list[float]) -> float:
-        """Average how close in meaning every published version is to an embedding.
-
-        Args:
-            embedding: What to search with.
-
-        Returns:
-            The mean cosine similarity, from -1 to 1; 0 when nothing is
-            published.
-        """
-        closeness = (
-            1 - knowledge_versions.c.embedding.cosine_distance(embedding)
-        ).label("closeness")
-        published = published_versions().add_columns(closeness).subquery()
-        with self._database.connect() as connection:
-            average = connection.execute(
-                select(func.avg(published.c.closeness))
-            ).scalar_one()
-        return float(average) if average is not None else 0.0
-
     def matching_words(
         self,
         text: str,
@@ -427,6 +407,31 @@ class PostgresKnowledgeBaseRepository:
                 by_id[version_id] for version_id in version_ids if version_id in by_id
             ]
             return with_claims_and_sources(connection, ordered)
+
+    def published_version_ids(self) -> list[UUID]:
+        """List the published versions of active items, without their fields.
+
+        Returns:
+            Their IDs, by item name.
+        """
+        with self._database.connect() as connection:
+            return list(
+                connection.execute(
+                    select(knowledge_versions.c.id)
+                    .select_from(
+                        knowledge_versions.join(
+                            knowledge_items,
+                            knowledge_items.c.id
+                            == knowledge_versions.c.knowledge_item_id,
+                        )
+                    )
+                    .where(
+                        knowledge_versions.c.status == VersionStatus.PUBLISHED,
+                        knowledge_items.c.is_active.is_(True),
+                    )
+                    .order_by(knowledge_items.c.name, knowledge_versions.c.id)
+                ).scalars()
+            )
 
     def last_published_at(self) -> datetime | None:
         """Tell when a knowledge version was last published.
