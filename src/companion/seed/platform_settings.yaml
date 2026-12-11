@@ -2211,8 +2211,8 @@ pattern_prompt: |-
   3. Start a new Pattern only when at least 2 of the numbered Observations
      show a similar situation and a similar response, and no Pattern you
      were given already covers it. They must tell at least 2 separate
-     Occasions, which may both be from the Conversation that just ended,
-     and at least one must be a new Observation. One moment is never a
+     Occasions, from any Conversations; both may be from the one that just
+     ended. One moment is never a
      Pattern, however strong, nor is one moment told twice, nor a belief
      with one moment. Code counts the Occasions and drops a Pattern with
      fewer than 2. For a new Pattern give:

@@ -377,13 +377,12 @@ def test_two_observations_one_new_start_an_emerging_pattern_both_supporting() ->
         [supports(1), supports(1)],
         [supports(1), supports(9)],
         [supports(1), {"observation": 2}],
-        [supports(2), supports(3)],
         [supports(1), supports(True)],
         [supports(1), supports(4)],
         "1, 2",
     ],
 )
-def test_a_pattern_needs_known_observations_two_occasions_and_a_new_one(
+def test_a_pattern_needs_known_observations_from_two_occasions(
     observations: Any,
 ) -> None:
     new, earlier, older = observation(), observation(3), observation(9)
@@ -446,6 +445,20 @@ def test_a_belief_and_one_moment_start_no_pattern() -> None:
     )
 
     assert changes.new_patterns == []
+
+
+def test_two_occasions_from_earlier_conversations_start_a_pattern() -> None:
+    new, earlier, older = observation(), observation(3), observation(9)
+
+    changes = plan_new_patterns(
+        [new_pattern([supports(2), supports(3)])],
+        shown([new], [earlier, older]),
+        {},
+        USER_ID,
+        NOW,
+    )
+
+    assert len(changes.new_patterns) == 1
 
 
 def test_a_new_moment_and_an_old_observation_start_a_pattern() -> None:

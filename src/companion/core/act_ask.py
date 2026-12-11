@@ -497,8 +497,8 @@ def new_observation(
         now: When it is made.
 
     Returns:
-        The Observation, kept from that text, judged with no Occasion: an
-        ask for help is not one separate time something happened.
+        The Observation, kept from that text; not judged for an Occasion,
+        so it counts once for its Conversation, as before Occasions.
     """
     return Observation(
         id=uuid4(),
@@ -509,7 +509,6 @@ def new_observation(
         source_excerpt=act_ask.quote,
         occurred_at=message.sent_at,
         created_at=now,
-        occasion_judged=True,
         conversation_id=message.conversation_id,
     )
 

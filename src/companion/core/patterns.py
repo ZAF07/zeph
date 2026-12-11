@@ -149,11 +149,25 @@ def count_occasions(observations: Sequence[OccasionFacts]) -> int:
     joined_to = {item.observation_id: item.observation_id for item in telling}
 
     def occasion_of(observation_id: UUID) -> UUID:
+        """Find the Observation that stands for an Observation's Occasion.
+
+        Args:
+            observation_id: The Observation.
+
+        Returns:
+            The first Observation of its group.
+        """
         while joined_to[observation_id] != observation_id:
             observation_id = joined_to[observation_id]
         return observation_id
 
     def join(first: UUID, second: UUID) -> None:
+        """Put two Observations' groups together, as one Occasion.
+
+        Args:
+            first: One Observation.
+            second: The other.
+        """
         joined_to[occasion_of(first)] = occasion_of(second)
 
     first_by_conversation: dict[UUID | date, UUID] = {}
@@ -415,10 +429,10 @@ def plan_new_patterns(
     """Turn the new Patterns the model wrote into ones that are safe to save.
 
     A Pattern is skipped when it has no name, description, situation or
-    response, when fewer than 2 known Observations support it, when none
-    of them is from the Conversation that just ended, or when they tell
-    fewer than 2 separate Occasions, so one moment told once (or twice)
-    never makes a Pattern. The Occasions may be from one Conversation.
+    response, when fewer than 2 known Observations support it, or when
+    they tell fewer than 2 separate Occasions, so one moment told once (or
+    twice) never makes a Pattern. The Occasions may be from any
+    Conversations, one included.
 
     Args:
         entries: The new Patterns, as the model wrote them.
@@ -448,7 +462,6 @@ def plan_new_patterns(
             or situation is None
             or response is None
             or len(supporting) < FEWEST_OBSERVATIONS_FOR_A_PATTERN
-            or not shown.new_ids & supporting.keys()
             or count_occasions(
                 [
                     occasion_facts(observation, same_occasions.get(observation.id))
@@ -539,9 +552,9 @@ def describe_occasion(
         described = "Occasion: none (a belief or a vague line)."
     else:
         described = "Occasion: not noted (kept before Occasions were)."
-    same_as = observation_numbers.get(observation.same_occasion_as or observation.id)
-    if observation.same_occasion_as is not None and same_as is not None:
-        described += f" Same moment as [{same_as}]."
+    same_as = observation.same_occasion_as
+    if same_as is not None and same_as in observation_numbers:
+        described += f" Same moment as [{observation_numbers[same_as]}]."
     return described
 
 
