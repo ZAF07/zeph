@@ -44,3 +44,16 @@ On an Understand Journey the planner stops testing its Formulation on every turn
 ## Blocked by
 
 None - can start immediately
+
+## Comments
+
+### Decisions taken while building (11 Dec 2026)
+
+- **The question rule is pure code** in `core/question_rules.py`: `breaks_the_question_rule` (the latest Stage Plan for the same Journey in this Conversation asked a counted question, and the new plan does too) and `hold_to_one_question` (ask once more with `ONE_QUESTION_NOTE`; if the second answer can't be read, holds back or doesn't move the step, the first plan stays; if the plan used still asks, it is saved with `asks_question` false and the Brief says ask nothing). The Brief also drops Moves that ask a question (Get curious) on an ask-nothing reply, as the Casual path does.
+- **Exempt asks:** Share's permission ask is "at Share and not flagged for the Step Check"; the drift ask is `ASK_TO_GO_ON_AIM` (code-written, saved with `asks_question` false anyway). A Reflect or Act invitation is on another Journey, so it never counts against an Understand reply (tested as such). The PRD also lists "a reply to a question the User asked that needs one back"; the issue doesn't, and code can't tell, so it isn't exempt. The prompt says to answer their question first instead.
+- **Only the Understand Stage Planner is held to the rule.** Reflect and Act prompts are out of scope (grill "Defaults taken"), and they don't ask for `asks_question`, so their plans never count.
+- **"What Zeph doesn't know yet"** sits under the possible reason: the evidence gaps, then "Recognition point not yet shown: …" for each missing point at Validate and Recognise. The points met stay as their own section. The Step Check's input is unchanged (`describe_points` still builds it).
+- **Log:** a new `stage_plan_shape` on `model_calls` and `eval_model_calls` (`asked_a_question`, `asked_again`, `told_to_ask_nothing`), shown on the Dashboard's call card. It lands on the trace's newest planner call, so after a retry it is on the second call.
+- **The knowledge heading in code** (`KNOWLEDGE_HEADING`, "up to 2 mechanisms") is Track B's (issue 02 changes the search); this issue changes only the prompt's paragraphs, written as they'll be after 02.
+- **Migration tests:** none. The owner's new test rules (11 Dec 2026, mid-task) say a migration that only adds a column and reloads a prompt gets no test; `reload_prompt_unless_edited` has its own tests. This replaces the criterion's "with its own test".
+- **Eval check:** `expect_no_either_or` adds "Asks no either/or": the aim must not "ask … whether/if … or …" nor hold a question with "or" in it (`asks_either_or`). Tested with the owner's guiding and pinning examples.
