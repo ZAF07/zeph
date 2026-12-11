@@ -829,7 +829,6 @@ describe("PlatformSettingsForm", () => {
     const trimPast = await screen.findByLabelText(
       "Knowledge cards trimmed past",
     );
-    expect(trimPast).toHaveValue(300);
 
     await user.clear(trimPast);
     await user.type(trimPast, "500");

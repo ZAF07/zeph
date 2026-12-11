@@ -92,6 +92,25 @@ def read_fit_check(answer: str, shown: int) -> list[int] | None:
     return list(dict.fromkeys(numbers))[:MOST_FITS]
 
 
+def picked_entries(
+    answer: str, cards: Sequence[KnowledgeCard]
+) -> list[KnowledgeEntry] | None:
+    """Read which cards' items the Fit Check picked.
+
+    Args:
+        answer: The model's answer.
+        cards: The cards it was shown, numbered from 1.
+
+    Returns:
+        The items picked, best first, at most `MOST_FITS`; None when the
+        answer can't be read.
+    """
+    numbers = read_fit_check(answer, len(cards))
+    if numbers is None:
+        return None
+    return [cards[number - 1].entry for number in numbers]
+
+
 def ask_knowledge_fit_check_model(
     chat_model: UsageRecordingChatModel, snapshot: UserSnapshot, description: str
 ) -> str:
@@ -162,8 +181,8 @@ class KnowledgeFitCheck:
         except Exception:
             logger.exception("The Knowledge Fit Check call failed; picking none")
             return []
-        numbers = read_fit_check(answer, len(cards))
-        if numbers is None:
+        picked = picked_entries(answer, cards)
+        if picked is None:
             logger.warning("The Knowledge Fit Check's answer couldn't be read")
             return []
-        return [cards[number - 1].entry for number in numbers]
+        return picked

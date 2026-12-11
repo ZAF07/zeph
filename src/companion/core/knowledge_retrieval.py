@@ -54,14 +54,37 @@ class KnowledgeSearchText:
     words: str
 
 
+def split_at_last_reply(
+    messages: Sequence[ConversationMessage],
+) -> tuple[list[ConversationMessage], list[ConversationMessage]]:
+    """Split a Conversation's messages at Zeph's last reply.
+
+    Args:
+        messages: The Conversation's messages, oldest first.
+
+    Returns:
+        The messages up to and including Zeph's last reply, and the ones
+        after it (the current Message), each oldest first.
+    """
+    since_last_reply = len(
+        list(
+            takewhile(
+                lambda message: message.direction != MessageDirection.OUTGOING,
+                reversed(messages),
+            )
+        )
+    )
+    split = len(messages) - since_last_reply
+    return list(messages[:split]), list(messages[split:])
+
+
 def message_texts_to_search(messages: Sequence[ConversationMessage]) -> list[str]:
-    """List the texts of the User's current Message, to search knowledge with.
+    """List the texts of the User's current Message.
 
     The Message is every text the User sent since Zeph's last reply, so
     "my friends never ask / like i always reach out first / anyway lol"
-    is searched whole, not by "anyway lol" alone. Earlier texts are never
-    included, so a long chat's topic doesn't bring the same entries back
-    every turn.
+    is read whole, not by "anyway lol" alone. The texts before it are
+    listed apart (`earlier_texts_for_fit_check`).
 
     Args:
         messages: The Conversation's messages, oldest first.
@@ -70,13 +93,8 @@ def message_texts_to_search(messages: Sequence[ConversationMessage]) -> list[str
         The Message's texts, oldest first, each after its Replied-to Text
         if it has one with words; none if they sent no words since.
     """
-    since_last_reply = list(
-        takewhile(
-            lambda message: message.direction != MessageDirection.OUTGOING,
-            reversed(messages),
-        )
-    )[::-1]
-    return texts_after_what_they_reply_to(incoming_messages(since_last_reply))
+    _, current_message = split_at_last_reply(messages)
+    return texts_after_what_they_reply_to(incoming_messages(current_message))
 
 
 def earlier_texts_for_fit_check(
@@ -98,15 +116,7 @@ def earlier_texts_for_fit_check(
     """
     if count < 1:
         return []
-    since_last_reply = len(
-        list(
-            takewhile(
-                lambda message: message.direction != MessageDirection.OUTGOING,
-                reversed(messages),
-            )
-        )
-    )
-    before = messages[: len(messages) - since_last_reply]
+    before, _ = split_at_last_reply(messages)
     return [message.content for message in incoming_messages(before)[-count:]]
 
 

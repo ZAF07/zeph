@@ -48,7 +48,7 @@ from companion.core.knowledge_cards import KnowledgeCards
 from companion.core.knowledge_fit_check import (
     ask_knowledge_fit_check_model,
     describe_for_fit_check,
-    read_fit_check,
+    picked_entries,
 )
 from companion.core.model_call_log import ModelCallLog, start_trace
 from companion.core.models import (
@@ -941,10 +941,8 @@ class InProcessCompanion:
             snapshot,
             describe_for_fit_check(means, earlier, texts, cards),
         )
-        numbers = read_fit_check(answer, len(cards))
-        if numbers is None:
-            return None
-        return [cards[number - 1].entry.name for number in numbers]
+        picked = picked_entries(answer, cards)
+        return None if picked is None else [entry.name for entry in picked]
 
     def ask_curiosity_keeping(
         self, describe: Callable[[UserSnapshot], str]

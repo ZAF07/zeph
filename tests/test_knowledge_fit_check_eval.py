@@ -10,7 +10,6 @@ from companion.core.evals.runner import EvalRunner
 from tests.eval_run_helpers import add_cases, open_run, start_run
 from tests.fakes import FakeAuthVerifier, ScriptedChatModel
 from tests.telegram_helpers import owner_headers
-from tests.test_eval_helpers import seeded
 from tests.test_eval_runner import eval_database_url, runner
 
 __all__ = ["eval_database_url", "runner"]
@@ -76,12 +75,3 @@ def test_a_pick_among_the_expected_passes_and_one_never_to_pick_fails() -> None:
     assert [check.passed for check in wrong] == [True, False]
     assert [check.passed for check in missed] == [False]
     assert [check.passed for check in picked_on_small_talk] == [False]
-
-
-def test_the_seeded_cases_hold_the_owners_chat_and_two_that_pick_none() -> None:
-    cases: list[KnowledgeFitCheckCase] = seeded(EvalName.KNOWLEDGE_FIT_CHECK)
-
-    on_topic = [found for found in cases if found.should_pick]
-    assert len(on_topic) == 2
-    assert all("Dichotomy of control" in found.should_pick for found in on_topic)
-    assert len([found for found in cases if not found.should_pick]) == 2

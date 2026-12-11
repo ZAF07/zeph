@@ -2726,6 +2726,14 @@ def read_knowledge_fit_check_case(
     """
 
     def lines(name: str) -> list[str]:
+        """List a field's non-blank lines, trimmed.
+
+        Args:
+            name: The field's name.
+
+        Returns:
+            Its lines; none when it is missing.
+        """
         return [
             str(line).strip() for line in content.get(name) or [] if str(line).strip()
         ]
