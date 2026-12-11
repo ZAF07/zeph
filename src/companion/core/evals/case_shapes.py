@@ -2761,6 +2761,63 @@ CHECK_IN_OPENER_SHAPE = FormShape(
     ]
 )
 
+KNOWLEDGE_FIT_CHECK_SHAPE = FormShape(
+    [
+        ShapeSection(
+            "What they are going through",
+            "The real Knowledge Fit Check call reads this and a card for every "
+            "approved Knowledge Item, with the Eval database's Fit Check prompt "
+            "and model.",
+            [
+                text_field(
+                    "description",
+                    "What it shows",
+                    "A line on what the case is for. Never shown to the model.",
+                    required=False,
+                ),
+                long_text_field(
+                    "means",
+                    "They mean",
+                    "The Understanding's “They mean” line. Empty for none.",
+                    required=False,
+                ),
+                text_list_field(
+                    "earlier",
+                    "Their texts just before",
+                    "Their last few texts before Zeph's last reply, oldest first.",
+                    "Text",
+                ),
+                text_list_field(
+                    "texts",
+                    "Their latest message",
+                    "Every text of their current Message, oldest first.",
+                    "Text",
+                    required=True,
+                ),
+            ],
+        ),
+        ShapeSection(
+            "What is expected",
+            "With items to pick, it passes when one pick is among them and none "
+            "is one never to pick. With none, it passes when nothing is picked.",
+            [
+                text_list_field(
+                    "should_pick",
+                    "Items a good pick is among",
+                    "Item names, as in the approved items. Empty: it should pick none.",
+                    "Item",
+                ),
+                text_list_field(
+                    "must_not_pick",
+                    "Items never to pick",
+                    "Item names it must never pick here.",
+                    "Item",
+                ),
+            ],
+        ),
+    ]
+)
+
 CASE_SHAPES: dict[EvalName, FormShape] = {
     EvalName.SAFEGUARD: SAFEGUARD_SHAPE,
     EvalName.PERSONA: PERSONA_SHAPE,
@@ -2780,4 +2837,5 @@ CASE_SHAPES: dict[EvalName, FormShape] = {
     EvalName.ACT_STAGE_PLANNER: ACT_STAGE_PLANNER_SHAPE,
     EvalName.CURIOSITY_KEEPING: CURIOSITY_KEEPING_SHAPE,
     EvalName.CHECK_IN_OPENER: CHECK_IN_OPENER_SHAPE,
+    EvalName.KNOWLEDGE_FIT_CHECK: KNOWLEDGE_FIT_CHECK_SHAPE,
 }

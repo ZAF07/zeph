@@ -10,7 +10,6 @@ from sqlalchemy.exc import DBAPIError, IntegrityError
 from companion.adapters.postgres.knowledge_base import PostgresKnowledgeBaseRepository
 from companion.adapters.postgres.knowledge_base_seed import (
     VersionStatus,
-    search_text,
     seed_knowledge_base,
 )
 from companion.adapters.postgres.tables import (
@@ -22,7 +21,6 @@ from companion.adapters.postgres.tables import (
 from companion.core.casual_planner import KNOWLEDGE_HEADING
 from companion.core.knowledge_retrieval import (
     REPLY_KNOWLEDGE_LINE,
-    casual_search_text,
     fuse_rankings,
 )
 from companion.core.models import KnowledgeEntry, KnowledgeType
@@ -37,7 +35,12 @@ from tests.fakes import (
     casual_planner_answer,
     understanding_answer,
 )
-from tests.knowledge_base_helpers import add_knowledge, knowledge_version
+from tests.knowledge_base_helpers import (
+    add_knowledge,
+    fit_check_picks,
+    knowledge_version,
+    published_names,
+)
 from tests.telegram_helpers import (
     TELEGRAM_CHAT_ID,
     connect_telegram,
@@ -239,6 +242,7 @@ def test_a_seeded_idea_is_offered_and_the_chosen_entry_reaches_the_reply(
 ) -> None:
     seed(engine, embedder)
     connect_telegram(client, auth_verifier, chat_channel)
+    chat_model.script_knowledge_fit_check(fit_check_picks(engine, "Perfectionism"))
 
     shown, reply_call = answer(
         client, chat_model, "why do I keep redoing finished work?", knowledge=[1]
@@ -260,7 +264,7 @@ def test_a_seeded_idea_is_offered_and_the_chosen_entry_reaches_the_reply(
     assert f"How it works: {perfectionism.mechanism}" in shown
     assert seeded_settings["knowledge_entries_per_reply"] == 3
     listed = shown.split(f"{KNOWLEDGE_HEADING}\n")[1].split("\n\nEarlier Casual")[0]
-    assert 1 <= listed.count(", knowledge version ") <= 3
+    assert listed.count(", knowledge version ") == 1
     instructions = reply_call.instructions
     assert REPLY_KNOWLEDGE_LINE in instructions
     assert POINT in instructions
@@ -352,6 +356,7 @@ def test_a_question_the_knowledge_base_does_not_cover_still_has_web_search(
 ) -> None:
     seed(engine, embedder)
     connect_telegram(client, auth_verifier, chat_channel)
+    chat_model.script_knowledge_fit_check('{"fits": []}')
 
     shown, reply_call = answer(
         client, chat_model, "what year did Pluto stop counting as a planet?"
@@ -362,7 +367,7 @@ def test_a_question_the_knowledge_base_does_not_cover_still_has_web_search(
     assert "web_search" in [tool.name for tool in reply_call.tools]
 
 
-def test_the_reply_still_goes_when_the_knowledge_search_fails(
+def test_search_is_needed_only_past_the_trim_setting_and_a_failed_one_picks_none(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -370,14 +375,28 @@ def test_the_reply_still_goes_when_the_knowledge_search_fails(
     embedder: FakeEmbedder,
     engine: Engine,
 ) -> None:
+    add_knowledge(engine, embedder, FRIENDSHIP)
+    add_knowledge(engine, embedder, SHOULD_STATEMENTS)
     add_knowledge(engine, embedder, lantern("Seven counts."))
     connect_telegram(client, auth_verifier, chat_channel)
     embedder.failure = RuntimeError("model gone")
+    answer_meaning(client, chat_model, "i hold my friends to a standard", "A standard.")
+    below_the_setting = chat_model.knowledge_fit_check_calls[-1].history[-1].text
+    with engine.begin() as connection:
+        connection.execute(
+            text(
+                "UPDATE platform_settings SET value = '2' "
+                "WHERE key = 'knowledge_cards_trim_past'"
+            )
+        )
+    calls_before = len(chat_model.knowledge_fit_check_calls)
 
-    shown, _ = answer(client, chat_model, "how does the lantern breath go?", [1])
+    shown = answer_meaning(client, chat_model, "they should show up", "A rule.")
 
+    assert "] Lantern Breath (mechanism): Seven counts." in below_the_setting
+    assert len(chat_model.knowledge_fit_check_calls) == calls_before
     assert NO_KNOWLEDGE in shown
-    assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == ["mm, I see"]
+    assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID)[-1] == "mm, I see"
 
 
 def entry(version_id: UUID, name: str) -> KnowledgeEntry:
@@ -457,7 +476,7 @@ def answer_meaning(
     return shown
 
 
-def test_after_a_long_chat_about_friends_a_typo_note_finds_no_knowledge(
+def test_small_talk_gets_every_card_and_none_leaves_the_planner_with_no_items(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -466,11 +485,13 @@ def test_after_a_long_chat_about_friends_a_typo_note_finds_no_knowledge(
     engine: Engine,
 ) -> None:
     add_knowledge(engine, embedder, FRIENDSHIP)
+    add_knowledge(engine, embedder, SHOULD_STATEMENTS)
     connect_telegram(client, auth_verifier, chat_channel)
     shown_for_chat = [
         answer_meaning(client, chat_model, text, "They feel their friends don't care.")
         for text in FRIENDS_CHAT
     ]
+    chat_model.script_knowledge_fit_check('{"fits": []}')
 
     shown = answer_meaning(
         client,
@@ -479,36 +500,14 @@ def test_after_a_long_chat_about_friends_a_typo_note_finds_no_knowledge(
         "They're saying the 'i' was a typo.",
     )
 
+    seen = chat_model.knowledge_fit_check_calls[-1].history[-1].text
     assert "Three kinds of friendship" in shown_for_chat[0]
+    assert "Three kinds of friendship (concept)" in seen
+    assert '"Should" statements (mechanism)' in seen
     assert NO_KNOWLEDGE in shown
-    assert embedder.queries[-1] == (
-        "They're saying the 'i' was a typo.\nthe 'i' was just a typo 😁"
-    )
 
 
-def test_a_short_say_more_finds_what_they_mean(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    chat_channel: FakeChatChannel,
-    chat_model: ScriptedChatModel,
-    embedder: FakeEmbedder,
-    engine: Engine,
-) -> None:
-    add_knowledge(engine, embedder, SHOULD_STATEMENTS)
-    connect_telegram(client, auth_verifier, chat_channel)
-
-    shown = answer_meaning(
-        client,
-        chat_model,
-        "Hmm say more",
-        "They hold their girlfriend to a rigid standard of how she should act, "
-        "one they don't meet.",
-    )
-
-    assert '"Should" statements (mechanism, knowledge version' in shown
-
-
-def test_a_message_of_several_texts_is_searched_whole(
+def test_the_fit_check_reads_a_message_of_several_texts_and_the_texts_before(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -529,73 +528,18 @@ def test_a_message_of_several_texts_is_searched_whole(
     assert post_to_webhook(client, telegram_text_update("always me first")) == 200
     assert send_to_webhook(client, telegram_text_update("anyway lol")) == 200
 
-    assert embedder.queries[-1] == (
-        f"{means}\nmy friends never ask\nalways me first\nanyway lol"
-    )
+    seen = chat_model.knowledge_fit_check_calls[-1].history[-1].text
+    assert f"What they seem to mean: {means}" in seen
+    assert "Their texts just before, oldest first:\nhey\n\n" in seen
+    assert (
+        "Their latest message:\nmy friends never ask\nalways me first\nanyway lol"
+    ) in seen
     assert "Three kinds of friendship" in (
         chat_model.casual_planner_calls[-1].history[0].text
     )
 
 
-def test_the_knowledge_base_searched_with_the_casual_text_finds_only_what_fits(
-    engine: Engine, embedder: FakeEmbedder
-) -> None:
-    add_knowledge(engine, embedder, FRIENDSHIP)
-    should_id = add_knowledge(engine, embedder, SHOULD_STATEMENTS)
-    knowledge_base = PostgresKnowledgeBaseRepository(engine)
-    typo = casual_search_text(
-        "They're saying the 'i' was a typo.", ["the 'i' was just a typo 😁"]
-    )
-    say_more = casual_search_text(
-        "They hold their girlfriend to a rigid standard of how she should act, "
-        "one they don't meet.",
-        ["Hmm say more"],
-    )
-
-    def closest(text: str) -> list[UUID]:
-        return [
-            entry.version_id
-            for entry in knowledge_base.closest_in_meaning(
-                embedder.embed_query(text), min_closeness=0.6, limit=3
-            )
-        ]
-
-    assert closest(typo.meaning) == []
-    assert knowledge_base.matching_words(typo.words, limit=3) == []
-    assert closest(say_more.meaning) == [should_id]
-    assert knowledge_base.matching_words(say_more.words, limit=3) == []
-
-
-def test_average_closeness_is_over_every_published_version_only(
-    engine: Engine, embedder: FakeEmbedder
-) -> None:
-    add_knowledge(engine, embedder, FRIENDSHIP)
-    add_knowledge(engine, embedder, SHOULD_STATEMENTS)
-    add_knowledge(engine, embedder, lantern("Seven counts."), VersionStatus.DRAFT)
-    knowledge_base = PostgresKnowledgeBaseRepository(engine)
-    query = embedder.embed_query("my friends should show up")
-    [friendship, shoulds] = embedder.embed_passages(
-        [search_text(FRIENDSHIP), search_text(SHOULD_STATEMENTS)]
-    )
-
-    average = knowledge_base.average_closeness(query)
-
-    expected = (
-        sum(a * b for a, b in zip(query, friendship, strict=True))
-        + sum(a * b for a, b in zip(query, shoulds, strict=True))
-    ) / 2
-    assert average == pytest.approx(expected, abs=1e-4)
-
-
-def test_average_closeness_with_nothing_published_is_zero(
-    engine: Engine, embedder: FakeEmbedder
-) -> None:
-    knowledge_base = PostgresKnowledgeBaseRepository(engine)
-
-    assert knowledge_base.average_closeness(embedder.embed_query("hello")) == 0.0
-
-
-def test_the_fit_check_reads_the_message_and_only_what_it_keeps_is_shown(
+def test_the_fit_check_reads_every_card_and_only_what_it_picks_is_shown(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -606,7 +550,9 @@ def test_the_fit_check_reads_the_message_and_only_what_it_keeps_is_shown(
     add_knowledge(engine, embedder, FRIENDSHIP)
     add_knowledge(engine, embedder, SHOULD_STATEMENTS)
     connect_telegram(client, auth_verifier, chat_channel)
-    chat_model.script_knowledge_fit_check('{"fits": [2]}')
+    chat_model.script_knowledge_fit_check(
+        fit_check_picks(engine, '"Should" statements')
+    )
 
     shown = answer_meaning(
         client,
@@ -618,13 +564,10 @@ def test_the_fit_check_reads_the_message_and_only_what_it_keeps_is_shown(
     [fit_check_call] = chat_model.knowledge_fit_check_calls
     description = fit_check_call.history[-1].text
     assert "Their latest message:\nmy friends are friends of use" in description
-    kept = "Three kinds of friendship"
-    dropped = '"Should" statements'
-    if f"[1] {kept}" in description:
-        kept, dropped = dropped, kept
-    assert f"[2] {kept}" in description
-    assert f"{kept} (" in shown
-    assert f"{dropped} (" not in shown
+    for number, name in enumerate(published_names(engine), start=1):
+        assert f"[{number}] {name} (" in description
+    assert '"Should" statements (' in shown
+    assert "Three kinds of friendship (" not in shown
 
 
 def test_when_the_fit_check_fails_no_knowledge_is_shown_and_the_reply_goes_out(

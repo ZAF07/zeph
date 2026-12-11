@@ -51,6 +51,7 @@ from companion.core.intelligence_backfill import IntelligenceBackfill
 from companion.core.journey_follow_ups import JourneyFollowUps
 from companion.core.journey_judging import JourneyJudge
 from companion.core.journeys import StageJourneyMaker
+from companion.core.knowledge_cards import KnowledgeCards
 from companion.core.knowledge_fit_check import KnowledgeFitCheck
 from companion.core.knowledge_retrieval import KnowledgeRetrieval
 from companion.core.life_map import LifeMapKeeper, LifeMapService
@@ -302,6 +303,12 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
         chat_model=chat_model,
         clock=dependencies.clock,
     )
+    knowledge_retrieval = KnowledgeRetrieval(
+        repositories=dependencies.repositories,
+        embedder=dependencies.embedder,
+        fit_check=KnowledgeFitCheck(chat_model=chat_model),
+        cards=KnowledgeCards(dependencies.repositories.knowledge_base),
+    )
     reply_service = ReplyService(
         reply_gate=reply_gate,
         conversations=conversation_service,
@@ -336,7 +343,7 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
         understand_planner=UnderstandStagePlanner(
             repositories=dependencies.repositories,
             chat_model=chat_model,
-            embedder=dependencies.embedder,
+            knowledge_retrieval=knowledge_retrieval,
             clock=dependencies.clock,
             model_call_log=model_call_log,
         ),
@@ -369,11 +376,7 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
         memory_retrieval=MemoryRetrieval(
             repositories=dependencies.repositories, embedder=dependencies.embedder
         ),
-        knowledge_retrieval=KnowledgeRetrieval(
-            repositories=dependencies.repositories,
-            embedder=dependencies.embedder,
-            fit_check=KnowledgeFitCheck(chat_model=chat_model),
-        ),
+        knowledge_retrieval=knowledge_retrieval,
         response_composer=ResponseComposer(
             repositories=dependencies.repositories,
             chat_model=chat_model,

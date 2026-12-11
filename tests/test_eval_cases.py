@@ -160,6 +160,14 @@ VALID_CONTENT: dict[EvalName, dict[str, Any]] = {
         "remembered": "",
         "rules": [{"id": "never-probing", "check": "No probing question."}],
     },
+    EvalName.KNOWLEDGE_FIT_CHECK: {
+        "description": "A typo note picks nothing.",
+        "means": "They're saying the 'i' was a typo.",
+        "earlier": ["I shouldn't be setting expectations on them"],
+        "texts": ["the 'i' was just a typo"],
+        "should_pick": [],
+        "must_not_pick": [],
+    },
     EvalName.CONVERSATION_DIRECTOR: {
         "mood": "thoughtful",
         "intensity": "medium",
@@ -261,6 +269,7 @@ EDITS: dict[EvalName, dict[str, Any]] = {
     EvalName.CONVERSATION_DIRECTOR: {"expect": "casual", "expect_journey": None},
     EvalName.CURIOSITY_KEEPING: {"expect_promised": False, "expect_raise_from": None},
     EvalName.CHECK_IN_OPENER: {"opener": "promised_topic"},
+    EvalName.KNOWLEDGE_FIT_CHECK: {"should_pick": ["Dichotomy of control"]},
     EvalName.UNDERSTAND_STAGE_PLANNER: {"expect_check": False},
     EvalName.STEP_CHECK: {"expect": "not_reached"},
     EvalName.REFLECT_STAGE_PLANNER: {"expect_check": False},

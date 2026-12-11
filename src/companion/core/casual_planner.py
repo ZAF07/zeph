@@ -129,8 +129,8 @@ logger = logging.getLogger(__name__)
 
 ASKS_WHY_INSTEAD = "The reply asks why they feel as they do instead."
 KNOWLEDGE_HEADING = (
-    "Knowledge entries that may bear on their latest message, each in full, "
-    "to think with:"
+    "Knowledge entries picked as fitting what they are going through, each in "
+    "full, to think with:"
 )
 NO_CASUAL_PLAN = "The Casual Plan couldn't be made."
 

@@ -1,16 +1,18 @@
-"""The Knowledge Fit Check: a quick model call keeps only the entries that fit.
+"""The Knowledge Fit Check: a quick model call picks the items that fit.
 
-The real embedder puts most published items fairly close to any emotional
-text, and can't link e.g. "a standard they don't meet themselves" to
-"Should" statements. So after the Casual search, a cheap model reads the
-Message and each entry's "When it fits" lines and keeps the ones that fit,
-best first, or none (knowledge-steering issue 07, fix E).
+The real embedder ranks items poorly against emotional text, and can't link
+e.g. "a standard they don't meet themselves" to "Should" statements. So a
+cheap model reads a short card for every published item (`knowledge_cards`)
+and what the User is going through, and picks up to 3, best first, or none.
+The Casual Planner and the Understand Stage Planner both think with what it
+picks (ADR-0050, knowledge-led-replies issue 02).
 """
 
 import logging
 from collections.abc import Sequence
 
 from companion.core.json_answer import read_json_object
+from companion.core.knowledge_cards import KnowledgeCard
 from companion.core.models import (
     ChatLine,
     ChatRole,
@@ -31,54 +33,47 @@ logger = logging.getLogger(__name__)
 MOST_FITS = 3
 
 
-def describe_entry_for_fit_check(number: int, entry: KnowledgeEntry) -> str:
-    """Write one entry as the Fit Check reads it.
-
-    Args:
-        number: The number the model names it by.
-        entry: The published entry.
-
-    Returns:
-        E.g. "[1] Keeping score (mechanism): <what it is> When it fits: ...".
-    """
-    line = f"[{number}] {entry.name} ({entry.type.value}): {entry.definition}"
-    if entry.applicability:
-        line += f" When it fits: {' '.join(entry.applicability)}"
-    return line
-
-
 def describe_for_fit_check(
-    means: str, message_texts: Sequence[str], entries: Sequence[KnowledgeEntry]
+    means: str,
+    earlier_texts: Sequence[str],
+    message_texts: Sequence[str],
+    cards: Sequence[KnowledgeCard],
 ) -> str:
-    """Write what the Fit Check is given.
+    """Write what the Fit Check is given: what they go through, and the cards.
 
     Args:
         means: The Understanding's "They mean" line; "" if it failed.
+        earlier_texts: The User's last few texts in this Conversation
+            before the current Message, oldest first.
         message_texts: The texts of the User's current Message, each after
             its Replied-to Text.
-        entries: The entries the search found, numbered from 1.
+        cards: The cards to choose from, numbered from 1.
 
     Returns:
-        What they seem to mean, their Message and the numbered entries.
+        What they seem to mean, their earlier texts, their Message and the
+        numbered cards; a part with nothing in it is left out.
     """
     parts = [f"What they seem to mean: {means.strip()}"] if means.strip() else []
+    if earlier_texts:
+        parts.append(
+            "Their texts just before, oldest first:\n" + "\n".join(earlier_texts)
+        )
     parts.append("Their latest message:\n" + "\n".join(message_texts))
     parts.append(
         "Knowledge items:\n"
         + "\n".join(
-            describe_entry_for_fit_check(number, entry)
-            for number, entry in enumerate(entries, start=1)
+            f"[{number}] {card.text}" for number, card in enumerate(cards, start=1)
         )
     )
     return "\n\n".join(parts)
 
 
 def read_fit_check(answer: str, shown: int) -> list[int] | None:
-    """Read the numbers of the entries the Fit Check kept.
+    """Read the numbers of the cards the Fit Check picked.
 
     Args:
         answer: The model's answer, e.g. '{"fits": [2, 1]}'.
-        shown: How many entries it was shown.
+        shown: How many cards it was shown.
 
     Returns:
         The numbers it was shown, each once, best first, at most
@@ -124,7 +119,7 @@ def ask_knowledge_fit_check_model(
 
 
 class KnowledgeFitCheck:
-    """Keeps only the Casual search's entries that fit the Message."""
+    """Picks the items that fit what the User is going through, from their cards."""
 
     def __init__(self, chat_model: UsageRecordingChatModel) -> None:
         """Set up the Fit Check.
@@ -134,39 +129,41 @@ class KnowledgeFitCheck:
         """
         self._chat_model = chat_model
 
-    def keep(
+    def pick(
         self,
         snapshot: UserSnapshot,
         means: str,
+        earlier_texts: Sequence[str],
         message_texts: Sequence[str],
-        entries: Sequence[KnowledgeEntry],
+        cards: Sequence[KnowledgeCard],
     ) -> list[KnowledgeEntry]:
-        """Ask the model which entries fit, and keep those.
+        """Ask the model which cards fit, and give their items in full.
 
-        No entries cost no call. A failed call or an answer that can't be
-        read keeps none, so an unfitting entry never reaches the planner.
+        No cards cost no call. A failed call or an answer that can't be read
+        picks none, so an unfitting item never reaches the planner.
 
         Args:
             snapshot: The User being replied to.
             means: The Understanding's "They mean" line; "" if it failed.
+            earlier_texts: Their last few texts before the current Message.
             message_texts: The texts of the current Message.
-            entries: What the search found, best first.
+            cards: The cards to choose from.
 
         Returns:
-            The entries that fit, best first, at most `MOST_FITS`.
+            The items picked, best first, at most `MOST_FITS`.
         """
-        if not entries:
+        if not cards:
             return []
-        description = describe_for_fit_check(means, message_texts, entries)
+        description = describe_for_fit_check(means, earlier_texts, message_texts, cards)
         try:
             answer = ask_knowledge_fit_check_model(
                 self._chat_model, snapshot, description
             )
         except Exception:
-            logger.exception("The Knowledge Fit Check call failed; keeping none")
+            logger.exception("The Knowledge Fit Check call failed; picking none")
             return []
-        numbers = read_fit_check(answer, len(entries))
+        numbers = read_fit_check(answer, len(cards))
         if numbers is None:
             logger.warning("The Knowledge Fit Check's answer couldn't be read")
             return []
-        return [entries[number - 1] for number in numbers]
+        return [cards[number - 1].entry for number in numbers]

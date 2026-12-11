@@ -21,7 +21,11 @@ from tests.fakes import (
     stage_plan_answer,
     step_check_answer,
 )
-from tests.knowledge_base_helpers import add_knowledge, knowledge_version
+from tests.knowledge_base_helpers import (
+    add_knowledge,
+    fit_check_picks,
+    knowledge_version,
+)
 from tests.telegram_helpers import send_to_webhook, telegram_text_update
 from tests.test_curiosities import end_conversation, end_current_conversation
 from tests.test_curiosity_pace_in_replies import send
@@ -172,6 +176,9 @@ def test_the_director_picks_understand_and_the_planner_sees_only_its_stage(
         "money is tight this month",
         learning_aim={**MONEY_AIM},
     )
+    world.chat_model.script_knowledge_fit_check(
+        fit_check_picks(world.engine, "Fear of conflict")
+    )
 
     say(
         world,
@@ -182,6 +189,7 @@ def test_the_director_picks_understand_and_the_planner_sees_only_its_stage(
     turn = latest_turn(world)
     assert (
         turn.index("conversation_director")
+        < turn.index("knowledge_fit_check")
         < turn.index("understand_stage_planner")
         < turn.index("reply")
     )

@@ -6,15 +6,13 @@ from uuid import UUID
 from companion.adapters.postgres.approved_knowledge import load_approved_knowledge
 from companion.adapters.postgres.repositories import build_postgres_repositories
 from companion.core.journey_rules import reach_step, step_of, understand_journey_for
-from companion.core.models import JourneyStepName, KnowledgeType
-from companion.core.stage_knowledge import stage_candidates
-from companion.core.understand_planner import UNDERSTAND_EXTRA_TYPES
+from companion.core.models import JourneyStepName
 from companion.main import APPROVED_KNOWLEDGE_DIR
 from tests.fakes import stage_plan_answer
+from tests.knowledge_base_helpers import fit_check_picks, published_names
 from tests.test_formulation_sharing import seed_formulation, the_user_id
 from tests.test_journeys import World, rows, world
 from tests.test_reflect_stage_knowledge import published_version_of
-from tests.test_stage_knowledge import entry
 from tests.test_understand_stage_planner import (
     planner_sees,
     reply_told,
@@ -32,6 +30,10 @@ HIGH_EXPECTATIONS = (
 REJECTION = "Rejection sensitivity"
 MIND_READING = "Mind-reading"
 SHOULD = '"Should" statements'
+FRIENDSHIP = "Three kinds of friendship"
+MUSTS = "Wanting without demanding"
+EXPECTATIONS = "I shouldn't be setting expectations on them"
+LET_THEM_BE = "Gotta let them be who they are."
 POINT = (
     "Ask, as a could-it-be, whether part of it is reading their friends' "
     "silence as not caring, before they know what it means."
@@ -107,40 +109,81 @@ def at_validate(world: World, tmp_path: Path, extra: tuple[str, ...] = ()) -> No
     friends_journey(world, tmp_path, (NOT_REAL_FRIENDS, UNINTERESTED), extra)
 
 
-def test_at_validate_the_planner_thinks_with_the_item_and_the_mechanisms_quoted(
+def fit_check_sees(world: World) -> str:
+    """What the latest Knowledge Fit Check call was given."""
+    return world.chat_model.knowledge_fit_check_calls[-1].history[-1].text
+
+
+def test_the_fit_check_reads_a_card_for_every_published_item(
     world: World, tmp_path: Path
 ) -> None:
-    at_validate(world, tmp_path)
+    at_validate(world, tmp_path, ("musts-to-preferences",))
+    world.chat_model.script_knowledge_fit_check(fit_check_picks(world.engine))
 
-    say(world, HIGH_EXPECTATIONS, stage_plan_answer("Ask what a friend would do."))
+    say(world, EXPECTATIONS, stage_plan_answer("Ask what a friend would do."))
+
+    shown = fit_check_sees(world)
+    names = published_names(world.engine)
+    assert len(names) == 7
+    for number, name in enumerate(names, start=1):
+        assert f"[{number}] {name} (" in shown
+    assert f"[{len(names) + 1}]" not in shown
+    assert "When it fits:" in shown
+    assert "Claims:" not in shown
+
+
+def test_the_planner_sees_its_own_item_then_the_picks_of_any_type(
+    world: World, tmp_path: Path
+) -> None:
+    at_validate(world, tmp_path, ("musts-to-preferences",))
+    world.chat_model.script_knowledge_fit_check(
+        fit_check_picks(world.engine, MUSTS, FRIENDSHIP)
+    )
+
+    say(world, EXPECTATIONS, stage_plan_answer("Offer a way to see it."))
 
     shown = planner_sees(world)
     assert "step Validate" in shown
     knowledge = knowledge_shown(shown)
+    assert "up to 3 items of any kind that fit what they are going through" in shown
     assert f"[1] {REJECTION} (construct, knowledge version " in knowledge
-    assert f"{MIND_READING} (mechanism, knowledge version " in knowledge
-    assert f"{SHOULD} (mechanism, knowledge version " in knowledge
-    assert "When it fits:" in knowledge
-    assert "How it works:" in knowledge
-    assert "Avoidant attachment" not in knowledge
-    assert "People-pleasing" not in knowledge
-    assert "Three kinds of friendship" not in knowledge
+    assert f"[2] {MUSTS} (practice, knowledge version " in knowledge
+    assert f"[3] {FRIENDSHIP} (concept, knowledge version " in knowledge
+    assert "How it works:" in knowledge or "Claims:" in knowledge
+    assert MIND_READING not in knowledge
     assert "[4]" not in knowledge
 
 
-def test_at_most_two_mechanisms_are_added(world: World, tmp_path: Path) -> None:
-    at_validate(world, tmp_path, ("catastrophising", "all-or-nothing-thinking"))
+def test_the_fit_check_reads_they_mean_the_message_and_their_texts_before(
+    world: World, tmp_path: Path
+) -> None:
+    at_validate(world, tmp_path)
+    say(world, EXPECTATIONS, stage_plan_answer("Ask."))
 
-    say(
-        world,
-        f"{HIGH_EXPECTATIONS}, and I always expect the worst will happen",
-        stage_plan_answer("Ask."),
+    say(world, LET_THEM_BE, stage_plan_answer("Ask."))
+
+    shown = fit_check_sees(world)
+    assert "What they seem to mean: " in shown
+    assert f"Their texts just before, oldest first:\n{EXPECTATIONS}" in shown
+    assert f"Their latest message:\n{LET_THEM_BE}" in shown
+
+
+def test_when_the_fit_check_picks_none_or_fails_only_the_own_item_is_shown(
+    world: World, tmp_path: Path
+) -> None:
+    at_validate(world, tmp_path)
+    world.chat_model.script_knowledge_fit_check(
+        '{"fits": []}', RuntimeError("model down")
     )
 
-    knowledge = knowledge_shown(planner_sees(world))
-    assert f"[1] {REJECTION} (construct" in knowledge
-    assert "[2] " in knowledge and "[3] " in knowledge
-    assert "[4]" not in knowledge
+    say(world, "the 'i' was just a typo", stage_plan_answer("Carry on."))
+    picked_none = knowledge_shown(planner_sees(world))
+    say(world, EXPECTATIONS, stage_plan_answer("Carry on."))
+    failed = knowledge_shown(planner_sees(world))
+
+    for knowledge in (picked_none, failed):
+        assert f"[1] {REJECTION} (construct" in knowledge
+        assert "[2]" not in knowledge
 
 
 def test_from_share_on_the_reply_gets_the_point_and_never_say_lines_only(
@@ -194,10 +237,13 @@ def test_at_explore_no_knowledge_point_reaches_the_reply(
     assert plan["form"]["knowledge_point"] == POINT
 
 
-def test_the_share_ask_gets_no_point_and_the_quotes_find_a_mechanism(
+def test_the_share_ask_gets_no_point_and_the_fit_check_finds_a_mechanism(
     world: World, tmp_path: Path
 ) -> None:
     friends_journey(world, tmp_path, (NOT_REAL_FRIENDS,))
+    world.chat_model.script_knowledge_fit_check(
+        fit_check_picks(world.engine, MIND_READING)
+    )
 
     say(
         world,
@@ -213,25 +259,5 @@ def test_the_share_ask_gets_no_point_and_the_quotes_find_a_mechanism(
     assert "step Share" in shown
     knowledge = knowledge_shown(shown)
     assert f"[1] {REJECTION} (construct" in knowledge
-    assert f"{MIND_READING} (mechanism" in knowledge
+    assert f"[2] {MIND_READING} (mechanism" in knowledge
     assert POINT not in reply_told(world)
-
-
-def test_candidates_are_the_item_then_at_most_two_mechanisms() -> None:
-    item = entry("rejection-sensitivity", KnowledgeType.CONSTRUCT)
-    matched = [
-        entry("avoidant-attachment", KnowledgeType.CONSTRUCT),
-        item,
-        entry("three-kinds-of-friendship"),
-        entry("mind-reading", KnowledgeType.MECHANISM),
-        entry("should-statements", KnowledgeType.MECHANISM),
-        entry("catastrophising", KnowledgeType.MECHANISM),
-    ]
-
-    chosen = stage_candidates([item], matched, UNDERSTAND_EXTRA_TYPES)
-
-    assert [candidate.slug for candidate in chosen] == [
-        "rejection-sensitivity",
-        "mind-reading",
-        "should-statements",
-    ]

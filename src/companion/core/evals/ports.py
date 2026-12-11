@@ -438,6 +438,30 @@ class EvalCompanion(Protocol):
         """
         ...
 
+    def pick_knowledge(
+        self, means: str, earlier: Sequence[str], texts: Sequence[str]
+    ) -> list[str] | None:
+        """Make the Knowledge Fit Check call alone, on every approved item.
+
+        The approved items are loaded into the Eval database, and the call
+        reads a card for each and what the User is going through, as a
+        Casual or Understand reply makes it, in its own Message trace with
+        the Eval database's Platform Settings. Nothing is saved or sent.
+
+        Args:
+            means: The Understanding's "They mean" line; "" for none.
+            earlier: The User's last few texts before Zeph's last reply.
+            texts: The texts of their current Message.
+
+        Returns:
+            The names of the items picked, best first; None when the answer
+            can't be read.
+
+        Raises:
+            EvalSetupError: If no User is connected.
+        """
+        ...
+
     def ask_curiosity_keeping(
         self, describe: Callable[[UserSnapshot], str]
     ) -> list[Any] | None:

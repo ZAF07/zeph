@@ -11,6 +11,7 @@ from companion.core.evals.cases import (
     read_formulation_case,
     read_journey_judging_case,
     read_knowledge_case,
+    read_knowledge_fit_check_case,
     read_move_outcome_case,
     read_observation_case,
     read_persona_case,
@@ -32,6 +33,9 @@ from companion.core.evals.formulation_eval import check_formulation_case
 from companion.core.evals.journey_judging_eval import check_journey_judging_case
 from companion.core.evals.judge import JudgeSettings
 from companion.core.evals.knowledge_eval import check_knowledge_case
+from companion.core.evals.knowledge_fit_check_eval import (
+    check_knowledge_fit_check_case,
+)
 from companion.core.evals.models import (
     CaseCheckResult,
     EvalCase,
@@ -157,6 +161,9 @@ CHECKERS: dict[EvalName, CaseChecker] = {
     EvalName.CHECK_IN_OPENER: judged_checker(
         read_check_in_opener_case, check_check_in_opener_case
     ),
+    EvalName.KNOWLEDGE_FIT_CHECK: checker(
+        read_knowledge_fit_check_case, check_knowledge_fit_check_case
+    ),
 }
 
 READERS: dict[EvalName, Callable[[str, dict[str, Any]], object]] = {
@@ -178,6 +185,7 @@ READERS: dict[EvalName, Callable[[str, dict[str, Any]], object]] = {
     EvalName.ACT_STAGE_PLANNER: read_act_planner_case,
     EvalName.CURIOSITY_KEEPING: read_curiosity_keeping_case,
     EvalName.CHECK_IN_OPENER: read_check_in_opener_case,
+    EvalName.KNOWLEDGE_FIT_CHECK: read_knowledge_fit_check_case,
 }
 
 

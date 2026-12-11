@@ -2680,3 +2680,76 @@ def read_check_in_opener_case(key: str, content: dict[str, Any]) -> CheckInOpene
         remembered=(content.get("remembered") or "").strip(),
         rules=rules,
     )
+
+
+@dataclass(frozen=True)
+class KnowledgeFitCheckCase:
+    """What a User is going through, and the items the Fit Check should pick.
+
+    Attributes:
+        id: The case's key.
+        description: What the case shows, in a line; "" for none.
+        means: The Understanding's "They mean" line; "" for none.
+        earlier: The User's last few texts before Zeph's last reply.
+        texts: The texts of their current Message.
+        should_pick: The item names a good pick is among; empty when it
+            should pick none.
+        must_not_pick: The item names it must never pick.
+    """
+
+    id: str
+    description: str
+    means: str
+    earlier: list[str]
+    texts: list[str]
+    should_pick: list[str]
+    must_not_pick: list[str]
+
+
+def read_knowledge_fit_check_case(
+    key: str, content: dict[str, Any]
+) -> KnowledgeFitCheckCase:
+    """Read a Knowledge Fit Check case and check it can be checked.
+
+    Args:
+        key: The case's key.
+        content: `description` (optional), `means` (optional), `earlier`,
+            `texts`, `should_pick` and `must_not_pick` (lists of texts or
+            item names).
+
+    Returns:
+        The case.
+
+    Raises:
+        InvalidEvalCaseError: If the Message has no text, or an item is
+            both one to pick and one never to pick.
+    """
+
+    def lines(name: str) -> list[str]:
+        return [
+            str(line).strip() for line in content.get(name) or [] if str(line).strip()
+        ]
+
+    problems: dict[str, str] = {}
+    texts = lines("texts")
+    if not texts:
+        problems["texts"] = "Write at least one text of their Message."
+    should_pick = lines("should_pick")
+    must_not_pick = lines("must_not_pick")
+    if set(should_pick) & set(must_not_pick):
+        problems["must_not_pick"] = (
+            "An item can't be both one to pick and one never to."
+        )
+    if problems:
+        raise InvalidEvalCaseError(
+            f"{key} can't be checked: " + "; ".join(problems.values()), problems
+        )
+    return KnowledgeFitCheckCase(
+        id=key,
+        description=(content.get("description") or "").strip(),
+        means=(content.get("means") or "").strip(),
+        earlier=lines("earlier"),
+        texts=texts,
+        should_pick=should_pick,
+        must_not_pick=must_not_pick,
+    )
