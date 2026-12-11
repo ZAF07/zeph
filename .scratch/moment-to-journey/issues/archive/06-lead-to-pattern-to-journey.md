@@ -1,6 +1,6 @@
 # 06 — Lead → Pattern → Journey
 
-Status: in-progress
+Status: completed
 Type: feature
 Track: A
 Blocked by: 01, 05
@@ -23,18 +23,18 @@ Once a Lead has 2 separate Occasions, code carries it all the way to a Journey.
 
 ## Acceptance criteria
 
-- [ ] Fauziah's story end to end (World test): 2 Occasions in one chat → Pattern from the Lead → Formulation checked first → Understand Journey made, waiting for a slot
-- [ ] One Occasion in chat 1, another in chat 2 (told inside a long story, never asked) → Pattern at chat 2's end (test)
-- [ ] An `unclear` link to an existing Pattern doesn't stop the new Pattern (test)
-- [ ] With 3 other Patterns having new evidence, the Lead's Pattern is still checked (cap 3) (test)
-- [ ] No fitting knowledge → no Formulation; gap list shows "from a Lead" (test)
-- [ ] Window order: Promised → Lead-born → most evidence (rule test)
-- [ ] Migration for `occasion_ids` with its own test
-- [ ] Pattern step Eval cases for linking Occasions to Leads (not run; ask the owner)
-- [ ] Prompt migrations use `reload_prompt_unless_edited`; hand-merge steps for prod-edited prompts
-- [ ] CONTEXT.md Lead fully marked built; ADR-0048 status updated
-- [ ] `/run`: run Fauziah's chat with a fake User through Conversation end; show the new Pattern, Formulation and Journey rows; evidence in Comments
-- [ ] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src` and the related `uv run pytest` tests pass
+- [x] Fauziah's story end to end (World test): 2 Occasions in one chat → Pattern from the Lead → Formulation checked first → Understand Journey made, waiting for a slot
+- [x] One Occasion in chat 1, another in chat 2 (told inside a long story, never asked) → Pattern at chat 2's end (test)
+- [x] An `unclear` link to an existing Pattern doesn't stop the new Pattern (test)
+- [x] With 3 other Patterns having new evidence, the Lead's Pattern is still checked (cap 3) (test)
+- [x] No fitting knowledge → no Formulation; gap list shows "from a Lead" (test)
+- [x] Window order: Promised → Lead-born → most evidence (rule test)
+- [x] Migration for `occasion_ids` with its own test
+- [x] Pattern step Eval cases for linking Occasions to Leads (not run; ask the owner)
+- [x] Prompt migrations use `reload_prompt_unless_edited`; hand-merge steps for prod-edited prompts
+- [x] CONTEXT.md Lead fully marked built; ADR-0048 status updated
+- [x] `/run`: run Fauziah's chat with a fake User through Conversation end; show the new Pattern, Formulation and Journey rows; evidence in Comments
+- [x] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src` and the related `uv run pytest` tests pass
 
 ## Blocked by
 
@@ -83,3 +83,22 @@ Prod check (read-only, 11 Dec 2026): prod is at 0176 and its `pattern_prompt` (h
 - Not shown in the run: the window order with a Promised Topic and a full window (covered by `test_the_window_starts_promised_then_lead_born_then_most_evidence` and `test_the_lead_born_journey_starts_before_one_with_more_evidence`).
 
 **Code review (11 Dec 2026):** no hard standards breach. Fixed from it: a Lead whose Pattern was already saved (a save that failed half-way) could get a second Pattern; a Lead dropped after 2 chats kept the outcome "learned"; a Lead the model called learned was dropped when the Pattern step made no call or got an unreadable answer; two open Leads on the same Observations made two Patterns; a Lead Pattern's knowledge re-check was not first among re-checks. Left as they are: the limits above, and naming and duplication notes (the Pattern step now also writes Lead Curiosities; `from_lead` is read in three places).
+
+**Evidence per criterion (post-implement, 11 Dec 2026):**
+1. `test_fauziahs_two_occasions_in_one_chat_become_a_pattern_and_a_waiting_journey` (`tests/test_lead_to_pattern.py`): Pattern from the Lead, its Formulation call, an Understand Journey at `explore:pending`, no Lead Curiosity left. Both /runs.
+2. `test_an_occasion_told_inside_a_long_story_in_a_later_chat_makes_the_pattern` (the chat-2 plan says `mid_story`, so Zeph never asked); second /run (the Occasion came in chat 2).
+3. `test_an_unclear_link_to_an_older_pattern_does_not_stop_the_leads_pattern`.
+4. `test_the_leads_pattern_is_checked_though_three_others_have_more_new_evidence` (3 calls, the Lead's first, one older Pattern left unchecked); rule tests `test_a_lead_pattern_is_checked_before_three_with_more_new_evidence`, `test_the_longest_waiting_recheck_keeps_the_slot_after_the_lead_pattern`; the pick order printed from real rows in the /run.
+5. `test_with_no_fitting_knowledge_there_is_no_formulation_and_the_gap_is_marked`; `test_gaps_from_a_lead_come_first_and_are_marked`, `test_the_gap_query_runs_before_patterns_have_the_from_lead_column` (`tests/knowledge_pipeline/test_gaps.py`); the gap list printed from real rows in the /run.
+6. `test_the_window_starts_promised_then_lead_born_then_most_evidence` (`tests/test_lead_to_pattern_rules.py`); `test_the_lead_born_journey_starts_before_one_with_more_evidence` (the Director's list marks it due).
+7. Migration `0182_lead_to_pattern.py` (`curiosities.occasion_ids`, `patterns.from_lead`); `tests/test_lead_to_pattern_migration.py` (4 tests: prompt reloaded, an Admin's edit kept, old rows empty and false, columns come and go). The /run database was at 0182.
+8. 7 `lead-…` cases in `seed/evals/cases/observation.yaml`; `tests/test_lead_pattern_eval_cases.py`, and two runner tests in `tests/test_eval_runner.py` (the Pattern step runs on a case with a Lead; pass and fail). **Not run against a real model.**
+9. 0182 uses `reload_prompt_unless_edited` for `pattern_prompt`; prod's copy is unedited (read-only check above), so no hand-merge; steps for a later edit are in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md` under "0182".
+10. CONTEXT.md Lead entry: "Built 11 Dec 2026, moment-to-journey issue 06 …" (only the day-after Check-in, issue 07, is left); the Formulation entry; ADR-0048 status line; `docs/message-pipeline/README.md` steps c2, c3, d and 4b.
+11. The two /runs above, the second on the final code: the Pattern, Formulation and Journey rows are listed there.
+12. On the final code (main had no new commits, so no rebase was needed): `uv run ruff check .` → All checks passed; `uv run ruff format --check .` → 1548 files already formatted; `uv run mypy src` → no issues in 387 files. Full suite `uv run pytest`: **3917 passed, 1 failed in 17m36s**. The one failure was `test_the_new_tables_have_the_detailed_erd_shape`, a fixed list of the `patterns` columns that lacked the new `from_lead`; the list was updated and its file rerun: 5 passed. The full suite was not run a second time. The Dashboard was not changed, so its checks were not run.
+
+## Completion
+
+- Completed: 2026-12-11
+- Commit: <to be filled in after the merge>
