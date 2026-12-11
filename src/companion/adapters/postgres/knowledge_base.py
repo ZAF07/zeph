@@ -66,6 +66,7 @@ def published_versions(types: Collection[KnowledgeType] | None = None) -> Select
             knowledge_versions.c.signs_its_working,
             knowledge_versions.c.obstacles,
             knowledge_versions.c.not_when,
+            knowledge_versions.c.published_at,
             knowledge_items.c.slug,
             knowledge_items.c.name,
             knowledge_items.c.type,
@@ -249,6 +250,7 @@ def with_claims_and_sources(
             framework_purpose=row.framework_purpose or "",
             framework_limitations=row.framework_limitations or "",
             **typed_fields(row),
+            published_at=row.published_at,
         )
         for row in rows
     ]
@@ -430,15 +432,12 @@ class PostgresKnowledgeBaseRepository:
         """Tell when a knowledge version was last published.
 
         Returns:
-            When the newest published version was reviewed, or written if
-            it has no review time; None if nothing is published.
+            When the newest published version went live; None if nothing
+            is published.
         """
-        published_at = func.coalesce(
-            knowledge_versions.c.reviewed_at, knowledge_versions.c.created_at
-        )
         with self._database.connect() as connection:
             newest: datetime | None = connection.execute(
-                select(func.max(published_at)).where(
+                select(func.max(knowledge_versions.c.published_at)).where(
                     knowledge_versions.c.status == VersionStatus.PUBLISHED
                 )
             ).scalar_one()

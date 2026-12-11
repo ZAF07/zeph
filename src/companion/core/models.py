@@ -2595,6 +2595,7 @@ class KnowledgeEntry:
         signs_its_working: Signs a practice is working.
         obstacles: What commonly gets in the way of a practice.
         not_when: When a concept or practice isn't right for someone.
+        published_at: When it went live; None if not known.
     """
 
     version_id: UUID
@@ -2621,6 +2622,7 @@ class KnowledgeEntry:
     signs_its_working: tuple[str, ...] = ()
     obstacles: tuple[PracticeObstacle, ...] = ()
     not_when: tuple[KnowledgeNotWhen, ...] = ()
+    published_at: datetime | None = None
 
 
 @dataclass(frozen=True)

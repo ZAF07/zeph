@@ -9,6 +9,7 @@ from companion.core.models import (
     Formulation,
     FormulationReaction,
     FormulationStatus,
+    KnowledgeEntry,
     Pattern,
     PatternObservation,
     PatternStatus,
@@ -88,6 +89,16 @@ class FormulationWork:
     pattern: Pattern
     formulation: Formulation | None
     new_evidence: int
+
+    @property
+    def knowledge_recheck(self) -> bool:
+        """Say whether it is due only because knowledge was published since.
+
+        Returns:
+            True for a Pattern looked at before, with no Formulation and no
+            Observations since.
+        """
+        return self.formulation is None and self.new_evidence == 0
 
 
 def count_evidence(
@@ -568,27 +579,70 @@ def list_work(
     return work
 
 
+def oldest_check_first(rechecks: Sequence[FormulationWork]) -> list[FormulationWork]:
+    """Order knowledge re-checks by how long they have waited.
+
+    Args:
+        rechecks: Knowledge-only re-checks.
+
+    Returns:
+        Them, the Pattern looked at longest ago first; the older Pattern
+        first when two were looked at together.
+    """
+    return sorted(
+        rechecks,
+        key=lambda item: (
+            item.pattern.formulation_checked_at or item.pattern.created_at,
+            item.pattern.created_at,
+        ),
+    )
+
+
+def shows_newer_knowledge(
+    entries: Sequence[KnowledgeEntry], checked_at: datetime
+) -> bool:
+    """Say whether a Pattern's knowledge search shows something new to it.
+
+    Args:
+        entries: The knowledge entries its Formulation call would be shown.
+        checked_at: When the Pattern was last looked at for a Formulation.
+
+    Returns:
+        True when one of them went live after that.
+    """
+    return any(
+        entry.published_at is not None and entry.published_at > checked_at
+        for entry in entries
+    )
+
+
 def pick_work(work: Sequence[FormulationWork], cap: int) -> list[FormulationWork]:
     """Pick the Formulation calls to make at this Conversation end.
+
+    The knowledge re-check that has waited longest goes first, so new
+    knowledge reaches old Patterns even while others keep getting new
+    evidence.
 
     Args:
         work: Every call the User's evidence asks for.
         cap: The most calls to make.
 
     Returns:
-        At most `cap` calls: the ones with the most new evidence first,
-        then updates before first Formulations, then the oldest. The rest
-        wait for the next Conversation end.
+        At most `cap` calls: the longest-waiting knowledge re-check, then
+        the ones with the most new evidence first, then updates before
+        first Formulations, then the oldest, then the other re-checks,
+        longest-waiting first. The rest wait for the next Conversation end.
     """
+    rechecks = oldest_check_first([item for item in work if item.knowledge_recheck])
     most_urgent_first = sorted(
-        work,
+        [item for item in work if not item.knowledge_recheck],
         key=lambda item: (
             -item.new_evidence,
             item.formulation is None,
             (item.formulation or item.pattern).created_at,
         ),
     )
-    return most_urgent_first[: max(cap, 0)]
+    return [*rechecks[:1], *most_urgent_first, *rechecks[1:]][: max(cap, 0)]
 
 
 def limits_from(settings: PlatformSettings) -> FormulationLimits:

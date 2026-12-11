@@ -574,6 +574,7 @@ def add_version(
             status=status,
             reviewed_by=reviewer,
             reviewed_at=reviewed_at,
+            published_at=func.now() if status == VersionStatus.PUBLISHED else None,
         )
         .returning(knowledge_versions.c.id)
     ).scalar_one()
@@ -666,6 +667,8 @@ def publish_version(
 ) -> None:
     """Publish a draft: retire the old published version, then mark it reviewed.
 
+    It goes live now, by the database's clock.
+
     Its evidence is marked reviewed too.
 
     Args:
@@ -683,6 +686,7 @@ def publish_version(
             status=VersionStatus.PUBLISHED,
             reviewed_by=reviewer,
             reviewed_at=reviewed_at,
+            published_at=func.now(),
         )
     )
     connection.execute(

@@ -18,6 +18,7 @@ from companion.core.formulation_rules import (
     pick_work,
     plan_statuses,
     ready_to_share,
+    shows_newer_knowledge,
     with_status_from_evidence,
 )
 from companion.core.formulations import (
@@ -570,6 +571,83 @@ def test_a_pattern_nothing_fitted_is_asked_again_once_knowledge_is_published() -
 
     assert older_knowledge == []
     assert newer_knowledge == [FormulationWork(checked, None, 0)]
+
+
+def test_a_pattern_with_new_observations_is_not_a_knowledge_recheck() -> None:
+    checked = pattern(formulation_checked_at=NOW - timedelta(days=2))
+    observations = [linked(checked.id, 5), linked(checked.id, 1)]
+
+    work = list_work([checked], [], observations, [], NOW - timedelta(days=1))
+
+    assert work == [FormulationWork(checked, None, 1)]
+
+
+def recheck(checked_days_ago: int) -> FormulationWork:
+    """Build a knowledge-only re-check of a Pattern checked some days ago."""
+    checked = pattern(formulation_checked_at=NOW - timedelta(days=checked_days_ago))
+    return FormulationWork(checked, None, 0)
+
+
+def test_the_recheck_waiting_longest_gets_the_first_slot() -> None:
+    newer, oldest = recheck(2), recheck(5)
+    with_evidence = [FormulationWork(pattern(), None, count) for count in (4, 3, 2)]
+
+    picked = pick_work([*with_evidence, newer, oldest], cap=3)
+
+    assert picked == [oldest, with_evidence[0], with_evidence[1]]
+
+
+def test_rechecks_fill_slots_new_evidence_leaves_empty() -> None:
+    first, second, third = recheck(5), recheck(4), recheck(3)
+    with_evidence = FormulationWork(pattern(), None, 2)
+
+    picked = pick_work([third, with_evidence, second, first], cap=3)
+
+    assert picked == [first, with_evidence, second]
+
+
+def test_every_recheck_is_reached_while_new_evidence_keeps_coming() -> None:
+    """Over several Conversation ends, each waiting re-check gets its turn."""
+    waiting = [recheck(days_ago) for days_ago in (3, 9, 6, 4)]
+    reached: list[FormulationWork] = []
+
+    for _ in range(len(waiting)):
+        fresh_evidence = [FormulationWork(pattern(), None, 5) for _ in range(3)]
+        picked = pick_work([*fresh_evidence, *waiting], cap=3)
+        [done] = [item for item in picked if item.knowledge_recheck]
+        reached.append(done)
+        waiting.remove(done)
+
+    assert [item.pattern.formulation_checked_at for item in reached] == [
+        NOW - timedelta(days=days_ago) for days_ago in (9, 6, 4, 3)
+    ]
+
+
+def test_rechecks_checked_together_go_older_pattern_first() -> None:
+    checked_at = NOW - timedelta(days=5)
+    newer = FormulationWork(
+        pattern(formulation_checked_at=checked_at, created_at=NOW - timedelta(days=7)),
+        None,
+        0,
+    )
+    older = FormulationWork(
+        pattern(formulation_checked_at=checked_at, created_at=NOW - timedelta(days=9)),
+        None,
+        0,
+    )
+
+    assert pick_work([newer, older], cap=1) == [older]
+
+
+def test_only_knowledge_published_since_the_check_makes_a_recheck_due() -> None:
+    checked_at = NOW - timedelta(days=2)
+    before = replace(knowledge_entry("Avoidance"), published_at=checked_at)
+    after = replace(knowledge_entry("Rumination"), published_at=NOW)
+    never = knowledge_entry("Old seed")
+
+    assert shows_newer_knowledge([before, after], checked_at)
+    assert not shows_newer_knowledge([before, never], checked_at)
+    assert not shows_newer_knowledge([], checked_at)
 
 
 def test_a_faded_pattern_gets_no_first_formulation() -> None:
