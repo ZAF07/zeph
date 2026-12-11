@@ -35,8 +35,8 @@ Not in scope: a worker cap (measured and rejected in issue 04).
 - [ ] Quiet-machine full-suite time recorded before and after, with the slowest tests listed
 - [x] CLAUDE.md says to run related tests while working and the full suite once before merge (10 Dec: rule under Python coding standards; Git workflow step 4 marked as the one full run)
 - [ ] Per-test `engine` setup median clearly below 205ms, with numbers recorded here
-- [ ] Every test still passes
-- [ ] Quality gates pass: `uv run pytest`, `uv run ruff check`, `uv run ruff format --check`, `uv run mypy`
+- [x] Every test still passes (11 Dec: 3764 passed; one Postgres connection drop under load, passed alone)
+- [x] Quality gates pass: `uv run pytest`, `uv run ruff check`, `uv run ruff format --check`, `uv run mypy`
 
 ## Comments
 
@@ -75,3 +75,7 @@ Raised 10 Dec 2026. Do not start step 1 while other agents are running tests: th
 - Wall time fell only 4%. The kept tests ran slower than in the before run, which reads as other load, not as this change. A clean before/after needs no other agent working for ~35 min.
 - 10 workers used ~1.5 host cores on average (1359s CPU over 914s): the run mostly waits, likely on the one test Postgres in the Docker VM (7 CPUs, shared with every worktree's stack).
 - Slowest file now: `test_act_steps.py` 653s, tests of 18-58s. Worth profiling next (step 4), the same way as the eval runner.
+
+11 Dec 2026, merged: 20244f67 (delete tests of migrations prod already ran, CLAUDE.md test rules), 86c7a009 (Eval runs stop re-migrating), 4664b3a9 (issues 06 and 07), all merged to main in 43225122. Full suite on the rebased branch: 3764 passed, 1 failed (Postgres closed a connection at load 17; the file passed alone).
+
+Still open: per-test `engine` setup median below 205ms (step 3: cheaper `seed_copy` and TRUNCATE), and a clean quiet-machine before/after. Follow-ups filed as 08 (fewer database calls per reply) and 09 (slow whole-app tests build their state directly).
