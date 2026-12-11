@@ -113,4 +113,4 @@ Prod check (read-only, 11 Dec 2026): prod is at 0176; its `casual_planner_prompt
 ## Completion
 
 - Completed: 2026-12-11
-- Commit: <merge commit, filled in after the merge>
+- Commit: 80754b5a (merge into main; feature commits 1f9ce1f1, 4403a7c8, 858f7caf, 3a4404f1 on `worktree-lead-in-the-chat`)
