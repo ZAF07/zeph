@@ -146,4 +146,4 @@ Checks before merge (12 Dec 2026): full suite 3850 passed (one run; main had no 
 ## Completion
 
 - Completed: 2026-12-12
-- Commit: <filled in after the merge>
+- Commit: 0e5c54c6 (merge "Merge knowledge-led-replies issue 05: replay of the owner's 13:05 chat for each model pair…"; branch commits 022ee99a, cb92eccd, e07fdfe2)
