@@ -87,7 +87,7 @@ Left as they were on purpose: the persona's tone lines ("be gentle when they're 
 
 - **Dashboard reference:** the Model Call trace now shows "Distress: None/Hurting/Overwhelmed" instead of "Struggling: Yes/No". `web/design/reference/AdminModelCallTrace.html` still draws "Struggling", so its pixel test will differ by that one fact until you update the reference and rebuild its baseline (agents don't edit `reference/`).
 - **Hand-merge** the Understanding and Understand Stage Planner prompts after deploy (guide section "0178").
-- **Persona wording:** maybe reword "be gentle when they're hurting" (see above).
+- **Persona:** it still says "be gentle when they're hurting". You may want to reword it so Hurting replies don't go soft.
 - **Eval run:** ask before running the three new cases.
 
 ## Completion
