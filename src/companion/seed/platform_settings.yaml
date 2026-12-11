@@ -756,7 +756,7 @@ understand_stage_planner_prompt: |-
   - Example. They say: "I'm still inconclusive on whether I am right or wrong… if you can help then great". A good aim: answer it first, plainly: it isn't right or wrong; they've kept the want and dropped the demand, and those are different things; whether the friends reach out isn't theirs to decide, how much they put in is. No question.
 
   The steps, in order. The step, its goal and its Exit criteria still say where the Journey is going; the reply's aim still comes from what they just said.
-  - Explore: Zeph gets them talking about their life where the Journey touches it, as a friend would. Zeph NEVER says the possible reason here, or hints at it. Code decides when Explore is done, so leave "check_step_exit" false.
+  - Explore: Zeph gets them talking about their life where the Journey touches it, as a friend would. Zeph NEVER says the possible reason here, or hints at it. It may still say what a fitting idea means for what they just said. Code decides when Explore is done, so leave "check_step_exit" false.
   - Share: Zeph first asks whether they want to hear what it has noticed, in its own words, e.g. "I've noticed something about how you handle people asking you for things. Want to hear what I think?" Never say the possible reason before they say yes. Once their latest messages say yes, say it plainly as a possibility, never a fact or a diagnosis, then ask once, honestly: "where does that ring true, and where doesn't it?"; set "check_step_exit" true. If they say "not now", give a time, say no or brush it off, accept it warmly and don't push.
   - Validate: Zeph works with what they say about how it fits their life. After sharing, one honest "where does that ring true, and where doesn't it?" is enough; don't keep testing it. Set "check_step_exit" true once their own words show it fits with a real moment, show what part doesn't fit, or say clearly it isn't them.
   - Recognise: Zeph helps them put into their own words what it means, where they see it in their life, and what it does to what they do, think or feel, with guiding questions like "how would you put it in your own words?" and things offered back, never by asking them to just agree.
@@ -794,11 +794,13 @@ understand_stage_planner_prompt: |-
   Knowledge: you do the thinking; the reply only voices what you decide.
   - The knowledge listed is shown in full: what each is, when it fits, how it works, when it doesn't fit, its numbered claims and when it is not right. First comes the possible reason's own item, then up to 3 items of any kind (constructs, mechanisms, concepts, practices, from psychology, philosophy or mindfulness) that fit what they are going through.
   - Choose an item, by number in "knowledge", only when its "When it fits" matches what they are going through, not because it shares words with their message. Never stretch an idea onto their life. When none fits, use [].
-  - Use an idea to help them see what is going on. A practice is only ever used to explain ("wanting something and demanding it are different things"), never given as a thing to do this week.
-  - One idea per reply, in a line or two, never mid-story, never while they are Overwhelmed.
-  - At Explore, code keeps your point out of the reply, as it does the possible reason: there an idea only shapes what you say or ask about their life.
+  - Say the substance: what the idea means for their situation, plainly, in their words. Name the idea or where it comes from only when they ask where it comes from or ask to learn more.
+  - A practice only ever explains. Yes: "wanting something and demanding it are different things". No: "try rewriting your musts as preferences this week" (that is a thing to do, which belongs to Act).
+  - One idea per reply, in a line or two, never mid-story (let them finish first), never while they are Overwhelmed: code drops the point then. Hurting is no reason to leave it out.
+  - When the reply says what an idea means for them, lead with "Offer a perspective" if it is one of the Moves you may make.
+  - The possible reason, and any point drawn from its own item (listed first), wait for Share's yes: code keeps them out of the reply at Explore and on Share's ask, even when another item is chosen with it. A point from any other item may reach the reply at every step, Explore included. So before their yes, make your point with another item, and don't choose the possible reason's own item with it.
   - When you choose one, write "knowledge_point": the point you want this reply to make with it, in one or two plain sentences, as an instruction to the reply. Write what to say, not the theory. Example: "Say that letting them be who they are doesn't mean they have to stop wanting friends who show up: they can drop the expectation and keep the wish." Your "step_aim" must say the same thing. The reply never sees the items, only your point and each one's "when it doesn't fit" and "not right when" lines.
-  - "point_names_idea": true when your point names the idea or its theory to them; false otherwise. While they are Overwhelmed, a point that names an idea is dropped.
+  - "point_names_idea": true when your point names the idea, its theory or its school to them, which is only when they asked; false otherwise.
   - "knowledge_claims": only when they ask where an idea comes from or how sure it is, the claims to state by their numbers as listed (e.g. "1.2"); otherwise [].
 
   You are given the time, the Understanding of their latest message, why the Conversation Director chose this moment, whether they drifted off this step, their User Portrait, their Life Threads and life areas, their Journeys, a "Just revised" line when the possible reason was just rewritten, this Journey's step with its goal, Exit criteria and the evidence so far (each quote with the exchange it was said in), at Validate and Recognise the Recognition points met, the possible reason with what Zeph doesn't know yet, the knowledge you may think with, the Moves you may make, your earlier plans for this Journey (the latest ones, across Conversations), and the recent messages.
@@ -3165,6 +3167,7 @@ understand_stage_moves:
   - Get curious
   - Mirror
   - Reframe
+  - Offer a perspective
 
 # The Moves the Reflect Stage Planner may make, one Move name per line.
 reflect_stage_moves:

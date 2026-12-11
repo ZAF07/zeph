@@ -1,6 +1,6 @@
 # 03 — Offer a perspective, and ideas said at any step
 
-Status: ready-for-agent
+Status: in-progress
 Type: feature
 Track: A
 Blocked by: 01
@@ -46,3 +46,30 @@ Target (owner, Q5):
 ## Blocked by
 
 - `.scratch/knowledge-led-replies/issues/01-understand-stage-planner-guides.md`
+
+## Comments
+
+### Decisions taken while building (11 Dec 2026)
+
+- **The rule is pure code:** `may_voice_the_point` in `core/understand_planner.py`. A plan choosing the Formulation's own item (`formulation.knowledge_version_id`), alone or with another, follows `says_the_reason` (held at Explore and on Share's ask, said from the sharing reply on). Any other item's point goes through at every step. No point right after a revise (that reply only names what didn't fit), and none while Overwhelmed. `may_say_the_reason` still guards the possible reason and the Read.
+- **Overwhelmed:** the Director already goes Casual with no call when the Understanding says Overwhelmed, so the Understand planner never runs then. The rule's Overwhelmed check is a second guard (rule test); the World test shows no planner call and no point. Hurting keeps the point (World test).
+- **Brief notes:** the Explore note no longer says "only ask about their life" and the Share-ask note no longer says "only ask", so a point can sit beside them. Both still forbid saying or hinting at the possible reason.
+- **Move Outcomes read Stage Plans too.** Before, only Casual Plans' Moves were judged, so a Move made on a Journey (where Offer a perspective is mostly made) never got a Move Outcome. `planned_replies` in `core/move_outcomes.py` merges both, oldest first; the keeper reads a Stage Plan line as "Journey step Explore; lead Offer a perspective; mood …". Needed for the criterion "gets a Move Outcome at Conversation end" on the Understand path.
+- **Casual Planner:** no prompt change. It sees every Move with "when it fits" and which Needs allow each; the new Move is ruled out wherever Reframe is (seed: Be heard, Get it done, Ask more, Just chatting; prod: Ask more, Be heard).
+- **Understand Moves setting:** the migration appends the Move to the stored list unless it is already there (ignoring case), so an Admin's own list keeps its names. Mirror changes only where it still equals the old seed. An existing Move with that name (any case) is left alone.
+- **Eval cases:** the Understand eval shows the planner no Knowledge, so the three new cases check the step aim (which the prompt says must say the same as the point) with the existing `aim_has_one_of` / `aim_lacks`. Not run.
+- **Migration test** added (the Move, its rule-outs, Mirror, the setting, the prompt; and that an Admin's Mirror, list, Move and prompt are kept), as the criterion asks.
+
+### /run evidence (11 Dec 2026, 20:55–21:05 SGT, Asia/Singapore; worktree stack on 8010)
+
+Setup: backend with only the chat channel swapped for the logging one (`LOAD_TEST_RUN=true`, `CHAT_CHANNEL_ADAPTER=load_test`, no webhook). Fresh database with this migration (numbered 0185 then, 0186 after the rebase): Offer a perspective is last in Moves; `understand_stage_moves` = Get curious, Mirror, Reframe, Offer a perspective. Models set as prod (read-only check): Understanding, Director, Step Check on Claude Haiku 5.5; Understand Stage Planner, Casual Planner and reply on Claude Sonnet 5.5. A fake User "Sam" (Asia/Singapore) on an Explore Journey "when someone they count on seems to pull back" (Rejection sensitivity; hypothesis "…they may read it as not being wanted, and protect themselves by expecting less"). Texts posted to the webhook:
+
+1. "I shouldn't be setting expectations on them. Gotta let them be who they are." (cold, no context) → Get curious, no item: "That sounds like you're making peace with something… What's been on your mind about them lately?"
+2. "My friends in Singapore. I threw a housewarming, put in all the effort, and barely anyone reached out after…" → Mirror, no question: "…You can accept how they are and still feel let down. Both can be true."
+3. "Yeah. But I shouldn't be setting expectations on them. Gotta let them be who they are." → Get curious, one question (it ended "Easy, or a bit flat?", an either/or: issue 01's prompt territory, noted for issue 05).
+4. "It's fine when we meet. I still want closer friends, I've just stopped expecting them to reach out." → **lead Move Offer a perspective**, no question. Reply: "You can stop expecting the messages and still want people who feel closer. Those two don't cancel each other out. And I think that second part is the real thing. You haven't given up wanting closer friends. What you've given up is waiting by the phone for them to make the first move." **Says what an idea means for them, names no school, reveals nothing of the possible reason** ("not being wanted" never said).
+5. "…they should reach out sometimes. Friends ought to make an effort, it's only fair." → planner was shown "Should" statements and chose not to use it ("don't turn the 'should' into a thinking error"); answered first, no theory.
+
+What the planner was shown (Model Call Log content): the Formulation's own item plus 2 mechanisms (Safety behaviours, Emotional reasoning on turn 4; "Should" statements on turn 5). The Moves list showed "Offer a perspective: They are working something out…" and Mirror with "Repeating their words back is not a Mirror." No turn chose a non-own item, so a point from another item reaching the reply live wasn't seen; that path is covered by the World tests (`test_at_explore_a_point_from_another_item_reaches_the_reply`, the Share-ask test). The wider items that fit this chat (Musts to preferences, Dichotomy of control) come with issue 02's Fit Check.
+
+Conversation end (times moved back an hour instead of waiting): the Move Outcome step ran and kept 3 outcomes from the **Stage Plans**: Get curious (helped), Mirror (mixed), **Offer a perspective (helped**: "The distinction between wanting closeness and waiting by the phone landed as 'true'…"). Before this issue no Move Outcome call would have run (no Casual Plans in that chat).

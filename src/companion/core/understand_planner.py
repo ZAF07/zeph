@@ -10,7 +10,8 @@ items of any type the Knowledge Fit Check picked for what they are going
 through), the stage's Admin-set
 Moves and its own earlier forms for that Journey. It never sees Curiosities
 or Learning Aims. Its form becomes a Reply Brief, carrying its knowledge
-point only when the reply may say the possible reason, and it may flag the
+point at any step unless the point draws on the possible reason's own item
+before Share's yes (`may_voice_the_point`), and it may flag the
 step to be judged by the Step Check once the reply is sent. Code allows no
 two question-led replies in a row on the Journey (`question_rules`).
 """
@@ -142,12 +143,13 @@ SUMMARY_STEP_AIM = (
     "Sum up what they recognised, in their words, and say it's on their Dashboard."
 )
 EXPLORE_NOTE = (
-    "Don't say the possible reason Zeph has in mind, or hint at it: only ask "
-    "about their life."
+    "Don't say the possible reason Zeph has in mind, or hint at it. An idea "
+    "about what they just said, as the aim puts it, is fine."
 )
 ASK_TO_SHARE_NOTE = (
-    "Don't say the possible reason Zeph has in mind yet: only ask whether they "
-    "want to hear Zeph's theory, and accept a no or a not now warmly."
+    "Don't say the possible reason Zeph has in mind yet, or hint at it: ask "
+    "whether they want to hear Zeph's theory, and accept a no or a not now "
+    "warmly."
 )
 NOT_KNOWN_YET_HEADING = (
     "What Zeph doesn't know yet (background only: it never sets this reply's "
@@ -382,7 +384,7 @@ def says_the_reason(step: JourneyStepName, form: StagePlanForm) -> bool:
 def may_say_the_reason(
     step: JourneyStepName, form: StagePlanForm, revised_because: str
 ) -> bool:
-    """Say whether this reply may say the possible reason and the knowledge point.
+    """Say whether this reply may say the possible reason and give the Read.
 
     Args:
         step: The step planned for.
@@ -394,6 +396,38 @@ def may_say_the_reason(
         False right after a revise, otherwise `says_the_reason`.
     """
     return not revised_because and says_the_reason(step, form)
+
+
+def may_voice_the_point(
+    step: JourneyStepName,
+    form: StagePlanForm,
+    revised_because: str,
+    own_version_id: UUID,
+    overwhelmed: bool,
+) -> bool:
+    """Say whether the planner's knowledge point may reach the reply.
+
+    An idea applied to their situation may be said at any step (ADR-0050).
+    Only a point drawn from the possible reason's own item waits with the
+    possible reason itself, even when another item is chosen with it.
+
+    Args:
+        step: The step planned for.
+        form: The Stage Planner's form, with the items it chose.
+        revised_because: What didn't fit when the possible reason was just
+            revised; "" otherwise.
+        own_version_id: The knowledge version the possible reason is built on.
+        overwhelmed: Whether the Understanding reads them as Overwhelmed.
+
+    Returns:
+        False while Overwhelmed or right after a revise; for a plan choosing
+        the possible reason's own item, `says_the_reason`; True otherwise.
+    """
+    if overwhelmed or revised_because:
+        return False
+    if own_version_id in form.knowledge:
+        return says_the_reason(step, form)
+    return True
 
 
 def understand_reply_brief(
@@ -425,8 +459,8 @@ def understand_reply_brief(
         the step aim, then either (right after a revise) what didn't fit
         with a note to name it and say or ask nothing new, or the possible
         reason to offer only as a possibility when this reply may say it
-        (at Explore, a note never to say it; at Share before the reply
-        that shares it, a note to only ask); the note to ask nothing, when
+        (at Explore, a note never to say or hint at it; at Share before the
+        reply that shares it, a note to ask first); the note to ask nothing, when
         told; the Read when it may be said, the Moves (leaving out those
         that ask a question when the reply asks nothing) and the mood.
     """
@@ -705,8 +739,8 @@ class UnderstandStagePlanner:
                 the Journey back for; "" for none.
 
         Returns:
-            The saved form and the Reply Brief, with the knowledge point only
-            when the reply may say the possible reason; a HeldBack when the
+            The saved form and the Reply Brief, with the knowledge point when
+            `may_voice_the_point` allows it; a HeldBack when the
             planner held the Journey back; None when the Journey is gone,
             ended or has no Formulation. For both, the Casual Planner plans
             the reply.
@@ -854,7 +888,13 @@ class UnderstandStagePlanner:
         self._repositories.stage_plans.add(stage_plan)
         knowledge = (
             knowledge_lookup(stage_plan.form, knowledge_entries)
-            if may_say_the_reason(step.step, stage_plan.form, revised_because)
+            if may_voice_the_point(
+                step.step,
+                stage_plan.form,
+                revised_because,
+                formulation.knowledge_version_id,
+                understanding.form.overwhelmed,
+            )
             else None
         )
         return PlannedStage(
