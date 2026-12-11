@@ -79,4 +79,4 @@ None - can start immediately. Rebase on issue 03 if it lands first (shared Overw
 ## Completion
 
 - Completed: 2026-12-11
-- Commit: <to be filled in after merge>
+- Commit: 0947db6e (merge "Merge knowledge-led-replies issue 06: Casual replies say the substance of an idea in plain words and name it only when asked …; migration 0187"), branch commits 5fa26f28, a8be2e85, eb86d579
