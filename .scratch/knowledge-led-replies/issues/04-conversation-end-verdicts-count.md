@@ -1,6 +1,6 @@
 # 04 — Conversation-end verdicts count
 
-Status: ready-for-agent
+Status: in-progress
 Type: feature
 Track: B
 Blocked by: — (second on Track B, after 02)

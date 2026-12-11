@@ -44,6 +44,7 @@ from companion.core.evals.models import EvalImage, ModelTokens, Replies
 from companion.core.evals.ports import EvalSetupError
 from companion.core.formulations import FormulationKeeper
 from companion.core.journey_judging import JourneyJudge
+from companion.core.journeys import StageJourneyMaker
 from companion.core.knowledge_cards import KnowledgeCards
 from companion.core.knowledge_fit_check import (
     ask_knowledge_fit_check_model,
@@ -69,6 +70,7 @@ from companion.core.platform_settings import (
 )
 from companion.core.ports import ChatModel, Embedder, PhotoViewer, Repositories
 from companion.core.post_conversation import DayMemoryWriter
+from companion.core.recognition import Recognition
 from companion.core.reflect_planner import (
     ask_reflect_stage_planner_model,
     reflect_moves,
@@ -755,11 +757,24 @@ class InProcessCompanion:
         conversation = conversations.get_latest_for_user(snapshot.user.id)
         if conversation is None:
             raise EvalSetupError("The made-up User has no Conversation")
+        chat_model = self._logged_chat_model()
         judge = JourneyJudge(
             self._repositories,
-            self._logged_chat_model(),
+            chat_model,
             self._embedder,
             self._clock,
+            FormulationKeeper(
+                self._repositories,
+                chat_model,
+                self._embedder,
+                PastDayTool(self._repositories),
+                self._clock,
+            ),
+            Recognition(
+                self._repositories,
+                self._clock,
+                StageJourneyMaker(self._repositories, self._clock),
+            ),
         )
         judge.judge(
             snapshot, conversation.id, conversations.list_messages(conversation.id)

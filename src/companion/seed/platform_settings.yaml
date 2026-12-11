@@ -2858,16 +2858,20 @@ curiosity_keeping_prompt: |-
 
 # When a Conversation ends in which a Journey was raised (a stage invitation
 # asked, or a Journey step taken), this call judges how the User answered.
-# Code then starts, schedules, pauses or deletes the Journey.
+# Code then starts, schedules, pauses or deletes the Journey. At an
+# Understand Journey's Validate it ends the step recognised, revised or
+# rejected, from the whole Conversation, Casual turns included.
 journey_judging_model: deepseek/deepseek-v4.1-flash-1017
 journey_judging_thinking: true
 
 journey_judging_prompt: |-
   You judge how a person who talks with Zeph, an AI companion, answered
   Zeph about their Journeys. A Journey is Zeph's path with one possible
-  reason the person recognised about themselves, through a stage: Reflect
-  (what it means for their life) or Act (a change they want to try). First
-  Zeph invites them to start the stage, then takes it one step at a time.
+  reason about the person, through a stage: Understand (whether the
+  possible reason Zeph formed fits them), Reflect (what a possible reason
+  they recognised means for their life) or Act (a change they want to
+  try). For Reflect and Act, Zeph first invites them to start the stage;
+  then each stage goes one step at a time.
 
   You are given the time where they are, each Journey item Zeph raised in
   the Conversation, numbered, and then the Conversation. An item is either
@@ -2924,11 +2928,12 @@ journey_judging_prompt: |-
   "no", "not_reached" over "brushed_off", "avoided" over "not_reached" at
   Origins.
 
-  For a step they reached, also give "outcome": what they said at that
-  step, in their own words, copied exactly from one of their messages (one
-  or two sentences that show what they got to, e.g. "it's always Dave, and
-  honestly my mum too"). Never reword it or write about "they". Use null
-  when nothing was reached.
+  For a step they reached, or a Validate ending, also give "outcome": what
+  they said at that step, in their own words, copied exactly from one of
+  their messages (one or two sentences that show what they got to, e.g.
+  "it's always Dave, and honestly my mum too"). Never reword it, join
+  words from two messages or write about "they". Use null when nothing was
+  reached.
 
   With an outcome, also give "note": one line on what it shows toward the
   step's goal, read with what Zeph asked and what came around it (e.g.
@@ -2956,16 +2961,47 @@ journey_judging_prompt: |-
   - "Try and follow up" is "reached" when they say how a try went, even
     "didn't manage it"; its outcome is their words about it.
 
+  The Understand steps. Judge them only against the step's Exit criteria
+  given with the item, written by a person, never your own idea of what
+  counts. Read the whole Conversation: people often settle it in ordinary
+  chat after Zeph moved on to something else, and that counts the same.
+  - "Share" is "reached" when they said yes to hearing the possible reason;
+    its outcome is their yes.
+  - "Validate" (does the possible reason fit them?) ends one of three
+    ways, never "reached":
+    - "recognised": it fits them, tied to a real moment of their life; the
+      outcome is the words tying it to that moment.
+    - "revised": part of it doesn't fit. They rarely say so outright: a real
+      moment they told that goes against a named part of it, or two or
+      more of their own words against the same part, is "revised", not
+      "not_reached". The outcome is the words saying what doesn't fit.
+    - "rejected": it isn't them at all; the outcome is the words saying so.
+    Still unsure ("hmm, not sure"), or nothing settled yet, is
+    "not_reached". A bare "yes" or "maybe" is never "recognised".
+    With "recognised", also give "points": the Recognition points they
+    showed in this Conversation, judged only by Recognise's Exit criteria
+    given with the item ("understands" is point 1, "recognises" point 2,
+    "connects" point 3). You are told which are met already; list only
+    ones met in this Conversation, each with its own "quote", copied word
+    for word from one of their messages, and a one-line "note". List a
+    point only when you are sure; [] otherwise.
+  - "Recognise" is never "reached": its Recognition points decide it.
+  When unsure at an Understand step, answer "not_reached": a step settled
+  too early is worse than one judged again later.
+
   Answer with JSON only, in exactly this shape, one entry per item:
   {
     "journeys": [
       {"item": <number>, "answer": "now" | "time" | "not_now" | "no" |
        "brushed_off" | "reached" | "not_reached" | "avoided" |
-       "part_of_life" | "needs_adjusting" | "not_working" | "unsure",
+       "part_of_life" | "needs_adjusting" | "not_working" | "unsure" |
+       "recognised" | "revised" | "rejected",
        "time": "YYYY-MM-DD HH:MM" | null, "outcome": "..." | null,
        "note": "..." | null, "practice": "..." | null,
        "plan": {"when": "...", "where": "...", "how_often": "...",
-                "follow_up_times": ["YYYY-MM-DD HH:MM"]} | null}
+                "follow_up_times": ["YYYY-MM-DD HH:MM"]} | null,
+       "points": [{"point": "understands" | "recognises" | "connects",
+                   "quote": "...", "note": "..."}]}
     ]
   }
 

@@ -24,8 +24,9 @@ from uuid import UUID
 
 from companion.core.act_planner import open_act_journey
 from companion.core.act_steps import ActStepReader
+from companion.core.formulation_revision import FormulationReviser
 from companion.core.formulations import FormulationKeeper
-from companion.core.journey_evidence import WITH_CONTEXT, describe_evidence
+from companion.core.journey_evidence import WITH_CONTEXT
 from companion.core.journey_judging import (
     JourneyItem,
     apply_to_act_step,
@@ -47,7 +48,6 @@ from companion.core.models import (
     ConversationMessage,
     EvidenceContext,
     Formulation,
-    FormulationChanges,
     Journey,
     JourneyStepName,
     ModelStep,
@@ -74,16 +74,11 @@ from companion.core.step_check_rules import (
     StepVerdict,
     act_judgement,
     apply_reflect_verdict,
-    checked_points,
     evidence_for,
     needs_model_call,
     read_step_verdict,
-    rejected,
-    revised_in_place,
-    revised_into_new,
     share_reached,
     try_already_kept,
-    validate_recognised,
 )
 from companion.core.transcripts import to_transcript_lines
 from companion.core.understand_planner import (
@@ -92,6 +87,11 @@ from companion.core.understand_planner import (
     reach_explore_if_ready,
 )
 from companion.core.usage import UsageRecordingChatModel
+from companion.core.validate_rules import (
+    checked_points,
+    rejected,
+    validate_recognised,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -209,7 +209,7 @@ class StepCheck:
         self._repositories = repositories
         self._chat_model = chat_model
         self._clock = clock
-        self._formulation_keeper = formulation_keeper
+        self._reviser = FormulationReviser(repositories, formulation_keeper, clock)
         self._recognition = recognition
         self._act_steps = ActStepReader(repositories, embedder)
 
@@ -512,64 +512,7 @@ class StepCheck:
             journey, formulation = rejected(journey, formulation, quote, context, now)
             self._save(journey, [formulation])
         elif verdict.result == StepCheckResult.REVISED:
-            self._revise(snapshot, journey, formulation, quote, context)
-
-    def _revise(
-        self,
-        snapshot: UserSnapshot,
-        journey: Journey,
-        formulation: Formulation,
-        quote: str,
-        context: EvidenceContext,
-    ) -> None:
-        """Rewrite a revised Formulation at once and move its Journey.
-
-        The same knowledge rewrites it, its evidence is reassessed and its
-        Journey goes back to Explore; other knowledge makes a new
-        Formulation with its own Understand Journey, and the old one is Set
-        aside as revised with its Journey ended. When the Formulation call
-        gives nothing usable, nothing changes and Validate stays open, so
-        a later Step Check can try again.
-
-        Args:
-            snapshot: The User.
-            journey: The Understand Journey.
-            formulation: Its Formulation.
-            quote: Their words saying what doesn't fit, found in their
-                messages; kept on the rewritten Formulation.
-            context: The quote's exchange and note.
-        """
-        revision = self._formulation_keeper.revise(
-            snapshot,
-            formulation,
-            describe_evidence("What doesn't fit", quote, context),
-        )
-        if revision is None:
-            logger.warning("A revised Formulation got no usable rewrite; left as is")
-            return
-        now = self._clock.now()
-        with self._repositories.transaction() as transaction:
-            repositories = transaction.repositories
-            if revision.same_knowledge:
-                reopened, revised = revised_in_place(
-                    journey, revision.formulation, quote, now
-                )
-                repositories.formulations.save_changes(
-                    FormulationChanges(updated=(revised,))
-                )
-                repositories.formulations.reassess_evidence(revision.evidence)
-                repositories.formulations.update_statuses([revised])
-                repositories.journeys.save(reopened)
-                return
-            into_new = revised_into_new(
-                journey, formulation, revision.formulation, quote, now
-            )
-            repositories.formulations.save_changes(
-                FormulationChanges(added=(into_new.new,), evidence=revision.evidence)
-            )
-            repositories.formulations.update_statuses([into_new.old])
-            repositories.journeys.save(into_new.old_journey)
-            repositories.journeys.save(into_new.new_journey)
+            self._reviser.revise(snapshot, journey, formulation, quote, context)
 
     def _save(self, journey: Journey, formulations: list[Formulation]) -> None:
         """Save a Journey and its Formulation's status together.
