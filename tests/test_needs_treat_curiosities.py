@@ -72,6 +72,41 @@ def reply_to(client: TestClient, chat_model: ScriptedChatModel, **plan: Any) -> 
     return reply_instructions(client, chat_model, "hey you")
 
 
+def save_two_due_curiosities(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+    per_conversation: int,
+) -> None:
+    """Save two due Curiosities and set how many one Conversation may raise.
+
+    Args:
+        client: The app under test.
+        auth_verifier: Signs in the Admin who changes the setting.
+        chat_model: Answers the Conversation-end calls that save them.
+        clock: Moved on until both are due.
+        scheduler: Runs the Conversation-end step.
+        seeded_settings: The Platform Settings as seeded.
+        per_conversation: The most Curiosities one Conversation may raise.
+    """
+    end_conversation(
+        client,
+        chat_model,
+        clock,
+        scheduler,
+        seeded_settings,
+        "work is a lot",
+        [new_curiosity(), new_curiosity(ask=DESK, not_before=None)],
+    )
+    clock.advance(timedelta(days=2))
+    set_settings(
+        client, auth_verifier, {"curiosities_per_conversation": per_conversation}
+    )
+
+
 def test_each_starting_need_says_how_curiosities_are_treated(
     client: TestClient, auth_verifier: FakeAuthVerifier
 ) -> None:
@@ -261,17 +296,9 @@ def test_a_reply_asks_at_most_one_curiosity(
     engine: Engine,
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
-    end_conversation(
-        client,
-        chat_model,
-        clock,
-        scheduler,
-        seeded_settings,
-        "work is a lot",
-        [new_curiosity(), new_curiosity(ask=DESK, not_before=None)],
+    save_two_due_curiosities(
+        client, auth_verifier, chat_model, clock, scheduler, seeded_settings, 5
     )
-    clock.advance(timedelta(days=2))
-    set_settings(client, auth_verifier, {"curiosities_per_conversation": 5})
 
     instructions = reply_to(
         client,
@@ -533,31 +560,6 @@ def test_the_migration_gives_saved_curiosities_an_aim_and_needs_their_treatment(
     }
 
 
-def two_curiosities_due_in_one_chat(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    chat_model: ScriptedChatModel,
-    clock: FakeClock,
-    scheduler: FakeScheduler,
-    seeded_settings: dict[str, Any],
-    per_conversation: int,
-) -> None:
-    """Save two due Curiosities and set how many one Conversation may raise."""
-    end_conversation(
-        client,
-        chat_model,
-        clock,
-        scheduler,
-        seeded_settings,
-        "work is a lot",
-        [new_curiosity(), new_curiosity(ask=DESK, not_before=None)],
-    )
-    clock.advance(timedelta(days=2))
-    set_settings(
-        client, auth_verifier, {"curiosities_per_conversation": per_conversation}
-    )
-
-
 def test_under_test_the_water_a_second_curiosity_in_a_chat_is_asked_and_raised(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
@@ -569,7 +571,7 @@ def test_under_test_the_water_a_second_curiosity_in_a_chat_is_asked_and_raised(
     engine: Engine,
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
-    two_curiosities_due_in_one_chat(
+    save_two_due_curiosities(
         client, auth_verifier, chat_model, clock, scheduler, seeded_settings, 5
     )
     reply_to(client, chat_model, need="Just chatting", bring_up=RAISE_FIRST)
@@ -601,7 +603,7 @@ def test_under_test_the_water_the_per_conversation_limit_still_holds(
     engine: Engine,
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
-    two_curiosities_due_in_one_chat(
+    save_two_due_curiosities(
         client, auth_verifier, chat_model, clock, scheduler, seeded_settings, 1
     )
     reply_to(client, chat_model, need="Just chatting", bring_up=RAISE_FIRST)
