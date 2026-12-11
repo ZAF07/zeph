@@ -1,6 +1,6 @@
 # 01 — The Understand Stage Planner guides
 
-Status: in-progress
+Status: completed
 Type: feature
 Track: A
 Blocked by: —
@@ -27,19 +27,19 @@ On an Understand Journey the planner stops testing its Formulation on every turn
 
 ## Acceptance criteria
 
-- [ ] The planner's input shows "What Zeph doesn't know yet" (evidence gaps and Recognition points not yet shown) and no "What Zeph could ask" list (World test)
-- [ ] The seed prompt has the four rules, the new Read, the pinning and guiding examples, the life-first lead-in and the new knowledge paragraphs
-- [ ] The plan form saves whether the reply asks a question; older saved plans still read (test)
-- [ ] Two plans in a row that ask → the planner is asked once more → the second reply's Brief says ask nothing (World test)
-- [ ] Share's permission ask, the drift ask and a stage invitation are never blocked by the rule (tests)
-- [ ] Rule tests (seam 2): previous asked or not; the exempt asks; another Journey; a new Conversation
-- [ ] The existing drift, Opening and "not now" tests still pass unchanged
-- [ ] The Model Call Log shows "asked a question" and "asked again" (test)
-- [ ] Understand Stage Planner Eval cases from the owner's chat (11 Dec 2026, 13:07 and 13:11 SGT): a guiding aim passes, an either/or evidence question fails (not run; ask the owner)
-- [ ] Prompt migration uses `reload_prompt_unless_edited`, with its own test; hand-merge steps for prod's edited prompt in Comments and the prompt edits guide
-- [ ] `docs/message-pipeline/README.md` step 4c updated
-- [ ] `/run`: replay the owner's 13:06–13:11 SGT messages with a fake User on a Validate Journey; no two question-led replies in a row, no either/or, and the 13:11 ask is answered first; evidence in Comments
-- [ ] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src` and the related `uv run pytest` tests pass
+- [x] The planner's input shows "What Zeph doesn't know yet" (evidence gaps and Recognition points not yet shown) and no "What Zeph could ask" list (World test)
+- [x] The seed prompt has the four rules, the new Read, the pinning and guiding examples, the life-first lead-in and the new knowledge paragraphs
+- [x] The plan form saves whether the reply asks a question; older saved plans still read (test)
+- [x] Two plans in a row that ask → the planner is asked once more → the second reply's Brief says ask nothing (World test)
+- [x] Share's permission ask, the drift ask and a stage invitation are never blocked by the rule (tests)
+- [x] Rule tests (seam 2): previous asked or not; the exempt asks; another Journey; a new Conversation
+- [x] The existing drift, Opening and "not now" tests still pass unchanged
+- [x] The Model Call Log shows "asked a question" and "asked again" (test)
+- [x] Understand Stage Planner Eval cases from the owner's chat (11 Dec 2026, 13:07 and 13:11 SGT): a guiding aim passes, an either/or evidence question fails (not run; ask the owner)
+- [x] Prompt migration uses `reload_prompt_unless_edited`, with its own test; hand-merge steps for prod's edited prompt in Comments and the prompt edits guide
+- [x] `docs/message-pipeline/README.md` step 4c updated
+- [x] `/run`: replay the owner's 13:06–13:11 SGT messages with a fake User on a Validate Journey; no two question-led replies in a row, no either/or, and the 13:11 ask is answered first; evidence in Comments
+- [x] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src` and the related `uv run pytest` tests pass
 
 ## Blocked by
 
@@ -133,3 +133,9 @@ Checked read-only on 11 Dec 2026: prod is at 0176 and its stored prompt (hash `d
 12. Under ANSWER FORMAT, add `"asks_question": true | false,` on its own line just above `"check_step_exit": true | false,`, and after the closing `}` add: "\"asks_question\": true when the reply asks them anything at all, a light question at the end included; false when it asks nothing."
 
 Code already does the rest whatever the prompt says: the planner's input no longer lists "What Zeph could ask", "Still missing" is now "What Zeph doesn't know yet" (with the Recognition points not yet shown), and the Model Call Log shows "Asked a question", "Asked again" and "Told to ask nothing" on each Understand Stage Planner call.
+
+## Completion
+
+- Completed: 2026-12-11
+- Evidence per criterion: World and rule tests in `tests/test_understand_planner_questions.py` and `tests/test_question_rules.py`; Eval check tests in `tests/test_understand_planner_eval_questions.py` (2 cases added, not run: the owner decides when to run Evals); drift, not-now and Opening tests pass unchanged; /run, code review and hand-merge steps in Comments; ruff, ruff format, mypy and the related tests pass (113 passed, 11 Dec 2026).
+- Commit: <to be filled in after the merge>
