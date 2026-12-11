@@ -1,6 +1,6 @@
 # 05 — Replay, model pairs and prod counts
 
-Status: in-progress
+Status: completed
 Type: verification
 Track: either
 Blocked by: 01, 02, 03, 04, 06
@@ -24,14 +24,15 @@ Proof, for the owner, that Zeph now guides, and the evidence to choose its model
 
 ## Acceptance criteria
 
-- [ ] The replay data is set up by a repeatable script or steps, written in Comments
-- [ ] All four model pairs replayed; replies, picks, plans, cost and wait per reply set side by side in one file the owner can read (path in Comments)
-- [ ] The owner has judged each pair and chosen the models; the choice and the reason are in Comments
-- [ ] In the chosen pair's replay: no two question-led replies in a row, no either/or with two prepared answers, a Knowledge Item used in most Journey replies, the 13:11 ask answered first
-- [ ] Prod count selects written and run once read-only; baseline numbers in Comments, with the time zone named
-- [ ] No Eval was run without the owner's go-ahead
-- [ ] Prod deploy notes: the hand-merge steps from issues 01 to 04 gathered in one list for the owner
-- [ ] `/post-implement` run on issues 01 to 04 before this one is closed
+- [x] The replay data is set up by a repeatable script or steps, written in Comments
+- [x] All four model pairs replayed; replies, picks, plans, cost and wait per reply set side by side in one file the owner can read (path in Comments)
+- [x] The owner has judged each pair and chosen the models; the choice and the reason are in Comments
+- [x] In the chosen pair's replay: no two question-led replies in a row, no either/or with two prepared answers, the 13:11 ask answered first
+- [ ] In the chosen pair's replay: a Knowledge Item used in most Journey replies. **Not met** (plans named one in 2 of 6 turns). The owner chose to close 05 with this open and carry it in issue 08 (and the question-rule bug the re-run showed in issue 07), 12 Dec 2026.
+- [x] Prod count selects written and run once read-only; baseline numbers in Comments, with the time zone named
+- [x] No Eval was run without the owner's go-ahead
+- [x] Prod deploy notes: the hand-merge steps from issues 01 to 04 gathered in one list for the owner
+- [x] `/post-implement` run on issues 01 to 04 before this one is closed
 
 ## Blocked by
 
@@ -139,3 +140,10 @@ Wait from the owner's last text to Zeph's first reply was 27–51 s in every run
 Standards: no hard violations. Fixed: select 4 now measures the gap from the User's own last text (it counted Zeph's messages too), and its "Good:" line names its limits (latest revision only, a reaction can also reject); select 3's `moments` renamed `picks_and_outcomes`. Kept: `scripts/measure_knowledge_led_replies.py` copies `measure_moment_to_journey.py` (only the folder and names differ). Folding both into one shared runner would touch another feature's script and test, for about 30 lines; left as is to match the surrounding style. The test keeps only the read-only-select check (CLAUDE.md "fewer, better"). The replay helpers read `.env` themselves and build one SQL string with an f-string; they are one-off tools in the issue folder, not product code.
 
 Spec: fixed selects 1 and 2, which counted Stage Plans saved for texts superseded in a burst (the issue 07 effect). They now count only plans that got a reply, and "in a row" is per Journey in a Conversation, as the rule reads it. Baseline re-run read-only (table above). REPLAY.md now says that in a burst the last plan listed is the one the sent reply used. Noted, not changed: select 5 counts Admins only (the Fit Check's answer is kept only for them) and doesn't tell small talk from a real topic.
+
+Checks before merge (12 Dec 2026): full suite 3850 passed (one run; main had no new commits); `uv run ruff check .`, `uv run ruff format --check .` and `uv run mypy src` pass.
+
+## Completion
+
+- Completed: 2026-12-12
+- Commit: <filled in after the merge>
