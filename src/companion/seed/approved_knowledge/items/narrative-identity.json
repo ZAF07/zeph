@@ -1,0 +1,1422 @@
+{
+  "framework": {
+    "slug": "positive-psychology",
+    "name": "Positive psychology",
+    "domain": "psychology",
+    "description": "Research on what helps people do well, not only on what goes wrong: positive emotions, strengths, meaning, good relationships, and practices such as savouring and gratitude that may build them.",
+    "purpose": "Offer small, tested things a person can try to notice and build on what is already good in their life, alongside work on what troubles them.",
+    "limitations": "Many effects are small and some early findings have not held up. Practices can feel forced or dismissive when someone is struggling, and \"think positive\" must never replace taking a problem seriously. Zeph should suggest, not prescribe."
+  },
+  "item": {
+    "slug": "narrative-identity",
+    "name": "Your life story (narrative identity)",
+    "type": "concept"
+  },
+  "version": {
+    "definition": "Narrative identity is the inner, still-changing story a person tells about their life. It joins the past, as they now rebuild it, with the future they imagine, and gives life some sense of unity and purpose. It is the story over time, not a list of traits and not a single event.",
+    "explanation": "From the inside it is the answer someone gives, often without noticing, to \"how did I end up here, and where is this going?\": which moments they treat as turning points, how hard chapters end, and whether they see themselves steering or being pushed around. Because the past in it is rebuilt from where the person stands now, the same events can be told in more than one true way. As a lens, it lets Zeph ask, gently, what story the person is telling about their life and whether it is the only one that fits the facts. Zeph could explore the chapters they would name, the turning points they pick, how a bad stretch ends in their telling (or whether it is still open), where they were making choices, and what they hope the next chapter holds. The aim is to look at the story together, never to hand them a happier ending.",
+    "mechanism": "One model, from a small group of researchers, proposes that telling everyday stories to others, and linking events to who we are (\"that's when I learned I'm someone who...\"), slowly shapes both how people see themselves and their wider life story, which then shapes later tellings. Certain themes in life stories, such as being the one steering and a bad scene leading to something good, go with higher well-being in studies, but these are mostly links measured at one time. Whether the story shapes well-being, or people who are doing well tell different stories, is not settled, so the lens is offered as a way to look, not as a way to feel better.",
+    "components": [
+      {
+        "name": "The rebuilt past",
+        "description": "How the person now tells what happened before, which moments they include and how they join them."
+      },
+      {
+        "name": "The imagined future",
+        "description": "Where they think their life is heading and what they hope the next chapter holds."
+      },
+      {
+        "name": "Redemption",
+        "description": "Scenes where something bad leads, in their telling, to something good."
+      },
+      {
+        "name": "Contamination",
+        "description": "Scenes where something good is spoiled or turns bad in their telling."
+      },
+      {
+        "name": "Agency",
+        "description": "How much the teller sees themselves as the one shaping events, rather than things just happening to them."
+      },
+      {
+        "name": "Communion",
+        "description": "How much the story is about closeness and connection with other people."
+      }
+    ],
+    "indicators": [
+      "says every good thing in their life ends up spoiled, and lists several times it happened as one pattern",
+      "describes their past as things that were done to them, saying \"I never got to choose anything\", and asks how they ended up where they are",
+      "is at a turning point (a break-up, losing a job, a move, a child leaving home) and asks what it means for their life as a whole, once the first shock has passed",
+      "says their life has no thread running through it, or that they can't see where it is heading",
+      "measures their life against a set timeline, such as \"by 30 I should have a house and kids, and I'm behind\", and asks whether that is the only way to see it",
+      "tells a past event the same way each time and wonders out loud whether there is another way to see it"
+    ],
+    "applicability": [
+      "When someone is trying to make sense of how their life has gone so far, or asks \"how did I end up here?\"",
+      "When someone at a turning point (a break-up, a new job, a move, a child leaving home) wonders what it means for the rest of their life, and is steady enough to reflect.",
+      "When someone tells their past only as things that happened to them, or as good things that always got spoiled, and says they want to look at how they tell it.",
+      "When someone says they feel lost or that their life has no thread, and wants to think about what ties it together and where it might go next."
+    ],
+    "limitations": [
+      "Story themes and well-being are linked in studies, mostly from the US and Canada and mostly students and midlife adults; whether the story shapes well-being, or people doing well tell better stories, is not settled. Zeph never says changing a story will make someone feel better.",
+      "Whether a tidy, coherent story matters is contested: one study of students found coherence in identity-related stories went with well-being, while a large multi-lab study found structure a less reliable link, and coherence did not rise during therapy.",
+      "\"Everyone needs one big story that ties their life together\" is a live dispute, not a myth and not a fact: some philosophers say so, Strawson denies it, and in the data tidy structure is not clearly the part that matters.",
+      "On McAdams's view, the \"bad turns to good\" redemption story is a typically American script, also found in US legends, films and TV. No study found tests whether redemption goes with well-being outside North America, so Zeph does not treat it as the right shape for everyone.",
+      "Telling a story of growth is not the same as growing: in one study, students' reported growth after a trauma did not match measured change and went with more distress.",
+      "Myth: \"Everything happens for a reason, so find the silver lining.\" Correction: redemption themes go with well-being on average, but reported growth may not match real change and can go with more distress.",
+      "Myth: \"Your past makes you who you are, and that story can't change.\" Correction: the life story is a rebuilt, evolving account; in one therapy study, the sense of steering one's life in people's stories rose over weeks.",
+      "Myth: \"A good life story is a happy one.\" Correction: redemption predicted well-being better than a story's overall positive tone, and exploring hard chapters in depth went with later maturity.",
+      "The story is a rebuilt account of the past, not a record, and it can get facts wrong. Zeph helps the person look at other true tellings, never invents a kinder version of events for them.",
+      "Life stories are shaped by a culture's shared scripts for how a life should go (school, partner, home, children). A story that departs from these is not a worse story; people whose lives depart from them often do extra work to tell their own.",
+      "Not the same as self-concept clarity, which is how clear and steady someone's current view of themselves is; the life story is about how past, present and future are joined over time.",
+      "Not the same as going over and over a hard event: finding benefits in a hardship went with less low mood, but also with more unwanted thoughts about the event pushing in and more trying not to think about it, so more retelling is not always helpful.",
+      "Not the same as reframing one situation in the moment: the lens is about how events are joined into the whole story, and a story's positive tone was not the main thing linked to well-being.",
+      "A story with little choice in it, or with good things lost again and again, may simply be accurate: children, people in abusive or controlling homes, and people facing illness or poverty often really had little say. Zeph never suggests someone had more say than they did; when the past truly gave little choice, it asks about choices now or in the next chapter instead.",
+      "A person who tells their past one way is not wrong or stuck; their telling may fit the facts and their culture well. A match is a possibility to explore with them, never a verdict on their life."
+    ],
+    "aliases": [
+      "life story",
+      "life narrative",
+      "personal narrative",
+      "self-narrative",
+      "the story of my life",
+      "narrative self"
+    ],
+    "content": {},
+    "reflection_questions": [
+      {
+        "question": "What chapters would you divide your life into so far, and what might you call the next one?",
+        "about": "The shape of the story over time: how someone groups their past into periods and where it is heading."
+      },
+      {
+        "question": "Which moments feel like turning points to you, and what changed in you after them?",
+        "about": "Linking events to who you are, which one model says slowly builds the life story."
+      },
+      {
+        "question": "When something went badly in your life, how does that part of the story end for you now, or is it still open?",
+        "about": "What a person makes of hard scenes, left open so no happy ending is pushed."
+      },
+      {
+        "question": "Where in your story were you the one making choices, and where did things just happen to you?",
+        "about": "Agency: how much someone sees themselves as steering their own life."
+      },
+      {
+        "question": "Who are the main people in your story, and what part have they played?",
+        "about": "Communion: the closeness and connection with others that runs through the story."
+      },
+      {
+        "question": "How else could these same events be told, by you or by someone you trust?",
+        "about": "The story as one rebuilt telling among other true tellings of the same facts."
+      }
+    ],
+    "misreadings": [
+      {
+        "misreading": "I have to find the silver lining in every bad thing that happened to me.",
+        "correction": "Redemption themes go with well-being on average, but reported growth may not match real change and can go with more distress; the lens is about noticing the story, not polishing it."
+      },
+      {
+        "misreading": "My life story is just the facts of what happened, so it can't change.",
+        "correction": "Researchers describe it as a past rebuilt from where you stand now and still evolving; in one therapy study, the sense of steering in people's stories rose over weeks."
+      },
+      {
+        "misreading": "A good life story is one where things mostly went well.",
+        "correction": "Redemption predicted well-being better than a story's overall happy tone, and exploring hard chapters in depth went with later maturity in one long-term study."
+      },
+      {
+        "misreading": "Everyone needs one neat story that explains their whole life.",
+        "correction": "This is disputed: some philosophers say a life needs a story, Strawson says some people live well without one, and in research a tidy structure is not clearly what matters."
+      },
+      {
+        "misreading": "Rewriting your story just means lying to yourself about what happened.",
+        "correction": "The story is already a rebuilt account and can get facts wrong; looking for other true tellings is not making one up, and the facts still matter."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "Someone has just been through a loss, trauma or crisis and is still raw.",
+        "why": "This is not the moment to look for meaning or growth: reported growth can go with more distress. Listen and support first, and leave the lens unless they reach for it later.",
+        "fact_check_id": "FC-022"
+      },
+      {
+        "situation": "Someone says they don't think of their life as a story, or the idea of chapters feels foreign to them.",
+        "why": "Not everyone experiences life as a story, and on some philosophers' view that need not be a problem; drop the chapters frame and stay with what is happening now.",
+        "fact_check_id": "FC-023"
+      },
+      {
+        "situation": "Someone's life departs from the expected script, such as no partner or children, a migrant path, coming out, illness or an unusual career.",
+        "why": "Measuring their story against that script is not a good fit; ask what story fits their own life, not which script they missed.",
+        "fact_check_id": "FC-024"
+      },
+      {
+        "situation": "Going over their life story keeps leading them to \"I'm damaged\" or \"I'm a bad person\".",
+        "why": "More retelling is not the move here; research treats these conclusions people draw about themselves from what happened as unhealthy. Turn to what is happening for them today, or one small thing within reach this week, and suggest a professional if low mood lasts.",
+        "fact_check_id": "FC-025"
+      }
+    ]
+  },
+  "links": {
+    "pairs_with": [
+      "self-concept-clarity",
+      "contingent-self-worth"
+    ]
+  },
+  "sources": [
+    {
+      "key": "mcadams-mclean-2013",
+      "title": "Narrative Identity",
+      "authors": [
+        "Dan P. McAdams",
+        "Kate C. McLean"
+      ],
+      "publication_year": 2013,
+      "type": "review",
+      "doi": "10.1177/0963721413475622",
+      "url": "https://doi.org/10.1177/0963721413475622",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Current Directions in Psychological Science"
+      }
+    },
+    {
+      "key": "mcadams-2001",
+      "title": "The Psychology of Life Stories",
+      "authors": [
+        "Dan P. McAdams"
+      ],
+      "publication_year": 2001,
+      "type": "review",
+      "doi": "10.1037/1089-2680.5.2.100",
+      "url": "https://doi.org/10.1037/1089-2680.5.2.100",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Review of General Psychology"
+      }
+    },
+    {
+      "key": "mclean-pasupathi-pals-2007",
+      "title": "Selves Creating Stories Creating Selves: A Process Model of Self-Development",
+      "authors": [
+        "Kate C. McLean",
+        "Monisha Pasupathi",
+        "Jennifer L. Pals"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1177/1088868307301034",
+      "url": "https://doi.org/10.1177/1088868307301034",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Review"
+      }
+    },
+    {
+      "key": "pasupathi-2007",
+      "title": "Developing a Life Story: Constructing Relations between Self and Experience in Autobiographical Narratives",
+      "authors": [
+        "M. Pasupathi",
+        "E. Mansour",
+        "J. R. Brubaker"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1159/000100939",
+      "url": "https://doi.org/10.1159/000100939",
+      "publisher": "S. Karger AG",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Human Development"
+      }
+    },
+    {
+      "key": "mcadams-2001-redemption",
+      "title": "When Bad Things Turn Good and Good Things Turn Bad: Sequences of Redemption and Contamination in Life Narrative and their Relation to Psychosocial Adaptation in Midlife Adults and in Students",
+      "authors": [
+        "Dan P. McAdams",
+        "Jeffrey Reynolds",
+        "Martha Lewis",
+        "Allison H. Patten",
+        "Phillip J. Bowman"
+      ],
+      "publication_year": 2001,
+      "type": "journal_article",
+      "doi": "10.1177/0146167201274008",
+      "url": "https://doi.org/10.1177/0146167201274008",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "adler-2012",
+      "title": "Living into the story: Agency and coherence in a longitudinal study of narrative identity development and mental health over the course of psychotherapy",
+      "authors": [
+        "Jonathan M. Adler"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1037/a0025289",
+      "url": "https://doi.org/10.1037/a0025289",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "adler-2015",
+      "title": "Variation in narrative identity is associated with trajectories of mental health over several years",
+      "authors": [
+        "Jonathan M. Adler",
+        "Ariana F. Turner",
+        "Kathryn M. Brookshier",
+        "Casey Monahan",
+        "Ilana Walder-Biesanz",
+        "Luke H. Harmeling",
+        "Michelle Albaugh",
+        "Dan P. McAdams",
+        "Thomas F. Oltmanns"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1037/a0038601",
+      "url": "https://doi.org/10.1037/a0038601",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "mclean-2020",
+      "title": "The empirical structure of narrative identity: The initial Big Three",
+      "authors": [
+        "Kate C. McLean",
+        "Moin Syed",
+        "Monisha Pasupathi",
+        "Jonathan M. Adler",
+        "William L. Dunlop",
+        "David Drustrup",
+        "Robyn Fivush",
+        "Matthew E. Graci",
+        "Jennifer P. Lilgendahl",
+        "Jennifer Lodi-Smith",
+        "Dan P. McAdams",
+        "Tara P. McCoy"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": "10.1037/pspp0000247",
+      "url": "https://doi.org/10.1037/pspp0000247",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "adler-2016",
+      "title": "The Incremental Validity of Narrative Identity in Predicting Well-Being: A Review of the Field and Recommendations for the Future",
+      "authors": [
+        "Jonathan M. Adler",
+        "Jennifer Lodi-Smith",
+        "Frederick L. Philippe",
+        "Iliane Houle"
+      ],
+      "publication_year": 2015,
+      "type": "review",
+      "doi": "10.1177/1088868315585068",
+      "url": "https://doi.org/10.1177/1088868315585068",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Review",
+        "year_note": "Published online 2015; print issue 20(2), 2016."
+      }
+    },
+    {
+      "key": "dunlop-tracy-2013",
+      "title": "Sobering stories: Narratives of self-redemption predict behavioral change and improved health among recovering alcoholics",
+      "authors": [
+        "William L. Dunlop",
+        "Jessica L. Tracy"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1037/a0031185",
+      "url": "https://doi.org/10.1037/a0031185",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "pals-2006",
+      "title": "Narrative Identity Processing of Difficult Life Experiences: Pathways of Personality Development and Positive Self-Transformation in Adulthood",
+      "authors": [
+        "Jennifer L. Pals"
+      ],
+      "publication_year": 2006,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-6494.2006.00403.x",
+      "url": "https://doi.org/10.1111/j.1467-6494.2006.00403.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality"
+      }
+    },
+    {
+      "key": "lilgendahl-mcadams-2011",
+      "title": "Constructing Stories of Self-Growth: How Individual Differences in Patterns of Autobiographical Reasoning Relate to Well-Being in Midlife",
+      "authors": [
+        "Jennifer Pals Lilgendahl",
+        "Dan P. McAdams"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-6494.2010.00688.x",
+      "url": "https://doi.org/10.1111/j.1467-6494.2010.00688.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality"
+      }
+    },
+    {
+      "key": "lodi-smith-2009",
+      "title": "Narrating personality change",
+      "authors": [
+        "Jennifer Lodi-Smith",
+        "Aaron C. Geise",
+        "Brent W. Roberts",
+        "Richard W. Robins"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1037/a0014611",
+      "url": "https://doi.org/10.1037/a0014611",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "tavernier-willoughby-2012",
+      "title": "Adolescent turning points: The association between meaning-making and psychological well-being",
+      "authors": [
+        "Royette Tavernier",
+        "Teena Willoughby"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1037/a0026326",
+      "url": "https://doi.org/10.1037/a0026326",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Developmental Psychology"
+      }
+    },
+    {
+      "key": "mclean-syed-2015",
+      "title": "Personal, Master, and Alternative Narratives: An Integrative Framework for Understanding Identity Development in Context",
+      "authors": [
+        "Kate C. McLean",
+        "Moin Syed"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1159/000445817",
+      "url": "https://doi.org/10.1159/000445817",
+      "publisher": "S. Karger AG",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Human Development"
+      }
+    },
+    {
+      "key": "mclean-2018",
+      "title": "Identity development in cultural context: The role of deviating from master narratives",
+      "authors": [
+        "Kate C. McLean",
+        "Jennifer P. Lilgendahl",
+        "Chelsea Fordham",
+        "Elizabeth Alpert",
+        "Emma Marsden",
+        "Kathryn Szymanowski",
+        "Dan P. McAdams"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1111/jopy.12341",
+      "url": "https://doi.org/10.1111/jopy.12341",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality",
+        "year_note": "Published online 2017; print issue 86(4), 2018."
+      }
+    },
+    {
+      "key": "hammack-2008",
+      "title": "Narrative and the Cultural Psychology of Identity",
+      "authors": [
+        "Phillip L. Hammack"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1177/1088868308316892",
+      "url": "https://doi.org/10.1177/1088868308316892",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Review"
+      }
+    },
+    {
+      "key": "mcadams-2006",
+      "title": "A Life Story Made in America",
+      "authors": [
+        "Dan P. McAdams"
+      ],
+      "publication_year": 2006,
+      "type": "book_chapter",
+      "doi": "10.1093/acprof:oso/9780195176933.003.0001",
+      "url": "https://doi.org/10.1093/acprof:oso/9780195176933.003.0001",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "The Redemptive Self: Stories Americans Live By",
+        "chapter": "1"
+      }
+    },
+    {
+      "key": "waters-fivush-2014",
+      "title": "Relations Between Narrative Coherence, Identity, and Psychological Well-Being in Emerging Adulthood",
+      "authors": [
+        "Theodore E. A. Waters",
+        "Robyn Fivush"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1111/jopy.12120",
+      "url": "https://doi.org/10.1111/jopy.12120",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality",
+        "year_note": "Published online 2014; print issue 83(4), 2015."
+      }
+    },
+    {
+      "key": "frazier-2009",
+      "title": "Does Self-Reported Posttraumatic Growth Reflect Genuine Positive Change?",
+      "authors": [
+        "Patricia Frazier",
+        "Howard Tennen",
+        "Margaret Gavian",
+        "Crystal Park",
+        "Patricia Tomich",
+        "Ty Tashiro"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-9280.2009.02381.x",
+      "url": "https://doi.org/10.1111/j.1467-9280.2009.02381.x",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "helgeson-2006",
+      "title": "A meta-analytic review of benefit finding and growth",
+      "authors": [
+        "Vicki S. Helgeson",
+        "Kerry A. Reynolds",
+        "Patricia L. Tomich"
+      ],
+      "publication_year": 2006,
+      "type": "meta_analysis",
+      "doi": "10.1037/0022-006x.74.5.797",
+      "url": "https://doi.org/10.1037/0022-006x.74.5.797",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consulting and Clinical Psychology"
+      }
+    },
+    {
+      "key": "lilgendahl-2012",
+      "title": "When is meaning making unhealthy for the self? The roles of neuroticism, implicit theories, and memory telling in trauma and transgression memories",
+      "authors": [
+        "Jennifer Pals Lilgendahl",
+        "Kate C. McLean",
+        "Cade D. Mansfield"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1080/09658211.2012.706615",
+      "url": "https://doi.org/10.1080/09658211.2012.706615",
+      "publisher": "Informa UK Limited",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Memory",
+        "year_note": "Published online 2012; print issue 21(1), 2013."
+      }
+    },
+    {
+      "key": "strawson-2004",
+      "title": "Against Narrativity",
+      "authors": [
+        "Galen Strawson"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-9329.2004.00264.x",
+      "url": "https://doi.org/10.1111/j.1467-9329.2004.00264.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Ratio"
+      }
+    },
+    {
+      "key": "mackenzie-poltera-2010",
+      "title": "Narrative Integration, Fragmented Selves, and Autonomy",
+      "authors": [
+        "Catriona Mackenzie",
+        "Jacqui Poltera"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1111/j.1527-2001.2009.01083.x",
+      "url": "https://doi.org/10.1111/j.1527-2001.2009.01083.x",
+      "publisher": "Cambridge University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Hypatia"
+      }
+    },
+    {
+      "key": "mela-2025",
+      "title": "Life's Journeys: MacIntyre's Idea of Life as Enacted Narrative",
+      "authors": [
+        "Lia Mela"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.21814/eps.7.2.5820",
+      "url": "https://doi.org/10.21814/eps.7.2.5820",
+      "publisher": "University of Minho",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Ethics, Politics & Society"
+      }
+    },
+    {
+      "key": "sep-dufner-2025",
+      "title": "Personal Identity and Ethics",
+      "authors": [
+        "Annette Dufner"
+      ],
+      "publication_year": 2025,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/identity-ethics/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": 2025
+      }
+    },
+    {
+      "key": "sep-shoemaker-2014",
+      "title": "Personal Identity and Ethics (Spring 2014 Edition)",
+      "authors": [
+        "David Shoemaker"
+      ],
+      "publication_year": 2014,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/archives/spr2014/entries/identity-ethics/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": 2005,
+        "entry_updated": "2012-02-13",
+        "author_note": "Archived Spring 2014 edition of the entry; the 2025 entry under the same address is a new entry by Annette Dufner."
+      }
+    },
+    {
+      "key": "iep-gotlib",
+      "title": "Feminist Ethics and Narrative Ethics",
+      "authors": [
+        "Anna Gotlib"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://iep.utm.edu/fem-e-n/",
+      "publisher": "Internet Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Internet Encyclopedia of Philosophy",
+        "author_note": "Author name from the entry's Author Information section; the entry shows no date, so the year is when it was read."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Narrative identity is a person's inner, evolving life story: it joins the past, as they now rebuild it, with the future they imagine, giving life some sense of unity and purpose.",
+      "scope": "Described for people living in modern societies; the defining papers are mostly by McAdams and close colleagues.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "It gives life \"some degree of\" unity, not full unity; others mostly restate rather than test the definition."
+      ],
+      "evidence": [
+        {
+          "source": "mcadams-mclean-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines narrative identity as an internalised, evolving life story joining a rebuilt past and imagined future.",
+          "source_excerpt": "a person's internalized and evolving life story, integrating the reconstructed past and imagined future to provide life with some degree of unity and purpose"
+        },
+        {
+          "source": "mcadams-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People in modern societies give their lives unity and purpose by building inner, evolving stories of the self.",
+          "source_excerpt": "provide their lives with unity and purpose by constructing internalized and evolving narratives of the self"
+        },
+        {
+          "source": "mclean-pasupathi-pals-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A different lead lab describes storytelling shaping both the self-concept and the life story.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "Researchers code life stories for themes: redemption (a bad scene leads to something good), contamination (a good scene is spoiled or turns bad), agency (the teller shaping events) and communion (closeness and connection with others).",
+      "scope": "A coding scheme shared across several labs, though most of its authors trained with McAdams.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The wording of agency and communion here is a plain summary, not a quote from the papers."
+      ],
+      "evidence": [
+        {
+          "source": "mcadams-2001-redemption",
+          "stance": "supports",
+          "source_locator": "Title and abstract",
+          "evidence_summary": "Defines redemption and contamination sequences and codes life narratives for them.",
+          "source_excerpt": "When Bad Things Turn Good and Good Things Turn Bad"
+        },
+        {
+          "source": "adler-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Codes stories for agency, communion, redemption and contamination.",
+          "source_excerpt": "agency, communion, redemption, and contamination"
+        },
+        {
+          "source": "adler-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Names agency and coherence as themes capturing the purpose and unity of narrative identity.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mclean-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A 12-author multi-university study groups these as motivational and affective themes.",
+          "source_excerpt": "motivational and affective themes"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "definition",
+      "statement": "On MacIntyre's view, a human life has the unity of a narrative \"quest\"; on Schechtman's view, what makes experiences one's own is their place in the story one tells of one's life. These are philosophers' views, not findings.",
+      "scope": "Philosophers' accounts of the self, not tested in people.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Neither primary book was read; MacIntyre's view comes through a scholarly reading with page numbers, Schechtman's through encyclopedia entries and Strawson's quotation."
+      ],
+      "evidence": [
+        {
+          "source": "mela-2025",
+          "stance": "supports",
+          "source_locator": "Full text, citing After Virtue (2nd ed.) pp. 218-219",
+          "evidence_summary": "Reads MacIntyre as holding that the unity of a life is the unity of a narrative quest.",
+          "source_excerpt": "The unity of an individual life consists in the unity of a narrative embodied in a single life and is basically the unity of a narrative quest"
+        },
+        {
+          "source": "sep-dufner-2025",
+          "stance": "supports",
+          "source_locator": "Section 10",
+          "evidence_summary": "Describes Schechtman's narrative criterion: an experience is one's own by its place in the self-told life story.",
+          "source_excerpt": null
+        },
+        {
+          "source": "strawson-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Quotes Schechtman: a person creates their identity by forming an autobiographical narrative.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "mechanism",
+      "statement": "One model proposes that telling everyday stories to others, and linking events to who we are (\"that's when I learned I'm someone who...\"), slowly shapes both the self-view and the wider life story, which in turn shapes later tellings.",
+      "scope": "A proposed model built on reviewed research, not a tested account of how it works.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Both papers share an author, so this is one line of thinking, not independent confirmation."
+      ],
+      "evidence": [
+        {
+          "source": "mclean-pasupathi-pals-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Proposes a process model where storytelling drives both stability and change in the self.",
+          "source_excerpt": "a process model of self-development in which storytelling is at the heart of both stability and change in the self"
+        },
+        {
+          "source": "pasupathi-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The life story develops through making self-event connections when telling experiences.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "finding",
+      "statement": "In midlife adults and in students, more redemption in life-story scenes went with higher well-being, and in midlife adults more contamination went with lower well-being; redemption predicted well-being better than the story's overall positive tone.",
+      "scope": "US midlife adults (aged 35 to 65) and students; a later late-midlife sample from the same network.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Measured at one time, so it is a link, not a cause.",
+        "Both papers include McAdams."
+      ],
+      "evidence": [
+        {
+          "source": "mcadams-2001-redemption",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Redemption went with well-being in both samples; contamination predicted low well-being in midlife adults; redemption beat overall tone.",
+          "source_excerpt": null
+        },
+        {
+          "source": "adler-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Agency, redemption and contamination were linked to mental health in 89 late-midlife adults.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "finding",
+      "statement": "A review found that story themes about motivation (such as agency), emotion (such as redemption) and meaning-making go with well-being beyond personality traits; a multi-lab study of 855 people found motivational and emotional themes the most reliable link.",
+      "scope": "Mostly US and Canadian adults and students; mostly correlational studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The review and the multi-lab study share an author (Adler).",
+        "\"Go with\" or \"predict\", never \"cause\"."
+      ],
+      "evidence": [
+        {
+          "source": "adler-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Story themes add to the prediction of well-being beyond traits, most for motivational, emotional and meaning themes.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mclean-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "855 people and 2,565 stories; motivational and emotional themes most reliably related to well-being.",
+          "source_excerpt": "motivational and affective themes was the factor most reliably related to well-being"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "finding",
+      "statement": "In 47 adults starting therapy who wrote about their lives after each session, the sense of steering their life (agency) in their stories rose over time, and the rise came before improvements in their mental health; coherence did not rise.",
+      "scope": "Adults in psychotherapy; one small sample.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Coming first in time is not proof of cause.",
+        "One study of 47 people in therapy."
+      ],
+      "evidence": [
+        {
+          "source": "adler-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Agency, but not coherence, increased over 12 assessments, and agency changes came before mental health improvements.",
+          "source_excerpt": "agency, but not coherence, increased"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "In one small study of people newly sober from alcohol, those whose story of their last drink described changing for the better as a person after a bad experience were more likely to stay sober in the following months (83% vs 44%).",
+      "scope": "One small sample of people in early recovery from alcohol problems.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "A single small study, not replicated.",
+        "A link over time, not proof that the story caused staying sober."
+      ],
+      "evidence": [
+        {
+          "source": "dunlop-tracy-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People with self-redemption stories stayed sober more often and showed better health, after controlling for traits and other factors.",
+          "source_excerpt": "83% of the redemptive group maintained sobriety between assessments, compared to 44%"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "finding",
+      "statement": "In one long-term study of US women, exploring a hard experience in depth and reaching a settled, positive resolution went with more maturity, resilience and life satisfaction years later; two other studies found similar links over shorter spans.",
+      "scope": "US women followed from 52 to 61; midlife adults at one time point; college students over four years.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Only one study is long-term; all three come from one connected group of labs."
+      ],
+      "evidence": [
+        {
+          "source": "pals-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Exploratory processing linked to maturity at 61; positive resolution predicted rising resilience and later life satisfaction.",
+          "source_excerpt": null
+        },
+        {
+          "source": "lilgendahl-mcadams-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 88 midlife adults at one time, positive and differentiated processing predicted well-being beyond traits.",
+          "source_excerpt": null
+        },
+        {
+          "source": "lodi-smith-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 170 students, exploratory and positive stories of change matched gains in emotional health during college.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "statement": "Most findings are correlations from US and Canadian, mostly student and midlife samples; whether story features shape well-being, or people who are doing well tell better stories, is still not settled.",
+      "scope": "The narrative identity field as a whole.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The few studies that follow people over time are small."
+      ],
+      "evidence": [
+        {
+          "source": "mcadams-mclean-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Calls for future work to untangle cause and effect and to study cultural context.",
+          "source_excerpt": "Future researchers need to (a) disentangle causal relations between features of life stories and positive psychological adaptation"
+        },
+        {
+          "source": "tavernier-willoughby-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Names limits of survey measures and of generalising to culturally diverse groups.",
+          "source_excerpt": null
+        },
+        {
+          "source": "adler-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Evidence is cross-sectional and prospective, not experimental.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "Life stories are shaped by a culture's \"master narratives\", shared scripts for how a life should go; people whose lives depart from them, often people in marginalised positions, do extra work to tell their own story.",
+      "scope": "One framework paper and one study of 512 people; the life-course example is illustrative.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The data on deviating from scripts come mainly from one study."
+      ],
+      "evidence": [
+        {
+          "source": "mclean-syed-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines master narratives, including life-course scripts, and their limits on building a personal identity.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mclean-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People who told stories of deviating from master narratives were more often in structurally marginalised positions.",
+          "source_excerpt": null
+        },
+        {
+          "source": "hammack-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Treats identity as made manifest in a personal narrative tied to master narratives.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "On McAdams's view, the redemption story is a typically American script, also found in American legends, Hollywood films and TV; no study found tests whether redemption goes with well-being outside North America.",
+      "scope": "One author's book thesis about US culture.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "A view, read from the chapter abstract, not a tested finding."
+      ],
+      "evidence": [
+        {
+          "source": "mcadams-2006",
+          "stance": "supports",
+          "source_locator": "Chapter 1 abstract",
+          "evidence_summary": "Describes redemption as a narrative prototype found in American life stories and US popular culture.",
+          "source_excerpt": "a common narrative prototype found both in individual life stories and in such cultural sources as American legends and myths, Hollywood movies, and prime-time television"
+        },
+        {
+          "source": "mcadams-mclean-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Calls for more work on broad cultural contexts.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "statement": "Whether a coherent, well-structured story goes with well-being is contested: one study of students found coherence in identity-related stories linked to well-being, while a multi-lab study found structure a less reliable link and coherence did not rise in therapy.",
+      "scope": "Students and adults in therapy; different coherence measures across studies.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "The studies measure coherence in different ways, so they may not be comparing the same thing."
+      ],
+      "evidence": [
+        {
+          "source": "waters-fivush-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 103 students, coherent stories went with well-being when the stories were identity-related.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mclean-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Motivational and emotional themes, not structure, were the most reliable link to well-being.",
+          "source_excerpt": null
+        },
+        {
+          "source": "adler-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Coherence did not increase over therapy, while agency did.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "statement": "Telling a story of growth is not the same as growing: in one study, students' reported growth after a trauma did not match measured change and went with more distress; in a meta-analysis, finding benefits went with less depression but more intrusive and avoidant thoughts.",
+      "scope": "Students over two months; a meta-analysis of 87 cross-sectional studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The meta-analysis is all cross-sectional, so it shows links, not cause."
+      ],
+      "evidence": [
+        {
+          "source": "frazier-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-reported growth was mostly unrelated to actual growth and went with more distress.",
+          "source_excerpt": "perceived growth was associated with increased distress"
+        },
+        {
+          "source": "helgeson-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Benefit finding went with less depression and more well-being but also more intrusive and avoidant thoughts.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "statement": "In one study, concluding the self was \"damaged\" by a trauma, or \"a bad person\" after a wrong, was treated as unhealthy meaning-making; the \"bad person\" conclusion went with believing personality cannot change.",
+      "scope": "One study of 85 adults at one time point.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "The study defined these as unhealthy; it did not measure later outcomes.",
+        "The fixed-personality link is to \"bad person\" only, not to \"damaged\"."
+      ],
+      "evidence": [
+        {
+          "source": "lilgendahl-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines damaged-self and bad-self meaning-making as unhealthy; links believing personality is fixed to the bad self.",
+          "source_excerpt": "unhealthy meaning making was defined as viewing the self as damaged in traumas (damaged self) and as a bad person in transgressions (bad self)"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "statement": "Philosophers dispute that everyone lives life as a story: on Strawson's view some people have little sense of a past or future self and live well without a life story; Mackenzie and Poltera reply that weaving life together matters, but not under strict rules.",
+      "scope": "Philosophers' views, not tested in people.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Neither full text was read; both views come through abstracts and encyclopedias."
+      ],
+      "evidence": [
+        {
+          "source": "strawson-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues against the claims that everyone lives life as a narrative and that everyone ought to.",
+          "source_excerpt": null
+        },
+        {
+          "source": "iep-gotlib",
+          "stance": "supports",
+          "source_locator": "Section 5",
+          "evidence_summary": "Reports Strawson's view that there are good, deeply non-narrative ways to live.",
+          "source_excerpt": "there are deeply non-Narrative people and there are good ways to live that are deeply non-Narrative"
+        },
+        {
+          "source": "sep-shoemaker-2014",
+          "stance": "supports",
+          "source_locator": "Section 7",
+          "evidence_summary": "Describes Strawson's \"Episodics\", who have little sense that their self was there in the further past.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mackenzie-poltera-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defends narrative integration for a flourishing life while rejecting overly strict rules for it.",
+          "source_excerpt": "the capacity for narrative integration is important for a flourishing life"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "statement": "The life story is a rebuilt account of the past, not a record, and a self-told story can get the facts wrong; so seeing that a story can be told differently is not the same as making one up.",
+      "scope": "A careful reading of the definition and a philosophical point, not a tested claim.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Research does not show that retelling one's story is healthy."
+      ],
+      "evidence": [
+        {
+          "source": "mcadams-mclean-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes the past in the life story as reconstructed.",
+          "source_excerpt": "reconstructed past"
+        },
+        {
+          "source": "sep-shoemaker-2014",
+          "stance": "supports",
+          "source_locator": "Section 2.3",
+          "evidence_summary": "Notes, on the narrative criterion, that some self-told narratives get it wrong.",
+          "source_excerpt": "For surely we must allow that some narratives get it wrong"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "statement": "Right after a loss, trauma or crisis, pressing someone to find meaning or growth is not supported: reported growth can go with more distress, and how benefit-finding relates to well-being depends on how long it has been since the event.",
+      "scope": "An inference from studies of students after trauma and of people after stressful events.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Neither study tested prompting people to find meaning; the safety point is drawn from these links."
+      ],
+      "evidence": [
+        {
+          "source": "frazier-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Perceived growth went with more distress.",
+          "source_excerpt": null
+        },
+        {
+          "source": "helgeson-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Links between benefit finding and well-being depended on time since the stressful event began.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "Not everyone experiences life as a story; for someone who doesn't, a \"chapters\" lens may not fit, and on some philosophers' view that need not be a problem.",
+      "scope": "A philosophical view, not tested in people.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Rests on Strawson's view, reported in an encyclopedia and his abstract."
+      ],
+      "evidence": [
+        {
+          "source": "iep-gotlib",
+          "stance": "supports",
+          "source_locator": "Section 5",
+          "evidence_summary": "Reports Strawson's view that some good ways to live are deeply non-narrative.",
+          "source_excerpt": null
+        },
+        {
+          "source": "strawson-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Rejects the claim that each of us lives a narrative.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "statement": "When someone's life departs from the expected script (no partner or children, a migrant path, coming out, illness, an unusual career), measuring their story against that script is not a good fit; departing from it is linked to marginalised positions.",
+      "scope": "One study of 512 people and one framework paper; the examples are illustrative.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Both sources share an author."
+      ],
+      "evidence": [
+        {
+          "source": "mclean-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Deviating from master narratives was linked to structurally marginalised positions.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mclean-syed-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes master narratives as compulsory and as limiting how people can build their own identity.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "limitation",
+      "statement": "When going over one's life story keeps leading to \"I'm damaged\" or \"I'm a bad person\", more retelling is not the move; that kind of meaning-making is treated as unhealthy in research and the \"bad person\" view is linked to seeing personality as fixed.",
+      "scope": "One study of 85 adults, plus a meta-analysis of cross-sectional studies.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One small study; suggesting a professional when low mood lasts is standard care advice, not a finding."
+      ],
+      "evidence": [
+        {
+          "source": "lilgendahl-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Damaged-self and bad-self conclusions defined as unhealthy; fixed view of personality linked to the bad self.",
+          "source_excerpt": null
+        },
+        {
+          "source": "helgeson-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Benefit finding also went with more intrusive and avoidant thoughts.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "statement": "Myth: \"Everything happens for a reason, so find the silver lining.\" Correction: redemption themes go with well-being on average, but reported growth may not match real change and can go with more distress.",
+      "scope": "A popular belief, corrected with studies of students and people after stressful events.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "That some events have no good side is a reasonable reading, not a finding."
+      ],
+      "evidence": [
+        {
+          "source": "frazier-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Perceived growth was unrelated to actual growth and went with more distress.",
+          "source_excerpt": null
+        },
+        {
+          "source": "helgeson-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Benefit finding also went with more intrusive and avoidant thoughts.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "limitation",
+      "statement": "Myth: \"Your past makes you who you are, and that story can't change.\" Correction: the life story is a rebuilt, evolving account; in one therapy study, agency in people's stories rose over weeks.",
+      "scope": "A folk belief, corrected with the definition and one therapy study.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "The evidence for change is one small study of people in therapy."
+      ],
+      "evidence": [
+        {
+          "source": "mcadams-mclean-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines the life story as evolving and the past in it as reconstructed.",
+          "source_excerpt": null
+        },
+        {
+          "source": "adler-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Agency in people's stories increased over the course of therapy.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "limitation",
+      "statement": "Myth: \"A good life story is a happy one.\" Correction: redemption predicted well-being better than a story's overall positive tone, and exploring hard chapters in depth went with later maturity.",
+      "scope": "A popular belief, corrected with one 2001 study and one long-term sample of US women.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Links, not cause; both studies come from one connected group of labs."
+      ],
+      "evidence": [
+        {
+          "source": "mcadams-2001-redemption",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Redemption was a stronger predictor of well-being than overall emotional tone.",
+          "source_excerpt": null
+        },
+        {
+          "source": "pals-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Exploring hard experiences went with maturity in late midlife.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "limitation",
+      "statement": "\"Everyone needs one big story that ties their whole life together\" is disputed, not settled: some philosophers say so, others deny it, and in the data a tidy structure is not clearly the part that matters.",
+      "scope": "Philosophers' views plus mixed findings on coherence.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "The philosophy comes through abstracts and encyclopedias; the coherence data are mixed."
+      ],
+      "evidence": [
+        {
+          "source": "strawson-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues against the claim that we ought to live our lives as a narrative.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mackenzie-poltera-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defends weaving life together but rejects overly strict rules for self-told stories.",
+          "source_excerpt": null
+        },
+        {
+          "source": "waters-fivush-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Found coherence linked to well-being in students, the other side of the dispute.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-11T10:34:37.848889+00:00"
+  }
+}

@@ -1,0 +1,1183 @@
+{
+  "framework": {
+    "slug": "interpersonal-psychology",
+    "name": "Interpersonal and personality psychology",
+    "domain": "psychology",
+    "description": "Research on the stable ways people tend to think, feel and act across situations, and on how they relate to others: how they seek approval, handle conflict, give and take care, and protect their sense of worth in relationships.",
+    "purpose": "Identify recurring patterns in how a person relates to others and sees themselves, what each pattern protects or gains for them, and where it costs them, across work, friendships, family and partners.",
+    "limitations": "Traits describe tendencies, not fixed facts about a person, and behaviour depends heavily on the situation and culture. A pattern seen in one relationship may not hold in others. Zeph should not label a person's personality or assume why they relate as they do."
+  },
+  "item": {
+    "slug": "contingent-self-worth",
+    "name": "Worth that depends on results (contingent self-worth)",
+    "type": "construct"
+  },
+  "version": {
+    "definition": "Contingent self-worth is when a person's sense of being worthwhile as a whole person rises and falls with how they do in the particular areas they have staked it on, such as grades, looks, others' approval or beating others. It is about how much worth moves with results, not how high self-esteem is, and it is more than simply caring how things turn out.",
+    "explanation": "From the inside, a good result can feel like proof of being okay as a person, and a setback in the same area can feel like a verdict on the whole self, not only on that one task. Wanting to do well is ordinary; what marks this pattern is that the result changes how worthwhile someone feels. Zeph could explore whether a recent setback, such as a rejection, a bad grade or an unflattering photo, landed harder than they expected, which areas seem to carry the most weight for the person, what a setback there seems to say about them, how long the lift from a win lasts, and whether they feel differently about themselves in other parts of life.",
+    "mechanism": "Crocker and Park propose a loop: in a staked area, people take on the goal of proving they are good enough. A success brings a short lift and relief from worry, then the worry comes back and the chase starts again; this loop is a proposed explanation, not directly tested. What is measured is the swing: in daily-diary studies of US students who based worth on school, self-esteem dropped more after a bad grade or rejection, and in one small study rose more after an acceptance. Crocker and Park argue the short-term lift is often outweighed by long-term costs to learning, relationships and health. That cost side is contested: critics reply that chasing self-esteem can be healthy when aimed at good ends, and that people probably can't stop chasing it at all.",
+    "components": [
+      {
+        "name": "Areas worth is staked on",
+        "description": "The parts of life where results seem to count for the whole person. The main scale lists school, looks, others' approval, beating others, family support, God's love and virtue, but people can stake worth on other areas too."
+      },
+      {
+        "name": "Swings with results",
+        "description": "How far their sense of worth rises after a success and drops after a setback in those areas, apart from how high it usually is."
+      },
+      {
+        "name": "The goal of proving",
+        "description": "Crocker and Park's proposed aim of showing, again and again, that they are good enough in those areas."
+      }
+    ],
+    "indicators": [
+      "says one rejection or bad result in an area that matters to them makes them feel like a failure as a person, not just at that task",
+      "lets one grade, work review or job reply set how they feel about themselves for the whole day",
+      "says they felt on top of the world after a win, then soon needed the next one to feel okay about themselves",
+      "says they only feel good about themselves when they do better than others at work, sport or games",
+      "says one unflattering photo or a bad hair day ruins how they feel about themselves as a person",
+      "puts in more and more hours of study or work, says they feel worthless when the results are weak, and says the results aren't getting better",
+      "says they can't feel okay about themselves if someone they know thinks badly of them"
+    ],
+    "applicability": [
+      "When someone describes a setback in one area (a grade, a rejection, a work review, a photo, losing to someone) and talks about it as if it shows what they are worth as a person.",
+      "When how they feel about themselves seems to rise and fall with results in the same few areas, and the lift from a win fades fast.",
+      "When someone says they can only feel okay about themselves if they look good, are approved of, do well at school or work, or beat others.",
+      "When a person who usually seems confident describes crumbling or getting defensive after a blow in one area that matters to them."
+    ],
+    "limitations": [
+      "Not the same as wanting to do well: caring about a result, and feeling disappointed when it goes badly, is ordinary. The sign is that the result changes how worthwhile the person feels as a whole. Zeph should ask how a setback felt before assuming any stake.",
+      "Not the same as low self-esteem: this is about how much worth moves with results, not how high it is, and the two predict different problems. Unstable self-esteem swings from any cause; this swing is tied to results in staked areas. It is also often confused with perfectionism (very high standards), people-pleasing (keeping others happy, while approval is only one possible area) and shame (the painful feeling itself). Zeph should never equate it with narcissism.",
+      "Myth: only people with low self-esteem have fragile worth. People with high self-esteem can also have worth that hangs on results, and in one experiment they became less supportive after a threat in their staked area. But in other lab studies people with high self-esteem coped well with failure, so Zeph should not assume everyone with this pattern crashes the same way.",
+      "Myth: boosting self-esteem fixes problems. A major review found high self-esteem does little to cause better school or work results, relationships or health, though it is linked to feeling happier. Crocker and Park argue how worth is pursued matters more than how high it is, so Zeph should not try to pump up someone's self-esteem as the answer.",
+      "Myth: extra warmth only after success is harmless, and only criticism hurts. Parents' warmth that depends on success is linked to teens' inner pressure and to swinging between pride and shame. This is about warmth tied to success, not praise in general, and Zeph never passes a verdict on a person's parents.",
+      "Which way the parenting link runs is unsettled: most studies are one-time snapshots, and in two German teen samples followed over time, children's contingent worth predicted later conditional warmth from parents at least as much as the reverse. Zeph offers the parenting and teacher routes only as things that often go together, never as something a parent or teacher caused, and lets the person say whether any of it fits.",
+      "There is no good evidence that this pattern adds to depression risk beyond low self-esteem. Zeph never links someone's contingent worth to depression or any other condition.",
+      "It is a matter of degree, not a type of person: very few people seem to have worth that rests on nothing at all. Zeph should not label someone or treat having stakes as a flaw; what matters is whether the swings cost the person something they care about.",
+      "Most of this research uses US college students and questionnaires, and most findings on costs (more time and money spent, bigger drops) come from one lab and show links, not causes. Crocker and Park see chasing self-esteem as partly rooted in American culture, and Heine and colleagues argue the need for positive self-regard is not universal, so working hard to meet a family's or community's hopes may fit a person's culture and is not a problem in itself.",
+      "In Crocker's lab's data, worth based on outside validation went with more problems than worth based on virtue or faith, but this rests partly on unpublished data and Crocker and Park think many costs remain whatever the area. Zeph never suggests a person move their worth to virtue or faith.",
+      "Rousseau's ideas about rivalry are a 1762 theory of education, not evidence, and no source links him to this research. They speak only to worth staked on approval or beating others, and Zeph offers them as one way of seeing it (\"on Rousseau's view...\"), never as a finding."
+    ],
+    "aliases": [
+      "contingencies of self-worth",
+      "contingent self-esteem",
+      "conditional self-worth",
+      "self-worth that depends on performance",
+      "feeling only as good as your last result"
+    ],
+    "origins": [
+      {
+        "route": "Warmth that came mostly after success",
+        "looked_like": "A parent was often especially warm, proud and affectionate after good marks, wins or good behaviour, so doing well could start to feel like the way to be loved. This often goes with worth that depends on results, though the link can run both ways.",
+        "fact_check_id": "FC-011"
+      },
+      {
+        "route": "Warmth withdrawn after falling short",
+        "looked_like": "A parent could go cool, distant or quietly disappointed when the child didn't meet expectations, so falling short could feel like losing some love. This often goes with worth that depends on results; which comes first is unsettled.",
+        "fact_check_id": "FC-010"
+      },
+      {
+        "route": "Teachers whose warmth depended on results",
+        "looked_like": "At school, teachers seemed warmer to pupils who did well and cooler to those who struggled, so marks could start to feel like a measure of the whole person. In one large study of teens this often went with worth staked on school.",
+        "fact_check_id": "FC-012"
+      },
+      {
+        "route": "Raised on rivalry and comparison (Rousseau's view)",
+        "looked_like": "On Rousseau's view, a childhood of being measured against siblings or classmates, with prizes for coming first, can plant a need to be preferred over others. This is a philosopher's view about worth staked on approval or beating others, not a finding.",
+        "fact_check_id": "FC-016"
+      }
+    ],
+    "content": {}
+  },
+  "links": {},
+  "sources": [
+    {
+      "key": "crocker-wolfe-2001",
+      "title": "Contingencies of self-worth",
+      "authors": [
+        "Jennifer Crocker",
+        "Connie T. Wolfe"
+      ],
+      "publication_year": 2001,
+      "type": "review",
+      "doi": "10.1037/0033-295x.108.3.593",
+      "url": "https://doi.org/10.1037/0033-295x.108.3.593",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Review"
+      }
+    },
+    {
+      "key": "crocker-park-2004",
+      "title": "The Costly Pursuit of Self-Esteem",
+      "authors": [
+        "Jennifer Crocker",
+        "Lora E. Park"
+      ],
+      "publication_year": 2004,
+      "type": "review",
+      "doi": "10.1037/0033-2909.130.3.392",
+      "url": "https://doi.org/10.1037/0033-2909.130.3.392",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "crocker-luhtanen-cooper-bouvrette-2003",
+      "title": "Contingencies of Self-Worth in College Students: Theory and Measurement",
+      "authors": [
+        "Jennifer Crocker",
+        "Riia K. Luhtanen",
+        "M. Lynne Cooper",
+        "Alexandra Bouvrette"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.85.5.894",
+      "url": "https://doi.org/10.1037/0022-3514.85.5.894",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "crocker-luhtanen-2003",
+      "title": "Level of Self-Esteem and Contingencies of Self-Worth: Unique Effects on Academic, Social, and Financial Problems in College Students",
+      "authors": [
+        "Jennifer Crocker",
+        "Riia K. Luhtanen"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1177/0146167203029006003",
+      "url": "https://doi.org/10.1177/0146167203029006003",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "crocker-sommers-luhtanen-2002",
+      "title": "Hopes Dashed and Dreams Fulfilled: Contingencies of Self-Worth and Graduate School Admissions",
+      "authors": [
+        "Jennifer Crocker",
+        "Samuel R. Sommers",
+        "Riia K. Luhtanen"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.1177/01461672022812012",
+      "url": "https://doi.org/10.1177/01461672022812012",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "crocker-karpinski-quinn-chase-2003",
+      "title": "When Grades Determine Self-Worth: Consequences of Contingent Self-Worth for Male and Female Engineering and Psychology Majors",
+      "authors": [
+        "Jennifer Crocker",
+        "Andrew Karpinski",
+        "Diane M. Quinn",
+        "Sara K. Chase"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.85.3.507",
+      "url": "https://doi.org/10.1037/0022-3514.85.3.507",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "park-crocker-2005",
+      "title": "Interpersonal Consequences of Seeking Self-Esteem",
+      "authors": [
+        "Lora E. Park",
+        "Jennifer Crocker"
+      ],
+      "publication_year": 2005,
+      "type": "journal_article",
+      "doi": "10.1177/0146167205277206",
+      "url": "https://doi.org/10.1177/0146167205277206",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "park-crocker-kiefer-2007",
+      "title": "Contingencies of Self-Worth, Academic Failure, and Goal Pursuit",
+      "authors": [
+        "Lora E. Park",
+        "Jennifer Crocker",
+        "Amy K. Kiefer"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1177/0146167207305538",
+      "url": "https://doi.org/10.1177/0146167207305538",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "sowislo-orth-meier-2014",
+      "title": "What constitutes vulnerable self-esteem? Comparing the prospective effects of low, unstable, and contingent self-esteem on depressive symptoms",
+      "authors": [
+        "Julia Friederike Sowislo",
+        "Ulrich Orth",
+        "Laurenz L. Meier"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1037/a0037770",
+      "url": "https://doi.org/10.1037/a0037770",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Abnormal Psychology"
+      }
+    },
+    {
+      "key": "liu-huang-2018",
+      "title": "Contingencies of Self-Worth on Positive and Negative Events and Their Relationships to Depression",
+      "authors": [
+        "Cheng-Hong Liu",
+        "Po-Sheng Huang"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.3389/fpsyg.2018.02372",
+      "url": "https://doi.org/10.3389/fpsyg.2018.02372",
+      "publisher": "Frontiers Media SA",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology"
+      }
+    },
+    {
+      "key": "haines-schutte-2023",
+      "title": "Parental conditional regard: A meta‐analysis",
+      "authors": [
+        "Jolene E. Haines",
+        "Nicola S. Schutte"
+      ],
+      "publication_year": 2023,
+      "type": "meta_analysis",
+      "doi": "10.1002/jad.12111",
+      "url": "https://doi.org/10.1002/jad.12111",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Adolescence"
+      }
+    },
+    {
+      "key": "lavrijsen-2023",
+      "title": "When Insecure Self-Worth Drains Students’ Energy: Academic Contingent Self-Esteem and Parents’ and Teachers’ Perceived Conditional Regard as Predictors of School Burnout",
+      "authors": [
+        "Jeroen Lavrijsen",
+        "Bart Soenens",
+        "Maarten Vansteenkiste",
+        "Karine Verschueren"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1007/s10964-023-01749-y",
+      "url": "https://doi.org/10.1007/s10964-023-01749-y",
+      "publisher": "Springer Science and Business Media LLC",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Youth and Adolescence"
+      }
+    },
+    {
+      "key": "assor-roth-deci-2004",
+      "title": "The Emotional Costs of Parents' Conditional Regard: A Self‐Determination Theory Analysis",
+      "authors": [
+        "Avi Assor",
+        "Guy Roth",
+        "Edward L. Deci"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1111/j.0022-3506.2004.00256.x",
+      "url": "https://doi.org/10.1111/j.0022-3506.2004.00256.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality"
+      }
+    },
+    {
+      "key": "brueckmann-2023",
+      "title": "What if parental love is conditional …? Children’s self-esteem profiles and their relationship with parental conditional regard and self-kindness",
+      "authors": [
+        "Malin Brueckmann",
+        "Ziwen Teuber",
+        "Jelena Hollmann",
+        "Elke Wild"
+      ],
+      "publication_year": 2023,
+      "type": "journal_article",
+      "doi": "10.1186/s40359-023-01380-3",
+      "url": "https://doi.org/10.1186/s40359-023-01380-3",
+      "publisher": "Springer Science and Business Media LLC",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "BMC Psychology"
+      }
+    },
+    {
+      "key": "assor-tal-2012",
+      "title": "When parents’ affection depends on child's achievement: Parental conditional positive regard, self‐aggrandizement, shame and coping in adolescents",
+      "authors": [
+        "Avi Assor",
+        "Karen Tal"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1016/j.adolescence.2011.10.004",
+      "url": "https://doi.org/10.1016/j.adolescence.2011.10.004",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Adolescence"
+      }
+    },
+    {
+      "key": "roth-2009",
+      "title": "The emotional and academic consequences of parental conditional regard: Comparing conditional positive regard, conditional negative regard, and autonomy support as parenting practices",
+      "authors": [
+        "Guy Roth",
+        "Avi Assor",
+        "Christopher P. Niemiec",
+        "Richard M. Ryan",
+        "Edward L. Deci"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1037/a0015272",
+      "url": "https://doi.org/10.1037/a0015272",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Developmental Psychology"
+      }
+    },
+    {
+      "key": "otterpohl-2021",
+      "title": "Clarifying the connection between parental conditional regard and contingent self‐esteem: An examination of cross‐lagged relations in early adolescence",
+      "authors": [
+        "Nantje Otterpohl",
+        "Samira Bruch",
+        "Joachim Stiensmeier‐Pelster",
+        "Teresa Steffgen",
+        "Claudia Schöne",
+        "Malte Schwinger"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1111/jopy.12631",
+      "url": "https://doi.org/10.1111/jopy.12631",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality"
+      }
+    },
+    {
+      "key": "dubois-flay-2004",
+      "title": "The Healthy Pursuit of Self-Esteem: Comment on and Alternative to the Crocker and Park (2004) Formulation",
+      "authors": [
+        "David L. DuBois",
+        "Brian R. Flay"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1037/0033-2909.130.3.415",
+      "url": "https://doi.org/10.1037/0033-2909.130.3.415",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "pyszczynski-cox-2004",
+      "title": "Can We Really Do Without Self-Esteem? Comment on Crocker and Park (2004)",
+      "authors": [
+        "Tom Pyszczynski",
+        "Cathy Cox"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1037/0033-2909.130.3.425",
+      "url": "https://doi.org/10.1037/0033-2909.130.3.425",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "heine-1999",
+      "title": "Is there a universal need for positive self-regard?",
+      "authors": [
+        "Steven J. Heine",
+        "Darrin R. Lehman",
+        "Hazel Rose Markus",
+        "Shinobu Kitayama"
+      ],
+      "publication_year": 1999,
+      "type": "journal_article",
+      "doi": "10.1037/0033-295X.106.4.766",
+      "url": "https://doi.org/10.1037/0033-295X.106.4.766",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Review"
+      }
+    },
+    {
+      "key": "baumeister-2003",
+      "title": "Does High Self-Esteem Cause Better Performance, Interpersonal Success, Happiness, or Healthier Lifestyles?",
+      "authors": [
+        "Roy F. Baumeister",
+        "Jennifer D. Campbell",
+        "Joachim I. Krueger",
+        "Kathleen D. Vohs"
+      ],
+      "publication_year": 2003,
+      "type": "review",
+      "doi": "10.1111/1529-1006.01431",
+      "url": "https://doi.org/10.1111/1529-1006.01431",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science in the Public Interest"
+      }
+    },
+    {
+      "key": "james-1890",
+      "title": "The Principles of Psychology, chapter X: The Consciousness of Self",
+      "authors": [
+        "William James"
+      ],
+      "publication_year": 1890,
+      "type": "book_chapter",
+      "doi": null,
+      "url": "https://psychclassics.yorku.ca/James/Principles/prin10.htm",
+      "publisher": "Henry Holt and Company",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "read_via": "Classics in the History of Psychology (York University)"
+      }
+    },
+    {
+      "key": "rousseau-emile",
+      "title": "Emile, or Education (tr. Barbara Foxley)",
+      "authors": [
+        "Jean-Jacques Rousseau"
+      ],
+      "publication_year": 1911,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.gutenberg.org/ebooks/5427",
+      "publisher": "J. M. Dent & Sons (Everyman)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Barbara Foxley",
+        "original_year": "1762",
+        "read_via": "Project Gutenberg"
+      }
+    },
+    {
+      "key": "bertram-sep-rousseau",
+      "title": "Jean Jacques Rousseau",
+      "authors": [
+        "Christopher Bertram"
+      ],
+      "publication_year": 2023,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/rousseau/",
+      "publisher": "Stanford University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2010-09-27",
+        "entry_updated": "2023-04-21"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "Contingent self-worth means a person's overall sense of being worthwhile rises and falls with success or failure in the areas they have staked it on, so a setback there can feel like a verdict on the whole person.",
+      "scope": "Adults and teens; the idea goes back to William James and is used by several research teams.",
+      "limitations": [
+        "\"A verdict on the whole person\" is Crocker and Park's description, not something measured."
+      ],
+      "evidence": [
+        {
+          "source": "crocker-wolfe-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Builds a model of self-esteem around contingencies, following James: self-esteem rises and falls with successes and failures in staked areas.",
+          "source_excerpt": "self-esteem rises and falls around its typical level in response to successes and failures in domains on which one has staked self-worth"
+        },
+        {
+          "source": "james-1890",
+          "stance": "supports",
+          "source_locator": "Chapter X, pp. 310-311",
+          "evidence_summary": "James's founding description: how we feel about ourselves depends on what we back ourselves to be and do.",
+          "source_excerpt": "our self-feeling in this world depends entirely on what we back ourselves to be and do"
+        },
+        {
+          "source": "sowislo-orth-meier-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An independent team defines contingency as how much self-esteem moves with self-relevant events.",
+          "source_excerpt": "the degree to which self-esteem fluctuates in response to self-relevant events"
+        },
+        {
+          "source": "crocker-park-2004",
+          "stance": "supports",
+          "source_locator": "p. 393",
+          "evidence_summary": "In staked areas, success and failure spread to how worthwhile the whole person feels.",
+          "source_excerpt": "generalize to the worth and value of the whole person"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "The main research scale measures seven areas worth can rest on: school, looks, others' approval, beating others, family support, God's love and virtue. They run from more external (needing others' validation) to more internal.",
+      "scope": "One scale built with 1,418 US college students.",
+      "limitations": [
+        "People in other cultures may stake worth on other areas, and these seven are examples, not the only areas possible."
+      ],
+      "evidence": [
+        {
+          "source": "crocker-luhtanen-cooper-bouvrette-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Builds the scale and names seven sources of self-esteem on an external-to-internal line.",
+          "source_excerpt": null
+        },
+        {
+          "source": "crocker-park-2004",
+          "stance": "supports",
+          "source_locator": "Contingencies of self-worth section",
+          "evidence_summary": "External contingencies such as looks, approval, competition and school need validation from others; virtue and faith are internal.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "How much worth depends on results is different from how high self-esteem is: someone can have high self-esteem that is still fragile, and the two predict different problems.",
+      "scope": "Student and adult samples, questionnaire-based.",
+      "limitations": [
+        "\"Fragile\" is a theoretical label."
+      ],
+      "evidence": [
+        {
+          "source": "crocker-luhtanen-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Low self-esteem predicted social problems; school and looks contingencies predicted academic and money problems beyond level of self-esteem.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sowislo-orth-meier-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Measured level, instability and contingency separately; they behaved differently.",
+          "source_excerpt": null
+        },
+        {
+          "source": "crocker-wolfe-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Shifts attention from the level of self-esteem to what it is contingent on.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "Crocker and Park propose that in staked areas people take on the goal of proving their worth; a success brings a short lift and relief from worry, the worry comes back, and the chase starts again.",
+      "scope": "A theoretical model; the short lift is measured, the return of the worry is not directly tested.",
+      "limitations": [
+        "A proposed explanation, not a tested loop."
+      ],
+      "evidence": [
+        {
+          "source": "crocker-park-2004",
+          "stance": "supports",
+          "source_locator": "p. 394",
+          "evidence_summary": "Describes the cycle of relief and returning anxiety in the pursuit of self-esteem.",
+          "source_excerpt": "Although success momentarily relieves the anxiety, it eventually returns"
+        },
+        {
+          "source": "crocker-wolfe-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The contingencies model the proposal builds on.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "In daily-diary studies of US students, those who based worth on school had bigger self-esteem rises on acceptance days and bigger drops on rejection days; in a second study, it made the drop after a bad grade bigger.",
+      "scope": "Two small US student samples (32 graduate school applicants; 122 majors), one lab.",
+      "limitations": [
+        "In the larger study only the drop after a bad grade was bigger, not the rise after a good one."
+      ],
+      "evidence": [
+        {
+          "source": "crocker-sommers-luhtanen-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Applicants high in school contingency had bigger rises on acceptance days and bigger drops on rejection days.",
+          "source_excerpt": null
+        },
+        {
+          "source": "crocker-karpinski-quinn-chase-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Basing self-esteem on school made the effect of bad grades bigger.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "In a study following 642 US first-year students, basing worth on school predicted more academic and money problems that year, and basing it on looks predicted money problems, beyond level of self-esteem and personality.",
+      "scope": "One study of US first-year students, self-reported problems.",
+      "limitations": [
+        "Predicted, not shown to cause."
+      ],
+      "evidence": [
+        {
+          "source": "crocker-luhtanen-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "School contingency predicted academic and financial problems; looks contingency predicted financial problems, after controlling for personality.",
+          "source_excerpt": null
+        },
+        {
+          "source": "crocker-park-2004",
+          "stance": "supports",
+          "source_locator": "Costs section",
+          "evidence_summary": "Summarises the same study.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "In one lab experiment, people with high but school-based self-esteem who had just been told they failed were less supportive to a partner sharing a problem, and the partner liked them less.",
+      "scope": "One experiment with students; the effect followed a threat in the staked area.",
+      "limitations": [
+        "Not replicated in the sources read."
+      ],
+      "evidence": [
+        {
+          "source": "park-crocker-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "High self-esteem, highly contingent people under threat felt and were seen as less supportive and less likeable.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "In US students, those who based worth on school spent more time studying without getting better grades, and those who based it on looks spent more time shopping for clothes and partying.",
+      "scope": "US first-year college students, self-reported time use.",
+      "limitations": [
+        "The \"no better grades\" detail is known through Crocker and Park's summary of their own lab's data."
+      ],
+      "evidence": [
+        {
+          "source": "crocker-luhtanen-cooper-bouvrette-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Contingencies measured before college predicted how students spent their time in their first year.",
+          "source_excerpt": null
+        },
+        {
+          "source": "crocker-park-2004",
+          "stance": "supports",
+          "source_locator": "Costs section",
+          "evidence_summary": "Students basing worth on school studied more without better grades; those basing it on looks shopped and partied more.",
+          "source_excerpt": "spend more time studying but do not get better grades"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Parents' warmth that depends on the child meeting expectations (more affection after success, or affection withdrawn after falling short) often goes with more contingent self-esteem, in a meta-analysis, a large two-wave teen study and students' recall.",
+      "scope": "Teens and students in several countries; all reports of parenting come from the children.",
+      "limitations": [
+        "Mostly one-time snapshots and child reports; the link may run as much from child to parent (FC-017), so it is a possible route, not a cause."
+      ],
+      "evidence": [
+        {
+          "source": "haines-schutte-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across 31 samples, parents' conditional regard was linked to contingent self-esteem (r = .29).",
+          "source_excerpt": null
+        },
+        {
+          "source": "lavrijsen-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 3,409 Flemish teens, parents' conditional regard went with school-based contingent self-esteem and burnout.",
+          "source_excerpt": null
+        },
+        {
+          "source": "assor-roth-deci-2004",
+          "stance": "supports",
+          "source_locator": "Abstract, Study 2",
+          "evidence_summary": "Students' recall of parents' conditional regard related to swings in self-esteem.",
+          "source_excerpt": "fluctuations in self-esteem"
+        },
+        {
+          "source": "brueckmann-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 587 German teens over two waves, parents' conditional regard went with less secure self-esteem profiles.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Parents' extra warmth after success is linked to teens feeling inner pressure, swinging between feeling great after success and shame after failure, and over-investing in work; in a large Flemish sample it was most linked to school-based contingent self-esteem.",
+      "scope": "Israeli and Flemish teens, self-reports.",
+      "limitations": [
+        "The swing finding is from one one-time sample of 153 teens; linked to, not shown to cause."
+      ],
+      "evidence": [
+        {
+          "source": "assor-tal-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Mothers' conditional positive regard went with self-aggrandizement after success, shame after failure and compulsive over-investment.",
+          "source_excerpt": null
+        },
+        {
+          "source": "roth-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Conditional positive regard predicted feelings of internal compulsion in Israeli ninth graders.",
+          "source_excerpt": "predicts feelings of internal compulsion"
+        },
+        {
+          "source": "lavrijsen-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Positive conditional regard contributed most strongly to contingent self-esteem.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "In one large study of Belgian teens, teachers whose warmth depended on pupils' results were linked to school-based contingent self-esteem, which went with school burnout over a year.",
+      "scope": "One study of 3,409 Flemish teens over one school year; teens reported on teachers and themselves.",
+      "limitations": [
+        "A single study; a link in a statistical model, not proof of cause."
+      ],
+      "evidence": [
+        {
+          "source": "lavrijsen-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Parent and teacher conditional regard both contributed to burnout, partly through school-based contingent self-esteem.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "finding",
+      "epistemic_status": "theoretical",
+      "statement": "On Rousseau's view, raising children through rivalry and comparison plants vanity and envy; he wanted no comparison with other children, and scholars read his education as setting a child's need for regard on a non-competitive footing.",
+      "scope": "A 1762 philosopher's theory of education; bears only on worth staked on approval or beating others.",
+      "limitations": [
+        "A view, not evidence, and only a parallel: no source links Rousseau to this research."
+      ],
+      "evidence": [
+        {
+          "source": "rousseau-emile",
+          "stance": "supports",
+          "source_locator": "Book III",
+          "evidence_summary": "Rousseau rules out comparison and rivalry in raising his pupil.",
+          "source_excerpt": "let there be no comparison with other children, no rivalry, no competition"
+        },
+        {
+          "source": "bertram-sep-rousseau",
+          "stance": "supports",
+          "source_locator": "Section on amour-propre and education",
+          "evidence_summary": "Reads Emile as setting the pupil's amour-propre on a non-competitive basis.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Which way the parenting link runs is unsettled: most studies are one-time snapshots, and in two German teen samples followed over time, children's contingent self-esteem predicted later conditional warmth from parents at least as much as the reverse.",
+      "scope": "Two samples of German high-school students (188 and 202), reporting on their parents.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "otterpohl-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Found several paths from contingent self-esteem to parents' conditional regard and some the other way.",
+          "source_excerpt": "children high in CSE may lead their parents to engage in PCR"
+        },
+        {
+          "source": "haines-schutte-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reports associations, not causal effects.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "There is no good evidence that contingent self-worth adds to depression risk beyond low self-esteem: in two studies over time, level of self-esteem predicted later low mood but contingency did not.",
+      "scope": "Two studies over time of adults and young adults (Sowislo et al.), plus a one-time study of Taiwanese students and a study of US students.",
+      "limitations": [
+        "One earlier study reportedly found otherwise but is known only second-hand."
+      ],
+      "evidence": [
+        {
+          "source": "sowislo-orth-meier-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-esteem level, not contingency, predicted later depressive symptoms.",
+          "source_excerpt": "no evidence for a vulnerability effect of self-esteem contingency"
+        },
+        {
+          "source": "liu-huang-2018",
+          "stance": "supports",
+          "source_locator": "Results and discussion",
+          "evidence_summary": "In 393 Taiwanese students, contingency explained under 10% of depression.",
+          "source_excerpt": null
+        },
+        {
+          "source": "crocker-karpinski-quinn-chase-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Instability of self-esteem, not contingency, predicted rising symptoms.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "mechanism",
+      "epistemic_status": "contested",
+      "statement": "Crocker and Park argue the short-term lift from proving yourself in a staked area is often outweighed by long-term costs to learning, relationships, self-control and health; critics argue the pursuit can be healthy or is unavoidable.",
+      "scope": "The cost side rests mostly on one lab's studies of US students; the other side on published commentary.",
+      "limitations": [
+        "Contested: present both sides."
+      ],
+      "evidence": [
+        {
+          "source": "crocker-park-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "States the cost argument.",
+          "source_excerpt": "The short-term emotional benefits of pursuing self-esteem are often outweighed by long-term costs"
+        },
+        {
+          "source": "dubois-flay-2004",
+          "stance": "contradicts",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues the pursuit of self-esteem can be healthy when aimed at good ends.",
+          "source_excerpt": null
+        },
+        {
+          "source": "pyszczynski-cox-2004",
+          "stance": "qualifies",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues people probably cannot stop pursuing self-esteem.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Most of this research uses US college students and questionnaires; Crocker and Park see chasing self-esteem as partly rooted in American culture, and Heine and colleagues argue the need for positive self-regard is not universal.",
+      "scope": "Applies to the whole research area.",
+      "limitations": [
+        "The culture argument is theory plus cross-cultural comparison, not a direct test."
+      ],
+      "evidence": [
+        {
+          "source": "crocker-luhtanen-cooper-bouvrette-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The scale was built with US college students.",
+          "source_excerpt": null
+        },
+        {
+          "source": "crocker-park-2004",
+          "stance": "supports",
+          "source_locator": "Cultural Roots of the American Pursuit of Self-Esteem",
+          "evidence_summary": "Links the pursuit of self-esteem to American cultural ideas.",
+          "source_excerpt": null
+        },
+        {
+          "source": "heine-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Argues the need for positive self-regard is rooted in North American culture, not universal.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "In Crocker's lab's data, basing worth on outside validation (looks, approval, beating others, grades) went with more problems than basing it on virtue or faith, though Crocker and Park think many costs remain whatever the area.",
+      "scope": "US first-year students in one lab.",
+      "limitations": [
+        "Rests partly on unpublished data known only through the review."
+      ],
+      "evidence": [
+        {
+          "source": "crocker-park-2004",
+          "stance": "supports",
+          "source_locator": "Internal versus external contingencies",
+          "evidence_summary": "External contingencies went with more problems; internal ones with fewer; many costs may hold for any area.",
+          "source_excerpt": null
+        },
+        {
+          "source": "crocker-luhtanen-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "School and looks contingencies predicted problems.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "Very few people seem to have self-worth that rests on nothing, so contingent self-worth is a matter of degree, not a type of person.",
+      "scope": "Based on Crocker's lab's work with US students.",
+      "limitations": [
+        "The supporting count comes from unpublished data reported in the review."
+      ],
+      "evidence": [
+        {
+          "source": "crocker-park-2004",
+          "stance": "supports",
+          "source_locator": "Is noncontingent self-esteem possible?",
+          "evidence_summary": "Very few people appear to have noncontingent self-esteem.",
+          "source_excerpt": "Research has identified very few people who appear to have noncontingent self-esteem"
+        },
+        {
+          "source": "crocker-wolfe-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Raises whether anyone has noncontingent self-esteem as an open question.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "In two lab studies, students with low self-esteem whose worth rested on school felt worse after a failure and stopped caring about looking competent, while those with high self-esteem and the same stake showed a slight boost.",
+      "scope": "One paper, one lab, students given failure feedback in the lab.",
+      "limitations": [
+        "Shows effects depend on self-esteem level; not everyone with contingent worth reacts the same way."
+      ],
+      "evidence": [
+        {
+          "source": "park-crocker-kiefer-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Low self-esteem, school-contingent students had lower mood and less wish to seem competent after failure; high self-esteem ones a slight boost.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Raising self-esteem does not by itself fix problems: a major review found high self-esteem does little to cause better school or work results, relationships or health, and Crocker and Park argue how worth is pursued matters more than how high it is.",
+      "scope": "The review is about level of self-esteem, not contingency.",
+      "limitations": [
+        "High self-esteem is still linked to happiness and to keeping going after failure."
+      ],
+      "evidence": [
+        {
+          "source": "baumeister-2003",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Found no evidence that boosting self-esteem causes benefits; benefits limited to initiative and pleasant feelings.",
+          "source_excerpt": null
+        },
+        {
+          "source": "crocker-park-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "How people strive for self-esteem matters more than its level.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Fragile worth is not only a low-self-esteem problem: people with high self-esteem can also have worth that hangs on results, and in one experiment they became less supportive after a threat in their staked area.",
+      "scope": "Student samples; the threat experiment is one study.",
+      "limitations": [
+        "Another study found high-self-esteem contingent students coped well with failure (FC-026)."
+      ],
+      "evidence": [
+        {
+          "source": "crocker-wolfe-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Treats level and contingency as separate.",
+          "source_excerpt": null
+        },
+        {
+          "source": "park-crocker-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "High self-esteem, highly contingent people became less supportive under threat.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sowislo-orth-meier-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Measures level and contingency as separate things.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Extra warmth only after success is not simply harmless: parents' conditional positive regard is linked to teens' inner pressure and to swinging between pride and shame.",
+      "scope": "Teen self-reports in Israel and Belgium, mostly one-time snapshots.",
+      "limitations": [
+        "About warmth that depends on success, not praise in general; direction unsettled (FC-017)."
+      ],
+      "evidence": [
+        {
+          "source": "roth-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Even conditional positive regard had emotional and academic costs compared with autonomy support.",
+          "source_excerpt": null
+        },
+        {
+          "source": "assor-tal-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The practice, though it seems harmless, carried emotional and coping costs.",
+          "source_excerpt": "although seemingly benign"
+        },
+        {
+          "source": "lavrijsen-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Positive conditional regard was most strongly linked to contingent self-esteem.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-11T10:34:37.848889+00:00"
+  }
+}

@@ -1,0 +1,1491 @@
+{
+  "framework": {
+    "slug": "interpersonal-psychology",
+    "name": "Interpersonal and personality psychology",
+    "domain": "psychology",
+    "description": "Research on the stable ways people tend to think, feel and act across situations, and on how they relate to others: how they seek approval, handle conflict, give and take care, and protect their sense of worth in relationships.",
+    "purpose": "Identify recurring patterns in how a person relates to others and sees themselves, what each pattern protects or gains for them, and where it costs them, across work, friendships, family and partners.",
+    "limitations": "Traits describe tendencies, not fixed facts about a person, and behaviour depends heavily on the situation and culture. A pattern seen in one relationship may not hold in others. Zeph should not label a person's personality or assume why they relate as they do."
+  },
+  "item": {
+    "slug": "self-knowledge-blind-spots",
+    "name": "What others see in us that we don't (self-knowledge blind spots)",
+    "type": "mechanism"
+  },
+  "version": {
+    "definition": "Parts of how someone comes across that people who know them see, often in agreement with each other, but that the person does not see in themselves. One model, the self-other knowledge asymmetry model, proposes that people know their hard-to-see inner states, like worry, best, while others may judge traits that are highly valued or disliked, like how clever or rude someone is, as well or better.",
+    "explanation": "From the inside, a blind spot feels like nothing at all: people have direct access to their own thoughts and good intentions, so their own view feels complete, and feedback that doesn't match it can feel unfair or puzzling. Research suggests this is ordinary and partial: most people's self-view is largely accurate, and they do have some sense of how others see them. Zeph could explore what exactly others said and what they saw the person do, whether the gap is about inner states (where the person likely knows best) or about outward behaviour, and whether the people giving the feedback are frank or fond of them. It is also worth asking what the person sees in themselves that others may miss, since each view catches things the other doesn't.",
+    "mechanism": "Two kinds of barrier are proposed. The first is missing information: people can't watch themselves from outside, much of the mind is not open to looking inward, and when people explain their own reasons they can settle on reasons that are easy to put into words rather than the real ones. The second is motive: wanting to keep a good view of themselves. On top of this, people tend to judge themselves by their intentions but others by what they do, and to trust that inner view. Honest feedback can also be scarce, because people dislike passing on bad news and people who like someone describe them kindly, and a person's sense of how others see them seems to lean heavily on how they see themselves, though people do have some real sense of how others see them. In the short term this keeps a comfortable, familiar self-view; over time it can mean little ever arrives to correct the gap, so it may stay in place.",
+    "components": [
+      {
+        "name": "Missing information",
+        "description": "People can't see their own face, tone or habits from outside, and much of what drives them is not open to looking inward."
+      },
+      {
+        "name": "Protecting a good self-view",
+        "description": "A proposed motive: wanting to think well of oneself can make unwelcome information easier to overlook."
+      },
+      {
+        "name": "Trusting the inner view",
+        "description": "Judging oneself by intentions and others by actions, and treating one's own thoughts as the real self (the introspection illusion)."
+      },
+      {
+        "name": "Scarce honest feedback",
+        "description": "Others are reluctant to pass on bad news and describe people they like kindly, so the information may not reach the person."
+      },
+      {
+        "name": "Which traits are hard to see",
+        "description": "One model suggests the gap is more likely on highly valued or disliked traits than on inner states like worry."
+      }
+    ],
+    "indicators": [
+      "is surprised or hurt when several different people say the same thing about how they come across, such as \"you interrupt\" or \"you seem cold\"",
+      "says \"they don't know the real me\" and points to their good intentions when others react to something they did",
+      "spots bias quickly in other people's views but describes their own view as just seeing things clearly",
+      "is thrown when a friend and a coworker describe them very differently, having assumed everyone sees them the same way",
+      "gives a confident account of why they keep choosing something, while friends point to a different reason they keep noticing"
+    ],
+    "applicability": [
+      "When a person reports feedback from several people (a review at work, a partner and a friend) that doesn't match how they see themselves, and they are puzzled or hurt by it.",
+      "When they say others misread them and point to what they meant rather than what they did.",
+      "When they ask how they come across, or want help seeing what others might see in them.",
+      "When they wonder why people react to them in a way they don't understand, at work, with friends, family or a partner."
+    ],
+    "limitations": [
+      "Little is known about how this develops. The two origins listed are Adam Smith's and Joseph Butler's views, not research findings, and the studies are almost all of adults at one point in time. Zeph never suggests or guesses where a person's blind spot came from beyond these two views, and offers them only as views, and only if the person is wondering where it comes from; Zeph never assumes either one applies to them.",
+      "Others are not neutral judges: liking someone colours how they are described, and no single view, the person's own or anyone else's, knows them best. Zeph never treats others' feedback, even from several people, as the truth; the person knows their inner states best and may be right.",
+      "Myth: \"nobody knows you better than you know yourself.\" Studies found close others predicted everyday behaviour about as well as the person did and judged some valued traits as well or better, but this does not mean others know a person better overall; each view sees things the other misses.",
+      "Myth: \"look inward hard enough and you'll find the truth.\" Research suggests looking inward gives poor access to many mental processes and analysing reasons can mislead, so watching one's behaviour and others' reactions helps too. This does not make journaling or reflection useless.",
+      "Myth: people with strong blind spots, such as people high in narcissistic traits, have no idea how others see them. In one set of studies they understood others saw them less positively than they saw themselves. Zeph never uses this or any other label about a person.",
+      "A blind spot does not mean a person is secretly worse than they think. Misjudging how we come across can run the other way: after a chat people often underestimate how much the other person liked them (the liking gap), and overestimate how much others notice their looks and slips (the spotlight effect). These are separate effects, not this one.",
+      "Often confused with mind-reading (guessing others think badly of you without evidence), with the impostor phenomenon (lasting doubt about one's own competence), with low self-concept clarity (an unclear self-view; blind spots can exist alongside a very clear one) and with self-deception (which needs a motive; blind spots can come from plain missing information). The bias blind spot is one narrower kind.",
+      "Feedback does not reliably fix blind spots: in work and task studies, over a third of feedback efforts made things worse, and whether feedback improves self-knowledge has hardly been tested. Zeph should not push someone to collect feedback as a sure cure.",
+      "Different people can genuinely see someone differently, and behaviour depends on the setting, so a gap with one person or at one place may not be a fixed trait. Disagreeing with feedback is not proof of a motive to protect oneself; the motive barrier is a proposal.",
+      "Most evidence comes from US and European students and adults, often single studies of 100 to 250 people; one study's hint that people see their warmth in the moment less well is weak, so Zeph never says a person can't tell when they are being rude."
+    ],
+    "aliases": [
+      "blind spots",
+      "self-knowledge blind spots",
+      "blind spots in self-perception",
+      "not seeing yourself as others see you",
+      "self-other knowledge asymmetry",
+      "SOKA model",
+      "introspection illusion"
+    ],
+    "origins": [
+      {
+        "route": "Few frank mirrors (Adam Smith's view)",
+        "looked_like": "On Adam Smith's view, we see our own character mainly in how the people around us react, so being among people who kept their reactions polite and to themselves, or finding it easier not to dwell on a hurt look or an awkward silence, can leave parts of a person unseen by them.",
+        "fact_check_id": "FC-021"
+      },
+      {
+        "route": "Rarely judging oneself (Joseph Butler's view)",
+        "looked_like": "On Joseph Butler's view, a life with little habit of looking back over how one had acted that day, together with the ordinary fondness for ourselves that everyone shares, can leave someone a stranger to parts of their own character, quick to notice in others the very faults people see in them.",
+        "fact_check_id": "FC-022"
+      }
+    ],
+    "content": {}
+  },
+  "links": {},
+  "sources": [
+    {
+      "key": "gallrein-2013",
+      "title": "You spy with your little eye: People are “blind” to some of the ways in which they are consensually seen by others",
+      "authors": [
+        "Anne-Marie B. Gallrein",
+        "Erika N. Carlson",
+        "Martin Holstein",
+        "Daniel Leising"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1016/j.jrp.2013.04.001",
+      "url": "https://doi.org/10.1016/j.jrp.2013.04.001",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Research in Personality"
+      }
+    },
+    {
+      "key": "gallrein-2016",
+      "title": "I still cannot see it – A replication of blind spots in self-perception",
+      "authors": [
+        "Anne-Marie B. Gallrein",
+        "Nele M. Weßels",
+        "Erika N. Carlson",
+        "Daniel Leising"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1016/j.jrp.2015.10.002",
+      "url": "https://doi.org/10.1016/j.jrp.2015.10.002",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Research in Personality"
+      }
+    },
+    {
+      "key": "vazire-carlson-2011",
+      "title": "Others Sometimes Know Us Better Than We Know Ourselves",
+      "authors": [
+        "Simine Vazire",
+        "Erika N. Carlson"
+      ],
+      "publication_year": 2011,
+      "type": "review",
+      "doi": "10.1177/0963721411402478",
+      "url": "https://doi.org/10.1177/0963721411402478",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Current Directions in Psychological Science"
+      }
+    },
+    {
+      "key": "vazire-2010",
+      "title": "Who knows what about a person? The self–other knowledge asymmetry (SOKA) model.",
+      "authors": [
+        "Simine Vazire"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1037/a0017908",
+      "url": "https://doi.org/10.1037/a0017908",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "bollich-ziegler-2020",
+      "title": "Self–Other Knowledge Asymmetry (SOKA) Model",
+      "authors": [
+        "Kathryn L. Bollich-Ziegler"
+      ],
+      "publication_year": 2020,
+      "type": "book_chapter",
+      "doi": "10.1093/oxfordhb/9780190912529.013.10",
+      "url": "https://doi.org/10.1093/oxfordhb/9780190912529.013.10",
+      "publisher": "Oxford University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "book": "The Oxford Handbook of Accurate Personality Judgment"
+      }
+    },
+    {
+      "key": "connelly-ones-2010",
+      "title": "An other perspective on personality: Meta-analytic integration of observers' accuracy and predictive validity.",
+      "authors": [
+        "Brian S. Connelly",
+        "Deniz S. Ones"
+      ],
+      "publication_year": 2010,
+      "type": "meta_analysis",
+      "doi": "10.1037/a0021212",
+      "url": "https://doi.org/10.1037/a0021212",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "wilson-dunn-2004",
+      "title": "Self-Knowledge: Its Limits, Value, and Potential for Improvement",
+      "authors": [
+        "Timothy D. Wilson",
+        "Elizabeth W. Dunn"
+      ],
+      "publication_year": 2004,
+      "type": "review",
+      "doi": "10.1146/annurev.psych.55.090902.141954",
+      "url": "https://doi.org/10.1146/annurev.psych.55.090902.141954",
+      "publisher": "Annual Reviews",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Annual Review of Psychology"
+      }
+    },
+    {
+      "key": "carlson-2013",
+      "title": "Overcoming the Barriers to Self-Knowledge",
+      "authors": [
+        "Erika N. Carlson"
+      ],
+      "publication_year": 2013,
+      "type": "review",
+      "doi": "10.1177/1745691612462584",
+      "url": "https://doi.org/10.1177/1745691612462584",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Perspectives on Psychological Science"
+      }
+    },
+    {
+      "key": "wilson-2002",
+      "title": "Strangers to Ourselves: Discovering the Adaptive Unconscious",
+      "authors": [
+        "Timothy D. Wilson"
+      ],
+      "publication_year": 2002,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.hup.harvard.edu/books/9780674013827",
+      "publisher": "Harvard University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "isbn": "9780674013827"
+      }
+    },
+    {
+      "key": "pronin-kugler-2007",
+      "title": "Valuing thoughts, ignoring behavior: The introspection illusion as a source of the bias blind spot",
+      "authors": [
+        "Emily Pronin",
+        "Matthew B. Kugler"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1016/j.jesp.2006.05.011",
+      "url": "https://doi.org/10.1016/j.jesp.2006.05.011",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Experimental Social Psychology"
+      }
+    },
+    {
+      "key": "pronin-lin-ross-2002",
+      "title": "The Bias Blind Spot: Perceptions of Bias in Self Versus Others",
+      "authors": [
+        "Emily Pronin",
+        "Daniel Y. Lin",
+        "Lee Ross"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.1177/0146167202286008",
+      "url": "https://doi.org/10.1177/0146167202286008",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "pronin-2001",
+      "title": "You don't know me, but I know you: The illusion of asymmetric insight.",
+      "authors": [
+        "Emily Pronin",
+        "Justin Kruger",
+        "Kenneth Savitsky",
+        "Lee Ross"
+      ],
+      "publication_year": 2001,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.81.4.639",
+      "url": "https://doi.org/10.1037/0022-3514.81.4.639",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology",
+        "author_note": "Crossref misspells one name as \"Kenneth Savtisky\"; the article and the research's citation give Kenneth Savitsky."
+      }
+    },
+    {
+      "key": "scopelliti-2015",
+      "title": "Bias Blind Spot: Structure, Measurement, and Consequences",
+      "authors": [
+        "Irene Scopelliti",
+        "Carey K. Morewedge",
+        "Erin McCormick",
+        "H. Lauren Min",
+        "Sophie Lebrecht",
+        "Karim S. Kassam"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1287/mnsc.2014.2096",
+      "url": "https://doi.org/10.1287/mnsc.2014.2096",
+      "publisher": "Institute for Operations Research and the Management Sciences (INFORMS)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Management Science"
+      }
+    },
+    {
+      "key": "oh-wang-mount-2011",
+      "title": "Validity of observer ratings of the five-factor model of personality traits: A meta-analysis.",
+      "authors": [
+        "In-Sue Oh",
+        "Gang Wang",
+        "Michael K. Mount"
+      ],
+      "publication_year": 2011,
+      "type": "meta_analysis",
+      "doi": "10.1037/a0021832",
+      "url": "https://doi.org/10.1037/a0021832",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Applied Psychology"
+      }
+    },
+    {
+      "key": "vazire-mehl-2008",
+      "title": "Knowing me, knowing you: The accuracy and unique predictive validity of self-ratings and other-ratings of daily behavior.",
+      "authors": [
+        "Simine Vazire",
+        "Matthias R. Mehl"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1037/a0013314",
+      "url": "https://doi.org/10.1037/a0013314",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "kolar-1996",
+      "title": "Comparing the Accuracy of Personality Judgments by the Self and Knowledgeable Others",
+      "authors": [
+        "David W. Kolar",
+        "David C. Funder",
+        "C. Randall Colvin"
+      ],
+      "publication_year": 1996,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-6494.1996.tb00513.x",
+      "url": "https://doi.org/10.1111/j.1467-6494.1996.tb00513.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality"
+      }
+    },
+    {
+      "key": "kenny-depaulo-1993",
+      "title": "Do people know how others view them? An empirical and theoretical account.",
+      "authors": [
+        "David A. Kenny",
+        "Bella M. DePaulo"
+      ],
+      "publication_year": 1993,
+      "type": "review",
+      "doi": "10.1037/0033-2909.114.1.145",
+      "url": "https://doi.org/10.1037/0033-2909.114.1.145",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "carlson-vazire-furr-2011",
+      "title": "Meta-insight: Do people really know how others see them?",
+      "authors": [
+        "Erika N. Carlson",
+        "Simine Vazire",
+        "R. Michael Furr"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1037/a0024297",
+      "url": "https://doi.org/10.1037/a0024297",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "vazire-carlson-2010",
+      "title": "Self‐Knowledge of Personality: Do People Know Themselves?",
+      "authors": [
+        "Simine Vazire",
+        "Erika N. Carlson"
+      ],
+      "publication_year": 2010,
+      "type": "review",
+      "doi": "10.1111/j.1751-9004.2010.00280.x",
+      "url": "https://doi.org/10.1111/j.1751-9004.2010.00280.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Social and Personality Psychology Compass"
+      }
+    },
+    {
+      "key": "rosen-tesser-1970",
+      "title": "On Reluctance to Communicate Undesirable Information: The MUM Effect",
+      "authors": [
+        "Sidney Rosen",
+        "Abraham Tesser"
+      ],
+      "publication_year": 1970,
+      "type": "journal_article",
+      "doi": "10.2307/2786156",
+      "url": "https://doi.org/10.2307/2786156",
+      "publisher": "JSTOR",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Sociometry"
+      }
+    },
+    {
+      "key": "leising-2010",
+      "title": "The letter of recommendation effect in informant ratings of personality.",
+      "authors": [
+        "Daniel Leising",
+        "Julia Erbs",
+        "Ulrike Fritz"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1037/a0018771",
+      "url": "https://doi.org/10.1037/a0018771",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "sun-vazire-2019",
+      "title": "Do People Know What They’re Like in the Moment?",
+      "authors": [
+        "Jessie Sun",
+        "Simine Vazire"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1177/0956797618818476",
+      "url": "https://doi.org/10.1177/0956797618818476",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "wilson-1993",
+      "title": "Introspecting about Reasons can Reduce Post-Choice Satisfaction",
+      "authors": [
+        "Timothy D. Wilson",
+        "Douglas J. Lisle",
+        "Jonathan W. Schooler",
+        "Sara D. Hodges",
+        "Kristen J. Klaaren",
+        "Suzanne J. LaFleur"
+      ],
+      "publication_year": 1993,
+      "type": "journal_article",
+      "doi": "10.1177/0146167293193010",
+      "url": "https://doi.org/10.1177/0146167293193010",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "nisbett-wilson-1977",
+      "title": "Telling more than we can know: Verbal reports on mental processes.",
+      "authors": [
+        "Richard E. Nisbett",
+        "Timothy D. Wilson"
+      ],
+      "publication_year": 1977,
+      "type": "review",
+      "doi": "10.1037/0033-295x.84.3.231",
+      "url": "https://doi.org/10.1037/0033-295x.84.3.231",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Review"
+      }
+    },
+    {
+      "key": "boothby-2018",
+      "title": "The Liking Gap in Conversations: Do People Like Us More Than We Think?",
+      "authors": [
+        "Erica J. Boothby",
+        "Gus Cooney",
+        "Gillian M. Sandstrom",
+        "Margaret S. Clark"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1177/0956797618783714",
+      "url": "https://doi.org/10.1177/0956797618783714",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "gilovich-2000",
+      "title": "The spotlight effect in social judgment: An egocentric bias in estimates of the salience of one's own actions and appearance.",
+      "authors": [
+        "Thomas Gilovich",
+        "Victoria Husted Medvec",
+        "Kenneth Savitsky"
+      ],
+      "publication_year": 2000,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.78.2.211",
+      "url": "https://doi.org/10.1037/0022-3514.78.2.211",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "kluger-denisi-1996",
+      "title": "The effects of feedback interventions on performance: A historical review, a meta-analysis, and a preliminary feedback intervention theory.",
+      "authors": [
+        "Avraham N. Kluger",
+        "Angelo DeNisi"
+      ],
+      "publication_year": 1996,
+      "type": "meta_analysis",
+      "doi": "10.1037/0033-2909.119.2.254",
+      "url": "https://doi.org/10.1037/0033-2909.119.2.254",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "smither-2005",
+      "title": "Does performance improve following multisource feedback? A theoretical model, meta-analysis, and review of empirical findings",
+      "authors": [
+        "James W. Smither",
+        "Manuel London",
+        "Richard R. Reilly"
+      ],
+      "publication_year": 2005,
+      "type": "meta_analysis",
+      "doi": "10.1111/j.1744-6570.2005.514_1.x",
+      "url": "https://doi.org/10.1111/j.1744-6570.2005.514_1.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personnel Psychology"
+      }
+    },
+    {
+      "key": "bollich-2011",
+      "title": "In Search of Our True Selves: Feedback as a Path to Self-Knowledge",
+      "authors": [
+        "Kathryn L. Bollich",
+        "Paul M. Johannet",
+        "Simine Vazire"
+      ],
+      "publication_year": 2011,
+      "type": "review",
+      "doi": "10.3389/fpsyg.2011.00312",
+      "url": "https://doi.org/10.3389/fpsyg.2011.00312",
+      "publisher": "Frontiers Media SA",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology"
+      }
+    },
+    {
+      "key": "smith-miller-1978",
+      "title": "Limits on perception of cognitive processes: A reply to Nisbett and Wilson.",
+      "authors": [
+        "Eliot R. Smith",
+        "Frederick D. Miller"
+      ],
+      "publication_year": 1978,
+      "type": "journal_article",
+      "doi": "10.1037/0033-295x.85.4.355",
+      "url": "https://doi.org/10.1037/0033-295x.85.4.355",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Review"
+      }
+    },
+    {
+      "key": "carlson-vazire-oltmanns-2011",
+      "title": "You probably think this paper's about you: Narcissists' perceptions of their personality and reputation.",
+      "authors": [
+        "Erika N. Carlson",
+        "Simine Vazire",
+        "Thomas F. Oltmanns"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1037/a0023781",
+      "url": "https://doi.org/10.1037/a0023781",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology",
+        "correction": "10.1037/a0029266 (a one-page correction notice, not a retraction)"
+      }
+    },
+    {
+      "key": "carlson-vazire-oltmanns-2012-correction",
+      "title": "\"You probably think this paper's about you: Narcissists' perceptions of their personality and reputation\": Correction to Carlson, Vazire, and Oltmanns (2010).",
+      "authors": [
+        "Erika N. Carlson",
+        "Simine Vazire",
+        "Thomas F. Oltmanns"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1037/a0029266",
+      "url": "https://doi.org/10.1037/a0029266",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "smith-tms",
+      "title": "The Theory of Moral Sentiments (sixth edition, Dublin printing)",
+      "authors": [
+        "Adam Smith"
+      ],
+      "publication_year": 1777,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.gutenberg.org/files/67363/67363-0.txt",
+      "publisher": "Project Gutenberg (transcription of the 1777 Dublin printing)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "original_year": "1759",
+        "read_via": "Project Gutenberg",
+        "numbering_note": "Passages are cited with the standard Glasgow edition numbers (III.1.3, III.4.4-6); this older printing numbers its chapters differently."
+      }
+    },
+    {
+      "key": "fleischacker-sep-smith",
+      "title": "Adam Smith's Moral and Political Philosophy",
+      "authors": [
+        "Samuel Fleischacker"
+      ],
+      "publication_year": 2025,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/smith-moral-political/",
+      "publisher": "Stanford University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2013"
+      }
+    },
+    {
+      "key": "butler-sermon-x",
+      "title": "Sermon X: Upon Self-Deceit (Fifteen Sermons Preached at the Rolls Chapel)",
+      "authors": [
+        "Joseph Butler"
+      ],
+      "publication_year": 1726,
+      "type": "book_chapter",
+      "doi": null,
+      "url": "https://anglicanhistory.org/butler/rolls/10.html",
+      "publisher": "Project Canterbury (transcription)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Fifteen Sermons Preached at the Rolls Chapel",
+        "read_via": "Project Canterbury"
+      }
+    },
+    {
+      "key": "garrett-sep-butler",
+      "title": "Joseph Butler's Moral Philosophy",
+      "authors": [
+        "Aaron Garrett"
+      ],
+      "publication_year": 2023,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/butler-moral/",
+      "publisher": "Stanford University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2012"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "A self-knowledge blind spot is a part of how someone comes across that people who know them see, often in agreement with each other, but that the person does not see in themselves.",
+      "scope": "Adults rated on broad personality traits by people who know them; mostly German-speaking and US samples.",
+      "limitations": [
+        "The term comes from one research line (the Leising and Carlson labs), and Carlson is an author on all three sources.",
+        "Blind spots are gaps in an otherwise largely accurate self-view, not total ignorance (see FC-011)."
+      ],
+      "evidence": [
+        {
+          "source": "gallrein-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines blind spots as ways a person is consensually seen by others that the person is unaware of, both ones true of people in general and ones particular to them.",
+          "source_excerpt": null
+        },
+        {
+          "source": "gallrein-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A replication: blind spots held across item sets, samples and language communities.",
+          "source_excerpt": null
+        },
+        {
+          "source": "vazire-carlson-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-perceptions are largely accurate but contain omissions that others can see, which the authors call blind spots.",
+          "source_excerpt": "important omissions"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "One model, the self-other knowledge asymmetry (SOKA) model, proposes that people know their hard-to-see traits, like worry, best, while people who know them may judge highly valued or disliked traits, like how clever or rude someone is, as well or better.",
+      "scope": "Mostly US student samples rated on broad traits; the model rests mainly on one lab.",
+      "limitations": [
+        "This is what the model proposes, not a settled fact.",
+        "An independent meta-analysis found that knowing someone well helped others' accuracy only a little for valued or disliked traits, so that half of the model fits only loosely."
+      ],
+      "evidence": [
+        {
+          "source": "vazire-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "States the model: the self is more accurate for hard-to-observe traits, others for highly evaluative traits, and tests it.",
+          "source_excerpt": null
+        },
+        {
+          "source": "bollich-ziegler-2020",
+          "stance": "supports",
+          "source_locator": "Chapter overview",
+          "evidence_summary": "Sets out the SOKA model, when others are more accurate and when self-reports can be trusted most.",
+          "source_excerpt": null
+        },
+        {
+          "source": "connelly-ones-2010",
+          "stance": "supports",
+          "source_locator": "Results on trait visibility and evaluativeness",
+          "evidence_summary": "Closeness improved others' accuracy most for low-visibility traits and only minimally for evaluative ones: supports the hard-to-see half, fits the evaluative half loosely.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "mechanism",
+      "epistemic_status": "supported",
+      "statement": "Two kinds of barrier are proposed for why people miss things about themselves: missing information (they can't watch themselves from outside, and much of the mind is not open to looking inward) and motives (wanting to keep a good view of themselves).",
+      "scope": "Theory built from reviews of research on adults.",
+      "limitations": [
+        "The split into two barriers is a proposal, not a measured fact."
+      ],
+      "evidence": [
+        {
+          "source": "wilson-dunn-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-knowledge is limited by personal motives and by how the mind is built; much of the mind cannot be reached by looking inward.",
+          "source_excerpt": "personal motives and the architecture of the mind"
+        },
+        {
+          "source": "vazire-carlson-2011",
+          "stance": "supports",
+          "source_locator": "Section on why blind spots exist",
+          "evidence_summary": "Blind spots can come from a simple lack of information or from motivated distortions.",
+          "source_excerpt": "a simple lack of information"
+        },
+        {
+          "source": "carlson-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Names informational and motivational barriers to self-knowledge.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wilson-2002",
+          "stance": "supports",
+          "source_locator": "Book as a whole",
+          "evidence_summary": "Describes the adaptive unconscious and the limits of looking inward.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "epistemic_status": "supported",
+      "statement": "People tend to judge their own bias by their thoughts and intentions but others' bias by what they do, and to trust looking inward for themselves (the \"introspection illusion\"). So people tend to see bias more easily in others than in themselves.",
+      "scope": "Lab tasks, mostly with US students.",
+      "limitations": [
+        "The introspection explanation comes from one research group (Pronin, Ross and colleagues); the key paper was read from its abstract only.",
+        "It is about judging bias; applying it to blind spots about personality is this item's framing.",
+        "\"Tend to\", not \"always\"."
+      ],
+      "evidence": [
+        {
+          "source": "pronin-kugler-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People relied on introspection for their own bias but not for others', and said they but not their peers should rely on it; the blind spot held even when observers saw the actor's introspections.",
+          "source_excerpt": null
+        },
+        {
+          "source": "pronin-lin-ross-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People see biases much more in others than in themselves.",
+          "source_excerpt": null
+        },
+        {
+          "source": "pronin-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People think others' behaviour reveals them, while their own private thoughts and feelings reveal themselves.",
+          "source_excerpt": null
+        },
+        {
+          "source": "scopelliti-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An independent group measured the bias blind spot as a stable difference between people, separate from intelligence and self-esteem.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "One study of 165 US students, each rated by 4 friends and up to 4 strangers and checked against lab tests, found people best judged their own worry-related traits, friends best judged intellect, and all did equally well on how outgoing someone was.",
+      "scope": "One study of 165 US students; lab-test criteria.",
+      "limitations": [
+        "A single study; always say \"one study\"."
+      ],
+      "evidence": [
+        {
+          "source": "vazire-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "n=165, round-robin design with behavioural tests; self most accurate for neuroticism-related traits, friends for intellect-related traits, equal for extraversion.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "finding",
+      "epistemic_status": "well_established",
+      "statement": "Across many studies, other people's ratings of someone's personality predicted school and job performance better than the person's own ratings, and added to what the self-ratings predicted.",
+      "scope": "Two meta-analyses by different teams; outcomes are school and job performance.",
+      "limitations": [
+        "About predicting performance, not everyday self-knowledge."
+      ],
+      "evidence": [
+        {
+          "source": "connelly-ones-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "263 samples, 44,178 people: for academic achievement and job performance, other-ratings had validities substantially greater than and incremental to self-ratings.",
+          "source_excerpt": "substantially greater than and incremental to self-ratings"
+        },
+        {
+          "source": "oh-wang-mount-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Observer ratings of the Big Five predicted job performance better than self-reports and added to them, not the reverse.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "People who know someone well predicted that person's real day-to-day behaviour about as well as the person did, and each view caught things the other missed.",
+      "scope": "Two studies of adults: 4 days of audio recording, and videotaped lab behaviour.",
+      "limitations": [
+        "\"About as well\", not \"better\"."
+      ],
+      "evidence": [
+        {
+          "source": "vazire-mehl-2008",
+          "stance": "supports",
+          "source_locator": "Study 2, abstract",
+          "evidence_summary": "Close others were as accurate as the self in predicting daily behaviour recorded over 4 days; the two views often predicted behaviour independently.",
+          "source_excerpt": null
+        },
+        {
+          "source": "kolar-1996",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Single acquaintances slightly, and two acquaintances combined clearly, beat self-judgements at predicting videotaped behaviour.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "People can be unaware of some ways that others who know them agree in seeing them, including ways that are particular to them, not only true of people in general.",
+      "scope": "Adults rated on trait items; German-speaking and other samples.",
+      "limitations": [
+        "Replicated, but by the same research group."
+      ],
+      "evidence": [
+        {
+          "source": "gallrein-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Found blind spots both true of people in general and particular to the person; the effect was substantial compared with other person-perception effects.",
+          "source_excerpt": null
+        },
+        {
+          "source": "gallrein-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Replication with wider items and informants; the blind spot pattern held.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "People tend to believe they know others better than others know them, because they treat other people's behaviour as revealing but their own private thoughts and feelings as the real them.",
+      "scope": "Six studies from one group, mostly US students.",
+      "limitations": [
+        "Measures what people believe, not how accurate they are."
+      ],
+      "evidence": [
+        {
+          "source": "pronin-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Six studies of the illusion of asymmetric insight, explained by behaviour seen as more revealing of others and private thoughts as more revealing of oneself.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "People's sense of how others see them seems to be shaped largely by how they see themselves, and they tend to overestimate how much different people see them the same way.",
+      "scope": "A 1993 review of 8 studies (569 people), mostly of acquaintances.",
+      "limitations": [
+        "Partly qualified by later work: people do have some real insight into how others see them (FC-011)."
+      ],
+      "evidence": [
+        {
+          "source": "kenny-depaulo-1993",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People judge how others view them from their own self-view more than from feedback, overestimate how consistently different people view them, and know how others see them in general better than how specific people do.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "People do have some real insight into how others see them: they can tell apart how they see themselves from how others see them, so blind spots are partial, not total.",
+      "scope": "Three studies from one lab, across several settings.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "carlson-vazire-furr-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across 3 studies, people made valid distinctions between how they see themselves and how others see them.",
+          "source_excerpt": null
+        },
+        {
+          "source": "vazire-carlson-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-knowledge is neither full nor empty; people have some glimmer of insight that others see them differently.",
+          "source_excerpt": "neither full nor empty"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "mechanism",
+      "epistemic_status": "supported",
+      "statement": "Honest feedback can be scarce. People are reluctant to pass on bad news, and people who like someone tend to describe them more positively, which can mean the information that would show a blind spot never arrives.",
+      "scope": "A 1970 lab study and studies of informant ratings of adults.",
+      "limitations": [
+        "The last step links two separate findings; it is an inference, not a shown cause."
+      ],
+      "evidence": [
+        {
+          "source": "rosen-tesser-1970",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People were more reluctant to pass on bad news than good news, even with other factors controlled (the MUM effect).",
+          "source_excerpt": null
+        },
+        {
+          "source": "leising-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Informants who liked the person described them more positively, and their ratings echoed the person's own self-ratings.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "One study suggests people may have less insight into how warm or disagreeable they are being in the moment than into how outgoing or organised they are being; the evidence for warmth was weaker, not absent.",
+      "scope": "One study of 248 people over one week.",
+      "limitations": [
+        "A single study; never say people can't tell when they are being rude."
+      ],
+      "evidence": [
+        {
+          "source": "sun-vazire-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Found self-insight into momentary extraversion, conscientiousness and likely neuroticism, with weaker evidence for agreeableness.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "mechanism",
+      "epistemic_status": "supported",
+      "statement": "Looking inward for reasons can sometimes mislead: in lab studies, when people analysed why they liked something, they could settle on reasons easy to put into words, change their choice, and later be less satisfied with it.",
+      "scope": "Lab studies with students (for example, choosing posters).",
+      "limitations": [
+        "All three sources involve Wilson; the broader claim that people cannot look inward at causes was disputed (FC-018).",
+        "Does not show that looking inward is useless."
+      ],
+      "evidence": [
+        {
+          "source": "wilson-1993",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Thinking about reasons changed poster choices and lowered satisfaction 3 weeks later.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wilson-dunn-2004",
+          "stance": "supports",
+          "source_locator": "Section on introspection",
+          "evidence_summary": "Looking inward is no direct pipeline to many mental processes.",
+          "source_excerpt": null
+        },
+        {
+          "source": "nisbett-wilson-1977",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People's reports of the causes of their behaviour can rest on plausible theories rather than true introspection.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Others are not neutral judges either: liking someone colours how you describe them. No single view, a person's own or anyone else's, knows them best; each sees things the other misses.",
+      "scope": "Student and community samples rating broad traits.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "leising-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Liking made informants describe the person more positively; lower liking may go with better accuracy.",
+          "source_excerpt": null
+        },
+        {
+          "source": "vazire-mehl-2008",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Concludes that neither the self nor others has a privileged view of a person.",
+          "source_excerpt": "no single perspective from which a person is known best"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Misjudging how we come across can also run against us: after a chat people tend to underestimate how much the other person liked them, and overestimate how much others notice their looks and slips. These are separate from personality blind spots.",
+      "scope": "Mostly strangers and brief encounters, in lab, student-housing and community settings.",
+      "limitations": [
+        "These are separate effects, not part of the SOKA model."
+      ],
+      "evidence": [
+        {
+          "source": "boothby-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The liking gap: after conversations people underestimated how much their partner liked them, across lab, dorm and community settings.",
+          "source_excerpt": null
+        },
+        {
+          "source": "gilovich-2000",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The spotlight effect: people overestimate how much others notice their appearance and actions.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Feedback does not always help. In a large review of feedback at work and on tasks, over a third of feedback efforts made performance worse, and whether feedback from others improves self-knowledge has hardly been tested.",
+      "scope": "Work and task feedback studies; self-knowledge only by analogy.",
+      "limitations": [
+        "The feedback reviews are about performance, not self-knowledge."
+      ],
+      "evidence": [
+        {
+          "source": "kluger-denisi-1996",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "607 effect sizes, 23,663 observations: average effect positive (d = .41), but over a third of feedback interventions lowered performance, more so when attention moved to the self.",
+          "source_excerpt": null
+        },
+        {
+          "source": "smither-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across 24 longitudinal studies, improvement after feedback from several sources was generally small.",
+          "source_excerpt": null
+        },
+        {
+          "source": "bollich-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Explicit feedback as a path to self-knowledge is largely unexamined.",
+          "source_excerpt": "largely unexamined"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Most of this research is on US and European students and adults, often single studies of 100 to 250 people rating broad traits. The strong claim that people cannot look inward at the causes of their behaviour was disputed.",
+      "scope": "A summary across the sources checked.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "vazire-2010",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "165 students in one US sample.",
+          "source_excerpt": null
+        },
+        {
+          "source": "gallrein-2013",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "A single-sample trait-rating study.",
+          "source_excerpt": null
+        },
+        {
+          "source": "smith-miller-1978",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Criticise Nisbett and Wilson's claim as unfalsifiable and give evidence that people do have some access to the causes of their behaviour.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "Little is known from research about how self-knowledge blind spots develop in a person's life; the studies are almost all of adults at one point in time.",
+      "scope": "Based on the absence of developmental studies in the sources checked.",
+      "limitations": [
+        "Rests on absence of evidence; no source states it outright."
+      ],
+      "evidence": [
+        {
+          "source": "bollich-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "How self-knowledge changes through feedback is largely unexamined; the work reviewed is on adults.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wilson-dunn-2004",
+          "stance": "supports",
+          "source_locator": "Review as a whole",
+          "evidence_summary": "Reviews the limits of self-knowledge in adults and gives no account of how blind spots develop.",
+          "source_excerpt": null
+        },
+        {
+          "source": "vazire-carlson-2011",
+          "stance": "supports",
+          "source_locator": "Future directions",
+          "evidence_summary": "Calls for research on how people can use others' knowledge; the work is cross-sectional and on adults.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "finding",
+      "epistemic_status": "theoretical",
+      "statement": "On Adam Smith's view, we come to see our own character through other people's reactions, the \"mirror\" society gives us; and because it is unpleasant to think badly of ourselves, we often look away from what would show our faults.",
+      "scope": "A philosopher's account from 1759, not tested evidence.",
+      "limitations": [
+        "This is Smith's view, not a finding.",
+        "The scholarly reading covers self-deceit and the imagined spectator, but not the mirror image itself."
+      ],
+      "evidence": [
+        {
+          "source": "smith-tms",
+          "stance": "supports",
+          "source_locator": "Part III, Glasgow ed. III.1.3",
+          "evidence_summary": "Smith describes society as giving a person the mirror in which to see their own character.",
+          "source_excerpt": "Bring him into society, and he is immediately provided with the mirror which he wanted before."
+        },
+        {
+          "source": "smith-tms",
+          "stance": "supports",
+          "source_locator": "Part III, Glasgow ed. III.4.4-6",
+          "evidence_summary": "Smith describes self-deceit: we look away from what would make us judge ourselves badly.",
+          "source_excerpt": "It is so disagreeable to think ill of ourselves, that we often purposely turn away our view from those circumstances which might render that judgment unfavourable"
+        },
+        {
+          "source": "fleischacker-sep-smith",
+          "stance": "supports",
+          "source_locator": "Sections 1-2",
+          "evidence_summary": "Reads Smith as having us judge our conduct as an impartial spectator would, with general rules helping us cut through the veil of self-delusion.",
+          "source_excerpt": "veil of self-delusion"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "finding",
+      "epistemic_status": "theoretical",
+      "statement": "On Joseph Butler's view, many people become \"strangers to their own characters\" through self-partiality: they seldom turn their judgement on themselves and are over-fond of themselves, so they can criticise in others faults they are known for.",
+      "scope": "A philosopher's and preacher's account from 1726, not tested evidence.",
+      "limitations": [
+        "This is Butler's view, not a finding.",
+        "Read from a transcription, not a scholarly edition."
+      ],
+      "evidence": [
+        {
+          "source": "butler-sermon-x",
+          "stance": "supports",
+          "source_locator": "Sermon X",
+          "evidence_summary": "Butler says many people are strangers to their own characters, through not reflecting on themselves and through self-love.",
+          "source_excerpt": "many men seem perfect strangers to their own characters"
+        },
+        {
+          "source": "butler-sermon-x",
+          "stance": "supports",
+          "source_locator": "Sermon X",
+          "evidence_summary": "Butler names the over-fondness for ourselves that makes this likely.",
+          "source_excerpt": "that over-fondness for ourselves, which we are all so liable to"
+        },
+        {
+          "source": "garrett-sep-butler",
+          "stance": "supports",
+          "source_locator": "Section 7, Self-Deceit and Ignorance",
+          "evidence_summary": "Reads Butler as holding that we cut ourselves more slack than others through self-partiality, which only reflection corrects.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "epistemic_status": "contested",
+      "statement": "It is a common belief that nobody knows you better than you do. In studies, people close to someone predicted their everyday behaviour about as well as they did and judged some valued traits as well or better; neither view is complete.",
+      "scope": "The correction rests on a few studies of US adults and students.",
+      "limitations": [
+        "A myth correction; it does not mean others know a person better overall."
+      ],
+      "evidence": [
+        {
+          "source": "vazire-mehl-2008",
+          "stance": "supports",
+          "source_locator": "Studies 1 and 2",
+          "evidence_summary": "Study 1 shows how strongly people believe the self is the best expert; Study 2 shows close others are as accurate.",
+          "source_excerpt": null
+        },
+        {
+          "source": "pronin-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People believe they know themselves better than peers know them.",
+          "source_excerpt": null
+        },
+        {
+          "source": "vazire-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Friends were the best judges of intellect-related traits.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "limitation",
+      "epistemic_status": "contested",
+      "statement": "It is a mistake to think that if several people say something about you it must be true, or that others always know best: people know their own inner states best, and others' views are coloured by how much they like them.",
+      "scope": "Rests on the same studies as FC-005 and FC-015.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "vazire-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The self was the best judge of worry-related traits.",
+          "source_excerpt": null
+        },
+        {
+          "source": "leising-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Liking colours informant ratings.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "limitation",
+      "epistemic_status": "contested",
+      "statement": "It is a popular idea that looking inward hard enough, by journaling or reflecting, will reveal the truth about yourself. Research suggests looking inward gives poor access to many mental processes, so watching your behaviour and others' reactions helps too.",
+      "scope": "Evidence from specific lab tasks and reviews of adults.",
+      "limitations": [
+        "Does not mean journaling or reflection is useless; some looking inward may help build useful life stories."
+      ],
+      "evidence": [
+        {
+          "source": "wilson-dunn-2004",
+          "stance": "supports",
+          "source_locator": "Section on improving self-knowledge",
+          "evidence_summary": "Looking inward is no direct pipeline; seeing ourselves through others' eyes and watching our own behaviour are other routes; some introspection may help build useful personal narratives.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wilson-1993",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Analysing reasons changed choices and lowered satisfaction.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wilson-2002",
+          "stance": "supports",
+          "source_locator": "Later chapters",
+          "evidence_summary": "Suggests watching one's own behaviour and others' reactions to learn about oneself.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "epistemic_status": "contested",
+      "statement": "It is a pop-psychology belief that people with strong blind spots, such as people high in narcissistic traits, have no idea how others see them. In one set of studies, people high in these traits understood that others saw them less positively than they saw themselves.",
+      "scope": "One paper from one lab (3 studies).",
+      "limitations": [
+        "A 2012 one-page correction notice exists and could not be read; the paper was not retracted.",
+        "Never a label for a person in the chat."
+      ],
+      "evidence": [
+        {
+          "source": "carlson-vazire-oltmanns-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 3 studies, people high in narcissism had less biased views of how others saw them than of themselves, and some insight into their narcissism.",
+          "source_excerpt": null
+        },
+        {
+          "source": "carlson-vazire-oltmanns-2012-correction",
+          "stance": "supports",
+          "source_locator": "Correction notice",
+          "evidence_summary": "A correction, not a retraction; the abstract's three conclusions still stand in the indexed record.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-11T10:34:37.848889+00:00"
+  }
+}

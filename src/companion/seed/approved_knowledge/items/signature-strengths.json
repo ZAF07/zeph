@@ -1,0 +1,1198 @@
+{
+  "framework": {
+    "slug": "positive-psychology",
+    "name": "Positive psychology",
+    "domain": "psychology",
+    "description": "Research on what helps people do well, not only on what goes wrong: positive emotions, strengths, meaning, good relationships, and practices such as savouring and gratitude that may build them.",
+    "purpose": "Offer small, tested things a person can try to notice and build on what is already good in their life, alongside work on what troubles them.",
+    "limitations": "Many effects are small and some early findings have not held up. Practices can feel forced or dismissive when someone is struggling, and \"think positive\" must never replace taking a problem seriously. Zeph should suggest, not prescribe."
+  },
+  "item": {
+    "slug": "signature-strengths",
+    "name": "Using your strengths in a new way",
+    "type": "practice"
+  },
+  "version": {
+    "definition": "A one-week exercise: a person finds their top character strengths (in the VIA list, 24 morally valued ways of acting, such as kindness, curiosity, fairness or humour), then uses one of them in a new and different way every day, for example somewhere they don't usually use it or with someone they don't usually show it to. These strengths are about how a person acts, not talents or skills like music or maths.",
+    "explanation": "Many people can list their faults quickly but find it hard to say what is good in how they act. This exercise starts by naming a few strengths that feel most like them, then asks them to put one to work in a fresh way each day, such as bringing curiosity to a dull meeting or kindness to a neighbour they barely know. In trials it gave a small lift in happiness, but using weaker strengths, or simply bringing good things about yourself to mind, did about as well, and how long the lift lasts is unsettled. Zeph could explore which ways of acting feel most like the person, where in their week those rarely get a chance, and whether they would like to try a small one-week experiment, as an offer, never a duty.",
+    "mechanism": "How it works is not settled, and three accounts sit side by side. One study linked using strengths to better progress on goals, which was linked to feeling more capable, connected and self-directed, and then to well-being; these are links, not proof of cause. A review of strengths programmes found hope, good feeling, feeling free to be yourself and feeling valued by others acted as go-betweens to better outcomes. A rival account is that the lift comes from bringing true, positive things about yourself to mind rather than from the strengths as such, since a dummy exercise for comparison (recalling good things about yourself) did as well in one replication.",
+    "components": [
+      {
+        "name": "Finding your top strengths",
+        "description": "Taking the VIA survey and noting the five strengths that come out highest."
+      },
+      {
+        "name": "Using one in a new way",
+        "description": "Each day, using one of those strengths somewhere new or with someone new, for one week."
+      }
+    ],
+    "indicators": [
+      "says \"I honestly don't know what I'm good at\" or can't name anything they like about how they act",
+      "describes their days as flat or on autopilot and asks for something small to lift them, with no signs of crisis",
+      "after a setback, lists only their failings and weak points, and asks how to feel a bit better",
+      "says their job or course uses \"none of what I'm about\" and that they can't be themselves there",
+      "says they feel stuck or drained working toward a goal they care about",
+      "asks for \"something I can try this week\" to feel a bit better, and sounds open to it"
+    ],
+    "applicability": [
+      "When a person is in an ordinary low or flat patch and asks for something small and practical to try. Offer it, don't prescribe it.",
+      "When they struggle to name anything good about how they act, or say their work or studies leave no room for what they are about.",
+      "When they feel stuck on a goal they care about: using strengths is linked to goal progress in one study, though that is a link, not proof.",
+      "When their top strengths feel wrong or dull to them, using a lower-ranked strength in a new way did about as well in one trial, so that is a fair variant to offer."
+    ],
+    "limitations": [
+      "The lift may not come from top strengths as such: in trials, using lowest strengths, a strength plus a weakness, or a dummy exercise given for comparison (bringing good things about yourself to mind) did about as well. Never tell someone the benefit comes from their signature strengths. Myth to correct: \"focus only on your strengths and forget your weaknesses\"; working on lesser strengths or a weakness helped about as much.",
+      "How long it lasts is contested, both sides: the first trial found six months and one Swiss trial reported similar long effects, but the most careful later trial found gains over a comparison group doing a dummy exercise only up to about a month, borderline at three months and none at six. Myth to correct: \"one week makes you happier for six months\"; say a small lift that lasted weeks to a few months in most trials.",
+      "Effects are small, and smaller still once researchers correct for small studies, which tend to report bigger effects. Effects on low mood are weak or absent, and it is not a treatment for depression: for adults with depression, positive exercises did no better than other treatments, and the trials left out people in therapy or on medication.",
+      "Most evidence comes from online volunteers who wanted to be happier, mostly women, well educated, German-speaking or American, and many dropped out. Little is known for other groups. No trial looked for harms, so the cautions in this item mean \"may not suit\", never \"harms\".",
+      "More of a strength is not always better. Good traits can be overdone, and in one same-time study overusing humility or social intelligence was linked to social anxiety. Whether a positive habit helps also depends on the setting: kindness or forgiveness helped in healthy marriages but went with worse outcomes in troubled ones.",
+      "Often confused with talents and skills (music, maths): VIA strengths are about how a person acts, not what they are good at. Also not the same as positive affirmations, which repeat a statement about yourself rather than doing something, and which made people with low self-esteem feel worse in one study. Not the same as reflected best self (learning strengths from others' stories about you) or best possible self (imagining a future that went well).",
+      "Every trial found strengths with the VIA survey; picking strengths from the list without it has not been tested. Interests to keep in mind: Seligman co-wrote the VIA list, and the VIA Institute, which sells strengths reports, employs a co-author of several of the papers.",
+      "A match is a hypothesis, not a fact about the person. Someone who says they don't know what they're good at may be modest, may come from a setting where praising yourself is frowned on, or may be in a really hard stretch; don't assume low self-worth, and ask what fits for them."
+    ],
+    "aliases": [
+      "signature strengths",
+      "signature strengths exercise",
+      "using signature strengths in a new way",
+      "character strengths",
+      "VIA strengths",
+      "strengths use",
+      "playing to your strengths"
+    ],
+    "content": {},
+    "steps": [
+      {
+        "do": "Take the free VIA character strengths survey on the VIA Institute's website (viacharacter.org), which ranks 24 ways of acting such as kindness, curiosity and fairness, and write down the five that come out at the top.",
+        "how_long": "once, before the week starts",
+        "notice": "Which of the five make you think \"yes, that's me\" and feel energising rather than tiring to use."
+      },
+      {
+        "do": "Each day of the week, choose one of your top five strengths to use that day.",
+        "how_long": "a minute or two",
+        "notice": "Which strength fits what the day holds, such as work, family or time on your own."
+      },
+      {
+        "do": "Plan one new way to use it today: in a place where you don't usually use it, or with a person you don't usually show it to. For example, bring curiosity by asking a colleague about their work, or kindness by doing an unasked favour for a neighbour.",
+        "how_long": "a few minutes",
+        "notice": "Whether this is really new for you, not something you already do every day."
+      },
+      {
+        "do": "Do the thing you planned, at whatever point in the day it fits.",
+        "how_long": "as long as the action takes, often a few minutes",
+        "notice": "How it feels during and after: energised, absorbed and more like yourself, or drained and forced."
+      },
+      {
+        "do": "Repeat the choosing, planning and doing every day until seven days have passed; you can use the same strength or switch between your five.",
+        "how_long": "one week in all",
+        "notice": "Which strengths and which settings felt most alive, and which felt like a chore."
+      },
+      {
+        "do": "After the week, if it felt good, you can keep using your strengths in new ways. This is a choice, not something you must do to keep any gains.",
+        "how_long": "ongoing, only if you want to",
+        "notice": "Whether any lift holds, grows or fades over the following weeks."
+      }
+    ],
+    "dose": {
+      "how_long": "a few minutes to plan plus however long the action takes; trials set no length per use",
+      "how_often": "once a day, every day",
+      "try_for": "1 week of daily use, then notice how you feel over the next 3 to 4 weeks before judging; trials followed people for up to six months, and no study has compared one dose with another",
+      "fact_check_id": "FC-004"
+    },
+    "signs_its_working": [
+      "They say using the strength felt energising or enjoyable rather than a chore.",
+      "They mention feeling a bit happier or more satisfied with life in the weeks after.",
+      "They notice they act on a strength more often without having to plan it.",
+      "They say they feel more like themselves at work or with other people.",
+      "They say they feel more connected to, or valued by, the people around them.",
+      "They mention making some progress on a goal they care about."
+    ],
+    "obstacles": [
+      {
+        "obstacle": "Can't think of a new way",
+        "feels_like": "They say \"I already use kindness all the time, so what else is there?\" and feel stuck.",
+        "way_through": "Try the same strength in a different place or with a different person, such as at work instead of at home, or with someone they barely know."
+      },
+      {
+        "obstacle": "The top strengths don't feel like them",
+        "feels_like": "They think the survey got them wrong, or that strengths like caution or modesty are dull.",
+        "way_through": "Pick the ones among your top five that feel truest, or try a lower-ranked strength; in one trial, using lesser strengths helped about as much."
+      },
+      {
+        "obstacle": "Dropping off",
+        "feels_like": "They forget by the third or fourth day and feel they have failed the whole week.",
+        "way_through": "It may help to write the daily instruction where they will see it each morning, and simply pick up again the next day; many people in the trials stopped too."
+      },
+      {
+        "obstacle": "Overdoing it",
+        "feels_like": "They used honesty or humour full blast, and it landed badly or hurt someone.",
+        "way_through": "Think about how much of the strength fits the moment, not the most they can do; more of a good trait is not always better."
+      },
+      {
+        "obstacle": "Expecting a quick big change",
+        "feels_like": "After the week they feel much the same and decide it did nothing for them.",
+        "way_through": "In the first trial everyone, even people given a dummy exercise for comparison, felt a bit better at first, and the real differences showed from a month on, so notice the next few weeks; if nothing changes, it is fine to try something else."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "They describe weeks of hopelessness, not coping with daily life, or thoughts of harming themselves, more than an ordinary low patch.",
+        "why": "This is not a treatment for depression and was not tested in people this low; don't offer it as a fix. Follow Zeph's safety path and suggest professional help.",
+        "fact_check_id": "FC-011"
+      },
+      {
+        "situation": "They want this exercise to fix their depression on its own, or mention being in therapy or on medication for depression.",
+        "why": "It did no better than other treatments for adults with depression and is untested for people in treatment; say so honestly, encourage them to keep or seek proven help, and offer it only as a small extra.",
+        "fact_check_id": "FC-011"
+      },
+      {
+        "situation": "The strength they would push is already part of what troubles them, like always putting others first, over-apologising or reading too much into people.",
+        "why": "More of a good trait is not always better, and overusing some strengths was linked to social anxiety in one study; don't push it further, and explore with them what a balanced amount would look like.",
+        "fact_check_id": "FC-013"
+      },
+      {
+        "situation": "They say positive exercises, or hearing nice things about themselves, just make them feel worse.",
+        "why": "In studies of nearby exercises, not this one, some people felt worse about themselves afterwards; go gently, ask how the idea lands, and offer something else if it jars.",
+        "fact_check_id": "FC-014"
+      },
+      {
+        "situation": "They plan to use kindness, forgiveness or patience in a new way toward someone who treats them badly.",
+        "why": "In marriage studies these habits helped in healthy relationships but went with worse outcomes in troubled ones; take the mistreatment seriously first, and help them pick a strength or setting that doesn't keep them in harm's way.",
+        "fact_check_id": "FC-016"
+      }
+    ]
+  },
+  "links": {
+    "targets": []
+  },
+  "sources": [
+    {
+      "key": "seligman-2005",
+      "title": "Positive psychology progress: Empirical validation of interventions",
+      "authors": [
+        "Martin E. P. Seligman",
+        "Tracy A. Steen",
+        "Nansook Park",
+        "Christopher Peterson"
+      ],
+      "publication_year": 2005,
+      "type": "journal_article",
+      "doi": "10.1037/0003-066x.60.5.410",
+      "url": "https://doi.org/10.1037/0003-066x.60.5.410",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "American Psychologist"
+      }
+    },
+    {
+      "key": "proyer-2015",
+      "title": "Strengths-based positive psychology interventions: A randomized placebo-controlled online trial on long-term effects for a signature strengths- vs. a lesser strengths-intervention",
+      "authors": [
+        "René T. Proyer",
+        "Fabian Gander",
+        "Sara Wellenzohn",
+        "Willibald Ruch"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.3389/fpsyg.2015.00456",
+      "url": "https://doi.org/10.3389/fpsyg.2015.00456",
+      "publisher": "Frontiers Media",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology"
+      }
+    },
+    {
+      "key": "mongrain-2012",
+      "title": "Do positive psychology exercises work? A replication of Seligman et al.",
+      "authors": [
+        "Myriam Mongrain",
+        "Tracy Anselmo-Matthews"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1002/jclp.21839",
+      "url": "https://doi.org/10.1002/jclp.21839",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Clinical Psychology"
+      }
+    },
+    {
+      "key": "gander-2024",
+      "title": "Do character strengths-based interventions change character strengths? Two randomized controlled intervention studies",
+      "authors": [
+        "Fabian Gander",
+        "Lisa Wagner",
+        "Ryan M. Niemiec"
+      ],
+      "publication_year": 2024,
+      "type": "journal_article",
+      "doi": "10.1525/collabra.108604",
+      "url": "https://doi.org/10.1525/collabra.108604",
+      "publisher": "University of California Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Collabra: Psychology"
+      }
+    },
+    {
+      "key": "gander-2013",
+      "title": "Strength-based positive interventions: Further evidence for their potential in enhancing well-being and alleviating depression",
+      "authors": [
+        "Fabian Gander",
+        "René T. Proyer",
+        "Willibald Ruch",
+        "Tobias Wyss"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1007/s10902-012-9380-0",
+      "url": "https://doi.org/10.1007/s10902-012-9380-0",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Happiness Studies"
+      }
+    },
+    {
+      "key": "schutte-malouff-2019",
+      "title": "The impact of signature character strengths interventions: A meta-analysis",
+      "authors": [
+        "Nicola S. Schutte",
+        "John M. Malouff"
+      ],
+      "publication_year": 2019,
+      "type": "meta_analysis",
+      "doi": "10.1007/s10902-018-9990-2",
+      "url": "https://doi.org/10.1007/s10902-018-9990-2",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Happiness Studies"
+      }
+    },
+    {
+      "key": "rust-2009",
+      "title": "Strengths only or strengths and relative weaknesses? A preliminary study",
+      "authors": [
+        "Teri Rust",
+        "Rhett Diessner",
+        "Lindsay Reade"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.3200/jrl.143.5.465-476",
+      "url": "https://doi.org/10.3200/jrl.143.5.465-476",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Psychology"
+      }
+    },
+    {
+      "key": "white-2019",
+      "title": "Meta-analyses of positive psychology interventions: The effects are much smaller than previously reported",
+      "authors": [
+        "Carmela A. White",
+        "Bob Uttl",
+        "Mark D. Holder"
+      ],
+      "publication_year": 2019,
+      "type": "meta_analysis",
+      "doi": "10.1371/journal.pone.0216588",
+      "url": "https://doi.org/10.1371/journal.pone.0216588",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLOS ONE"
+      }
+    },
+    {
+      "key": "lim-tierney-2023",
+      "title": "The effectiveness of positive psychology interventions for promoting well-being of adults experiencing depression compared to other active psychological treatments: A systematic review and meta-analysis",
+      "authors": [
+        "Wei Loong Lim",
+        "Stephanie Tierney"
+      ],
+      "publication_year": 2023,
+      "type": "meta_analysis",
+      "doi": "10.1007/s10902-022-00598-z",
+      "url": "https://doi.org/10.1007/s10902-022-00598-z",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Happiness Studies"
+      }
+    },
+    {
+      "key": "grant-schwartz-2011",
+      "title": "Too much of a good thing: The challenge and opportunity of the inverted U",
+      "authors": [
+        "Adam M. Grant",
+        "Barry Schwartz"
+      ],
+      "publication_year": 2011,
+      "type": "review",
+      "doi": "10.1177/1745691610393523",
+      "url": "https://doi.org/10.1177/1745691610393523",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Perspectives on Psychological Science"
+      }
+    },
+    {
+      "key": "freidlin-2017",
+      "title": "Positive psychopathology: Social anxiety via character strengths underuse and overuse",
+      "authors": [
+        "Pavel Freidlin",
+        "Hadassah Littman-Ovadia",
+        "Ryan M. Niemiec"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1016/j.paid.2016.12.003",
+      "url": "https://doi.org/10.1016/j.paid.2016.12.003",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Individual Differences"
+      }
+    },
+    {
+      "key": "niemiec-2019",
+      "title": "Finding the golden mean: The overuse, underuse, and optimal use of character strengths",
+      "authors": [
+        "Ryan M. Niemiec"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1080/09515070.2019.1617674",
+      "url": "https://doi.org/10.1080/09515070.2019.1617674",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Counselling Psychology Quarterly"
+      }
+    },
+    {
+      "key": "sergeant-mongrain-2011",
+      "title": "Are positive psychology exercises helpful for people with depressive personality styles?",
+      "authors": [
+        "Susan Sergeant",
+        "Myriam Mongrain"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1080/17439760.2011.577089",
+      "url": "https://doi.org/10.1080/17439760.2011.577089",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Positive Psychology"
+      }
+    },
+    {
+      "key": "wood-perunovic-lee-2009",
+      "title": "Positive self-statements: Power for some, peril for others",
+      "authors": [
+        "Joanne V. Wood",
+        "W. Q. Elaine Perunovic",
+        "John W. Lee"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-9280.2009.02370.x",
+      "url": "https://doi.org/10.1111/j.1467-9280.2009.02370.x",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "mcnulty-fincham-2012",
+      "title": "Beyond positive psychology? Toward a contextual view of psychological processes and well-being",
+      "authors": [
+        "James K. McNulty",
+        "Frank D. Fincham"
+      ],
+      "publication_year": 2012,
+      "type": "review",
+      "doi": "10.1037/a0024572",
+      "url": "https://doi.org/10.1037/a0024572",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "American Psychologist"
+      }
+    },
+    {
+      "key": "linley-2010",
+      "title": "Using signature strengths in pursuit of goals: Effects on goal progress, need satisfaction, and well-being, and implications for coaching psychologists",
+      "authors": [
+        "P. Alex Linley",
+        "Karina M. Nielsen",
+        "Alex M. Wood",
+        "Raphael Gillett",
+        "Robert Biswas-Diener"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.53841/bpsicpr.2010.5.1.6",
+      "url": "https://doi.org/10.53841/bpsicpr.2010.5.1.6",
+      "publisher": "British Psychological Society",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Coaching Psychology Review"
+      }
+    },
+    {
+      "key": "ghielen-2017",
+      "title": "Promoting positive outcomes through strengths interventions: A literature review",
+      "authors": [
+        "Sanne Theodora Sophia Ghielen",
+        "Marianne van Woerkom",
+        "Maria Christina Meyers"
+      ],
+      "publication_year": 2017,
+      "type": "review",
+      "doi": "10.1080/17439760.2017.1365164",
+      "url": "https://doi.org/10.1080/17439760.2017.1365164",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Positive Psychology"
+      }
+    },
+    {
+      "key": "meyers-van-woerkom-2017",
+      "title": "Effects of a strengths intervention on general and work-related well-being: The mediating role of positive affect",
+      "authors": [
+        "Maria Christina Meyers",
+        "Marianne van Woerkom"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1007/s10902-016-9745-x",
+      "url": "https://doi.org/10.1007/s10902-016-9745-x",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Happiness Studies"
+      }
+    },
+    {
+      "key": "wood-2011",
+      "title": "Using personal and psychological strengths leads to increases in well-being over time: A longitudinal study and the development of the strengths use questionnaire",
+      "authors": [
+        "Alex M. Wood",
+        "P. Alex Linley",
+        "John Maltby",
+        "Todd B. Kashdan",
+        "Robert Hurling"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1016/j.paid.2010.08.004",
+      "url": "https://doi.org/10.1016/j.paid.2010.08.004",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Individual Differences"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "In the VIA list, character strengths are 24 morally valued traits, such as curiosity, kindness, fairness, perseverance, humility and hope, grouped under six broad virtues.",
+      "scope": "The VIA classification as used in strengths research.",
+      "limitations": [
+        "The classification book itself was not opened; its content is confirmed through the papers that use it.",
+        "Seligman co-wrote the classification, and the VIA Institute sells strengths reports."
+      ],
+      "evidence": [
+        {
+          "source": "proyer-2015",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Describes the 24 VIA character strengths as morally valued traits.",
+          "source_excerpt": "morally positively valued"
+        },
+        {
+          "source": "seligman-2005",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Presents the new classification of character strengths and virtues and uses its 24-strength survey.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "Researchers describe most people as having a handful of \"signature\" strengths, roughly three to seven, that describe them best; using them tends to feel exciting and energising rather than tiring.",
+      "scope": "As described by the authors of the VIA classification.",
+      "limitations": [
+        "A description from the classification's authors, quoted second-hand, not a tested finding."
+      ],
+      "evidence": [
+        {
+          "source": "proyer-2015",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Reports Peterson and Seligman's view that each person has three to seven signature strengths, with criteria including excitement while using them and finding them invigorating rather than exhausting.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "The tested exercise: find your top five strengths with the VIA survey, then use one of them in a new and different way every day for one week, such as in a new setting or with a person you don't usually show it to.",
+      "scope": "The protocol used in trials in the US, Canada and Switzerland.",
+      "limitations": [
+        "The \"new setting or new person\" tip and the list of ideas come from the Swiss trials; the first trial gave only the one-line instruction."
+      ],
+      "evidence": [
+        {
+          "source": "seligman-2005",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Gives the instruction for the signature strengths exercise.",
+          "source_excerpt": "use one of these top strengths in a new and different way every day for one week"
+        },
+        {
+          "source": "proyer-2015",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Uses the same instruction, with suggestions for using a strength in a new setting or with a new person.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mongrain-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Replicated the 2005 exercises with the same method in a separate lab.",
+          "source_excerpt": null
+        },
+        {
+          "source": "gander-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Includes using strengths in a new way as a one-week condition.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "VIA character strengths are morally valued ways of acting, such as kindness, honesty and curiosity, not talents or skills like music or maths.",
+      "scope": "The VIA classification.",
+      "limitations": [
+        "The line between strengths and talents is the handbook's; the papers opened confirm only that strengths are morally valued traits."
+      ],
+      "evidence": [
+        {
+          "source": "proyer-2015",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Describes strengths as morally valued traits.",
+          "source_excerpt": "morally positively valued"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Trials used one new use of a strength each day for one week, with no set time per use, then followed people for up to six months. A four-week strengths programme has also been tested. No study compares one dose with another.",
+      "scope": "Adults in online trials, mostly self-selected volunteers who wanted to be happier.",
+      "limitations": [
+        "This is what trials used, not a tested best amount."
+      ],
+      "evidence": [
+        {
+          "source": "seligman-2005",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Daily for one week, with follow-ups up to six months.",
+          "source_excerpt": null
+        },
+        {
+          "source": "proyer-2015",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Daily for one week, with follow-ups right after, and at 1, 3 and 6 months.",
+          "source_excerpt": null
+        },
+        {
+          "source": "gander-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "One-week conditions in Study 1 and a four-week programme in Study 2.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "In the first trial (577 adults online, 411 completing every follow-up), people who used a top strength in a new way for a week were happier and less depressed than a comparison group doing a dummy exercise, from one month to six months; only naming strengths gave a brief lift.",
+      "scope": "One self-selected online sample of adults who wanted to be happier.",
+      "limitations": [
+        "Analysed only people who completed; always pair with the later trials, which found shorter effects."
+      ],
+      "evidence": [
+        {
+          "source": "seligman-2005",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Reports lasting gains in happiness and less low mood for the signature strengths exercise, with 411 of 577 completing all follow-ups.",
+          "source_excerpt": null
+        },
+        {
+          "source": "proyer-2015",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Summarises the 2005 signature strengths effects as lasting six months, and naming strengths alone as having no lasting effect.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "finding",
+      "epistemic_status": "contested",
+      "statement": "How long the lift lasts is unsettled. The first trial found six months, and a Swiss trial reported similar long effects; the most careful later trial found gains over a comparison group doing a dummy exercise at one month, borderline at three, and none at six.",
+      "scope": "Adults in online trials, mostly self-selected volunteers who wanted to be happier.",
+      "limitations": [
+        "The Swiss six-month result (Gander 2013) is known only through a later paper's summary."
+      ],
+      "evidence": [
+        {
+          "source": "seligman-2005",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Found effects up to six months.",
+          "source_excerpt": null
+        },
+        {
+          "source": "gander-2013",
+          "stance": "supports",
+          "source_locator": "As summarised in Proyer et al. 2015",
+          "evidence_summary": "Reported as finding similar effects on happiness at 1, 3 and 6 months.",
+          "source_excerpt": null
+        },
+        {
+          "source": "proyer-2015",
+          "stance": "contradicts",
+          "source_locator": "Table 2",
+          "evidence_summary": "Signature strengths beat the dummy-exercise comparison group on happiness right after and at one month, only marginally at three months, and not at six.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mongrain-2012",
+          "stance": "qualifies",
+          "source_locator": "Abstract",
+          "evidence_summary": "Found lasting gains in happiness, but a dummy exercise of bringing good things about yourself to mind did as well.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "A meta-analysis of 14 articles found that signature strength exercises raised happiness or good mood a little and life satisfaction a bit more, and lowered depression slightly.",
+      "scope": "Few studies per outcome, mostly online adult samples.",
+      "limitations": [
+        "The abstract reports no correction for small studies, which tend to report bigger effects; effects may be smaller (see FC-009)."
+      ],
+      "evidence": [
+        {
+          "source": "schutte-malouff-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Small effects on happiness and positive mood, life satisfaction, and depression; no effect on negative mood.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "It's not clear the benefit comes from using your top strengths: lowest strengths worked as well, a strength plus a weakness worked as well as two strengths, and a dummy exercise of bringing good things about yourself to mind lifted happiness as much.",
+      "scope": "Three separate trials, each testing one comparison.",
+      "limitations": [
+        "Each comparison rests on one trial; the strength-plus-weakness trial was small (76 students)."
+      ],
+      "evidence": [
+        {
+          "source": "proyer-2015",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Signature and lesser strengths did not differ on happiness or depression.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mongrain-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The dummy exercise (bringing good things about yourself to mind) did as well, suggesting a common factor.",
+          "source_excerpt": null
+        },
+        {
+          "source": "rust-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Two strengths versus one strength plus one relative weakness showed no difference in gains.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Effects of positive psychology exercises, this kind included, look much smaller once researchers correct for small studies, which tend to report bigger effects: a small effect on well-being and, for depression, mostly no reliable effect.",
+      "scope": "Positive psychology exercises in general, not strengths exercises alone.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "white-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Corrected effects on well-being were small but significant; on depression, variable and generally not significant.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mongrain-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Suggests the effects may be more modest than first thought.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Effects on low mood are weak and inconsistent: one replication found no benefit beyond the control, a careful Swiss trial found only a brief dip right after the week, and a 2024 trial found no effect on feeling bad (low mood, worry).",
+      "scope": "Mostly non-depressed online samples.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "mongrain-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The exercises did not beat the control on changes in depression.",
+          "source_excerpt": null
+        },
+        {
+          "source": "proyer-2015",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Depression was lower only right after the week, with no overall effect.",
+          "source_excerpt": null
+        },
+        {
+          "source": "gander-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Found no effects on feeling bad (low mood, worry).",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "This is not a treatment for depression: for adults with depression, positive psychology exercises did no better than other active treatments, and the strengths trials left out people in therapy or on medication.",
+      "scope": "Adults with depression in 10 trials of positive psychology exercises in general.",
+      "limitations": [
+        "The review covers positive psychology exercises in general, with moderate to high risk of bias, not this exercise alone."
+      ],
+      "evidence": [
+        {
+          "source": "lim-tierney-2023",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across 10 trials of 1,341 adults with depression, no significant difference from other active treatments on depression or well-being.",
+          "source_excerpt": null
+        },
+        {
+          "source": "proyer-2015",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Excluded anyone currently in psychotherapy or on psychiatric medication.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Most of the evidence comes from self-selected online volunteers who wanted to be happier: mostly women, well educated, German-speaking or American. Many dropped out, and those who left were less happy and more depressed.",
+      "scope": "The two main trials (2005 and 2015).",
+      "limitations": [
+        "The 2015 dropout of about half is worked out from the numbers analysed, not stated as a rate in the paper."
+      ],
+      "evidence": [
+        {
+          "source": "seligman-2005",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "411 of 577 completed all follow-ups; the sample leaned toward people who wanted to become happier.",
+          "source_excerpt": null
+        },
+        {
+          "source": "proyer-2015",
+          "stance": "supports",
+          "source_locator": "Method; Results",
+          "evidence_summary": "About 84% women, mostly German, Austrian or Swiss, most with a degree; 375 of 720 analysed; dropouts were less happy and more depressed.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "More of a strength is not always better: good traits can be overdone or underused, and in one study overusing some strengths and underusing others was linked to social anxiety.",
+      "scope": "A general review of too-much-of-a-good-thing effects, plus one cross-sectional online study of 238 adults.",
+      "limitations": [
+        "The strengths-specific data are one same-time, self-report study; it shows a link, not a cause.",
+        "Two of the strengths papers are co-written by a VIA Institute staff member; the Institute sells strengths reports and courses."
+      ],
+      "evidence": [
+        {
+          "source": "grant-schwartz-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reviews effects where good things reach a point at which their effects turn negative.",
+          "source_excerpt": null
+        },
+        {
+          "source": "freidlin-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Overuse of social intelligence and humility, and underuse of zest, humour, self-regulation and social intelligence, went with social anxiety.",
+          "source_excerpt": null
+        },
+        {
+          "source": "niemiec-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes overuse, underuse and the best use of character strengths.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "Positive, self-focused exercises don't suit everyone: in studies of nearby exercises, people who lean heavily on others for reassurance, and people with low self-esteem, felt worse about themselves. This has not been tested for the strengths exercise.",
+      "scope": "Studies of gratitude, uplifting music and positive self-statements, not of this exercise.",
+      "limitations": [
+        "Borrowed from nearby exercises: never say this exercise lowers self-esteem."
+      ],
+      "evidence": [
+        {
+          "source": "sergeant-mongrain-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People who lean heavily on others for reassurance found gratitude and music exercises ineffective and even harmful to their self-esteem.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wood-perunovic-lee-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People with low self-esteem felt worse after repeating positive statements about themselves.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mongrain-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Suggests the strengths exercise may work through bringing positive self-relevant information to mind, which makes the nearby studies more relevant.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "The strengths trials did not report harms, and none set out to look for them, so little is known about who this might not suit.",
+      "scope": "The published strengths trials.",
+      "limitations": [
+        "An absence of reports, not a tested safety result."
+      ],
+      "evidence": [
+        {
+          "source": "proyer-2015",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Reports enjoyment and perceived benefit; no harms were reported or measured.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Whether a positive trait or habit helps depends on the situation: in marriage studies, forgiveness, optimism, positive thinking and kindness helped in healthy relationships but went with worse outcomes in troubled ones.",
+      "scope": "Married couples in four long-term studies, not strengths exercises.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "mcnulty-fincham-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "These processes can either help or harm well-being depending on the context.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "mechanism",
+      "epistemic_status": "emerging",
+      "statement": "One proposed route: using your strengths is linked to better progress on goals, which is linked to feeling more capable, connected and self-directed, which is linked to well-being.",
+      "scope": "240 students over three months; strengths use in general, not the exercise.",
+      "limitations": [
+        "Correlational: a link, not proof that one leads to the other.",
+        "Authors include strengths-coaching founders."
+      ],
+      "evidence": [
+        {
+          "source": "linley-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Strengths use went with better goal progress, then need satisfaction and well-being.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "mechanism",
+      "epistemic_status": "emerging",
+      "statement": "Across strengths programmes, a review found hope, good feeling, feeling free to be yourself and feeling valued by others acted as go-betweens to better outcomes.",
+      "scope": "18 studies of many kinds of strengths programmes, mostly not this exercise.",
+      "limitations": [
+        "The go-betweens were tested in only some studies."
+      ],
+      "evidence": [
+        {
+          "source": "ghielen-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Names hope, positive feeling, authentic self-expression and feelings of social worth as go-betweens.",
+          "source_excerpt": null
+        },
+        {
+          "source": "meyers-van-woerkom-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A work strengths programme raised well-being through more positive feeling.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "mechanism",
+      "epistemic_status": "emerging",
+      "statement": "Another account: the lift may come from bringing true, positive things about yourself to mind, rather than from the strengths as such.",
+      "scope": "One replication of the 2005 trial.",
+      "limitations": [
+        "Inferred from a dummy exercise doing as well; the common factor itself was not measured."
+      ],
+      "evidence": [
+        {
+          "source": "mongrain-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Suggests a common factor: bringing positive information about yourself to mind.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "In a 2024 trial of 1,163 adults, using strengths in a new way for a week raised social well-being and the strength traits themselves but did not reduce feeling bad (low mood, worry); a four-week programme lowered stress compared with people still waiting to start.",
+      "scope": "Adult online samples in two studies.",
+      "limitations": [
+        "One trial per study, read at abstract level; a co-author works for the VIA Institute."
+      ],
+      "evidence": [
+        {
+          "source": "gander-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Using strengths in a new way raised social well-being and character traits, with no effect on feeling bad (low mood, worry); the four-week programme reduced stress compared with people still waiting to start.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "In a community sample of 207 adults followed over six months, people who used their strengths more were later less stressed and had more self-esteem, energy and good mood.",
+      "scope": "Community adults filling in questionnaires over six months.",
+      "limitations": [
+        "Not an experiment, and about strengths use in general, not the exercise: a link over time, not proof of cause."
+      ],
+      "evidence": [
+        {
+          "source": "wood-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Strengths use went with less stress and more self-esteem, vitality and positive mood at later time points.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "In the first trial, people who kept doing the exercise on their own after the week tended to stay happiest. This compared people who chose to continue, so it may reflect who continues rather than the exercise.",
+      "scope": "One online trial.",
+      "limitations": [
+        "Not a randomised comparison; never say continuing is needed to keep the gains."
+      ],
+      "evidence": [
+        {
+          "source": "seligman-2005",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "People who continued the exercises were the happiest.",
+          "source_excerpt": "participants who continued the exercises were the happiest"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "In the first trial, everyone, including people given a dummy exercise for comparison, felt a bit better straight after the week; the real differences showed from a month on.",
+      "scope": "One online trial.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "seligman-2005",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "All groups gained right after the week, with differences between groups from one month.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "limitation",
+      "epistemic_status": "contested",
+      "statement": "Myth: \"Focus only on your strengths and forget your weaknesses.\" In trials, working on lesser strengths, or on a strength plus a weakness, helped about as much.",
+      "scope": "Two trials, one small.",
+      "limitations": [
+        "Use only as a correction of the myth."
+      ],
+      "evidence": [
+        {
+          "source": "proyer-2015",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Lesser strengths did as well as signature strengths.",
+          "source_excerpt": null
+        },
+        {
+          "source": "rust-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A strength plus a weakness did as well as two strengths.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "epistemic_status": "contested",
+      "statement": "Myth: \"One week of this makes you happier for six months.\" That was the first trial; later trials found a smaller lift lasting weeks to a few months, or one matched by a dummy exercise.",
+      "scope": "Adults in online trials, mostly self-selected volunteers who wanted to be happier.",
+      "limitations": [
+        "An overstatement rather than plainly false: one later trial also reported six-month effects."
+      ],
+      "evidence": [
+        {
+          "source": "proyer-2015",
+          "stance": "supports",
+          "source_locator": "Table 2",
+          "evidence_summary": "No effect over the dummy-exercise comparison group at six months.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mongrain-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A dummy exercise of bringing good things about yourself to mind matched it.",
+          "source_excerpt": null
+        },
+        {
+          "source": "white-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Effects are small once bias is corrected.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-11T10:34:37.848889+00:00"
+  }
+}
