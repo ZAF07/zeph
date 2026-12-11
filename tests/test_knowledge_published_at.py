@@ -105,12 +105,12 @@ def test_search_results_carry_when_each_entry_went_live(
     assert entry.published_at == LATE
 
 
-def downgrade_to_0174(database_url: str) -> None:
+def downgrade_to_0175(database_url: str) -> None:
     """Go back to just before knowledge versions had a go-live time."""
     config = Config()
     config.set_main_option("script_location", str(MIGRATIONS_DIR))
     config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
-    command.downgrade(config, "0174")
+    command.downgrade(config, "0175")
 
 
 def set_times(engine: Engine, version_id: UUID, **times: datetime | None) -> None:
@@ -144,7 +144,7 @@ def test_existing_published_versions_go_live_at_the_later_of_approval_and_writin
         knowledge_version("Draft idea", "Not live yet."),
         VersionStatus.DRAFT,
     )
-    downgrade_to_0174(database_url)
+    downgrade_to_0175(database_url)
     try:
         set_times(engine, approved_before_loading, reviewed_at=EARLY, created_at=LATE)
         set_times(engine, approved_after_writing, reviewed_at=LATE, created_at=EARLY)
