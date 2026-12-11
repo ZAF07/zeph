@@ -2,6 +2,8 @@
 
 Status: needs-triage
 
+> **11 Dec 2026:** part 2 (a full User's check marked "checked") moves to `.scratch/moment-to-journey/` (grill Q7: `formulations_open_per_user` is removed, so no User is ever "full"). Parts 1 and 3 stay here. Note for part 1: moment-to-journey adds "a Pattern made from a Lead goes first" to the same 3-per-Conversation-end queue, so the starving gets worse unless part 1 gives re-checks a bounded wait.
+
 ## Symptom
 
 When new knowledge goes live, a Pattern that was checked before and got no Formulation should be checked again at the User's next Conversation end (`knowledge_is_newer` in `list_work`, `src/companion/core/formulation_rules.py`). In prod this almost never happens for an active User. Their gap list (`./kp gaps`) also counts Patterns as "no fitting item" when the real reason may be that the User had no room for a new Formulation.
