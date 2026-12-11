@@ -105,4 +105,4 @@ Prod check (read-only, 11 Dec 2026): prod is at 0176 and its `curiosity_keeping_
 ## Completion
 
 - Completed: 2026-12-11
-- Commit: <to be filled in after the merge>
+- Commit: 120e1efb (merge into main; feature commits bf792d70, 05d9f6e9, 8f88d224 on `worktree-promised-topic-in-chats`)
