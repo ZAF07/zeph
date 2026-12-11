@@ -3922,6 +3922,7 @@ def _to_curiosity(row: Row[Any]) -> Curiosity:
         raise_from=row.raise_from,
         promise_put_offs=row.promise_put_offs,
         moment=row.moment,
+        occasion_ids=tuple(row.occasion_ids),
     )
 
 
@@ -4040,7 +4041,11 @@ class PostgresCuriosityRepository:
                 connection.execute(
                     insert(curiosities).values(
                         [
-                            {**asdict(curiosity), "reaction": curiosity.reaction}
+                            {
+                                **asdict(curiosity),
+                                "reaction": curiosity.reaction,
+                                "occasion_ids": list(curiosity.occasion_ids),
+                            }
                             for curiosity in added
                         ]
                     )
@@ -4060,10 +4065,13 @@ class PostgresCuriosityRepository:
                         sensitivity=bindparam("new_sensitivity"),
                         state=bindparam("new_state"),
                         goal=bindparam("new_goal"),
+                        outcome=bindparam("new_outcome"),
                         promised=bindparam("new_promised"),
                         raise_from=bindparam("new_raise_from"),
                         promise_put_offs=bindparam("new_promise_put_offs"),
                         moment=bindparam("new_moment"),
+                        purpose=bindparam("new_purpose"),
+                        occasion_ids=bindparam("new_occasion_ids"),
                     ),
                     [
                         {
@@ -4075,10 +4083,13 @@ class PostgresCuriosityRepository:
                             "new_sensitivity": curiosity.sensitivity,
                             "new_state": curiosity.state,
                             "new_goal": curiosity.goal,
+                            "new_outcome": curiosity.outcome,
                             "new_promised": curiosity.promised,
                             "new_raise_from": curiosity.raise_from,
                             "new_promise_put_offs": curiosity.promise_put_offs,
                             "new_moment": curiosity.moment,
+                            "new_purpose": curiosity.purpose,
+                            "new_occasion_ids": list(curiosity.occasion_ids),
                         }
                         for curiosity in changes.updated
                     ],
@@ -4114,6 +4125,8 @@ class PostgresCuriosityRepository:
                         raise_from=bindparam("new_raise_from"),
                         promise_put_offs=bindparam("new_promise_put_offs"),
                         moment=bindparam("new_moment"),
+                        purpose=bindparam("new_purpose"),
+                        occasion_ids=bindparam("new_occasion_ids"),
                     ),
                     [
                         {
@@ -4128,6 +4141,8 @@ class PostgresCuriosityRepository:
                             "new_raise_from": curiosity.raise_from,
                             "new_promise_put_offs": curiosity.promise_put_offs,
                             "new_moment": curiosity.moment,
+                            "new_purpose": curiosity.purpose,
+                            "new_occasion_ids": list(curiosity.occasion_ids),
                         }
                         for curiosity in changes.judged
                     ],
@@ -6916,6 +6931,7 @@ def _to_pattern(row: Row[Any]) -> Pattern:
         updated_at=row.updated_at,
         reported_outcome=row.reported_outcome,
         formulation_checked_at=row.formulation_checked_at,
+        from_lead=row.from_lead,
     )
 
 

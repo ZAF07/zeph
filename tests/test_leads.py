@@ -412,9 +412,10 @@ def test_a_brush_off_of_a_carried_lead_closes_it(world: World) -> None:
     assert stored(world, LEAD_QUESTION)["state"] == "closed"
 
 
-def test_a_carried_lead_answered_with_another_occasion_is_closed_as_learned(
+def test_a_carried_lead_called_learned_waits_until_code_counts_two_occasions(
     world: World,
 ) -> None:
+    """Since issue 06 code's count of Occasions decides, not the keeping model."""
     store_lead(world)
     chat(world, "morning!", lead="ask")
     chat(world, "my friends too, when I was in hospital", curiosity_taken="engaged")
@@ -422,7 +423,7 @@ def test_a_carried_lead_answered_with_another_occasion_is_closed_as_learned(
     end_chat(world, {"curiosity": 1, "reaction": "engaged", "outcome": "learned"})
 
     lead = stored(world, LEAD_QUESTION)
-    assert (lead["state"], lead["outcome"]) == ("closed", "learned")
+    assert (lead["state"], lead["outcome"]) == ("waiting", None)
 
 
 def test_a_strong_moment_during_a_stage_reply_goes_casual_and_sets_the_lead(

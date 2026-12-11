@@ -12,52 +12,77 @@ from knowledge_pipeline.scripts.prod_select import Run, run_prod_select
 GAP_LIST_SQL = """\
 select coalesce(
   json_agg(
-    json_build_object('name', pattern.name, 'description', pattern.description)
-    order by pattern.name, pattern.description
+    json_build_object(
+      'name', gap.name, 'description', gap.description, 'from_lead', gap.from_lead
+    )
+    order by gap.from_lead desc, gap.name, gap.description
   ),
   '[]'
 )
-from patterns pattern
-where pattern.formulation_checked_at is not null
-  and pattern.status <> 'faded'
-  and not exists (
-    select 1 from formulations formulation
-    where formulation.pattern_id = pattern.id
-  )
+from (
+  select pattern.name, pattern.description,
+    coalesce((to_jsonb(pattern) ->> 'from_lead')::boolean, false) as from_lead
+  from patterns pattern
+  where pattern.formulation_checked_at is not null
+    and pattern.status <> 'faded'
+    and not exists (
+      select 1 from formulations formulation
+      where formulation.pattern_id = pattern.id
+    )
+) gap
 """
+FROM_A_LEAD = " (from a Lead)"
+GAP_FIELDS = {"name", "description", "from_lead"}
 
 
 @dataclass(frozen=True)
 class Gap:
     """A Pattern the Formulation step found no fitting knowledge item for.
 
+    `from_lead` is read through `to_jsonb` in the query, so the query also
+    runs on a production database that doesn't have the column yet (every
+    gap then reads as not from a Lead).
+
     Attributes:
         name: The Pattern's name.
         description: The Pattern's description.
+        from_lead: Whether the Pattern was made from a Lead: Zeph went
+            after that moment, so its gap is picked first.
     """
 
     name: str
     description: str
+    from_lead: bool = False
 
 
 def read_gaps(output: str) -> list[Gap]:
     """Read the gap list from the gap query's JSON output.
 
     Args:
-        output: What psql printed: a JSON list of {name, description}.
+        output: What psql printed: a JSON list of {name, description,
+            from_lead}.
 
     Returns:
-        The gaps, in the query's order.
+        The gaps, in the query's order: those from a Lead first.
 
     Raises:
-        ValueError: When a row holds anything but a name and a description,
-            so nothing else about a User can reach the file.
+        ValueError: When a row holds anything but a name, a description
+            and the from-a-Lead mark, so nothing else about a User can
+            reach the file.
     """
     gaps: list[Gap] = []
     for row in json.loads(output):
-        if not isinstance(row, dict) or set(row) != {"name", "description"}:
-            raise ValueError("A gap row may hold only a name and a description.")
-        gaps.append(Gap(name=str(row["name"]), description=str(row["description"])))
+        if not isinstance(row, dict) or set(row) != GAP_FIELDS:
+            raise ValueError(
+                "A gap row may hold only a name, a description and from_lead."
+            )
+        gaps.append(
+            Gap(
+                name=str(row["name"]),
+                description=str(row["description"]),
+                from_lead=row["from_lead"] is True,
+            )
+        )
     return gaps
 
 
@@ -69,7 +94,7 @@ def gap_file_text(gaps: list[Gap], today: date) -> str:
         today: The day the list was read from production.
 
     Returns:
-        The file's text.
+        The file's text; a gap from a Lead is marked "(from a Lead)".
     """
     lines = [
         f"# Gap list ({today.isoformat()})",
@@ -79,10 +104,16 @@ def gap_file_text(gaps: list[Gap], today: date) -> str:
         "Names and descriptions only. Not in git: never commit it or paste it "
         "anywhere else.",
         "",
+        'A gap marked "(from a Lead)" is a moment Zeph went after until it '
+        "found a second Occasion. They are listed first: pick them first.",
+        "",
         f"{len(gaps)} gap{'' if len(gaps) == 1 else 's'}.",
         "",
     ]
-    lines += [f"- **{gap.name}**: {gap.description}" for gap in gaps]
+    lines += [
+        f"- **{gap.name}**{FROM_A_LEAD if gap.from_lead else ''}: {gap.description}"
+        for gap in gaps
+    ]
     return "\n".join(lines) + "\n"
 
 

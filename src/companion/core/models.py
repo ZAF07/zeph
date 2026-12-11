@@ -1354,6 +1354,10 @@ class Pattern:
         reported_outcome: What the User says comes of it; None if not said.
         formulation_checked_at: When the Formulation step last looked for
             knowledge that fits it; None if it never has.
+        from_lead: Whether code made it from a Lead that found 2 separate
+            Occasions. Such a Pattern is checked first for a Formulation,
+            its Journey starts before those with more evidence, and with
+            no fitting knowledge the gap list marks it "from a Lead".
     """
 
     id: UUID
@@ -1369,6 +1373,7 @@ class Pattern:
     updated_at: datetime
     reported_outcome: str | None = None
     formulation_checked_at: datetime | None = None
+    from_lead: bool = False
 
 
 @dataclass(frozen=True)
@@ -1809,6 +1814,9 @@ class Curiosity:
         moment: A Lead's moment, as a situation → response guess (e.g.
             "when she needed support, her daughter and twin weren't there
             → she is giving up on them"); None for any other Curiosity.
+        occasion_ids: The Observations found so far that tell an Occasion
+            of a Lead's moment, as the Pattern step linked them; empty for
+            any other Curiosity.
     """
 
     id: UUID
@@ -1843,6 +1851,7 @@ class Curiosity:
     raise_from: datetime | None = None
     promise_put_offs: int = 0
     moment: str | None = None
+    occasion_ids: tuple[UUID, ...] = ()
 
 
 @dataclass(frozen=True)

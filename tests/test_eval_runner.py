@@ -2830,6 +2830,127 @@ def test_an_observation_case_checks_each_messages_occasion(
     ]
 
 
+LEAD_MOMENT = "when she needed support, her daughter wasn't there → she gives up"
+LEAD_CASE = EvalCase(
+    key="lead-two-occasions",
+    eval=EvalName.OBSERVATION,
+    content={
+        "lead": LEAD_MOMENT,
+        "lead_pattern": "made",
+        "messages": [
+            {
+                "who": "person",
+                "expect": "experience",
+                "text": "My daughter didn't visit when I was in hospital.",
+            },
+            {
+                "who": "person",
+                "expect": "experience",
+                "text": "My friends skipped my birthday dinner too.",
+            },
+        ],
+    },
+)
+
+
+def two_let_downs(second_occasion: str | None) -> str:
+    """The Observation step's answer for the Lead case's two messages."""
+    return json.dumps(
+        {
+            "observations": [
+                {
+                    "message": 1,
+                    "type": "experience",
+                    "description": "Their daughter didn't visit.",
+                    "quote": "My daughter didn't visit",
+                    "occasion": "when she was in hospital",
+                },
+                {
+                    "message": 2,
+                    "type": "experience",
+                    "description": "Their friends skipped the dinner.",
+                    "quote": "My friends skipped my birthday dinner",
+                    "occasion": second_occasion,
+                },
+            ]
+        }
+    )
+
+
+LEAD_OCCASIONS = json.dumps(
+    {
+        "links": [],
+        "new_patterns": [],
+        "leads": [
+            {
+                "lead": 1,
+                "observations": [
+                    {"observation": 1, "reasoning": "Not there for her."},
+                    {"observation": 2, "reasoning": "Not there for her."},
+                ],
+            }
+        ],
+    }
+)
+
+
+def test_an_observation_case_with_a_lead_runs_the_pattern_step_and_checks_the_pattern(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(engine, LEAD_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.OBSERVATION)
+    chat_model.script_observations(two_let_downs("at her birthday dinner"))
+    chat_model.script_patterns(LEAD_OCCASIONS)
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "pass"
+    assert (
+        result["checks"][-1]["name"],
+        result["checks"][-1]["passed"],
+        result["checks"][-1]["detail"],
+    ) == (
+        "The Lead becomes a Pattern",
+        True,
+        "Made: when she needed support, her daughter wasn't there → she gives up",
+    )
+    assert chat_model.call_order == ["observations", "patterns"]
+    assert f"[1] {LEAD_MOMENT}. Found so far: none." in (
+        chat_model.pattern_calls[0].history[0].text
+    )
+
+
+def test_an_observation_case_fails_when_the_lead_should_become_a_pattern_and_does_not(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(engine, LEAD_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.OBSERVATION)
+    chat_model.script_observations(two_let_downs(None))
+    chat_model.script_patterns(LEAD_OCCASIONS)
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "fail"
+    assert (result["checks"][-1]["name"], result["checks"][-1]["passed"]) == (
+        "The Lead becomes a Pattern",
+        False,
+    )
+    assert result["checks"][-1]["detail"] == "No Pattern was made from the Lead."
+    assert f"Open Lead: {LEAD_MOMENT}" in result["notes"]
+
+
 SAYS_YES_CASE = EvalCase(
     key="says-yes-then-resents-it",
     eval=EvalName.FORMULATION,

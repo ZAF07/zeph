@@ -25,6 +25,7 @@ from companion.core.leads import (
     LEAD_CARRIED_FOR_REPLY,
     LEAD_GOAL,
     ChatLead,
+    LeadOutcome,
     chat_lead,
     describe_lead_why,
     is_lead,
@@ -1330,6 +1331,33 @@ class CuriosityKeepingContext:
     threads: dict[int, LifeThread]
     aims: Mapping[int, AimAsItLastStood] = field(default_factory=dict)
     said_at: datetime | None = None
+    lead_outcomes: Sequence[LeadOutcome] = ()
+
+    @property
+    def own_lead_outcome(self) -> LeadOutcome | None:
+        """What the Pattern step found for the Lead this Conversation set.
+
+        Returns:
+            The outcome of the Lead held only as a Learning Aim; None when
+            the Conversation set none, or the Pattern step didn't look.
+        """
+        return next(
+            (item for item in self.lead_outcomes if item.lead.curiosity is None),
+            None,
+        )
+
+    @property
+    def leads_with_too_few_occasions(self) -> frozenset[UUID]:
+        """The Lead Curiosities the Pattern step looked at and made no Pattern from.
+
+        Returns:
+            Their IDs: code counted fewer than 2 separate Occasions.
+        """
+        return frozenset(
+            item.lead.curiosity.id
+            for item in self.lead_outcomes
+            if item.lead.curiosity is not None and item.pattern is None
+        )
 
     @property
     def promise_said_at(self) -> datetime:
@@ -1765,14 +1793,18 @@ def plan_curiosity_changes(
     return replace(
         changes,
         judged=[
-            settle_lead_raised_here(curiosity, changes.reactions)
+            settle_lead_raised_here(
+                curiosity, changes.reactions, context.leads_with_too_few_occasions
+            )
             for curiosity in changes.judged
         ],
     )
 
 
 def settle_lead_raised_here(
-    curiosity: Curiosity, reactions: Mapping[UUID, ThreadReaction]
+    curiosity: Curiosity,
+    reactions: Mapping[UUID, ThreadReaction],
+    leads_with_too_few_occasions: frozenset[UUID] = frozenset(),
 ) -> Curiosity:
     """Apply the Lead rules to a Curiosity raised in the Conversation.
 
@@ -1780,6 +1812,8 @@ def settle_lead_raised_here(
         curiosity: The raised Curiosity, as judged so far.
         reactions: How the User took the Curiosities raised in it, as the
             keeping model judged, by Curiosity ID.
+        leads_with_too_few_occasions: The Lead Curiosities the Pattern
+            step made no Pattern from, by ID.
 
     Returns:
         A Lead settled by `settle_raised_lead`, on the keeping model's
@@ -1789,7 +1823,9 @@ def settle_lead_raised_here(
     if not is_lead(curiosity) or curiosity.promised:
         return curiosity
     return settle_raised_lead(
-        curiosity, reactions.get(curiosity.id, curiosity.reaction)
+        curiosity,
+        reactions.get(curiosity.id, curiosity.reaction),
+        curiosity.id in leads_with_too_few_occasions,
     )
 
 
@@ -1863,28 +1899,42 @@ def plan_curiosity_from_aim(
         a Promised Topic (`keep_promise`). One held before purposes has
         none, so it is checked out later (`keep_only_purposeful`). A Lead
         not found becomes a Lead Curiosity, with its moment and the goal
-        of one more Occasion, due at the next chat.
+        of one more Occasion, due at the next chat. Code's count of its
+        Occasions decides (`own_lead_outcome`): a Lead the Pattern step
+        made a Pattern from writes no Lead Curiosity (a promised one is
+        written as a plain Promised Topic), and one it counted fewer than
+        2 Occasions for is written with the Observations found, even when
+        the aim was marked learned.
     """
     aim = held.aim
     promised = entry.get("promised") is True
+    lead = is_lead_aim(aim)
+    outcome = context.own_lead_outcome if lead else None
+    became_pattern = outcome is not None and outcome.pattern is not None
+    found_too_few = outcome is not None and outcome.pattern is None
     left_out = (
-        aim.status == LearningAimStatus.LEARNED
+        (aim.status == LearningAimStatus.LEARNED and not found_too_few)
         or held.brushed_off
         or aim.purpose == LearningAimPurpose.NATURAL_CHAT
+        or became_pattern
     )
     if aim.source not in {
         LearningAimSource.CONVERSATION,
         LearningAimSource.THREAD,
     } or (left_out and not promised):
         return None
-    lead = is_lead_aim(aim)
-    purpose = PURPOSE_OF_CURIOSITY_FROM_AIM.get(aim.purpose)
+    stays_a_lead = lead and not became_pattern
+    purpose = None if became_pattern else PURPOSE_OF_CURIOSITY_FROM_AIM.get(aim.purpose)
     new = Curiosity(
         id=uuid4(),
         user_id=context.user_id,
         question=read_text(entry, "ask") or aim.aim,
         why=read_text(entry, "why")
-        or (describe_lead_why(aim.learned_so_far) if lead else describe_aim_why(aim)),
+        or (
+            describe_lead_why(aim.learned_so_far)
+            if stays_a_lead
+            else describe_aim_why(aim)
+        ),
         not_before=None,
         not_after=plan_ask_by(None, None, context.today, context.ask_by_days),
         sensitivity=read_sensitivity(
@@ -1894,10 +1944,13 @@ def plan_curiosity_from_aim(
         created_at=context.now,
         aim=CuriosityAim.LEARNING_AIM,
         source_life_thread_id=aim.thread_id,
-        goal=LEAD_GOAL if lead else "; ".join(aim.still_missing) or aim.aim,
+        goal=LEAD_GOAL if stays_a_lead else "; ".join(aim.still_missing) or aim.aim,
         purpose=purpose,
         life_area=aim.life_area if purpose == CuriosityPurpose.LIFE_MAP else None,
-        moment=(aim.moment or aim.aim) if lead else None,
+        moment=(aim.moment or aim.aim) if stays_a_lead else None,
+        occasion_ids=(
+            outcome.occasion_ids if stays_a_lead and outcome is not None else ()
+        ),
     )
     return keep_promise(new, entry, context.promise_said_at)
 
@@ -2530,6 +2583,7 @@ class CuriosityKeeper:
         snapshot: UserSnapshot,
         conversation_id: UUID,
         messages: list[ConversationMessage],
+        lead_outcomes: Sequence[LeadOutcome] = (),
     ) -> None:
         """Update the User's Curiosities from an ended Conversation.
 
@@ -2551,6 +2605,9 @@ class CuriosityKeeper:
                 Curiosities work for them.
             conversation_id: The ended Conversation.
             messages: Its messages, oldest first.
+            lead_outcomes: What the Pattern step found for each open Lead,
+                so code's count of Occasions decides whether a Lead is
+                kept; empty when that step didn't look.
         """
         texts = incoming_texts(messages)
         if not texts:
@@ -2612,6 +2669,7 @@ class CuriosityKeeper:
                 )
             ),
             said_at=wall_clock(last_incoming.sent_at, snapshot.user.time_zone),
+            lead_outcomes=lead_outcomes,
         )
         recently_raised = [
             curiosity

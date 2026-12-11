@@ -10,6 +10,7 @@ from companion.core.curiosities import CuriosityKeeper
 from companion.core.formulations import FormulationKeeper
 from companion.core.journey_judging import JourneyJudge
 from companion.core.journeys import StageJourneyMaker, count_due_conversations
+from companion.core.leads import LeadOutcome
 from companion.core.life_map import (
     LifeMapKeeper,
     describe_life_areas_to_tag,
@@ -844,10 +845,12 @@ class PostConversationProcessor:
             ),
             memory_changes.forgotten_life_areas,
         )
-        if self.learn_observations_and_patterns(snapshot, messages):
+        new_observations = self._keep_observations(snapshot, messages)
+        lead_outcomes = self._keep_patterns(snapshot, new_observations, conversation.id)
+        if new_observations:
             self._keep_formulations(snapshot)
         if snapshot.works(Feature.CURIOSITIES):
-            self._keep_curiosities(snapshot, conversation.id, messages)
+            self._keep_curiosities(snapshot, conversation.id, messages, lead_outcomes)
         self._keep_journeys(snapshot, conversation.id, messages)
         self._keep_move_outcomes(snapshot, conversation.id, messages)
         self._write_portrait(snapshot)
@@ -858,7 +861,8 @@ class PostConversationProcessor:
         """Write one Conversation's Observations and link them to Patterns.
 
         With no new Observations the Pattern model isn't called. A failing
-        step is logged, not raised.
+        step is logged, not raised. Used by the Intelligence backfill, which
+        shows the Pattern model no Leads.
 
         Args:
             snapshot: The User whose Conversation it was.
@@ -868,7 +872,7 @@ class PostConversationProcessor:
             The new Observations; none if writing them failed.
         """
         new_observations = self._keep_observations(snapshot, messages)
-        self._keep_patterns(snapshot, new_observations)
+        self._keep_patterns(snapshot, new_observations, None)
         return new_observations
 
     def _keep_life_threads(
@@ -934,18 +938,29 @@ class PostConversationProcessor:
             return []
 
     def _keep_patterns(
-        self, snapshot: UserSnapshot, new_observations: list[Observation]
-    ) -> None:
+        self,
+        snapshot: UserSnapshot,
+        new_observations: list[Observation],
+        conversation_id: UUID | None,
+    ) -> list[LeadOutcome]:
         """Keep the User's Patterns, logging a failure instead of raising.
 
         Args:
             snapshot: The User whose Conversation it was.
             new_observations: The Observations the Conversation gave.
+            conversation_id: The ended Conversation, whose open Leads the
+                Pattern model is shown; None for a backfill.
+
+        Returns:
+            What the step found for each open Lead; none if keeping failed.
         """
         try:
-            self._pattern_keeper.keep_from(snapshot, new_observations)
+            return self._pattern_keeper.keep_from(
+                snapshot, new_observations, conversation_id
+            )
         except Exception:
             logger.exception("Could not keep Patterns")
+            return []
 
     def _keep_formulations(self, snapshot: UserSnapshot) -> None:
         """Keep the User's Formulations, logging a failure instead of raising.
@@ -974,6 +989,7 @@ class PostConversationProcessor:
         snapshot: UserSnapshot,
         conversation_id: UUID,
         messages: list[ConversationMessage],
+        lead_outcomes: Sequence[LeadOutcome],
     ) -> None:
         """Keep the User's Curiosities, logging a failure instead of raising.
 
@@ -981,9 +997,12 @@ class PostConversationProcessor:
             snapshot: The User whose Conversation it was.
             conversation_id: The ended Conversation.
             messages: Its messages, oldest first.
+            lead_outcomes: What the Pattern step found for each open Lead.
         """
         try:
-            self._curiosity_keeper.keep_from(snapshot, conversation_id, messages)
+            self._curiosity_keeper.keep_from(
+                snapshot, conversation_id, messages, lead_outcomes
+            )
         except Exception:
             logger.exception("Could not keep Curiosities")
 

@@ -672,6 +672,7 @@ curiosities = Table(
     Column("raise_from", DateTime(timezone=False)),
     Column("promise_put_offs", Integer, nullable=False, server_default="0"),
     Column("moment", Text),
+    Column("occasion_ids", ARRAY(Uuid), nullable=False, server_default="{}"),
     Index("ix_curiosities_user_id_state", "user_id", "state"),
 )
 
@@ -746,6 +747,7 @@ patterns = Table(
     Column("created_at", DateTime(timezone=True), nullable=False),
     Column("updated_at", DateTime(timezone=True), nullable=False),
     Column("formulation_checked_at", DateTime(timezone=True)),
+    Column("from_lead", Boolean, nullable=False, server_default="false"),
     CheckConstraint(
         "status IN ('emerging', 'established', 'faded')",
         name="ck_patterns_status",

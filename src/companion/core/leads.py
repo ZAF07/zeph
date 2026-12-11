@@ -8,19 +8,22 @@ with a gentle bridge when none comes, and never mid-story. A chat has one
 Lead and one push: once it is asked, later Openings go to other aims. Not
 found by the chat's end, it is carried over as a Lead Curiosity, raised
 before the Due Journey in at most 2 later chats, then dropped. A brush-off
-closes it. These are the plain rules; no I/O.
+closes it. Once it has Observations from 2 separate Occasions, code makes
+the Pattern from it (issue 06). These are the plain rules; no I/O.
 """
 
 from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from typing import Any
+from uuid import UUID
 
-from companion.core.held_learning_aims import BRUSHED_OFF
+from companion.core.held_learning_aims import BRUSHED_OFF, aims_held_in
 from companion.core.models import (
     BringUpWay,
     CasualPlan,
     CasualPlanForm,
     Curiosity,
+    CuriosityOutcome,
     CuriosityPurpose,
     CuriosityState,
     CuriosityToRaise,
@@ -29,12 +32,14 @@ from companion.core.models import (
     LearningAimPurpose,
     LearningAimSource,
     LearningAimStatus,
+    Observation,
     Pattern,
     PatternStatus,
     ThreadReaction,
 )
 
 LEAD_CHATS_TO_TRY = 2
+MOMENT_ARROWS = ("→", "->")
 REPLIES_BEFORE_A_NEW_LEAD_MUST_BE_ASKED = 2
 REPLIES_BEFORE_A_CARRIED_LEAD_MUST_BE_ASKED = 1
 PUSHES = frozenset({LeadChoice.ASK, LeadChoice.REFLECT})
@@ -709,24 +714,175 @@ def describe_lead_why(learned_so_far: Sequence[str]) -> str:
 
 
 def settle_raised_lead(
-    curiosity: Curiosity, reaction: ThreadReaction | None
+    curiosity: Curiosity,
+    reaction: ThreadReaction | None,
+    found_too_few_occasions: bool = False,
 ) -> Curiosity:
     """Decide where a Lead Curiosity raised in an ended Conversation stands.
 
     Args:
         curiosity: The Lead Curiosity, as judged so far.
         reaction: How the User took it; None if not known.
+        found_too_few_occasions: Whether the Pattern step looked at this
+            Lead and code counted fewer than 2 separate Occasions. Code's
+            count decides, so the keeping model's "learned" doesn't close
+            it then.
 
     Returns:
         Closed once learned, brushed off or asked to drop, or tried in 2
         chats without another Occasion; otherwise waiting for the next
-        chat, with no first day to ask.
+        chat, with no first day to ask. One the model called learned
+        while code counted too few Occasions is never kept as learned.
     """
-    if curiosity.state == CuriosityState.CLOSED:
+    closed_as_learned_too_early = (
+        found_too_few_occasions and curiosity.outcome == CuriosityOutcome.LEARNED
+    )
+    if curiosity.state == CuriosityState.CLOSED and not closed_as_learned_too_early:
         return curiosity
+    outcome = None if closed_as_learned_too_early else curiosity.outcome
     if (
         reaction in LEAD_CLOSING_REACTIONS
         or curiosity.times_raised >= LEAD_CHATS_TO_TRY
     ):
-        return replace(curiosity, state=CuriosityState.CLOSED)
-    return replace(curiosity, state=CuriosityState.WAITING, not_before=None)
+        return replace(curiosity, state=CuriosityState.CLOSED, outcome=outcome)
+    return replace(
+        curiosity, state=CuriosityState.WAITING, not_before=None, outcome=outcome
+    )
+
+
+@dataclass(frozen=True)
+class OpenLead:
+    """A Lead the Pattern step is shown when a Conversation ends.
+
+    Attributes:
+        moment: The moment, as a situation → response guess.
+        curiosity: The Lead Curiosity that carries it; None for the Lead
+            the Conversation that just ended set itself, held only as its
+            Learning Aim so far.
+    """
+
+    moment: str
+    curiosity: Curiosity | None = None
+
+    @property
+    def occasion_ids(self) -> tuple[UUID, ...]:
+        """The Observations found for it at earlier Conversation ends.
+
+        Returns:
+            Their IDs; none for a Lead set in the Conversation that just
+            ended.
+        """
+        return self.curiosity.occasion_ids if self.curiosity is not None else ()
+
+
+@dataclass(frozen=True)
+class LeadOutcome:
+    """What the Pattern step found for one open Lead.
+
+    Attributes:
+        lead: The Lead.
+        observations: Every Observation found for it so far, with why each
+            fits, by Observation ID.
+        pattern: The Pattern code made from it, once its Observations tell
+            2 separate Occasions; None with fewer.
+    """
+
+    lead: OpenLead
+    observations: dict[UUID, tuple[Observation, str]]
+    pattern: Pattern | None = None
+
+    @property
+    def occasion_ids(self) -> tuple[UUID, ...]:
+        """The Observations found for the Lead so far.
+
+        Returns:
+            Their IDs.
+        """
+        return tuple(self.observations)
+
+
+def open_leads(
+    casual_plans: Sequence[CasualPlan], curiosities: Sequence[Curiosity]
+) -> list[OpenLead]:
+    """List the Leads the Pattern step looks for Occasions of.
+
+    Args:
+        casual_plans: The Casual Plans of the Conversation that just
+            ended, oldest first.
+        curiosities: The User's waiting Curiosities and those raised in
+            that Conversation.
+
+    Returns:
+        The Lead Curiosities not closed or brushed off, oldest first, then
+        the Lead the Conversation set itself, unless they brushed it off.
+        A Lead its aim marked learned is still listed: code counts the
+        Occasions. A chat has one Lead, so once a plan of the Conversation
+        held a carried-over Lead, no aim of it is a Lead of its own.
+    """
+    carried = [
+        OpenLead(moment=curiosity.moment or curiosity.question, curiosity=curiosity)
+        for curiosity in sorted(curiosities, key=lambda item: item.created_at)
+        if is_lead(curiosity)
+        and curiosity.state != CuriosityState.CLOSED
+        and curiosity.reaction not in LEAD_CLOSING_REACTIONS
+    ]
+    held_a_carried_lead = any(
+        is_lead_aim(plan.form.learning_aim)
+        and not is_own_lead_aim(plan.form.learning_aim)
+        for plan in casual_plans
+    )
+    if held_a_carried_lead or lead_was_brushed_off(casual_plans):
+        return carried
+    own = [
+        OpenLead(moment=held.aim.moment or held.aim.aim)
+        for held in aims_held_in(casual_plans)
+        if is_own_lead_aim(held.aim) and not held.brushed_off
+    ]
+    return [*carried, *own[-1:]]
+
+
+def moment_parts(moment: str) -> tuple[str, str]:
+    """Split a Lead's moment into its situation and its response.
+
+    Args:
+        moment: The moment, e.g. "when she needed support, her daughter
+            and twin weren't there → she is giving up on them".
+
+    Returns:
+        The situation and the response, split at the first "→", or with
+        none at the first "->"; a moment with no arrow, or nothing on one
+        side of it, is both.
+    """
+    for arrow in MOMENT_ARROWS:
+        situation, found, response = moment.partition(arrow)
+        if found and situation.strip() and response.strip():
+            return situation.strip(), response.strip()
+    return moment.strip(), moment.strip()
+
+
+def lead_curiosity_after(outcome: LeadOutcome) -> Curiosity | None:
+    """Bring a Lead Curiosity up to date with what the Pattern step found.
+
+    Args:
+        outcome: What the step found for its Lead.
+
+    Returns:
+        With a Pattern made, the Curiosity closed as learned; one that is
+        also a Promised Topic stays, as a plain Promised Topic that is no
+        longer a Lead, so Zeph still keeps its word. With no Pattern yet,
+        the Curiosity holding the Observations found so far. None for a
+        Lead with no Curiosity.
+    """
+    curiosity = outcome.lead.curiosity
+    if curiosity is None:
+        return None
+    if outcome.pattern is None:
+        return replace(curiosity, occasion_ids=outcome.occasion_ids)
+    if curiosity.promised:
+        return replace(curiosity, purpose=None, moment=None, occasion_ids=())
+    return replace(
+        curiosity,
+        state=CuriosityState.CLOSED,
+        outcome=CuriosityOutcome.LEARNED,
+        occasion_ids=outcome.occasion_ids,
+    )

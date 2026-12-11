@@ -2271,7 +2271,9 @@ observation_prompt: |-
 # When a Conversation ends and it gave new Observations, this call links
 # them to the User's Patterns, says which tell a moment told before, and
 # starts a Pattern when Observations of at least 2 separate Occasions share
-# a similar situation and response. Code counts the Occasions and sets each
+# a similar situation and response. It is also shown the open Leads and says
+# which Observations are Occasions of each; code makes a Lead's Pattern once
+# it has 2 separate Occasions. Code counts the Occasions and sets each
 # Pattern's status (Emerging, Established, Faded); the model never does.
 pattern_model: deepseek/deepseek-v4.1-flash-1017
 pattern_thinking: true
@@ -2290,7 +2292,7 @@ pattern_prompt: |-
   You are given numbered Observations (meaningful things they said, each
   with their exact words): the new ones from the Conversation that just
   ended, then the earlier ones closest in meaning. You are also given their
-  Patterns so far, numbered.
+  Patterns so far, numbered, and sometimes their open Leads, numbered.
 
   Each Observation shows its Occasion: the one separate time it happened.
   "Occasion: none" is a belief or a vague line: it can support a Pattern
@@ -2298,7 +2300,7 @@ pattern_prompt: |-
   counts each Conversation's older ones as one Occasion. "Same moment as
   [n]" means it tells again the moment Observation [n] told.
 
-  Do three things:
+  Do four things:
 
   1. Link Observations to the Patterns you were given. For each new
      Observation that says something about a Pattern, give a link with a
@@ -2315,8 +2317,12 @@ pattern_prompt: |-
   2. Say which new Observations tell the same moment as another
      numbered Observation: the same time it happened, told again in other
      words, in this Conversation or an earlier one. Two people are two
-     moments; the same person on two dates is two moments. Only say it when
-     it is clearly the same moment.
+     moments; the same person on two dates is two moments. What they felt
+     or did because of a moment is part of that moment, not a new one: "my
+     friends didn't visit when I was in hospital in March" and "I stopped
+     messaging them after that" are one moment, so give the second as the
+     same moment as the first. Only say it when it is clearly the same
+     moment.
 
   3. Start a new Pattern only when at least 2 of the numbered Observations
      show a similar situation and a similar response, and no Pattern you
@@ -2335,6 +2341,41 @@ pattern_prompt: |-
      - "observations": the Observations that support it, each with your
        reasoning in one sentence
 
+  4. Say which Observations are Occasions of each open Lead. A Lead is one
+     moment they shared that matters to them, written as "situation →
+     response", with no Pattern behind it yet. Zeph is looking for one more
+     separate time it happened. For each Lead, name every numbered
+     Observation that tells a time this kind of situation met this kind of
+     response: the moment itself, and any other time, with the same people
+     or with others. Read every new Observation for this, not only what
+     they said right after Zeph asked: a time told in passing inside a long
+     story about something else counts just the same.
+     - It is an Occasion of the Lead: the Lead is "when she needed support,
+       her daughter and twin weren't there → she is giving up on them", and
+       an Observation says "my friends didn't call once when I was in
+       hospital".
+     - It is not: a time with a different kind of response ("my son drove
+       two hours to see me"), or a different kind of situation ("my boss
+       moved the deadline again").
+     - A belief or a vague line ("most people don't care", "they never
+       help") may be named, but it is no Occasion: code counts.
+     - Two Observations about one event (what happened, and what they did
+       or felt after it) are one Occasion: name both, and give the later
+       one in "same_occasions".
+     Code counts the separate Occasions. With 2 or more, code makes the
+     Pattern from the Lead itself, so never write a new Pattern in
+     "new_patterns" for a Lead's moment, and never hold a Lead's Observation
+     back because it also loosely fits another Pattern: link it there as
+     "unclear" as well if you must. For each Lead with at least one
+     Observation give:
+     - "lead": the Lead's number
+     - "observations": its Observations, each with your reasoning in one
+       sentence
+     - "name": a short plain name for the Pattern it would make, a few
+       words
+     - "description": what it is, in one or two sentences about "they"
+     With no open Leads, or none with an Observation, give an empty list.
+
   Never set a status; code does that. When nothing fits, answer with empty
   lists.
 
@@ -2351,6 +2392,10 @@ pattern_prompt: |-
     "new_patterns": [
       {"name": "...", "description": "...", "situation": "...",
        "response": "...", "reported_outcome": "...",
+       "observations": [{"observation": <number>, "reasoning": "..."}]}
+    ],
+    "leads": [
+      {"lead": <number>, "name": "...", "description": "...",
        "observations": [{"observation": <number>, "reasoning": "..."}]}
     ]
   }

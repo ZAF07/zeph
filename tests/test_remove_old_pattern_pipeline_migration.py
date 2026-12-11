@@ -279,6 +279,7 @@ def test_the_new_tables_have_the_detailed_erd_shape(
         "created_at",
         "updated_at",
         "formulation_checked_at",
+        "from_lead",
     ]
     assert columns("pattern_evidence") == [
         "id",

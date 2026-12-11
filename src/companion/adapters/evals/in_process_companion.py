@@ -54,6 +54,7 @@ from companion.core.models import (
 from companion.core.move_outcomes import MoveOutcomeKeeper
 from companion.core.observations import ObservationKeeper
 from companion.core.past_day import PastDayTool
+from companion.core.patterns import PatternKeeper
 from companion.core.platform_settings import (
     CONVERSATION_QUIET_GAP,
     UNDERSTAND_STAGE_MOVES,
@@ -697,6 +698,34 @@ class InProcessCompanion:
             self._clock,
         )
         return keeper.keep_from(snapshot, conversations.list_messages(conversation.id))
+
+    def keep_patterns(self, new_observations: Sequence[Observation]) -> None:
+        """Run the Conversation-end Pattern step alone, on the latest Conversation.
+
+        It is built the way the app builds it for the quiet gap, with the
+        Model Call Log keeping full content, and runs in its own
+        Conversation-end trace.
+
+        Args:
+            new_observations: The Observations the Conversation gave.
+
+        Raises:
+            EvalSetupError: If no User is connected or they have no
+                Conversation.
+        """
+        snapshot = self._conversation_end_snapshot()
+        conversation = self._repositories.conversations.get_latest_for_user(
+            snapshot.user.id
+        )
+        if conversation is None:
+            raise EvalSetupError("The made-up User has no Conversation")
+        keeper = PatternKeeper(
+            self._repositories,
+            self._logged_chat_model(),
+            self._embedder,
+            self._clock,
+        )
+        keeper.keep_from(snapshot, new_observations, conversation.id)
 
     def judge_journeys(self) -> None:
         """Run the Conversation-end Journey judging step alone, on the newest one.

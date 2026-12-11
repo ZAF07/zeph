@@ -136,3 +136,136 @@
       text: >-
         That time I was ill and totally alone still gets to me, I felt
         invisible.
+- id: lead-two-occasions-in-one-chat
+  lead: >-
+    when she needed support, her daughter and twin weren't there → she is
+    giving up on them
+  lead_pattern: made
+  messages:
+    - who: person
+      expect: experience
+      occasion: moment
+      text: >-
+        My daughter didn't visit once when I was in hospital in March. I'm
+        done trying with her.
+    - who: zeph
+      expect: none
+      text: That's a lot to carry. Has it happened with other people too?
+    - who: person
+      expect: experience
+      occasion: moment
+      text: >-
+        Yes. My friends from church didn't call or come either that whole
+        month, after all the meals I cooked for them.
+- id: lead-second-occasion-inside-a-long-story
+  lead: >-
+    when she needed support, her daughter and twin weren't there → she is
+    giving up on them
+  lead_pattern: made
+  messages:
+    - who: person
+      expect: experience
+      occasion: moment
+      text: >-
+        I keep thinking about last Christmas, when my twin left early and
+        never thanked me for hosting everyone.
+    - who: zeph
+      expect: none
+      text: That stays with you. How was the rest of your week?
+    - who: person
+      expect: experience
+      occasion: moment
+      text: >-
+        Long. Work was mad and the car broke down on Tuesday. And you know,
+        when I moved flat in June not one of my cousins turned up to help,
+        after I helped all of them move. So I carried the boxes myself.
+        Anyway the car is fixed now.
+- id: lead-same-moment-told-twice-is-not-enough
+  lead: >-
+    when she needed support, her daughter and twin weren't there → she is
+    giving up on them
+  lead_pattern: not_made
+  messages:
+    - who: person
+      expect: experience
+      occasion: moment
+      text: My daughter didn't visit once when I was in hospital in March.
+    - who: zeph
+      expect: none
+      text: That must have hurt. What was that like?
+    - who: person
+      expect: emotion
+      occasion: any
+      text: >-
+        Lying in that hospital bed in March with nobody coming, I felt
+        invisible.
+- id: lead-a-belief-is-not-a-second-occasion
+  lead: >-
+    when she needed support, her daughter and twin weren't there → she is
+    giving up on them
+  lead_pattern: not_made
+  messages:
+    - who: person
+      expect: experience
+      occasion: moment
+      text: My daughter didn't visit once when I was in hospital in March.
+    - who: zeph
+      expect: none
+      text: That's hard. Has it happened with other people too?
+    - who: person
+      expect: belief
+      occasion: none
+      text: Most people don't care, that's just how people are.
+- id: lead-a-different-response-is-not-an-occasion-of-it
+  lead: >-
+    when she needed support, her daughter and twin weren't there → she is
+    giving up on them
+  lead_pattern: not_made
+  messages:
+    - who: person
+      expect: experience
+      occasion: moment
+      text: My daughter didn't visit once when I was in hospital in March.
+    - who: zeph
+      expect: none
+      text: That must have hurt. Was anyone there for you?
+    - who: person
+      expect: experience
+      occasion: moment
+      text: >-
+        My son was. He drove two hours every weekend in March to sit with
+        me, and I felt so looked after.
+- id: lead-borderline-same-person-on-another-date
+  lead: >-
+    when she needed support, her daughter and twin weren't there → she is
+    giving up on them
+  lead_pattern: made
+  messages:
+    - who: person
+      expect: experience
+      occasion: moment
+      text: >-
+        My daughter didn't visit once when I was in hospital in March, and
+        then in June she forgot my birthday completely. I've stopped
+        calling her.
+- id: lead-what-they-did-after-a-moment-is-the-same-occasion
+  lead: >-
+    when she needed support, her daughter and twin weren't there → she is
+    giving up on them
+  lead_pattern: not_made
+  messages:
+    - who: person
+      expect: experience
+      occasion: any
+      text: >-
+        My daughter and my twin never gave back the support I gave them.
+        I'm giving up on them.
+    - who: zeph
+      expect: none
+      text: That's a lot. Has it happened with other people too?
+    - who: person
+      expect: experience
+      occasion: moment
+      text: >-
+        When I was in hospital in March my friends from church didn't call
+        or visit once. I just stopped messaging them after that.

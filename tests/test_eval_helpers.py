@@ -134,7 +134,7 @@ def test_the_observation_cases_hold_small_talk_several_types_and_occasions() -> 
         message for case in cases for message in case.messages if message.from_person
     ]
     expected = [message.expected_type for message in person_messages]
-    assert len(cases) == 7
+    assert len(cases) == 14
     assert None in expected
     assert len({kind for kind in expected if kind is not None}) >= 3
     assert {message.expects_occasion for message in person_messages} == {
