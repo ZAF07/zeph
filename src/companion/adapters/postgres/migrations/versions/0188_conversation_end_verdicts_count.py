@@ -8,8 +8,8 @@ Recognition points met with "recognised". The prompt is reloaded where no
 Admin edited it; an edited one is kept and a warning is logged, to merge by
 hand.
 
-Revision ID: 0187
-Revises: 0186
+Revision ID: 0188
+Revises: 0187
 Create Date: 2026-12-11
 """
 
@@ -19,8 +19,8 @@ from alembic import op
 
 from companion.adapters.postgres.prompt_reload import reload_prompt_unless_edited
 
-revision: str = "0187"
-down_revision: str | None = "0186"
+revision: str = "0188"
+down_revision: str | None = "0187"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
