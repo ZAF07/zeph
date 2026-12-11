@@ -34,6 +34,7 @@ from companion.core.stage_planner import (
     HeldBack,
     PlannedStage,
     describe_hold_back,
+    held_back_note,
 )
 from companion.core.step_check import StepCheck
 from companion.core.understand_planner import (
@@ -551,17 +552,13 @@ class ReplyService:
             Planner's Held Journey note.
         """
         self._director.hold_back(direction, held_back.not_now_reason)
-        why = describe_hold_back(held_back.not_now_reason)
         logger.info(
             "Stage Planner held Journey %s back (%s); Director's reason: %s",
             held_back.journey_id,
-            why,
+            describe_hold_back(held_back.not_now_reason),
             direction.reason,
         )
-        return (
-            f"This turn its Stage Planner held it back ({why}) after the "
-            f'Director picked it because: "{direction.reason}".'
-        )
+        return held_back_note(held_back, direction.reason)
 
     def _stage_planners(
         self,

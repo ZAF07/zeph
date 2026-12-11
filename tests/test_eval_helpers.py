@@ -184,6 +184,8 @@ def test_the_conversation_director_cases_cover_each_listing_rule() -> None:
         "prod-complete-answer-is-an-opening": (Direction.UNDERSTAND, 4),
         "prod-for-sure-man-is-an-opening": (Direction.UNDERSTAND, 4),
         "prod-one-hundred-percent-is-an-opening": (Direction.UNDERSTAND, 4),
+        "prod-haha-love-that-guy-is-an-opening": (Direction.UNDERSTAND, 4),
+        "prod-he-does-yeah-is-an-opening": (Direction.UNDERSTAND, 4),
         "calm-morning-hello-is-an-opening": (Direction.UNDERSTAND, 1),
         "calm-coffee-with-the-dogs-is-an-opening": (Direction.UNDERSTAND, 1),
         "breakfast-winding-down-is-an-opening": (Direction.UNDERSTAND, 1),

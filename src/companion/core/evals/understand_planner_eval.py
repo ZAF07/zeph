@@ -70,8 +70,6 @@ from companion.core.understanding import newest_incoming_message_id
 MESSAGE_GAP = timedelta(minutes=1)
 UNREADABLE = "Its answer couldn't be read."
 QUOTE_SEARCH_SIZE = 1
-
-
 MOVES_THE_STEP = "moves"
 
 

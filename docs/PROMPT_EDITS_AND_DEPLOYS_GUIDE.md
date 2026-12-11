@@ -575,7 +575,7 @@ Prod is at 0174 (checked 11 Dec 2026, read-only). The Director, Reflect and Act 
    > - A short or closing reply at an Opening ("For sure man", "One hundred percent", "Haha right?! Love that guy", "He does yeah") gets a light lead-in to the Journey, e.g. "By the way, still curious about something from yesterday…", then the step's question.
    > - Hold back only for one of these reasons, given in "not_now_reason"; code then goes Casual and keeps the Journey for later:
    >   - "asked_to_stop": they said not now or asked to stop (e.g. "can we not do this today?").
-   >   - "urgent_new_topic": they raised something urgent or new that matters to them (e.g. "I just lost my job").
+   >   - "urgent_new_topic": they raised something urgent or new that matters to them and want to talk about it now (e.g. "I just lost my job", "I got a job offer and need to decide by Friday"). Then Zeph follows them, not the Journey.
    > - Never reasons to hold back: a light or happy mood, a short or closing reply, late at night, "calm, keep it light", "not the moment to return to the question", "close the thread and ask nothing", or your earlier plans holding back. A plan with no "not_now_reason" that doesn't move the step is sent back to you once, then goes Casual.
    > - Otherwise "not_now_reason" is null.
 

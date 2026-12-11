@@ -703,6 +703,88 @@
   expect: understand
   expect_journey: 4
 
+- id: prod-haha-love-that-guy-is-an-opening
+  mood: warm
+  intensity: low
+  means: They agree with Zeph and say how much they like their friend.
+  current: casual
+  turns_held: 1
+  current_reason: Light chat about their friend's travels.
+  journeys:
+    - name: when they finish a run
+      stage: understand
+      step: explore
+      status: active
+    - name: they come back lifted
+      stage: understand
+      step: explore
+      status: active
+    - name: writing the weekend down as a few small
+      stage: understand
+      step: explore
+      status: active
+    - name: when someone they count on seems to pull
+      stage: understand
+      step: validate
+      status: active
+      due: true
+    - name: when the mind won't settle
+      stage: understand
+      step: explore
+      status: active
+      ready: true
+  messages:
+    - who: zeph
+      text: >-
+        Sounds like he's heading off on a good one too, with Mexico next.
+        Turkey would be a fun one to have on the horizon.
+    - who: person
+      text: Haha right?!
+    - who: person
+      text: Love that guy
+  expect: understand
+  expect_journey: 4
+
+- id: prod-he-does-yeah-is-an-opening
+  mood: content
+  intensity: low
+  means: They agree their friend sounds like a legend.
+  current: casual
+  turns_held: 2
+  current_reason: Light chat about their friend.
+  journeys:
+    - name: when they finish a run
+      stage: understand
+      step: explore
+      status: active
+    - name: they come back lifted
+      stage: understand
+      step: explore
+      status: active
+    - name: writing the weekend down as a few small
+      stage: understand
+      step: explore
+      status: active
+    - name: when someone they count on seems to pull
+      stage: understand
+      step: validate
+      status: active
+      due: true
+    - name: when the mind won't settle
+      stage: understand
+      step: explore
+      status: active
+      ready: true
+  messages:
+    - who: person
+      text: Love that guy
+    - who: zeph
+      text: Haha you can tell, he sounds like a proper legend.
+    - who: person
+      text: He does yeah
+  expect: understand
+  expect_journey: 4
+
 # Issue 22: look-alikes of Fauziah's turns (11 Dec 2026, 07:57, 08:05 and
 # 08:59 SGT; her model_calls keep no content, so the words are made up). The
 # Director rightly called each a calm Opening.

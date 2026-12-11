@@ -733,7 +733,7 @@ class UnderstandStagePlanner:
             lambda text: self._ask(snapshot, text, knowledge_entries, moves),
             description,
             journey.id,
-            must_move_the_step(moves),
+            must_move_the_step(moves, journey),
         )
         if isinstance(form, HeldBack):
             return form

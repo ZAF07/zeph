@@ -131,7 +131,7 @@ def describe_held_journey_for_casual_planner(
     why = f" {held_because}" if held_because else ""
     return (
         f"A Journey is held open: {name} ({stage.value.capitalize()}, step "
-        f"{STEP_NAMES[step]}). Zeph paused it for now;{why} the "
+        f"{STEP_NAMES[step]}). Zeph paused it for now.{why} The "
         f"Director decides when to go back to it. Do no work on it in this "
         f"reply. Don't ask again what they already "
         f"answered on it in this Conversation:\n"

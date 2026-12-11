@@ -159,23 +159,44 @@ def describe_director_reason(reason: str) -> str:
     return f"{DIRECTOR_REASON_LINE.format(reason=reason)}\n\n"
 
 
-def must_move_the_step(moves: Sequence[Move], terms: OfferedStep | None = None) -> bool:
+def must_move_the_step(
+    moves: Sequence[Move], journey: Journey, terms: OfferedStep | None = None
+) -> bool:
     """Say whether code holds a plan to moving the step or a valid "not now".
 
     Args:
         moves: The Moves the planner may make; with none, no lead Move can
             be asked for.
+        journey: The Journey planned for.
         terms: The terms the step may be taken on; None for none.
 
     Returns:
         True when Moves were offered and the step may be taken now; False
-        when the step is taken only if they raise it or its agreed time is
-        still to come.
+        while the Journey waits for its stage invitation (that reply goes
+        no further into the step), or when the step is taken only if they
+        raise it or its agreed time is still to come.
     """
-    if not moves:
+    if not moves or awaits_invitation(journey):
         return False
     return terms is None or not (
         terms.only_if_they_raise or terms.upcoming_at is not None
+    )
+
+
+def held_back_note(held_back: HeldBack, director_reason: str) -> str:
+    """Write why a Stage Planner just held its Journey back, for the Casual Planner.
+
+    Args:
+        held_back: What the planner held back, and why.
+        director_reason: Why the Director picked the Journey.
+
+    Returns:
+        One line with the hold-back and the Director's reason.
+    """
+    return (
+        f"This turn its Stage Planner held it back "
+        f"({describe_hold_back(held_back.not_now_reason)}) after the Director "
+        f'picked it because: "{director_reason}".'
     )
 
 

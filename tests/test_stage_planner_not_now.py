@@ -6,10 +6,11 @@ from uuid import uuid4
 
 from companion.core.direction_rules import HELD_NOTE, held_back_record
 from companion.core.evals.understand_planner_eval import check_opening
-from companion.core.journey_rules import OfferedStep
+from companion.core.journey_rules import OfferedStep, new_journey, start_step
 from companion.core.models import (
     Direction,
     DirectionRecord,
+    JourneyStage,
     Move,
     NotNowReason,
     StagePlanForm,
@@ -119,7 +120,10 @@ def test_a_plan_is_not_held_to_moving_when_it_may_not_take_the_step() -> None:
 
 
 def test_only_offered_moves_and_a_step_open_now_hold_a_plan_to_moving() -> None:
+    """Moves offered and a started Journey whose step may be taken now."""
+
     def terms(**fields: object) -> OfferedStep:
+        """Step terms with the given fields set."""
         return OfferedStep(
             journey=None,
             step=None,
@@ -128,11 +132,17 @@ def test_only_offered_moves_and_a_step_open_now_hold_a_plan_to_moving() -> None:
             upcoming_at=fields.get("upcoming_at"),
         )
 
-    assert must_move_the_step([GET_CURIOUS])
-    assert must_move_the_step([GET_CURIOUS], terms())
-    assert not must_move_the_step([])
-    assert not must_move_the_step([GET_CURIOUS], terms(only_if_they_raise=True))
-    assert not must_move_the_step([GET_CURIOUS], terms(upcoming_at=NOW))
+    waiting = new_journey(uuid4(), uuid4(), JourneyStage.REFLECT, NOW)
+    started = start_step(waiting, waiting.steps[0].id, NOW)
+
+    assert must_move_the_step([GET_CURIOUS], started)
+    assert must_move_the_step([GET_CURIOUS], started, terms())
+    assert not must_move_the_step([], started)
+    assert not must_move_the_step([GET_CURIOUS], waiting)
+    assert not must_move_the_step(
+        [GET_CURIOUS], started, terms(only_if_they_raise=True)
+    )
+    assert not must_move_the_step([GET_CURIOUS], started, terms(upcoming_at=NOW))
 
 
 def test_only_reasons_on_the_fixed_list_are_read() -> None:
