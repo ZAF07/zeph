@@ -16,10 +16,8 @@ from companion.core.formulation_rules import (
     is_open,
     limits_from,
     list_work,
-    oldest_check_first,
     pick_work,
     plan_statuses,
-    recheck_slots,
     shows_newer_knowledge,
     strength_of,
 )
@@ -985,8 +983,8 @@ class FormulationKeeper:
             formulations.list_assessed(user_id),
             self._repositories.knowledge_base.last_published_at(),
         )
-        due_work = self._drop_rechecks_with_nothing_new(
-            snapshot, all_work, linked, stored, most_calls
+        due_work = self._mark_rechecks_with_nothing_new_checked(
+            snapshot, all_work, linked, stored
         )
         work = pick_work(due_work, len(due_work) if most_calls is None else most_calls)
         remembered = RememberedFacts(
@@ -1006,54 +1004,45 @@ class FormulationKeeper:
         self._set_statuses(snapshot)
         self._make_understand_journeys(snapshot)
 
-    def _drop_rechecks_with_nothing_new(
+    def _mark_rechecks_with_nothing_new_checked(
         self,
         snapshot: UserSnapshot,
         all_work: Sequence[FormulationWork],
         linked: Sequence[PatternObservation],
         formulations: Sequence[Formulation],
-        most_calls: int | None,
     ) -> list[FormulationWork]:
-        """Keep only the knowledge re-checks that would be shown new knowledge.
+        """Mark checked the knowledge re-checks that would be shown nothing new.
 
-        Each re-check runs the knowledge search its call would run, longest
-        waiting first, and only as many as could get a call. One that would
-        be shown knowledge published since its Pattern was last looked at is
-        due; one that wouldn't is marked checked with no call.
+        Each re-check runs the knowledge search its call would run. One that
+        would be shown knowledge published since its Pattern was last looked
+        at is due; one that wouldn't is marked checked with no call.
 
         Args:
             snapshot: The User whose Formulations to keep.
             all_work: Every call the User's evidence asks for.
             linked: The Observations linked to their Patterns.
             formulations: All of the User's Formulations.
-            most_calls: The most calls to make; None makes every one.
 
         Returns:
-            The work with only due re-checks left, and the ones not yet
-            searched dropped until a later Conversation end.
+            The work with only the due re-checks left.
         """
-        other_work = [item for item in all_work if not item.knowledge_recheck]
-        rechecks = oldest_check_first(
-            [item for item in all_work if item.knowledge_recheck]
-        )
-        slots = (
-            len(rechecks)
-            if most_calls is None
-            else recheck_slots(len(other_work), most_calls)
-        )
         due: list[FormulationWork] = []
         nothing_new: list[UUID] = []
-        for item in rechecks:
-            if len(due) >= slots:
-                break
+        for item in all_work:
             checked_at = item.pattern.formulation_checked_at
-            entries = self._search_knowledge(
+            if not item.knowledge_recheck or checked_at is None:
+                due.append(item)
+                continue
+            of_pattern = [
+                shown for shown in linked if shown.pattern_id == item.pattern.id
+            ]
+            _, entries = self._search_knowledge(
                 snapshot,
                 item,
-                [shown for shown in linked if shown.pattern_id == item.pattern.id],
+                pick_observations_to_show(of_pattern, (), MOST_OBSERVATIONS_SHOWN),
                 formulations,
             )
-            if checked_at is None or shows_newer_knowledge(entries, checked_at):
+            if shows_newer_knowledge(entries, checked_at):
                 due.append(item)
             else:
                 nothing_new.append(item.pattern.id)
@@ -1061,34 +1050,31 @@ class FormulationKeeper:
             self._repositories.patterns.mark_formulation_checked(
                 nothing_new, self._clock.now()
             )
-        return [*other_work, *due]
+        return due
 
     def _search_knowledge(
         self,
         snapshot: UserSnapshot,
         work: FormulationWork,
-        linked: Sequence[PatternObservation],
+        shown: Sequence[PatternObservation],
         formulations: Sequence[Formulation],
-    ) -> list[KnowledgeEntry]:
-        """Run the knowledge search a first Formulation call for a Pattern would run.
+    ) -> tuple[list[float], list[KnowledgeEntry]]:
+        """Run the knowledge search one Formulation call is shown.
 
         Args:
             snapshot: The User whose Pattern it is.
-            work: The Pattern to explain.
-            linked: The Observations linked to the Pattern.
+            work: The Formulation to update, or the Pattern to explain.
+            shown: The Pattern's Observations the call is shown.
             formulations: All of the User's Formulations.
 
         Returns:
-            The entries the call would be shown.
+            The Pattern and its Observations embedded, and the entries the
+            call is shown.
         """
-        shown = pick_observations_to_show(linked, (), MOST_OBSERVATIONS_SHOWN)
         search_text = describe_pattern_for_search(work.pattern, shown)
-        return self._find_knowledge(
-            snapshot,
-            work,
-            formulations,
-            search_text,
-            self._embedder.embed_query(search_text),
+        embedding = self._embedder.embed_query(search_text)
+        return embedding, self._find_knowledge(
+            snapshot, work, formulations, search_text, embedding
         )
 
     def _work_on(
@@ -1234,8 +1220,7 @@ class FormulationKeeper:
         shown = pick_observations_to_show(
             linked, stances_by_observation.keys(), MOST_OBSERVATIONS_SHOWN
         )
-        search_text = describe_pattern_for_search(work.pattern, shown)
-        embedding = self._embedder.embed_query(search_text)
+        embedding, entries = self._search_knowledge(snapshot, work, shown, formulations)
         call = FormulationCall(
             work=work,
             observations_by_number=dict(enumerate(shown, start=1)),
@@ -1244,14 +1229,7 @@ class FormulationKeeper:
                 for linked_observation in shown
                 if linked_observation.observation.id not in stances_by_observation
             ),
-            knowledge_by_number=dict(
-                enumerate(
-                    self._find_knowledge(
-                        snapshot, work, formulations, search_text, embedding
-                    ),
-                    start=1,
-                )
-            ),
+            knowledge_by_number=dict(enumerate(entries, start=1)),
             formulations=formulations,
             counts_by_id=count_evidence_by_formulation(assessed),
             limits=limits_from(snapshot.settings),

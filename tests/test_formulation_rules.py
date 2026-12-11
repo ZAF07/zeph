@@ -18,7 +18,6 @@ from companion.core.formulation_rules import (
     pick_work,
     plan_statuses,
     ready_to_share,
-    recheck_slots,
     shows_newer_knowledge,
     with_status_from_evidence,
 )
@@ -571,9 +570,7 @@ def test_a_pattern_nothing_fitted_is_asked_again_once_knowledge_is_published() -
     newer_knowledge = list_work([checked], [], seen_before, [], NOW - timedelta(days=1))
 
     assert older_knowledge == []
-    assert newer_knowledge == [
-        FormulationWork(checked, None, 0, knowledge_recheck=True)
-    ]
+    assert newer_knowledge == [FormulationWork(checked, None, 0)]
 
 
 def test_a_pattern_with_new_observations_is_not_a_knowledge_recheck() -> None:
@@ -588,7 +585,7 @@ def test_a_pattern_with_new_observations_is_not_a_knowledge_recheck() -> None:
 def recheck(checked_days_ago: int) -> FormulationWork:
     """Build a knowledge-only re-check of a Pattern checked some days ago."""
     checked = pattern(formulation_checked_at=NOW - timedelta(days=checked_days_ago))
-    return FormulationWork(checked, None, 0, knowledge_recheck=True)
+    return FormulationWork(checked, None, 0)
 
 
 def test_the_recheck_waiting_longest_gets_the_first_slot() -> None:
@@ -626,14 +623,20 @@ def test_every_recheck_is_reached_while_new_evidence_keeps_coming() -> None:
     ]
 
 
-@pytest.mark.parametrize(
-    ("other_work", "cap", "slots"),
-    [(10, 3, 1), (2, 3, 1), (1, 3, 2), (0, 3, 3), (5, 0, 0), (0, 1, 1)],
-)
-def test_rechecks_are_searched_only_for_the_slots_they_could_get(
-    other_work: int, cap: int, slots: int
-) -> None:
-    assert recheck_slots(other_work, cap) == slots
+def test_rechecks_checked_together_go_older_pattern_first() -> None:
+    checked_at = NOW - timedelta(days=5)
+    newer = FormulationWork(
+        pattern(formulation_checked_at=checked_at, created_at=NOW - timedelta(days=7)),
+        None,
+        0,
+    )
+    older = FormulationWork(
+        pattern(formulation_checked_at=checked_at, created_at=NOW - timedelta(days=9)),
+        None,
+        0,
+    )
+
+    assert pick_work([newer, older], cap=1) == [older]
 
 
 def test_only_knowledge_published_since_the_check_makes_a_recheck_due() -> None:

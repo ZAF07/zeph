@@ -84,14 +84,21 @@ class FormulationWork:
             one for the Pattern.
         new_evidence: How many of the Pattern's Observations it hasn't
             looked at yet.
-        knowledge_recheck: Whether it is due only because knowledge was
-            published since the Pattern was last looked at.
     """
 
     pattern: Pattern
     formulation: Formulation | None
     new_evidence: int
-    knowledge_recheck: bool = False
+
+    @property
+    def knowledge_recheck(self) -> bool:
+        """Say whether it is due only because knowledge was published since.
+
+        Returns:
+            True for a Pattern looked at before, with no Formulation and no
+            Observations since.
+        """
+        return self.formulation is None and self.new_evidence == 0
 
 
 def count_evidence(
@@ -568,11 +575,7 @@ def list_work(
             and knowledge_published_at > checked_at
         )
         if new_evidence or knowledge_is_newer:
-            work.append(
-                FormulationWork(
-                    pattern, None, new_evidence, knowledge_recheck=not new_evidence
-                )
-            )
+            work.append(FormulationWork(pattern, None, new_evidence))
     return work
 
 
@@ -583,30 +586,16 @@ def oldest_check_first(rechecks: Sequence[FormulationWork]) -> list[FormulationW
         rechecks: Knowledge-only re-checks.
 
     Returns:
-        Them, the Pattern looked at longest ago first.
+        Them, the Pattern looked at longest ago first; the older Pattern
+        first when two were looked at together.
     """
     return sorted(
         rechecks,
-        key=lambda item: item.pattern.formulation_checked_at or item.pattern.created_at,
+        key=lambda item: (
+            item.pattern.formulation_checked_at or item.pattern.created_at,
+            item.pattern.created_at,
+        ),
     )
-
-
-def recheck_slots(other_work: int, cap: int) -> int:
-    """Say how many knowledge re-checks could be picked at this Conversation end.
-
-    One slot is kept for a re-check; the others go to re-checks only when
-    the rest of the work leaves them empty.
-
-    Args:
-        other_work: How many calls the rest of the work asks for.
-        cap: The most calls to make.
-
-    Returns:
-        How many due re-checks `pick_work` could use.
-    """
-    if cap <= 0:
-        return 0
-    return cap - min(other_work, cap - 1)
 
 
 def shows_newer_knowledge(
@@ -632,7 +621,7 @@ def pick_work(work: Sequence[FormulationWork], cap: int) -> list[FormulationWork
 
     The knowledge re-check that has waited longest goes first, so new
     knowledge reaches old Patterns even while others keep getting new
-    evidence. (Patterns made from a Lead will go before it, moment-to-journey.)
+    evidence.
 
     Args:
         work: Every call the User's evidence asks for.

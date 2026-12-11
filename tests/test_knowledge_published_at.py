@@ -34,6 +34,7 @@ def published_at_of(engine: Engine, slug: str) -> list[tuple[str, datetime | Non
 
 
 def database_now(engine: Engine) -> datetime:
+    """The database's current time."""
     with engine.connect() as connection:
         now: datetime = connection.execute(select(func.now())).scalar_one()
     return now
