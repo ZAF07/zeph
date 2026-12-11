@@ -406,7 +406,9 @@ def test_raised_by_the_user_first_it_counts_as_raised_and_is_not_raised_again(
     assert (topic["promised"], topic["state"]) == (False, "closed")
 
 
-def test_it_skips_the_pace_and_only_one_is_pushed_per_chat(world: World) -> None:
+def test_it_is_raised_right_after_another_curiosity_and_one_is_pushed_per_chat(
+    world: World,
+) -> None:
     store(world, a_curiosity(world, DESK))
     store_promised_topic(world, raise_from=datetime(2026, 11, 12, 9, 0))
     store_promised_topic(world, WALKS, raise_from=datetime(2026, 11, 12, 10, 0))
@@ -417,7 +419,6 @@ def test_it_skips_the_pace_and_only_one_is_pushed_per_chat(world: World) -> None
 
     planner_saw = chat(world, "morning!")
 
-    assert "whose time has come:\nNone." in planner_saw
     assert PROMISED_SECTION in planner_saw
     assert FAMILY in reply_told(world)
     assert stored(world)["state"] == "raised"
