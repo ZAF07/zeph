@@ -1547,6 +1547,9 @@ def read_day_summary_case(key: str, content: dict[str, Any]) -> DaySummaryCase:
     )
 
 
+OCCASION_EXPECTATIONS = {"moment": True, "none": False}
+
+
 @dataclass(frozen=True)
 class ObservationMessage:
     """One message of an Observation case's made-up Conversation.
@@ -1556,11 +1559,15 @@ class ObservationMessage:
         text: What it says.
         expected_type: The type of Observation it should give; None when
             it should give none, as small talk and Zeph's lines do.
+        expects_occasion: True when its Observations should tell an
+            Occasion, False when they should tell none (a belief or a vague
+            line); None when it isn't checked.
     """
 
     from_person: bool
     text: str
     expected_type: ObservationType | None
+    expects_occasion: bool | None = None
 
 
 @dataclass(frozen=True)
@@ -1581,15 +1588,18 @@ def read_observation_case(key: str, content: dict[str, Any]) -> ObservationCase:
 
     Args:
         key: The case's key.
-        content: `messages`, each `{who, text, expect}`: `who` is "person"
-            or "zeph", `expect` an Observation type or "none".
+        content: `messages`, each `{who, text, expect, occasion}`: `who`
+            is "person" or "zeph", `expect` an Observation type or "none",
+            and the optional `occasion` "moment", "none" or "any" (not
+            checked).
 
     Returns:
         The case.
 
     Raises:
-        InvalidEvalCaseError: If one of Zeph's lines expects an
-            Observation, or no message is the User's.
+        InvalidEvalCaseError: If one of Zeph's lines, or a message that
+            gives no Observation, expects an Occasion check, one of Zeph's
+            lines expects an Observation, or no message is the User's.
     """
     messages = [
         ObservationMessage(
@@ -1600,6 +1610,7 @@ def read_observation_case(key: str, content: dict[str, Any]) -> ObservationCase:
                 if entry["expect"] == NO_OBSERVATION
                 else ObservationType(entry["expect"])
             ),
+            expects_occasion=OCCASION_EXPECTATIONS.get(entry.get("occasion")),
         )
         for entry in content["messages"]
     ]
@@ -1608,6 +1619,16 @@ def read_observation_case(key: str, content: dict[str, Any]) -> ObservationCase:
         for number, message in enumerate(messages)
         if not message.from_person and message.expected_type is not None
     }
+    problems.update(
+        {
+            f"messages.{number}.occasion": (
+                "Only a message that gives an Observation has an Occasion; "
+                "choose Not checked."
+            )
+            for number, message in enumerate(messages)
+            if message.expected_type is None and message.expects_occasion is not None
+        }
+    )
     if not any(message.from_person for message in messages):
         problems["messages"] = "Add at least one message from the User."
     if problems:

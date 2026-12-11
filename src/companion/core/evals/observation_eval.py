@@ -93,10 +93,55 @@ def with_article(word: str) -> str:
     return f"{'an' if word[0] in 'aeiou' else 'a'} {word}"
 
 
+def check_occasion(
+    number: int, expects_occasion: bool, kept: Sequence[Observation]
+) -> Check:
+    """Check one of the User's messages gave an Occasion, or none, as it should.
+
+    Args:
+        number: Its number among the User's messages, from 1.
+        expects_occasion: True when its Observations should tell an
+            Occasion; False when they should tell none.
+        kept: The Observations kept from it.
+
+    Returns:
+        A check passed when one of them tells an Occasion and one should,
+        or none of them does and none should.
+    """
+    occasions = [item.occasion for item in kept if item.occasion is not None]
+    detail = (
+        f"Gave Occasion: {'; '.join(occasions)}." if occasions else "Gave no Occasion."
+    )
+    if expects_occasion:
+        return Check(f"Message {number}: an Occasion", bool(occasions), detail)
+    return Check(f"Message {number}: no Occasion", not occasions, detail)
+
+
 def check_message(
     number: int, message: ObservationMessage, kept: Sequence[Observation]
-) -> Check:
+) -> list[Check]:
     """Check one of the User's messages gave the Observation it should.
+
+    Args:
+        number: Its number among the User's messages, from 1.
+        message: The message as the case wrote it.
+        kept: The Observations kept from it.
+
+    Returns:
+        A check passed when it gave an Observation of the expected type,
+        or none when it should give none; then, when the case checks it,
+        a check of its Occasion.
+    """
+    checks = [check_type(number, message, kept)]
+    if message.expects_occasion is not None:
+        checks.append(check_occasion(number, message.expects_occasion, kept))
+    return checks
+
+
+def check_type(
+    number: int, message: ObservationMessage, kept: Sequence[Observation]
+) -> Check:
+    """Check one of the User's messages gave an Observation of its type.
 
     Args:
         number: Its number among the User's messages, from 1.
@@ -126,14 +171,16 @@ def check_observation_case(
     The Conversation is saved as if it had just ended, then the
     Observation step runs on it alone. Code checks each of the User's
     messages gave an Observation of the type expected, or none for small
-    talk, and that every quote the step wrote is word for word.
+    talk, and, when the case says, an Occasion or none; and that every
+    quote the step wrote is word for word.
 
     Args:
         case: The made-up Conversation and what each message should give.
         companion: The app on the Eval database.
 
     Returns:
-        One check per User message, then the quote check. A failed case
+        One check per User message (two when its Occasion is checked),
+        then the quote check. A failed case
         notes the Conversation and each Observation kept.
     """
     user_id = companion.connect_user()
@@ -150,7 +197,9 @@ def check_observation_case(
         index for index, message in enumerate(case.messages) if message.from_person
     ]
     checks = [
-        check_message(
+        check
+        for number, index in enumerate(person_numbers, start=1)
+        for check in check_message(
             number,
             case.messages[index],
             [
@@ -159,7 +208,6 @@ def check_observation_case(
                 if observation.message_id == saved[index].id
             ],
         )
-        for number, index in enumerate(person_numbers, start=1)
     ]
     checks.append(
         check_quotes(latest_call(repositories, user_id, ModelStep.OBSERVATIONS), saved)

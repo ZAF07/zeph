@@ -147,3 +147,33 @@ def test_an_observation_is_described_with_only_the_parts_it_has() -> None:
         "(behaviour) They stayed late instead of saying the deadline was too much. "
         "Situation: the deadline moved. Emotion: resentful."
     )
+
+
+def test_an_observation_keeps_its_occasion_and_conversation() -> None:
+    said = message()
+
+    [observation] = plan([entry(occasion="when the deadline moved on Friday")], said)
+
+    assert observation.occasion == "when the deadline moved on Friday"
+    assert observation.occasion_judged is True
+    assert observation.conversation_id == said.conversation_id
+    assert observation.same_occasion_as is None
+
+
+@pytest.mark.parametrize("no_occasion", [None, "", "  "])
+def test_an_observation_said_to_have_no_occasion_is_judged_with_none(
+    no_occasion: str | None,
+) -> None:
+    [observation] = plan([entry(occasion=no_occasion)])
+
+    assert observation.occasion is None
+    assert observation.occasion_judged is True
+
+
+def test_an_observation_the_model_said_nothing_of_an_occasion_for_is_not_judged() -> (
+    None
+):
+    [observation] = plan([entry()])
+
+    assert observation.occasion is None
+    assert observation.occasion_judged is False

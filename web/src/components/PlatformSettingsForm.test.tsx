@@ -90,7 +90,6 @@ const settings: AdminSettings = {
   formulation_calls_per_conversation_end: seeded(3),
   formulation_knowledge_entries: seeded(5),
   formulations_open_per_pattern: seeded(2),
-  formulations_open_per_user: seeded(5),
   curiosity_wait_again_days_gentle: seeded(
     5,
     "Days Zeph waits before asking a gentle User about it again.",

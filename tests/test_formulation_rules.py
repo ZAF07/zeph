@@ -45,10 +45,7 @@ from companion.core.models import (
 
 USER_ID = uuid4()
 NOW = datetime(2026, 12, 1, 12, 0, tzinfo=UTC)
-LIMITS = FormulationLimits(
-    open_per_pattern=2,
-    open_per_user=5,
-)
+LIMITS = FormulationLimits(open_per_pattern=2)
 HYPOTHESISED = FormulationStatus.HYPOTHESISED
 EXPLORING = FormulationStatus.EXPLORING
 SUPPORTED = FormulationStatus.SUPPORTED_AND_RELEVANT
@@ -339,15 +336,17 @@ def test_a_set_aside_formulation_stays_set_aside_while_its_pattern_is_full() -> 
     assert plan_statuses([*open_ones, to_reopen], evidence, LIMITS, NOW) == []
 
 
-def test_a_set_aside_formulation_stays_set_aside_while_its_user_is_full() -> None:
-    open_ones = [formulation() for _ in range(5)]
+def test_a_set_aside_formulation_reopens_however_many_the_user_has_open() -> None:
+    open_ones = [formulation() for _ in range(9)]
     to_reopen = formulation(status=SET_ASIDE)
     evidence = {
         **{open_one.id: counts(supporting=2) for open_one in open_ones},
         to_reopen.id: counts(supporting=3),
     }
 
-    assert plan_statuses([*open_ones, to_reopen], evidence, LIMITS, NOW) == []
+    [reopened] = plan_statuses([*open_ones, to_reopen], evidence, LIMITS, NOW)
+
+    assert (reopened.id, reopened.status) == (to_reopen.id, HYPOTHESISED)
 
 
 def test_setting_one_aside_makes_room_for_another_to_reopen() -> None:
@@ -372,7 +371,7 @@ def test_setting_one_aside_makes_room_for_another_to_reopen() -> None:
     }
 
 
-def test_a_new_formulation_is_admitted_while_pattern_and_user_have_room() -> None:
+def test_a_new_formulation_is_admitted_while_its_pattern_has_room() -> None:
     pattern_id = uuid4()
     open_ones = [formulation(pattern_id), formulation(), formulation()]
 
@@ -389,10 +388,10 @@ def test_set_aside_formulations_take_no_room() -> None:
     assert admit(pattern_id, 1, open_ones, {}, LIMITS).admitted
 
 
-def test_a_full_user_gets_no_new_formulation() -> None:
-    open_ones = [formulation() for _ in range(5)]
+def test_a_user_with_many_open_formulations_still_gets_a_new_one() -> None:
+    open_ones = [formulation() for _ in range(9)]
 
-    assert not admit(uuid4(), 9, open_ones, {}, LIMITS).admitted
+    assert admit(uuid4(), 0, open_ones, {}, LIMITS).admitted
 
 
 def test_a_stronger_third_replaces_the_patterns_weakest_hypothesised_one() -> None:
@@ -423,7 +422,7 @@ def test_a_shared_formulation_is_never_replaced() -> None:
     assert not admit(pattern_id, 9, [exploring, supported], evidence, LIMITS).admitted
 
 
-def test_a_full_user_still_swaps_a_weaker_formulation_of_a_full_pattern() -> None:
+def test_a_user_with_many_open_still_swaps_the_weaker_of_a_full_pattern() -> None:
     pattern_id = uuid4()
     weak, strong = formulation(pattern_id), formulation(pattern_id)
     others = [formulation() for _ in range(3)]
@@ -1011,7 +1010,7 @@ def test_a_stronger_competing_explanation_replaces_the_weakest_of_a_full_pattern
     ]
 
 
-def test_a_competing_explanation_is_dropped_when_the_user_is_full() -> None:
+def test_a_competing_explanation_is_kept_however_many_the_user_has_open() -> None:
     explained = pattern()
     shown = [linked(explained.id, 3), linked(explained.id, 1)]
     entries = [knowledge_entry("People-pleasing"), knowledge_entry("Avoidance")]
@@ -1028,5 +1027,5 @@ def test_a_competing_explanation_is_dropped_when_the_user_is_full() -> None:
         FormulationAnswer(proposal(knowledge=1), [proposal(knowledge=2)]), call, NOW
     )
 
-    assert changes.added == ()
+    assert len(changes.added) == 1
     assert len(changes.updated) == 1

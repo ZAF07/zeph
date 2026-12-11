@@ -1,6 +1,6 @@
 # 01 — Occasions and the sliding window
 
-Status: ready-for-agent
+Status: in-progress
 Type: feature
 Track: B
 Blocked by: —

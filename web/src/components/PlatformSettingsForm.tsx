@@ -230,11 +230,6 @@ const fieldSections: {
         unit: "Formulations",
       },
       {
-        key: "formulations_open_per_user",
-        label: "Most open Formulations per User",
-        unit: "Formulations",
-      },
-      {
         key: "move_outcomes_per_understanding",
         label: "Most Move Outcomes per Understanding",
         unit: "outcomes",

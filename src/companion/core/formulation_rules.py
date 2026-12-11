@@ -17,7 +17,6 @@ from companion.core.models import (
 )
 from companion.core.platform_settings import (
     FORMULATIONS_OPEN_PER_PATTERN,
-    FORMULATIONS_OPEN_PER_USER,
 )
 
 FEWEST_SUPPORTING_TO_SHARE = 2
@@ -51,13 +50,14 @@ NO_EVIDENCE = EvidenceCounts()
 class FormulationLimits:
     """The Admin-set limits on a User's Formulations.
 
+    A User may have any number of open Formulations; only started Journeys
+    are limited (`journeys_active_at_once`).
+
     Attributes:
         open_per_pattern: The most open Formulations one Pattern can have.
-        open_per_user: The most open Formulations one User can have.
     """
 
     open_per_pattern: int
-    open_per_user: int
 
 
 @dataclass(frozen=True)
@@ -282,7 +282,7 @@ def has_room(
     open_formulations: Collection[Formulation],
     limits: FormulationLimits,
 ) -> bool:
-    """Say whether a User and a Pattern have room for one more open Formulation.
+    """Say whether a Pattern has room for one more open Formulation.
 
     Args:
         pattern_id: The Pattern the Formulation explains; None if it
@@ -291,17 +291,15 @@ def has_room(
         limits: The Admin-set limits.
 
     Returns:
-        True if both the User and the Pattern are under their limit.
+        True if the Pattern is under its limit; always True for a
+        Formulation of one Observation.
     """
     of_pattern = [
         formulation
         for formulation in open_formulations
         if pattern_id is not None and formulation.pattern_id == pattern_id
     ]
-    return (
-        len(open_formulations) < limits.open_per_user
-        and len(of_pattern) < limits.open_per_pattern
-    )
+    return len(of_pattern) < limits.open_per_pattern
 
 
 def plan_statuses(
@@ -313,7 +311,7 @@ def plan_statuses(
     """Work out which of a User's Formulations change status.
 
     Formulations are set aside first, which makes room. A Set aside one
-    then reopens only while the User and its Pattern have room for it.
+    then reopens only while its Pattern has room for it.
 
     Args:
         formulations: All of the User's Formulations, the first written
@@ -368,10 +366,9 @@ def admit(
         limits: The Admin-set limits.
 
     Returns:
-        Admitted when the User and the Pattern have room. When the Pattern
-        is full, admitted only if it is stronger than the Pattern's weakest
-        Hypothesised Formulation, which it then replaces. A User who is
-        full, with room on the Pattern, gets no new one.
+        Admitted when the Pattern has room, however many the User has open.
+        When the Pattern is full, admitted only if it is stronger than the
+        Pattern's weakest Hypothesised Formulation, which it then replaces.
     """
     if has_room(pattern_id, open_formulations, limits):
         return Admission(admitted=True)
@@ -380,8 +377,6 @@ def admit(
         for formulation in open_formulations
         if formulation.pattern_id == pattern_id
     ]
-    if len(of_pattern) < limits.open_per_pattern:
-        return Admission(admitted=False)
     hypothesised = [
         formulation
         for formulation in of_pattern
@@ -656,7 +651,6 @@ def limits_from(settings: PlatformSettings) -> FormulationLimits:
     """
     return FormulationLimits(
         open_per_pattern=settings.get(FORMULATIONS_OPEN_PER_PATTERN),
-        open_per_user=settings.get(FORMULATIONS_OPEN_PER_USER),
     )
 
 

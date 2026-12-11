@@ -28,6 +28,7 @@ from companion.core.formulation_rules import (
     counts_for,
     ready_to_share,
 )
+from companion.core.journey_rules import is_started
 from companion.core.journey_rules import limits_from as journey_limits_from
 from companion.core.journeys import (
     formulations_by_id,
@@ -38,8 +39,11 @@ from companion.core.models import (
     Formulation,
     Journey,
     JourneyStage,
+    PatternStatus,
     UserSnapshot,
 )
+from companion.core.patterns import shown_status
+from companion.core.platform_settings import PATTERN_FADE
 from companion.core.ports import Repositories
 
 
@@ -134,6 +138,7 @@ class DueJourneyFinder:
                 natural_stop,
                 commitment_first,
                 held_journey_id,
+                self._faded_journey_ids(snapshot, journeys, formulations, now),
             ),
             now,
         )
@@ -168,6 +173,47 @@ class DueJourneyFinder:
                 if journey.formulation_id is not None
                 else None
             ),
+        )
+
+    def _faded_journey_ids(
+        self,
+        snapshot: UserSnapshot,
+        journeys: Sequence[Journey],
+        formulations: Mapping[UUID, Formulation],
+        now: datetime,
+    ) -> frozenset[UUID]:
+        """Find the not-started Journeys whose Formulation's Pattern has Faded.
+
+        Args:
+            snapshot: The User.
+            journeys: Their Journeys.
+            formulations: Their Formulations, by ID.
+            now: The current time.
+
+        Returns:
+            Those Journeys' IDs; the Patterns are read only when a Journey
+            of a Pattern's Formulation waits to start.
+        """
+        pattern_by_journey = {
+            journey.id: formulation.pattern_id
+            for journey in journeys
+            if not is_started(journey)
+            and journey.formulation_id is not None
+            and (formulation := formulations.get(journey.formulation_id)) is not None
+            and formulation.pattern_id is not None
+        }
+        if not pattern_by_journey:
+            return frozenset()
+        fade_after = snapshot.settings.get(PATTERN_FADE)
+        faded_patterns = {
+            pattern.id
+            for pattern in self._repositories.patterns.list_for_user(snapshot.user.id)
+            if shown_status(pattern, now, fade_after) == PatternStatus.FADED
+        }
+        return frozenset(
+            journey_id
+            for journey_id, pattern_id in pattern_by_journey.items()
+            if pattern_id in faded_patterns
         )
 
     def _ready_ids(

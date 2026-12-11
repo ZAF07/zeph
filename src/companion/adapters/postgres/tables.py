@@ -699,6 +699,19 @@ observations = Table(
     Column("embedding", Vector(EMBEDDING_SIZE), nullable=False),
     Column("occurred_at", DateTime(timezone=True)),
     Column("created_at", DateTime(timezone=True), nullable=False),
+    Column("occasion", Text),
+    Column("occasion_judged", Boolean, nullable=False, server_default="false"),
+    Column(
+        "conversation_id",
+        Uuid,
+        ForeignKey("conversations.id", ondelete="SET NULL"),
+        index=True,
+    ),
+    Column(
+        "same_occasion_as",
+        Uuid,
+        ForeignKey("observations.id", ondelete="SET NULL"),
+    ),
     CheckConstraint(
         "type IN ('experience', 'behaviour', 'emotion', 'belief', 'value', "
         "'preference', 'intention')",

@@ -1736,6 +1736,20 @@ OBSERVATION_SHAPE = FormShape(
                             ],
                             default="none",
                         ),
+                        ShapeField(
+                            "occasion",
+                            "Occasion",
+                            "Whether its Observation should tell one separate "
+                            "time it happened, or none (a belief or a vague "
+                            "line). Not checked when left as it is.",
+                            FieldKind.CHOICE,
+                            options=[
+                                ChoiceOption("any", "Not checked"),
+                                ChoiceOption("moment", "A separate time"),
+                                ChoiceOption("none", "None"),
+                            ],
+                            default="any",
+                        ),
                         long_text_field("text", "Text", ""),
                     ],
                     required=True,

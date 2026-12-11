@@ -174,6 +174,8 @@ class DueFacts:
             goes first, so no Journey is due until it is raised.
         held_journey_id: The Held Journey: one under way when code went
             Casual because they were upset; None for none.
+        faded_journey_ids: The Journeys whose Pattern has Faded; one not
+            started yet is never started.
     """
 
     supporting: Mapping[UUID, int]
@@ -181,6 +183,7 @@ class DueFacts:
     natural_stop: bool = False
     commitment_first: bool = False
     held_journey_id: UUID | None = None
+    faded_journey_ids: frozenset[UUID] = frozenset()
 
 
 @dataclass(frozen=True)
@@ -334,8 +337,8 @@ def due_journey(
     the Tier, ended or paused after a "no". The order is: a started, active
     Journey whose next step is waiting (carrying on), oldest first; then a
     Reflect or Act Journey not started, waiting for its invitation, oldest
-    first; then a Formulation's Understand Journey not started, with the
-    most supporting Observations, oldest first on a tie. An agreed
+    first; then a Formulation's Understand Journey not started, picked by
+    `understand_journey_to_start` (whose Pattern hasn't Faded). An agreed
     Follow-up time wins over everything, so none is due while one has come,
     and a commitment follow-up to ask by today goes first. Next comes the
     Held Journey, while it may be picked, is active and doesn't wait for an
@@ -387,20 +390,41 @@ def due_journey(
     awaiting_invitation = [
         journey for journey in candidates if awaits_invitation(journey)
     ]
-    to_understand = [
+    for group in (carrying_on, awaiting_invitation):
+        if group:
+            return min(group, key=lambda journey: journey.created_at).id
+    return understand_journey_to_start(candidates, facts)
+
+
+def understand_journey_to_start(
+    candidates: Sequence[Journey], facts: DueFacts
+) -> UUID | None:
+    """Pick the Formulation's Understand Journey to start next.
+
+    This is the sliding window: started Journeys are limited by
+    `journeys_active_at_once`, and when a slot is free this one starts.
+
+    Args:
+        candidates: The Journeys that may be due now.
+        facts: Supporting Observations per Journey and the Faded ones.
+
+    Returns:
+        The not-started Understand Journey of a Formulation whose Pattern
+        hasn't Faded, with the most supporting Observations, oldest first
+        on a tie; None when there is none.
+    """
+    waiting = [
         journey
         for journey in candidates
         if not is_started(journey)
         and journey.stage == JourneyStage.UNDERSTAND
         and journey.formulation_id is not None
+        and journey.id not in facts.faded_journey_ids
     ]
-    for group in (carrying_on, awaiting_invitation):
-        if group:
-            return min(group, key=lambda journey: journey.created_at).id
-    if not to_understand:
+    if not waiting:
         return None
     return min(
-        to_understand,
+        waiting,
         key=lambda journey: (-facts.supporting.get(journey.id, 0), journey.created_at),
     ).id
 

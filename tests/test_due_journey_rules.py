@@ -72,6 +72,7 @@ def due(
     tier: Tier = Tier.ACT,
     active_at_once: int = ROOMY,
     natural_stop: bool = False,
+    faded: frozenset[UUID] = frozenset(),
 ) -> UUID | None:
     """The Due Journey, from the Journeys the Director may pick."""
     listed = journeys_to_list(
@@ -85,9 +86,31 @@ def due(
     return due_journey(
         journeys,
         listed,
-        DueFacts(supporting or {}, active_at_once, natural_stop),
+        DueFacts(
+            supporting or {},
+            active_at_once,
+            natural_stop,
+            faded_journey_ids=faded,
+        ),
         NOW,
     )
+
+
+def test_an_unstarted_understand_journey_whose_pattern_faded_is_never_due() -> None:
+    faded = journey(JourneyStage.UNDERSTAND, made_days_ago=9)
+    current = journey(JourneyStage.UNDERSTAND, made_days_ago=1)
+
+    assert (
+        due([faded, current], {faded.id: 9, current.id: 2}, faded=frozenset({faded.id}))
+        == current.id
+    )
+    assert due([faded], {faded.id: 9}, faded=frozenset({faded.id})) is None
+
+
+def test_a_started_journey_whose_pattern_faded_is_still_carried_on() -> None:
+    started = journey(JourneyStage.UNDERSTAND, made_days_ago=9, started=True)
+
+    assert due([started], faded=frozenset({started.id})) == started.id
 
 
 def test_carrying_on_comes_before_a_waiting_invitation_and_understand() -> None:

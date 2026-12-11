@@ -194,6 +194,7 @@ from companion.core.models import (
     Observation,
     ObservationToSave,
     ObservationType,
+    OccasionFacts,
     OfferedTool,
     OwnTier,
     Pattern,
@@ -6827,6 +6828,10 @@ def _to_observation(row: Row[Any]) -> Observation:
         thought=row.thought,
         emotion=row.emotion,
         outcome=row.outcome,
+        occasion=row.occasion,
+        occasion_judged=row.occasion_judged,
+        conversation_id=row.conversation_id,
+        same_occasion_as=row.same_occasion_as,
     )
 
 
@@ -6947,6 +6952,10 @@ class PostgresObservationRepository:
                             "embedding": to_save.embedding,
                             "occurred_at": to_save.observation.occurred_at,
                             "created_at": to_save.observation.created_at,
+                            "occasion": to_save.observation.occasion,
+                            "occasion_judged": to_save.observation.occasion_judged,
+                            "conversation_id": to_save.observation.conversation_id,
+                            "same_occasion_as": to_save.observation.same_occasion_as,
                         }
                         for to_save in observations_to_save
                     ]
@@ -7069,6 +7078,26 @@ class PostgresObservationRepository:
                 delete(observations).where(observations.c.user_id == user_id)
             )
 
+    def mark_same_occasions(self, same_as_by_id: Mapping[UUID, UUID]) -> None:
+        """Note which Observations tell a moment another one told.
+
+        Args:
+            same_as_by_id: Each Observation's ID, with the ID of the one
+                whose moment it tells again.
+        """
+        if not same_as_by_id:
+            return
+        with self._database.begin() as connection:
+            connection.execute(
+                update(observations)
+                .where(observations.c.id == bindparam("observation_id"))
+                .values(same_occasion_as=bindparam("same_as")),
+                [
+                    {"observation_id": observation_id, "same_as": same_as}
+                    for observation_id, same_as in same_as_by_id.items()
+                ],
+            )
+
 
 class PostgresPatternRepository:
     """Stores Patterns and their evidence in Postgres."""
@@ -7148,8 +7177,12 @@ class PostgresPatternRepository:
         statement = (
             select(
                 pattern_evidence.c.pattern_id,
-                observations.c.situation,
+                observations.c.id,
                 observations.c.occurred_at,
+                observations.c.occasion,
+                observations.c.occasion_judged,
+                observations.c.conversation_id,
+                observations.c.same_occasion_as,
             )
             .select_from(
                 pattern_evidence.join(patterns).join(
@@ -7167,8 +7200,14 @@ class PostgresPatternRepository:
         return [
             SupportingObservation(
                 pattern_id=row.pattern_id,
-                situation=row.situation,
-                occurred_at=row.occurred_at,
+                observation=OccasionFacts(
+                    observation_id=row.id,
+                    occurred_at=row.occurred_at,
+                    occasion=row.occasion,
+                    occasion_judged=row.occasion_judged,
+                    conversation_id=row.conversation_id,
+                    same_occasion_as=row.same_occasion_as,
+                ),
             )
             for row in rows
         ]

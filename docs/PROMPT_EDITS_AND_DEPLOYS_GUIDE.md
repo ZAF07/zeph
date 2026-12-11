@@ -591,3 +591,12 @@ Prod is at 0174 (checked 11 Dec 2026, read-only). The Director, Reflect and Act 
 Without them, the planner never gives a "not now" reason and keeps holding back, so code asks it once more each time and then sends the reply to the Casual Planner, logged "held back without a valid reason". Zeph then still doesn't bring the Journey up, and each such turn costs an extra planner call. Code always shows the planner the Director's reason, whatever the prompt says.
 
 **Done in prod (11 Dec 2026, at the owner's request):** after the deploy, prod was at 0175. The Director, Reflect and Act prompts reloaded (hashes `0b2399d0…`, `082ded95…`, `e2c8bb5e…`, matching the seeds), and the log said "Kept the stored understand_stage_planner_prompt". The 7 changes above were added to it by a guarded SQL update over `ssh zeph-deploy` (only if the stored hash was still `56c06595…`). New stored hash `dd10b8fd…`, `updated_by` the owner. Nothing left to paste.
+
+### 0176: Occasions on Observations and Patterns (11 Dec 2026)
+
+0176 reloads `observation_prompt` and `pattern_prompt` only if you never edited them. Checked read-only on 11 Dec 2026: prod's copies are still the plain seed text (hashes `0b6790b3…` and `7ae31963…`, prod at 0174; issue 22's 0175 doesn't touch them), so both load by themselves and there is nothing to merge. If you edit either before this deploys, keep your edit and add by hand:
+
+- **Observation prompt**: the `"occasion"` field (one separate time it happened, or null for a belief, a vague line, a habit, a value, a preference or a plan), the "How to tell Occasions apart" list, and `"occasion": "..." | null` in the JSON shape.
+- **Pattern prompt**: the paragraph on what "Occasion: …", "Occasion: none", "Occasion: not noted" and "Same moment as [n]" mean; "Do three things"; the new step 2 (which new Observations tell the same moment); step 3's rule of at least 2 separate Occasions, which may be from one Conversation, at least one new; and `"same_occasions"` in the JSON shape.
+
+0176 also deletes the setting `formulations_open_per_user` (its stored value is logged first: `docker compose logs backend | grep "retired setting"`).
