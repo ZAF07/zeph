@@ -112,4 +112,4 @@ Under `TEST_THE_WATER`, the due Curiosities stay offered whether or not one was 
 ## Completion
 
 - Completed: 2026-12-11
-- Commit: <merge commit, filled in after the merge>
+- Commit: c3a60dd7 (merge into main: "Merge moment-to-journey issue 08: test the water no longer stops at one Curiosity a Conversation, so a second saved Curiosity the planner picks is asked and marked raised (limits: curiosities_per_conversation and backing off after brush-offs)"); branch commits 6a3e11e5 (the fix), 0ac4f4a0 (review fixes), 69da15ba (archived)
