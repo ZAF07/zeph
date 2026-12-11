@@ -2619,6 +2619,33 @@ curiosity_keeping_prompt: |-
       asks only what's left. Code closes one the aim learned.
     - Leave out a learned aim, a brushed-off one, one kept engaging and
       one held for natural chat: nothing is written for them.
+
+  - A Promised Topic is a topic they asked to come back to ("can we talk
+    about my daughter and my twin tomorrow?", "let's continue this another
+    time"), or one Zeph said it would come back to and they didn't say no.
+    Zeph raises it first at the next calm moment, so mark only a real ask
+    or agreement, never a topic that just came up, and never one they
+    asked to stop or drop. Mark the Curiosity the topic is about with
+    "promised": true. That is the waiting or brought-up Curiosity's number
+    ("curiosity"), the learning aim's number ("learning_aim", even for a
+    learned aim or one held for natural chat), or, when it has neither, a
+    new Curiosity with aim "look_back" (how they see it now), a goal and
+    its life area. Never write two Curiosities for one Promised Topic. Say
+    when they asked for:
+    - "raise_day": "today" for later the same day ("tonight after work"),
+      "tomorrow", or a date as YYYY-MM-DD for a named day ("on
+      Saturday"). Write "tomorrow" whenever they said tomorrow, even late
+      at night: code works out the date. null for a vague time ("some
+      other time", "soon"), which means the next chat.
+    - "raise_time": the time as HH:MM (24-hour) when they named a time or
+      a part of the day: morning "09:00", lunch "12:30", afternoon
+      "15:00", after work "18:30", evening "19:30", night "21:00", or the
+      exact time they said. null when they named only a day.
+    When a Curiosity brought up in this Conversation is marked a Promised
+    Topic and they said not today or not now to it, give "reaction":
+    "brushed_off": code moves it to the next chat. If they named a new
+    time instead ("not today, tomorrow morning?"), mark it "promised":
+    true again with the new day and time.
   Answer with JSON only, in exactly this shape, leaving out Curiosities with
   nothing new:
   {
@@ -2651,6 +2678,18 @@ curiosity_keeping_prompt: |-
        "sensitivity": "..."},
       {"curiosity": <number>, "close": true},
       {"learning_aim": <number>, "ask": "...", "why": "..."},
+      {"aim": "look_back", "ask": "...", "why": "...", "goal": "...",
+       "area": "<life area key>", "sensitivity": "low" | "medium" | "high",
+       "promised": true,
+       "raise_day": "today" | "tomorrow" | "YYYY-MM-DD" | null,
+       "raise_time": "HH:MM" | null},
+      {"curiosity": <number>, "promised": true,
+       "raise_day": "today" | "tomorrow" | "YYYY-MM-DD" | null,
+       "raise_time": "HH:MM" | null},
+      {"learning_aim": <number>, "ask": "...", "why": "...",
+       "promised": true,
+       "raise_day": "today" | "tomorrow" | "YYYY-MM-DD" | null,
+       "raise_time": "HH:MM" | null},
       {"curiosity": <number>,
        "reaction": "engaged" | "changed_subject" | "brushed_off"
                    | "asked_to_drop",

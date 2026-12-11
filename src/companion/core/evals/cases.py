@@ -3,6 +3,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime, time
 from enum import StrEnum
 from typing import Any
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from companion.core.evals.case_shapes import InvalidFormError, read_time_of_day
 from companion.core.journey_rules import STEPS_BY_STAGE
@@ -2403,4 +2404,154 @@ def read_step_check_case(key: str, content: dict[str, Any]) -> StepCheckCase:
         step=step,
         messages=messages,
         expect=expect,
+    )
+
+
+@dataclass(frozen=True)
+class CuriosityKeepingMessage:
+    """One message of a Curiosity keeping case's made-up Conversation.
+
+    Attributes:
+        from_person: True if the User sent it; False if Zeph did.
+        sent_at: When it was sent, as the User's own clock read, with no
+            time zone.
+        text: What it says.
+    """
+
+    from_person: bool
+    sent_at: datetime
+    text: str
+
+
+@dataclass(frozen=True)
+class CuriosityKeepingCase:
+    """A made-up ended Conversation and the Promised Topic it should leave.
+
+    Attributes:
+        id: The case's key.
+        description: What the case shows, in a line; "" for none.
+        time_zone: The User's IANA time zone.
+        messages: The Conversation's messages, in order.
+        expect_promised: Whether a Curiosity should come out as a Promised
+            Topic.
+        expect_raise_from: The date and time it should be raised from, as
+            the User's own clock reads; None for the next chat, or when no
+            Promised Topic is expected.
+    """
+
+    id: str
+    description: str
+    time_zone: str
+    messages: list[CuriosityKeepingMessage]
+    expect_promised: bool
+    expect_raise_from: datetime | None
+
+
+def read_clock_time(value: Any) -> datetime | None:
+    """Read a date and time written as a User's own clock reads.
+
+    Args:
+        value: The time, as a datetime or ISO text, e.g. "2026-12-10T23:50"
+            or "2026-12-10 23:50".
+
+    Returns:
+        The date and time to the minute, with no time zone; None if it
+        can't be read.
+    """
+    try:
+        moment = value if isinstance(value, datetime) else datetime.fromisoformat(value)
+    except (TypeError, ValueError):
+        return None
+    return moment.replace(second=0, microsecond=0, tzinfo=None)
+
+
+def is_time_zone(name: str) -> bool:
+    """Say whether a name is an IANA time zone.
+
+    Args:
+        name: The name, e.g. "Asia/Singapore".
+
+    Returns:
+        True if it is one.
+    """
+    try:
+        ZoneInfo(name)
+    except (ZoneInfoNotFoundError, ValueError):
+        return False
+    return True
+
+
+def read_curiosity_keeping_case(
+    key: str, content: dict[str, Any]
+) -> CuriosityKeepingCase:
+    """Read a Curiosity keeping case and check it can be checked.
+
+    Args:
+        key: The case's key.
+        content: `description` (optional), `time_zone`, `messages` (each
+            `{who, sent_at, text}`, `who` being "person" or "zeph" and
+            `sent_at` the date and time on the User's own clock),
+            `expect_promised` and `expect_raise_from` (a date and time on
+            the User's own clock; empty for the next chat).
+
+    Returns:
+        The case.
+
+    Raises:
+        InvalidEvalCaseError: If the time zone isn't one, a time can't be
+            read or comes before the message above it, no message is the
+            User's, or a time to raise from is given when no Promised Topic
+            is expected.
+    """
+    problems: dict[str, str] = {}
+    time_zone = content["time_zone"].strip()
+    if not is_time_zone(time_zone):
+        problems["time_zone"] = "Write an IANA time zone, e.g. Asia/Singapore."
+    messages: list[CuriosityKeepingMessage] = []
+    for number, entry in enumerate(content["messages"]):
+        sent_at = read_clock_time(entry["sent_at"])
+        if sent_at is None:
+            raise InvalidEvalCaseError(
+                f"{key} can't be checked: a time can't be read",
+                {
+                    f"messages.{number}.sent_at": (
+                        "Must be a date and time, e.g. 2026-11-13T18:30."
+                    )
+                },
+            )
+        if messages and sent_at < messages[-1].sent_at:
+            problems[f"messages.{number}.sent_at"] = (
+                "Comes before the message above it; the Conversation goes in order."
+            )
+        messages.append(
+            CuriosityKeepingMessage(
+                from_person=entry["who"] == "person",
+                sent_at=sent_at,
+                text=entry["text"],
+            )
+        )
+    if not any(message.from_person for message in messages):
+        problems["messages"] = "Add at least one message from the User."
+    expect_promised = content.get("expect_promised") is True
+    raise_from_given = content.get("expect_raise_from") or None
+    expect_raise_from = read_clock_time(raise_from_given) if raise_from_given else None
+    if raise_from_given and expect_raise_from is None:
+        problems["expect_raise_from"] = (
+            "Must be a date and time, e.g. 2026-11-13T18:30."
+        )
+    elif raise_from_given and not expect_promised:
+        problems["expect_raise_from"] = (
+            "Only a Promised Topic has a time to raise from; leave it empty."
+        )
+    if problems:
+        raise InvalidEvalCaseError(
+            f"{key} can't be checked: " + "; ".join(problems.values()), problems
+        )
+    return CuriosityKeepingCase(
+        id=key,
+        description=(content.get("description") or "").strip(),
+        time_zone=time_zone,
+        messages=messages,
+        expect_promised=expect_promised,
+        expect_raise_from=expect_raise_from,
     )

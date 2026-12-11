@@ -668,6 +668,9 @@ curiosities = Table(
         ForeignKey("journey_steps.id", ondelete="CASCADE"),
         index=True,
     ),
+    Column("promised", Boolean, nullable=False, server_default="false"),
+    Column("raise_from", DateTime(timezone=False)),
+    Column("promise_put_offs", Integer, nullable=False, server_default="0"),
     Index("ix_curiosities_user_id_state", "user_id", "state"),
 )
 

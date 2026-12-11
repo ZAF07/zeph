@@ -759,6 +759,7 @@ def casual_planner_answer(
     knowledge_point: object = None,
     point_names_idea: object = None,
     knowledge_claims: object = None,
+    promised_topic: object = None,
 ) -> str:
     """Build the form the Casual Planner model answers with.
 
@@ -807,6 +808,8 @@ def casual_planner_answer(
             out of the answer.
         knowledge_claims: The claims to state, e.g. ["1.2"]; None leaves
             it out of the answer.
+        promised_topic: What the reply does with the waiting Promised
+            Topic, e.g. "not_today"; None leaves it out of the answer.
 
     Returns:
         The form as JSON.
@@ -844,6 +847,8 @@ def casual_planner_answer(
         answer["point_names_idea"] = point_names_idea
     if knowledge_claims is not None:
         answer["knowledge_claims"] = knowledge_claims
+    if promised_topic is not None:
+        answer["promised_topic"] = promised_topic
     return json.dumps(answer)
 
 

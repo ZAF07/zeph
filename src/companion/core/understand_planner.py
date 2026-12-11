@@ -611,6 +611,7 @@ class UnderstandStagePlanner:
         reminded: Sequence[RemindedThread],
         drift: DriftAction = DriftAction.NONE,
         director_reason: str = "",
+        promised_topic: str = "",
     ) -> PlannedStage | HeldBack | None:
         """Plan and save the reply on an Understand Journey.
 
@@ -634,6 +635,8 @@ class UnderstandStagePlanner:
                 with no model call.
             director_reason: Why the Conversation Director picked this
                 Journey now, shown to the planner.
+            promised_topic: The note on the waiting Promised Topic, which
+                the planner may hold the Journey back for; "" for none.
 
         Returns:
             The saved form and the Reply Brief, with the knowledge point only
@@ -735,6 +738,7 @@ class UnderstandStagePlanner:
             journey.id,
             must_move_the_step(moves, journey),
             understanding.form.overwhelmed,
+            promised_topic,
         )
         if isinstance(form, HeldBack):
             return form

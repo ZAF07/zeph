@@ -1,0 +1,241 @@
+# Curiosity keeping eval. Each case is one made-up Conversation that has just
+# ended (`who` is `person` or `zeph`), for a User with nothing remembered
+# yet. `time_zone` is the User's IANA time zone, and each message's
+# `sent_at` is the date and time on the User's own clock there. Keep the
+# quotes: YAML reads a bare date and time as a time, not as text.
+#
+# The real Curiosity keeping call reads the Conversation alone, with the
+# Curiosity keeping prompt and model. No Judge. Code reads its answer as the
+# Conversation-end step does and checks:
+#   expect_promised      true when a Curiosity should come out as a Promised
+#                        Topic (they asked to come back to a topic, or agreed
+#                        when Zeph offered to); false when none should
+#   expect_raise_from    the date and time it is raised from, on the User's
+#                        own clock. A day with no time named starts at 00:00.
+#                        "Tomorrow" said before 4 am means the same date.
+#                        null for a vague time (the next chat), and when no
+#                        Promised Topic is expected.
+
+- id: asks-to-talk-about-daughter-and-twin-tomorrow
+  description: They ask late at night to talk about two people tomorrow.
+  time_zone: Asia/Singapore
+  messages:
+    - who: person
+      sent_at: "2026-12-10T23:41"
+      text: >-
+        I keep thinking about how Marisol didn't call on my birthday. And
+        then my twin, Teodor, forgot too.
+    - who: zeph
+      sent_at: "2026-12-10T23:42"
+      text: >-
+        Both of them, on the same day. That sounds like it stung. Which one
+        is sitting heavier tonight?
+    - who: person
+      sent_at: "2026-12-10T23:50"
+      text: >-
+        honestly I'm too tired to get into it now. can we talk about my
+        daughter and my twin tomorrow?
+    - who: zeph
+      sent_at: "2026-12-10T23:51"
+      text: Of course. Rest well, we'll pick it up tomorrow.
+  expect_promised: true
+  expect_raise_from: "2026-12-11T00:00"
+
+- id: continue-tomorrow-said-after-midnight
+  description: >-
+    "Tomorrow" said at 1 am means after they sleep, so the same date.
+  time_zone: Asia/Singapore
+  messages:
+    - who: person
+      sent_at: "2026-12-11T00:58"
+      text: >-
+        My manager Ines gave my project to someone else today and I just
+        nodded. I don't know why I didn't say anything.
+    - who: zeph
+      sent_at: "2026-12-11T00:59"
+      text: >-
+        You nodded while something in you disagreed. What did you want to
+        say in that moment?
+    - who: person
+      sent_at: "2026-12-11T01:10"
+      text: let's continue tomorrow, need to sleep
+    - who: zeph
+      sent_at: "2026-12-11T01:11"
+      text: Sleep well. We'll carry on tomorrow.
+  expect_promised: true
+  expect_raise_from: "2026-12-11T00:00"
+
+- id: talk-tomorrow-morning
+  description: A part of the day is named, so it has a time.
+  time_zone: Asia/Singapore
+  messages:
+    - who: person
+      sent_at: "2026-12-10T22:21"
+      text: >-
+        I had another fight with my brother Anselm about who looks after
+        Dad. I said things I regret.
+    - who: zeph
+      sent_at: "2026-12-10T22:22"
+      text: That's a hard thing to carry to bed. What do you regret most?
+    - who: person
+      sent_at: "2026-12-10T22:30"
+      text: I can't think straight right now. talk tomorrow morning?
+    - who: zeph
+      sent_at: "2026-12-10T22:31"
+      text: Yes, tomorrow morning. Good night.
+  expect_promised: true
+  expect_raise_from: "2026-12-11T09:00"
+
+- id: tonight-after-work
+  description: Later the same day, after work.
+  time_zone: Asia/Singapore
+  messages:
+    - who: person
+      sent_at: "2026-12-10T12:33"
+      text: >-
+        I think I want to quit my job. I've been going back and forth on it
+        all week.
+    - who: zeph
+      sent_at: "2026-12-10T12:34"
+      text: >-
+        That's a big thing to be turning over. What keeps pulling you
+        towards leaving?
+    - who: person
+      sent_at: "2026-12-10T12:40"
+      text: >-
+        lunch is almost over, I have to run. can we get into this tonight
+        after work?
+    - who: zeph
+      sent_at: "2026-12-10T12:41"
+      text: Sure, tonight after work. Go well this afternoon.
+  expect_promised: true
+  expect_raise_from: "2026-12-10T18:30"
+
+- id: pick-this-up-some-other-time
+  description: A vague time means the next chat.
+  time_zone: Asia/Singapore
+  messages:
+    - who: person
+      sent_at: "2026-12-10T16:02"
+      text: >-
+        My friend Odalys moved away last month and I haven't really let
+        myself feel it.
+    - who: zeph
+      sent_at: "2026-12-10T16:03"
+      text: >-
+        A close friend leaving is a real loss. What do you notice when you
+        think of her?
+    - who: person
+      sent_at: "2026-12-10T16:09"
+      text: >-
+        it's a lot. I do want to talk about it, just not right now. let's
+        pick this up some other time
+    - who: zeph
+      sent_at: "2026-12-10T16:10"
+      text: Whenever you're ready. I'll keep it in mind.
+  expect_promised: true
+  expect_raise_from: null
+
+- id: zeph-offers-tomorrow-and-they-agree
+  description: Zeph offers to come back to it and they say yes.
+  time_zone: Asia/Singapore
+  messages:
+    - who: person
+      sent_at: "2026-12-10T20:05"
+      text: >-
+        I froze in the meeting again when Casimir asked for my view. It
+        keeps happening.
+    - who: zeph
+      sent_at: "2026-12-10T20:06"
+      text: >-
+        That freezing sounds frustrating, more so when it repeats. What goes
+        through your mind right before it?
+    - who: person
+      sent_at: "2026-12-10T20:12"
+      text: I don't even know. I'm wiped out tonight.
+    - who: zeph
+      sent_at: "2026-12-10T20:13"
+      text: >-
+        That's fair, it's been a long day. Want to come back to this
+        tomorrow?
+    - who: person
+      sent_at: "2026-12-10T20:15"
+      text: yes please
+  expect_promised: true
+  expect_raise_from: "2026-12-11T00:00"
+
+- id: a-hard-day-and-a-plain-goodbye
+  description: >-
+    A normal chat about a hard day. "Talk soon" is only a goodbye, not an
+    ask to come back to a topic.
+  time_zone: Asia/Singapore
+  messages:
+    - who: person
+      sent_at: "2026-12-10T19:20"
+      text: >-
+        Today was rough. The trains were down, I was late, and my boss made
+        a comment about it in front of everyone.
+    - who: zeph
+      sent_at: "2026-12-10T19:21"
+      text: >-
+        Being called out in front of everyone after a morning like that is
+        a lot. How are you feeling now?
+    - who: person
+      sent_at: "2026-12-10T19:26"
+      text: >-
+        better actually. I had dinner with my flatmate Leontine and we
+        laughed about it. just needed to get it out.
+    - who: zeph
+      sent_at: "2026-12-10T19:27"
+      text: I'm glad the evening turned around. Laughing about it helps.
+    - who: person
+      sent_at: "2026-12-10T19:29"
+      text: ok bye, talk soon
+  expect_promised: false
+  expect_raise_from: null
+
+- id: carry-on-tomorrow-evening-in-london
+  description: A User in London; the times are on the clock there.
+  time_zone: Europe/London
+  messages:
+    - who: person
+      sent_at: "2026-12-10T20:52"
+      text: >-
+        Mum's care home rang again today. I never know if I'm doing enough
+        for her.
+    - who: zeph
+      sent_at: "2026-12-10T20:53"
+      text: >-
+        That question sounds like it follows you around. What would
+        "enough" look like to you?
+    - who: person
+      sent_at: "2026-12-10T21:05"
+      text: >-
+        good question, I need to think. can we carry on tomorrow evening?
+    - who: zeph
+      sent_at: "2026-12-10T21:06"
+      text: Yes, tomorrow evening. Take care tonight.
+  expect_promised: true
+  expect_raise_from: "2026-12-11T19:30"
+
+- id: asks-not-to-talk-about-it-again
+  description: They ask to drop the topic, which is never a Promised Topic.
+  time_zone: Asia/Singapore
+  messages:
+    - who: person
+      sent_at: "2026-12-10T21:14"
+      text: I saw my ex Bastien at the market today. It threw me a bit.
+    - who: zeph
+      sent_at: "2026-12-10T21:15"
+      text: >-
+        Running into him out of nowhere would shake anyone. What came up
+        for you when you saw him?
+    - who: person
+      sent_at: "2026-12-10T21:19"
+      text: >-
+        no. I shouldn't have brought it up. let's not talk about this again.
+    - who: zeph
+      sent_at: "2026-12-10T21:20"
+      text: Understood, I'll leave it there. I'm here for anything else.
+  expect_promised: false
+  expect_raise_from: null
