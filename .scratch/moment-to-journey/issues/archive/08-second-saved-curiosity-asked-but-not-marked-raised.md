@@ -1,6 +1,6 @@
 # 08 — A second saved Curiosity in a chat is asked by the reply but not marked raised
 
-Status: ready-for-agent
+Status: completed
 Type: bug
 Blocked by: —
 Related: moment-to-journey issue 04 (archived; "Seen in the run, not fixed here"), ADR-0049, grill Q11
@@ -53,10 +53,10 @@ Option 2 fits "Zeph is never passive" better. Option 1 keeps light chat lighter.
 ## Acceptance criteria
 
 - [x] The owner's choice between the two options is recorded here (option 2, 11 Dec 2026; see Comments)
-- [ ] Under a test-the-water Need, a second saved Curiosity in one Conversation is offered, asked and marked raised (World test, red before the fix)
-- [ ] The Model Call Log's "Curiosity asked" matches what the reply did
-- [ ] Checked in the running app (`/run`): two saved Curiosities due, one chat, under "Just chatting"; evidence in Comments
-- [ ] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src` and the related `uv run pytest` tests pass
+- [x] Under a test-the-water Need, a second saved Curiosity in one Conversation is offered, asked and marked raised (World test, red before the fix)
+- [x] The Model Call Log's "Curiosity asked" matches what the reply did
+- [x] Checked in the running app (`/run`): two saved Curiosities due, one chat, under "Just chatting"; evidence in Comments
+- [x] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src` and the related `uv run pytest` tests pass
 
 ## Comments
 
@@ -65,6 +65,22 @@ Option 2 fits "Zeph is never passive" better. Option 1 keeps light chat lighter.
 **11 Dec 2026, owner decision: option 2.** Drop the one-per-chat rule for test the water. Test the water now only sets how lightly a Curiosity is asked. The limits are the Admin-set `curiosities_per_conversation` and backing off after brush-offs. Why: ADR-0049 and "Zeph is never passive": Zeph holds back only when the User is Overwhelmed or says "not now", and "Just chatting" is neither.
 
 Triage checked the code: `offered_under` returns no offered Curiosities under `TEST_THE_WATER` when `raised_here` is set; `settle_curiosities` then drops `form.curiosities` but leaves `guidance` as the model wrote it. Matches the Suspected location. Not yet reproduced in a test.
+
+**11 Dec 2026, built.** Times are the run User's own zone, Asia/Singapore (SGT).
+
+- **The fix:** `offered_under` (`src/companion/core/curiosities.py`) now empties the offered list only for a Need set to never. Under test the water every due Curiosity stays offered, however many the Conversation already raised. The line the Casual Planner reads for test the water changed from "one light opener in a Conversation at most" to "ask lightly, in passing, as something they can let go". `DueCuriosities.raised_here` stays: the per-Conversation limit uses it. The seed prompt never said one per chat, so no prompt reload or migration. `CONTEXT.md` doesn't state the rule; `docs/message-pipeline/README.md` now does, in place and in a change note.
+- **World test, red before the fix:** `test_under_test_the_water_a_second_curiosity_in_a_chat_is_asked_and_raised` (`tests/test_needs_treat_curiosities.py`). Before the fix it failed on `assert DESK in instructions` (the second Curiosity never reached the reply). After: both Curiosities `raised` with `times_raised` 1, the second reply's trace has a `curiosity_asked_check` call, and the Casual Plan's shape has `curiosity_asked: true`.
+- **Limit still holds:** `test_under_test_the_water_the_per_conversation_limit_still_holds`: with `curiosities_per_conversation` 1, the second reply is offered none, asks none, and the second Curiosity stays `waiting`.
+- **Old tests changed to the new rule** (`tests/test_curiosity_pace_in_replies.py`): one brush-off, or an engaged answer, no longer stops the next Curiosity under test the water (it is raised). Two brush-offs in a row still stop them (`test_after_brush_offs_in_a_row_none_is_offered_for_the_rest_of_the_conversation`, unchanged, passes).
+- **/run (worktree stack, real models, load-test chat channel, Admin run User "Fauziah" in Asia/Singapore, 11 Dec 2026 16:00 to 16:02 SGT).** Two saved `look_back` Curiosities due ("Did the new desk arrive?", "How did the school reunion go?"), `curiosities_per_conversation` set to 5 in the worktree (as in the original repro).
+  - "hey! just got home, long day" → Need "Just chatting", picked the desk. Reply: "Hey! Good to have you back. Long day but sounds like you made it through in one piece." / "Did that standing desk ever actually show up, or is it still "arriving soon"?"
+  - "haha yeah it came, it's fine. nothing much to say really" → Need "Just chatting", picked the reunion, guidance "…ask in passing how the secondary school reunion went at the weekend…". Reply: "Fair enough. Sometimes "fine" is all there is to say about a desk." / "Also — how did the reunion go? You seemed unsure about it beforehand."
+  - After: both Curiosities `raised`, `times_raised` 1; the desk's reaction read as `engaged`. Each reply's trace has a `curiosity_asked_check` call answering "yes", and both Casual Planner calls have `curiosity_asked: true` (offered 2, then 1).
+  - Dashboard (signed in as a test Admin), the second reply's trace page, Casual Planner card: "Need picked: Just chatting", "Curiosities offered: 1", "Curiosity asked: Yes". No page errors.
+- **Code review (11 Dec 2026):** no hard violations and no missing requirement. Fixed: the new test helper moved to the top of its file with a full docstring and reused by the older test with the same setup; the pipeline doc's sentence now states the new rule in place, not only in the change note. Not changed: the spec review thought the asked-check assertion could match the first reply's call, but `newest_call` reads only the newest Message trace, and the asked check runs in its reply's trace (seen in the run).
+- **Checks:** `uv run ruff check .`, `uv run ruff format --check .` and `uv run mypy src` pass. Related tests (`test_needs_treat_curiosities.py`, `test_curiosity_pace_in_replies.py`, `test_moves.py`, `test_curiosity_asked_check.py`, `test_curiosities.py`, `test_promised_topic_rules.py`): 117 passed.
+- **Full `uv run pytest` (after rebase; main had not moved, d085dd93):** 3769 passed, 1 failed in 18m53s. The failure, `test_eval_runner.py::test_a_formulation_case_where_nothing_fits_passes_with_no_formulation_unjudged`, was the test database closing the connection ("server closed the connection unexpectedly") while the machine was busy with other agents' runs; it passes alone (1 passed) and touches nothing this issue changed.
+- **Not done here (out of scope):** the same leak when code drops a pick for a Need set to never, or while Admins hold Curiosities back from a reply that asks why. Not seen in this run.
 
 ## Agent Brief
 
@@ -93,3 +109,7 @@ Under `TEST_THE_WATER`, the due Curiosities stay offered whether or not one was 
 - The same leak where code drops a pick for other reasons (`CuriosityTreatment.NEVER`, or Admins holding Curiosities back from a reply that asks why) while `guidance` still asks it. File it as its own issue if it shows up.
 - Changing how lightly test the water asks, or the brush-off back-off.
 
+## Completion
+
+- Completed: 2026-12-11
+- Commit: <merge commit, filled in after the merge>
