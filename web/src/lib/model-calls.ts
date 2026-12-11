@@ -1,6 +1,7 @@
 import type {
   CheckInShape,
   CuriosityKeepingShape,
+  LearningAimPurpose,
   LearningAimShape,
   LearningAimSource,
   LearningAimStatus,
@@ -212,17 +213,25 @@ const LEARNING_AIM_STATUS_LABELS: Record<LearningAimStatus, string> = {
   set_aside: "set aside",
 };
 
+const LEARNING_AIM_PURPOSE_LABELS: Record<LearningAimPurpose, string> = {
+  life_map: "for the Life Map",
+  natural_chat: "for natural chat",
+  lead: "a Lead",
+};
+
 /**
  * Writes a Learning Aim's shape in one line.
  *
  * @param aim - The aim's shape.
- * @returns E.g. "From curiosity · learning · 1 learned, 2 missing", with
- * "brushed off" or "changed" before the counts when it changed this reply.
+ * @returns E.g. "From curiosity · a Lead · learning · 1 learned, 2 missing",
+ * with "brushed off" or "changed" before the counts when it changed this
+ * reply; the purpose is left out on a trace saved before it was recorded.
  */
 function describeLearningAim(aim: LearningAimShape): string {
   const change = aim.brushed_off ? "brushed off" : aim.changed ? "changed" : "";
   return [
     LEARNING_AIM_SOURCE_LABELS[aim.source],
+    aim.purpose ? LEARNING_AIM_PURPOSE_LABELS[aim.purpose] : "",
     LEARNING_AIM_STATUS_LABELS[aim.status],
     change,
     `${aim.learned} learned, ${aim.missing} missing`,
@@ -278,6 +287,38 @@ function openingFacts(
   return [{ label: "Opening", value: OPENING_LABELS[shape.opening] }];
 }
 
+const HELD_BACK_WITHOUT_REASON = "held back without a valid reason";
+
+/**
+ * Says what the reply does with the chat's Lead and the waiting Promised
+ * Topic.
+ *
+ * @param shape - The Casual Plan's shape.
+ * @returns E.g. "Lead: ask", "Lead: held back without a valid reason" or
+ * "Promised Topic: raise"; nothing when none is open or waiting, or on a
+ * trace saved before they were recorded.
+ */
+function leadAndPromisedTopicFacts(
+  shape: CasualPlanShape,
+): { label: string; value: string }[] {
+  const facts = [];
+  if (shape.promised_topic) {
+    facts.push({
+      label: "Promised Topic",
+      value: shape.promised_topic.replaceAll("_", " "),
+    });
+  }
+  if (shape.lead) {
+    facts.push({
+      label: "Lead",
+      value: shape.lead_held_back_without_reason
+        ? HELD_BACK_WITHOUT_REASON
+        : shape.lead.replaceAll("_", " "),
+    });
+  }
+  return facts;
+}
+
 /**
  * Lists the facts of a Casual Plan's shape, as labels and values.
  *
@@ -286,7 +327,7 @@ function openingFacts(
  * up: 2 (1 lead, 1 weave)", "Read formed: Yes", "Read said: No", "Check-in
  * Kinds offered: 2", "Check-in Kind chosen: None", "Curiosities offered: 2",
  * "Curiosity asked: Yes", "Learning aim: From curiosity · learning · 1
- * learned, 2 missing", "Opening: Taken".
+ * learned, 2 missing", "Opening: Taken", "Lead: ask".
  */
 export function casualPlanShapeFacts(
   shape: CasualPlanShape,
@@ -317,5 +358,6 @@ export function casualPlanShapeFacts(
     ...curiosityFacts(shape),
     ...learningAimFacts(shape),
     ...openingFacts(shape),
+    ...leadAndPromisedTopicFacts(shape),
   ];
 }

@@ -1332,6 +1332,12 @@ UNDERSTANDING_EXPECT_FIELD = ShapeField(
                 ChoiceOption("urgent_new_topic", "Held back: urgent new topic"),
             ],
         ),
+        yes_no_unchecked_field(
+            "aim_lead",
+            "Aim is a Lead",
+            "Casual Plan: whether the Learning Aim must be a Lead: a strong "
+            "moment Zeph goes after (a real moment plus a sign it matters).",
+        ),
         text_list_field(
             "rules",
             "Rules",

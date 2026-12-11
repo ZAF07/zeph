@@ -59,6 +59,7 @@ def test_a_plain_users_casual_planner_shape_holds_the_aims_facts_and_never_words
         "brushed_off": False,
         "learned": 2,
         "missing": 2,
+        "purpose": "life_map",
     }
     for words in (MONEY_AIM["aim"], "about 3 months of savings", "any debts"):
         assert words not in str(casual_plan)
@@ -109,6 +110,7 @@ def test_an_aim_changed_for_another_reason_shows_changed_but_not_brushed_off(
         "brushed_off": False,
         "learned": 0,
         "missing": 0,
+        "purpose": "life_map",
     }
 
 

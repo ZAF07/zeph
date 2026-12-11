@@ -156,6 +156,7 @@ from companion.core.models import (
     JourneyStepName,
     JourneyStepStatus,
     KnowledgeLookup,
+    LeadChoice,
     LearningAim,
     LearningAimPurpose,
     LearningAimShape,
@@ -3028,6 +3029,8 @@ def _to_casual_plan_form(stored: dict[str, Any]) -> CasualPlanForm:
                     CuriosityOutcome(item["outcome"]) if item.get("outcome") else None
                 ),
                 promised=item.get("promised", False),
+                lead=item.get("lead", False),
+                moment=item.get("moment", ""),
             )
             for item in stored["curiosities"]
         ),
@@ -3052,6 +3055,12 @@ def _to_casual_plan_form(stored: dict[str, Any]) -> CasualPlanForm:
             else None
         ),
         opening=OpeningCall(stored["opening"]) if stored.get("opening") else None,
+        lead_choice=(
+            LeadChoice(stored["lead_choice"]) if stored.get("lead_choice") else None
+        ),
+        lead_held_back_without_reason=stored.get(
+            "lead_held_back_without_reason", False
+        ),
     )
 
 
@@ -3081,6 +3090,7 @@ def _to_learning_aim(stored: dict[str, Any] | None) -> LearningAim | None:
         if stored.get("purpose")
         else None,
         life_area=LifeArea(stored["life_area"]) if stored.get("life_area") else None,
+        moment=stored.get("moment", ""),
     )
 
 
@@ -3911,6 +3921,7 @@ def _to_curiosity(row: Row[Any]) -> Curiosity:
         promised=row.promised,
         raise_from=row.raise_from,
         promise_put_offs=row.promise_put_offs,
+        moment=row.moment,
     )
 
 
@@ -4052,6 +4063,7 @@ class PostgresCuriosityRepository:
                         promised=bindparam("new_promised"),
                         raise_from=bindparam("new_raise_from"),
                         promise_put_offs=bindparam("new_promise_put_offs"),
+                        moment=bindparam("new_moment"),
                     ),
                     [
                         {
@@ -4066,6 +4078,7 @@ class PostgresCuriosityRepository:
                             "new_promised": curiosity.promised,
                             "new_raise_from": curiosity.raise_from,
                             "new_promise_put_offs": curiosity.promise_put_offs,
+                            "new_moment": curiosity.moment,
                         }
                         for curiosity in changes.updated
                     ],
@@ -4100,6 +4113,7 @@ class PostgresCuriosityRepository:
                         promised=bindparam("new_promised"),
                         raise_from=bindparam("new_raise_from"),
                         promise_put_offs=bindparam("new_promise_put_offs"),
+                        moment=bindparam("new_moment"),
                     ),
                     [
                         {
@@ -4113,6 +4127,7 @@ class PostgresCuriosityRepository:
                             "new_promised": curiosity.promised,
                             "new_raise_from": curiosity.raise_from,
                             "new_promise_put_offs": curiosity.promise_put_offs,
+                            "new_moment": curiosity.moment,
                         }
                         for curiosity in changes.judged
                     ],
@@ -6419,6 +6434,11 @@ def _to_casual_plan_shape(values: dict[str, Any]) -> CasualPlanShape:
             else None
         ),
         opening=OpeningCall(values["opening"]) if values.get("opening") else None,
+        lead=values.get("lead"),
+        lead_held_back_without_reason=values.get(
+            "lead_held_back_without_reason", False
+        ),
+        promised_topic=values.get("promised_topic"),
     )
 
 
@@ -6438,6 +6458,9 @@ def _to_learning_aim_shape(values: dict[str, Any]) -> LearningAimShape:
         brushed_off=values["brushed_off"],
         learned=values["learned"],
         missing=values["missing"],
+        purpose=(
+            LearningAimPurpose(values["purpose"]) if values.get("purpose") else None
+        ),
     )
 
 

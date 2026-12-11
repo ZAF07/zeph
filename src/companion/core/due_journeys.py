@@ -87,6 +87,7 @@ class DueJourneyFinder:
         commitment_first: bool = False,
         held_journey_id: UUID | None = None,
         promised_first: bool = False,
+        lead_first: bool = False,
     ) -> list[ListedJourney]:
         """List the Journeys the Director may pick now, the Due Journey marked.
 
@@ -106,6 +107,8 @@ class DueJourneyFinder:
                 stop; None for none.
             promised_first: Whether a Promised Topic is raised first, so
                 no Journey is due.
+            lead_first: Whether a Lead waits to be asked, so no Journey is
+                due unless it is overdue.
 
         Returns:
             The Journeys code allows, numbered from 1, with the Due Journey
@@ -147,7 +150,10 @@ class DueJourneyFinder:
             ),
             now,
         )
-        return mark_due(listed, due_id, due_is_overdue(journeys, due_id))
+        overdue = due_is_overdue(journeys, due_id)
+        if lead_first and not overdue:
+            return list(listed)
+        return mark_due(listed, due_id, overdue)
 
     def find(self, snapshot: UserSnapshot, now: datetime) -> DueJourney | None:
         """Find the User's Due Journey between Conversations, for a Check-in.

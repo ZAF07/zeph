@@ -678,3 +678,20 @@ Add after "…including their recent Conversations.": "A recent Check-in shown a
 0180 also deletes four settings (their stored values are logged first: `docker compose logs backend | grep "retired setting"`): `curiosity_replies_between`, `curiosity_replies_between_gentle`, `curiosity_replies_between_direct` and `curiosity_back_off_days`. Prod holds 3, 4, 2 and 3. There is no fixed gap between Curiosities any more. The new setting `life_map_chats_to_wait` (3) loads from the seed.
 
 Prod note: `curiosities_per_conversation` is 5 and `curiosities_per_reply` is 5 there (read 11 Dec 2026). With no gap, a chat can now ask up to 5 saved Curiosities, one Opening after another. Lower `curiosities_per_conversation` on the Dashboard if that feels like too many.
+### 0181: Leads (11 Dec 2026)
+
+0181 reloads three prompts only if you never edited them (moment-to-journey issue 05). Checked read-only on 11 Dec 2026: prod is at 0176, and its `casual_planner_prompt` (hash `8ee524cc…`), `conversation_director_prompt` (`0b2399d0…`) and `curiosity_keeping_prompt` (`5b69e224…`) are still the plain seed texts that 0178 and 0179 replace (0180 then reloads the Casual Planner prompt again). So all three reload by themselves and there is nothing to merge.
+
+If you edit one before this deploys, keep your edit and add by hand, copied from `src/companion/seed/platform_settings.yaml`:
+
+- **Casual Planner prompt:**
+  - the whole section "### 9. Go after a Lead" (the Lead signs, the yes, no and borderline examples and the rules), just above "## Decide fresh for this message"
+  - in "### learning_aim": the `"lead"` part of the `purpose` bullet, the `moment` and `covered_by_pattern` bullets, and the sentence that starts "Pick it in this order, after a Lead"
+  - the whole section "### lead", just above "### guidance"
+  - in the JSON shape at the end: `"moment": null` and `"covered_by_pattern": null` inside `"learning_aim"`, and `"lead": null` after it
+- **Conversation Director prompt:** under "Drift", the two bullets that start "A strong new moment is new and big" and "A \"Lead is waiting\" note", and "a waiting Promised Topic or Lead" in the "You are given" line.
+- **Curiosity keeping prompt:** the bullet that starts "An aim marked \"a Lead\"", just above "Leave out a learned aim".
+
+The Stage Planner prompts don't change (your edited Understand Stage Planner prompt included): a Stage Planner is told about a waiting Lead, and the reason `lead_first`, by a note code adds to what it is given.
+
+The Casual Planner prompt may now be up to 60,000 characters (it was 40,000; with issue 04's and this issue's text the seed is past that).

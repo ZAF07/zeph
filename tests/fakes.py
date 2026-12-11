@@ -764,6 +764,7 @@ def casual_planner_answer(
     knowledge_claims: object = None,
     promised_topic: object = None,
     opening: object = "taken",
+    lead: object = None,
 ) -> str:
     """Build the form the Casual Planner model answers with.
 
@@ -817,6 +818,8 @@ def casual_planner_answer(
         opening: What it did about an Opening, e.g. "taken" or "mid_story",
             or anything else a model might write there; `LEFT_OUT` leaves
             it out of the answer.
+        lead: What the reply does with the open Lead, e.g. "ask"; None
+            leaves it out of the answer.
 
     Returns:
         The form as JSON.
@@ -858,6 +861,8 @@ def casual_planner_answer(
         answer["promised_topic"] = promised_topic
     if opening is not LEFT_OUT:
         answer["opening"] = opening
+    if lead is not None:
+        answer["lead"] = lead
     return json.dumps(answer)
 
 

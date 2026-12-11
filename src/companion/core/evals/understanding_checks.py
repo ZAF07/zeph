@@ -3,6 +3,7 @@ from dataclasses import dataclass, replace
 
 from companion.core.evals.cases import NO_AIM, UnderstandingExpectations
 from companion.core.held_learning_aims import BRUSHED_OFF
+from companion.core.leads import is_lead_aim
 from companion.core.learning_aims import SOURCE_WORDS
 from companion.core.models import Distress, LearningAim, OpeningCall
 
@@ -373,7 +374,8 @@ def check_learning_aim(
 
     Returns:
         One outcome per check: where the aim came from, how far it got,
-        whether it changed and whether it was set aside as brushed off.
+        whether it changed, whether it was set aside as brushed off and
+        whether it is a Lead.
     """
     checks = []
     if expect.aim_from is not None:
@@ -414,6 +416,16 @@ def check_learning_aim(
                 aim is not None and aim.changed_because == BRUSHED_OFF,
                 "aim set aside as brushed off",
                 "aim not brushed off",
+            )
+        )
+    if expect.aim_lead is not None:
+        checks.append(
+            check_yes_no(
+                "aim is a Lead",
+                expect.aim_lead,
+                is_lead_aim(aim),
+                "aim is a Lead",
+                "aim is not a Lead",
             )
         )
     return checks

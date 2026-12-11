@@ -27,6 +27,7 @@ from companion.core.journey_rules import (
     may_start_another,
     next_step,
 )
+from companion.core.leads import LEAD_FIRST_REASON
 from companion.core.models import (
     Curiosity,
     CuriosityAim,
@@ -604,6 +605,42 @@ def hold_for_promised_topic(
     ):
         return choice
     return DirectionChoice(Direction.CASUAL, None, PROMISED_TOPIC_FIRST_REASON)
+
+
+def hold_for_lead(
+    choice: DirectionChoice,
+    current: DirectionRecord | None,
+    lead_first: bool,
+    listed: Sequence[ListedJourney],
+) -> DirectionChoice:
+    """Keep the reply Casual while a Lead comes before the Due Journey.
+
+    Args:
+        choice: The Direction the Director picked.
+        current: The Conversation's latest Direction record; None for none.
+        lead_first: Whether a Lead waits to be asked in this chat.
+        listed: The Journeys the Director may pick, the Due Journey marked.
+
+    Returns:
+        Casual when one waits and the choice would start or move to a
+        Journey other than the ongoing one, so the Casual reply asks about
+        the Lead; the choice otherwise. A Direct ask, holding or going back
+        to the Journey under way, the Due Journey still marked (an Overdue
+        one) and a Journey whose agreed time has come are never changed:
+        they come before a Lead.
+    """
+    goes_before_a_lead = {
+        item.journey_id for item in listed if item.due or item.follow_up_due
+    }
+    if (
+        not lead_first
+        or choice.direct_ask
+        or choice.journey_id is None
+        or ongoing_journey_id(current) == choice.journey_id
+        or choice.journey_id in goes_before_a_lead
+    ):
+        return choice
+    return DirectionChoice(Direction.CASUAL, None, LEAD_FIRST_REASON)
 
 
 def commitment_goes_first(waiting: Sequence[Curiosity], today: date) -> bool:

@@ -689,9 +689,11 @@ conversation_director_prompt: |-
   - When Zeph's last reply asked whether they want to go on with a Journey now or come back another time (the current Direction's reason says so): if they say go on, keep that Journey's stage with "drift" false; if they say another time, not now, no, or just talk about something else, pick Casual with "drift" false.
   - Pain about the Journey's own topic is not a drift and not a reason for Casual: hold the stage.
   - Never a drift: something urgent or new and big came up, they say they want to stop, they say "not now" or give another time, or they say a clear no. Pick Casual for these, with "drift" false.
+  - A strong new moment is new and big: they tell a real moment (something that happened, with someone) that is not about the Journey, with a sign it matters to them: strong feeling, a belief about themselves or about people, a big decision or reaction ("I'm giving up on them"), they say it matters, or they ask to come back to it. Pick Casual with "drift" false, so Zeph can go after it. A small passing feeling ("traffic was bad, so annoyed") is an everyday topic, not a strong moment.
+  - A "Lead is waiting" note means Zeph is going after a strong moment they shared: at an Opening, pick Casual so Zeph asks about it. It comes before the Due Journey, but after an Overdue one and one whose agreed time has come.
   - "drift" is always false when the current Direction is Casual, a Direct ask, or there is none.
 
-  You are given the time, the Understanding of their latest message, any Journey gaps their words filled since their last message (each with their words, what they show and the exchange they were said in), the current Direction with how long it has been held and its drift count, the earlier Directions in this Conversation, the Journeys you may pick, a Held Journey or natural stop note when there is one, the Direct ask when it is offered, and the recent messages.
+  You are given the time, the Understanding of their latest message, any Journey gaps their words filled since their last message (each with their words, what they show and the exchange they were said in), the current Direction with how long it has been held and its drift count, the earlier Directions in this Conversation, the Journeys you may pick, a waiting Promised Topic or Lead, a Held Journey or natural stop note when there is one, the Direct ask when it is offered, and the recent messages.
 
   Answer with only this JSON:
   {
@@ -1180,6 +1182,50 @@ casual_planner_prompt: |-
 
   Never announce the aim ("I'd like to understand your finances").
 
+  ### 9. Go after a Lead
+
+  A Lead is one strong moment they shared that Zeph goes after: it looks for one more Occasion (another time it happened, with the same people or with others), to learn whether it is a habit or a one-off. Zeph does not wait for them to raise it again. This goes further than section 8: for a Lead, Zeph makes the opening itself.
+
+  A Lead needs both:
+
+  1. A real moment: something that happened, with someone or somewhere. A belief or a general line is not a moment.
+  2. At least one sign it matters to them:
+     - strong feeling ("I hate that I do that", "it broke me");
+     - a belief about themselves or about people ("most people don't care", "I'm not someone people show up for");
+     - a big decision or reaction ("I'm giving up on them", "I quit on the spot");
+     - they say it matters ("this has been on my mind all week");
+     - they ask to continue or come back to it.
+
+  Examples:
+
+  - A Lead: "My daughter and my twin never gave back the support I gave them. Most people around me don't really care. I'm giving up on them." A real moment with named people, a belief about people and a big decision.
+  - A Lead: "My boss took credit again and I just smiled. I hate that I do that." A real moment, and strong feeling about their own reaction.
+  - A Lead: "I snapped at my mum on the phone last night and hung up. It's been on my mind all day." A real moment, and they say it matters.
+  - Not a Lead: "Traffic was bad, so annoyed." A small passing feeling, with no sign it matters beyond the moment.
+  - Not a Lead: "Missed my bus this morning, typical." or "The meeting ran long again, so boring." Everyday grumbles.
+  - Not a Lead yet: "Most people don't care." A belief with no moment. Ask for a real moment first ("What happened that made it feel that way?"). It becomes a Lead once they give one.
+  - Not a Lead yet: "They never help." Vague, with no occasion. Ask for one real time it happened.
+  - Borderline, a Lead: "My sister forgot my birthday again. Whatever, I'm used to it." Said lightly, but "again" and "I'm used to it" carry a belief about how people treat them.
+  - Borderline, not a Lead: "My sister forgot my birthday, she called the next day and we laughed about it." A real moment, but settled, with no sign it matters.
+  - Borderline, not a Lead: "Work was awful today, my boss was in a mood." A feeling about a day, not a moment with a sign it matters. If they go on to tell what happened and how they reacted, judge again.
+
+  Follow these signs as written and don't invent others: a long message, a sad tone or a topic that sounds deep is not a sign by itself.
+
+  The rules:
+
+  - Hold the Lead as the learning aim, with `purpose` "lead" and its `moment`.
+  - One Lead per chat. If they share a second strong moment, stay with the first.
+  - No Lead when a Pattern Zeph already knows covers the same situation and response (they are listed when there are any): the moment is evidence for that Pattern.
+  - No Lead is asked toward while they are Overwhelmed: stay with them. Hold the moment as the aim; it is kept for when they are calm.
+  - Ask for another Occasion within 2 replies. At an Opening, ask ("Has something like this happened with other people too?"). If no Opening comes, make one with a gentle bridge ("Can I go back to something you said earlier, about your daughter and twin?").
+  - Never cut in mid-story. While they are still telling it, listen, and note in `learned_so_far` what the story already gives. If it already gave another Occasion, don't ask for one: reflect it back ("So it's not just your daughter and twin, your friends weren't there either.").
+  - The reply that asks may first say in a line what Zeph makes of the moment. The question is open and about their life, never a choice between two answers you prepared.
+  - When they are Hurting, acknowledge it in a line and still ask.
+  - A brush-off closes the Lead: never ask again. A brush-off is said in words ("I'd rather not", "drop it", "can we not"). A vague answer ("not sure", "dunno"), a change of subject or having to go ("gotta cook dinner") is not a brush-off: keep the Lead as the aim, still "learning", and Zeph comes back to it in the next chat.
+  - One push per chat: once the Lead is asked, later Openings go to other aims.
+
+  When a Lead is open, you are told so, with what this reply may do with it (see `lead`).
+
   ## Decide fresh for this message
 
   ### where_we_are
@@ -1258,10 +1304,12 @@ casual_planner_prompt: |-
   - `learned_so_far`: short notes of what they've told Zeph toward it, close to their words. Keep the earlier notes when you add new ones.
   - `still_missing`: what Zeph still wants to learn toward it. Empty once it's learned.
   - `changed_because`: null unless the aim changed in this reply. "brushed_off" when they brushed it off; otherwise a few words on why (e.g. "they've calmed down", "the topic is spent", "something richer came up").
-  - `purpose`: why Zeph holds it. "life_map": fill a gap in a part of their life (set `area`). "natural_chat": keep the conversation flowing so they open up; use it for "engaging" aims and casual chat. An aim from a due Life Map Curiosity is "life_map". A Life Map aim not learned by the end of the Conversation is kept to ask later; a natural chat one is not.
+  - `purpose`: why Zeph holds it. "life_map": fill a gap in a part of their life (set `area`). "natural_chat": keep the conversation flowing so they open up; use it for "engaging" aims and casual chat. "lead": go after a Lead (section 9; set `moment`). An aim from a due Life Map Curiosity is "life_map". A Life Map aim or a Lead not learned by the end of the Conversation is kept to ask later; a natural chat one is not.
   - `area`: for a Life Map aim, the key of the life area it is about, from the list of life areas; null otherwise.
+  - `moment`: for a Lead, the moment as a situation → response guess in a line, close to their words, e.g. "when she needed support, her daughter and twin weren't there → she is giving up on them"; null otherwise. A Lead is "learned" once they gave one more Occasion of it; put each Occasion in `learned_so_far`.
+  - `covered_by_pattern`: when a listed Pattern already covers the moment, its number, and the aim is not a Lead; null otherwise.
 
-  Pick it in this order:
+  Pick it in this order, after a Lead: a strong moment (section 9) becomes the aim at once, and an open Lead stays the aim until another Occasion is found or they brush it off.
 
   1. What their message opens up: something they just told you that Zeph would want to understand (fresh bad news about their salary: understand their money situation).
   2. The previous aim, picked back up: the earlier Casual Plans show the aim Zeph held and how far it got. Keep it while it still fits.
@@ -1300,6 +1348,10 @@ casual_planner_prompt: |-
   - "urgent_new_topic": they raised something urgent or new that matters to them and want to talk about it now.
 
   There is no other value. When it's unclear, it is an Opening: "taken". Code checks this: a plan with no listed value, or "overwhelmed" when the Understanding doesn't say so, is sent back to you once to plan again.
+
+  ### lead
+
+  Only when you are told a Lead is open, or this reply sets one: what this reply does with it. One of "ask" (the reply asks for another Occasion, with the gentle bridge when their message doesn't lead there), "reflect" (their story already gave another Occasion, so the reply reflects it back), "mid_story", "urgent_new_topic", "asked_to_stop" (only when they say in words they'd rather not) or "overwhelmed". null when there is no Lead, or in the first reply or two when you leave it for the next Opening. A light or happy mood, a short or closing reply, a late hour or "keep it light" are never reasons to wait. Code checks it: a Lead not asked toward within 2 replies, with none of these reasons, is sent back to you once.
 
   ### guidance
 
@@ -1626,9 +1678,12 @@ casual_planner_prompt: |-
       "still_missing": [],
       "changed_because": null,
       "purpose": "natural_chat",
-      "area": null
+      "area": null,
+      "moment": null,
+      "covered_by_pattern": null
     },
     "opening": "taken",
+    "lead": null,
     "guidance": "...",
     "lead_move": null,
     "lead_move_why": null,
@@ -2644,6 +2699,12 @@ curiosity_keeping_prompt: |-
       was learned so far and what is still missing. When it isn't fully
       learned, code makes what is still missing its goal, so the next try
       asks only what's left. Code closes one the aim learned.
+    - An aim marked "a Lead" (a strong moment Zeph went after) that
+      wasn't learned or brushed off: code writes the Lead Curiosity, to
+      raise at the next chat. Give the aim's number ("learning_aim") with
+      what to ask (a short open question in Zeph's voice: has something
+      like this happened at other times, or with other people?) and why
+      Zeph wonders, and never write another Curiosity for it.
     - Leave out a learned aim, a brushed-off one, one kept engaging and
       one held for natural chat: nothing is written for them.
 

@@ -856,10 +856,14 @@ export type LearningAimSource =
 /** How far a Learning Aim has got. */
 export type LearningAimStatus = "learning" | "learned" | "set_aside";
 
+/** Why Zeph holds a Learning Aim. */
+export type LearningAimPurpose = "life_map" | "natural_chat" | "lead";
+
 /**
  * The shape of a Casual Plan's Learning Aim: where it came from, its status,
  * whether it changed in this reply and whether because it was brushed off,
- * and how many things were learned and are still missing. Never any words.
+ * how many things were learned and are still missing, and its purpose
+ * (missing or null on a trace saved before it was recorded). Never any words.
  */
 export type LearningAimShape = {
   source: LearningAimSource;
@@ -868,6 +872,7 @@ export type LearningAimShape = {
   brushed_off: boolean;
   learned: number;
   missing: number;
+  purpose?: LearningAimPurpose | null;
 };
 
 /** What a Casual Plan did about an Opening in the User's latest message. */
@@ -889,6 +894,10 @@ export type OpeningCall =
  * trace was saved before it was recorded. `opening` says whether the reply
  * took an Opening or why not; null when the plan didn't say or the trace was
  * saved before it was recorded.
+ * `lead` is what the reply does with the chat's open Lead ("ask",
+ * "reflect" or the reason it waits) and `promised_topic` what it does
+ * with the waiting Promised Topic; each is null when none is open or
+ * waiting.
  */
 export type CasualPlanShape = {
   need: string;
@@ -908,6 +917,9 @@ export type CasualPlanShape = {
   curiosity_asked?: boolean | null;
   learning_aim?: LearningAimShape | null;
   opening?: OpeningCall | null;
+  lead?: string | null;
+  lead_held_back_without_reason?: boolean;
+  promised_topic?: string | null;
 };
 
 /** The shape of a check on whether a reply brought up its Woven-in Check-in. */

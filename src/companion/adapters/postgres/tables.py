@@ -671,6 +671,7 @@ curiosities = Table(
     Column("promised", Boolean, nullable=False, server_default="false"),
     Column("raise_from", DateTime(timezone=False)),
     Column("promise_put_offs", Integer, nullable=False, server_default="0"),
+    Column("moment", Text),
     Index("ix_curiosities_user_id_state", "user_id", "state"),
 )
 

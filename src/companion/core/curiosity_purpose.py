@@ -2,7 +2,8 @@
 
 A Curiosity's purpose is Life Map (fill a gap in a life area, its target)
 or Journey (move a Formulation's Journey forward; its target is the Journey
-Step, or the Formulation until Journey Steps exist). Code checks the rule
+Step, or the Formulation until Journey Steps exist) or Lead (find one more
+Occasion of a strong moment, its target). Code checks the rule
 when Curiosities are saved, so a prompt can't skip it. Curiosities saved
 before purposes are left as they are.
 """
@@ -22,9 +23,9 @@ def has_target(curiosity: Curiosity) -> bool:
         curiosity: The Curiosity.
 
     Returns:
-        True for a Life Map one with a life area, or a Journey one with a
-        Journey Step or a Formulation; False otherwise, also without a
-        purpose.
+        True for a Life Map one with a life area, a Journey one with a
+        Journey Step or a Formulation, or a Lead one with its moment;
+        False otherwise, also without a purpose.
     """
     if curiosity.purpose == CuriosityPurpose.LIFE_MAP:
         return curiosity.life_area is not None
@@ -33,6 +34,8 @@ def has_target(curiosity: Curiosity) -> bool:
             curiosity.journey_step_id is not None
             or curiosity.formulation_id is not None
         )
+    if curiosity.purpose == CuriosityPurpose.LEAD:
+        return bool((curiosity.moment or "").strip())
     return False
 
 

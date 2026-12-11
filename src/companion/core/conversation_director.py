@@ -17,7 +17,10 @@ Director takes it at the first calm message. While a commitment follow-up
 to ask by today is still waiting, it goes first and none is due. So too
 while a Promised Topic waits: the Director is shown it, no Journey is due,
 and a pick that would start or move to another Journey becomes Casual, so
-the Casual reply raises it. When code
+the Casual reply raises it. A Lead that waits to be asked comes next: the
+Director is shown it, no Journey is due unless it is overdue, and a pick
+that would start or move to another Journey becomes Casual, unless that
+Journey is overdue or its agreed time has come. When code
 goes Casual because they are upset, the Journey under way is held: the
 record keeps it, it counts as current and is due at the next calm message,
 and the Director is told it was paused because they were upset.
@@ -45,6 +48,7 @@ from companion.core.direction_rules import (
     handoff_choice,
     held_back_record,
     hold_for_commitment,
+    hold_for_lead,
     hold_for_promised_topic,
     marked_due_id,
     name_direction,
@@ -60,6 +64,7 @@ from companion.core.journeys import (
     formulations_by_id,
     journey_names,
 )
+from companion.core.leads import describe_lead_for_director
 from companion.core.memory_retrieval import format_local_time
 from companion.core.models import (
     ChatLine,
@@ -143,11 +148,13 @@ def describe_for_director(
     may_direct_ask: bool = False,
     natural_stop: bool = False,
     promised_topic: str = "",
+    lead: str = "",
 ) -> str:
     """Write what the Director is given.
 
     It is never given a step's goal or details, Curiosities or Learning
-    Aims, but for the Promised Topic that comes before every Journey.
+    Aims, but for the Promised Topic that comes before every Journey and
+    the Lead that comes before the Due Journey.
 
     Args:
         snapshot: The User being answered.
@@ -165,12 +172,15 @@ def describe_for_director(
             Conversation, so none is due for the rest of it.
         promised_topic: The note on the waiting Promised Topic
             (`describe_promised_topic_for_director`); "" for none.
+        lead: The note on the waiting Lead (`describe_lead_for_director`);
+            "" for none.
 
     Returns:
         The time, the Understanding, any Journey gaps filled since their
         last message, the current Direction, the earlier Directions, the
         Journeys it may pick (the Due Journey marked), the waiting
-        Promised Topic, the Held Journey, a natural stop while no Journey
+        Promised Topic, the waiting Lead, the Held Journey, a natural stop
+        while no Journey
         is due, the Direct ask when it may pick one and the recent
         messages.
     """
@@ -187,7 +197,7 @@ def describe_for_director(
     show_stop = natural_stop and marked_due_id(listed) is None
     stop_note = NATURAL_STOP_NOTE if show_stop else ""
     stop_section = "".join(
-        f"{note}\n\n" for note in (promised_topic, held_note, stop_note) if note
+        f"{note}\n\n" for note in (promised_topic, lead, held_note, stop_note) if note
     )
     return (
         f"Time where they are: {format_local_time(snapshot.local_now)}\n\n"
@@ -279,7 +289,10 @@ class ConversationDirector:
         so the Director starts or carries it on at an Opening; none after a
         natural stop, nor while a commitment follow-up goes first, when a
         pick that would start or move to another Journey becomes Casual; so
-        too while a Promised Topic waits, which the Director is shown. An
+        too while a Promised Topic waits, which the Director is shown.
+        While a Lead waits to be asked, the Director is shown it too, only
+        an overdue Journey is due, and a pick that would start or move to
+        another Journey becomes Casual (`hold_for_lead`). An
         overdue one is marked so, and the record keeps which Journey was
         due, so the Conversation-end step can count it. Going Casual
         because they are upset holds the Journey under way (see
@@ -332,6 +345,11 @@ class ConversationDirector:
             [item.curiosity for item in casual_would_ask.offered], snapshot.today
         )
         promised = casual_would_ask.promised
+        lead_note = describe_lead_for_director(
+            self._curiosity_raiser.lead_of_chat(casual_would_ask, conversation_id)
+            if may_list_journeys
+            else None
+        )
         listed = (
             self._due_journeys.list_marked(
                 snapshot,
@@ -344,6 +362,7 @@ class ConversationDirector:
                 commitment_first,
                 current.held_journey_id if current is not None else None,
                 promised is not None,
+                bool(lead_note),
             )
             if may_list_journeys
             else []
@@ -369,6 +388,7 @@ class ConversationDirector:
                 may_direct_ask,
                 natural_stop,
                 describe_promised_topic_for_director(promised),
+                lead_note,
             )
             asked = self._ask(snapshot, description, listed, may_direct_ask)
             picked = (
@@ -376,10 +396,15 @@ class ConversationDirector:
                 if asked is not None
                 else fallback_choice(current, listed, may_direct_ask)
             )
-            choice = hold_for_promised_topic(
-                hold_for_commitment(picked, current, commitment_first),
+            choice = hold_for_lead(
+                hold_for_promised_topic(
+                    hold_for_commitment(picked, current, commitment_first),
+                    current,
+                    promised is not None,
+                ),
                 current,
-                promised is not None,
+                bool(lead_note),
+                listed,
             )
         drift = decide_drift(choice, current, earlier, listed, drift_limit)
         choice = drift.choice
