@@ -79,5 +79,5 @@ Notes for implementation: `list_work` and `pick_work` stay pure (`formulation_ru
 ## Completion
 
 - Completed: 2026-12-11
-- Commit: <to be filled in after the merge>
+- Commit: ee0231df "Merge intelligence-engine issue 13: new knowledge reaches old Patterns (go-live time, re-check only when new knowledge would be shown, one slot for the longest-waiting re-check)" (branch worktree-knowledge-recheck: 1e963f70 "Issue 13: re-check old Patterns when new knowledge would be shown", 5d81d518 "Issue 13: search every waiting re-check, share the search with the call, review fixes", 49519dbe "Issue 13: renumber migration to 0176 after rebase", fc1f2154 "Issue 13: publish test knowledge before downgrading; docs: Formulation call order, CONTEXT built notes", 627eb00b "Issue 13: evidence, criteria ticked, issue archived; pointer for moment-to-journey 06")
 
