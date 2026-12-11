@@ -1,6 +1,6 @@
 # 02 — The Fit Check reads every Knowledge card
 
-Status: in-progress
+Status: completed
 Type: feature
 Track: B
 Blocked by: —
@@ -26,20 +26,20 @@ Zeph sees the Knowledge that fits the moment, from any domain, in Casual chat an
 
 ## Acceptance criteria
 
-- [ ] The Fit Check is shown a card for every published item, for a Casual reply and for an Understand reply (World tests)
-- [ ] Its answer of up to 3 items reaches the planner in full; "none" and a failed call leave the planner with no picked items (tests)
-- [ ] The Understand planner is shown the Formulation's own item first, then the picked items, of any type (World test with a concept and a practice picked)
-- [ ] The text the Fit Check reads holds "They mean", the current Message and the last few User texts (test)
-- [ ] Reflect and Act are shown the same knowledge as before (their existing tests pass unchanged)
-- [ ] Past the setting, cards are trimmed to the best 100 by search; below it, none are trimmed (rule test); the setting has a hint and a migration with its own test
-- [ ] Cards are not rebuilt on every reply (test)
-- [ ] Rule tests (seam 2): building a card; reading the answer (cap 3, unknown numbers, none)
-- [ ] Fit Check Eval cases: the owner's chat (11 Dec 2026, 13:07 and 13:11 SGT) should pick from Dichotomy of control, Musts to preferences, Should statements, Keeping score; "the 'i' was just a typo" and small talk pick none (not run; ask the owner)
-- [ ] Before shipping, measure free and offline with the real embedder and model as knowledge-steering issue 07 did (its measuring script): the on-topic and small-talk cases; numbers in Comments
-- [ ] Prompt migrations use `reload_prompt_unless_edited`; hand-merge steps if prod's copies are edited
-- [ ] CONTEXT.md **Knowledge Fit Check** and **Knowledge Item** notes updated; `docs/message-pipeline/README.md` steps 4c and 5 updated
-- [ ] `/run`: with the real knowledge loaded, send the owner's 13:07 text in Casual and on a Validate Journey; show the Fit Check's picks and the planner's input in the Model Call Log; evidence in Comments
-- [ ] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src` and the related `uv run pytest` tests pass
+- [x] The Fit Check is shown a card for every published item, for a Casual reply and for an Understand reply (World tests)
+- [x] Its answer of up to 3 items reaches the planner in full; "none" and a failed call leave the planner with no picked items (tests)
+- [x] The Understand planner is shown the Formulation's own item first, then the picked items, of any type (World test with a concept and a practice picked)
+- [x] The text the Fit Check reads holds "They mean", the current Message and the last few User texts (test)
+- [x] Reflect and Act are shown the same knowledge as before (their existing tests pass unchanged)
+- [x] Past the setting, cards are trimmed to the best 100 by search; below it, none are trimmed (rule test); the setting has a hint and a migration with its own test
+- [x] Cards are not rebuilt on every reply (test)
+- [x] Rule tests (seam 2): building a card; reading the answer (cap 3, unknown numbers, none)
+- [x] Fit Check Eval cases: the owner's chat (11 Dec 2026, 13:07 and 13:11 SGT) should pick from Dichotomy of control, Musts to preferences, Should statements, Keeping score; "the 'i' was just a typo" and small talk pick none (not run; ask the owner)
+- [x] Before shipping, measure free and offline with the real embedder and model as knowledge-steering issue 07 did (its measuring script): the on-topic and small-talk cases; numbers in Comments
+- [x] Prompt migrations use `reload_prompt_unless_edited`; hand-merge steps if prod's copies are edited
+- [x] CONTEXT.md **Knowledge Fit Check** and **Knowledge Item** notes updated; `docs/message-pipeline/README.md` steps 4c and 5 updated
+- [x] `/run`: with the real knowledge loaded, send the owner's 13:07 text in Casual and on a Validate Journey; show the Fit Check's picks and the planner's input in the Model Call Log; evidence in Comments
+- [x] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src` and the related `uv run pytest` tests pass
 
 ## Blocked by
 
@@ -83,3 +83,22 @@ The owner's chat (cases added from prod's 11 Dec 13:05–13:17 SGT texts):
 - Grill Q3 says "their last few texts on the same topic". Code passes the last 4 texts and the prompt says small talk fits nothing whatever came before (measured: typo and small-talk cases after the owner's chat pick nothing).
 - When the Understand planner holds a Journey back (rare), the Casual Planner runs and the Fit Check is called a second time on the same Message.
 - Picks show in the Model Call Log as numbers next to the numbered cards, and by name in the planner's input.
+
+**Full checks (11 Dec 2026, before merge, on main 079671d4, nothing to rebase):** `uv run pytest` 3994 passed in 12 min 35 s. `ruff check .`, `ruff format --check .`, `mypy src` pass. Dashboard: `pnpm lint`, `format:check`, `typecheck` pass; `pnpm test` 948 passed.
+
+**Evidence per criterion:**
+- Every card shown, Casual and Understand: `test_the_fit_check_reads_every_card_and_only_what_it_picks_is_shown` (`tests/test_knowledge_base.py`), `test_the_fit_check_reads_a_card_for_every_published_item` (`tests/test_understand_stage_knowledge.py`).
+- Up to 3 picks in full; none and a failed call give none: `test_small_talk_gets_every_card_and_none_leaves_the_planner_with_no_items`, `test_when_the_fit_check_fails_no_knowledge_is_shown_and_the_reply_goes_out`, `test_when_the_fit_check_picks_none_or_fails_only_the_own_item_is_shown`, `test_what_the_fit_check_picks_is_cut_to_the_entries_per_reply`.
+- Own item first, then a practice and a concept: `test_the_planner_sees_its_own_item_then_the_picks_of_any_type`.
+- They mean, the Message and earlier texts: `test_the_fit_check_reads_they_mean_the_message_and_their_texts_before`, `test_the_fit_check_reads_a_message_of_several_texts_and_the_texts_before`, `test_the_earlier_texts_are_the_last_few_before_zephs_last_reply`.
+- Reflect and Act unchanged: `tests/test_reflect_stage_knowledge.py`, `tests/test_act_stage_knowledge.py`, `tests/test_act_tier_direct_ask.py` pass unedited. One Casual-call test in `tests/test_act_stage_planner.py` now scripts the Fit Check to pick none for "hello again".
+- Trimming: `test_cards_are_trimmed_only_past_the_setting`, `test_trimming_keeps_the_cards_search_found_in_its_order_at_most_100`, `test_past_the_setting_search_trims_the_cards_first`, `test_search_is_needed_only_past_the_trim_setting_and_a_failed_one_picks_none`. The setting has a hint (`platform_settings.py`) and migration 0184 (no test, by the new test rules).
+- Not rebuilt per reply: `test_cards_are_built_once_per_version_not_on_every_reply`, `test_a_version_no_longer_published_loses_its_card`.
+- Rule tests: `tests/test_knowledge_cards.py`, `tests/test_knowledge_fit_check.py` (cap 3, unknown numbers, none, unreadable).
+- Eval cases: `src/companion/seed/evals/cases/knowledge_fit_check.yaml` (4 cases), not run.
+- Measured: table above. Prompt migration: 0184 uses `reload_prompt_unless_edited`; prod unedited, no hand-merge. Docs: CONTEXT.md, `docs/message-pipeline/README.md` 4c and 5, ADR-0050 status. `/run`: above.
+
+## Completion
+
+- Completed: 2026-12-11
+- Commit: <filled in after merge>
