@@ -729,7 +729,7 @@ class ModelCallResponse(BaseModel):
     check_in_shape: CheckInShapeResponse | None
     casual_plan_shape: CasualPlanShapeResponse | None
     curiosity_keeping_shape: CuriosityKeepingShapeResponse | None
-    stage_plan_shape: StagePlanShapeResponse | None = None
+    stage_plan_shape: StagePlanShapeResponse | None
 
 
 class ModelCallTraceResponse(BaseModel):

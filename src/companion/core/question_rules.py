@@ -141,7 +141,14 @@ def hold_to_one_question(
         The plan to use, and the shape for the Model Call Log.
     """
     if not breaks(form):
-        return QuestionChecked(form, StagePlanShape(form.asks_question, False, False))
+        return QuestionChecked(
+            form,
+            StagePlanShape(
+                asked_a_question=form.asks_question,
+                asked_again=False,
+                told_to_ask_nothing=False,
+            ),
+        )
     retried = ask_planner(f"{description}\n\n{ONE_QUESTION_NOTE}")
     usable = (
         retried
@@ -153,5 +160,9 @@ def hold_to_one_question(
     still_breaks = breaks(usable)
     return QuestionChecked(
         replace(usable, asks_question=False) if still_breaks else usable,
-        StagePlanShape(usable.asks_question, True, still_breaks),
+        StagePlanShape(
+            asked_a_question=usable.asks_question,
+            asked_again=True,
+            told_to_ask_nothing=still_breaks,
+        ),
     )

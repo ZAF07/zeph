@@ -491,15 +491,17 @@ def format_earlier_stage_plan(stage_plan: StagePlan) -> str:
 
     Returns:
         E.g. "- Share: Ask whether they want to hear the theory (check: no).",
-        with its Read and knowledge point when it had them.
+        with its Read and knowledge point when it had them, and "asked a
+        question" when its reply asked one.
     """
     form = stage_plan.form
     read = f" Read: {form.read}" if form.read else ""
     point = f" Knowledge point: {form.knowledge_point}" if form.knowledge_point else ""
     check = "yes" if form.check_step_exit else "no"
+    asked = ", asked a question" if form.asks_question else ""
     return (
         f"- {STEP_NAMES[stage_plan.step]}: {form.step_aim}{read}{point} "
-        f"(check: {check})."
+        f"(check: {check}{asked})."
     )
 
 

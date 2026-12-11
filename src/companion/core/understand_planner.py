@@ -782,8 +782,20 @@ class UnderstandStagePlanner:
             director_reason,
         )
         must_move = must_move_the_step(moves, journey)
+
+        def ask_planner(text: str) -> StagePlanForm | None:
+            """Ask the planner with this input, shown this reply's Knowledge and Moves.
+
+            Args:
+                text: What the planner is given.
+
+            Returns:
+                The form; None if the call failed or can't be read.
+            """
+            return self._ask(snapshot, text, knowledge_entries, moves)
+
         form = plan_or_hold_back(
-            lambda text: self._ask(snapshot, text, knowledge_entries, moves),
+            ask_planner,
             description,
             journey.id,
             must_move,
@@ -796,7 +808,7 @@ class UnderstandStagePlanner:
         ask_nothing = False
         if form is not None:
             checked = hold_to_one_question(
-                lambda text: self._ask(snapshot, text, knowledge_entries, moves),
+                ask_planner,
                 with_waiting_notes(description, promised_topic, lead),
                 form,
                 lambda planned: breaks_the_question_rule(

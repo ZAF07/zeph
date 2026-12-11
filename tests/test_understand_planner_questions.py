@@ -84,6 +84,9 @@ def test_two_plans_in_a_row_that_ask_ask_the_planner_again_then_ask_nothing(
     calls = world.chat_model.understand_stage_planner_calls
     assert len(calls) == 3
     assert ONE_QUESTION_NOTE not in calls[1].history[0].text
+    assert (
+        f"{ASK_THE_MENTOR} (check: no, asked a question)." in calls[1].history[0].text
+    )
     assert calls[2].history[0].text.endswith(ONE_QUESTION_NOTE)
     told = reply_told(world)
     assert ASK_NOTHING_NOTE in told
