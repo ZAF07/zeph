@@ -1,0 +1,1057 @@
+{
+  "framework": {
+    "slug": "interpersonal-psychology",
+    "name": "Interpersonal and personality psychology",
+    "domain": "psychology",
+    "description": "Research on the stable ways people tend to think, feel and act across situations, and on how they relate to others: how they seek approval, handle conflict, give and take care, and protect their sense of worth in relationships.",
+    "purpose": "Identify recurring patterns in how a person relates to others and sees themselves, what each pattern protects or gains for them, and where it costs them, across work, friendships, family and partners.",
+    "limitations": "Traits describe tendencies, not fixed facts about a person, and behaviour depends heavily on the situation and culture. A pattern seen in one relationship may not hold in others. Zeph should not label a person's personality or assume why they relate as they do."
+  },
+  "item": {
+    "slug": "self-concept-clarity",
+    "name": "Knowing who you are (self-concept clarity)",
+    "type": "construct"
+  },
+  "version": {
+    "definition": "Self-concept clarity is how clearly and confidently a person's beliefs about themselves are defined, how well those beliefs fit together, and how steady they stay over time. It is about how clear the self-view is, not how positive, so it is not the same as self-esteem, and not the same as simply acting differently with different people.",
+    "explanation": "When clarity is low, a person may say they don't know who they are: their view of themselves shifts from day to day, parts of it clash, or it feels borrowed from someone else. It often becomes noticeable after a break-up or after leaving a role such as a job or a marriage, and feeling unsure is also common in the teens and twenties, when clarity is normally still growing. Being less sure of who you are is not always a problem; in some cultures a self that holds contradictions and changes is expected. Zeph could explore when the person last felt clearer about themselves, which parts of their self-view feel steady and which feel shaky, whether something changed recently, and what knowing who they are would look like to them.",
+    "mechanism": "No tested loop is known to keep low clarity going; what follows are links and one proposed model. One experiment found that when people's self-views were made more confused, they stopped picking options by how well they matched their sense of self, which may help explain why choices can feel hard. One model (the identity disruption model) proposes that an unclear self can lead people to lean on outside standards to define themselves, and that this helps explain later distress; it has been tested only in one-time surveys. Lower clarity also goes with a ruminative kind of self-focus (going over and over yourself in a stuck, worried way) and chronic self-analysis, though which comes first is not known. People who had left a role in the past year had lower clarity, and in that one-time survey more isolation and less steady routines partly accounted for it. Over time, lower clarity is linked to lower well-being, and it statistically links loneliness to depression, but it overlaps heavily with low self-esteem and neuroticism (a tendency to feel worry and upset), so how much is its own effect is unclear.",
+    "components": [
+      {
+        "name": "Confidence",
+        "description": "How clearly and confidently a person can say what they are like, rather than feeling unsure or blank when asked."
+      },
+      {
+        "name": "Consistency",
+        "description": "How well their beliefs about themselves fit together, rather than clashing with each other."
+      },
+      {
+        "name": "Stability",
+        "description": "How steady their view of themselves stays over time, rather than shifting from one day or week to the next."
+      }
+    ],
+    "indicators": [
+      "says their view of themselves keeps shifting, sure of what they are like one day and unsure the next",
+      "says they can't pick a course, a job or even a hobby because they don't know what kind of person they are or what they like",
+      "says \"I'm a different person with everyone\" and can't tell which version is really them",
+      "after a break-up, says they don't know who they are without their ex, or that their hobbies and tastes were really the partner's",
+      "after a divorce, a job loss or a death, says they feel lost about who they are now and their days have no shape",
+      "spends long stretches going over who they \"really\" are and says it leaves them more confused, not less",
+      "says they feel cut off from who they were a few years ago and can't say who they are now"
+    ],
+    "applicability": [
+      "When someone says they don't know who they are, and says they can't tell what they are like or what they want.",
+      "When a person describes their view of themselves as shifting, clashing or borrowed, for example having taken on a partner's tastes as their own.",
+      "After a break-up or after leaving a role, such as a divorce, a job loss, retiring or losing someone they cared for, when the person talks about feeling lost about who they are now.",
+      "When someone says they can't make choices because they don't know what they want or what they are like.",
+      "When a person keeps analysing who they \"really\" are and says it is not helping."
+    ],
+    "limitations": [
+      "Not the same as low self-esteem. Knowing who you are is not the same as feeling good about yourself: the two are closely linked but separable, and a person may see themselves clearly and still dislike what they see. Zeph should not assume someone who is hard on themselves lacks clarity, or the other way round.",
+      "Acting differently with different people is not the same as having no real self. Some variation across roles is normal, and the evidence on whether a very 'divided' self is a problem is mixed. What is most clearly linked to distress is beliefs about oneself that clash or feel confused. Zeph should not call someone fake for being different at work and at home.",
+      "Myth: to find yourself, think harder about who you are. Going over and over yourself in a stuck, worried way (ruminative self-focus) and chronic self-analysis go with lower clarity, and in one study reflecting on one's traits raised clarity for some people and lowered it for others. Zeph should not push more open-ended self-analysis as the answer.",
+      "Myth: there is one fixed true self waiting to be found. Clarity changes with age and life events, and people's ideas of their 'true self' lean toward what they see as good. Zeph should not promise that a hidden 'real you' will turn up.",
+      "Feeling unsure about yourself is common in the teens and twenties, and often follows a break-up or leaving a role; clarity normally grows into middle age and can recover. Lower clarity may also be a cultural norm rather than confusion. Zeph should not treat it as a fixed trait or a problem in itself, and should not treat it as an illness or a condition.",
+      "Most evidence comes from one questionnaire, mostly with students and Western adults, and the childhood and well-being links are correlations, not proven causes. Low clarity also overlaps heavily with low self-esteem and neuroticism (a tendency to feel worry and upset). The childhood link is not simple either: in one paper it was a mismatch between early family life and how a person feels about themselves now, not a hard childhood alone, that went with low clarity. A match is a possibility to explore with the person, never a fact about them or a reason to blame their past or their parents.",
+      "Zeph never suggests a parent, childhood or break-up route unless the person has talked about it themselves. Even then it is one possibility to explore, not the reason: these links come from surveys and adults' memories, and the childhood link is not simple.",
+      "\"I don't feel like myself\" often means someone is tired, ill, stressed, low or grieving, with no confusion about who they are. Zeph should ask what they mean before assuming it is about knowing who they are."
+    ],
+    "aliases": [
+      "self-concept clarity",
+      "SCC",
+      "knowing who you are",
+      "sense of self",
+      "self-concept confusion",
+      "not knowing who I am",
+      "clear sense of self"
+    ],
+    "origins": [
+      {
+        "route": "A break-up or divorce",
+        "looked_like": "A relationship where friends, routines and even tastes had become shared came to an end, and afterwards it was often hard to tell which parts of them were their own and which had been 'ours'.",
+        "fact_check_id": "FC-007"
+      },
+      {
+        "route": "Leaving a role that shaped daily life",
+        "looked_like": "In the past year or so they went through a divorce, lost a job or lost someone close, and contact with people and the shape of their days can thin out along with it.",
+        "fact_check_id": "FC-008"
+      },
+      {
+        "route": "Parents who seemed unsure of themselves",
+        "looked_like": "Growing up, a mother or father often seemed unsure of who they were or what they wanted. One long Dutch study linked parents' clarity to their teenager's later clarity; how that happens is not known.",
+        "fact_check_id": "FC-009"
+      },
+      {
+        "route": "Little support from their mother as a teenager",
+        "looked_like": "In their teens they felt they could not turn to their mother for comfort, interest or help. One Dutch study found teens with more support from their mother later had clearer self-views; this was shown for mothers, not parents in general.",
+        "fact_check_id": "FC-010"
+      },
+      {
+        "route": "A hard childhood, remembered as an adult",
+        "looked_like": "Looking back, they remember a chaotic, harsh or neglectful home. Adults who recall this tend to have less clear self-views, but memories can be biased, and one paper found a mismatch between early family life and how they feel about themselves now mattered, not hardship alone.",
+        "fact_check_id": "FC-011"
+      }
+    ],
+    "content": {}
+  },
+  "links": {},
+  "sources": [
+    {
+      "key": "campbell-1990",
+      "title": "Self-esteem and clarity of the self-concept",
+      "authors": [
+        "Jennifer D. Campbell"
+      ],
+      "publication_year": 1990,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.59.3.538",
+      "url": "https://doi.org/10.1037/0022-3514.59.3.538",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "campbell-et-al-1996",
+      "title": "Self-concept clarity: Measurement, personality correlates, and cultural boundaries",
+      "authors": [
+        "Jennifer D. Campbell",
+        "Paul D. Trapnell",
+        "Steven J. Heine",
+        "Ilana M. Katz",
+        "Loraine F. Lavallee",
+        "Darrin R. Lehman"
+      ],
+      "publication_year": 1996,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.70.1.141",
+      "url": "https://doi.org/10.1037/0022-3514.70.1.141",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "appel-et-al-2018",
+      "title": "Intensity of Facebook Use Is Associated With Lower Self-Concept Clarity",
+      "authors": [
+        "Markus Appel",
+        "Constanze Schreiner",
+        "Silvana Weber",
+        "Martina Mara",
+        "Timo Gnambs"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1027/1864-1105/a000192",
+      "url": "https://doi.org/10.1027/1864-1105/a000192",
+      "publisher": "Hogrefe Publishing Group",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Media Psychology"
+      }
+    },
+    {
+      "key": "setterlund-niedenthal-1993",
+      "title": "\"Who am I? Why am I here?\" Self-esteem, self-clarity, and prototype matching",
+      "authors": [
+        "Marc B. Setterlund",
+        "Paula M. Niedenthal"
+      ],
+      "publication_year": 1993,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.65.4.769",
+      "url": "https://doi.org/10.1037/0022-3514.65.4.769",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "sharratt-ridout-2025",
+      "title": "Direct and indirect effects of childhood adversity on psychopathology: Investigating parallel mediation via self‐concept clarity, self‐esteem and intolerance of uncertainty",
+      "authors": [
+        "Lindsey Sharratt",
+        "Nathan Ridout"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1111/bjc.12523",
+      "url": "https://doi.org/10.1111/bjc.12523",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "British Journal of Clinical Psychology"
+      }
+    },
+    {
+      "key": "slotter-gardner-finkel-2010",
+      "title": "Who Am I Without You? The Influence of Romantic Breakup on the Self-Concept",
+      "authors": [
+        "Erica B. Slotter",
+        "Wendi L. Gardner",
+        "Eli J. Finkel"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1177/0146167209352250",
+      "url": "https://doi.org/10.1177/0146167209352250",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "larson-sbarra-2015",
+      "title": "Participating in Research on Romantic Breakups Promotes Emotional Recovery via Changes in Self-Concept Clarity",
+      "authors": [
+        "Grace M. Larson",
+        "David A. Sbarra"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1177/1948550614563085",
+      "url": "https://doi.org/10.1177/1948550614563085",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Social Psychological and Personality Science"
+      }
+    },
+    {
+      "key": "light-visser-2013",
+      "title": "The Ins and Outs of the Self: Contrasting Role Exits and Role Entries as Predictors of Self-concept Clarity",
+      "authors": [
+        "Alysson E. Light",
+        "Penny S. Visser"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1080/15298868.2012.667914",
+      "url": "https://doi.org/10.1080/15298868.2012.667914",
+      "publisher": "Informa UK Limited",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Self and Identity"
+      }
+    },
+    {
+      "key": "slotter-walsh-2017",
+      "title": "All role transitions are not experienced equally: Associations among self-change, emotional reactions, and self-concept clarity",
+      "authors": [
+        "Erica B. Slotter",
+        "Courtney M. Walsh"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1080/15298868.2017.1280528",
+      "url": "https://doi.org/10.1080/15298868.2017.1280528",
+      "publisher": "Informa UK Limited",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Self and Identity"
+      }
+    },
+    {
+      "key": "crocetti-et-al-2016",
+      "title": "Self‐Concept Clarity in Adolescents and Parents: A Six‐Wave Longitudinal and Multi‐Informant Study on Development and Intergenerational Transmission",
+      "authors": [
+        "Elisabetta Crocetti",
+        "Monica Rubini",
+        "Susan Branje",
+        "Hans M. Koot",
+        "Wim Meeus"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1111/jopy.12181",
+      "url": "https://doi.org/10.1111/jopy.12181",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality"
+      }
+    },
+    {
+      "key": "becht-et-al-2017",
+      "title": "Clear Self, Better Relationships: Adolescents’ Self-Concept Clarity and Relationship Quality With Parents and Peers Across 5 Years",
+      "authors": [
+        "Andrik I. Becht",
+        "Stefanie A. Nelemans",
+        "Marloes P. A. van Dijk",
+        "Susan J. T. Branje",
+        "Pol A. C. Van Lier",
+        "Jaap J. A. Denissen",
+        "Wim H. J. Meeus"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1111/cdev.12921",
+      "url": "https://doi.org/10.1111/cdev.12921",
+      "publisher": "Oxford University Press (OUP)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Child Development",
+        "author_note": "Crossref gives initials without full stops (e.g. 'Andrik I'); full stops added, names otherwise as Crossref."
+      }
+    },
+    {
+      "key": "wong-dirghangi-hart-2019",
+      "title": "Self-concept clarity mediates the effects of adverse childhood experiences on adult suicide behavior, depression, loneliness, perceived stress, and life distress",
+      "authors": [
+        "Alexander E. Wong",
+        "Shrija R. Dirghangi",
+        "Shelley R. Hart"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1080/15298868.2018.1439096",
+      "url": "https://doi.org/10.1080/15298868.2018.1439096",
+      "publisher": "Informa UK Limited",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Self and Identity"
+      }
+    },
+    {
+      "key": "streamer-seery-2015",
+      "title": "Who am I? The interactive effect of early family experiences and self-esteem in predicting self-clarity",
+      "authors": [
+        "Lindsey Streamer",
+        "Mark D. Seery"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1016/j.paid.2014.12.034",
+      "url": "https://doi.org/10.1016/j.paid.2014.12.034",
+      "publisher": "Elsevier BV",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Individual Differences"
+      }
+    },
+    {
+      "key": "lodi-smith-roberts-2010",
+      "title": "Getting to Know Me: Social Role Experiences and Age Differences in Self-Concept Clarity During Adulthood",
+      "authors": [
+        "Jennifer Lodi-Smith",
+        "Brent W. Roberts"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-6494.2010.00655.x",
+      "url": "https://doi.org/10.1111/j.1467-6494.2010.00655.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality"
+      }
+    },
+    {
+      "key": "ritchie-et-al-2011",
+      "title": "Self-concept Clarity Mediates the Relation between Stress and Subjective Well-being",
+      "authors": [
+        "Timothy D. Ritchie",
+        "Constantine Sedikides",
+        "Tim Wildschut",
+        "Jamie Arndt",
+        "Yori Gidron"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1080/15298868.2010.493066",
+      "url": "https://doi.org/10.1080/15298868.2010.493066",
+      "publisher": "Informa UK Limited",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Self and Identity"
+      }
+    },
+    {
+      "key": "richman-et-al-2016",
+      "title": "An Unclear Self Leads to Poor Mental Health: Self-Concept Confusion Mediates the Association of Loneliness with Depression",
+      "authors": [
+        "Stephanie B. Richman",
+        "Richard S. Pond",
+        "C. Nathan DeWall",
+        "Madoka Kumashiro",
+        "Erica B. Slotter",
+        "Laura B. Luchies"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1521/jscp.2016.35.7.525",
+      "url": "https://doi.org/10.1521/jscp.2016.35.7.525",
+      "publisher": "Guilford Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Social and Clinical Psychology",
+        "author_note": "Crossref spells the family name 'Dewall'; the author publishes as C. Nathan DeWall, as in the article's byline."
+      }
+    },
+    {
+      "key": "spencer-rodgers-et-al-2009",
+      "title": "The Dialectical Self-Concept: Contradiction, Change, and Holism in East Asian Cultures",
+      "authors": [
+        "Julie Spencer-Rodgers",
+        "Helen C. Boucher",
+        "Sumi C. Mori",
+        "Lei Wang",
+        "Kaiping Peng"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1177/0146167208325772",
+      "url": "https://doi.org/10.1177/0146167208325772",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin",
+        "author_note": "Crossref puts 'Lei Wang' and 'Kaiping Peng' whole in the family-name field; written here as given name then family name."
+      }
+    },
+    {
+      "key": "donahue-et-al-1993",
+      "title": "The divided self: Concurrent and longitudinal effects of psychological adjustment and social roles on self-concept differentiation",
+      "authors": [
+        "Eileen M. Donahue",
+        "Richard W. Robins",
+        "Brent W. Roberts",
+        "Oliver P. John"
+      ],
+      "publication_year": 1993,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.64.5.834",
+      "url": "https://doi.org/10.1037/0022-3514.64.5.834",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "bigler-neimeyer-brown-2001",
+      "title": "The Divided Self Revisited: Effects of Self-Concept Clarity and Self-Concept Differentiation on Psychological Adjustment",
+      "authors": [
+        "Monica Bigler",
+        "Greg J. Neimeyer",
+        "Elliott Brown"
+      ],
+      "publication_year": 2001,
+      "type": "journal_article",
+      "doi": "10.1521/jscp.20.3.396.22302",
+      "url": "https://doi.org/10.1521/jscp.20.3.396.22302",
+      "publisher": "Guilford Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Social and Clinical Psychology"
+      }
+    },
+    {
+      "key": "csank-conway-2004",
+      "title": "Engaging in Self-Reflection Changes Self-Concept Clarity: On Differences Between Women and Men, and Low- and High-Clarity Individuals",
+      "authors": [
+        "Patricia A. R. Csank",
+        "Michael Conway"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1023/b:sers.0000023067.77649.29",
+      "url": "https://doi.org/10.1023/b:sers.0000023067.77649.29",
+      "publisher": "Springer Science and Business Media LLC",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Sex Roles"
+      }
+    },
+    {
+      "key": "trapnell-campbell-1999",
+      "title": "Private self-consciousness and the five-factor model of personality: Distinguishing rumination from reflection",
+      "authors": [
+        "Paul D. Trapnell",
+        "Jennifer D. Campbell"
+      ],
+      "publication_year": 1999,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.76.2.284",
+      "url": "https://doi.org/10.1037/0022-3514.76.2.284",
+      "publisher": "American Psychological Association (APA)",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "strohminger-knobe-newman-2017",
+      "title": "The True Self: A Psychological Concept Distinct From the Self",
+      "authors": [
+        "Nina Strohminger",
+        "Joshua Knobe",
+        "George Newman"
+      ],
+      "publication_year": 2017,
+      "type": "review",
+      "doi": "10.1177/1745691616689495",
+      "url": "https://doi.org/10.1177/1745691616689495",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Perspectives on Psychological Science"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "Self-concept clarity is how clearly and confidently a person's beliefs about themselves are defined, how well those beliefs fit together, and how steady they stay over time. It is about how clear the self-view is, not how positive.",
+      "scope": "Adults and teens; the definition comes from one research team and is restated by others.",
+      "limitations": [
+        "The defining papers come from one lab; others restate the definition rather than test it."
+      ],
+      "evidence": [
+        {
+          "source": "campbell-et-al-1996",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines clarity as clear, confident, internally consistent and stable self-beliefs, a structural side of the self-concept.",
+          "source_excerpt": "the extent to which self-beliefs are clearly and confidently defined, internally consistent, and stable"
+        },
+        {
+          "source": "campbell-1990",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Separates how a person judges themselves (self-esteem) from what they know about themselves; clarity is the knowledge side.",
+          "source_excerpt": null
+        },
+        {
+          "source": "appel-et-al-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "An independent team describes clarity as perceiving a clear and internally consistent self-concept.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Lower clarity is linked to more neuroticism (a tendency to feel worry and upset), lower self-esteem, lower conscientiousness and agreeableness, a ruminative kind of self-focus (going over yourself in a stuck, worried way), chronic self-analysis and less awareness of one's own inner states.",
+      "scope": "Mostly students and Western adults, measured with questionnaires at one time.",
+      "limitations": [
+        "Links measured at one time, so they do not show what causes what.",
+        "No effect sizes are given because none were verified."
+      ],
+      "evidence": [
+        {
+          "source": "campbell-et-al-1996",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Low clarity was independently linked to high neuroticism, low self-esteem, low conscientiousness and agreeableness, chronic self-analysis, low inner-state awareness and ruminative self-focus.",
+          "source_excerpt": "a ruminative form of self-focused attention"
+        },
+        {
+          "source": "ritchie-et-al-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Another lab tests clarity independently of neuroticism, showing the overlap is large enough to need controlling.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "epistemic_status": "emerging",
+      "statement": "One experiment found that when people's self-views were made more confused, they stopped choosing options by how well the options matched their sense of self, whatever their self-esteem. An unclear self may guide choices less.",
+      "scope": "One 1993 paper with lab choice tasks; not replicated as far as is known.",
+      "limitations": [
+        "A single paper; fits the everyday 'I don't know what I want' only loosely."
+      ],
+      "evidence": [
+        {
+          "source": "setterlund-niedenthal-1993",
+          "stance": "supports",
+          "source_locator": "Abstract, Study 3",
+          "evidence_summary": "Manipulating clarity: self-concept confusion went with not using a self-matching strategy for choices, at any level of self-esteem.",
+          "source_excerpt": "Self-concept confusion was associated with a failure to use the strategy regardless of level of self-esteem"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "One model, the identity disruption model, proposes that an unclear sense of self can lead people to lean on outside standards to define themselves, such as cultural ideals about looks, and that this helps explain later distress.",
+      "scope": "A proposed model, tested only in one-time surveys of community and body-image samples.",
+      "limitations": [
+        "A proposal from one lab group, not a tested cause; the evidence is cross-sectional mediation."
+      ],
+      "evidence": [
+        {
+          "source": "sharratt-ridout-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "States the model: early adversity disrupts identity development, giving an unclear sense of self and reliance on outside sources of self-definition.",
+          "source_excerpt": "a reliance on external sources of self-definition"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "After a romantic break-up, people's sense of who they are often changes and becomes less clear, and that drop in clarity is linked to more distress afterwards.",
+      "scope": "Young adults and students in several studies from two labs.",
+      "limitations": [
+        "Study sizes and timing were not checked; these are links, not proof that the drop causes the distress."
+      ],
+      "evidence": [
+        {
+          "source": "slotter-gardner-finkel-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Three studies: self-concept content changed and clarity dropped after a break-up; lower clarity uniquely predicted distress. Partners build shared friends, activities and overlapping self-concepts.",
+          "source_excerpt": "reduced clarity uniquely predicted post-breakup emotional distress"
+        },
+        {
+          "source": "larson-sbarra-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Recently separated young adults showed self-concept disturbance; its easing went with less loneliness and emotional intrusion.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Leaving a role in the past year, such as divorce, job loss or a death, is linked to lower clarity, partly via more isolation and less steady routines. New roles were not, once health and self-esteem were counted, but any change with much self-change and little positive feeling can lower it.",
+      "scope": "A large, nationally representative US adult sample, plus four studies from another lab.",
+      "limitations": [
+        "Past-year events reported at one time; the support for isolation and routines as the link was described as moderate."
+      ],
+      "evidence": [
+        {
+          "source": "light-visser-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Only role exits predicted clarity once demographics, physical health and self-esteem were controlled; moderate support for isolation and less stable routines as mediators.",
+          "source_excerpt": "only role exits significantly predicted self-concept clarity"
+        },
+        {
+          "source": "slotter-walsh-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "After role entries and exits, more self-change predicted lower clarity only among people with low positive emotion.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "In one study that followed Dutch families for six years, parents' clarity predicted their teenager's later clarity, not the other way round. How this happens is not known.",
+      "scope": "One Dutch cohort of teenagers and their parents.",
+      "limitations": [
+        "One sample; genes, example or parenting could each play a part, and the study cannot say which."
+      ],
+      "evidence": [
+        {
+          "source": "crocetti-et-al-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Six waves, several informants: fathers' and mothers' clarity predicted teens' clarity, one way only.",
+          "source_excerpt": "a unidirectional transmission process"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "In teenagers followed from about 13 to 18, more support from their mother predicted clearer self-views later on, within the same person.",
+      "scope": "The same Dutch cohort as the parent-to-teen study; mothers' support only.",
+      "limitations": [
+        "Shown for mothers' support, not for parents in general; peers showed no consistent effect."
+      ],
+      "evidence": [
+        {
+          "source": "becht-et-al-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Within-person cross-lagged analysis: higher maternal support predicted higher later teen clarity.",
+          "source_excerpt": "higher maternal support predicted higher adolescent SCC"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Adults who recall more hard childhood experiences, such as abuse, neglect or a chaotic home, tend to have lower clarity, and lower clarity statistically accounts for part of their link to depression, anxiety and loneliness.",
+      "scope": "Adults looking back, in two separate samples.",
+      "limitations": [
+        "Rests on adults' memories at one time point, which can be biased; it shows a link, not a cause.",
+        "Never children followed into adulthood."
+      ],
+      "evidence": [
+        {
+          "source": "wong-dirghangi-hart-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Clarity mediated links from recalled adverse childhood experiences to depression, loneliness, stress and life distress.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sharratt-ridout-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In community adults, clarity and self-esteem mediated childhood adversity's links to depression and anxiety.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "The childhood link is not simple: in one paper, a mismatch between early family life and how a person now feels about themselves went with lower clarity, not a hard childhood alone. People with low self-esteem who grew up in a caring home had especially low clarity.",
+      "scope": "One short paper with two studies.",
+      "limitations": [
+        "Seen only through summaries of the abstract; treat as a caution, not a firm finding."
+      ],
+      "evidence": [
+        {
+          "source": "streamer-seery-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Early family experiences that did not fit current self-esteem predicted lower clarity; experiences that fitted predicted higher clarity.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Clarity normally grows across the teen years and keeps rising into middle age, then tends to dip in older age.",
+      "scope": "Dutch teens followed over time, and two large adult samples aged 18 to 94.",
+      "limitations": [
+        "The adult pattern compares people of different ages rather than following the same people."
+      ],
+      "evidence": [
+        {
+          "source": "crocetti-et-al-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Parents reported higher clarity than teens, and teen clarity rose over six years.",
+          "source_excerpt": null
+        },
+        {
+          "source": "lodi-smith-roberts-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Clarity was higher with age through middle age and lower in older adulthood.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Lower clarity is linked to lower well-being: it statistically linked stress, a sense of meaninglessness and feeling cut off from one's past self to lower life satisfaction, and linked loneliness to depression.",
+      "scope": "Several studies from two labs; mostly one-time surveys, with two studies over time.",
+      "limitations": [
+        "Mediation models on questionnaires show links, not proof of cause."
+      ],
+      "evidence": [
+        {
+          "source": "ritchie-et-al-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Clarity mediated stress, meaninglessness and self-discontinuity to well-being, independently of neuroticism.",
+          "source_excerpt": null
+        },
+        {
+          "source": "richman-et-al-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-concept confusion mediated the link from loneliness to depression, including in two longitudinal studies.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "Clarity can change: in one study, young adults after a break-up who came to four reflective research visits over nine weeks regained more clarity than those seen twice, and that gain went with less loneliness.",
+      "scope": "One study of recently separated young adults.",
+      "limitations": [
+        "Taking part in research, not a designed treatment; not a proven technique."
+      ],
+      "evidence": [
+        {
+          "source": "larson-sbarra-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The group with more research visits showed larger drops in self-concept disturbance; clarity gains explained less loneliness and emotional intrusion.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Clarity is partly cultural: in one comparison Japanese participants scored lower than Canadians and their clarity was less tied to self-esteem, and East Asian lay beliefs more often expect a self that holds contradictions and changes. A lower score need not mean a problem.",
+      "scope": "One Japanese-Canadian comparison from 1996, and five studies of East Asian and North American students.",
+      "limitations": [
+        "No direct test was found of whether low clarity carries the same costs in every culture; do not generalise to all East Asian people."
+      ],
+      "evidence": [
+        {
+          "source": "campbell-et-al-1996",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Japanese participants showed lower clarity and a weaker link between clarity and self-esteem than Canadians.",
+          "source_excerpt": null
+        },
+        {
+          "source": "spencer-rodgers-et-al-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "East Asians showed more self-concept inconsistency and change, explained by dialectical beliefs about the self.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Most of the evidence comes from one self-report questionnaire, mostly in students and Western adults. The childhood and well-being links come from correlational or mediation designs, so they show links, not proven causes.",
+      "scope": "The research on self-concept clarity as a whole, judged from the papers read.",
+      "limitations": [
+        "A judgement across abstracts, not a systematic review."
+      ],
+      "evidence": [
+        {
+          "source": "campbell-et-al-1996",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reports the clarity scale that nearly all later work uses.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wong-dirghangi-hart-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Mediation models on adults' recall of childhood.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sharratt-ridout-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Cross-sectional mediation in an online community sample.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ritchie-et-al-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Mediation models on self-report.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "epistemic_status": "contested",
+      "statement": "Acting differently across roles is related to clarity but not the same, and the evidence is mixed: one long study linked a strongly 'divided' self to poorer adjustment, while a later study found clarity explained adjustment much better than how much the self varied.",
+      "scope": "A few studies, including student samples and one small inpatient sample.",
+      "limitations": [
+        "Few studies on each side; present both."
+      ],
+      "evidence": [
+        {
+          "source": "donahue-et-al-1993",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A more differentiated self went with poorer adjustment, and frequent role changes predicted it years later.",
+          "source_excerpt": null
+        },
+        {
+          "source": "bigler-neimeyer-brown-2001",
+          "stance": "qualifies",
+          "source_locator": "Abstract",
+          "evidence_summary": "With differentiation controlled, clarity still added much to explaining adjustment.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Knowing who you are is not the same as feeling good about yourself: clarity and self-esteem are closely linked but separable, and a person may see themselves clearly and still dislike what they see.",
+      "scope": "Lab and questionnaire studies, mostly students.",
+      "limitations": [
+        "Seeing yourself clearly and disliking it is an illustration of the distinction, not a tested finding."
+      ],
+      "evidence": [
+        {
+          "source": "campbell-1990",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Separates the evaluative side of the self (self-esteem) from the knowledge side (clarity).",
+          "source_excerpt": null
+        },
+        {
+          "source": "setterlund-niedenthal-1993",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Changing clarity had its effect regardless of level of self-esteem.",
+          "source_excerpt": "regardless of level of self-esteem"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "Thinking harder about who you are does not reliably bring clarity: going over and over yourself in a stuck, worried way and chronic self-analysis go with lower clarity, and in one study reflecting on one's traits raised clarity for some people and lowered it for others.",
+      "scope": "Correlational questionnaire studies, plus one paper with student samples.",
+      "limitations": [
+        "The reflection study is one paper, seen through summaries; the pattern by gender and starting clarity is not a rule."
+      ],
+      "evidence": [
+        {
+          "source": "campbell-et-al-1996",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Low clarity linked to chronic self-analysis and ruminative self-focus.",
+          "source_excerpt": null
+        },
+        {
+          "source": "csank-conway-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reflecting on traits raised clarity in low-clarity women, lowered it in high-clarity women, and did not change it in men.",
+          "source_excerpt": null
+        },
+        {
+          "source": "trapnell-campbell-1999",
+          "stance": "supports",
+          "source_locator": "Title and summary",
+          "evidence_summary": "Rumination and reflection are separate kinds of self-focus.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "There is no single fixed 'true self' waiting to be found: clarity changes with age and life events, and people's ideas of their 'true self' lean toward what they see as good and moral.",
+      "scope": "A review of how people think about the true self, plus studies of clarity across adulthood and role changes.",
+      "limitations": [
+        "This does not show there is no true self; it shows clarity shifts and 'true self' judgements carry values."
+      ],
+      "evidence": [
+        {
+          "source": "strohminger-knobe-newman-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People see the true self as positive and moral, a lay idea distinct from the self.",
+          "source_excerpt": null
+        },
+        {
+          "source": "lodi-smith-roberts-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Clarity differs with age across adulthood.",
+          "source_excerpt": null
+        },
+        {
+          "source": "light-visser-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Clarity is lower after role exits.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Low clarity overlaps heavily with low self-esteem and neuroticism (a tendency to feel worry and upset), so it is hard to say how much of its link with distress is its own; some studies still find it adds something beyond them.",
+      "scope": "Questionnaire studies with statistical controls.",
+      "limitations": [
+        "Statistical control within self-report studies cannot fully separate them."
+      ],
+      "evidence": [
+        {
+          "source": "wong-dirghangi-hart-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Once self-esteem was added, clarity's indirect link to suicide behaviour was no longer significant; the other links remained.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ritchie-et-al-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Clarity mediated stress to well-being independently of neuroticism.",
+          "source_excerpt": null
+        },
+        {
+          "source": "campbell-et-al-1996",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Low clarity linked to high neuroticism and low self-esteem.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-11T10:34:37.848889+00:00"
+  }
+}

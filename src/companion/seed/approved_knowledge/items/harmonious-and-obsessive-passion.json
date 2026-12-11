@@ -1,0 +1,997 @@
+{
+  "framework": {
+    "slug": "motivation-research",
+    "name": "Motivation research",
+    "domain": "psychology",
+    "description": "Research on how people set, pursue and avoid goals, including achievement motivation, fear of failure and how plans turn intentions into action (for example Elliot, Conroy, Gollwitzer).",
+    "purpose": "Explain why people hold back from or stall on what they want, and offer tested ways to turn an intention into action.",
+    "limitations": "Findings are average effects from studies, often with students and short follow-ups; they do not say why one person acts as they do, and motives are inferred, not seen."
+  },
+  "item": {
+    "slug": "harmonious-and-obsessive-passion",
+    "name": "Two kinds of passion (harmonious and obsessive)",
+    "type": "construct"
+  },
+  "version": {
+    "definition": "In the model researchers use to study passion, passion is a strong pull toward a loved activity that has become part of who someone is. The model splits it by how the activity is held: harmonious passion is freely chosen and fits with the rest of life, while obsessive passion comes with inner pressure, so the activity feels hard to control and clashes with other parts of life; most people show some of both.",
+    "explanation": "From the inside, the harmonious way sounds like \"I love it, and I can put it down\": the person chooses when to do it and it sits alongside work, people and rest. The pressured way sounds more like \"I have to\": skipping a session feels wrong, doing it at the wrong time brings guilt, and thoughts of it follow them into dinner or another job. On the model's account, the pressure grows when strings get attached, such as feeling accepted or worthwhile mainly through the activity, or when the excitement of it gets out of hand. Zeph could explore what the activity gives the person, what happens inside when they miss a day or have a bad session, whether their sense of worth moves with how it goes, and what other parts of life feel free, capable and connected. \"Obsessive\" is only the model's label, not the clinical word, and the aim is to understand how the activity is held right now, never to sort the person into a type.",
+    "mechanism": "On the model's account, the pressured way forms when the activity carries strings, like acceptance or self-worth, or when its excitement becomes hard to control. In the short term, it can feel like the one place a person is free, capable or connected, and researchers suggest it may make up for needs left unmet elsewhere; in short lab experiments it also pushed other goals out of mind, which keeps the focus on the activity. Over time, the pressured way is linked to thinking about the activity while doing something else (and being less able to get into that other thing), to clashes with the rest of life, to keeping going when it is unwise, and, in nurses, to more burnout over six months. The harmonious way goes with more flow (being so absorbed that time seems to disappear), which goes with well-being. Nearly all of this comes from questionnaires, so these are links that fit the model, not proven causes.",
+    "components": [
+      {
+        "name": "Passion itself",
+        "description": "An activity the person loves, finds important, sees as part of who they are, and puts real time and energy into. This is shared by both ways of holding it."
+      },
+      {
+        "name": "The harmonious way",
+        "description": "The person chooses when to do the activity, can step away from it, and it takes up a big but not overpowering place alongside the rest of life."
+      },
+      {
+        "name": "The obsessive (pressured) way",
+        "description": "The person feels driven to do the activity, finds the urge hard to control, and it takes up too much room and clashes with other activities and people."
+      }
+    ],
+    "indicators": [
+      "says \"I can't live without it\" or \"I can't imagine my life without it\" about a hobby, sport, side project or job",
+      "says the urge to train, play or work on it is so strong they can't stop, even on days they had planned to rest",
+      "says they feel guilty or tense after spending time on the activity when family, friends or chores needed them",
+      "says they keep thinking about the project or training during dinner, with friends or at another job, and can't settle into what is in front of them",
+      "keeps going when they themselves say it is unwise and nothing outside them requires it, such as training through an injury or working on the side project late into the night before a big day",
+      "says their mood or sense of worth goes up and down with how the last game, session or launch went",
+      "says a partner, family or friends complain about being pushed aside for the activity, and other plans keep slipping because they feel pulled to it, not because work or other duties demand it",
+      "says they love the activity but could take a week off and be fine, and that it fits with the rest of their life (a sign of the harmonious way)"
+    ],
+    "applicability": [
+      "When a person talks about a hobby, sport, creative project, side project or job that they call part of who they are (\"I'm a runner\", \"I'm a musician\").",
+      "When they describe being locked into a loved project and finding it hard to stop, rest or switch off, even when they want to.",
+      "When they say a partner, family or friends feel pushed aside for the activity, or that it keeps clashing with other parts of life.",
+      "When their mood or sense of worth seems to rise and fall with how the activity went, or a loved activity has started to feel more like pressure than joy.",
+      "When they describe a passion that sits well in their life, so Zeph can help them notice what keeps it in balance."
+    ],
+    "limitations": [
+      "The two are not types of people. Most people are high in both or low in both, an independent study found no mainly-obsessive group, and how passionate someone is overall may matter more than the split. Zeph never says a person \"has\" or \"is\" one kind; it speaks of how much of each way shows up with this activity, which can shift. One sign is only a hint: \"I can't live without it\" is often just a figure of speech, and calling an activity \"who I am\" fits both ways.",
+      "Not a diagnosis, and \"obsessive\" here is not OCD. The pressured way overlaps with problem gambling and exercise dependence, but real loss of control, money trouble or harm to health is a different matter that this idea does not cover; Zeph should not frame it as just a passion, and can gently suggest talking to someone qualified.",
+      "Often confused with workaholism or work addiction. Someone holding work in the pressured way still loves it, while workaholism lacks that enjoyment, and in one study pressured work passion only weakly predicted work addiction four years later.",
+      "Spending lots of time on something is not the sign. Hours are only weakly linked to the pressured way; what tells it apart is how much control the person has and how much inner pressure they feel. A busy season, a deadline or intense training for an event can be ordinary and chosen. Long hours or missed plans forced by money, a boss, a coach or other duties are outside pressure, not the pressured way; Zeph asks whether the \"have to\" comes from inside or from their situation before reading anything into it.",
+      "The pressured way is not laziness or weakness: it goes with about as much focused, effortful practice (the kind meant to get better, not just play) as the harmonious way. It does not make people perform better either; neither way has more than a small link with objectively measured performance.",
+      "More passion is not always better. How the passion is held matters, not just how much, and people high only in the pressured way fare worse than people high in both.",
+      "Not the same as flow (being so absorbed that time seems to disappear) or simply enjoying something for its own sake. These overlap strongly with the harmonious way, but passion adds that the activity is part of who the person is.",
+      "Passion is not only found. People who believe passions are simply found tend to expect endless motivation and drop a new interest faster when it gets hard; interests can be grown, so a loved project losing steam is not proof it was the wrong one.",
+      "Onlookers tend to judge extra unpaid work or poor treatment as fairer when the worker seems passionate. That is a bias in others, not evidence the person is fine with it, so Zeph should not assume a passionate person does not mind being stretched.",
+      "Most evidence comes from one-time questionnaires, about half from one research group using one scale, and some links differ by culture and by area of life. The development studies are short-term and come from the same group. A match is a possibility to explore with the person, never a fact about them, and Zeph never blames their parents or coaches. Zeph only explores where this came from if the person brings up their own past, offers the listed routes as possibilities to check with them, and never assumes one applies."
+    ],
+    "aliases": [
+      "dualistic model of passion",
+      "harmonious passion",
+      "obsessive passion",
+      "balanced passion versus driven passion",
+      "passion for work",
+      "being consumed by a hobby"
+    ],
+    "origins": [
+      {
+        "route": "Little say while learning the activity",
+        "looked_like": "A parent, coach or teacher may have decided when and how to practise, with little room for the child's own choices and few reasons given; short-term studies link less support for a young person's choices to the pressured way.",
+        "fact_check_id": "FC-010"
+      },
+      {
+        "route": "Specialising early in a home that prized it",
+        "looked_like": "Sometimes one sport, instrument or skill mattered most at home, the parents valued it highly, and the push could be to focus on it early instead of trying other things.",
+        "fact_check_id": "FC-011"
+      },
+      {
+        "route": "Leaning on the activity for who you are",
+        "looked_like": "The activity can become the main place someone feels they are somebody, so who they are starts to lean heavily on it.",
+        "fact_check_id": "FC-011"
+      },
+      {
+        "route": "Needs left unmet elsewhere in life",
+        "looked_like": "Work, home or friendships can feel controlling, unrewarding or lonely, and the activity can become the one place someone feels free, capable and connected, so they may hold on to it more tightly.",
+        "fact_check_id": "FC-012"
+      }
+    ],
+    "content": {}
+  },
+  "links": {},
+  "sources": [
+    {
+      "key": "vallerand-2003",
+      "title": "Les passions de l'âme: On obsessive and harmonious passion",
+      "authors": [
+        "Robert J. Vallerand",
+        "Céline Blanchard",
+        "Geneviève A. Mageau",
+        "Richard Koestner",
+        "Catherine Ratelle",
+        "Maude Léonard",
+        "Marylène Gagné",
+        "Josée Marsolais"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.85.4.756",
+      "url": "https://doi.org/10.1037/0022-3514.85.4.756",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "curran-2015",
+      "title": "The psychology of passion: A meta-analytical review of a decade of research on intrapersonal outcomes",
+      "authors": [
+        "Thomas Curran",
+        "Andrew P. Hill",
+        "Paul R. Appleton",
+        "Robert J. Vallerand",
+        "Martyn Standage"
+      ],
+      "publication_year": 2015,
+      "type": "meta_analysis",
+      "doi": "10.1007/s11031-015-9503-0",
+      "url": "https://doi.org/10.1007/s11031-015-9503-0",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Motivation and Emotion"
+      }
+    },
+    {
+      "key": "gorgievski-bakker-2010",
+      "title": "Passion for work: Work engagement versus workaholism",
+      "authors": [
+        "Marjan J. Gorgievski",
+        "Arnold B. Bakker"
+      ],
+      "publication_year": 2010,
+      "type": "book_chapter",
+      "url": "https://repub.eur.nl/pub/22672/Gorgievski%20Bakker_RMG_NTC.pdf",
+      "publisher": "Edward Elgar",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "book": "Handbook of Employee Engagement",
+        "editors": "S. L. Albrecht",
+        "pages": "264-271"
+      }
+    },
+    {
+      "key": "ratelle-2004",
+      "title": "When passion leads to problematic outcomes: A look at gambling",
+      "authors": [
+        "Catherine F. Ratelle",
+        "Robert J. Vallerand",
+        "Geneviève A. Mageau",
+        "François L. Rousseau",
+        "Pierre Provencher"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1023/B:JOGS.0000022304.96042.e6",
+      "url": "https://doi.org/10.1023/B:JOGS.0000022304.96042.e6",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Gambling Studies"
+      }
+    },
+    {
+      "key": "carpentier-2012",
+      "title": "Ruminations and flow: Why do people with a more harmonious passion experience higher well-being?",
+      "authors": [
+        "Joëlle Carpentier",
+        "Geneviève A. Mageau",
+        "Robert J. Vallerand"
+      ],
+      "publication_year": 2012,
+      "type": "journal_article",
+      "doi": "10.1007/s10902-011-9276-4",
+      "url": "https://doi.org/10.1007/s10902-011-9276-4",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Happiness Studies"
+      }
+    },
+    {
+      "key": "belanger-2013",
+      "title": "When passion makes the heart grow colder: The role of passion in alternative goal suppression",
+      "authors": [
+        "Jocelyn J. Bélanger",
+        "Marc-André K. Lafrenière",
+        "Robert J. Vallerand",
+        "Arie W. Kruglanski"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1037/a0029679",
+      "url": "https://doi.org/10.1037/a0029679",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "mageau-2011",
+      "title": "The role of self-esteem contingencies in the distinction between obsessive and harmonious passion",
+      "authors": [
+        "Geneviève A. Mageau",
+        "Joëlle Carpentier",
+        "Robert J. Vallerand"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1002/ejsp.798",
+      "url": "https://doi.org/10.1002/ejsp.798",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "European Journal of Social Psychology"
+      }
+    },
+    {
+      "key": "vallerand-2010",
+      "title": "On the role of passion for work in burnout: A process model",
+      "authors": [
+        "Robert J. Vallerand",
+        "Yvan Paquet",
+        "Frederick L. Philippe",
+        "Julie Charest"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-6494.2009.00616.x",
+      "url": "https://doi.org/10.1111/j.1467-6494.2009.00616.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality"
+      }
+    },
+    {
+      "key": "philippe-2010",
+      "title": "Passion for an activity and quality of interpersonal relationships: The mediating role of emotions",
+      "authors": [
+        "Frederick L. Philippe",
+        "Robert J. Vallerand",
+        "Nathalie Houlfort",
+        "Geneviève L. Lavigne",
+        "Eric G. Donahue"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1037/a0018017",
+      "url": "https://doi.org/10.1037/a0018017",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "mageau-2009",
+      "title": "On the development of harmonious and obsessive passion: The role of autonomy support, activity specialization, and identification with the activity",
+      "authors": [
+        "Geneviève A. Mageau",
+        "Robert J. Vallerand",
+        "Julie Charest",
+        "Sarah-Jeanne Salvy",
+        "Nathalie Lacaille",
+        "Thérèse Bouffard",
+        "Richard Koestner"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-6494.2009.00559.x",
+      "url": "https://doi.org/10.1111/j.1467-6494.2009.00559.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality"
+      }
+    },
+    {
+      "key": "lalande-2017",
+      "title": "Obsessive passion: A compensatory response to unsatisfied needs",
+      "authors": [
+        "Daniel Lalande",
+        "Robert J. Vallerand",
+        "Marc-André K. Lafrenière",
+        "Jérémie Verner-Filion",
+        "François-Albert Laurent",
+        "Jacques Forest",
+        "Yvan Paquet"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1111/jopy.12229",
+      "url": "https://doi.org/10.1111/jopy.12229",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality"
+      }
+    },
+    {
+      "key": "moeller-2015",
+      "title": "Two sides of the same coin: Do the dual 'types' of passion describe distinct subgroups of individuals?",
+      "authors": [
+        "Julia Moeller",
+        "Melanie Keiner",
+        "Robert Grassinger"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.17505/jpor.2015.15",
+      "url": "https://doi.org/10.17505/jpor.2015.15",
+      "publisher": "Journal for Person-Oriented Research",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal for Person-Oriented Research"
+      }
+    },
+    {
+      "key": "schellenberg-2019",
+      "title": "Testing the dualistic model of passion using a novel quadripartite approach: A look at physical and psychological well-being",
+      "authors": [
+        "Benjamin J. I. Schellenberg",
+        "Jérémie Verner-Filion",
+        "Patrick Gaudreau",
+        "Daniel S. Bailis",
+        "Marc-André K. Lafrenière",
+        "Robert J. Vallerand"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": "10.1111/jopy.12378",
+      "url": "https://doi.org/10.1111/jopy.12378",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality"
+      }
+    },
+    {
+      "key": "kenyhercz-2025",
+      "title": "Harmonious passion not, but obsessive passion and relationship dissatisfaction predicts work addiction: A longitudinal study",
+      "authors": [
+        "Viktória Kenyhercz",
+        "Zsolt Horváth",
+        "Zsolt Demetrovics",
+        "Bernadette Kun"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1007/s11469-025-01499-x",
+      "url": "https://doi.org/10.1007/s11469-025-01499-x",
+      "publisher": "Springer",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Mental Health and Addiction"
+      }
+    },
+    {
+      "key": "okeefe-2018",
+      "title": "Implicit theories of interest: Finding your passion or developing it?",
+      "authors": [
+        "Paul A. O'Keefe",
+        "Carol S. Dweck",
+        "Gregory M. Walton"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1177/0956797618780643",
+      "url": "https://doi.org/10.1177/0956797618780643",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "kim-2020",
+      "title": "Understanding contemporary forms of exploitation: Attributions of passion serve to legitimize the poor treatment of workers",
+      "authors": [
+        "Jae Yun Kim",
+        "Troy H. Campbell",
+        "Steven Shepherd",
+        "Aaron C. Kay"
+      ],
+      "publication_year": 2020,
+      "type": "journal_article",
+      "doi": "10.1037/pspi0000190",
+      "url": "https://doi.org/10.1037/pspi0000190",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Researchers who study passion define it as a strong pull toward an activity a person likes or loves, finds important, sees as part of who they are, and regularly puts real time and energy into.",
+      "scope": "The definition used in the Dualistic Model of Passion, the most studied model; adults and teens in sport, work, leisure and the arts.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Other passion research, such as work on entrepreneurs' passion, defines the word differently, so this is the model's meaning, not the only one."
+      ],
+      "evidence": [
+        {
+          "source": "vallerand-2003",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Defines passion as a strong inclination toward a liked, important activity in which people invest time and energy, and which is part of who they are.",
+          "source_excerpt": "a strong inclination toward an activity that people like, that they find important, and in which they invest time and energy"
+        },
+        {
+          "source": "curran-2015",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Gives the same definition, stressing that the activity is loved, self-defining and highly valued.",
+          "source_excerpt": "a strong inclination toward a personally meaningful and highly valued activity that one loves, finds self-defining and to which substantial time and energy is invested"
+        },
+        {
+          "source": "gorgievski-bakker-2010",
+          "stance": "supports",
+          "source_locator": "Chapter text, on Vallerand's dualistic approach",
+          "evidence_summary": "An independent work-psychology chapter uses the same definition.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "Harmonious passion is an activity taken into who you are freely: you choose when to do it and it fits with the rest of life. Obsessive passion is taken in under inner pressure: you feel driven to do it, it can take up too much room and it clashes with other parts of life.",
+      "scope": "The Dualistic Model of Passion, measured with one questionnaire (the Passion Scale) across many activities.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The definition and the measure are bound together, since nearly all studies use the same scale.",
+        "\"Obsessive\" is the model's label, not the clinical word, and these are two ways of holding an activity, not two kinds of people."
+      ],
+      "evidence": [
+        {
+          "source": "vallerand-2003",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Describes harmonious passion as freely chosen and in harmony with other parts of life, and obsessive passion as compelled, taking disproportionate space and causing conflict with other activities.",
+          "source_excerpt": "in harmony with other aspects of the person's life"
+        },
+        {
+          "source": "curran-2015",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Draws the same distinction and calls obsessive passion compulsive and rigid engagement.",
+          "source_excerpt": "compulsive and rigid engagement"
+        },
+        {
+          "source": "gorgievski-bakker-2010",
+          "stance": "supports",
+          "source_locator": "Chapter text, on the dualistic approach",
+          "evidence_summary": "Summarises the split as the person controlling the activity versus the activity controlling the person.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "definition",
+      "statement": "The questionnaire describes the obsessive kind with statements like \"I cannot live without it\" and \"I have a tough time controlling my need to do this activity\", and the harmonious kind with \"it is in harmony with the other activities in my life\".",
+      "scope": "The original 2003 Passion Scale; later versions reword some items.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "These statements are hints for noticing, not a score: one sign never places a person in a kind, and calling an activity \"who I am\" fits both kinds."
+      ],
+      "evidence": [
+        {
+          "source": "vallerand-2003",
+          "stance": "supports",
+          "source_locator": "Study 1, Passion Scale table (harmonious items 5 and 6; obsessive items 8, 9, 10 and 12)",
+          "evidence_summary": "Lists the Passion Scale items for each kind of passion.",
+          "source_excerpt": "I have a tough time controlling my need to do this activity"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "mechanism",
+      "statement": "On the model's account, the pressured kind forms when strings get attached to the activity, such as feeling accepted or worthwhile only through it, or when the excitement of doing it gets out of hand.",
+      "scope": "The model's proposed route; tested only in short-term studies, mostly by the same research group.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A proposed explanation, not a proven cause."
+      ],
+      "evidence": [
+        {
+          "source": "vallerand-2003",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Proposes that obsessive passion comes from contingencies such as social acceptance or self-esteem attached to the activity, or from excitement that becomes uncontrollable.",
+          "source_excerpt": "certain contingencies are attached to the activity such as feelings of social acceptance or self-esteem"
+        },
+        {
+          "source": "curran-2015",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Describes partial taking-in of the activity, with contingencies such as acceptance or self-worth, as the route to obsessive passion.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "statement": "People higher in the obsessive kind tend to keep thinking about the activity while doing something else, which goes with less absorption in that other task; the harmonious kind goes with more flow in the activity, which goes with well-being.",
+      "scope": "Questionnaire studies of adults, mostly by one research group.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Based on questionnaire links, not experiments, so it fits the model but does not prove the steps happen in that order."
+      ],
+      "evidence": [
+        {
+          "source": "carpentier-2012",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Obsessive passion was linked to ruminating about the activity during another task, which was linked to less flow in that task; harmonious passion was linked to flow, which predicted well-being.",
+          "source_excerpt": null
+        },
+        {
+          "source": "curran-2015",
+          "stance": "supports",
+          "source_locator": "Table 2",
+          "evidence_summary": "Pooled across studies, obsessive passion was moderately linked to rumination and harmonious passion strongly linked to flow.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "finding",
+      "statement": "A review of 94 studies linked the harmonious kind to more positive feelings, life satisfaction and flow and less burnout, and the obsessive kind to more negative feelings, rumination, clashes with the rest of life and dependence on the activity.",
+      "scope": "Mostly one-time questionnaires across sport, work, leisure and the arts; links vary a lot between studies and by culture.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "These are links, not causes: nearly all the pooled results are from one-time questionnaires.",
+        "The obsessive kind's link with burnout is clearer at work than in leisure, and its links with negative feelings and life satisfaction differ by culture.",
+        "\"Dependence\" here pools exercise dependence, workaholism and addiction measures."
+      ],
+      "evidence": [
+        {
+          "source": "curran-2015",
+          "stance": "supports",
+          "source_locator": "Table 2",
+          "evidence_summary": "Harmonious passion was linked to positive feelings, life satisfaction, flow and less burnout; obsessive passion to negative feelings, rumination, activity-life conflict and activity dependence.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "finding",
+      "statement": "The obsessive kind is linked to rigid persistence: cyclists higher in it in August were the ones still riding on icy Montreal roads in winter, though they had ridden no more in summer; among casino gamblers it went with problem gambling, guilt and rumination.",
+      "scope": "59 recreational cyclists followed for six months, and 412 casino gamblers surveyed once; both from the founding group.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Small samples (only 17 winter riders); the gambling study is a one-time questionnaire, so it shows a link, not a cause."
+      ],
+      "evidence": [
+        {
+          "source": "vallerand-2003",
+          "stance": "supports",
+          "source_locator": "Study 3",
+          "evidence_summary": "Cyclists who kept riding in winter had higher obsessive passion six months before; harmonious passion was unrelated, and summer hours were the same.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ratelle-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 412 casino gamblers, obsessive but not harmonious passion predicted rumination, anxiety, negative mood, guilt and problem gambling.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "statement": "In short lab experiments, including ones that briefly brought on each kind of passion, the obsessive kind but not the harmonious kind led people to push other goals out of mind.",
+      "scope": "Student samples in lab tasks with reaction-time measures; one research team.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Not yet repeated by an independent group, and lab tasks may not match everyday life."
+      ],
+      "evidence": [
+        {
+          "source": "belanger-2013",
+          "stance": "supports",
+          "source_locator": "Abstract, Studies 1-4",
+          "evidence_summary": "Obsessive but not harmonious passion predicted suppression of other goals, including in studies that manipulated passion.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "statement": "In one small study of card-game players, the higher someone's obsessive passion, the more their self-esteem rose and fell with how well they played; the harmonious kind showed no such link.",
+      "scope": "40 tournament players of one card game, nearly all young men.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One small, same-time study; it shows a link in the moment, not how the passion formed."
+      ],
+      "evidence": [
+        {
+          "source": "mageau-2011",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Obsessive passion strengthened the link between round-by-round performance and self-esteem; harmonious passion did not.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "statement": "In nurses, the obsessive kind of work passion went with more clash between work and the rest of life, which went with more burnout over six months; the harmonious kind went with more work satisfaction, less burnout, and better relationships within the activity.",
+      "scope": "Nurses in France and Quebec for burnout; four studies of relationships within an activity; self-report, one research group.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Holds for work and for relationships inside the activity; the obsessive kind's link with worse relationships runs through negative emotions only."
+      ],
+      "evidence": [
+        {
+          "source": "vallerand-2010",
+          "stance": "supports",
+          "source_locator": "Abstract, Studies 1 and 2",
+          "evidence_summary": "Obsessive passion went with work-life conflict, which predicted increases in burnout over six months; harmonious passion went with work satisfaction and less burnout.",
+          "source_excerpt": null
+        },
+        {
+          "source": "philippe-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Harmonious passion was linked to better relationship quality within the activity through positive emotions; obsessive passion to worse through negative emotions.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "statement": "Children and teens whose parents, coaches or teachers supported their own choices were more likely to develop the harmonious kind of passion than the obsessive kind.",
+      "scope": "Children and teens learning activities; correlational and short-term follow-up studies by the founding group.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "No long-term study from childhood to adulthood; this is a link, never proof that controlling adults caused anyone's passion."
+      ],
+      "evidence": [
+        {
+          "source": "mageau-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Young people whose surroundings supported their autonomy were more likely to develop harmonious than obsessive passion.",
+          "source_excerpt": "children and teenagers whose environment supports their autonomy are more likely to develop a harmonious passion than an obsessive one"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "finding",
+      "statement": "Valuing early specialisation in one activity, leaning heavily on it for a sense of who you are, and having parents who prize it highly are linked to developing the obsessive kind.",
+      "scope": "Children and teens learning activities; correlational and short-term follow-up studies by the founding group.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Short-term and correlational, from one group; a possible route, not a cause."
+      ],
+      "evidence": [
+        {
+          "source": "mageau-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Valuing specialisation, relying on the activity for self-definition, and parents valuing the activity highly predicted obsessive passion.",
+          "source_excerpt": "rely heavily on their activity for self-definition"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "finding",
+      "statement": "When life outside the activity leaves needs for choice, competence and connection unmet, people tend to hold the activity in the obsessive way, which the researchers read as possibly making up for what is missing elsewhere.",
+      "scope": "Four adult samples, mostly one-time questionnaires with one follow-up sample; founding group.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "\"Making up for\" is the authors' reading; the data are mostly same-time links."
+      ],
+      "evidence": [
+        {
+          "source": "lalande-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Low need satisfaction outside the activity predicted obsessive passion only; the authors suggest obsessive passion may be a form of compensatory striving.",
+          "source_excerpt": "OP may represent a form of compensatory striving"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "statement": "The two kinds are not separate types of people. Most people are high in both or low in both, one study found no mainly-obsessive group, and overall passion may matter more than the split. People high in both fare better than those high only in the obsessive kind.",
+      "scope": "German and Brazilian teens and young adults (independent group); adults in four studies by the founding group.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The founding group still finds the split useful with a different method, so both views are worth keeping in mind."
+      ],
+      "evidence": [
+        {
+          "source": "moeller-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across four samples, most people were high in both or low in both kinds, no mainly-obsessive group was found, and overall degree of passion explained differences.",
+          "source_excerpt": "the assumed mainly obsessive group was not found in any of our four samples"
+        },
+        {
+          "source": "schellenberg-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People high in both kinds fared better than people high only in the obsessive kind, who fared worst.",
+          "source_excerpt": null
+        },
+        {
+          "source": "curran-2015",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Notes that the two kinds of passion can coexist.",
+          "source_excerpt": "the passions can coexist"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "Most of the evidence comes from one-time questionnaires, about half of it from one research group using one scale, and some links differ by culture and by area of life (work, sport, leisure).",
+      "scope": "The passion research reviewed up to 2015.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The review found little sign of missing unpublished results, but that does not fix the design limits."
+      ],
+      "evidence": [
+        {
+          "source": "curran-2015",
+          "stance": "supports",
+          "source_locator": "Discussion, limitations",
+          "evidence_summary": "Reports that about 46% of the research came from Vallerand's group, nearly all used the Passion Scale, most effects were cross-sectional, and links varied by domain and culture.",
+          "source_excerpt": "a reliance on a single measure (viz. the Passion Scale)"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "The obsessive kind is not simply bad or lazy: it goes with about as much deliberate practice as the harmonious kind.",
+      "scope": "Five studies with self-reported practice.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Practice was self-reported, and only five studies measured it."
+      ],
+      "evidence": [
+        {
+          "source": "curran-2015",
+          "stance": "supports",
+          "source_locator": "Table 2",
+          "evidence_summary": "Both kinds were linked to deliberate practice to a similar degree, with no significant difference.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "statement": "The obsessive kind is related to, but not the same as, workaholism or work addiction: the person still loves the activity, while workaholism lacks that enjoyment. In one study, obsessive work passion only weakly predicted work addiction four years later.",
+      "scope": "One Hungarian online sample followed for four years; a conceptual chapter on work.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The \"still loves it\" difference is conceptual, and the four-year finding rests on one study."
+      ],
+      "evidence": [
+        {
+          "source": "kenyhercz-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Obsessive passion weakly predicted later work addiction; current work addiction was the strong predictor.",
+          "source_excerpt": null
+        },
+        {
+          "source": "gorgievski-bakker-2010",
+          "stance": "supports",
+          "source_locator": "Section on workaholism",
+          "evidence_summary": "Describes workaholism as lacking the fun, enjoyment part of passion.",
+          "source_excerpt": "lacks the positive affective (fun) component"
+        },
+        {
+          "source": "curran-2015",
+          "stance": "supports",
+          "source_locator": "Table 2",
+          "evidence_summary": "Obsessive passion was strongly linked to pooled dependence measures, showing overlap but not sameness.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "statement": "The obsessive kind overlaps with problem-level dependence, such as problem gambling or exercise dependence, but it is an everyday way of holding a loved activity, not a diagnosis; real loss of control or harm is a different matter from this idea.",
+      "scope": "Casino gamblers and pooled dependence measures; the line between a strong pressured passion and an addiction is not drawn by these studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The \"different matter\" part marks the edge of this idea, not a finding."
+      ],
+      "evidence": [
+        {
+          "source": "ratelle-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Obsessive passion for gambling was linked to problem gambling.",
+          "source_excerpt": null
+        },
+        {
+          "source": "curran-2015",
+          "stance": "supports",
+          "source_locator": "Table 2",
+          "evidence_summary": "Obsessive passion was strongly linked to exercise dependence, workaholism and addiction measures pooled together.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "statement": "It is a myth that more passion is always good: how a passion is held matters, not just how much, and a mainly pressured passion is linked to worse outcomes than none.",
+      "scope": "Questionnaire studies across activities.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Rests on links, not experiments; and most people show both kinds, so this is about the balance, not a type."
+      ],
+      "evidence": [
+        {
+          "source": "curran-2015",
+          "stance": "supports",
+          "source_locator": "Table 2",
+          "evidence_summary": "Obsessive passion was linked to negative feelings, rumination, activity-life conflict and dependence.",
+          "source_excerpt": null
+        },
+        {
+          "source": "schellenberg-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People high only in obsessive passion fared worse than people with no passion.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "statement": "It is a myth that the obsessive kind just means spending lots of time on it: hours are only weakly linked to it, and the difference is control and inner pressure.",
+      "scope": "Sixteen studies of self-reported hours, plus one cycling study.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Hours were self-reported."
+      ],
+      "evidence": [
+        {
+          "source": "curran-2015",
+          "stance": "supports",
+          "source_locator": "Table 2",
+          "evidence_summary": "Hours per week were weakly linked to obsessive passion and barely to harmonious passion.",
+          "source_excerpt": null
+        },
+        {
+          "source": "vallerand-2003",
+          "stance": "supports",
+          "source_locator": "Study 3",
+          "evidence_summary": "Winter and non-winter cyclists had ridden the same hours in summer.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "statement": "It is a myth that the obsessive kind makes you perform better: neither kind has more than a small link with objectively measured performance, and the obsessive kind shows no reliable link.",
+      "scope": "Six studies of objectively measured performance, with mixed measures.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Few studies, and performance was measured in different ways."
+      ],
+      "evidence": [
+        {
+          "source": "curran-2015",
+          "stance": "supports",
+          "source_locator": "Table 2",
+          "evidence_summary": "Harmonious passion had a small, significant link with objective performance; obsessive passion's link was not reliable.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "limitation",
+      "statement": "It is a myth that harmonious passion is just flow or enjoying something for its own sake. They overlap strongly, but passion adds that the activity is part of who you are.",
+      "scope": "Pooled questionnaire studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The overlap is large, and whether passion adds anything beyond flow and enjoyment has not been fully tested."
+      ],
+      "evidence": [
+        {
+          "source": "curran-2015",
+          "stance": "supports",
+          "source_locator": "Introduction and Discussion",
+          "evidence_summary": "Passion adds that the activity is self-defining and highly valued; the authors call for tests of what it adds beyond intrinsic motivation and flow.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "statement": "It is a myth that once you find your passion, motivation takes care of itself: people who think passions are simply found expect endless motivation and drop a new interest faster when it gets hard; interests can be grown.",
+      "scope": "Five experiments, mostly with students and short follow-ups.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Short follow-ups in student samples."
+      ],
+      "evidence": [
+        {
+          "source": "okeefe-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "A fixed view of interest narrowed interest, led people to expect boundless motivation, and made interest drop more when a new interest got hard.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "statement": "It is a myth that passionate workers don't mind extra unpaid work: onlookers judge poor treatment as fairer when a worker seems passionate, which is a bias in others, not evidence the worker is fine with it.",
+      "scope": "Seven studies of onlookers' judgements of described workers.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Studies of how others judge workers, not of passionate workers themselves."
+      ],
+      "evidence": [
+        {
+          "source": "kim-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Observers rated unpaid extra hours and demeaning tasks as more legitimate when workers were seen as passionate.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-11T10:34:37.848889+00:00"
+  }
+}

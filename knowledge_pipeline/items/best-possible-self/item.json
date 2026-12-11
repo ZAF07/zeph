@@ -1,0 +1,1172 @@
+{
+  "framework": {
+    "slug": "positive-psychology",
+    "name": "Positive psychology",
+    "domain": "psychology",
+    "description": "Research on what helps people do well, not only on what goes wrong: positive emotions, strengths, meaning, good relationships, and practices such as savouring and gratitude that may build them.",
+    "purpose": "Offer small, tested things a person can try to notice and build on what is already good in their life, alongside work on what troubles them.",
+    "limitations": "Many effects are small and some early findings have not held up. Practices can feel forced or dismissive when someone is struggling, and \"think positive\" must never replace taking a problem seriously. Zeph should suggest, not prescribe."
+  },
+  "item": {
+    "slug": "best-possible-self",
+    "name": "Imagining your best possible future self",
+    "type": "practice"
+  },
+  "version": {
+    "definition": "A short writing exercise: you imagine your life some years from now after everything has gone as well as it possibly could, as if your life goals had been reached, and write about it, often for about 15 minutes across personal, relationship and work areas, sometimes followed by about 5 minutes of picturing it. It looks ahead to a freely chosen, hoped-for life, unlike gratitude (noticing what is good now), values work (directions you never finish) or an ideal self held as harsh inner \"shoulds\".",
+    "explanation": "When the future shows up mostly as things that could go wrong, it can be hard to say what you would actually want. This exercise asks a person to write freely about a future where things went well, which tends to give a short lift in mood and in the sense that good things could happen to them. It is a small, short boost, not a lasting fix and not a way to make goals come true. Zeph could explore what the person hopes for in different parts of their life, which parts of the picture felt alive and which stayed blank, and whether they would like to try it, as an offer, never a duty.",
+    "mechanism": "Its authors see it as goal-focused writing: picturing a best future may help people see what they want and sort out their priorities. That is their theory, not a tested route, and one 4-week study found it did not raise people's sense of choice or of being capable. What trials do show is that it raises expectations that good things will happen to you, partly apart from mood, and in one trial this lasted longer (about a week) than the mood lift, which is strongest right after and mostly fades.",
+    "components": [
+      {
+        "name": "Writing about the best future",
+        "description": "Writing without stopping about a future where everything has gone as well as it possibly could."
+      },
+      {
+        "name": "Life areas",
+        "description": "Covering personal life, relationships and work or studies, as one common lab version does."
+      },
+      {
+        "name": "Picturing it",
+        "description": "In some versions, about 5 minutes of imagining the written scene as vividly as possible."
+      },
+      {
+        "name": "Goal and first step",
+        "description": "In one research group's version, writing down one goal and a small first step after the writing."
+      }
+    ],
+    "indicators": [
+      "says they only know what they don't want in life, not what they do want",
+      "talks about an ordinary area of the future, like a job hunt or exams, mostly as what could go wrong, without sounding hopeless",
+      "says they feel a bit flat in an everyday way and asks for a small thing to try",
+      "says they can't picture anything good ahead in an everyday part of life, like work or love, or expects it to go badly, while still getting on with their days and not sounding hopeless",
+      "asks for something hopeful or forward-looking to try, and sounds open to writing"
+    ],
+    "applicability": [
+      "When a person in an ordinary, not crisis-level, low patch asks for something small to try and sounds open to writing or imagining.",
+      "When they talk about their future mostly as what could go wrong, or say they can't picture what they would want, and want a short lift in hope.",
+      "When they are trying to work out what they want from life; offer it as a way to explore, with the honest note that its authors' idea that it clarifies priorities is a theory, not a finding.",
+      "Offer it as an experiment, never a prescription; it seems to help more when people choose it, believe it might help and keep at it."
+    ],
+    "limitations": [
+      "A short boost, not a lasting change: two meta-analyses agree it lifts positive mood and optimism, but differ on size (d = .51 and .33 in 2019, against g = .28 and .21 in 2020), mostly measured right after. The 2020 review found no substantial effect at later follow-ups. Never present one size without the other.",
+      "Myth to correct: picturing a dream future does not make it happen. This research measures mood and expectations, not reaching goals, and one 4-week study found it did not raise people's sense of choice or capability. Separate research on freely enjoying ideal-future fantasies found they went with less effort; whether this exercise works like that is untested.",
+      "Myth to correct: doing it once does not make someone happier for good. The lift is biggest right after, and gains seem to last mainly in people who keep doing it.",
+      "Not a treatment for low mood, depression or anxiety: effects on negative mood were small or absent, there was no clear effect on depression (3 studies), and it has never been tested with people in clinical care. Lower anxiety scores after two or more sessions were seen only in non-clinical adults.",
+      "Often confused with Horney's idealised self, a picture of who one \"should\" be held as harsh inner orders; this exercise is a freely written, hoped-for future. Also not the same as values clarification, which names ongoing directions like \"being a patient friend\" that are never finished, while this pictures a concrete future life with goals reached. Not the same as gratitude either, which looks at what is good now.",
+      "The evidence comes mostly from young, mostly female Western university students, and results outside the lab are mixed (one classroom study found no rise in well-being). How well it fits may vary by culture: in two small studies Asian American and Chinese students gained less on positive outcomes, and Chinese students changed mainly after several sessions. Never assume it will work less well for someone because of their background.",
+      "King's original study is one small early study; its link to fewer illness visits is a single result, so never say the exercise keeps people healthier.",
+      "A match is a hypothesis, not a fact about the person: someone who can't picture a good future may be in a hard stretch that needs listening, not an exercise, and someone who doesn't know what they want may simply be between chapters of life."
+    ],
+    "aliases": [
+      "best possible self",
+      "best possible selves",
+      "BPS exercise",
+      "best possible future self",
+      "imagining your best future",
+      "writing about your ideal future",
+      "future self writing"
+    ],
+    "content": {},
+    "steps": [
+      {
+        "do": "Find a quiet place and imagine your life some years from now, after everything has gone as well as it possibly could, as if the things you hope for had worked out. Then write about that life without stopping: what your days are like in your personal life, your relationships and your work or studies.",
+        "how_long": "about 15 to 20 minutes",
+        "notice": "Which details feel warm or exciting, and which parts of life stay blank."
+      },
+      {
+        "do": "Close your eyes and picture the life you wrote about as vividly as you can, as if you were living a day of it.",
+        "how_long": "about 5 minutes",
+        "notice": "What you see and hear, who is with you, and how it feels."
+      },
+      {
+        "do": "If you like, write down one goal that would move you toward that life and one small first step, such as finding something out or talking to someone.",
+        "how_long": "about 5 minutes",
+        "notice": "Whether the step feels small enough to do this week."
+      },
+      {
+        "do": "Come back to it on the following days: either write again once a day for the next 3 days (4 days in a row in all), or spend about 5 minutes each day for 2 weeks picturing the life you wrote about.",
+        "how_long": "about 15 to 20 minutes for writing, or about 5 minutes for picturing",
+        "notice": "How you feel right after each go, including the days it feels flat."
+      }
+    ],
+    "dose": {
+      "how_long": "about 15 to 20 minutes the first time; trials used 10 to 20 minutes of writing, sometimes plus 5 minutes of picturing",
+      "how_often": "once a day for 4 days in a row, or one full go and then about 5 minutes of picturing each day for 2 weeks; trials also used once a week, and no best frequency is known",
+      "try_for": "about 2 weeks; across 29 studies people practised about 45 minutes in total over about 14 days on average, a range trials used rather than a proven right dose",
+      "fact_check_id": "FC-009"
+    },
+    "signs_its_working": [
+      "They say they feel a bit lighter or more upbeat right after writing, even if it fades later.",
+      "They say they feel a little more hopeful that things could turn out well for them.",
+      "They can describe something they want in their future, not only what they want to avoid.",
+      "They name a small first step they could take toward something in the life they pictured.",
+      "After a few goes over a couple of weeks, they mention worrying a little less about what might go wrong."
+    ],
+    "obstacles": [
+      {
+        "obstacle": "Can't picture it going well",
+        "feels_like": "Imagining everything turning out perfectly feels fake or impossible, because life is hard right now.",
+        "way_through": "Try a softer prompt that researchers suggest: imagine being in a better place where some of the things worrying you now are resolved."
+      },
+      {
+        "obstacle": "It feels like daydreaming",
+        "feels_like": "It is pleasant while writing, but afterwards nothing seems different and it feels like wishful thinking.",
+        "way_through": "End by writing one goal and a small first step, as one research group's version does; it is a mood and hope exercise, not a way to make the picture happen."
+      },
+      {
+        "obstacle": "Doubting it works",
+        "feels_like": "It seems silly or too simple, so they do it half-heartedly or not at all.",
+        "way_through": "Treat it as a two-week experiment; in studies, people who chose it and believed it might help gained more."
+      },
+      {
+        "obstacle": "Dropping off",
+        "feels_like": "After the first go or two they skip a few days, then quietly stop.",
+        "way_through": "Keep it short, such as 5 minutes of picturing, and simply pick it up again; gains seemed to last mainly for people who kept putting in effort."
+      },
+      {
+        "obstacle": "Writing about yourself feels odd",
+        "feels_like": "Focusing on their own hopes and goals feels selfish or unnatural to them.",
+        "way_through": "Include the people they care about and their shared life, since relationships are one of the usual areas; in some studies change showed up only after several goes."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "They say they feel hopeless, in crisis or deeply low, or mention thoughts of harming themselves.",
+        "why": "It has not been tested with people in clinical care and shows no clear effect on depression, so it is no substitute for real support; listen first, follow Zeph's safety path and point them to support instead of offering an exercise.",
+        "fact_check_id": "FC-019"
+      },
+      {
+        "situation": "They live with a long-term illness or pain, or describe long-lasting low mood, and imagining everything going perfectly seems far from their life.",
+        "why": "Layous and colleagues suggest the standard prompt may not fit them, though no study shows it harms; offer the softer version instead: imagine being in a better place where some of today's worries are resolved.",
+        "fact_check_id": "FC-018"
+      },
+      {
+        "situation": "They say they already spend a lot of time daydreaming about an ideal future instead of doing things toward it.",
+        "why": "Separate research found freely enjoying ideal-future fantasies went with less effort; whether this exercise works the same way is untested, so it may not be the best fit. Explore with them what gets in the way of acting instead.",
+        "fact_check_id": "FC-017"
+      }
+    ]
+  },
+  "links": {
+    "targets": []
+  },
+  "sources": [
+    {
+      "key": "carrillo-2019",
+      "title": "Effects of the Best Possible Self intervention: A systematic review and meta-analysis",
+      "authors": [
+        "Alba Carrillo",
+        "María Rubio-Aparicio",
+        "Guadalupe Molinari",
+        "Ángel Enrique",
+        "Julio Sánchez-Meca",
+        "Rosa M. Baños"
+      ],
+      "publication_year": 2019,
+      "type": "meta_analysis",
+      "doi": "10.1371/journal.pone.0222386",
+      "url": "https://doi.org/10.1371/journal.pone.0222386",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLOS ONE"
+      }
+    },
+    {
+      "key": "heekerens-eid-2020",
+      "title": "Inducing positive affect and positive future expectations using the best-possible-self intervention: A systematic review and meta-analysis",
+      "authors": [
+        "Johannes Bodo Heekerens",
+        "Michael Eid"
+      ],
+      "publication_year": 2020,
+      "type": "meta_analysis",
+      "doi": "10.1080/17439760.2020.1716052",
+      "url": "https://doi.org/10.1080/17439760.2020.1716052",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Positive Psychology"
+      }
+    },
+    {
+      "key": "malouff-schutte-2017",
+      "title": "Can psychological interventions increase optimism? A meta-analysis",
+      "authors": [
+        "John M. Malouff",
+        "Nicola S. Schutte"
+      ],
+      "publication_year": 2017,
+      "type": "meta_analysis",
+      "doi": "10.1080/17439760.2016.1221122",
+      "url": "https://doi.org/10.1080/17439760.2016.1221122",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Positive Psychology"
+      }
+    },
+    {
+      "key": "layous-2013",
+      "title": "What Is the Optimal Way to Deliver a Positive Activity Intervention? The Case of Writing About One's Best Possible Selves",
+      "authors": [
+        "Kristin Layous",
+        "S. Katherine Nelson",
+        "Sonja Lyubomirsky"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1007/s10902-012-9346-2",
+      "url": "https://doi.org/10.1007/s10902-012-9346-2",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Happiness Studies",
+        "author_note": "Crossref splits the second author's name as given 'S.' and family 'Katherine Nelson'; her name is S. Katherine Nelson (family name Nelson), as printed on the article."
+      }
+    },
+    {
+      "key": "peters-2010",
+      "title": "Manipulating optimism: Can imagining a best possible self be used to increase positive future expectancies?",
+      "authors": [
+        "Madelon L. Peters",
+        "Ida K. Flink",
+        "Katja Boersma",
+        "Steven J. Linton"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1080/17439761003790963",
+      "url": "https://doi.org/10.1080/17439761003790963",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Positive Psychology"
+      }
+    },
+    {
+      "key": "meevissen-2011",
+      "title": "Become more optimistic by imagining a best possible self: Effects of a two week intervention",
+      "authors": [
+        "Yvo M. C. Meevissen",
+        "Madelon L. Peters",
+        "Hugo J. E. M. Alberts"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1016/j.jbtep.2011.02.012",
+      "url": "https://doi.org/10.1016/j.jbtep.2011.02.012",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Behavior Therapy and Experimental Psychiatry"
+      }
+    },
+    {
+      "key": "renner-2014",
+      "title": "Effects of a best-possible-self mental imagery exercise on mood and dysfunctional attitudes",
+      "authors": [
+        "Fritz Renner",
+        "Patrick Schwarz",
+        "Madelon L. Peters",
+        "Marcus J. H. Huibers"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1016/j.psychres.2013.10.033",
+      "url": "https://doi.org/10.1016/j.psychres.2013.10.033",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychiatry Research"
+      }
+    },
+    {
+      "key": "king-2001",
+      "title": "The Health Benefits of Writing about Life Goals",
+      "authors": [
+        "Laura A. King"
+      ],
+      "publication_year": 2001,
+      "type": "journal_article",
+      "doi": "10.1177/0146167201277003",
+      "url": "https://doi.org/10.1177/0146167201277003",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "booth-2025",
+      "title": "The best possible self task has direct effects on expectancies and mood, and an indirect effect on anxiety symptom severity",
+      "authors": [
+        "Robert W. Booth",
+        "Kaan Erhan",
+        "Ozan Erkocaoğlan",
+        "Hasan Kuşpınar",
+        "Kaan Yaldırak"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1037/emo0001481",
+      "url": "https://doi.org/10.1037/emo0001481",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Emotion"
+      }
+    },
+    {
+      "key": "duffy-2025",
+      "title": "Efficacy of the best possible self intervention for generalised anxiety: exploration of mediators and moderators",
+      "authors": [
+        "J. Duffy",
+        "S. N. Cole",
+        "D. Charura",
+        "J. Shevchenko"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1080/17439760.2025.2487442",
+      "url": "https://doi.org/10.1080/17439760.2025.2487442",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Positive Psychology"
+      }
+    },
+    {
+      "key": "lyubomirsky-2011",
+      "title": "Becoming happier takes both a will and a proper way: An experimental longitudinal intervention to boost well-being",
+      "authors": [
+        "Sonja Lyubomirsky",
+        "Rene Dickerhoof",
+        "Julia K. Boehm",
+        "Kennon M. Sheldon"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1037/a0022575",
+      "url": "https://doi.org/10.1037/a0022575",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Emotion"
+      }
+    },
+    {
+      "key": "boehm-2011",
+      "title": "A longitudinal experimental study comparing the effectiveness of happiness-enhancing strategies in Anglo Americans and Asian Americans",
+      "authors": [
+        "Julia K. Boehm",
+        "Sonja Lyubomirsky",
+        "Kennon M. Sheldon"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1080/02699931.2010.541227",
+      "url": "https://doi.org/10.1080/02699931.2010.541227",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognition and Emotion"
+      }
+    },
+    {
+      "key": "wu-2025",
+      "title": "The Effectiveness of the Best-Possible-Self Intervention in College Students from China and the Netherlands: A Cross-Cultural Study",
+      "authors": [
+        "Liyang Wu",
+        "Marjolein M. Hanssen",
+        "Madelon L. Peters"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1007/s10902-024-00855-3",
+      "url": "https://doi.org/10.1007/s10902-024-00855-3",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Happiness Studies"
+      }
+    },
+    {
+      "key": "bartha-2025",
+      "title": "Impact of the best possible self intervention on affective well-being in early adolescence: A randomized controlled online trial",
+      "authors": [
+        "Stefanie Bartha",
+        "Silke Schmidt",
+        "Samuel Tomczyk"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1016/j.invent.2025.100827",
+      "url": "https://doi.org/10.1016/j.invent.2025.100827",
+      "publisher": "Elsevier",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Internet Interventions"
+      }
+    },
+    {
+      "key": "kloos-2025",
+      "title": "Visualizing one's Best Possible Self increases positive future expectancies, but does not boost selective learning in fibromyalgia",
+      "authors": [
+        "Tabea Kloos",
+        "Fernando Blanco",
+        "Winfried Rief",
+        "Ann Meulders",
+        "Jenny Riecke"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1016/j.brat.2025.104748",
+      "url": "https://doi.org/10.1016/j.brat.2025.104748",
+      "publisher": "Elsevier",
+      "access_level": "unknown",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behaviour Research and Therapy"
+      }
+    },
+    {
+      "key": "peters-2013",
+      "title": "Specificity of the Best Possible Self intervention for increasing optimism: Comparison with a gratitude intervention",
+      "authors": [
+        "Madelon L. Peters",
+        "Yvo M. C. Meevissen",
+        "Marjolein M. Hanssen"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.4067/s0718-48082013000100009",
+      "url": "https://doi.org/10.4067/s0718-48082013000100009",
+      "publisher": "SciELO",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Terapia Psicológica"
+      }
+    },
+    {
+      "key": "duan-2021",
+      "title": "No Impact? Long-Term Effects of Applying the Best Possible Self Intervention in a Real-World Undergraduate Classroom Setting",
+      "authors": [
+        "Suzhen Duan",
+        "Marisa Exter",
+        "Timothy Newby",
+        "Bingxin Fa"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1007/s42413-021-00120-y",
+      "url": "https://doi.org/10.1007/s42413-021-00120-y",
+      "publisher": "Springer",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Community Well-Being"
+      }
+    },
+    {
+      "key": "oettingen-mayer-2002",
+      "title": "The motivating function of thinking about the future: Expectations versus fantasies",
+      "authors": [
+        "Gabriele Oettingen",
+        "Doris Mayer"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.83.5.1198",
+      "url": "https://doi.org/10.1037/0022-3514.83.5.1198",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "oettingen-2016",
+      "title": "Pleasure Now, Pain Later",
+      "authors": [
+        "Gabriele Oettingen",
+        "Doris Mayer",
+        "Sam Portnow"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1177/0956797615620783",
+      "url": "https://doi.org/10.1177/0956797615620783",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science"
+      }
+    },
+    {
+      "key": "kappes-oettingen-2011",
+      "title": "Positive fantasies about idealized futures sap energy",
+      "authors": [
+        "Heather Barry Kappes",
+        "Gabriele Oettingen"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1016/j.jesp.2011.02.003",
+      "url": "https://doi.org/10.1016/j.jesp.2011.02.003",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Experimental Social Psychology"
+      }
+    },
+    {
+      "key": "shapira-mongrain-2010",
+      "title": "The benefits of self-compassion and optimism exercises for individuals vulnerable to depression",
+      "authors": [
+        "Leah B. Shapira",
+        "Myriam Mongrain"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1080/17439760.2010.516763",
+      "url": "https://doi.org/10.1080/17439760.2010.516763",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Positive Psychology"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "The Best Possible Self exercise asks you to imagine your life in the future after everything has gone as well as it possibly could, as if your life goals had been reached, and to write about what you imagine.",
+      "scope": "The exercise as used in research labs in Europe and the US.",
+      "limitations": [
+        "The exact wording varies a little between labs: some add life areas, a picturing step or a goal step."
+      ],
+      "evidence": [
+        {
+          "source": "carrillo-2019",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Describes participants writing about the best version of themselves in the future after everything has gone as well as possible.",
+          "source_excerpt": "everything has gone as well as possible"
+        },
+        {
+          "source": "layous-2013",
+          "stance": "supports",
+          "source_locator": "p. 7, instructions",
+          "evidence_summary": "Gives the instruction text: imagine that everything has gone as well as it possibly could.",
+          "source_excerpt": "Imagine that everything has gone as well as it possibly could"
+        },
+        {
+          "source": "peters-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Participants wrote about their best possible self for 15 minutes, framed as positive future thinking.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "A common lab version is about 15 minutes of non-stop writing about that future, often across personal, relationship and work areas, then about 5 minutes picturing it as vividly as you can.",
+      "scope": "One research group's version (Maastricht); other labs use 10 to 20 minutes and no picturing step.",
+      "limitations": [
+        "All three sources come from the same research group; King's original used 20 minutes of writing and no picturing step."
+      ],
+      "evidence": [
+        {
+          "source": "peters-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "15 minutes of writing followed by 5 minutes of mental imagery.",
+          "source_excerpt": null
+        },
+        {
+          "source": "meevissen-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The best possible self was described in three areas: personal, relational and professional.",
+          "source_excerpt": null
+        },
+        {
+          "source": "renner-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "15 minutes of writing plus 5 minutes of imagery.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "Its authors see it as goal-focused writing: picturing a best future may help people see what they want and sort out their priorities. This is their theory; studies have not shown that this is how it works.",
+      "scope": "Authors' explanation; not a tested route.",
+      "limitations": [
+        "One study expected gains in a sense of choice and capability and did not find them."
+      ],
+      "evidence": [
+        {
+          "source": "king-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Frames the exercise as writing about self-regulatory topics, that is, life goals.",
+          "source_excerpt": null
+        },
+        {
+          "source": "layous-2013",
+          "stance": "supports",
+          "source_locator": "p. 3; pp. 13-14",
+          "evidence_summary": "Calls it a goal-focused or self-regulating writing activity; autonomy and competence were not raised.",
+          "source_excerpt": "goal-focused (or self-regulating) writing activity"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "finding",
+      "epistemic_status": "well_established",
+      "statement": "It reliably raises positive expectations about your own future, partly apart from the mood lift; in one trial this lasted longer than the mood lift did.",
+      "scope": "Mostly university students, measured with self-report scales; follow-ups of 1 to 2 weeks.",
+      "limitations": [
+        "This is about expecting good things for yourself, not a general optimistic outlook on life, which a 2020 review found no effect on.",
+        "The longer-lasting result rests mainly on one trial with a 1-week follow-up."
+      ],
+      "evidence": [
+        {
+          "source": "peters-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Larger rise in positive future expectancies than the control task, not dependent on the mood effect.",
+          "source_excerpt": "not dependent on the mood effect"
+        },
+        {
+          "source": "meevissen-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Larger rise in optimism after one session and over two weeks, holding after controlling for mood.",
+          "source_excerpt": null
+        },
+        {
+          "source": "booth-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Preregistered trial with 240 students: large effects on expectancies at posttest and small-to-medium at 1 week; effects on expectancies lasted longer.",
+          "source_excerpt": "effects on expectancies are longer lasting"
+        },
+        {
+          "source": "heekerens-eid-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Optimism effect significant only when measured as positive future expectations, not a general orientation in life.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Two meta-analyses agree it lifts positive mood and optimism more than control tasks, but differ on size: d = .51 for mood and .33 for optimism (29 studies, 2019) versus g = .28 and .21 (34 trials, 2020), mostly measured right after.",
+      "scope": "Mostly student samples; study results varied a lot.",
+      "limitations": [
+        "Always give both sizes together: the bigger 2019 sizes include measures taken right after the exercise, and no study met all of that review's quality checks."
+      ],
+      "evidence": [
+        {
+          "source": "carrillo-2019",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Well-being d = .325, optimism .334, positive mood .511, across 29 studies and 2,909 people.",
+          "source_excerpt": null
+        },
+        {
+          "source": "heekerens-eid-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Positive mood g = 0.28 and optimism g = 0.21; small overall effects.",
+          "source_excerpt": "small overall effects"
+        },
+        {
+          "source": "malouff-schutte-2017",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Among optimism interventions, studies using the best possible self had larger effects than other kinds.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "The lift is mostly short-lived: it is strongest right after the exercise, and a 2020 review found no substantial effect at later follow-ups, so its authors call it a mood-and-expectation boost rather than a lasting change.",
+      "scope": "Trials of the exercise up to 2020.",
+      "limitations": [
+        "The 2019 review had too few long follow-ups (three past 3 months) to test lasting effects either way."
+      ],
+      "evidence": [
+        {
+          "source": "heekerens-eid-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Effects strongest when measured right after; no substantial follow-up effects.",
+          "source_excerpt": "might be thought of as a mood/expectation induction procedure"
+        },
+        {
+          "source": "carrillo-2019",
+          "stance": "qualifies",
+          "source_locator": "Discussion",
+          "evidence_summary": "Follow-up could not be analysed: only three studies went beyond three months.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "It does little for low mood itself: effects on negative mood were small or absent, and there was no clear effect on depression (only 3 studies measured it).",
+      "scope": "Non-clinical samples, mostly students; one trial with 11 to 15-year-olds.",
+      "limitations": [
+        "The depression result rests on 3 studies, none with people in clinical care."
+      ],
+      "evidence": [
+        {
+          "source": "carrillo-2019",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Negative mood d = .192, near zero once one study without an active control was removed; depression d = .115 across 3 studies.",
+          "source_excerpt": null
+        },
+        {
+          "source": "bartha-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 11 to 15-year-olds the exercise raised positive mood but did not lower negative mood.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "In one small early study (81 students, 20 minutes a day for 4 days), this writing was far less upsetting than writing about trauma, and was linked to higher well-being 3 weeks later.",
+      "scope": "One small study of US university students.",
+      "limitations": [
+        "Not firmly repeated; the same study's link to fewer illness visits is a single result and is no reason to say the exercise keeps people healthier."
+      ],
+      "evidence": [
+        {
+          "source": "king-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "81 undergraduates wrote 20 minutes a day for 4 days; less upsetting than trauma writing; well-being higher at 3 weeks.",
+          "source_excerpt": "significantly less upsetting than writing about trauma"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Trials have used one 15 to 20-minute session up to repeated sessions over about 2 weeks (e.g. 20 minutes a day for 4 days, or one session then 5 minutes of daily picturing for 2 weeks); across 29 studies practice averaged about 45 minutes over about 14 days.",
+      "scope": "Research protocols, mostly with students.",
+      "limitations": [
+        "There is no standard dose and no test of one dose against another, so no best dose is known."
+      ],
+      "evidence": [
+        {
+          "source": "carrillo-2019",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Practice ran 1 to 56 days (mean 14), 20 to 170 minutes in total (mean 45).",
+          "source_excerpt": null
+        },
+        {
+          "source": "king-2001",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "20 minutes a day for 4 days in a row.",
+          "source_excerpt": null
+        },
+        {
+          "source": "meevissen-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "5 minutes of picturing per day for two weeks after a first session.",
+          "source_excerpt": null
+        },
+        {
+          "source": "layous-2013",
+          "stance": "supports",
+          "source_locator": "pp. 6-7",
+          "evidence_summary": "Once a week for 4 weeks: 10 minutes of writing plus 5 minutes writing a goal and a first step.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Repeating it may matter for worry: in two online trials with non-clinical adults, two or more sessions over 2 weeks lowered anxiety scores and one session did not; another trial found raised expectations at 1 week came with a small drop in anxiety.",
+      "scope": "Non-clinical adults and students; self-report scales; follow-ups of 1 to 2 weeks.",
+      "limitations": [
+        "The session-count result is an exploratory analysis; this is no evidence for treating anxiety problems."
+      ],
+      "evidence": [
+        {
+          "source": "duffy-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Two trials with non-clinical adults: two or more sessions led to significant drops in anxiety scores, one session did not.",
+          "source_excerpt": null
+        },
+        {
+          "source": "booth-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "At 1 week, raised expectations carried a similar-sized effect on anxiety symptom scores.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "It seems to work better for people who believe in it and keep at it: students who read a peer's account of how it helped gained more, and in an 8-month study gains held mainly for people who chose a happiness study and kept putting in effort.",
+      "scope": "US university students; both studies from one research group.",
+      "limitations": [
+        "The 8-month study pooled this exercise with a gratitude exercise for this result."
+      ],
+      "evidence": [
+        {
+          "source": "layous-2013",
+          "stance": "supports",
+          "source_locator": "Abstract; p. 11",
+          "evidence_summary": "Students who read a peer's account showed larger gains in well-being.",
+          "source_excerpt": null
+        },
+        {
+          "source": "lyubomirsky-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Choosing the study and continued effort made a difference only in the positive activity conditions, optimism and gratitude.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Most of the evidence comes from young, mostly female university students in Western countries; a 2019 review found no study with clinical patients, and no study met all its quality checks.",
+      "scope": "Studies up to 2019.",
+      "limitations": [
+        "A few later studies (teenagers, people with fibromyalgia, Chinese students) widen it a little."
+      ],
+      "evidence": [
+        {
+          "source": "carrillo-2019",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "20 of 29 studies used students only; mean age 23.6; 74% women; no clinical patients; none met all quality criteria.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "How well it fits may vary by culture: Anglo Americans gained more life satisfaction than Asian Americans, and Dutch students gained more on positive outcomes than Chinese students, who changed mainly on negative outcomes and only after several sessions.",
+      "scope": "Two smallish studies of students.",
+      "limitations": [
+        "One study pooled this exercise with gratitude. Its authors think cultures that prize personal goals may fit it better; that is their explanation, not a test."
+      ],
+      "evidence": [
+        {
+          "source": "boehm-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Anglo Americans showed larger rises in life satisfaction than Asian Americans.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wu-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Dutch students gained more positive mood, optimism and life satisfaction; Chinese students changed mostly on negative outcomes and only after several sessions.",
+          "source_excerpt": "mostly in negative outcomes and only after multiple sessions"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "It has been tried beyond students: one online trial lifted positive mood in 11 to 15-year-olds, and one session raised positive expectations (but not mood) in people with fibromyalgia, a long-term pain condition.",
+      "scope": "One study each, with measures taken right after.",
+      "limitations": [
+        "Single studies; nothing is known about lasting effects in these groups."
+      ],
+      "evidence": [
+        {
+          "source": "bartha-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "200 children aged 11 to 15: positive mood rose after the exercise, negative mood did not fall.",
+          "source_excerpt": null
+        },
+        {
+          "source": "kloos-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In fibromyalgia, one online session raised positive future expectations but not positive mood.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Compared with a gratitude exercise, it lifted positive mood more, lowered negative mood more, and raised optimism where gratitude did not.",
+      "scope": "7 studies with a gratitude comparison; results varied a lot.",
+      "limitations": [
+        "Few studies; this is no reason to prefer one for a person, since they do different things (looking ahead versus noticing what is good now)."
+      ],
+      "evidence": [
+        {
+          "source": "carrillo-2019",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Against gratitude: positive mood d = .326, negative mood d = .485, across 7 studies.",
+          "source_excerpt": null
+        },
+        {
+          "source": "peters-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Only the best possible self raised optimism; it also beat gratitude on life satisfaction.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "Results outside the lab are mixed: after a sad mood, one session raised mood but did not shift negative beliefs as the control group's did, and 3 sessions in a real classroom did not raise well-being.",
+      "scope": "One small lab study (40 people) and one non-randomised classroom study.",
+      "limitations": [
+        "The classroom study ran during COVID-19, which its authors link to the result."
+      ],
+      "evidence": [
+        {
+          "source": "renner-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The exercise raised positive mood; unhelpful beliefs fell in the control group but stayed the same in the exercise group.",
+          "source_excerpt": "remained unchanged"
+        },
+        {
+          "source": "duan-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Three writing sessions in a course did not significantly improve well-being.",
+          "source_excerpt": "did not significantly improve"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "Separate research on freely enjoying ideal-future fantasies (not this exercise) found they predicted less effort and success and, over months, more low mood, while positive expectations predicted the opposite; whether this exercise works like that is untested.",
+      "scope": "Job seekers, students and hip-surgery patients in one research group's studies.",
+      "limitations": [
+        "The link to this exercise is an inference; no study has compared the two. Since this exercise raises expectations, which go with more effort, it is truly unclear."
+      ],
+      "evidence": [
+        {
+          "source": "oettingen-mayer-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Positive expectations predicted high effort and success; the reverse was true for positive fantasies.",
+          "source_excerpt": "the reverse was true for positive fantasies"
+        },
+        {
+          "source": "oettingen-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Positive fantasies went with fewer depressive symptoms at the time but predicted more up to 7 months later.",
+          "source_excerpt": "predicted more depressive symptoms"
+        },
+        {
+          "source": "kappes-oettingen-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Induced positive fantasies lowered energy compared with other kinds of fantasies.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "Researchers suggest the 'everything has gone perfectly' prompt may not fit people living with long-term illness or pain, or who are depressed, and propose a softer version: imagine being in a better place where some of today's worries are resolved.",
+      "scope": "Authors' suggestion, not a tested finding.",
+      "limitations": [
+        "No study shows the standard version harming these groups: in one study of a long-term pain condition it still raised expectations. This is about fit, not harm."
+      ],
+      "evidence": [
+        {
+          "source": "layous-2013",
+          "stance": "supports",
+          "source_locator": "p. 15, section 4.1.1",
+          "evidence_summary": "Suggests it may be counterproductive for chronic illness or pain, and that depressed people may need tempered instructions; quotes a softer prompt.",
+          "source_excerpt": "imagine you are in a better place where you have resolved some of the issues that are concerning you now"
+        },
+        {
+          "source": "shapira-mongrain-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In adults vulnerable to depression, the optimism exercise raised happiness to 6 months and lowered depression to 3 months against a control.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "It hasn't been tested with people in clinical care and shows no clear effect on depression, so it is no substitute for real support when someone is in crisis, hopeless or deeply low.",
+      "scope": "All trials so far; non-clinical samples.",
+      "limitations": [
+        "This is an absence of evidence, not evidence of harm."
+      ],
+      "evidence": [
+        {
+          "source": "carrillo-2019",
+          "stance": "supports",
+          "source_locator": "Results; Discussion",
+          "evidence_summary": "No study gave the exercise to clinical patients; depression d = .115 across only 3 studies.",
+          "source_excerpt": null
+        },
+        {
+          "source": "renner-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Healthy undergraduates; the authors call for repeating it in clinical groups with deeper low mood.",
+          "source_excerpt": "in clinical groups with more profound levels of negative affect"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "Picturing your dream future does not make it come true: this research measures mood and expectations, not reaching goals, and separate studies found freely indulging in positive fantasies went with less effort and success.",
+      "scope": "Correction of a popular belief (\"manifesting\").",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "heekerens-eid-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Outcomes are positive mood and optimism; the exercise is framed as a mood and expectation induction.",
+          "source_excerpt": null
+        },
+        {
+          "source": "oettingen-mayer-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Positive fantasies predicted lower effort and success.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "Doing it once does not make you happier for good: the lift is biggest right after, follow-up effects are small or absent, and gains last mainly in people who keep doing it.",
+      "scope": "Correction of a popular belief.",
+      "limitations": [
+        "Follow-up data are thin overall."
+      ],
+      "evidence": [
+        {
+          "source": "heekerens-eid-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Effects strongest right after; no substantial follow-up effects.",
+          "source_excerpt": null
+        },
+        {
+          "source": "lyubomirsky-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Continued effort made a difference to lasting gains.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "In one 4-week study, the exercise lifted positive mood and flow but did not raise people's sense of choice (autonomy) or of being capable (competence).",
+      "scope": "About 120 US university students.",
+      "limitations": [
+        "One study; its authors suggest actually pursuing the goals may be needed for that."
+      ],
+      "evidence": [
+        {
+          "source": "layous-2013",
+          "stance": "supports",
+          "source_locator": "Abstract; pp. 13-14",
+          "evidence_summary": "The exercise did not increase students' feelings of autonomy or competence.",
+          "source_excerpt": "did not increase students' feelings of autonomy or competence"
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-11T10:34:37.848889+00:00"
+  }
+}

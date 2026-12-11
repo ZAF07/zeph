@@ -1,0 +1,1373 @@
+{
+  "framework": {
+    "slug": "virtue-ethics",
+    "name": "Virtue ethics",
+    "domain": "philosophy",
+    "description": "A tradition, from Aristotle onward, holding that a good life comes from developing good character, such as courage, honesty, kindness and practical wisdom, through practice, rather than from following rules or chasing pleasure.",
+    "purpose": "Help a person reflect on what kind of person they want to be, which qualities they want to grow, and how a choice or habit fits a life that feels worthwhile, not only pleasant.",
+    "limitations": "A philosophical view, not a tested theory. It gives less direct guidance for a specific hard choice than rule-based approaches, and what counts as a virtue varies across cultures. Zeph should not moralise or imply a person lacks good character."
+  },
+  "item": {
+    "slug": "know-thyself",
+    "name": "Know yourself (the examined life)",
+    "type": "concept"
+  },
+  "version": {
+    "definition": "\"Know yourself\" was a saying carved at Apollo's temple at Delphi, which Plato's and Xenophon's Socrates made into a life task. On their views it means honestly testing how you live and what you care about, being clear about what you don't know, and knowing what you can and cannot do. It is a lens for reflecting, not a habit of thinking about yourself as much as possible.",
+    "explanation": "People often reach for this when they feel unsure what they want, or sense they have been living on autopilot. On Plato's Socrates' view, the useful question is less \"how do I feel about myself?\" and more \"what am I living for, and is it worth it to me?\", asked honestly and, on some readings, with other people. Xenophon's Socrates adds a practical side: knowing your own powers, what you can and cannot do; the scholar Wilkins reads this as a warning against both over- and under-rating yourself. Zeph could explore what the person puts most effort into and whether it matters to them, what they feel sure of about themselves but have never tested, and what their own actions or people who know them well show them. It is an invitation the person can take up, never a test of whether they have looked hard enough.",
+    "mechanism": "On Xenophon's Socrates' view, knowing your own powers lets you take on what you can do and fare well, while being deceived about your ability leads you astray; the scholar Wilkins reads this as a warning against rating yourself too high or too low. On Christopher Moore's reading, Socratic self-knowledge is also partly making yourself: working on yourself, with others, to become the kind of person you are trying to be; this is one scholar's reading, and others doubt it. These are philosophers' views, not tested findings. Psychology does not test the lens, but it sets limits on it: curious reflection and anxious dwelling are separate tendencies, and in questionnaire studies insight, not the amount of self-reflection, went with well-being.",
+    "components": [
+      {
+        "name": "Testing how you live",
+        "description": "On Plato's Socrates' view, asking whether you care mainly for wisdom, truth and what kind of person you are, or mainly for money, reputation and status."
+      },
+      {
+        "name": "Honesty about what you don't know",
+        "description": "On Socrates' view, the starting point: not thinking you know what you don't, about yourself or anything else."
+      },
+      {
+        "name": "Knowing your powers and limits",
+        "description": "Xenophon's Socrates: knowing what you can and cannot do, so you take on what you can manage; the scholar Wilkins reads it as a warning against both over- and under-rating yourself."
+      },
+      {
+        "name": "Seeing yourself through another",
+        "description": "In Alcibiades I, a dialogue attributed to Plato, a soul sees itself by looking at another soul, as an eye sees itself in another eye; scholars disagree on what this means."
+      },
+      {
+        "name": "An unfinished task",
+        "description": "In the Phaedrus Socrates says he is not yet able to know himself; scholars describe his search for self-knowledge as life-long, not done once."
+      }
+    ],
+    "indicators": [
+      "says \"I don't even know what I actually want\" or \"who am I, really?\" and sounds curious to work it out by talking",
+      "says they have been on autopilot chasing pay, status or other people's approval, and wonders out loud whether it is worth it to them",
+      "asks \"be honest, what am I actually like?\" or wants to know how they come across to friends or colleagues",
+      "is surprised by something they did (\"I don't know why I snapped at him like that\") and wants to understand it",
+      "says they keep taking on more than they can manage, or hold back from things they could clearly do, and puts it down to misjudging themselves",
+      "says they were sure they knew themselves until a friend's comment or an event showed them otherwise"
+    ],
+    "applicability": [
+      "When someone wonders what they want or who they are, is calm enough to reflect, and wants to think it through out loud.",
+      "When they question whether what they put most effort into (pay, status, other people's approval) is worth it to them: Socrates' test of how you live fits here, as a question for them to answer, not a judgement.",
+      "When they keep misjudging what they can do, taking on too much or selling themselves short: Xenophon's \"know your own powers\" fits here.",
+      "When they ask how they come across, or are surprised by their own reaction: several ancient writers named a friend as one route to knowing yourself, and psychology research on blind spots (things others see about us that we miss) finds that watching what they actually do and hearing how trusted people see them can add to looking inward.",
+      "When someone says they no longer know who they are and wants to get a clearer, steadier picture of themselves: the lens offers questions to test that picture and, on Moore's reading, to decide who they are trying to become. Only when they sound curious, not distressed.",
+      "Only when the person is reflecting on their own life. Zeph offers the questions as something they can take up, never as a measure of how well they know themselves."
+    ],
+    "limitations": [
+      "A philosophers' view, not a tested method. No study found tests \"the examined life\". The psychology in this item sets limits on looking inward; it does not test or confirm Socrates. Zeph should never say research shows that examining your life makes it better, happier or more meaningful.",
+      "Looking inward has limits: much of the mind is not open to it. Self-views are largely accurate, but people who know us well can see some traits better than we do, mainly very desirable or undesirable ones. Zeph should not suggest the person can't know themselves, nor that looking inward alone will show them everything.",
+      "What the Delphic saying first meant is uncertain. Ancient writers read it as \"know your measure\", \"know what you can and cannot do\", \"know your faults\", \"know you are mortal\" or \"know your soul\"; Socrates' use is one reading among several, so Zeph should not present it as always meaning deep personal psychology.",
+      "Whether we come to know ourselves mainly through others is contested. Moore reads Socratic self-knowledge as coming mainly through honest conversation rather than looking inward alone; other scholars read the mirror passage in Alcibiades I (a dialogue attributed to Plato, which Plato may not have written) as about knowing god, and some doubt the personal reading. The passage is about looking at the wise part of another soul, not about collecting other people's opinions. Zeph can say that several ancient writers and some modern scholars thought we come to know ourselves partly through others.",
+      "Common myths to correct. Socrates did not say \"I know that I know nothing\": in Plato's Apology he says only that he does not think he knows what he does not know; the report that he claimed to know nothing comes from Aristotle. And \"the unexamined life is not worth living\" does not mean people who don't philosophise live worthless lives: Socrates said it at his trial, defending his own way of life, and most philosophers today don't accept it in that strong form.",
+      "Two more myths. Reflecting more does not by itself bring more self-knowledge or happiness: in questionnaire studies lots of self-reflection is often not linked to insight, and dwelling on yourself is linked with low mood; how someone reflects matters, not how much, and reflecting is not bad. Nor does knowing yourself mean looking inside to find one true, fixed self: looking inward misses much of the mind, others and our own actions also show us who we are, and on some scholarly readings Socratic self-knowledge is also about becoming.",
+      "Often confused with nearby ideas. Rumination is anxious, repeated dwelling on distress; research treats it as a separate tendency from curious reflection, and this lens does not fit it. Self-concept clarity is a measured trait (how clear and steady a person's picture of themselves is); this item is a lens to reflect with, not a trait. Self-knowledge blind spots are the specific things others see about us that we miss; this lens is the wider question of knowing yourself. Authenticity is about living in line with who you are; this lens is about finding out.",
+      "A match is a possibility, not a fact. \"Who am I?\" can come from curiosity, from a big change such as a move, a break-up or a new job, or from distress; Zeph asks before offering the lens. Questioning pay or status may reflect real needs, not empty values. Zeph never assumes the person lacks self-knowledge or has been living wrongly."
+    ],
+    "aliases": [
+      "know thyself",
+      "gnothi seauton",
+      "gnōthi sauton",
+      "the examined life",
+      "the unexamined life is not worth living",
+      "self-examination",
+      "Socratic self-knowledge",
+      "knowing yourself"
+    ],
+    "content": {},
+    "reflection_questions": [
+      {
+        "question": "What do you find when you ask whether the things you put most effort into are actually worth it to you?",
+        "about": "Socrates' test of how you live: what you really care about versus money, status or approval."
+      },
+      {
+        "question": "Which things about yourself do you feel sure of but have never really tested?",
+        "about": "Honesty about what you don't know: noticing what you think you know about yourself but haven't checked."
+      },
+      {
+        "question": "Where do you tend to take on more than you can do, and where do you sell yourself short?",
+        "about": "Xenophon's Socrates on knowing your own powers and limits, in both directions."
+      },
+      {
+        "question": "Who in your life, if anyone, sees you clearly, and what might they notice that you miss?",
+        "about": "Coming to know yourself partly through others, which several ancient writers and some scholars held."
+      },
+      {
+        "question": "When has something you did surprised you, and what did it show you about yourself?",
+        "about": "Learning about yourself from what you actually do, not only from looking inward."
+      },
+      {
+        "question": "What kind of person are you trying to become?",
+        "about": "On Moore's reading, self-knowledge as partly shaping who you become, not only finding who you are."
+      }
+    ],
+    "misreadings": [
+      {
+        "misreading": "Know yourself means look deep inside and you'll find your one true, fixed self.",
+        "correction": "Psychology finds looking inward misses much of the mind, and our actions and other people also show us who we are. On Moore's reading, Socratic self-knowledge is also about becoming who you are trying to be."
+      },
+      {
+        "misreading": "The unexamined life isn't worth living, so people who don't reflect have worthless lives.",
+        "correction": "Socrates said it at his trial, defending his own way of life; it is about testing your own beliefs on how to live, and most philosophers today don't accept it in that strong form."
+      },
+      {
+        "misreading": "Socrates taught that he knew nothing at all.",
+        "correction": "In Plato's Apology he says only that he does not think he knows what he doesn't know; the point is honesty about the limits of what you know."
+      },
+      {
+        "misreading": "Examining yourself means thinking about yourself as much as possible.",
+        "correction": "Socratic examination tests how you live, often in conversation. Studies find that lots of self-reflection is not the same as insight, and dwelling on yourself is linked with low mood."
+      },
+      {
+        "misreading": "Know yourself is just about facing up to your faults.",
+        "correction": "Xenophon's Socrates stresses knowing your powers as well as your limits; scholars read the saying as a warning against under-rating yourself as much as over-rating yourself."
+      },
+      {
+        "misreading": "Know thyself has always meant deep personal psychology.",
+        "correction": "Ancient writers read it in many ways, such as \"know your measure\" or \"know you are mortal\"; what it first meant at Delphi is uncertain, and Socrates' use is one reading among several."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "Someone keeps going over the same worries about themselves, for hours or days, and says they feel worse each time.",
+        "why": "More looking inward may feed the dwelling. Zeph leaves this lens aside, helps with one concrete next step or something outside themselves, and if low mood lasts, gently suggests talking to a professional.",
+        "fact_check_id": "FC-021"
+      },
+      {
+        "situation": "Someone is in acute distress or crisis, or says they feel very low or hopeless.",
+        "why": "Turning attention inward is linked with worse mood, more so in clinical samples. Support and safety come first: Zeph listens and helps them find support now, and reflection can wait.",
+        "fact_check_id": "FC-022"
+      },
+      {
+        "situation": "Someone already reflects or journals a great deal but says it gets them nowhere.",
+        "why": "More looking inward may not bring insight. Zeph can suggest noticing what they actually do, or asking a trusted person how they come across, and never implies their journalling is wrong.",
+        "fact_check_id": "FC-023"
+      },
+      {
+        "situation": "Someone is sharing or enjoying a happy memory or a recent good moment.",
+        "why": "In one paper's student experiments, picking apart a happy memory left people feeling less good than simply replaying it. Zeph lets them enjoy and replay it rather than examining it.",
+        "fact_check_id": "FC-024"
+      },
+      {
+        "situation": "Someone uses the idea to rank lives, their own or other people's, such as saying the people around them live unexamined lives.",
+        "why": "On Socrates' own use it is about testing your own beliefs on how to live, not a verdict on anyone's worth. Zeph does not moralise or agree that any life is worth less, and turns back to what the person cares about.",
+        "fact_check_id": "FC-025"
+      }
+    ]
+  },
+  "links": {
+    "pairs_with": [
+      "self-knowledge-blind-spots",
+      "self-concept-clarity"
+    ]
+  },
+  "sources": [
+    {
+      "key": "plato-apology-21d",
+      "title": "Apology 21d (trans. Harold North Fowler)",
+      "authors": [
+        "Plato"
+      ],
+      "publication_year": 1966,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0170:text=Apol.:section=21d",
+      "publisher": "Harvard University Press; William Heinemann (Loeb Classical Library)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Harold North Fowler",
+        "edition": "Plato in Twelve Volumes, vol. 1",
+        "read_on": "Perseus Digital Library",
+        "sections_used": "21d"
+      }
+    },
+    {
+      "key": "plato-apology-29e",
+      "title": "Apology 29e (trans. Harold North Fowler)",
+      "authors": [
+        "Plato"
+      ],
+      "publication_year": 1966,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0170:text=Apol.:section=29e",
+      "publisher": "Harvard University Press; William Heinemann (Loeb Classical Library)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Harold North Fowler",
+        "edition": "Plato in Twelve Volumes, vol. 1",
+        "read_on": "Perseus Digital Library",
+        "sections_used": "29d-30b"
+      }
+    },
+    {
+      "key": "plato-apology",
+      "title": "Apology 38a (trans. Harold North Fowler)",
+      "authors": [
+        "Plato"
+      ],
+      "publication_year": 1966,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0170:text=Apol.:section=38a",
+      "publisher": "Harvard University Press; William Heinemann (Loeb Classical Library)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Harold North Fowler",
+        "edition": "Plato in Twelve Volumes, vol. 1",
+        "read_on": "Perseus Digital Library",
+        "sections_used": "38a"
+      }
+    },
+    {
+      "key": "plato-phaedrus",
+      "title": "Phaedrus (trans. Harold North Fowler)",
+      "authors": [
+        "Plato"
+      ],
+      "publication_year": 1925,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0174:text=Phaedrus:section=229e",
+      "publisher": "Harvard University Press; William Heinemann (Loeb Classical Library)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Harold North Fowler",
+        "edition": "Plato in Twelve Volumes, vol. 9",
+        "read_on": "Perseus Digital Library",
+        "sections_used": "229e"
+      }
+    },
+    {
+      "key": "plato-charmides",
+      "title": "Charmides (trans. W. R. M. Lamb)",
+      "authors": [
+        "Plato"
+      ],
+      "publication_year": 1955,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0176:text=Charm.:section=164d",
+      "publisher": "Harvard University Press; William Heinemann (Loeb Classical Library)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "W. R. M. Lamb",
+        "edition": "Plato in Twelve Volumes, vol. 8",
+        "read_on": "Perseus Digital Library",
+        "sections_used": "164d",
+        "speaker_note": "The speaker at 164d is Critias, not Socrates."
+      }
+    },
+    {
+      "key": "alcibiades-i",
+      "title": "Alcibiades I (trans. W. R. M. Lamb)",
+      "authors": [
+        "Plato (attributed)"
+      ],
+      "publication_year": 1955,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0176:text=Alc.%201:section=133b",
+      "publisher": "Harvard University Press; William Heinemann (Loeb Classical Library)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "W. R. M. Lamb",
+        "edition": "Plato in Twelve Volumes, vol. 8",
+        "read_on": "Perseus Digital Library",
+        "sections_used": "133b",
+        "authorship_note": "Attributed to Plato; authorship is disputed."
+      }
+    },
+    {
+      "key": "xenophon-memorabilia",
+      "title": "Memorabilia (trans. E. C. Marchant)",
+      "authors": [
+        "Xenophon"
+      ],
+      "publication_year": 1923,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0208:book=4:chapter=2:section=25",
+      "publisher": "Harvard University Press; William Heinemann (Loeb Classical Library)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "E. C. Marchant",
+        "edition": "Xenophon in Seven Volumes, vol. 4",
+        "read_on": "Perseus Digital Library",
+        "sections_used": "4.2.25"
+      }
+    },
+    {
+      "key": "wilkins-1917",
+      "title": "\"Know Thyself\" in Greek and Latin Literature",
+      "authors": [
+        "Eliza Gregory Wilkins"
+      ],
+      "publication_year": 1917,
+      "type": "book",
+      "doi": null,
+      "url": "https://archive.org/details/knowthyselfingr00wilkgoog",
+      "publisher": "University of Chicago (doctoral dissertation)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "read_on": "Internet Archive (full text)",
+        "note": "University of Chicago doctoral dissertation, 1917; the archive.org record also lists a 1979 Garland reprint. Chapters I, III and the contents of II, V-IX used."
+      }
+    },
+    {
+      "key": "nails-monoson-sep-socrates",
+      "title": "Socrates",
+      "authors": [
+        "Debra Nails",
+        "S. Sara Monoson"
+      ],
+      "publication_year": 2022,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/socrates/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "First published 2005, revised 2022. Section 1 used."
+      }
+    },
+    {
+      "key": "ambury-iep-socrates",
+      "title": "Socrates",
+      "authors": [
+        "James M. Ambury"
+      ],
+      "publication_year": 2025,
+      "type": "website",
+      "doi": null,
+      "url": "https://iep.utm.edu/socrates/",
+      "publisher": "Internet Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Internet Encyclopedia of Philosophy",
+        "sections_used": "2.b.i Socratic Ignorance; 2.b.iii The Unexamined Life; 3.a"
+      }
+    },
+    {
+      "key": "moore-2015",
+      "title": "Socrates and Self-Knowledge",
+      "authors": [
+        "Christopher Moore"
+      ],
+      "publication_year": 2015,
+      "type": "book",
+      "doi": "10.1017/cbo9781316401248",
+      "url": "https://doi.org/10.1017/CBO9781316401248",
+      "publisher": "Cambridge University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "note": "Introduction (pp. 1-10) and the author's book page read."
+      }
+    },
+    {
+      "key": "pichanick-2018",
+      "title": "[Review] MOORE, Christopher, Socrates and Self-Knowledge",
+      "authors": [
+        "Alan Pichanick"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.14195/2183-4105_17_8",
+      "url": "https://doi.org/10.14195/2183-4105_17_8",
+      "publisher": "Coimbra University Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Plato Journal"
+      }
+    },
+    {
+      "key": "renaud-tarrant-2015",
+      "title": "The Platonic Alcibiades I",
+      "authors": [
+        "François Renaud",
+        "Harold Tarrant"
+      ],
+      "publication_year": 2015,
+      "type": "book",
+      "doi": "10.1017/cbo9780511667435",
+      "url": "https://doi.org/10.1017/CBO9780511667435",
+      "publisher": "Cambridge University Press",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "subtitle": "The Dialogue and its Ancient Reception",
+        "note": "Publisher's description used."
+      }
+    },
+    {
+      "key": "gonzalez-ndpr-alcibiades",
+      "title": "Review of François Renaud and Harold Tarrant, The Platonic Alcibiades I: The Dialogue and its Ancient Reception",
+      "authors": [
+        "Francisco J. Gonzalez"
+      ],
+      "publication_year": 2016,
+      "type": "website",
+      "doi": null,
+      "url": "https://ndpr.nd.edu/reviews/the-platonic-alcibiades-i-the-dialogue-and-its-ancient-reception/",
+      "publisher": "University of Notre Dame",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Notre Dame Philosophical Reviews",
+        "published": "2016-03-20",
+        "reviewer_affiliation": "University of Ottawa"
+      }
+    },
+    {
+      "key": "trapnell-campbell-1999",
+      "title": "Private self-consciousness and the five-factor model of personality: Distinguishing rumination from reflection",
+      "authors": [
+        "Paul D. Trapnell",
+        "Jennifer D. Campbell"
+      ],
+      "publication_year": 1999,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.76.2.284",
+      "url": "https://doi.org/10.1037/0022-3514.76.2.284",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "mor-winquist-2002",
+      "title": "Self-focused attention and negative affect: A meta-analysis",
+      "authors": [
+        "Nilly Mor",
+        "Jennifer Winquist"
+      ],
+      "publication_year": 2002,
+      "type": "meta_analysis",
+      "doi": "10.1037/0033-2909.128.4.638",
+      "url": "https://doi.org/10.1037/0033-2909.128.4.638",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "watkins-2008",
+      "title": "Constructive and unconstructive repetitive thought",
+      "authors": [
+        "Edward R. Watkins"
+      ],
+      "publication_year": 2008,
+      "type": "review",
+      "doi": "10.1037/0033-2909.134.2.163",
+      "url": "https://doi.org/10.1037/0033-2909.134.2.163",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "grant-franklin-langford-2002",
+      "title": "The Self-Reflection and Insight Scale: A new measure of private self-consciousness",
+      "authors": [
+        "Anthony M. Grant",
+        "John Franklin",
+        "Peter Langford"
+      ],
+      "publication_year": 2002,
+      "type": "journal_article",
+      "doi": "10.2224/sbp.2002.30.8.821",
+      "url": "https://doi.org/10.2224/sbp.2002.30.8.821",
+      "publisher": "Scientific Journal Publishers",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Social Behavior and Personality: an international journal"
+      }
+    },
+    {
+      "key": "stein-grant-2014",
+      "title": "Disentangling the Relationships Among Self-Reflection, Insight, and Subjective Well-Being: The Role of Dysfunctional Attitudes and Core Self-Evaluations",
+      "authors": [
+        "Daniel Stein",
+        "Anthony M. Grant"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1080/00223980.2013.810128",
+      "url": "https://doi.org/10.1080/00223980.2013.810128",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Psychology"
+      }
+    },
+    {
+      "key": "harrington-loffredo-2011",
+      "title": "Insight, Rumination, and Self-Reflection as Predictors of Well-Being",
+      "authors": [
+        "Rick Harrington",
+        "Donald A. Loffredo"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1080/00223980.2010.528072",
+      "url": "https://doi.org/10.1080/00223980.2010.528072",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Psychology"
+      }
+    },
+    {
+      "key": "lyubomirsky-sousa-dickerhoof-2006",
+      "title": "The costs and benefits of writing, talking, and thinking about life's triumphs and defeats",
+      "authors": [
+        "Sonja Lyubomirsky",
+        "Lorie Sousa",
+        "Rene Dickerhoof"
+      ],
+      "publication_year": 2006,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.90.4.692",
+      "url": "https://doi.org/10.1037/0022-3514.90.4.692",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "wilson-dunn-2004",
+      "title": "Self-Knowledge: Its Limits, Value, and Potential for Improvement",
+      "authors": [
+        "Timothy D. Wilson",
+        "Elizabeth W. Dunn"
+      ],
+      "publication_year": 2004,
+      "type": "review",
+      "doi": "10.1146/annurev.psych.55.090902.141954",
+      "url": "https://doi.org/10.1146/annurev.psych.55.090902.141954",
+      "publisher": "Annual Reviews",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Annual Review of Psychology"
+      }
+    },
+    {
+      "key": "vazire-carlson-2011",
+      "title": "Others Sometimes Know Us Better Than We Know Ourselves",
+      "authors": [
+        "Simine Vazire",
+        "Erika N. Carlson"
+      ],
+      "publication_year": 2011,
+      "type": "review",
+      "doi": "10.1177/0963721411402478",
+      "url": "https://doi.org/10.1177/0963721411402478",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Current Directions in Psychological Science"
+      }
+    },
+    {
+      "key": "wilson-1993",
+      "title": "Introspecting about Reasons can Reduce Post-Choice Satisfaction",
+      "authors": [
+        "Timothy D. Wilson",
+        "Douglas J. Lisle",
+        "Jonathan W. Schooler",
+        "Sara D. Hodges",
+        "Kristen J. Klaaren",
+        "Suzanne J. LaFleur"
+      ],
+      "publication_year": 1993,
+      "type": "journal_article",
+      "doi": "10.1177/0146167293193010",
+      "url": "https://doi.org/10.1177/0146167293193010",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "\"Know yourself\" (gnōthi sauton) was a saying carved at Apollo's temple at Delphi. In Plato's Phaedrus, Socrates says he is \"not yet able, as the Delphic inscription has it, to know myself\".",
+      "scope": "What the ancient texts say and how philosophy scholars read them. A view, not a finding about people.",
+      "limitations": [
+        "Where on the temple it stood and who wrote it are uncertain.",
+        "In the Charmides it is Critias, not Socrates, who ties self-knowledge to temperance."
+      ],
+      "evidence": [
+        {
+          "source": "plato-phaedrus",
+          "stance": "supports",
+          "source_locator": "Phaedrus 229e",
+          "evidence_summary": "Socrates says he cannot yet know himself, as the Delphic inscription bids.",
+          "source_excerpt": "I am not yet able, as the Delphic inscription has it, to know myself"
+        },
+        {
+          "source": "wilkins-1917",
+          "stance": "supports",
+          "source_locator": "Chapter I; chapter V",
+          "evidence_summary": "Ancient sources place the inscription at the Delphic temple; Socrates' life-long search after self-knowledge.",
+          "source_excerpt": null
+        },
+        {
+          "source": "plato-charmides",
+          "stance": "supports",
+          "source_locator": "Charmides 164d",
+          "evidence_summary": "Critias ties self-knowledge to the Delphic inscription.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "In Plato's Apology (38a), at his trial, Socrates says that examining himself and others every day is the greatest good for a person, and that \"the unexamined life is not worth living\".",
+      "scope": "What the ancient texts say and how philosophy scholars read them. A view, not a finding about people. Said by Socrates in defence of his own life.",
+      "limitations": [
+        "It is Socrates' view, voiced in defence of his own way of life, not a general verdict on other people."
+      ],
+      "evidence": [
+        {
+          "source": "plato-apology",
+          "stance": "supports",
+          "source_locator": "Apology 38a",
+          "evidence_summary": "Socrates calls examining himself and others the greatest good and says the unexamined life is not worth living.",
+          "source_excerpt": "the unexamined life is not worth living"
+        },
+        {
+          "source": "nails-monoson-sep-socrates",
+          "stance": "supports",
+          "source_locator": "Section 1",
+          "evidence_summary": "Socrates' lifework was examining people's lives, his own and others'.",
+          "source_excerpt": "the unexamined life is not worth living for a human being"
+        },
+        {
+          "source": "ambury-iep-socrates",
+          "stance": "supports",
+          "source_locator": "Section 2.b.iii",
+          "evidence_summary": "Quotes Apology 38a as the unexamined-life claim.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "On Plato's Socrates' view (Apology 29d-30b), what gets examined is how a person lives: whether they care for wisdom, truth and the good of their soul, or mainly for money, reputation and honour.",
+      "scope": "What the ancient texts say and how philosophy scholars read them. A view, not a finding about people.",
+      "limitations": [
+        "\"Beliefs and values about how to live\" is the scholars' summary; the text speaks of care for the soul versus wealth and reputation."
+      ],
+      "evidence": [
+        {
+          "source": "plato-apology-29e",
+          "stance": "supports",
+          "source_locator": "Apology 29d-30b",
+          "evidence_summary": "Socrates rebukes those who care for wealth and reputation but not for wisdom, truth and their soul.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ambury-iep-socrates",
+          "stance": "supports",
+          "source_locator": "Section on the unexamined life, citing Apology 29d-30b",
+          "evidence_summary": "His fellow citizens cared more for wealth, reputation and their bodies while neglecting their souls.",
+          "source_excerpt": "cared more for wealth, reputation, and their bodies"
+        },
+        {
+          "source": "nails-monoson-sep-socrates",
+          "stance": "supports",
+          "source_locator": "Section 1",
+          "evidence_summary": "Socrates questioned people about what matters most and the state of their souls.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "On Plato's Socrates' view, knowing yourself starts with honesty about what you don't know: he counts himself wiser only because \"what I do not know I do not think I know either\" (Apology 21d). He does not claim to know nothing.",
+      "scope": "What the ancient texts say and how philosophy scholars read them. A view, not a finding about people.",
+      "limitations": [
+        "How far Socrates disclaims knowledge is debated by scholars, but not this core point."
+      ],
+      "evidence": [
+        {
+          "source": "plato-apology-21d",
+          "stance": "supports",
+          "source_locator": "Apology 21d",
+          "evidence_summary": "Socrates is wiser only in not thinking he knows what he does not know.",
+          "source_excerpt": "what I do not know I do not think I know either"
+        },
+        {
+          "source": "ambury-iep-socrates",
+          "stance": "supports",
+          "source_locator": "Section 2.b.i",
+          "evidence_summary": "Socrates does not claim to know nothing; he is aware of his own ignorance, unlike those who think they know.",
+          "source_excerpt": "aware of his own ignorance"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "epistemic_status": "well_established",
+      "statement": "Xenophon's Socrates says knowing yourself means knowing your own powers, as a horse buyer checks a horse. On his view those who know themselves take on what they can do and fare well; those deceived about their ability fail.",
+      "scope": "What the ancient texts say and how philosophy scholars read them. A view, not a finding about people. Xenophon's portrait of Socrates differs in emphasis from Plato's.",
+      "limitations": [
+        "A view about people, not a finding about them.",
+        "Wilkins reads the passage as a warning against both over- and under-estimating yourself."
+      ],
+      "evidence": [
+        {
+          "source": "xenophon-memorabilia",
+          "stance": "supports",
+          "source_locator": "Memorabilia 4.2.25",
+          "evidence_summary": "Like horse buyers, a person must get to know his own powers.",
+          "source_excerpt": "he who does not know his own powers is ignorant of himself"
+        },
+        {
+          "source": "wilkins-1917",
+          "stance": "supports",
+          "source_locator": "Chapter III",
+          "evidence_summary": "The passage is mainly about knowing what one can and cannot do; those deceived about their ability miss the good.",
+          "source_excerpt": "a knowledge of what one can and cannot do"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "epistemic_status": "theoretical",
+      "statement": "On Christopher Moore's reading, Socratic self-knowledge is not only finding a self that is already there; it is also working on yourself, with others, to become the kind of person you are trying to be.",
+      "scope": "One scholar's reading of Plato's and Xenophon's Socrates.",
+      "limitations": [
+        "One scholar's interpretation; a reviewer asks what evidence shows Socrates himself sought it, and other scholars doubt the personal, therapy-like reading.",
+        "Never present it as what Socrates plainly taught."
+      ],
+      "evidence": [
+        {
+          "source": "moore-2015",
+          "stance": "supports",
+          "source_locator": "Introduction; author's book page",
+          "evidence_summary": "Treats Socratic self-knowledge as self-constitution: evaluative, dialogical and aspirational.",
+          "source_excerpt": "treats self-knowledge as self-constitution"
+        },
+        {
+          "source": "pichanick-2018",
+          "stance": "supports",
+          "source_locator": "Review, quoting Moore pp. 6, 36",
+          "evidence_summary": "Quotes Moore: self-knowledge as working on oneself with others; the self may need to be completed, not just found.",
+          "source_excerpt": "The 'self' may need to be completed, not just found"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "In Alcibiades I, a dialogue attributed to Plato, Socrates compares self-knowledge to an eye seeing itself: as an eye sees itself by looking into another eye, a soul that wants to know itself must look at another soul.",
+      "scope": "What the ancient texts say and how philosophy scholars read them. A view, not a finding about people.",
+      "limitations": [
+        "Plato may not have written the dialogue.",
+        "The soul looks at the part of another soul where wisdom lies, not at other people's opinions of us; what \"another soul\" means is read two ways."
+      ],
+      "evidence": [
+        {
+          "source": "alcibiades-i",
+          "stance": "supports",
+          "source_locator": "Alcibiades I 133b",
+          "evidence_summary": "An eye sees itself in another eye; a soul must look at a soul, especially where its virtue lies.",
+          "source_excerpt": "if an eye is to see itself, it must look at an eye"
+        },
+        {
+          "source": "gonzalez-ndpr-alcibiades",
+          "stance": "supports",
+          "source_locator": "Review",
+          "evidence_summary": "The passage says self-knowledge needs seeing the divine part of the soul reflected in another soul, as in a mirror.",
+          "source_excerpt": "as in a mirror"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "mechanism",
+      "epistemic_status": "contested",
+      "statement": "Scholars disagree. Some, notably Moore, read Socratic self-knowledge as coming mainly through honest conversation with others rather than looking inward alone; others read the mirror passage as about knowing god, and some doubt the personal reading.",
+      "scope": "Scholarly readings of Socrates and of Alcibiades I.",
+      "limitations": [
+        "The key text is of doubtful authorship and, per its reviewer, its author is not clear.",
+        "Safe form: several ancient writers, and some modern scholars, thought we come to know ourselves partly through others."
+      ],
+      "evidence": [
+        {
+          "source": "moore-2015",
+          "stance": "supports",
+          "source_locator": "Author's book page",
+          "evidence_summary": "Calls Socratic self-knowledge dialogical, pursued with others.",
+          "source_excerpt": "dialogical"
+        },
+        {
+          "source": "gonzalez-ndpr-alcibiades",
+          "stance": "supports",
+          "source_locator": "Review",
+          "evidence_summary": "Reports a theocentric reading (knowing the self needs knowing god) and an anthropocentric one (dialogue with another soul).",
+          "source_excerpt": "the author of the dialogue is none too clear"
+        },
+        {
+          "source": "wilkins-1917",
+          "stance": "supports",
+          "source_locator": "Chapter IX contents",
+          "evidence_summary": "Ancient writers named many routes to self-knowledge, including dialectic, a friend, and knowledge of the universe and of God.",
+          "source_excerpt": "through dialectic, through a friend"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "In personality research, attending to yourself was linked both to more accurate self-knowledge and to more distress; Trapnell and Campbell traced this to two separate tendencies: reflection (curious) and rumination (anxious dwelling).",
+      "scope": "Adults in questionnaire studies of personality.",
+      "limitations": [
+        "Links, not causes.",
+        "Bounds the lens; it does not test Socrates."
+      ],
+      "evidence": [
+        {
+          "source": "trapnell-campbell-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The private self-consciousness scale mixes two unrelated tendencies, rumination and reflection; high scores go with more accurate self-knowledge and more distress.",
+          "source_excerpt": "two unrelated, motivationally distinct dispositions"
+        },
+        {
+          "source": "mor-winquist-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Rumination showed stronger links with negative feelings than other self-focus.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Thinking about yourself a lot is not the same as understanding yourself. In questionnaire studies, self-reflection was often not linked to insight, and insight, not reflection, went with well-being; diary keepers reflected more but reported less insight.",
+      "scope": "Cross-sectional questionnaire studies, mostly students; three samples from two labs.",
+      "limitations": [
+        "Does not show that journalling lowers insight; say people who kept diaries reflected more but didn't report more insight.",
+        "Links, not causes."
+      ],
+      "evidence": [
+        {
+          "source": "grant-franklin-langford-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-reflection went with anxiety and stress; insight with less depression, anxiety and stress; diary keepers scored higher on reflection, lower on insight.",
+          "source_excerpt": null
+        },
+        {
+          "source": "stein-grant-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-reflection is frequently not linked with self-insight or well-being (N=227).",
+          "source_excerpt": "self-reflection is frequently not associated with self-insight or well-being"
+        },
+        {
+          "source": "harrington-loffredo-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 121 students, insight was the only significant predictor of all six parts of psychological well-being.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "finding",
+      "epistemic_status": "well_established",
+      "statement": "Across many studies, focusing attention on yourself is linked with low mood, depression and anxiety, more strongly in clinical samples and for anxious dwelling (rumination); focusing on your good qualities went with less negative feeling.",
+      "scope": "A meta-analysis of 226 effects and a broad review; adults, including clinical samples.",
+      "limitations": [
+        "A link across studies, not proof that self-focus causes low mood in a given person."
+      ],
+      "evidence": [
+        {
+          "source": "mor-winquist-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-focus was linked with negative feelings, more in clinical and female-dominated samples and for rumination; focus on positive self-aspects went with less.",
+          "source_excerpt": "self-focus was associated with negative affect"
+        },
+        {
+          "source": "watkins-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The main unconstructive results of repetitive thought are depression, anxiety and physical health difficulties.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Repeated thinking about yourself can help (getting over upsetting events, planning) or harm (low mood, anxiety). One review links the difference partly to content, situation, and abstract (\"why am I like this?\") versus concrete (\"what can I do?\") thinking.",
+      "scope": "One narrative review of many studies.",
+      "limitations": [
+        "Abstract versus concrete is one of three proposed principles, not settled.",
+        "The example questions illustrate the idea; they are not quotes."
+      ],
+      "evidence": [
+        {
+          "source": "watkins-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Constructive results include recovery from upsetting events and planning; principles include content, context and abstract versus concrete processing.",
+          "source_excerpt": "level of construal (abstract vs. concrete processing)"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "In three student experiments, writing or talking about a worst experience led to better life satisfaction and health four weeks later than only thinking about it; for happy experiences the reverse held, and analysing a happiest day lowered well-being compared with replaying it.",
+      "scope": "University students in lab experiments, about 100 per study.",
+      "limitations": [
+        "One paper; the happy-memory half is not widely replicated.",
+        "Do not generalise to everyone."
+      ],
+      "evidence": [
+        {
+          "source": "lyubomirsky-sousa-dickerhoof-2006",
+          "stance": "supports",
+          "source_locator": "Abstract, Studies 1-3",
+          "evidence_summary": "Writing or talking about a negative experience helped more than thinking; the reverse for positive ones; analysing happiest moments lowered well-being compared with replaying them.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wilson-1993",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People asked to think about reasons for a choice were less satisfied with it weeks later; about choices, not memories.",
+          "source_excerpt": "less satisfied with their choice"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "epistemic_status": "well_established",
+      "statement": "Looking inward gives no direct line to much of the mind. Psychologists suggest also watching what you actually do and seeing yourself through others' eyes; people who know us well can see some of our traits better than we do, though self-views are largely accurate.",
+      "scope": "Reviews of research on self-knowledge in adults.",
+      "limitations": [
+        "Others see better only some traits, mainly very desirable or undesirable ones.",
+        "Does not mean a person cannot know themselves."
+      ],
+      "evidence": [
+        {
+          "source": "wilson-dunn-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Introspection cannot give a direct pipeline to many mental processes; other routes include seeing ourselves through others' eyes and watching our behaviour.",
+          "source_excerpt": "Introspection cannot provide a direct pipeline to these mental processes"
+        },
+        {
+          "source": "vazire-carlson-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-views are largely accurate but with important omissions; others see some traits better.",
+          "source_excerpt": "others can perceive some aspects of personality better than the self can"
+        },
+        {
+          "source": "wilson-1993",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Introspecting about reasons can mislead and lower later satisfaction.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "What the Delphic saying first meant is uncertain. Ancient writers read it as \"know your measure\", \"know what you can and cannot do\", \"know your faults\", \"know you are mortal\" or \"know your soul\"; Socrates' use is one reading among several.",
+      "scope": "The ancient record as surveyed by scholars.",
+      "limitations": [
+        "The main survey (Wilkins) is old, but the range of ancient readings is a matter of record."
+      ],
+      "evidence": [
+        {
+          "source": "wilkins-1917",
+          "stance": "supports",
+          "source_locator": "Contents; chapter I",
+          "evidence_summary": "Chapters II-VIII each document one ancient reading; on the original meaning there are only suggestions.",
+          "source_excerpt": null
+        },
+        {
+          "source": "plato-charmides",
+          "stance": "supports",
+          "source_locator": "Charmides 164d",
+          "evidence_summary": "Critias reads the saying as the god's greeting and as temperance, different from Socrates' use.",
+          "source_excerpt": null
+        },
+        {
+          "source": "pichanick-2018",
+          "stance": "supports",
+          "source_locator": "Review, citing Moore pp. 35, 42",
+          "evidence_summary": "Moore reads it as \"Acknowledge yourself\", yet another reading.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Socratic self-knowledge is a philosophers' view, not a tested method: no study found tests \"the examined life\", scholars disagree on how personal or therapy-like it is, and Alcibiades I may not be by Plato.",
+      "scope": "The concept as a whole.",
+      "limitations": [
+        "\"No study tests it\" reflects this search, an absence of evidence.",
+        "The psychology studies in this item bound the lens; they do not test it."
+      ],
+      "evidence": [
+        {
+          "source": "gonzalez-ndpr-alcibiades",
+          "stance": "supports",
+          "source_locator": "Review",
+          "evidence_summary": "Renaud and Tarrant show many signs the dialogue may be inauthentic.",
+          "source_excerpt": "the dialogue may be inauthentic"
+        },
+        {
+          "source": "renaud-tarrant-2015",
+          "stance": "supports",
+          "source_locator": "Publisher's description",
+          "evidence_summary": "Doubts about authenticity have held back interpretation of the dialogue.",
+          "source_excerpt": null
+        },
+        {
+          "source": "pichanick-2018",
+          "stance": "supports",
+          "source_locator": "Review",
+          "evidence_summary": "Questions the evidence for Moore's self-constitution reading.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ambury-iep-socrates",
+          "stance": "supports",
+          "source_locator": "Section 2.b.iii",
+          "evidence_summary": "Most philosophers today would not accept the strong form of the examined-life claim.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Myth: Socrates said \"I know that I know nothing\". In Plato's Apology he says only that he does not think he knows what he does not know; the report that he claimed to know nothing comes from Aristotle.",
+      "scope": "Plato's Apology and how scholars read it.",
+      "limitations": [
+        "How the modern sound-bite spread was not traced."
+      ],
+      "evidence": [
+        {
+          "source": "plato-apology-21d",
+          "stance": "supports",
+          "source_locator": "Apology 21d",
+          "evidence_summary": "He does not think he knows what he does not know.",
+          "source_excerpt": "what I do not know I do not think I know either"
+        },
+        {
+          "source": "ambury-iep-socrates",
+          "stance": "supports",
+          "source_locator": "Sections 1.b.v and 2.b.i",
+          "evidence_summary": "Socrates does not claim to know nothing; Aristotle reports he claimed to know nothing.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Myth: the more you reflect on yourself, the better you know yourself and the happier you are. In studies, lots of self-reflection is often not linked to insight, and dwelling on yourself is linked with low mood; how you reflect matters, not how much.",
+      "scope": "Questionnaire studies and a meta-analysis of adults.",
+      "limitations": [
+        "The correction rests on correlational studies.",
+        "Reflection is not bad; it is not the same as insight."
+      ],
+      "evidence": [
+        {
+          "source": "stein-grant-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The common notion that self-reflection leads to insight is not borne out: reflection is often not linked to insight or well-being.",
+          "source_excerpt": null
+        },
+        {
+          "source": "grant-franklin-langford-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reflection linked with anxiety and stress; diary keepers reflected more and reported less insight.",
+          "source_excerpt": null
+        },
+        {
+          "source": "mor-winquist-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-focus linked with negative feelings, more for rumination.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Myth: \"the unexamined life is not worth living\" means people who don't philosophise live worthless lives. Socrates said it at his trial, defending his own way of life; most philosophers today don't accept it in that strong form.",
+      "scope": "What the ancient texts say and how philosophy scholars read them. A view, not a finding about people.",
+      "limitations": [
+        "What Socrates meant for others is debated; the trial setting is not."
+      ],
+      "evidence": [
+        {
+          "source": "plato-apology",
+          "stance": "supports",
+          "source_locator": "Apology 38a",
+          "evidence_summary": "Said in his defence speech at his trial.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ambury-iep-socrates",
+          "stance": "supports",
+          "source_locator": "Section 2.b.iii",
+          "evidence_summary": "Most philosophers today hold that not everyone need have Socratic discussions every day.",
+          "source_excerpt": "it is not necessary for everyone to engage in the sort of discussions Socrates had every day"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Myth: knowing yourself means looking inside to find one true, fixed self. Looking inward misses much of the mind, others and our own actions also show us who we are, and on some scholarly readings Socratic self-knowledge is also about becoming.",
+      "scope": "Psychology reviews plus one contested scholarly reading.",
+      "limitations": [
+        "The scholarly half is one reading (Moore), not settled."
+      ],
+      "evidence": [
+        {
+          "source": "wilson-dunn-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Introspection is no direct pipeline; watch behaviour and see yourself through others' eyes.",
+          "source_excerpt": null
+        },
+        {
+          "source": "pichanick-2018",
+          "stance": "supports",
+          "source_locator": "Review, quoting Moore p. 36",
+          "evidence_summary": "The self may need to be completed, not just found.",
+          "source_excerpt": "The 'self' may need to be completed, not just found"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Not when someone keeps going over the same worries about themselves and feels worse each time: more self-examination may feed it; concrete next steps or attention to something outside themselves may suit better, and lasting low mood is worth raising with a professional.",
+      "scope": "Research on self-focus and rumination in general, mostly correlational.",
+      "limitations": [
+        "That this lens in particular would feed rumination is an inference.",
+        "Word as \"may feed it\", never \"will make it worse\"."
+      ],
+      "evidence": [
+        {
+          "source": "mor-winquist-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Rumination shows the strongest link with negative feelings.",
+          "source_excerpt": null
+        },
+        {
+          "source": "watkins-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Unconstructive repetitive thought is linked to depression and anxiety; concrete processing is a feature of constructive thought.",
+          "source_excerpt": null
+        },
+        {
+          "source": "trapnell-campbell-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Rumination is distinct from reflection.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Not when someone is in acute distress, crisis or a very low mood: turning attention inward is linked with worse mood, more strongly in clinical samples. Support and safety come first, and reflection can wait.",
+      "scope": "A meta-analysis moderator and a review; not a test of reflection during a crisis.",
+      "limitations": [
+        "The step to \"reflection can wait\" is a cautious inference."
+      ],
+      "evidence": [
+        {
+          "source": "mor-winquist-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-focus and negative feelings were more strongly linked in clinical samples.",
+          "source_excerpt": null
+        },
+        {
+          "source": "watkins-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Repetitive thought linked to depression and anxiety.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Not when someone already reflects or journals a great deal but says it gets them nowhere: more looking inward may not bring insight; noticing what they actually do, or asking a trusted person how they come across, may help more.",
+      "scope": "Cross-sectional student questionnaires and reviews.",
+      "limitations": [
+        "The alternatives are suggestions in a review, which notes major obstacles.",
+        "Never imply journalling is harmful."
+      ],
+      "evidence": [
+        {
+          "source": "grant-franklin-langford-2002",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Diary keepers reflected more but reported less insight.",
+          "source_excerpt": null
+        },
+        {
+          "source": "harrington-loffredo-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Insight, not self-reflection, predicted well-being.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wilson-dunn-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Watching our own behaviour and seeing ourselves through others' eyes are other routes to self-knowledge.",
+          "source_excerpt": null
+        },
+        {
+          "source": "vazire-carlson-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Others see some traits better than the self does.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "Not when someone is enjoying a happy memory: picking it apart may dampen the good feeling; letting them savour it may suit better than examining it.",
+      "scope": "Student lab experiments.",
+      "limitations": [
+        "One paper's experiments for memories specifically; a minor point."
+      ],
+      "evidence": [
+        {
+          "source": "lyubomirsky-sousa-dickerhoof-2006",
+          "stance": "supports",
+          "source_locator": "Study 3",
+          "evidence_summary": "Analysing happiest moments lowered well-being compared with replaying them.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wilson-1993",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Thinking about reasons lowered later satisfaction with a choice.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Not when someone uses the idea to rank lives, their own or other people's (\"they live unexamined lives\"): the lens is about testing your own beliefs on how to live, not a verdict on anyone's worth; Zeph should not moralise.",
+      "scope": "What the ancient texts say and how philosophy scholars read them. A view, not a finding about people.",
+      "limitations": [
+        "Rests on the trial setting and scholarly reading, not data."
+      ],
+      "evidence": [
+        {
+          "source": "plato-apology",
+          "stance": "supports",
+          "source_locator": "Apology 38a",
+          "evidence_summary": "Said in defence of his own life.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ambury-iep-socrates",
+          "stance": "supports",
+          "source_locator": "Section 2.b.iii",
+          "evidence_summary": "Most philosophers today would not require everyone to hold Socratic discussions.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-11T10:34:37.848889+00:00"
+  }
+}
