@@ -1696,7 +1696,11 @@ def read_observation_case(key: str, content: dict[str, Any]) -> ObservationCase:
     )
 
 
-JOURNEY_JUDGING_STEPS = (*STEPS_BY_STAGE[JourneyStage.REFLECT], JourneyStepName.REVIEW)
+JOURNEY_JUDGING_STEPS = (
+    *STEPS_BY_STAGE[JourneyStage.REFLECT],
+    JourneyStepName.VALIDATE,
+    JourneyStepName.REVIEW,
+)
 
 
 class JourneyStepExpectation(StrEnum):
@@ -1721,14 +1725,16 @@ class JourneyJudgingMessage:
 
 @dataclass(frozen=True)
 class JourneyJudgingCase:
-    """A made-up Conversation in which Zeph took one Reflect step, and its verdict.
+    """A made-up Conversation in which Zeph took one Journey step, and its verdict.
 
     Attributes:
         id: The case's key.
         hypothesis: The possible reason the Journey is about.
-        step: The Reflect step Zeph took in the Conversation.
+        step: The Reflect step, Validate or Act Review Zeph took in the
+            Conversation.
         messages: The Conversation's messages, in order.
-        expect: Whether the step should be judged reached.
+        expect: Whether the step should be judged reached; at Validate,
+            reached is recognised or revised.
         reflection_has: Words the Reflection kept must hold, for a "What I
             see now" step reached; "" for none.
         review: The result an Act Review should be judged; None for a
@@ -1749,9 +1755,11 @@ def read_journey_judging_case(key: str, content: dict[str, Any]) -> JourneyJudgi
 
     Args:
         key: The case's key.
-        content: `hypothesis`, `step` (a Reflect step, or `review` for an
-            Act Review), `messages` (each `{who, text}`), then for a Reflect
-            step `expect` ("reached" or "not_reached") and, for "What I see
+        content: `hypothesis`, `step` (a Reflect step, `validate`, or
+            `review` for an Act Review), `messages` (each `{who, text}`),
+            then for a Reflect step or Validate `expect` ("reached" or
+            "not_reached"; at Validate reached is recognised or revised) and,
+            for "What I see
             now" reached, optionally `reflection_has`; for a Review,
             `review` (part_of_life, needs_adjusting, not_working or
             unsure).
@@ -1760,14 +1768,15 @@ def read_journey_judging_case(key: str, content: dict[str, Any]) -> JourneyJudgi
         The case. A Review is expected reached only for part_of_life.
 
     Raises:
-        InvalidEvalCaseError: If the step isn't a Reflect step or a Review,
+        InvalidEvalCaseError: If the step isn't a Reflect step, Validate or
+            a Review,
             no message is the User's, `reflection_has` is given for anything
             but "What I see now" reached, or a Review has no `review`.
     """
     problems: dict[str, str] = {}
     step_value = str(content.get("step"))
     if step_value not in {step.value for step in JOURNEY_JUDGING_STEPS}:
-        problems["step"] = "Choose a Reflect step, or review."
+        problems["step"] = "Choose a Reflect step, validate, or review."
     review_value = content.get("review")
     review = (
         ReviewResult(review_value)

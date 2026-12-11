@@ -1015,7 +1015,8 @@ class PostConversationProcessor:
         """Judge and count the Journeys, sweep Recognise, make those due.
 
         The final sweep checks the Recognition points once more and reaches
-        Recognise for a Formulation now Supported and relevant. Then each
+        Recognise for a Formulation now Supported and relevant, but not
+        again for a Journey judging just recognised at Validate. Then each
         Journey's due count is kept, after judging, so a Journey that rests
         now goes back to 0. A failure in any of them is logged, not raised.
 
@@ -1024,12 +1025,15 @@ class PostConversationProcessor:
             conversation_id: The ended Conversation.
             messages: Its messages, oldest first.
         """
+        checked_at_the_end: frozenset[UUID] = frozenset()
         try:
-            self._journey_judge.judge(snapshot, conversation_id, messages)
+            checked_at_the_end = self._journey_judge.judge(
+                snapshot, conversation_id, messages
+            )
         except Exception:
             logger.exception("Could not judge Journeys")
         try:
-            self._step_check.final_sweep(snapshot, conversation_id)
+            self._step_check.final_sweep(snapshot, conversation_id, checked_at_the_end)
         except Exception:
             logger.exception("Could not sweep Recognise")
         try:

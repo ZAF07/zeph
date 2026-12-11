@@ -26,3 +26,18 @@ def read_json_object(answer: str) -> dict[str, Any] | None:
     except ValueError:
         return None
     return parsed if isinstance(parsed, dict) else None
+
+
+def read_text(value: object) -> str | None:
+    """Read a text field of a model's JSON answer.
+
+    Args:
+        value: The field's value.
+
+    Returns:
+        The text without surrounding space; None when it isn't text or is
+        empty.
+    """
+    if isinstance(value, str) and value.strip():
+        return value.strip()
+    return None

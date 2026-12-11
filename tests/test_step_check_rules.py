@@ -24,17 +24,19 @@ from companion.core.models import (
     StepCheckResult,
 )
 from companion.core.step_check_rules import (
-    PointVerdict,
     StepVerdict,
-    checked_points,
     evidence_for,
     explore_reached_if_ready,
     needs_model_call,
     read_step_verdict,
+    share_reached,
+)
+from companion.core.validate_rules import (
+    PointVerdict,
+    checked_points,
     rejected,
     revised_in_place,
     revised_into_new,
-    share_reached,
     validate_recognised,
 )
 from tests.test_formulation_rules import (

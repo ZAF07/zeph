@@ -1,6 +1,6 @@
 # 18 — An Understand Journey's Validate step can stay open forever
 
-Status: needs-triage
+Status: completed
 Blocked by: —
 
 ## Symptom
@@ -34,10 +34,17 @@ The backend was redeployed at 15:24 UTC that day, so the server logs from the mo
 
 ## Acceptance criteria
 
-- [ ] A Validate the User settles in a Conversation (including in turns the Director made Casual) ends recognised, revised or rejected by that Conversation's end
-- [ ] A test covers it: Validate in progress, Director turns Casual, the User settles it, the Conversation ends, and the step is no longer `in_progress`
-- [ ] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src` and the related `uv run pytest` tests pass
+- [x] A Validate the User settles in a Conversation (including in turns the Director made Casual) ends recognised, revised or rejected by that Conversation's end
+- [x] A test covers it: Validate in progress, Director turns Casual, the User settles it, the Conversation ends, and the step is no longer `in_progress`
+- [x] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src` and the related `uv run pytest` tests pass
 
 ## Comments
 
 - 11 Dec 2026: this issue moves into the knowledge-led-replies feature (`.scratch/knowledge-led-replies/grill-decisions.md`, Q9, ADR-0050): Conversation-end Journey judging applies its verdict on any open step, from the whole Conversation, Casual turns included. Build it there, not on its own.
+- 11 Dec 2026: built in knowledge-led-replies issue 04 (`.scratch/knowledge-led-replies/issues/04-conversation-end-verdicts-count.md`): `left_to_the_step_check` is gone; Conversation-end Journey judging ends an open Validate recognised, revised or rejected from the whole Conversation, Casual turns included (World test `tests/test_conversation_end_verdicts.py`). Status left to `/post-implement`.
+- 11 Dec 2026, evidence (details in the archived knowledge-led-replies issue 04): (1) World test `test_validate_settled_on_casual_turns_is_recognised_with_its_points_at_the_end` (Validate in progress, Director Casual, User settles it, Conversation ends, step `reached`, not `in_progress`); also revised and rejected tests. (2) `/run` in a worktree with real models: a User said "…when Jo didn't reply all weekend I snapped at her on Monday because it felt like she didn't care…" on a Casual turn with no Step Check; at Conversation end judging answered `recognised`; Validate and Recognise `reached`, Journey `ended`, Formulation `supported_and_relevant`. (3) ruff, ruff format, mypy and the full suite (3847 passed) pass.
+
+## Completion
+
+- Completed: 2026-12-11
+- Commit: <to be filled in after merge>

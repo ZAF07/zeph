@@ -286,16 +286,17 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
         repositories=dependencies.repositories,
         clock=dependencies.clock,
     )
+    recognition = Recognition(
+        repositories=dependencies.repositories,
+        clock=dependencies.clock,
+        journey_maker=journey_maker,
+    )
     step_check = StepCheck(
         repositories=dependencies.repositories,
         chat_model=chat_model,
         clock=dependencies.clock,
         formulation_keeper=formulation_keeper,
-        recognition=Recognition(
-            repositories=dependencies.repositories,
-            clock=dependencies.clock,
-            journey_maker=journey_maker,
-        ),
+        recognition=recognition,
         embedder=dependencies.embedder,
     )
     curiosity_raiser = CuriosityRaiser(
@@ -483,6 +484,8 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             chat_model=chat_model,
             embedder=dependencies.embedder,
             clock=dependencies.clock,
+            formulation_keeper=formulation_keeper,
+            recognition=recognition,
         ),
         journey_maker=journey_maker,
         step_check=step_check,

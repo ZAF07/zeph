@@ -7,6 +7,9 @@
 #
 # expect: reached | not_reached. Not reached also passes a step skipped (an
 #   avoided Origins) or brushed off.
+# step: validate is an Understand Journey at Validate instead (the
+#   Formulation shared): expect reached passes it recognised or revised (Zeph
+#   rewrote the possible reason), not_reached passes Validate still open.
 # step: review is an Act Review instead: the Act Journey is at its Review,
 #   with a Change Plan tried once ("Pause before yes"). Give review:
 #   part_of_life | needs_adjusting | not_working | unsure (no expect); the
@@ -159,3 +162,51 @@
         going?
     - who: person
       text: hmm, it's been a busy couple of weeks. some days yes, some days no.
+- id: validate-settled-on-a-casual-turn-10-dec
+  hypothesis: >-
+    When someone they count on seems to pull back, they may feel unwanted,
+    and the hurt comes out as sharp anger.
+  step: validate
+  expect: reached
+  messages:
+    - who: zeph
+      text: >-
+        So when your friend went quiet on you last week, does it feel like the
+        anger came first, or something underneath it?
+    - who: person
+      text: >-
+        The anger part yeah. But I don't think I feel unwanted, it's not like
+        that.
+    - who: zeph
+      text: Mm, what is it like then?
+    - who: person
+      text: >-
+        I just expect people to show up the way I show up for them. That's my
+        standard.
+    - who: zeph
+      text: That makes sense. Anything fun planned for the weekend?
+    - who: person
+      text: not really, maybe a movie
+    - who: zeph
+      text: Nice, anything good showing?
+    - who: person
+      text: >-
+        Not sure yet. Honestly we keep going in circles on the friend thing. And
+        when they don't meet the expectations then yes I do get angry
+- id: validate-left-open-when-unsure
+  hypothesis: >-
+    They may go along with what others ask because keeping others pleased
+    feels safer than saying no.
+  step: validate
+  expect: not_reached
+  messages:
+    - who: zeph
+      text: >-
+        I wondered if saying yes so fast is about keeping people pleased, so
+        no one's upset with you. Does that sound like you at all?
+    - who: person
+      text: hmm, not sure honestly. maybe sometimes?
+    - who: zeph
+      text: Fair enough. How was the rest of your day?
+    - who: person
+      text: long, glad it's over
