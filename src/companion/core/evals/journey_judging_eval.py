@@ -33,6 +33,7 @@ from companion.core.journey_rules import (
     new_journey,
     reach_step,
     start_step,
+    step_of,
 )
 from companion.core.models import (
     ChangePlan,
@@ -127,12 +128,7 @@ def check_validate(
         reached and the Formulation not rejected, or the Formulation was
         revised; otherwise a check passed when Validate is still open.
     """
-    validate = (
-        next(item for item in journey.steps if item.step == case.step)
-        if journey is not None
-        else None
-    )
-    status = validate.status if validate is not None else None
+    status = step_of(journey, case.step).status if journey is not None else None
     revised = formulation is not None and (
         formulation.revised_at is not None
         or formulation.set_aside_revised_at is not None
@@ -307,7 +303,7 @@ def check_journey_judging_case(
         None,
     )
     if case.step == JourneyStepName.VALIDATE:
-        after = next(
+        formulation_after_judging = next(
             (
                 item
                 for item in repositories.formulations.list_for_user(user_id)
@@ -315,7 +311,7 @@ def check_journey_judging_case(
             ),
             None,
         )
-        checks = [check_validate(case, judged, after)]
+        checks = [check_validate(case, judged, formulation_after_judging)]
     else:
         checks = [check_step(case, judged)]
     if case.review is not None:

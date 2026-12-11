@@ -243,15 +243,18 @@ class AppliedJudgement:
             step changed it; None otherwise.
         formulation: The Formulation whose status changed, when Validate
             was rejected; None otherwise.
-        revise: Whether the Formulation is to be rewritten, when Validate
-            was revised; the Journey is left as it is until then.
+        needs_revision: Whether the Formulation is to be rewritten, when
+            Validate was revised; the Journey is left as it is until then.
+        keeps_points: Whether the Recognition points judged are kept, when
+            Validate was recognised on their words.
     """
 
     journey: Journey | None
     reflection: Reflection | None = None
     change_plan: ChangePlan | None = None
     formulation: Formulation | None = None
-    revise: bool = False
+    needs_revision: bool = False
+    keeps_points: bool = False
 
 
 def list_items_raised(
@@ -689,7 +692,8 @@ def apply_validate_ending(
         now: The current time.
 
     Returns:
-        Recognised: Validate reached on their words, so Recognise is next.
+        Recognised: Validate reached on their words, so Recognise is next,
+        its Recognition points to be kept.
         Rejected: Validate reached on their words, the Journey ended and
         the Formulation Set aside for good. Revised: the Journey as it is,
         marked to be rewritten. Anything else: the Journey as it is.
@@ -698,13 +702,14 @@ def apply_validate_ending(
     context = judgement.outcome_context
     if judgement.answer == JourneyAnswer.RECOGNISED:
         return AppliedJudgement(
-            journey=validate_recognised(journey, quote, context, now)
+            journey=validate_recognised(journey, quote, context, now),
+            keeps_points=True,
         )
     if judgement.answer == JourneyAnswer.REJECTED:
         ended, set_aside = rejected(journey, formulation, quote, context, now)
         return AppliedJudgement(journey=ended, formulation=set_aside)
     if judgement.answer == JourneyAnswer.REVISED:
-        return AppliedJudgement(journey=journey, revise=True)
+        return AppliedJudgement(journey=journey, needs_revision=True)
     return AppliedJudgement(journey=journey)
 
 
@@ -1036,7 +1041,7 @@ class JourneyJudge:
         snapshot: UserSnapshot,
         conversation_id: UUID,
         messages: list[ConversationMessage],
-    ) -> None:
+    ) -> frozenset[UUID]:
         """Judge and apply the Journey items raised in an ended Conversation.
 
         No call is made when none was raised. An unreadable answer is asked
@@ -1054,12 +1059,17 @@ class JourneyJudge:
             snapshot: The User whose Conversation it was.
             conversation_id: The ended Conversation.
             messages: Its messages, oldest first.
+
+        Returns:
+            The Journeys whose Validate was recognised here: their Recognition
+            points were judged over the whole Conversation, so the final sweep
+            leaves them alone.
         """
         repositories = self._repositories
         user_id = snapshot.user.id
         asked = repositories.journeys.list_asked_in(conversation_id)
         if not asked:
-            return
+            return frozenset()
         items = list_items_raised(
             repositories.journeys.list_for_user(user_id),
             {
@@ -1069,7 +1079,7 @@ class JourneyJudge:
             [ask.journey_step_id for ask in asked],
         )
         if not items:
-            return
+            return frozenset()
         now = self._clock.now()
         last_said_at = max(
             (
@@ -1088,7 +1098,7 @@ class JourneyJudge:
         ]
         items = dict(enumerate(left, start=1))
         if not items:
-            return
+            return frozenset()
         judged_journey_ids = {item.journey.id for item in items.values()}
         gap_notes = describe_gap_notes_for(
             repositories,
@@ -1124,6 +1134,11 @@ class JourneyJudge:
             self._finish_validate(
                 snapshot, conversation_id, messages, context_size, follow_up
             )
+        return frozenset(
+            follow_up.journey.id
+            for follow_up in follow_ups
+            if follow_up.judgement.answer == JourneyAnswer.RECOGNISED
+        )
 
     def _with_points(self, item: JourneyItem) -> JourneyItem:
         """Add the Recognition points kept to an Understand Journey's Validate.
@@ -1227,8 +1242,8 @@ class JourneyJudge:
             now: The current time.
 
         Returns:
-            Each Validate ending recognised with points, or revised, left to
-            finish once the Journeys are saved.
+            Each Validate ending recognised or revised, left to finish once the
+            Journeys are saved.
         """
         limits = limits_from(snapshot.settings)
         ask_again_at = day_span(snapshot.today, snapshot.user.time_zone)[1]
@@ -1273,8 +1288,7 @@ class JourneyJudge:
                     judgement is not None
                     and item.formulation is not None
                     and applied.journey is not None
-                    and (applied.revise or judgement.points)
-                    and understand_answer_applied(item.step.step, judgement)
+                    and (applied.needs_revision or applied.keeps_points)
                 ):
                     follow_ups.append(
                         ValidateFollowUp(applied.journey, item.formulation, judgement)

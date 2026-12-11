@@ -19,7 +19,7 @@ goal and each try keep the exchange they were said in.
 """
 
 import logging
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from uuid import UUID
 
 from companion.core.act_planner import open_act_journey
@@ -253,17 +253,26 @@ class StepCheck:
         if needs_model_call(step.step):
             self._judge(snapshot, conversation_id, journey, formulation, step.step)
 
-    def final_sweep(self, snapshot: UserSnapshot, conversation_id: UUID) -> None:
+    def final_sweep(
+        self,
+        snapshot: UserSnapshot,
+        conversation_id: UUID,
+        checked_at_the_end: Collection[UUID] = frozenset(),
+    ) -> None:
         """Check the Recognition points once more as a Conversation ends.
 
         Each Understand Journey planned in the Conversation whose next step
-        is Recognise is judged at Recognise, then every Formulation at
-        Recognise is recognised if its points are met, so one that new
-        Observations made Supported and relevant has Recognise reached too.
+        is Recognise is judged at Recognise, but for one Journey judging
+        already recognised at Validate (it judged the points over the whole
+        Conversation). Then every Formulation at Recognise is recognised if
+        its points are met, so one that new Observations made Supported and
+        relevant has Recognise reached too.
 
         Args:
             snapshot: The User whose Conversation ended.
             conversation_id: The ended Conversation.
+            checked_at_the_end: The Journeys Journey judging recognised at
+                Validate in this Conversation.
         """
         planned = {
             plan.journey_id
@@ -281,6 +290,7 @@ class StepCheck:
             )
             if (
                 journey.id in planned
+                and journey.id not in checked_at_the_end
                 and formulation is not None
                 and is_at_recognise(journey)
             ):

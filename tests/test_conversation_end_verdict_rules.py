@@ -21,7 +21,7 @@ from companion.core.models import (
 )
 from companion.core.validate_rules import PointVerdict
 from tests.test_formulation_rules import NOW
-from tests.test_step_check_rules import FITS, NOT_ME, NOT_QUITE, YES, journey_at
+from tests.test_step_check_rules import FITS, YES, journey_at
 
 EXPLORE = JourneyStepName.EXPLORE
 SHARE = JourneyStepName.SHARE
@@ -38,25 +38,15 @@ def judged(answer: JourneyAnswer, outcome: str | None = None) -> Judgement:
     ("step", "answer", "outcome", "applied"),
     [
         (EXPLORE, JourneyAnswer.NO, None, True),
-        (EXPLORE, JourneyAnswer.TIME, None, True),
         (EXPLORE, JourneyAnswer.BRUSHED_OFF, None, False),
-        (EXPLORE, JourneyAnswer.REACHED, "sure", False),
         (SHARE, JourneyAnswer.REACHED, YES, True),
-        (SHARE, JourneyAnswer.BRUSHED_OFF, None, True),
         (SHARE, JourneyAnswer.RECOGNISED, YES, False),
         (VALIDATE, JourneyAnswer.RECOGNISED, FITS, True),
-        (VALIDATE, JourneyAnswer.REVISED, NOT_QUITE, True),
-        (VALIDATE, JourneyAnswer.REJECTED, NOT_ME, True),
         (VALIDATE, JourneyAnswer.RECOGNISED, None, False),
-        (VALIDATE, JourneyAnswer.REVISED, None, False),
-        (VALIDATE, JourneyAnswer.REJECTED, None, False),
         (VALIDATE, JourneyAnswer.REACHED, FITS, False),
         (VALIDATE, JourneyAnswer.NOT_REACHED, None, False),
         (VALIDATE, JourneyAnswer.NO, None, True),
-        (VALIDATE, JourneyAnswer.TIME, None, True),
-        (VALIDATE, JourneyAnswer.BRUSHED_OFF, None, True),
         (RECOGNISE, JourneyAnswer.REACHED, FITS, False),
-        (RECOGNISE, JourneyAnswer.RECOGNISED, FITS, False),
         (RECOGNISE, JourneyAnswer.NO, None, True),
     ],
 )

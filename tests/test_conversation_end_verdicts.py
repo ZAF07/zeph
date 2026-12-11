@@ -127,6 +127,27 @@ def test_validate_settled_on_casual_turns_is_recognised_with_its_points_at_the_e
     assert any(FIRST in line["text"] for line in context["exchange"])
 
 
+def test_recognised_at_the_end_is_not_swept_at_recognise_again(world: World) -> None:
+    _, journey_id = at_validate(world)
+    validate_then_casual(world, FIRST, SECOND)
+
+    end_with_judging(
+        world,
+        judging_answer("recognised", RECOGNISES, "a real moment", ALL_THREE[:2]),
+    )
+
+    assert len(world.chat_model.step_check_calls) == 0
+    assert [row["point"] for row in recognition_points(world)] == [
+        "connects",
+        "recognises",
+    ]
+    journey = stored_journey(world, journey_id)
+    assert step_status(journey, JourneyStepName.VALIDATE) == JourneyStepStatus.REACHED
+    assert step_status(journey, JourneyStepName.RECOGNISE) == (
+        JourneyStepStatus.PENDING
+    )
+
+
 def test_revised_at_conversation_end_rewrites_it_and_goes_back_to_explore(
     world: World,
 ) -> None:
