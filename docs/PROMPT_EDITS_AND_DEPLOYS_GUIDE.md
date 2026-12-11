@@ -640,6 +640,8 @@ Until you do, the model keeps answering "struggling", and code reads `"strugglin
 
 Without them, the Understand planner isn't told that Hurting is no reason to hold back. Code still sends a plan that holds back without a valid reason back once, then to Casual, logged.
 
+**Done in prod (11 Dec 2026, at the owner's request):** after the deploy, prod was at 0183 and the log said "Kept the stored" for these two prompts only. The changes above were added by one guarded SQL update over `ssh zeph-deploy` (only if the stored texts were still `0aac34ed…` and `dd10b8fd…`). New stored hashes: `understanding_prompt` `4c5b90e9…`, `understand_stage_planner_prompt` `0a5efc67…`, `updated_by` the owner. Backups and merged texts are in `.scratch/moment-to-journey/prod-prompt-copies/`. Nothing left to paste.
+
 ### 0179: Promised Topics (11 Dec 2026)
 
 0179 reloads `curiosity_keeping_prompt` only if you never edited it (moment-to-journey issue 03). Checked read-only on 11 Dec 2026: prod's copy is still the plain seed text (hash `5b69e224…`, prod at 0176; issue 02's 0178 doesn't touch it), so it loads by itself and there is nothing to merge. If you edit it before this deploys, keep your edit and add by hand, just above "Answer with JSON only":
