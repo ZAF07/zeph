@@ -908,7 +908,7 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
             "How the Casual Planner weighs what a reply could do. It runs after the "
             "Understanding, and the Reply follows what it picks."
         ),
-        max_length=40_000,
+        max_length=60_000,
     ),
     EditableSetting(
         CASUAL_PLANNER_MODEL.key,

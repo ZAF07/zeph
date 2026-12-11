@@ -45,6 +45,7 @@ from companion.core.models import (
     HelplineDetails,
     HoldBackReason,
     JourneyStatus,
+    LearningAimPurpose,
     LearningAimShape,
     LearningAimSource,
     LearningAimStatus,
@@ -645,7 +646,10 @@ class UnderstandingShapeResponse(BaseModel):
 
 
 class LearningAimShapeResponse(BaseModel):
-    """A Casual Plan's Learning Aim shape: source, status, counts; never words."""
+    """A Casual Plan's Learning Aim shape: never words.
+
+    It holds the source, the status, the counts and the purpose.
+    """
 
     source: LearningAimSource
     status: LearningAimStatus
@@ -653,12 +657,14 @@ class LearningAimShapeResponse(BaseModel):
     brushed_off: bool
     learned: int
     missing: int
+    purpose: LearningAimPurpose | None
 
 
 class CasualPlanShapeResponse(BaseModel):
     """The shape of a Casual Plan: the Need, Move names, counts and Read facts.
 
-    Never any words.
+    Also what the reply does with the chat's Lead and the waiting Promised
+    Topic. Never any words.
     """
 
     need: str
@@ -678,6 +684,9 @@ class CasualPlanShapeResponse(BaseModel):
     curiosity_asked: bool | None
     learning_aim: LearningAimShapeResponse | None
     opening: str | None
+    lead: str | None
+    lead_held_back_without_reason: bool
+    promised_topic: str | None
 
 
 class CheckInShapeResponse(BaseModel):
@@ -1155,6 +1164,9 @@ def to_casual_plan_shape_response(shape: CasualPlanShape) -> CasualPlanShapeResp
             else None
         ),
         opening=shape.opening.value if shape.opening else None,
+        lead=shape.lead,
+        lead_held_back_without_reason=shape.lead_held_back_without_reason,
+        promised_topic=shape.promised_topic,
     )
 
 
@@ -1176,6 +1188,7 @@ def to_learning_aim_shape_response(
         brushed_off=shape.brushed_off,
         learned=shape.learned,
         missing=shape.missing,
+        purpose=shape.purpose,
     )
 
 

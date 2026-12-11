@@ -213,29 +213,33 @@ def moves_the_step(form: StagePlanForm) -> bool:
 
 
 def valid_not_now_reason(
-    form: StagePlanForm, overwhelmed: bool, promised_topic_waits: bool = False
+    form: StagePlanForm,
+    overwhelmed: bool,
+    promised_topic_waits: bool = False,
+    lead_waits: bool = False,
 ) -> NotNowReason | None:
     """Keep a plan's "not now" reason only when code agrees it holds.
 
     Overwhelmed holds only while the Understanding reads them as Overwhelmed,
-    and "a Promised Topic comes first" only while one waits; otherwise each
-    counts as no reason.
+    "a Promised Topic comes first" only while one waits, and "a Lead comes
+    first" only while one waits; otherwise each counts as no reason.
 
     Args:
         form: The Stage Planner's form.
         overwhelmed: Whether the Understanding reads them as Overwhelmed.
         promised_topic_waits: Whether a Promised Topic waits to be raised.
+        lead_waits: Whether a Lead waits to be asked.
 
     Returns:
         The reason; None for none, for Overwhelmed when they aren't, or for
-        a Promised Topic first when none waits.
+        a Promised Topic or a Lead first when none waits.
     """
-    if form.not_now_reason == NotNowReason.OVERWHELMED and not overwhelmed:
-        return None
-    if (
-        form.not_now_reason == NotNowReason.PROMISED_TOPIC_FIRST
-        and not promised_topic_waits
-    ):
+    holds = {
+        NotNowReason.OVERWHELMED: overwhelmed,
+        NotNowReason.PROMISED_TOPIC_FIRST: promised_topic_waits,
+        NotNowReason.LEAD_FIRST: lead_waits,
+    }
+    if form.not_now_reason is None or not holds.get(form.not_now_reason, True):
         return None
     return form.not_now_reason
 
@@ -247,14 +251,15 @@ def plan_or_hold_back(
     must_move: bool,
     overwhelmed: bool,
     promised_topic: str = "",
+    lead: str = "",
 ) -> StagePlanForm | HeldBack | None:
     """Ask a Stage Planner for a plan that moves the step or validly holds back.
 
     A plan with no valid "not now" reason (`valid_not_now_reason`) that
     doesn't move the step is asked for once more, with a note; if it still
     doesn't, the Journey is held back without a valid reason. A plan that is
-    used never carries a "not now" reason. While a Promised Topic waits, the
-    planner is told so and may hold back for it.
+    used never carries a "not now" reason. While a Promised Topic or a Lead
+    waits, the planner is told so and may hold back for it.
 
     Args:
         ask_planner: Makes the planner's call with a description and reads
@@ -267,17 +272,20 @@ def plan_or_hold_back(
             which makes Overwhelmed a valid reason.
         promised_topic: The note on the waiting Promised Topic
             (`describe_promised_topic_for_stage_planner`); "" for none.
+        lead: The note on the waiting Lead
+            (`describe_lead_for_stage_planner`); "" for none.
 
     Returns:
         The plan to use; a HeldBack for a valid "not now" or a plan held
         back twice; None when the first call failed or can't be read.
     """
-    if promised_topic:
-        description = f"{description}\n\n{promised_topic}"
+    for note in (promised_topic, lead):
+        if note:
+            description = f"{description}\n\n{note}"
     form = ask_planner(description)
     if form is None:
         return None
-    reason = valid_not_now_reason(form, overwhelmed, bool(promised_topic))
+    reason = valid_not_now_reason(form, overwhelmed, bool(promised_topic), bool(lead))
     if reason is not None:
         return HeldBack(journey_id, reason)
     if not must_move or moves_the_step(form):
@@ -287,7 +295,9 @@ def plan_or_hold_back(
     )
     if retried is None:
         return HeldBack(journey_id, None)
-    retried_reason = valid_not_now_reason(retried, overwhelmed, bool(promised_topic))
+    retried_reason = valid_not_now_reason(
+        retried, overwhelmed, bool(promised_topic), bool(lead)
+    )
     if retried_reason is not None:
         return HeldBack(journey_id, retried_reason)
     if moves_the_step(retried):

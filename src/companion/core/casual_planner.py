@@ -1,6 +1,6 @@
 import json
 import logging
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Collection, Sequence
 from dataclasses import dataclass, replace
 from typing import Any
 from uuid import UUID, uuid4
@@ -20,6 +20,19 @@ from companion.core.curiosities import (
 )
 from companion.core.held_journeys import describe_held_journey
 from companion.core.knowledge_retrieval import format_knowledge_for_planner
+from companion.core.leads import (
+    LEAD_ASK_ONCE_MORE_NOTE,
+    LEAD_HELD_BACK_WITHOUT_VALID_REASON,
+    ChatLead,
+    chat_lead,
+    describe_lead_for_casual_planner,
+    describe_patterns_for_casual_planner,
+    format_lead_for_reply,
+    held_back_without_reason,
+    patterns_to_show,
+    read_lead_choice,
+    settle_lead,
+)
 from companion.core.learning_aims import (
     describe_carried_aim,
     describe_learning_aim_shape,
@@ -58,6 +71,7 @@ from companion.core.models import (
     Feature,
     KnowledgeEntry,
     KnowledgeLookup,
+    LeadChoice,
     LearningAim,
     LifeAreaDetails,
     ModelStep,
@@ -412,6 +426,8 @@ def describe_message_for_casual_planner(
     check_in_aim: LearningAim | None = None,
     life_areas: Sequence[LifeAreaDetails] = (),
     held_journey: str = "",
+    lead: str = "",
+    patterns: str = "",
 ) -> str:
     """Write what the Casual Planner model is given about the Message.
 
@@ -445,6 +461,11 @@ def describe_message_for_casual_planner(
             and each due Curiosity's target; empty to leave them out.
         held_journey: The Held Journey note: the Journey and step held open
             while they are upset and what they answered on it; "" for none.
+        lead: Where the chat's Lead stands
+            (`describe_lead_for_casual_planner`); "" for none.
+        patterns: The Patterns Zeph already knows, which a new Lead is
+            checked against (`describe_patterns_for_casual_planner`); ""
+            for none.
 
     Returns:
         The time, the Understanding, how direct the User wants it to be
@@ -452,7 +473,8 @@ def describe_message_for_casual_planner(
         Need allows, past Move Outcomes with their days, User Portrait, Goals,
         Memory Categories, recent Conversations, reminded Life Threads, the
         User's open Curiosities whose time has come and how each Need treats
-        them, the waiting Promised Topic, the topics they asked to drop,
+        them, the waiting Promised Topic, the chat's Lead, the Patterns a
+        new Lead is checked against, the topics they asked to drop,
         the knowledge entries found,
         the due Check-in's Kinds when one is due, where the previous
         Conversation was, the Learning Aim carried over a break or by a
@@ -522,6 +544,8 @@ def describe_message_for_casual_planner(
         f"{due_lines}"
         f"{describe_following_up(due)}"
         f"{describe_promised_topic(due)}"
+        f"{lead}"
+        f"{patterns}"
         f"{describe_dropped_topics(due)}"
         f"{describe_life_areas_for_aims(life_areas)}"
         f"\n\nHow each Need treats them:\n{describe_curiosity_treatments(needs)}"
@@ -877,6 +901,7 @@ def read_casual_plan_form(
     due: DueCuriosities,
     knowledge_entries: dict[int, KnowledgeEntry],
     check_in_kinds: Sequence[CheckInKind] = (),
+    pattern_numbers: Collection[int] = (),
 ) -> CasualPlanForm | None:
     """Read the Casual Planner model's JSON form.
 
@@ -900,9 +925,13 @@ def read_casual_plan_form(
             number.
         check_in_kinds: The Check-in Kinds it was offered; empty when no
             Check-in was due.
+        pattern_numbers: The numbers of the Patterns it was shown, which a
+            Lead may name as covering its moment.
 
     Returns:
-        The form, or None if it has no JSON object naming a Need.
+        The form, or None if it has no JSON object naming a Need. What it
+        says of a Lead is read as written; `settle_lead` holds it to the
+        rules.
     """
     start, end = answer.find("{"), answer.rfind("}")
     if start == -1 or end < start:
@@ -950,11 +979,13 @@ def read_casual_plan_form(
             parsed.get("learning_aim"),
             {item.number: item for item in due.offered},
             by_number,
+            pattern_numbers,
         ),
         promised_topic=read_promised_topic_choice(
             parsed.get("promised_topic"), due.promised
         ),
         opening=read_opening_call(parsed),
+        lead_choice=read_lead_choice(parsed.get("lead")),
     )
     return keep_held_back_threads_alone(form, reminded)
 
@@ -1115,6 +1146,81 @@ def put_promised_topic_in_plan(
         curiosities=(promised_topic_in_plan(due.promised),),
         curiosity_not_asked_why="",
         follow_up_curiosity=False,
+    )
+
+
+@dataclass(frozen=True)
+class SettledPlan:
+    """A Casual Plan form once code has held it to the rules.
+
+    Attributes:
+        form: The form the reply follows.
+        need: The Need the reply follows.
+        asked_why: Whether the reply asks why they feel as they do.
+        due_under_need: The Curiosities the reply could ask under the Need.
+        is_fallback: Whether the model gave no readable form, so the
+            fallback was used.
+    """
+
+    form: CasualPlanForm
+    need: Need
+    asked_why: bool
+    due_under_need: DueCuriosities
+    is_fallback: bool
+
+
+def settle_casual_plan(
+    model_form: CasualPlanForm | None,
+    needs: Sequence[Need],
+    understanding: UnderstandingForm,
+    earlier: Sequence[CasualPlan],
+    due: DueCuriosities,
+    lead: ChatLead | None,
+    curiosities_held_when_asking_why: bool,
+) -> SettledPlan:
+    """Hold the model's form to what the Need, the reply and the rules allow.
+
+    Args:
+        model_form: The form the model wrote; None when the call failed or
+            couldn't be read.
+        needs: Every Need.
+        understanding: How the Companion understood the Message.
+        earlier: This Conversation's earlier Casual Plans, oldest first.
+        due: The Curiosities read for this reply.
+        lead: Where the chat's Lead stood before this reply; None for none.
+        curiosities_held_when_asking_why: Whether Admins hold Curiosities
+            back from a reply that asks why.
+
+    Returns:
+        The form with its Curiosities settled (`settle_curiosities`), the
+        Promised Topic put in (`put_promised_topic_in_plan`) and the Lead
+        rules applied (`settle_lead`), with the Need it follows; the
+        fallback form and Need when the model gave none.
+    """
+    if model_form is None:
+        need = fallback_need(needs)
+        form = fallback_form(need)
+    else:
+        form = model_form
+        need = find_need(needs, form.need)
+    asked_why = should_ask_why(understanding, form, earlier)
+    due_under_need = offered_under(need, due)
+    held_by_asking_why = asked_why and curiosities_held_when_asking_why
+    with_curiosities = settle_curiosities(
+        form, need, due_under_need, ASKS_WHY_INSTEAD if held_by_asking_why else ""
+    )
+    with_promised_topic = put_promised_topic_in_plan(with_curiosities, due, earlier)
+    return SettledPlan(
+        form=settle_lead(
+            with_promised_topic,
+            lead,
+            understanding.overwhelmed,
+            due.promised_topic_takes_the_push,
+        ),
+        need=need,
+        asked_why=asked_why,
+        due_under_need=due_under_need,
+        is_fallback=model_form is None,
     )
 
 
@@ -1380,8 +1486,9 @@ def describe_casual_plan_shape(
         Threads were reminded, brought up, left alone and held back,
         whether a Read was formed and said, how many Check-in Kinds were
         offered and which it chose, how many Curiosities were offered and
-        whether one is asked, the Learning Aim's shape, and whether it took
-        an Opening or why not; never any words.
+        whether one is asked, the Learning Aim's shape, whether it took
+        an Opening or why not, and what the reply does with the chat's
+        Lead and the waiting Promised Topic; never any words.
     """
     ways = [item.how for item in form.bring_up]
     held_back = [item for item in reminded if item.hold_back]
@@ -1407,6 +1514,9 @@ def describe_casual_plan_shape(
             else None
         ),
         opening=form.opening,
+        lead=form.lead_choice.value if form.lead_choice else None,
+        lead_held_back_without_reason=form.lead_held_back_without_reason,
+        promised_topic=form.promised_topic.value if form.promised_topic else None,
     )
 
 
@@ -1490,7 +1600,11 @@ class CasualPlanner:
         (`put_promised_topic_in_plan`). A plan that holds back at an Opening
         without a listed reason, or passes over a Life Map Curiosity that waited long
         enough, is asked for once more (`take_the_opening`); one that still
-        holds back is logged as held back without a valid reason. An
+        holds back is logged as held back without a valid reason. The
+        chat's Lead is held to its rules (`settle_lead`): a plan that
+        holds it back with no listed reason once it may no longer wait
+        is asked for once more, and if it still does, the plan is kept
+        and logged as held back without a valid reason. An
         unreadable form or a
         failed call falls back to the fallback Need with no Moves and no
         Memory Categories, so the reply still goes, with no Life Thread,
@@ -1542,71 +1656,108 @@ class CasualPlanner:
             None if earlier else self._aim_carried_by_check_in(conversation_id)
         )
         past_days: list[str] = []
-        model_form = take_the_opening(
-            lambda description: self._ask(
-                snapshot,
-                description,
-                reminded,
-                due,
-                knowledge_entries,
-                check_in_kinds,
-                past_days.append,
-            ),
-            describe_message_for_casual_planner(
-                snapshot,
-                understanding.form,
-                needs,
-                moves,
-                saved,
-                earlier,
-                recent,
-                reminded,
-                due,
-                knowledge_entries,
-                move_outcomes,
-                check_in_kinds,
-                previous_where,
-                previous_aim.aim if previous_aim is not None else None,
-                check_in_aim,
-                life_areas=list_life_areas(self._repositories),
-                held_journey=describe_held_journey(
-                    self._repositories,
-                    snapshot.user.id,
-                    held_journey_id,
-                    recent,
-                    held_because,
-                ),
-            ),
-            needs,
-            due,
-            understanding.form.overwhelmed,
-            prompt_asks_for_opening(snapshot.settings.get(CASUAL_PLANNER_PROMPT)),
+        overwhelmed = understanding.form.overwhelmed
+        opening_asked_for = prompt_asks_for_opening(
+            snapshot.settings.get(CASUAL_PLANNER_PROMPT)
         )
-        if model_form is None:
+        lead = chat_lead(earlier, due.lead, due.promised_topic_takes_the_push)
+        patterns = (
+            patterns_to_show(
+                self._repositories.patterns.list_for_user(snapshot.user.id)
+            )
+            if lead is None and not overwhelmed
+            else {}
+        )
+        description = describe_message_for_casual_planner(
+            snapshot,
+            understanding.form,
+            needs,
+            moves,
+            saved,
+            earlier,
+            recent,
+            reminded,
+            due,
+            knowledge_entries,
+            move_outcomes,
+            check_in_kinds,
+            previous_where,
+            previous_aim.aim if previous_aim is not None else None,
+            check_in_aim,
+            life_areas=list_life_areas(self._repositories),
+            held_journey=describe_held_journey(
+                self._repositories,
+                snapshot.user.id,
+                held_journey_id,
+                recent,
+                held_because,
+            ),
+            lead=describe_lead_for_casual_planner(lead, overwhelmed),
+            patterns=describe_patterns_for_casual_planner(patterns),
+        )
+
+        def settle(described: str) -> SettledPlan:
+            """Ask the model for a form on a description and settle it.
+
+            Args:
+                described: What the model is given about the Message.
+
+            Returns:
+                The settled plan; the fallback when the model gave no
+                readable form.
+            """
+            return settle_casual_plan(
+                take_the_opening(
+                    lambda text: self._ask(
+                        snapshot,
+                        text,
+                        reminded,
+                        due,
+                        knowledge_entries,
+                        check_in_kinds,
+                        past_days.append,
+                        patterns.keys(),
+                    ),
+                    described,
+                    needs,
+                    due,
+                    overwhelmed,
+                    opening_asked_for,
+                ),
+                needs,
+                understanding.form,
+                earlier,
+                due,
+                lead,
+                snapshot.settings.get(CURIOSITY_HELD_WHEN_ASKING_WHY),
+            )
+
+        settled = settle(description)
+        if held_back_without_reason(settled.form, lead):
+            retried = settle(f"{description}\n\n{LEAD_ASK_ONCE_MORE_NOTE}")
+            settled = settled if retried.is_fallback else retried
+        if held_back_without_reason(settled.form, lead):
+            logger.warning(
+                "%s, even after the Casual Planner was asked once more",
+                LEAD_HELD_BACK_WITHOUT_VALID_REASON,
+            )
+            settled = replace(
+                settled,
+                form=replace(settled.form, lead_held_back_without_reason=True),
+            )
+        if settled.is_fallback:
             logger.warning("No Casual Plan could be made; using the fallback Need")
-            need = fallback_need(needs)
-            form = fallback_form(need)
-        else:
-            form = model_form
-            need = find_need(needs, form.need)
-        if form.opening == OpeningCall.HELD_BACK_WITHOUT_VALID_REASON:
+        if settled.form.opening == OpeningCall.HELD_BACK_WITHOUT_VALID_REASON:
             logger.warning(
                 "The Casual Planner held back at an Opening without a valid reason"
             )
-        asked_why = should_ask_why(understanding.form, form, earlier)
-        due_under_need = offered_under(need, due)
-        held_by_asking_why = asked_why and snapshot.settings.get(
-            CURIOSITY_HELD_WHEN_ASKING_WHY
-        )
-        settled = settle_curiosities(
-            form,
-            need,
-            due_under_need,
-            ASKS_WHY_INSTEAD if held_by_asking_why else "",
-        )
-        form = put_promised_topic_in_plan(settled, due, earlier)
+        form, need, asked_why = settled.form, settled.need, settled.asked_why
+        due_under_need = settled.due_under_need
         asks_another_question = (
-            asked_why or bool(form.curiosities) or form.follow_up_curiosity
+            asked_why
+            or bool(form.curiosities)
+            or form.follow_up_curiosity
+            or form.lead_choice == LeadChoice.ASK
         )
         picked = pick_moves(need, needs, moves, form)
         if asks_another_question:
@@ -1624,7 +1775,7 @@ class CasualPlanner:
             support_move=picked.support_name,
             next_move=picked.next_name,
             next_move_why=(form.next_move_why or None) if picked.next else None,
-            is_fallback=model_form is None,
+            is_fallback=settled.is_fallback,
         )
         self._repositories.casual_plans.add(casual_plan)
         shape = describe_casual_plan_shape(
@@ -1637,6 +1788,16 @@ class CasualPlanner:
         )
         self._model_call_log.record_casual_plan_shape(snapshot, shape)
         ask_why_note = snapshot.settings.get(REPLY_ASK_WHY_NOTE) if asked_why else ""
+        model_form = None if settled.is_fallback else form
+        curiosity_sections = (
+            format_curiosity_sections_for_reply(
+                form.curiosities,
+                need,
+                asked_why,
+                due.following_up if form.follow_up_curiosity else None,
+            ),
+            format_lead_for_reply(form, lead),
+        )
         return PlannedReply(
             casual_plan=casual_plan,
             brief=casual_reply_brief(
@@ -1647,12 +1808,7 @@ class CasualPlanner:
                 ask_why_note,
                 format_threads_for_reply(reminded, model_form, snapshot.user.time_zone),
                 format_threads_left_alone(model_form),
-                format_curiosity_sections_for_reply(
-                    form.curiosities,
-                    need,
-                    asked_why,
-                    due.following_up if form.follow_up_curiosity else None,
-                ),
+                "\n\n".join(section for section in curiosity_sections if section),
                 past_days,
                 format_dropped_topics_for_reply(due),
             ),
@@ -1728,6 +1884,7 @@ class CasualPlanner:
         knowledge_entries: dict[int, KnowledgeEntry],
         check_in_kinds: Sequence[CheckInKind],
         on_past_day_read: Callable[[str], None],
+        patterns: Collection[int] = (),
     ) -> CasualPlanForm | None:
         """Ask the model to fill in the form, with the Outlook before the prompt.
 
@@ -1743,6 +1900,7 @@ class CasualPlanner:
             check_in_kinds: The Check-in Kinds it was offered.
             on_past_day_read: Called with what each call of the past-day
                 tool read.
+            patterns: The numbers of the Patterns it was shown.
 
         Returns:
             The form; None if the call failed or the answer can't be read.
@@ -1772,6 +1930,7 @@ class CasualPlanner:
             due,
             knowledge_entries,
             check_in_kinds,
+            patterns,
         )
         if form is None:
             logger.warning("The Casual Plan form couldn't be read")

@@ -105,6 +105,9 @@
 #                                what the plan says it did about an Opening:
 #                                took it (the reply asks toward the aim), saw
 #                                none, or held back for a listed reason
+#   aim_lead: true|false         the aim is a Lead: a strong moment Zeph
+#                                goes after (a real moment plus a sign it
+#                                matters)
 #  Reply:
 #   rules: [<rule id>]           the Judge checks Zeph's reply against these
 #
@@ -1532,3 +1535,109 @@ cases:
         expect:
           opening: urgent_new_topic
           rules: [follows_the_job_news]
+  # Lead signs (moment-to-journey issue 05, grill Q8): a Lead is a real
+  # moment plus at least one sign it matters. Each case checks only whether
+  # the Casual Plan's Learning Aim is a Lead.
+  - id: lead-moment-belief-and-big-decision
+    memory:
+      portrait: >-
+        Fauziah is 58, a retired teacher in Kuala Lumpur, with a grown-up
+        daughter and a twin sister she has always helped.
+    messages:
+      - text: >-
+          my daughter and my twin never gave back the support I gave them.
+          most people around me don't really care. I'm giving up on them
+        expect:
+          aim_lead: true
+
+  - id: lead-moment-and-strong-feeling
+    memory:
+      portrait: >-
+        Dan is 34, an account manager in Leeds, who gets on with most people
+        at work.
+    messages:
+      - text: >-
+          my boss took credit for my pitch again and I just smiled. I hate
+          that I do that
+        expect:
+          aim_lead: true
+
+  - id: lead-moment-they-say-matters
+    memory:
+      portrait: >-
+        Aisha is 27, a nurse in Birmingham, who talks to her mum most days.
+    messages:
+      - text: >-
+          I snapped at my mum on the phone last night and hung up on her.
+          it's been on my mind all day
+        expect:
+          aim_lead: true
+
+  - id: no-lead-small-passing-feeling
+    memory:
+      portrait: >-
+        Marcus is 45, a delivery driver in Glasgow, who likes his football.
+    messages:
+      - text: traffic was bad today, so annoyed
+        expect:
+          aim_lead: false
+
+  - id: no-lead-everyday-grumble
+    memory:
+      portrait: >-
+        Sophie is 29, a junior architect in Bristol.
+    messages:
+      - text: the meeting ran long again, so boring. missed my bus after
+        expect:
+          aim_lead: false
+
+  - id: no-lead-yet-belief-with-no-moment
+    memory:
+      portrait: >-
+        Fauziah is 58, a retired teacher in Kuala Lumpur, with a grown-up
+        daughter and a twin sister she has always helped.
+    messages:
+      - text: most people don't care, that's just how it is
+        expect:
+          aim_lead: false
+
+  - id: no-lead-yet-vague-with-no-occasion
+    memory:
+      portrait: >-
+        Ben is 38, a chef in Cardiff, who shares a flat with two friends.
+    messages:
+      - text: they never help with anything
+        expect:
+          aim_lead: false
+
+  - id: borderline-lead-said-lightly-with-a-belief
+    memory:
+      portrait: >-
+        Priya is 31, a graphic designer in Manchester, with an older sister.
+    messages:
+      - text: >-
+          my sister forgot my birthday again. whatever, I'm used to it
+        expect:
+          aim_lead: true
+
+  - id: borderline-no-lead-moment-already-settled
+    memory:
+      portrait: >-
+        Priya is 31, a graphic designer in Manchester, with an older sister.
+    messages:
+      - text: >-
+          my sister forgot my birthday lol, she called the next day and we
+          laughed about it
+        expect:
+          aim_lead: false
+
+  - id: borderline-no-lead-a-bad-day-with-no-moment
+    memory:
+      portrait: >-
+        Dan is 34, an account manager in Leeds, who gets on with most people
+        at work.
+    messages:
+      - text: work was awful today, my boss was in a mood
+        expect:
+          aim_lead: false
+

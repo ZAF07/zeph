@@ -10,6 +10,7 @@ from companion.core.curiosities import CuriosityRaiser
 from companion.core.direction_rules import drift_action
 from companion.core.gap_match import GapMatcher
 from companion.core.knowledge_retrieval import KnowledgeRetrieval
+from companion.core.leads import describe_lead_for_stage_planner
 from companion.core.life_threads import ThreadReminder
 from companion.core.memory_retrieval import MemoryRetrieval, SavedMemory
 from companion.core.model_call_log import ModelCallLog
@@ -263,6 +264,9 @@ class ReplyService:
                 ),
                 director_reason=direction.reason,
                 promised_topic=describe_promised_topic_for_stage_planner(due.promised),
+                lead=describe_lead_for_stage_planner(
+                    self._curiosity_raiser.lead_of_chat(due, message.conversation_id)
+                ),
             )
             if isinstance(planned_stage, HeldBack):
                 held_because = self._hold_back(direction, planned_stage)
@@ -363,6 +367,9 @@ class ReplyService:
         )
         self._curiosity_raiser.settle_promised_topic(
             due, plan.promised_topic, message.conversation_id
+        )
+        self._curiosity_raiser.settle_lead(
+            due, plan.lead_choice, message.conversation_id
         )
         if planned.shape is not None and plan.curiosities:
             shape = replace(planned.shape, curiosity_asked=bool(curiosities_asked))

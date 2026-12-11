@@ -6,7 +6,7 @@ instead of deciding fresh each time. The last aim carries over a break and
 into a Check-in.
 """
 
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 from dataclasses import dataclass
 from typing import Any
 from uuid import UUID
@@ -34,6 +34,7 @@ SOURCE_WORDS = {
 PURPOSE_WORDS = {
     LearningAimPurpose.LIFE_MAP: "for the Life Map",
     LearningAimPurpose.NATURAL_CHAT: "for natural chat",
+    LearningAimPurpose.LEAD: "a Lead",
 }
 
 
@@ -85,14 +86,18 @@ def read_learning_aim(
     value: Any,
     curiosities_by_number: dict[int, NumberedCuriosity],
     threads_by_number: dict[int, RemindedThread],
+    pattern_numbers: Collection[int] = (),
 ) -> LearningAim | None:
     """Read the form's `learning_aim` field.
 
     An aim points at a due Curiosity only when it comes from one, and at a
     reminded Life Thread only when it comes from one, so at most one is
     set; a number not in the list shown is dropped and the aim kept. Its
-    life area is kept only for a Life Map aim. A purpose other than Life Map
-    or Natural chat, such as the retired Journey, reads as none.
+    life area is kept only for a Life Map aim. A purpose other than Life Map,
+    Natural chat or Lead, such as the retired Journey, reads as none. A Lead
+    keeps its moment (the aim's own words when it gives none); one that
+    names a Pattern it was shown as covering the moment is no Lead, and is
+    held for natural chat.
 
     Args:
         value: The field's value, e.g. {"aim": "...", "from":
@@ -101,6 +106,7 @@ def read_learning_aim(
         curiosities_by_number: The due Curiosities the model was shown, by
             number.
         threads_by_number: The Life Threads the model was shown, by number.
+        pattern_numbers: The numbers of the Patterns the model was shown.
 
     Returns:
         The aim; None if the value isn't an object with an aim, a known
@@ -130,6 +136,12 @@ def read_learning_aim(
         else None
     )
     purpose = read_learning_aim_purpose(value.get("purpose"))
+    covered = find_listed(
+        value.get("covered_by_pattern"), dict.fromkeys(pattern_numbers, True)
+    )
+    if purpose == LearningAimPurpose.LEAD and covered:
+        purpose = LearningAimPurpose.NATURAL_CHAT
+    is_lead = purpose == LearningAimPurpose.LEAD
     area = read_life_area(value.get("area"))
     life_area = area if purpose == LearningAimPurpose.LIFE_MAP else None
     return LearningAim(
@@ -145,6 +157,7 @@ def read_learning_aim(
         changed_because=read_changed_because(value.get("changed_because")),
         purpose=purpose,
         life_area=life_area,
+        moment=(read_form_text(value.get("moment")) or aim) if is_lead else "",
     )
 
 
@@ -171,12 +184,15 @@ def describe_purpose(aim: LearningAim) -> str:
         aim: The Learning Aim.
 
     Returns:
-        E.g. ", for the Life Map: money"; "" for one held before purposes.
+        E.g. ", for the Life Map: money", or ", a Lead: when she needed
+        support, they weren't there → she gives up on them"; "" for one
+        held before purposes.
     """
     if aim.purpose is None:
         return ""
     area = f": {aim.life_area.value}" if aim.life_area else ""
-    return f", {PURPOSE_WORDS[aim.purpose]}{area}"
+    moment = f": {aim.moment}" if aim.moment else ""
+    return f", {PURPOSE_WORDS[aim.purpose]}{area}{moment}"
 
 
 def format_learning_aim(aim: LearningAim) -> str:
@@ -212,8 +228,8 @@ def describe_learning_aim_shape(aim: LearningAim) -> LearningAimShape:
 
     Returns:
         Where it came from, its status, whether it changed in this reply and
-        whether because it was brushed off, and how many things were learned
-        and are still missing; never any words.
+        whether because it was brushed off, how many things were learned
+        and are still missing, and its purpose; never any words.
     """
     return LearningAimShape(
         source=aim.source,
@@ -222,6 +238,7 @@ def describe_learning_aim_shape(aim: LearningAim) -> LearningAimShape:
         brushed_off=aim.changed_because == BRUSHED_OFF,
         learned=len(aim.learned_so_far),
         missing=len(aim.still_missing),
+        purpose=aim.purpose,
     )
 
 

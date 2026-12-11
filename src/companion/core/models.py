@@ -1701,11 +1701,15 @@ class CuriosityPurpose(StrEnum):
     Every Curiosity saved since Curiosity purposes has one, with a Goal and
     a target; one saved before has none and still works until it closes.
     The only Journey ones were the Reflect and Act invitations, now retired:
-    none is written and the ones saved are closed.
+    none is written and the ones saved are closed. A Lead one carries a
+    Lead not found by its chat's end over to later chats (moment-to-journey
+    issue 05): its target is its moment, and code, never the due list,
+    puts it in a reply.
     """
 
     LIFE_MAP = "life_map"
     JOURNEY = "journey"
+    LEAD = "lead"
 
 
 class GuessKind(StrEnum):
@@ -1802,6 +1806,9 @@ class Curiosity:
         promise_put_offs: How many chats in a row a Promised Topic was
             raised and put off ("not today", or no answer); a new promise
             starts again from 0.
+        moment: A Lead's moment, as a situation → response guess (e.g.
+            "when she needed support, her daughter and twin weren't there
+            → she is giving up on them"); None for any other Curiosity.
     """
 
     id: UUID
@@ -1835,6 +1842,7 @@ class Curiosity:
     promised: bool = False
     raise_from: datetime | None = None
     promise_put_offs: int = 0
+    moment: str | None = None
 
 
 @dataclass(frozen=True)
@@ -1932,11 +1940,14 @@ class LearningAimPurpose(StrEnum):
     A Life Map one not learned by the Conversation's end becomes a
     Curiosity; a Natural chat one only keeps the chat flowing so the User
     opens up, and is never saved as a Curiosity. A Stage Planner holds its
-    step's aim on the Journey instead.
+    step's aim on the Journey instead. A Lead one goes after one more
+    Occasion of a strong moment they shared; not found by the
+    Conversation's end, it becomes a Lead Curiosity.
     """
 
     LIFE_MAP = "life_map"
     NATURAL_CHAT = "natural_chat"
+    LEAD = "lead"
 
 
 class LearningAimStatus(StrEnum):
@@ -1969,6 +1980,8 @@ class LearningAim:
         purpose: Why Zeph holds it; None for one held before purposes.
         life_area: The life area a Life Map one fills a gap in; None
             otherwise.
+        moment: A Lead's moment, as a situation → response guess; "" for
+            any other aim.
     """
 
     aim: str
@@ -1983,6 +1996,7 @@ class LearningAim:
     changed_because: str = ""
     purpose: LearningAimPurpose | None = None
     life_area: LifeArea | None = None
+    moment: str = ""
 
 
 @dataclass(frozen=True)
@@ -2002,6 +2016,9 @@ class CuriosityToRaise:
             asked and judged.
         promised: Whether it is a Promised Topic, which code put in the
             plan.
+        lead: Whether it is a Lead carried over from an earlier chat,
+            which code put in the plan.
+        moment: A Lead's moment; "" for any other.
     """
 
     curiosity_id: UUID
@@ -2014,6 +2031,27 @@ class CuriosityToRaise:
     guess_kind: GuessKind | None = None
     outcome: CuriosityOutcome | None = None
     promised: bool = False
+    lead: bool = False
+    moment: str = ""
+
+
+class LeadChoice(StrEnum):
+    """What a Casual Plan does with the chat's open Lead.
+
+    Asking for another Occasion, or reflecting one their story already
+    gave, is the push. The others are the listed reasons to wait; "not
+    asked" is a plan that gave none, which code allows only in the first
+    replies. A Promised Topic first is set by code, never the model.
+    """
+
+    ASK = "ask"
+    REFLECT = "reflect"
+    MID_STORY = "mid_story"
+    URGENT_NEW_TOPIC = "urgent_new_topic"
+    ASKED_TO_STOP = "asked_to_stop"
+    OVERWHELMED = "overwhelmed"
+    PROMISED_TOPIC_FIRST = "promised_topic_first"
+    NOT_ASKED = "not_asked"
 
 
 class PromisedTopicChoice(StrEnum):
@@ -2288,6 +2326,11 @@ class CasualPlanForm:
         opening: Whether the reply took an Opening to ask toward its
             Learning Aim, or why not; None when the plan didn't say (a
             fallback, or a prompt without the field).
+        lead_choice: What the reply does with the chat's open Lead; None
+            when no Lead is open.
+        lead_held_back_without_reason: Whether the Lead was due to be
+            asked and the plan, asked once more, still neither asked nor
+            gave a listed reason.
     """
 
     need: str
@@ -2316,6 +2359,8 @@ class CasualPlanForm:
     learning_aim: LearningAim | None = None
     promised_topic: PromisedTopicChoice | None = None
     opening: OpeningCall | None = None
+    lead_choice: LeadChoice | None = None
+    lead_held_back_without_reason: bool = False
 
 
 @dataclass(frozen=True)
@@ -3528,13 +3573,15 @@ class NotNowReason(StrEnum):
     Holding back means the reply goes Casual with the Journey held. A light
     mood, a short reply, the late hour or earlier plans that held back are
     never reasons. Overwhelmed counts only while the Understanding reads them
-    as Overwhelmed, and a Promised Topic comes first only while one waits.
+    as Overwhelmed, and a Promised Topic or a Lead comes first only while
+    one waits.
     """
 
     ASKED_TO_STOP = "asked_to_stop"
     URGENT_NEW_TOPIC = "urgent_new_topic"
     OVERWHELMED = "overwhelmed"
     PROMISED_TOPIC_FIRST = "promised_topic_first"
+    LEAD_FIRST = "lead_first"
 
 
 @dataclass(frozen=True)
@@ -3984,6 +4031,8 @@ class LearningAimShape:
         brushed_off: Whether it changed because the User brushed it off.
         learned: How many things Zeph has learned toward it.
         missing: How many things Zeph still wants to learn.
+        purpose: Why Zeph holds it; None for none, or on a shape saved
+            before this was recorded.
     """
 
     source: LearningAimSource
@@ -3992,6 +4041,7 @@ class LearningAimShape:
     brushed_off: bool
     learned: int
     missing: int
+    purpose: LearningAimPurpose | None = None
 
 
 @dataclass(frozen=True)
@@ -4032,6 +4082,13 @@ class CasualPlanShape:
         opening: Whether the reply took an Opening, or why not (the reason,
             or held back without a valid reason); None when the plan didn't
             say, or on a shape saved before this was recorded.
+        lead: What the reply does with the chat's open Lead ("ask",
+            "reflect" or the reason it waits); None when no Lead is open.
+        lead_held_back_without_reason: Whether the Lead was held back
+            without a valid reason, even after the planner was asked once
+            more.
+        promised_topic: What the reply does with the waiting Promised
+            Topic; None when none waits.
     """
 
     need: str
@@ -4051,6 +4108,9 @@ class CasualPlanShape:
     curiosity_asked: bool | None = None
     learning_aim: LearningAimShape | None = None
     opening: OpeningCall | None = None
+    lead: str | None = None
+    lead_held_back_without_reason: bool = False
+    promised_topic: str | None = None
 
 
 @dataclass(frozen=True)
