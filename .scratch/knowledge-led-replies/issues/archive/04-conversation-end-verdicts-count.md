@@ -63,4 +63,4 @@ None - can start immediately (on Track B, do 02 first)
 ## Completion
 
 - Completed: 2026-12-11
-- Commit: <to be filled in after merge>
+- Commit: 36b86665 (merge commit "Merge knowledge-led-replies issue 04: Conversation-end verdicts count …"; branch tip 87ea87ed)
