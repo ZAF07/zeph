@@ -497,7 +497,8 @@ def new_observation(
         now: When it is made.
 
     Returns:
-        The Observation, kept from that text.
+        The Observation, kept from that text; not judged for an Occasion,
+        so it counts once for its Conversation, as before Occasions.
     """
     return Observation(
         id=uuid4(),
@@ -508,6 +509,7 @@ def new_observation(
         source_excerpt=act_ask.quote,
         occurred_at=message.sent_at,
         created_at=now,
+        conversation_id=message.conversation_id,
     )
 
 

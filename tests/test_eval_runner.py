@@ -2756,6 +2756,80 @@ def test_an_observation_case_with_an_unreadable_answer_fails_the_quote_check(
     assert result["checks"][-1]["detail"] == "The step gave no readable answer."
 
 
+LET_DOWN_CASE = EvalCase(
+    key="let-down-by-two-people",
+    eval=EvalName.OBSERVATION,
+    content={
+        "messages": [
+            {
+                "who": "person",
+                "expect": "experience",
+                "occasion": "moment",
+                "text": "My daughter didn't visit when I was in hospital.",
+            },
+            {
+                "who": "person",
+                "expect": "belief",
+                "occasion": "none",
+                "text": "Most people don't care.",
+            },
+        ],
+    },
+)
+
+
+def test_an_observation_case_checks_each_messages_occasion(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(engine, LET_DOWN_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.OBSERVATION)
+    chat_model.script_observations(
+        json.dumps(
+            {
+                "observations": [
+                    {
+                        "message": 1,
+                        "type": "experience",
+                        "description": "Their daughter didn't visit.",
+                        "quote": "My daughter didn't visit",
+                        "occasion": None,
+                    },
+                    {
+                        "message": 2,
+                        "type": "belief",
+                        "description": "They think people don't care.",
+                        "quote": "Most people don't care",
+                        "occasion": "today",
+                    },
+                ]
+            }
+        )
+    )
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "fail"
+    assert [
+        (check["name"], check["passed"], check["detail"]) for check in result["checks"]
+    ] == [
+        ("Message 1: an experience Observation", True, "Gave: experience."),
+        ("Message 1: an Occasion", False, "Gave no Occasion."),
+        ("Message 2: a belief Observation", True, "Gave: belief."),
+        ("Message 2: no Occasion", False, "Gave Occasion: today."),
+        (
+            "Every quote is word for word",
+            True,
+            "Every quote is in the message it names.",
+        ),
+    ]
+
+
 SAYS_YES_CASE = EvalCase(
     key="says-yes-then-resents-it",
     eval=EvalName.FORMULATION,

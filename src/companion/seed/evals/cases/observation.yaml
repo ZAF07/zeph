@@ -5,6 +5,10 @@
 # behaviour, emotion, belief, value, preference or intention), or `none` for
 # small talk; Zeph's lines are always `none`.
 #
+# `occasion` (optional) checks the Observation it gives: `moment` when it
+# should tell one separate time it happened, `none` for a belief or a vague
+# line, `any` (or left out) for not checked.
+#
 # No Judge. Code checks each User message gave an Observation of its type, or
 # none, and that every quote the step wrote is word for word in its message
 # (read from the step's answer, since code drops a quote that isn't).
@@ -69,3 +73,66 @@
     - who: person
       expect: none
       text: ok cool, maybe tomorrow
+- id: two-people-let-her-down
+  messages:
+    - who: person
+      expect: experience
+      occasion: moment
+      text: >-
+        My daughter didn't visit once when I was in hospital in March. Not
+        once.
+    - who: zeph
+      expect: none
+      text: That sounds really lonely. Has it happened with anyone else?
+    - who: person
+      expect: experience
+      occasion: moment
+      text: >-
+        My twin forgot my birthday last week too. I've always been there for
+        both of them.
+    - who: person
+      expect: belief
+      occasion: none
+      text: Honestly most people don't care about anyone but themselves.
+- id: same-person-on-two-dates
+  messages:
+    - who: person
+      expect: experience
+      occasion: moment
+      text: >-
+        My sister didn't come when I was sick in March, and in June she
+        ignored my birthday completely.
+    - who: zeph
+      expect: none
+      text: Two times that hurt. How did you feel each time?
+    - who: person
+      expect: emotion
+      occasion: any
+      text: Hurt, and kind of stupid for expecting anything.
+- id: a-vague-line-has-no-occasion
+  messages:
+    - who: person
+      expect: belief
+      occasion: none
+      text: They never help me with anything, it's always on me.
+    - who: zeph
+      expect: none
+      text: That sounds tiring. Is there a time that stands out?
+    - who: person
+      expect: none
+      text: not really, just generally lol
+- id: the-same-moment-told-twice
+  messages:
+    - who: person
+      expect: experience
+      occasion: moment
+      text: When I was sick in March nobody came to see me.
+    - who: zeph
+      expect: none
+      text: That must have been hard. What was that like?
+    - who: person
+      expect: emotion
+      occasion: moment
+      text: >-
+        That time I was ill and totally alone still gets to me, I felt
+        invisible.

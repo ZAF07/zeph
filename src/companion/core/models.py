@@ -1261,6 +1261,16 @@ class Observation:
         thought: What they thought; None if they didn't say.
         emotion: What they felt; None if they didn't say.
         outcome: What came of it; None if they didn't say.
+        occasion: The one separate time it happened, e.g. "when she was
+            sick in March"; None for a belief, a vague line, or one not
+            judged.
+        occasion_judged: Whether the Observation step said if it is an
+            Occasion; False for those kept before Occasions, which count as
+            one Occasion per Conversation.
+        conversation_id: The Conversation it came from; None for an old one
+            whose message was gone before this was kept.
+        same_occasion_as: The Observation whose moment it tells again, as
+            the Pattern step said; None if it is its own.
     """
 
     id: UUID
@@ -1276,6 +1286,10 @@ class Observation:
     thought: str | None = None
     emotion: str | None = None
     outcome: str | None = None
+    occasion: str | None = None
+    occasion_judged: bool = False
+    conversation_id: UUID | None = None
+    same_occasion_as: UUID | None = None
 
 
 @dataclass(frozen=True)
@@ -1379,18 +1393,39 @@ class PatternToSave:
 
 
 @dataclass(frozen=True)
+class OccasionFacts:
+    """What counting Occasions needs to know about one Observation.
+
+    Attributes:
+        observation_id: The Observation.
+        occurred_at: When the User said it.
+        occasion: The one separate time it happened; None for none.
+        occasion_judged: Whether the Observation step said if it is an
+            Occasion.
+        conversation_id: The Conversation it came from; None if unknown.
+        same_occasion_as: The Observation whose moment it tells again; None
+            if it is its own.
+    """
+
+    observation_id: UUID
+    occurred_at: datetime
+    occasion: str | None = None
+    occasion_judged: bool = False
+    conversation_id: UUID | None = None
+    same_occasion_as: UUID | None = None
+
+
+@dataclass(frozen=True)
 class SupportingObservation:
     """What a Pattern's status needs to know about one supporting Observation.
 
     Attributes:
         pattern_id: The Pattern it supports.
-        situation: The situation the Observation was in; None if not said.
-        occurred_at: When the User said it.
+        observation: What counting Occasions needs to know about it.
     """
 
     pattern_id: UUID
-    situation: str | None
-    occurred_at: datetime
+    observation: OccasionFacts
 
 
 @dataclass(frozen=True)

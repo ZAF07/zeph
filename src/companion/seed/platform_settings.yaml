@@ -2125,6 +2125,24 @@ observation_prompt: |-
     situation they were in, what they did, what they thought, what they
     felt and what came of it. Give each only when they said it; leave out
     the ones they didn't.
+  - "occasion": always give it. The one separate time it happened, in a
+    few words that say when or which event: "when she was sick in March",
+    "at her birthday dinner last week", "when her manager moved the
+    deadline on Friday". Give null when it is no one time: a belief
+    ("most people don't care"), a habit or a vague line with no moment in
+    it ("they never help", "I always end up doing it"), a value, a
+    preference or a plan.
+
+  How to tell Occasions apart:
+  - Two people are two Occasions: "my daughter didn't visit when I was in
+    hospital" and "my twin forgot my birthday".
+  - The same person on two dates is two Occasions: "she didn't come when I
+    was sick in March" and "she ignored my birthday in June".
+  - The same moment told twice in different words is one Occasion: "when I
+    was sick nobody came" and later "that time I was ill and alone". Give
+    both the same occasion words.
+  - A belief that comes out of a moment is two Observations: the moment
+    with its occasion, and the belief with null.
 
   When one message holds one story, write one Observation for it, not one
   per sentence.
@@ -2135,13 +2153,15 @@ observation_prompt: |-
     "observations": [
       {"message": <number>, "type": "...", "description": "...",
        "quote": "...", "situation": "...", "behaviour": "...",
-       "thought": "...", "emotion": "...", "outcome": "..."}
+       "thought": "...", "emotion": "...", "outcome": "...",
+       "occasion": "..." | null}
     ]
   }
 
 # When a Conversation ends and it gave new Observations, this call links
-# them to the User's Patterns and starts a Pattern when at least 2
-# Observations share a similar situation and response. Code sets each
+# them to the User's Patterns, says which tell a moment told before, and
+# starts a Pattern when Observations of at least 2 separate Occasions share
+# a similar situation and response. Code counts the Occasions and sets each
 # Pattern's status (Emerging, Established, Faded); the model never does.
 pattern_model: deepseek/deepseek-v4.1-flash-1017
 pattern_thinking: true
@@ -2162,7 +2182,13 @@ pattern_prompt: |-
   ended, then the earlier ones closest in meaning. You are also given their
   Patterns so far, numbered.
 
-  Do two things:
+  Each Observation shows its Occasion: the one separate time it happened.
+  "Occasion: none" is a belief or a vague line: it can support a Pattern
+  but is no Occasion. "Occasion: not noted" is an older Observation; code
+  counts each Conversation's older ones as one Occasion. "Same moment as
+  [n]" means it tells again the moment Observation [n] told.
+
+  Do three things:
 
   1. Link Observations to the Patterns you were given. For each new
      Observation that says something about a Pattern, give a link with a
@@ -2176,12 +2202,20 @@ pattern_prompt: |-
      to do with a Pattern gets no link to it. Don't repeat a link an
      Observation already has.
 
-  2. Start a new Pattern only when at least 2 of the numbered Observations
+  2. Say which new Observations tell the same moment as another
+     numbered Observation: the same time it happened, told again in other
+     words, in this Conversation or an earlier one. Two people are two
+     moments; the same person on two dates is two moments. Only say it when
+     it is clearly the same moment.
+
+  3. Start a new Pattern only when at least 2 of the numbered Observations
      show a similar situation and a similar response, and no Pattern you
-     were given already covers it. At least one must be a new Observation
-     and at least one an earlier one, so it has shown up in more than one
-     Conversation. One story told once is never a Pattern, however strong,
-     and new Observations alone never make one. For a new Pattern give:
+     were given already covers it. They must tell at least 2 separate
+     Occasions, from any Conversations; both may be from the one that just
+     ended. One moment is never a
+     Pattern, however strong, nor is one moment told twice, nor a belief
+     with one moment. Code counts the Occasions and drops a Pattern with
+     fewer than 2. For a new Pattern give:
      - "name": a short plain name, a few words
      - "description": what it is, in one or two sentences about "they"
      - "situation": the kind of situation it shows up in
@@ -2200,6 +2234,9 @@ pattern_prompt: |-
       {"observation": <number>, "pattern": <number>,
        "stance": "supports" | "contradicts" | "unclear",
        "reasoning": "..."}
+    ],
+    "same_occasions": [
+      {"observation": <number of a new one>, "same_as": <number>}
     ],
     "new_patterns": [
       {"name": "...", "description": "...", "situation": "...",
@@ -2228,10 +2265,11 @@ formulation_calls_per_conversation_end: 3
 # and by keyword, one Formulation call is shown. It may link only these.
 formulation_knowledge_entries: 5
 
-# Limits on Formulations. "Open" means not Set aside. When a Pattern is
-# full, a stronger new Formulation replaces its weakest Hypothesised one.
+# The limit on a Pattern's Formulations. "Open" means not Set aside. When
+# a Pattern is full, a stronger new Formulation replaces its weakest
+# Hypothesised one. A User may have any number; only started Journeys are
+# limited (journeys_active_at_once).
 formulations_open_per_pattern: 2
-formulations_open_per_user: 5
 
 formulation_prompt: |-
   You work out why a person who talks with Zeph, an AI companion, might

@@ -1891,6 +1891,15 @@ class ObservationRepository(Protocol):
         """
         ...
 
+    def mark_same_occasions(self, same_as_by_id: Mapping[UUID, UUID]) -> None:
+        """Note which Observations tell a moment another one told.
+
+        Args:
+            same_as_by_id: Each Observation's ID, with the ID of the one
+                whose moment it tells again.
+        """
+        ...
+
     def delete_for_user(self, user_id: UUID) -> None:
         """Delete every one of a User's Observations, with their Pattern evidence.
 

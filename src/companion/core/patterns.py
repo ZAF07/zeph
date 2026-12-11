@@ -1,8 +1,8 @@
 import json
 import logging
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from typing import Any
 from uuid import UUID, uuid4
 
@@ -14,6 +14,7 @@ from companion.core.models import (
     EvidenceStance,
     ModelStep,
     Observation,
+    OccasionFacts,
     Pattern,
     PatternEvidence,
     PatternStatus,
@@ -35,8 +36,9 @@ from companion.core.usage import UsageRecordingChatModel
 logger = logging.getLogger(__name__)
 
 FEWEST_OBSERVATIONS_FOR_A_PATTERN = 2
+FEWEST_OCCASIONS_FOR_A_PATTERN = 2
 FEWEST_OBSERVATIONS_FOR_ESTABLISHED = 4
-FEWEST_SITUATIONS_FOR_ESTABLISHED = 2
+FEWEST_OCCASIONS_FOR_ESTABLISHED = 2
 CLOSEST_EARLIER_PER_OBSERVATION = 3
 MOST_EARLIER_OBSERVATIONS = 12
 STANCES = {stance.value for stance in EvidenceStance}
@@ -56,10 +58,14 @@ class PatternAnswer:
             wrote them; each is checked before it is used.
         new_patterns: The Patterns it wants to start, as the model wrote
             them; each is checked before it is used.
+        same_occasions: The new Observations it says tell a moment another
+            Observation told, as the model wrote them; each is checked
+            before it is used.
     """
 
     links: list[Any]
     new_patterns: list[Any]
+    same_occasions: list[Any]
 
 
 @dataclass(frozen=True)
@@ -88,25 +94,91 @@ class ShownObservations:
     new_ids: frozenset[UUID]
 
 
-def count_situations(supporting: Sequence[SupportingObservation]) -> int:
-    """Count the different situations some supporting Observations came from.
-
-    Two situations are the same when their words are, ignoring case and
-    spacing. An Observation with no situation adds none.
+def occasion_facts(
+    observation: Observation, same_as: UUID | None = None
+) -> OccasionFacts:
+    """Take what counting Occasions needs from an Observation.
 
     Args:
-        supporting: The supporting Observations of one Pattern.
+        observation: The Observation.
+        same_as: The Observation whose moment it tells again, when the
+            Pattern step just said so; None keeps the stored one.
 
     Returns:
-        How many different situations they name.
+        Its Occasion facts.
     """
-    return len(
-        {
-            " ".join(observation.situation.lower().split())
-            for observation in supporting
-            if observation.situation and observation.situation.strip()
-        }
+    return OccasionFacts(
+        observation_id=observation.id,
+        occurred_at=observation.occurred_at,
+        occasion=observation.occasion,
+        occasion_judged=observation.occasion_judged,
+        conversation_id=observation.conversation_id,
+        same_occasion_as=same_as or observation.same_occasion_as,
     )
+
+
+def counts_as_occasion(observation: OccasionFacts) -> bool:
+    """Say whether an Observation tells an Occasion.
+
+    Args:
+        observation: The Observation.
+
+    Returns:
+        True when it has an Occasion, or was never judged for one (kept
+        before Occasions); False for a belief or a vague line.
+    """
+    return observation.occasion is not None or not observation.occasion_judged
+
+
+def count_occasions(observations: Sequence[OccasionFacts]) -> int:
+    """Count the separate Occasions some Observations tell.
+
+    An Observation telling the moment another one told (as the Pattern
+    step said) is the same Occasion. One never judged for an Occasion (kept
+    before Occasions) is one Occasion per Conversation, or per day when its
+    Conversation isn't known. A belief or a vague line is none. Wording is
+    never compared.
+
+    Args:
+        observations: The Observations, e.g. the ones supporting a Pattern.
+
+    Returns:
+        How many separate Occasions they tell.
+    """
+    telling = [item for item in observations if counts_as_occasion(item)]
+    joined_to = {item.observation_id: item.observation_id for item in telling}
+
+    def occasion_of(observation_id: UUID) -> UUID:
+        """Find the Observation that stands for an Observation's Occasion.
+
+        Args:
+            observation_id: The Observation.
+
+        Returns:
+            The first Observation of its group.
+        """
+        while joined_to[observation_id] != observation_id:
+            observation_id = joined_to[observation_id]
+        return observation_id
+
+    def join(first: UUID, second: UUID) -> None:
+        """Put two Observations' groups together, as one Occasion.
+
+        Args:
+            first: One Observation.
+            second: The other.
+        """
+        joined_to[occasion_of(first)] = occasion_of(second)
+
+    first_by_conversation: dict[UUID | date, UUID] = {}
+    for item in telling:
+        if item.same_occasion_as in joined_to:
+            join(item.observation_id, item.same_occasion_as)
+        if not item.occasion_judged:
+            conversation = item.conversation_id or item.occurred_at.date()
+            first = first_by_conversation.setdefault(conversation, item.observation_id)
+            join(item.observation_id, first)
+    return len({occasion_of(item.observation_id) for item in telling})
 
 
 def pattern_status(
@@ -123,15 +195,16 @@ def pattern_status(
     Returns:
         Faded when its newest supporting Observation is older than
         `fade_after`; else Established with 4 or more supporting
-        Observations from at least 2 different situations; else Emerging.
+        Observations from at least 2 separate Occasions; else Emerging.
     """
-    if supporting:
-        newest = max(observation.occurred_at for observation in supporting)
+    told = [item.observation for item in supporting]
+    if told:
+        newest = max(observation.occurred_at for observation in told)
         if newest < now - fade_after:
             return PatternStatus.FADED
     if (
-        len(supporting) >= FEWEST_OBSERVATIONS_FOR_ESTABLISHED
-        and count_situations(supporting) >= FEWEST_SITUATIONS_FOR_ESTABLISHED
+        len(told) >= FEWEST_OBSERVATIONS_FOR_ESTABLISHED
+        and count_occasions(told) >= FEWEST_OCCASIONS_FOR_ESTABLISHED
     ):
         return PatternStatus.ESTABLISHED
     return PatternStatus.EMERGING
@@ -178,7 +251,7 @@ def with_status_from_evidence(
         worked out again; `updated_at` is `now` if any of them changed,
         else the Pattern is returned as it was.
     """
-    times = [observation.occurred_at for observation in supporting]
+    times = [item.observation.occurred_at for item in supporting]
     changed = replace(
         pattern,
         status=pattern_status(supporting, now, fade_after),
@@ -197,7 +270,8 @@ def read_pattern_answer(answer: str) -> PatternAnswer | None:
         answer: The model's answer.
 
     Returns:
-        The links and new Patterns it wrote; None if it can't be read.
+        The links, new Patterns and same moments it wrote; None if it
+        can't be read.
     """
     start, end = answer.find("{"), answer.rfind("}")
     if start == -1 or end < start:
@@ -209,9 +283,14 @@ def read_pattern_answer(answer: str) -> PatternAnswer | None:
     if not isinstance(parsed, dict):
         return None
     links, new_patterns = parsed.get("links", []), parsed.get("new_patterns", [])
-    if not isinstance(links, list) or not isinstance(new_patterns, list):
+    same_occasions = parsed.get("same_occasions", [])
+    if not all(
+        isinstance(item, list) for item in (links, new_patterns, same_occasions)
+    ):
         return None
-    return PatternAnswer(links=links, new_patterns=new_patterns)
+    return PatternAnswer(
+        links=links, new_patterns=new_patterns, same_occasions=same_occasions
+    )
 
 
 def read_number(entry: dict[str, Any], key: str) -> int | None:
@@ -283,6 +362,39 @@ def plan_links(
     return planned
 
 
+def plan_same_occasions(
+    entries: list[Any], shown: ShownObservations
+) -> dict[UUID, UUID]:
+    """Turn the same moments the model wrote into ones that are safe to save.
+
+    An entry is skipped unless it names a new Observation and another
+    shown Observation whose moment it tells again.
+
+    Args:
+        entries: The same moments, as the model wrote them.
+        shown: The Observations the model was shown.
+
+    Returns:
+        Each new Observation's ID, with the ID of the one whose moment it
+        tells again; the first entry for an Observation wins.
+    """
+    planned: dict[UUID, UUID] = {}
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        observation = shown.by_number.get(read_number(entry, "observation") or 0)
+        same_as = shown.by_number.get(read_number(entry, "same_as") or 0)
+        if (
+            observation is None
+            or same_as is None
+            or observation.id == same_as.id
+            or observation.id not in shown.new_ids
+        ):
+            continue
+        planned.setdefault(observation.id, same_as.id)
+    return planned
+
+
 def read_supporting_observations(
     entry: dict[str, Any], shown: ShownObservations
 ) -> dict[UUID, tuple[Observation, str]]:
@@ -308,18 +420,25 @@ def read_supporting_observations(
 
 
 def plan_new_patterns(
-    entries: list[Any], shown: ShownObservations, user_id: UUID, now: datetime
+    entries: list[Any],
+    shown: ShownObservations,
+    same_occasions: Mapping[UUID, UUID],
+    user_id: UUID,
+    now: datetime,
 ) -> PatternChanges:
     """Turn the new Patterns the model wrote into ones that are safe to save.
 
     A Pattern is skipped when it has no name, description, situation or
-    response, when fewer than 2 known Observations support it, or when they
-    are not from both the Conversation that just ended and an earlier one,
-    so one story told once never makes a Pattern.
+    response, when fewer than 2 known Observations support it, or when
+    they tell fewer than 2 separate Occasions, so one moment told once (or
+    twice) never makes a Pattern. The Occasions may be from any
+    Conversations, one included.
 
     Args:
         entries: The new Patterns, as the model wrote them.
         shown: The Observations the model was shown.
+        same_occasions: The new Observations the model said tell a moment
+            again, with the Observation that told it, by ID.
         user_id: The User whose Patterns they are.
         now: When they are written.
 
@@ -343,8 +462,13 @@ def plan_new_patterns(
             or situation is None
             or response is None
             or len(supporting) < FEWEST_OBSERVATIONS_FOR_A_PATTERN
-            or not shown.new_ids & supporting.keys()
-            or not supporting.keys() - shown.new_ids
+            or count_occasions(
+                [
+                    occasion_facts(observation, same_occasions.get(observation.id))
+                    for observation, _ in supporting.values()
+                ]
+            )
+            < FEWEST_OCCASIONS_FOR_A_PATTERN
         ):
             continue
         times = [observation.occurred_at for observation, _ in supporting.values()]
@@ -408,6 +532,32 @@ def describe_pattern(pattern: Pattern) -> str:
     )
 
 
+def describe_occasion(
+    observation: Observation, observation_numbers: Mapping[UUID, int]
+) -> str:
+    """Write an Observation's Occasion, for the Pattern model.
+
+    Args:
+        observation: The Observation.
+        observation_numbers: The shown Observations' numbers, by ID.
+
+    Returns:
+        E.g. "Occasion: when she was sick in March. Same moment as [3].";
+        a belief or a vague line has none, and one kept before Occasions
+        were noted says so.
+    """
+    if observation.occasion is not None:
+        described = f"Occasion: {observation.occasion}."
+    elif observation.occasion_judged:
+        described = "Occasion: none (a belief or a vague line)."
+    else:
+        described = "Occasion: not noted (kept before Occasions were)."
+    same_as = observation.same_occasion_as
+    if same_as is not None and same_as in observation_numbers:
+        described += f" Same moment as [{observation_numbers[same_as]}]."
+    return described
+
+
 def describe_patterns_to_keep(
     shown: ShownObservations,
     patterns_by_number: dict[int, Pattern],
@@ -438,11 +588,15 @@ def describe_patterns_to_keep(
             )
     new_lines: list[str] = []
     earlier_lines: list[str] = []
+    observation_numbers = {
+        observation.id: number for number, observation in shown.by_number.items()
+    }
     for number, observation in shown.by_number.items():
         line = (
             f"[{number}] {format_day(observation.occurred_at, time_zone)}: "
             f"{describe_observation(observation)} "
-            f'Their words: "{observation.source_excerpt}"'
+            f'Their words: "{observation.source_excerpt}" '
+            f"{describe_occasion(observation, observation_numbers)}"
         )
         if links := links_by_observation.get(observation.id):
             line += f" Already linked: {', '.join(links)}."
@@ -465,8 +619,9 @@ class PatternKeeper:
     """Keeps a User's Patterns when a Conversation ends.
 
     When the Conversation gave new Observations, one model call links them
-    to the User's Patterns and may start a Pattern from at least 2 similar
-    Observations. Code then sets every Pattern's status. With no new
+    to the User's Patterns, says which tell a moment told before, and may
+    start a Pattern from Observations of at least 2 separate Occasions,
+    from any Conversations. Code then sets every Pattern's status. With no new
     Observations there is no model call; statuses are still set, so a
     Pattern fades on time.
     """
@@ -555,7 +710,12 @@ class PatternKeeper:
             {(link.pattern_id, link.observation_id) for link in evidence},
             now,
         )
-        changes = plan_new_patterns(answer.new_patterns, shown, user_id, now)
+        same_occasions = plan_same_occasions(answer.same_occasions, shown)
+        if same_occasions:
+            self._repositories.observations.mark_same_occasions(same_occasions)
+        changes = plan_new_patterns(
+            answer.new_patterns, shown, same_occasions, user_id, now
+        )
         if not links and not changes.new_patterns:
             return
         embeddings = (

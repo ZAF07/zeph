@@ -87,7 +87,9 @@ def plan_observations(
 
     An entry is dropped when it names an unknown message, has an unknown
     type, has no description, or its quote isn't word for word in its
-    message.
+    message. Its Occasion is judged when the entry gives "occasion", even
+    an empty one (a belief or a vague line); an entry that leaves it out
+    counts like one kept before Occasions, once per Conversation.
 
     Args:
         entries: The Observations, as the model wrote them.
@@ -135,6 +137,9 @@ def plan_observations(
                 thought=read_text(entry, "thought"),
                 emotion=read_text(entry, "emotion"),
                 outcome=read_text(entry, "outcome"),
+                occasion=read_text(entry, "occasion"),
+                occasion_judged="occasion" in entry,
+                conversation_id=message.conversation_id,
             )
         )
     return planned

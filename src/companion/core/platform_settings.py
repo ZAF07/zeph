@@ -335,7 +335,6 @@ FORMULATION_KNOWLEDGE_ENTRIES = Setting(
 FORMULATIONS_OPEN_PER_PATTERN = Setting(
     "formulations_open_per_pattern", read_whole_number
 )
-FORMULATIONS_OPEN_PER_USER = Setting("formulations_open_per_user", read_whole_number)
 CURIOSITIES_PER_CONVERSATION = Setting(
     "curiosities_per_conversation", read_whole_number
 )
@@ -1987,14 +1986,6 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
             "Open means not Set aside. When a Pattern is full, a stronger new "
             "Formulation replaces its weakest Hypothesised one."
         ),
-    ),
-    EditableSetting(
-        FORMULATIONS_OPEN_PER_USER.key,
-        "Most open Formulations per User",
-        SettingKind.WHOLE_NUMBER,
-        minimum=1,
-        maximum=50,
-        hint="Open means not Set aside. No new one is written while a User is full.",
     ),
     EditableSetting(
         CURIOSITY_WAIT_AGAIN.key,

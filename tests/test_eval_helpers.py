@@ -126,18 +126,21 @@ def test_every_seed_case_fits_its_eval_and_keys_are_unique() -> None:
         read_case(case)
 
 
-def test_the_observation_cases_hold_small_talk_and_several_types() -> None:
+def test_the_observation_cases_hold_small_talk_several_types_and_occasions() -> None:
     cases: list[ObservationCase] = seeded(EvalName.OBSERVATION)
 
-    expected = [
-        message.expected_type
-        for case in cases
-        for message in case.messages
-        if message.from_person
+    person_messages = [
+        message for case in cases for message in case.messages if message.from_person
     ]
-    assert len(cases) == 3
+    expected = [message.expected_type for message in person_messages]
+    assert len(cases) == 7
     assert None in expected
     assert len({kind for kind in expected if kind is not None}) >= 3
+    assert {message.expects_occasion for message in person_messages} == {
+        True,
+        False,
+        None,
+    }
 
 
 def test_the_formulation_cases_include_one_where_no_knowledge_fits() -> None:
