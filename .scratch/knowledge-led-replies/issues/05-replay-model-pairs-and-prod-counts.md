@@ -1,6 +1,6 @@
 # 05 — Replay, model pairs and prod counts
 
-Status: ready-for-agent
+Status: in-progress
 Type: verification
 Track: either
 Blocked by: 01, 02, 03, 04, 06
@@ -61,3 +61,75 @@ Proof, for the owner, that Zeph now guides, and the evidence to choose its model
   - Move Outcomes now include Moves made on **any Journey's Stage Plans** (Understand, Reflect, Act), not only Casual Plans (`planned_replies` in `core/move_outcomes.py`). Count "Offer a perspective and its Move Outcome" from `move_outcomes` where `move = 'Offer a perspective'`. Move Outcomes kept before issue 03 deployed have no Journey Moves, so the baseline is Casual-only.
   - Whether the Move was picked: `stage_plans.form->>'lead_move'` / `'support_move'` and `casual_plans.lead_move` / `support_move`.
 - **Prod deploy notes:** prod's Understand Stage Planner prompt is the owner's own rewrite, so 0184 and 0186 both keep it. Do 0184's hand-merge steps, then 0186's (both in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`). Until then, prod plans never set `asks_question` and never hear "say the substance". A replay meant to show prod's behaviour should use prod's merged prompt, not the seed. 0186's Moves changes (new Move, Mirror line, Understand Moves list, rule-outs for Ask more and Be heard) need nothing by hand.
+
+### Replay setup (11 Dec 2026, ~22:30–23:30 SGT, Asia/Singapore)
+
+Repeatable, from the worktree root (files in `.scratch/knowledge-led-replies/replay/`):
+
+1. `make worktree-setup`, then start the stack with only the chat channel swapped: `docker compose -f docker-compose.yml -f .scratch/knowledge-led-replies/replay/compose.replay.yml up -d --build postgres backend` (`LOAD_TEST_RUN=true`, `CHAT_CHANNEL_ADAPTER=load_test`, no webhook). The backend loads the real approved knowledge on start.
+2. Set the reply path's models as prod runs them: `docker compose exec -T postgres sh -c 'psql -U $POSTGRES_USER -d $POSTGRES_DB' < .scratch/knowledge-led-replies/replay/models_as_prod.sql`.
+3. Per pair: `sh .scratch/knowledge-led-replies/replay/run_pair.sh <planner> <composer>` (e.g. `haiku sonnet`). It sets the two models (`set_pair.sql`), seeds a fresh Admin User "Sam" (Asia/Singapore, direct) with `seed_user.py`, sends the owner's texts with `send_chat.py`, then closes the Conversation without its end steps (`close_conversation.sql`), so no unasked spend.
+4. `uv run python .scratch/knowledge-led-replies/replay/report.py > .scratch/knowledge-led-replies/replay/REPLAY.md`.
+
+What the seed holds, rebuilt from read-only prod selects (11 Dec 2026, ~22:30 SGT), no owner data copied wholesale: the Pattern "Sharp when the companion falls short"; its Formulation as it is now ("…sharp anger that demands more… With Singapore friends it may show up as quiet disappointment…", the "getting sharp or going quiet" one the issue names), status Exploring, on Rejection sensitivity, so its Understand Journey sits at Validate; and the Life Thread "Distance with a friend after Krabi trip", trimmed to what was known before 13:05. Left out: the 4 other open Understand Journeys, User Memory, earlier Conversations and Day Summaries. The texts are the owner's own, from prod `conversation_messages` (11 Dec 2026, 13:05:57–13:16:39 SGT), sent in 6 bursts: texts within a burst keep their real gaps (7–19 s); each burst waits until Zeph's replies stop (45 s quiet).
+
+Prompts are the seed prompts on this branch (issues 01–06 merged), not prod's stored copy: prod is at 0183 and its Understand Stage Planner prompt is the owner's own rewrite, which needs the hand-merges below before it behaves like this.
+
+Models found on prod (read-only, 11 Dec 2026, ~22:30 SGT): Understand Stage Planner **Sonnet** 5.5, reply Sonnet 5.5, so prod today is Sonnet / Sonnet. At the time of the owner's chat (13:05) the planner was Haiku 5.5 (prod `model_calls`), the grill's "today".
+
+### Prod counts baseline (read-only, 11 Dec 2026, ~22:40 SGT; weeks start Monday in each User's time zone, both Asia/Singapore)
+
+`uv run python -m scripts.measure_knowledge_led_replies --since 2026-11-30`. Prod is at 0183, so none of issues 01–06 are live yet.
+
+| Measure | Owner, week of 7 Dec | The friend, week of 7 Dec | Target |
+|---|---|---|---|
+| Journey replies whose plan made a point from a Knowledge Item | 1 of 68 (validate 1/64, share 0/4) | 0 of 12 | most |
+| Question-led Journey replies two in a row | 17 (34 of 68 asked) | 7 (11 of 12 asked) | 0 |
+| Offer a perspective picked / Move Outcomes | 0 / 0 (not live) | 0 / 0 | tracked |
+| Understand step verdicts at Conversation end | 1 of 5 (reached); week of 30 Nov: 1 of 1 (rejected) | 0 of 2 | every settled step |
+| Fit Check picked nothing (Admins only) | 13 of 18 | not counted (not an Admin) | rare |
+
+### Prod deploy notes: hand-merge steps from issues 01 to 04 (and 06), in order
+
+Prod was at 0183 on 11 Dec 2026 (read-only). After deploying main:
+
+1. **0184 (issue 01):** prod's `understand_stage_planner_prompt` is the owner's own rewrite, so the migration keeps it. Do the 12 steps under "0184" in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`, in Dashboard → Platform Settings → Understand Stage Planner prompt. Step 12 (`"asks_question"` in the answer format) matters most: without it code's "no two questions in a row" never fires.
+2. **0185 (issue 02):** nothing by hand. Prod's Fit Check and Casual Planner prompts were unedited, so both reload; `knowledge_stand_out_points` is deleted.
+3. **0186 (issue 03):** do the 4 steps under "0186" in the same guide, after 0184's. The Moves changes (Offer a perspective, the Mirror line, the Understand Moves list) need nothing by hand.
+4. **0187 (issue 06):** nothing by hand. The Casual Planner prompt was unedited and reloads.
+5. **0188 (issue 04):** nothing by hand. `journey_judging_prompt` was unedited and reloads.
+6. **Models:** set the chosen pair in Dashboard → Platform Settings (Understand Stage Planner model, Response model). No code change.
+
+### Replay results (11–12 Dec 2026, 22:45–00:17 SGT, Asia/Singapore)
+
+Side by side, with every reply word for word, the Director's path, the Fit Check's picks, each Stage Plan's Read, aim, Moves, items and point, and cost and wait per reply: **`.scratch/knowledge-led-replies/replay/REPLAY.md`** (summary table at the top). Six runs, about $2.80 in all (reply path only; Conversation-end steps skipped by closing each Conversation by hand; no Eval run):
+
+| Run | Cost | Per reply |
+|---|---|---|
+| Haiku / Sonnet (the grill's "today") | $0.24 | $0.04 |
+| Sonnet / Sonnet (prod today) | $0.70 | $0.12 |
+| Sonnet / Haiku | $0.57 | $0.10 |
+| Haiku / Haiku | $0.09 | $0.015 |
+| Haiku on high thinking effort / Sonnet (owner asked; OpenRouter `effort: "high"` patched into the worktree's container only, not committed) | $0.47 | $0.08 |
+| Sonnet / Sonnet again, with a prompt line (0189) the owner then dropped | $0.76 | $0.13 |
+
+Wait from the owner's last text to Zeph's first reply was 27–51 s in every run (means 35–39 s), most of it the reply gate's own pause for more texts; planner calls took 5–10 s on Haiku, 8–17 s on Sonnet.
+
+### The owner's choice (12 Dec 2026)
+
+**Sonnet / Sonnet** (Understand Stage Planner / Response Composer). Why: closest to the target at 13:11 ("Not really right or wrong, I'd say… How Aly and the others respond isn't yours to decide. How much you put in is."), a guiding open question at the end ("what changes for you day to day with Aly or the group?"), and no odd moments. Haiku planners made things up (a "reminder" story), gave Act-style to-dos, or held back ("go rest", "Sleep well", "Go wind down": late night is never a reason). High thinking effort made Haiku worse, not better. Prod already runs Sonnet / Sonnet (read-only check, 11 Dec 2026), so no settings change.
+
+**Fix what the replay shows:** the owner asked for a prompt line so the planner names every idea its aim uses (migration 0189). The Sonnet / Sonnet re-run showed no gain, so the owner dropped it (12 Dec 2026); it is not in this branch. Bigger findings got their own issues:
+- `07-question-rule-counts-unsent-plans.md` (bug, ready-for-agent): the re-run sent two question-led replies in a row (turns 1 and 2). In a burst of texts a Stage Plan is saved for each text, and the rule compared with an unsent one that asked nothing.
+- `08-ideas-said-without-an-item.md` (needs-triage): the Fit Check never offered Dichotomy of control on the 13:11 text, and the planner says ideas in its aim without choosing the item. That's why "a Knowledge Item used in most Journey replies" was not met.
+
+### Acceptance criteria: evidence
+
+- Replay data set up by a repeatable script: "Replay setup" above and `.scratch/knowledge-led-replies/replay/` (compose override, `models_as_prod.sql`, `run_pair.sh`, `seed_user.py`, `send_chat.py` with `owner_texts.json`, `close_conversation.sql`, `report.py`).
+- All four pairs replayed, side by side in one file: `REPLAY.md` (plus two extra runs).
+- The owner judged and chose: Sonnet / Sonnet, reason above.
+- Chosen pair's replay (Sonnet / Sonnet, first run): no two question-led replies in a row (asks at turns 1, 3, 6); no either/or with two prepared answers; the 13:11 ask answered first ("Not really right or wrong, I'd say…"). **Not met: a Knowledge Item used in most Journey replies** (plans named one in 2 of 6 turns; 4 of 6 replies said an idea's substance). The re-run also broke "no two in a row" through the bug in issue 07. Both left to issues 07 and 08, by the owner's choice.
+- Prod count selects written and run once read-only: `scripts/measure_knowledge_led_replies.py` and `scripts/knowledge_led_replies_measures/` (test: `tests/test_knowledge_led_replies_measures.py`, each select is one read-only select that runs on a fresh database); baseline above, Asia/Singapore; README section "Prod measures (knowledge-led-replies)".
+- No Eval run: none (the owner approved the replay spend; no `make eval`).
+- Prod deploy notes: "Prod deploy notes" above, 0184 to 0188 in order.
+- `/post-implement` on issues 01 to 04: all four (and 06) are archived with Status completed, criteria ticked and merge commits recorded (checked 12 Dec 2026).

@@ -1,0 +1,6 @@
+services:
+  backend:
+    environment:
+      LOAD_TEST_RUN: "true"
+      CHAT_CHANNEL_ADAPTER: load_test
+      TELEGRAM_WEBHOOK_REGISTER: "false"

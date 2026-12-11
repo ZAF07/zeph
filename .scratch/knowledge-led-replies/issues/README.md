@@ -14,6 +14,8 @@ Two agents work in parallel, one per **Track**. Read this file, then your issue,
 | 04 | Conversation-end verdicts count | B | — (after 02 on this Track) |
 | 05 | Replay, model pairs and prod counts | either | 01, 02, 03, 04, 06 |
 | 06 | Casual replies say the substance of an idea | B | — |
+| 07 | The question rule compares with plans whose reply was never sent (bug, found by 05) | either | — |
+| 08 | Ideas said without an item: the Fit Check misses, the planner doesn't name (found by 05) | either | — |
 
 - Round 1: 01 (A) and 02 (B).
 - Round 2: 03 (A) and 04 (B), then 06 (B).
