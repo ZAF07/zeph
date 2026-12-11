@@ -138,4 +138,4 @@ Code already does the rest whatever the prompt says: the planner's input no long
 
 - Completed: 2026-12-11
 - Evidence per criterion: World and rule tests in `tests/test_understand_planner_questions.py` and `tests/test_question_rules.py`; Eval check tests in `tests/test_understand_planner_eval_questions.py` (2 cases added, not run: the owner decides when to run Evals); drift, not-now and Opening tests pass unchanged; /run, code review and hand-merge steps in Comments; ruff, ruff format, mypy and the related tests pass (113 passed, 11 Dec 2026).
-- Commit: <to be filled in after the merge>
+- Commit: 52b86383 (merge of branch worktree-understand-stage-planner-guides into main; last branch commit fb58b106)
