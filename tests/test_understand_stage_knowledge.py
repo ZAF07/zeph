@@ -3,13 +3,17 @@ from datetime import timedelta
 from pathlib import Path
 from uuid import UUID
 
+import pytest
+
 from companion.adapters.postgres.approved_knowledge import load_approved_knowledge
 from companion.adapters.postgres.repositories import build_postgres_repositories
 from companion.core.journey_rules import reach_step, step_of, understand_journey_for
 from companion.core.models import JourneyStepName
+from companion.core.understand_planner import ASK_TO_SHARE_NOTE, EXPLORE_NOTE
 from companion.main import APPROVED_KNOWLEDGE_DIR
-from tests.fakes import stage_plan_answer
+from tests.fakes import stage_plan_answer, understanding_answer
 from tests.knowledge_base_helpers import fit_check_picks, published_names
+from tests.telegram_helpers import send_to_webhook, telegram_text_update
 from tests.test_formulation_sharing import seed_formulation, the_user_id
 from tests.test_journeys import World, rows, world
 from tests.test_reflect_stage_knowledge import published_version_of
@@ -210,16 +214,68 @@ def test_from_share_on_the_reply_gets_the_point_and_never_say_lines_only(
     assert "Knowledge passages" not in told
 
 
-def test_at_explore_no_knowledge_point_reaches_the_reply(
+def limitation_of(world: World, slug: str) -> str:
+    """The first "when it doesn't fit" line of one of the app's published items."""
+    [item] = rows(
+        world,
+        "SELECT v.limitations FROM knowledge_versions v "
+        f"WHERE v.id = '{published_version_of(world, slug)}'",
+    )
+    limitation: str = item["limitations"][0]
+    return limitation
+
+
+def say_with_should_picked(world: World, message: str, plan: str) -> None:
+    """Send a message whose Knowledge Fit Check picks "Should" statements.
+
+    The planner then sees the possible reason's own item as [1] and "Should"
+    statements as [2].
+    """
+    world.chat_model.script_knowledge_fit_check(fit_check_picks(world.engine, SHOULD))
+    say(world, message, plan)
+
+
+OTHER = 2
+
+
+def test_at_explore_a_point_from_another_item_reaches_the_reply(
     world: World, tmp_path: Path
 ) -> None:
     friends_journey(world, tmp_path)
 
-    say(
+    say_with_should_picked(
         world,
         HIGH_EXPECTATIONS,
         stage_plan_answer(
-            "Ask what happened last time.", knowledge=[1], knowledge_point=POINT
+            "Offer it back.",
+            lead_move="Offer a perspective",
+            knowledge=[OTHER],
+            knowledge_point=POINT,
+        ),
+    )
+
+    shown = planner_sees(world)
+    assert "step Explore" in shown
+    assert f"[{OTHER}] {SHOULD} (mechanism" in knowledge_shown(shown)
+    told = reply_told(world)
+    assert POINT in told
+    assert f"- {limitation_of(world, 'should-statements')}" in told
+    assert EXPLORE_NOTE in told
+
+
+@pytest.mark.parametrize("with_another", [False, True])
+def test_at_explore_a_point_from_the_possible_reasons_own_item_does_not(
+    world: World, tmp_path: Path, with_another: bool
+) -> None:
+    friends_journey(world, tmp_path)
+
+    say_with_should_picked(
+        world,
+        HIGH_EXPECTATIONS,
+        stage_plan_answer(
+            "Ask what happened last time.",
+            knowledge=[1, OTHER] if with_another else [1],
+            knowledge_point=POINT,
         ),
     )
 
@@ -227,37 +283,64 @@ def test_at_explore_no_knowledge_point_reaches_the_reply(
     told = reply_told(world)
     assert POINT not in told
     assert "Knowledge passages" not in told
-    [rejection] = rows(
-        world,
-        "SELECT v.limitations FROM knowledge_versions v "
-        f"WHERE v.id = '{published_version_of(world, 'rejection-sensitivity')}'",
-    )
-    assert rejection["limitations"][0] not in told
+    assert limitation_of(world, "rejection-sensitivity") not in told
     *_, plan = rows(world, "SELECT form FROM stage_plans ORDER BY made_at")
     assert plan["form"]["knowledge_point"] == POINT
 
 
-def test_the_share_ask_gets_no_point_and_the_fit_check_finds_a_mechanism(
-    world: World, tmp_path: Path
+@pytest.mark.parametrize(
+    ("chosen", "reaches"), [("own", False), ("both", False), ("other", True)]
+)
+def test_on_the_share_ask_only_a_point_from_another_item_reaches_the_reply(
+    world: World, tmp_path: Path, chosen: str, reaches: bool
 ) -> None:
     friends_journey(world, tmp_path, (NOT_REAL_FRIENDS,))
-    world.chat_model.script_knowledge_fit_check(
-        fit_check_picks(world.engine, MIND_READING)
-    )
+    knowledge = {"own": [1], "both": [1, OTHER], "other": [OTHER]}[chosen]
 
-    say(
+    say_with_should_picked(
         world,
-        "hmm ok",
+        HIGH_EXPECTATIONS,
         stage_plan_answer(
             "Ask whether they want to hear the theory.",
-            knowledge=[2],
+            knowledge=knowledge,
             knowledge_point=POINT,
         ),
     )
 
     shown = planner_sees(world)
     assert "step Share" in shown
-    knowledge = knowledge_shown(shown)
-    assert f"[1] {REJECTION} (construct" in knowledge
-    assert f"[2] {MIND_READING} (mechanism" in knowledge
+    assert f"[1] {REJECTION} (construct" in knowledge_shown(shown)
+    told = reply_told(world)
+    assert (POINT in told) is reaches
+    assert ASK_TO_SHARE_NOTE in told
+
+
+def test_while_hurting_the_point_still_reaches_the_reply(
+    world: World, tmp_path: Path
+) -> None:
+    friends_journey(world, tmp_path)
+
+    world.chat_model.script_understanding(understanding_answer(distress="hurting"))
+    say_with_should_picked(
+        world,
+        f"it hurts honestly. {HIGH_EXPECTATIONS}",
+        stage_plan_answer("Offer it back.", knowledge=[OTHER], knowledge_point=POINT),
+    )
+
+    assert POINT in reply_told(world)
+
+
+def test_while_overwhelmed_no_point_reaches_the_reply(
+    world: World, tmp_path: Path
+) -> None:
+    friends_journey(world, tmp_path)
+    say_with_should_picked(world, HIGH_EXPECTATIONS, stage_plan_answer("Say it."))
+    planner_calls = len(world.chat_model.understand_stage_planner_calls)
+
+    world.chat_model.script_understanding(understanding_answer(distress="overwhelmed"))
+    world.clock.advance(timedelta(minutes=1))
+    world.chat_model.script("I'm here")
+    send_to_webhook(world.client, telegram_text_update("I can't, it's all too much"))
+
+    assert len(world.chat_model.understand_stage_planner_calls) == planner_calls
     assert POINT not in reply_told(world)

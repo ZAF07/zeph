@@ -764,3 +764,27 @@ Checked read-only on 11 Dec 2026 (re-checked 20:18 SGT, Asia/Singapore): prod is
 12. Under ANSWER FORMAT, add `"asks_question": true | false,` on its own line just above `"check_step_exit": true | false,`, and after the closing `}` add: "\"asks_question\": true when the reply asks them anything at all, a light question at the end included; false when it asks nothing."
 
 Code already does the rest whatever the prompt says: the planner's input no longer lists "What Zeph could ask", "Still missing" is now "What Zeph doesn't know yet" (with the Recognition points not yet shown), and the Model Call Log shows "Asked a question", "Asked again" and "Told to ask nothing" on each Understand Stage Planner call.
+
+### 0186: Offer a perspective, and ideas said at any step (11 Dec 2026)
+
+0186 changes `understand_stage_planner_prompt` again (knowledge-led-replies issue 03, ADR-0050). It reloads only if you never edited it. It also changes Moves and the Understand Moves setting, which need nothing from you.
+
+Checked read-only on 11 Dec 2026 (20:45 SGT, Asia/Singapore): prod is at 0183, its prompt is your own rewrite (hash `0a5efc67…`), so 0186 keeps it, as 0184 does. Do 0184's steps first; these steps match the text as it is after them. Merge by hand after the deploy, in Dashboard → Platform Settings → Understand Stage Planner prompt:
+
+1. Under "1. Explore", after "Never reveal the Formulation during Explore.", add: "It may still say what a fitting idea means for what they just said."
+2. Under MOVES AND KNOWLEDGE, replace the bullet "- At Explore, code keeps your point out of the reply, as it does the possible reason: there an idea only shapes what you say or ask about their life." (added by 0184's step 10) with:
+
+   > - The possible reason, and any point drawn from its own item (listed first), wait for Share's yes: code keeps them out of the reply at Explore and on Share's ask, even when another item is chosen with it. A point from any other item may reach the reply at every step, Explore included. So before their yes, make your point with another item, and don't choose the possible reason's own item with it.
+
+3. Replace the bullet "- Use an idea to help them see what is going on. A practice is only ever used to explain … never while they are Overwhelmed." (also from 0184's step 10) with these four bullets:
+
+   > - Say the substance: what the idea means for their situation, plainly, in their words. Name the idea or where it comes from only when they ask where it comes from or ask to learn more.
+   > - A practice only ever explains. Yes: "wanting something and demanding it are different things". No: "try rewriting your musts as preferences this week" (that is a thing to do, which belongs to Act).
+   > - One idea per reply, in a line or two, never mid-story (let them finish first), never while they are Overwhelmed: code drops the point then. Hurting is no reason to leave it out.
+   > - When the reply says what an idea means for them, lead with "Offer a perspective" if it is one of the Moves you may make.
+
+4. Replace the "point_names_idea" bullet with: "- \"point_names_idea\": true when your point names the idea, its theory or its school to them, which is only when they asked; false otherwise."
+
+Code does the rest whatever the prompt says: a point from any item but the possible reason's own reaches the reply at every step, and none while Overwhelmed or right after a revise.
+
+**Moves (nothing to do by hand).** Checked read-only at the same time: prod's Moves still match the seed, `understand_stage_moves` is `["Get curious", "Mirror", "Reframe"]`, and the Needs that rule out Reframe are Ask more and Be heard. So 0186 adds Offer a perspective last (not a question-asking Move), rules it out for Ask more and Be heard, adds "Repeating their words back is not a Mirror." to Mirror's "when it fits", and appends Offer a perspective to `understand_stage_moves`. An edited Mirror would have been kept; an edited Moves list keeps its own names and only gains the new one. To undo either, edit them on the Dashboard (Moves, and Platform Settings → Understand Stage Moves).
