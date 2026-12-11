@@ -78,3 +78,10 @@ Prod check (read-only, 11 Dec 2026): prod is at 0176 and its `curiosity_keeping_
 **Curiosity keeping Eval (new, not run):** Eval kind `curiosity_keeping` (`core/evals/curiosity_keeping_eval.py`), 9 cases in `seed/evals/cases/curiosity_keeping.yaml`: tomorrow, tomorrow said at 01:10 (same date), tomorrow morning, tonight after work, a vague time, Zeph offers and they agree, a plain goodbye (not promised), "let's not talk about this again" (not promised), and a London User. Each case runs the real keeping call on a made-up chat and code checks `promised` and `raise_from`. It shows on the Dashboard Evals page like the others. **No Eval was run: ask the owner first (they cost money).**
 
 **Code review (11 Dec 2026):** no hard standards breach. Fixed from it: the put-off count, a promise no longer lost when the User never answers, the 2-reply cap on "urgent", Check-ins kept away from Promised Topics until 07, a wrong docstring and two nested calls. Left as they are, with the limits listed above.
+
+**/run again on the final code, 11 Dec 2026** (after the review fixes and the rebase on issue 02; fresh worktree database at migration 0179, real models, same run User, SGT):
+- 14:41 SGT: "I have to go. can we talk about my daughter and twin tomorrow morning?" → "Yeah of course. Tomorrow morning it is."
+- Conversation ended (times moved 3 hours back). Saved: `promised = true`, `raise_from = 2026-12-12 09:00:00` ("tomorrow morning", SGT), `promise_put_offs = 0`.
+- Shifted a day (chat times 21 hours back, `raise_from` to 11 Dec 09:00), then 14:44 SGT "morning!" → "Morning! Well, afternoon now — I see you took the resting bit seriously 😄" / "Can I go back to something from yesterday? About the support you were giving them — what did that actually look like, day to day? And how long had it been going on?" The Curiosity is `raised`, `times_raised = 1`.
+- 14:44 SGT "not today please, maybe another day" → "Of course. Not today then." The Casual Plan read `curiosity_taken: brushed_off`.
+- That Conversation ended (times moved back): the Curiosity is `waiting`, still `promised`, `raise_from` empty (next chat), `promise_put_offs = 1`.
