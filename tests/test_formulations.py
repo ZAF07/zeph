@@ -46,6 +46,7 @@ from tests.test_post_conversation import processing_answer, quiet_gap
 
 FRIEND_STORY = "My friend asked for a lift to the airport at 5am and I agreed again"
 BOSS_STORY = "My boss asked me to cover the weekend and I told him no this time"
+KEEP_PUBLISHED = "knowledge_versions_published_are_kept"
 PLEASING_HYPOTHESIS = (
     "They may go along with what others ask because keeping others pleased "
     "feels safer than saying no."
@@ -514,6 +515,141 @@ def test_none_fits_creates_nothing_and_the_pattern_waits_for_new_observations(
     assert [item["hypothesis"] for item in stored_formulations(engine)] == [
         PLEASING_HYPOTHESIS
     ]
+
+
+def publish_live_now(
+    engine: Engine,
+    embedder: FakeEmbedder,
+    clock: FakeClock,
+    name: str,
+    definition: str,
+    type: str = "mechanism",
+) -> UUID:
+    """Publish a knowledge entry that goes live at the clock's time."""
+    version_id = add_knowledge(
+        engine, embedder, knowledge_version(name, definition, type=type)
+    )
+    with engine.begin() as connection:
+        connection.execute(
+            text(f"ALTER TABLE knowledge_versions DISABLE TRIGGER {KEEP_PUBLISHED}")
+        )
+        connection.execute(
+            text("UPDATE knowledge_versions SET published_at = :at WHERE id = :id"),
+            {"at": clock.now(), "id": version_id},
+        )
+        connection.execute(
+            text(f"ALTER TABLE knowledge_versions ENABLE TRIGGER {KEEP_PUBLISHED}")
+        )
+    return version_id
+
+
+def formulation_checked_at(engine: Engine) -> list[Any]:
+    """When each Pattern was last looked at for a first Formulation."""
+    with engine.connect() as connection:
+        return list(
+            connection.execute(
+                text("SELECT formulation_checked_at FROM patterns ORDER BY created_at")
+            ).scalars()
+        )
+
+
+def end_unlinked_conversation(
+    client: TestClient,
+    chat_model: ScriptedChatModel,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+) -> None:
+    """End a Conversation whose one Observation joins no Pattern."""
+    clock.advance(timedelta(days=1))
+    end_conversation(
+        client,
+        chat_model,
+        clock,
+        scheduler,
+        seeded_settings,
+        "I think I want to learn to bake bread this winter",
+        observation_answer(
+            observed("I want to learn to bake bread", type="intention", situation=None)
+        ),
+        pattern_answer(),
+    )
+
+
+@pytest.mark.parametrize(
+    ("name", "definition"),
+    [
+        ("Rumination", "Going over what someone asked again and again after yes."),
+        ("People-pleasing", "Saying yes to keep someone pleased, a newer wording."),
+    ],
+)
+def test_a_pattern_nothing_fitted_is_asked_again_when_new_knowledge_would_be_shown(
+    name: str,
+    definition: str,
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    embedder: FakeEmbedder,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    publish_pleasing_and_avoidance(engine, embedder)
+    clock.advance(timedelta(days=60))
+    have_two_conversations(
+        client, chat_model, clock, scheduler, seeded_settings, formulation_answer(None)
+    )
+    clock.advance(timedelta(hours=5))
+    version_id = publish_live_now(engine, embedder, clock, name, definition)
+
+    chat_model.script_formulations(formulation_answer(None))
+    end_unlinked_conversation(client, chat_model, clock, scheduler, seeded_settings)
+
+    assert len(chat_model.formulation_calls) == 2
+    assert f"knowledge version {version_id}" in (
+        chat_model.formulation_calls[1].history[0].text
+    )
+
+
+def test_a_pattern_is_marked_checked_with_no_call_when_new_knowledge_wouldnt_be_shown(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    embedder: FakeEmbedder,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    publish_pleasing_and_avoidance(engine, embedder)
+    clock.advance(timedelta(days=60))
+    have_two_conversations(
+        client, chat_model, clock, scheduler, seeded_settings, formulation_answer(None)
+    )
+    [first_check] = formulation_checked_at(engine)
+    clock.advance(timedelta(hours=5))
+    publish_live_now(
+        engine,
+        embedder,
+        clock,
+        "Saying no kindly",
+        "A practice for turning down what someone asks.",
+        type="practice",
+    )
+
+    end_unlinked_conversation(client, chat_model, clock, scheduler, seeded_settings)
+
+    assert len(chat_model.formulation_calls) == 1
+    [second_check] = formulation_checked_at(engine)
+    assert second_check > first_check
+    end_unlinked_conversation(client, chat_model, clock, scheduler, seeded_settings)
+    assert len(chat_model.formulation_calls) == 1
+    assert formulation_checked_at(engine) == [second_check]
 
 
 def test_an_unreadable_answer_is_asked_again_once_and_then_changes_nothing(

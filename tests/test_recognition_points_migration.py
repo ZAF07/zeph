@@ -73,12 +73,13 @@ def test_an_admins_edit_of_the_prompts_is_kept(
 def test_a_bare_recognition_from_before_is_cleared(
     world: World, database_url: str
 ) -> None:
+    pleasing = publish_pleasing(world.engine, world.embedder)
     downgrade_to(database_url, "0154")
     try:
         formulation_id = seed_formulation(
             world.engine,
             world.clock,
-            publish_pleasing(world.engine, world.embedder),
+            pleasing,
             status="supported_and_relevant",
             supporting=3,
             shared_at=world.clock.now() - timedelta(days=5),

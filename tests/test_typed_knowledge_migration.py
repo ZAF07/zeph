@@ -34,6 +34,7 @@ NEW_COLUMNS = {
     "obstacles",
     "not_when",
 }
+ADDED_LATER = {"published_at"}
 ONE_ORIGIN = json.dumps([{"route": "Praise", "looked_like": "Praised for results."}])
 ONE_STEP = json.dumps([{"do": "Sit.", "how_long": "1 minute", "notice": "Breath."}])
 
@@ -112,7 +113,7 @@ def test_an_existing_install_gets_typed_knowledge_and_keeps_what_it_has(
     seed_platform_settings(engine, SEED_FILE)
 
     version_after = row_as_json(engine, "knowledge_versions", version_id)
-    assert set(version_after) - set(version_before) == NEW_COLUMNS
+    assert set(version_after) - set(version_before) == NEW_COLUMNS | ADDED_LATER
     assert all(version_after[column] is None for column in NEW_COLUMNS)
     assert {key: version_after[key] for key in version_before} == version_before
     formulation_after = row_as_json(engine, "formulations", formulation_id)

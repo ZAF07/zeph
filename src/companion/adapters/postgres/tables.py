@@ -1258,6 +1258,7 @@ knowledge_versions = Table(
     Column("status", knowledge_version_status, nullable=False, server_default="draft"),
     Column("reviewed_by", Text),
     Column("reviewed_at", DateTime(timezone=True)),
+    Column("published_at", DateTime(timezone=True)),
     Column(
         "created_at",
         DateTime(timezone=True),
