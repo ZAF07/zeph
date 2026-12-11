@@ -3,11 +3,14 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from alembic.runtime.migration import MigrationContext
+from alembic.script import ScriptDirectory
 from sqlalchemy import Engine, create_engine, insert, make_url, text
 
 from companion.adapters.clock import SystemClock
 from companion.adapters.evals.in_process_companion import InProcessCompanion
 from companion.adapters.postgres.database import (
+    MIGRATIONS_DIR,
     migrate,
     seed_check_in_kinds,
     seed_helplines,
@@ -80,7 +83,13 @@ class PostgresEvalEnvironment:
         self._seed_dir = seed_dir
 
     def start_run(self) -> None:
-        """Wipe the Eval database and bring its schema up to date."""
+        """Bring the Eval database's schema up to date, rebuilding it if behind.
+
+        An up-to-date schema is kept as it is: each case empties every row
+        first, so rebuilding it would only cost every migration again.
+        """
+        if self._schema_is_up_to_date():
+            return
         with self._engine.begin() as connection:
             connection.execute(text("DROP SCHEMA public CASCADE"))
             connection.execute(text("CREATE SCHEMA public"))
@@ -135,6 +144,17 @@ class PostgresEvalEnvironment:
             embedder=self._embedder,
             images=images,
         )
+
+    def _schema_is_up_to_date(self) -> bool:
+        """Whether the Eval database is at the newest migration.
+
+        Returns:
+            True when its stored migration is the newest one.
+        """
+        newest = ScriptDirectory(str(MIGRATIONS_DIR)).get_current_head()
+        with self._engine.connect() as connection:
+            stored = MigrationContext.configure(connection).get_current_revision()
+        return stored is not None and stored == newest
 
     def _empty(self) -> None:
         """Delete every row in the Eval database."""
