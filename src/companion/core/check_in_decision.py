@@ -68,6 +68,9 @@ class CheckInFacts:
             none was sent.
         recent_follow_ups: The Journey Follow-ups sent or woven in lately,
             newest first.
+        has_opener: Whether a Promised Topic or a Lead from yesterday's
+            chat may open the Check-in (`check_in_opener`), which a Kind
+            that asks a Curiosity sends past the weekly limit.
     """
 
     snapshot: UserSnapshot
@@ -81,6 +84,7 @@ class CheckInFacts:
     curiosity_check_ins_this_week: int
     last_sent_at: datetime | None
     recent_follow_ups: tuple[JourneyFollowUp, ...]
+    has_opener: bool = False
 
 
 @dataclass(frozen=True)
@@ -156,6 +160,9 @@ class AskModel:
         latest_conversation_id: Their newest Conversation, whose last
             Understanding says whether they are overwhelmed; None if they
             never talked.
+        curiosity_kinds_for_opener_only: Whether the Kinds that ask a
+            Curiosity are offered only for a Promised Topic or Lead to open
+            the Check-in, so they may ask no ordinary one.
     """
 
     kinds: tuple[CheckInKind, ...]
@@ -166,6 +173,7 @@ class AskModel:
     last_talked_at: datetime | None = None
     recent_follow_ups: tuple[JourneyFollowUp, ...] = ()
     latest_conversation_id: UUID | None = None
+    curiosity_kinds_for_opener_only: bool = False
 
 
 CheckInPlan = HoldBack | SkipForDailyLimit | SkipForFollowUp | AskAboutFewer | AskModel
@@ -265,6 +273,7 @@ def decide_check_in(
         last_talked_at=last_talked_at(facts),
         recent_follow_ups=facts.recent_follow_ups,
         latest_conversation_id=(conversation.id if conversation is not None else None),
+        curiosity_kinds_for_opener_only=curiosity_kinds_for_opener_only(facts, rules),
     )
 
 
@@ -340,6 +349,8 @@ def decide_check_in_now(
         check_in_now=check_in_now,
         last_talked_at=last_talked_at(facts),
         recent_follow_ups=facts.recent_follow_ups,
+        latest_conversation_id=(conversation.id if conversation is not None else None),
+        curiosity_kinds_for_opener_only=curiosity_kinds_for_opener_only(facts, rules),
     )
 
 
@@ -349,8 +360,9 @@ def kinds_that_may_be_sent(
     """List the Check-in Kinds that may be sent to a due User.
 
     Photo Kinds are offered only with Shared Photos and Photo Viewing
-    working. Kinds that ask a Curiosity are offered only with a Curiosity
-    due, Curiosities working and the weekly limit not reached. A Kind that
+    working. Kinds that ask a Curiosity are offered only with Curiosities
+    working, and either a Promised Topic or Lead to open the Check-in, or
+    a Curiosity due and the weekly limit not reached. A Kind that
     starts the Due Journey is kept here; the Check-in service drops it when
     no Journey is due or the User is overwhelmed, which needs their
     Journeys, read only for a User the model is asked for.
@@ -366,16 +378,45 @@ def kinds_that_may_be_sent(
     photos_may_be_sent = facts.has_shared_photos and snapshot.works(
         Feature.PHOTO_VIEWING
     )
-    curiosity_may_be_asked = (
-        facts.has_due_curiosity
-        and snapshot.works(Feature.CURIOSITIES)
-        and facts.curiosity_check_ins_this_week < rules.curiosity_check_ins_per_week
+    curiosity_may_be_asked = snapshot.works(Feature.CURIOSITIES) and (
+        facts.has_opener or ordinary_curiosity_may_be_asked(facts, rules)
     )
     return tuple(
         kind
         for kind in rules.kinds
         if (photos_may_be_sent or not kind.sends_shared_photo)
         and (curiosity_may_be_asked or not kind.raises_curiosity)
+    )
+
+
+def curiosity_kinds_for_opener_only(facts: CheckInFacts, rules: CheckInRules) -> bool:
+    """Say whether the Kinds that ask a Curiosity are offered only for an opener.
+
+    Args:
+        facts: What is known about the User.
+        rules: Holds the weekly limit.
+
+    Returns:
+        True with a Promised Topic or Lead to open the Check-in and no
+        ordinary Curiosity that may be asked.
+    """
+    return facts.has_opener and not ordinary_curiosity_may_be_asked(facts, rules)
+
+
+def ordinary_curiosity_may_be_asked(facts: CheckInFacts, rules: CheckInRules) -> bool:
+    """Say whether a Check-in may ask one of a due User's ordinary Curiosities.
+
+    Args:
+        facts: What is known about the User.
+        rules: Holds the weekly limit.
+
+    Returns:
+        True with a Curiosity due and the weekly limit not reached; whether
+        Curiosities work is checked by the caller.
+    """
+    return (
+        facts.has_due_curiosity
+        and facts.curiosity_check_ins_this_week < rules.curiosity_check_ins_per_week
     )
 
 

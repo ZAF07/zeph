@@ -18,6 +18,7 @@ from typing import Any
 from companion.core.models import (
     BringUpWay,
     Curiosity,
+    CuriosityPurpose,
     CuriosityState,
     CuriosityToRaise,
     PromisedTopicChoice,
@@ -177,19 +178,23 @@ def keep_promise(
             clock read: "tomorrow" is counted from it.
 
     Returns:
-        It waiting as a Promised Topic with its time to raise from, free
-        of any first or last day to ask and with no put-offs counted;
-        unchanged when the entry doesn't say promised.
+        It waiting as a Promised Topic with its time to raise from, marked
+        with a named time when they named a time of day, free of any first
+        or last day to ask and with no put-offs counted; unchanged when
+        the entry doesn't say promised.
     """
     if entry.get("promised") is not True:
         return curiosity
+    raise_from = plan_raise_from(
+        entry.get("raise_day"), entry.get("raise_time"), said_at
+    )
     return replace(
         curiosity,
         state=CuriosityState.WAITING,
         promised=True,
-        raise_from=plan_raise_from(
-            entry.get("raise_day"), entry.get("raise_time"), said_at
-        ),
+        raise_from=raise_from,
+        named_time=raise_from is not None
+        and read_raise_time(entry.get("raise_time")) is not None,
         not_before=None,
         not_after=None,
         promise_put_offs=0,
@@ -205,7 +210,13 @@ def without_promise(curiosity: Curiosity) -> Curiosity:
     Returns:
         It, no longer promised.
     """
-    return replace(curiosity, promised=False, raise_from=None, promise_put_offs=0)
+    return replace(
+        curiosity,
+        promised=False,
+        raise_from=None,
+        named_time=False,
+        promise_put_offs=0,
+    )
 
 
 def settle_raised_promise(
@@ -236,6 +247,7 @@ def settle_raised_promise(
             curiosity,
             state=CuriosityState.WAITING,
             raise_from=None,
+            named_time=False,
             not_before=None,
             not_after=None,
             promise_put_offs=put_offs,
@@ -313,9 +325,13 @@ def promised_topic_to_raise(
 
     Returns:
         The waiting Promised Topic due longest; None when none is due, or
-        this Conversation already raised one: one push per chat.
+        this Conversation already raised one or a Lead (also one a
+        Check-in opened): one push per chat.
     """
-    if any(curiosity.promised for curiosity in raised_here):
+    if any(
+        curiosity.promised or curiosity.purpose == CuriosityPurpose.LEAD
+        for curiosity in raised_here
+    ):
         return None
     due = promised_topics_due(waiting, now)
     return due[0] if due else None

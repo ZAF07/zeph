@@ -162,6 +162,7 @@ def follow_up_from_row(row: Any) -> JourneyFollowUp:
         woven_in=row.woven_in,
         conversation_id=row.conversation_id,
         replied_at=row.replied_at,
+        curiosity_id=row.curiosity_id,
     )
 
 
@@ -184,6 +185,7 @@ def follow_up_values(follow_up: JourneyFollowUp) -> dict[str, Any]:
         "woven_in": follow_up.woven_in,
         "conversation_id": follow_up.conversation_id,
         "replied_at": follow_up.replied_at,
+        "curiosity_id": follow_up.curiosity_id,
     }
 
 

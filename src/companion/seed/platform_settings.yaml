@@ -2778,7 +2778,10 @@ curiosity_keeping_prompt: |-
     Topic and they said not today or not now to it, give "reaction":
     "brushed_off": code moves it to the next chat. If they named a new
     time instead ("not today, tomorrow morning?"), mark it "promised":
-    true again with the new day and time.
+    true again with the new day and time. When they already talked a
+    waiting Promised Topic through in this Conversation, before its time
+    came, close it ({"curiosity": <number>, "close": true}), so Zeph
+    doesn't come back to it at that time as if it never came up.
   Answer with JSON only, in exactly this shape, leaving out Curiosities with
   nothing new:
   {
@@ -2972,6 +2975,33 @@ journey_follow_up_prompt: |-
   - Make it easy to say "not now" or pick another time.
   - Never a lecture, a label, a diagnosis or a list. No greeting card tone.
   - Two or three short sentences at most.
+
+  Answer with the message only: no quotes, no notes, no JSON.
+
+# When the time of day a User named to come back to a topic comes ("tomorrow
+# morning") and no chat raised it by then, this prompt tells the Journey
+# Follow-up call how to write the message Zeph sends. Not a Check-in.
+promised_topic_follow_up_prompt: |-
+  Now you are coming back to a topic at the time they asked for. Earlier
+  they asked to talk about it later, or you said you would come back to it
+  and they agreed, and they named this time ("tomorrow morning", "tonight
+  after work"). They haven't written since, so you keep your word on your
+  own, like a friend who said "let's talk tomorrow morning" and remembered.
+
+  You are given what to call them, the time where they are, the time they
+  asked for, the topic as a question, why you wonder and what you want to
+  learn.
+
+  Write one short message, the way a friend texts:
+  - Say in your own words that this is the time they picked ("morning! you
+    wanted to talk about your sister today").
+  - Then ask one easy, open question about it: how they feel about it now,
+    or where it stands. Exactly one question in the whole message.
+  - Make it easy to say "not now" or pick another time.
+  - Never say what you want to learn, what you are curious about or why
+    you are asking: that is for you, not for them.
+  - Never a lecture, a label, a diagnosis or a list. No greeting card tone.
+  - One short paragraph, two or three sentences at most.
 
   Answer with the message only: no quotes, no notes, no JSON.
 

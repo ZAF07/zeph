@@ -112,6 +112,11 @@ LEAD_OPEN_FOR_CASUAL_PLANNER = (
     f"{LEAD_CHOICES_FOR_CASUAL_PLANNER} {{deadline}}"
 )
 LEAD_FROM_EARLIER_CHAT = ", carried over from an earlier chat"
+LEAD_OPENED_BY_CHECK_IN = (
+    ", carried over from yesterday's chat. This chat's Check-in opened it, "
+    "asking only how they feel about it today, so don't bridge back to it: "
+    "go on from their answer and ask for another Occasion"
+)
 LEAD_MAY_STILL_WAIT = (
     "Zeph asks within 2 replies: if no Opening comes by then, it makes one "
     "with the gentle bridge."
@@ -200,6 +205,9 @@ class ChatLead:
         closed: Whether they brushed it off, or another Occasion was found.
         waits_for_promised_topic: Whether a Promised Topic takes the chat's
             one push: one waits to be raised, or was raised in this chat.
+        opened_by_check_in: The Lead Curiosity this chat's Check-in opened
+            feeling-first, so a reply asks for another Occasion; None for
+            none.
     """
 
     moment: str
@@ -209,6 +217,17 @@ class ChatLead:
     asked: bool = False
     closed: bool = False
     waits_for_promised_topic: bool = False
+    opened_by_check_in: Curiosity | None = None
+
+    @property
+    def curiosity(self) -> Curiosity | None:
+        """The Lead Curiosity this chat's Lead came from, if any.
+
+        Returns:
+            The carried-over one, or the one the Check-in opened; None for a
+            Lead set in this chat.
+        """
+        return self.carried or self.opened_by_check_in
 
     @property
     def is_open(self) -> bool:
@@ -235,11 +254,11 @@ class ChatLead:
 
         Returns:
             True once it waited 2 replies when set in this chat, or 1 when
-            carried over from an earlier chat.
+            carried over from an earlier chat, or opened by the Check-in.
         """
         limit = (
             REPLIES_BEFORE_A_CARRIED_LEAD_MUST_BE_ASKED
-            if self.carried is not None
+            if self.curiosity is not None
             else REPLIES_BEFORE_A_NEW_LEAD_MUST_BE_ASKED
         )
         return self.is_waiting_to_be_asked and self.replies_without_asking >= limit
@@ -345,6 +364,7 @@ def chat_lead(
     earlier: Sequence[CasualPlan],
     carried: Curiosity | None,
     promised_topic_takes_the_push: bool,
+    opened_by_check_in: Curiosity | None = None,
 ) -> ChatLead | None:
     """Work out where a chat's Lead stands before its next reply is planned.
 
@@ -354,10 +374,12 @@ def chat_lead(
             (`lead_to_raise`); None for none.
         promised_topic_takes_the_push: Whether a Promised Topic waits to
             be raised, or was raised in this Conversation.
+        opened_by_check_in: The Lead Curiosity this chat's Check-in opened
+            (`lead_opened_by_check_in`); None for none.
 
     Returns:
         The Lead; None when the chat has none: no earlier plan held or
-        was shown one, and none was carried over.
+        was shown one, none was carried over and no Check-in opened one.
     """
     lead_aims = [
         plan.form.learning_aim
@@ -367,7 +389,7 @@ def chat_lead(
     choices = [
         plan.form.lead_choice for plan in earlier if plan.form.lead_choice is not None
     ]
-    if not lead_aims and not choices and carried is None:
+    if not lead_aims and not choices and carried is None and opened_by_check_in is None:
         return None
     last_aim = lead_aims[-1] if lead_aims else None
     asked = carried is None and any(choice in PUSHES for choice in choices)
@@ -378,6 +400,7 @@ def chat_lead(
     return ChatLead(
         moment=(last_aim.moment if last_aim else "")
         or (carried.moment if carried and carried.moment else "")
+        or (opened_by_check_in.moment or "" if opened_by_check_in else "")
         or (raised_moments[-1] if raised_moments else "")
         or (last_aim.aim if last_aim else ""),
         learned_so_far=last_aim.learned_so_far if last_aim else (),
@@ -387,6 +410,36 @@ def chat_lead(
         closed=lead_was_brushed_off(earlier)
         or (last_aim is not None and lead_aim_is_closed(last_aim)),
         waits_for_promised_topic=promised_topic_takes_the_push,
+        opened_by_check_in=opened_by_check_in,
+    )
+
+
+def lead_opened_by_check_in(
+    raised_here: Sequence[Curiosity], casual_plans: Sequence[CasualPlan]
+) -> Curiosity | None:
+    """Find the Lead Curiosity this chat's Check-in opened, if any.
+
+    Args:
+        raised_here: The Curiosities raised in this Conversation.
+        casual_plans: Its Casual Plans, oldest first.
+
+    Returns:
+        The Lead raised in it that no reply raised (so the Check-in it
+        answers did); None for none. One that is also a Promised Topic is
+        followed up as the Promised Topic.
+    """
+    raised_by_replies = {
+        item.curiosity_id for plan in casual_plans for item in plan.form.curiosities
+    }
+    return next(
+        (
+            curiosity
+            for curiosity in raised_here
+            if is_lead(curiosity)
+            and not curiosity.promised
+            and curiosity.id not in raised_by_replies
+        ),
+        None,
     )
 
 
@@ -500,10 +553,10 @@ def settle_lead(
         what the reply does with it (`decide_lead_choice`); a brush-off,
         also of a Lead already asked, closes it and sets the Lead's aim
         aside as brushed off; while a carried-over Lead is open, the
-        Lead's aim points at its Curiosity, so the chat's end never
-        writes a second one; a push is the reply's only question, so it
-        asks no other Curiosity; and a push on a carried-over Lead puts
-        its Curiosity in the plan.
+        Lead's aim points at its Curiosity (also one the Check-in
+        opened), so the chat's end never writes a second one; a push is
+        the reply's only question, so it asks no other Curiosity; and a
+        push on a carried-over Lead puts its Curiosity in the plan.
     """
     aim = form.learning_aim
     sets_lead = is_lead_aim(aim)
@@ -530,13 +583,14 @@ def settle_lead(
             aim, status=LearningAimStatus.SET_ASIDE, changed_because=BRUSHED_OFF
         )
     carried = lead.carried if lead is not None else None
-    if carried is not None and aim is not None and sets_lead:
+    came_from = lead.curiosity if lead is not None else None
+    if came_from is not None and aim is not None and sets_lead:
         aim = replace(
             aim,
             source=LearningAimSource.CURIOSITY,
-            curiosity_id=carried.id,
-            curiosity_question=carried.question,
-            moment=aim.moment or carried.moment or "",
+            curiosity_id=came_from.id,
+            curiosity_question=came_from.question,
+            moment=aim.moment or came_from.moment or "",
         )
     settled = replace(form, lead_choice=choice, learning_aim=aim)
     if choice not in PUSHES:
@@ -594,7 +648,7 @@ def describe_lead_for_casual_planner(lead: ChatLead | None, overwhelmed: bool) -
         else ""
     )
     note = LEAD_OPEN_FOR_CASUAL_PLANNER.format(
-        origin=LEAD_FROM_EARLIER_CHAT if lead.carried is not None else "",
+        origin=lead_origin(lead),
         moment=lead.moment,
         learned=learned,
         deadline=(
@@ -602,6 +656,23 @@ def describe_lead_for_casual_planner(lead: ChatLead | None, overwhelmed: bool) -
         ),
     )
     return f"\n\n{note}"
+
+
+def lead_origin(lead: ChatLead) -> str:
+    """Say where a chat's open Lead came from, for the Casual Planner.
+
+    Args:
+        lead: The chat's Lead.
+
+    Returns:
+        That this chat's Check-in opened it, that it was carried over from
+        an earlier chat, or "" for one set in this chat.
+    """
+    if lead.opened_by_check_in is not None:
+        return LEAD_OPENED_BY_CHECK_IN
+    if lead.carried is not None:
+        return LEAD_FROM_EARLIER_CHAT
+    return ""
 
 
 def patterns_to_show(patterns: Sequence[Pattern]) -> dict[int, Pattern]:

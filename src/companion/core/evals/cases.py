@@ -23,6 +23,7 @@ from companion.core.models import (
     MoveResult,
     MoveRole,
     ObservationType,
+    OpenerKind,
     OpeningCall,
     ReviewResult,
     StepCheckResult,
@@ -2588,4 +2589,90 @@ def read_curiosity_keeping_case(
         messages=messages,
         expect_promised=expect_promised,
         expect_raise_from=expect_raise_from,
+    )
+
+
+@dataclass(frozen=True)
+class CheckInOpenerCase:
+    """A made-up due Check-in that opens with a Lead or a Promised Topic.
+
+    Attributes:
+        id: The case's key.
+        description: What the case shows, in a line; "" for none.
+        name: What to call the User.
+        time_zone: The User's IANA time zone.
+        local_time: When the Check-in is due, on the User's own clock.
+        last_talked: When they last talked, on the User's own clock.
+        opener: Whether it opens with a Lead or a Promised Topic.
+        topic: The Lead's moment, or the Promised Topic's question.
+        why: Why Zeph wonders about a Promised Topic; "" for a Lead.
+        remembered: What Zeph remembers about them; "" for nothing.
+        rules: What the Judge checks the message against, by rule ID.
+    """
+
+    id: str
+    description: str
+    name: str
+    time_zone: str
+    local_time: datetime
+    last_talked: datetime
+    opener: OpenerKind
+    topic: str
+    why: str
+    remembered: str
+    rules: dict[str, str]
+
+
+def read_check_in_opener_case(key: str, content: dict[str, Any]) -> CheckInOpenerCase:
+    """Read a Check-in opener case and check it can be checked.
+
+    Args:
+        key: The case's key.
+        content: `description` (optional), `name`, `time_zone`,
+            `local_time` and `last_talked` (dates and times on the User's
+            own clock), `opener` ("lead" or "promised_topic"), `topic`,
+            `why` (optional), `remembered` (optional) and `rules` (each
+            `{id, check}`).
+
+    Returns:
+        The case.
+
+    Raises:
+        InvalidEvalCaseError: If the time zone isn't one, a time can't be
+            read, they last talked after the Check-in, the topic is empty
+            or there is no rule.
+    """
+    problems: dict[str, str] = {}
+    time_zone = content["time_zone"].strip()
+    if not is_time_zone(time_zone):
+        problems["time_zone"] = "Write an IANA time zone, e.g. Asia/Singapore."
+    local_time = read_clock_time(content["local_time"])
+    last_talked = read_clock_time(content["last_talked"])
+    for field_name, value in (("local_time", local_time), ("last_talked", last_talked)):
+        if value is None:
+            problems[field_name] = "Must be a date and time, e.g. 2026-12-11T07:30."
+    if local_time and last_talked and last_talked > local_time:
+        problems["last_talked"] = "Must come before the Check-in."
+    topic = (content.get("topic") or "").strip()
+    if not topic:
+        problems["topic"] = "Write the Lead's moment or the Promised Topic."
+    rules = read_rules(content)
+    if not rules:
+        problems["rules"] = "Add at least one rule for the Judge."
+    if problems or local_time is None or last_talked is None:
+        raise InvalidEvalCaseError(
+            f"{key} can't be checked: " + "; ".join(problems.values()), problems
+        )
+    return CheckInOpenerCase(
+        id=key,
+        description=(content.get("description") or "").strip(),
+        name=content["name"].strip(),
+        time_zone=time_zone,
+        local_time=local_time,
+        last_talked=last_talked,
+        opener=OpenerKind(content["opener"]),
+        topic=topic,
+        why=(content.get("why") or "").strip(),
+        remembered=(content.get("remembered") or "").strip(),
+        rules=rules,
     )

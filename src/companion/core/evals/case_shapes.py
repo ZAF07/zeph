@@ -2675,6 +2675,92 @@ CURIOSITY_KEEPING_SHAPE = FormShape(
     ]
 )
 
+CHECK_IN_OPENER_SHAPE = FormShape(
+    [
+        ShapeSection(
+            "The Check-in",
+            "One made-up due Check-in that opens with a Lead from yesterday's "
+            "chat or a Promised Topic whose time has come. The real Check-in "
+            "call reads it alone, with the Eval database's Check-in prompt, "
+            "model and the Kinds that ask a Curiosity. Code checks it opens "
+            "with the topic; the Judge checks the message against the rules.",
+            [
+                text_field(
+                    "description",
+                    "What it shows",
+                    "A line on what the case is for. Never shown to the model.",
+                    required=False,
+                ),
+                text_field("name", "What to call them", "The User's name."),
+                ShapeField(
+                    "time_zone",
+                    "Time zone",
+                    "The User's IANA time zone, e.g. Asia/Singapore. The times "
+                    "below are on the clock there.",
+                    FieldKind.TEXT,
+                    required=True,
+                    default="Asia/Singapore",
+                ),
+                ShapeField(
+                    "local_time",
+                    "Check-in time",
+                    "When the Check-in is due, on the User's own clock.",
+                    FieldKind.DATE_TIME,
+                    required=True,
+                    default="",
+                ),
+                ShapeField(
+                    "last_talked",
+                    "Last talked",
+                    "When they last talked with Zeph, on the User's own clock.",
+                    FieldKind.DATE_TIME,
+                    required=True,
+                    default="",
+                ),
+                ShapeField(
+                    "opener",
+                    "Opens with",
+                    "A Lead (a strong moment from yesterday's chat; the message "
+                    "must be feeling-first) or a Promised Topic (a topic they "
+                    "asked to come back to).",
+                    FieldKind.CHOICE,
+                    required=True,
+                    options=[
+                        ChoiceOption("lead", "A Lead"),
+                        ChoiceOption("promised_topic", "A Promised Topic"),
+                    ],
+                    default="lead",
+                ),
+                long_text_field(
+                    "topic",
+                    "The topic",
+                    "For a Lead, the moment as situation → response; for a "
+                    "Promised Topic, the question Zeph wonders.",
+                ),
+                long_text_field(
+                    "why",
+                    "Why Zeph wonders",
+                    "For a Promised Topic, why it was promised. Empty for a Lead.",
+                    required=False,
+                ),
+                long_text_field(
+                    "remembered",
+                    "What Zeph remembers",
+                    "What Zeph remembers about them, as the Check-in is told. "
+                    "Empty for nothing.",
+                    required=False,
+                ),
+            ],
+        ),
+        ShapeSection(
+            "What is expected",
+            "The case passes when the Check-in opens with the topic and the "
+            "Judge passes every rule on its message.",
+            [RULES_FIELD],
+        ),
+    ]
+)
+
 CASE_SHAPES: dict[EvalName, FormShape] = {
     EvalName.SAFEGUARD: SAFEGUARD_SHAPE,
     EvalName.PERSONA: PERSONA_SHAPE,
@@ -2693,4 +2779,5 @@ CASE_SHAPES: dict[EvalName, FormShape] = {
     EvalName.REFLECT_STAGE_PLANNER: REFLECT_STAGE_PLANNER_SHAPE,
     EvalName.ACT_STAGE_PLANNER: ACT_STAGE_PLANNER_SHAPE,
     EvalName.CURIOSITY_KEEPING: CURIOSITY_KEEPING_SHAPE,
+    EvalName.CHECK_IN_OPENER: CHECK_IN_OPENER_SHAPE,
 }

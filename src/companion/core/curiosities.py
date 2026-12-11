@@ -31,6 +31,7 @@ from companion.core.leads import (
     is_lead,
     is_lead_aim,
     is_own_lead_aim,
+    lead_opened_by_check_in,
     lead_to_raise,
     lead_was_brushed_off,
     settle_raised_lead,
@@ -298,6 +299,9 @@ class DueCuriosities:
         promised_topic_takes_the_push: Whether a Promised Topic waits to
             be raised or was raised in this Conversation, so a Lead waits
             for the next chat: one push per chat.
+        lead_opened_by_check_in: The Lead Curiosity the Check-in this
+            Conversation answers opened feeling-first, so a reply asks for
+            another Occasion; None for none, or while they are overwhelmed.
     """
 
     offered: tuple[NumberedCuriosity, ...]
@@ -310,6 +314,7 @@ class DueCuriosities:
     promised: Curiosity | None = None
     lead: Curiosity | None = None
     promised_topic_takes_the_push: bool = False
+    lead_opened_by_check_in: Curiosity | None = None
 
     @property
     def left(self) -> int:
@@ -1037,6 +1042,11 @@ class CuriosityRaiser:
             ),
             promised_topic_takes_the_push=promised is not None
             or any(curiosity.promised for curiosity in raised_here),
+            lead_opened_by_check_in=(
+                None
+                if overwhelmed
+                else lead_opened_by_check_in(raised_here, casual_plans)
+            ),
         )
         if (
             overwhelmed
@@ -1216,6 +1226,7 @@ class CuriosityRaiser:
             self._repositories.casual_plans.list_for_conversation(conversation_id),
             due.lead,
             due.promised_topic_takes_the_push,
+            due.lead_opened_by_check_in,
         )
 
     def settle_lead(
@@ -1951,6 +1962,7 @@ def plan_curiosity_from_aim(
         occasion_ids=(
             outcome.occasion_ids if stays_a_lead and outcome is not None else ()
         ),
+        lead_chat_day=context.promise_said_at.date() if stays_a_lead else None,
     )
     return keep_promise(new, entry, context.promise_said_at)
 
