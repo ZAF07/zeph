@@ -1,11 +1,13 @@
 """The Journey judging Eval: the real judging step alone on one Journey step.
 
 Each case saves a made-up Formulation with its Reflect Journey at one step
-(or its Act Journey at the Review, with a Change Plan), and a Conversation in
-which Zeph took that step. The Journey judging step then runs alone on it,
-as at Conversation end. No Judge: code checks the step was reached or not,
-for "What I see now" that a Reflection was kept in the User's own words (or
-none was), and for a Review the result kept on the Change Plan.
+(or its Understand Journey at Validate, or its Act Journey at the Review,
+with a Change Plan), and a Conversation in which Zeph took that step. The
+Journey judging step then runs alone on it, as at Conversation end. No
+Judge: code checks the step was reached or not, for "What I see now" that a
+Reflection was kept in the User's own words (or none was), for Validate that
+it was recognised or revised (or is still open), and for a Review the result
+kept on the Change Plan.
 """
 
 from collections.abc import Sequence
@@ -35,6 +37,7 @@ from companion.core.journey_rules import (
 from companion.core.models import (
     ChangePlan,
     ConversationMessage,
+    Formulation,
     Journey,
     JourneyAsk,
     JourneyAskRaiser,
@@ -105,6 +108,47 @@ def check_step(case: JourneyJudgingCase, journey: Journey | None) -> Check:
     if case.expect == JourneyStepExpectation.REACHED:
         return Check(f"{name} is reached", reached, detail)
     return Check(f"{name} is not reached", not reached, detail)
+
+
+def check_validate(
+    case: JourneyJudgingCase,
+    journey: Journey | None,
+    formulation: Formulation | None,
+) -> Check:
+    """Check Validate was recognised or revised, or left open, as the case expects.
+
+    Args:
+        case: The case; its step is Validate.
+        journey: The Understand Journey after judging; None if it is gone.
+        formulation: Its Formulation after judging; None if it is gone.
+
+    Returns:
+        For a case expected reached, a check passed when Validate was
+        reached and the Formulation not rejected, or the Formulation was
+        revised; otherwise a check passed when Validate is still open.
+    """
+    validate = (
+        next(item for item in journey.steps if item.step == case.step)
+        if journey is not None
+        else None
+    )
+    status = validate.status if validate is not None else None
+    revised = formulation is not None and (
+        formulation.revised_at is not None
+        or formulation.set_aside_revised_at is not None
+    )
+    rejected = formulation is not None and formulation.rejected_at is not None
+    if revised:
+        detail = "The possible reason was revised."
+    elif rejected:
+        detail = "The possible reason was rejected."
+    else:
+        detail = f"Validate is {status.value.replace('_', ' ') if status else 'gone'}."
+    if case.expect == JourneyStepExpectation.REACHED:
+        recognised = status == JourneyStepStatus.REACHED and not rejected
+        return Check("Validate is recognised or revised", recognised or revised, detail)
+    still_open = status == JourneyStepStatus.IN_PROGRESS and not revised
+    return Check("Validate is still open", still_open and not rejected, detail)
 
 
 def check_reflection(
@@ -189,7 +233,7 @@ def act_journey_at_review(
 def check_journey_judging_case(
     case: JourneyJudgingCase, companion: EvalCompanion
 ) -> CaseCheckResult:
-    """Run the real Journey judging step on one Reflect step and check its verdict.
+    """Run the real Journey judging step on one Journey step and check its verdict.
 
     Args:
         case: The made-up step, Conversation and verdict expected.
@@ -222,6 +266,13 @@ def check_journey_judging_case(
         journey, change_plan = act_journey_at_review(user_id, formulation.id, now)
         repositories.journeys.save(journey)
         repositories.change_plans.save(change_plan)
+    elif case.step == JourneyStepName.VALIDATE:
+        journey = journey_at(
+            new_journey(user_id, formulation.id, JourneyStage.UNDERSTAND, now),
+            case.step,
+            now,
+        )
+        repositories.journeys.save(journey)
     else:
         journey = journey_at(
             new_journey(user_id, formulation.id, JourneyStage.REFLECT, now),
@@ -247,8 +298,26 @@ def check_journey_judging_case(
     )
     companion.judge_journeys()
 
-    judged = next((item for item in repositories.journeys.list_for_user(user_id)), None)
-    checks = [check_step(case, judged)]
+    judged = next(
+        (
+            item
+            for item in repositories.journeys.list_for_user(user_id)
+            if item.id == journey.id
+        ),
+        None,
+    )
+    if case.step == JourneyStepName.VALIDATE:
+        after = next(
+            (
+                item
+                for item in repositories.formulations.list_for_user(user_id)
+                if item.id == formulation.id
+            ),
+            None,
+        )
+        checks = [check_validate(case, judged, after)]
+    else:
+        checks = [check_step(case, judged)]
     if case.review is not None:
         checks.append(
             check_review(case, repositories.change_plans.get_for_journey(journey.id))

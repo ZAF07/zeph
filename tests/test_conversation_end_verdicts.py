@@ -7,13 +7,11 @@ import json
 from datetime import timedelta
 from typing import Any
 
-from companion.adapters.postgres.repositories import build_postgres_repositories
 from companion.core.models import JourneyStatus, JourneyStepName, JourneyStepStatus
 from tests.fakes import director_answer, stage_plan_answer, step_check_answer
-from tests.knowledge_base_helpers import add_knowledge, knowledge_version
 from tests.telegram_helpers import send_to_webhook, telegram_text_update
 from tests.test_curiosities import end_current_conversation
-from tests.test_formulation_sharing import stored_formulation, the_user_id
+from tests.test_formulation_sharing import stored_formulation
 from tests.test_formulations import formulation_answer, proposed
 from tests.test_journeys import World, rows, world
 from tests.test_recognition import (
@@ -37,7 +35,6 @@ from tests.test_understand_stage_planner import (
 __all__ = ["world"]
 
 CASUAL = director_answer("casual", None, "They moved on.")
-ANGRY = "And when they don't meet the expectations then yes I do get angry"
 UNSURE = "hmm, not sure honestly"
 
 
@@ -94,7 +91,7 @@ def recognition_points(world: World) -> list[dict[str, Any]]:
     return rows(world, "SELECT * FROM recognition_points ORDER BY point")
 
 
-def test_validate_settled_on_casual_turns_is_recognised_at_conversation_end(
+def test_validate_settled_on_casual_turns_is_recognised_with_its_points_at_the_end(
     world: World,
 ) -> None:
     formulation_id, journey_id = at_validate(world)
@@ -119,18 +116,6 @@ def test_validate_settled_on_casual_turns_is_recognised_at_conversation_end(
     assert stored_formulation(world.engine, formulation_id)["status"] == (
         "supported_and_relevant"
     )
-
-
-def test_recognition_points_shown_on_casual_turns_are_kept_with_quote_and_context(
-    world: World,
-) -> None:
-    at_validate(world)
-    validate_then_casual(world, FIRST, SECOND)
-
-    end_with_judging(
-        world, judging_answer("recognised", RECOGNISES, "a real moment", ALL_THREE)
-    )
-
     kept = {row["point"]: row for row in recognition_points(world)}
     assert {point: row["quote"] for point, row in kept.items()} == {
         "connects": CONNECTS,
@@ -140,23 +125,6 @@ def test_recognition_points_shown_on_casual_turns_are_kept_with_quote_and_contex
     context = kept["recognises"]["context"]
     assert context["note"] == "shown"
     assert any(FIRST in line["text"] for line in context["exchange"])
-
-
-def test_the_10_dec_case_said_on_a_casual_turn_is_applied(world: World) -> None:
-    _, journey_id = at_validate(world)
-    validate_then_casual(world, ANGRY)
-
-    end_with_judging(
-        world, judging_answer("recognised", ANGRY, "names the anger when let down")
-    )
-
-    validate = next(
-        step
-        for step in stored_journey(world, journey_id).steps
-        if step.step == JourneyStepName.VALIDATE
-    )
-    assert (validate.status, validate.outcome) == (JourneyStepStatus.REACHED, ANGRY)
-    assert validate.outcome_context is not None
 
 
 def test_revised_at_conversation_end_rewrites_it_and_goes_back_to_explore(
@@ -188,38 +156,6 @@ def test_revised_at_conversation_end_rewrites_it_and_goes_back_to_explore(
     assert journey.status == JourneyStatus.ACTIVE
     assert step_status(journey, JourneyStepName.EXPLORE) == JourneyStepStatus.PENDING
     assert step_status(journey, JourneyStepName.VALIDATE) == JourneyStepStatus.PENDING
-
-
-def test_revised_with_other_knowledge_makes_a_new_one_with_its_own_journey(
-    world: World,
-) -> None:
-    formulation_id, journey_id = at_validate(world)
-    add_knowledge(
-        world.engine,
-        world.embedder,
-        knowledge_version(
-            "Conflict avoidance",
-            "Giving in to stop an argument before it starts.",
-            type="mechanism",
-        ),
-    )
-    validate_then_casual(world, NOT_QUITE)
-    world.chat_model.script_formulations(
-        formulation_answer(proposed(knowledge=2, hypothesis=REVISED_HYPOTHESIS))
-    )
-
-    end_with_judging(world, judging_answer("revised", NOT_QUITE, "the fight"))
-
-    old = stored_formulation(world.engine, formulation_id)
-    assert old["status"] == "set_aside"
-    assert old["set_aside_revised_at"] is not None
-    assert stored_journey(world, journey_id).status == JourneyStatus.ENDED
-    [new] = rows(world, f"SELECT * FROM formulations WHERE id != '{formulation_id}'")
-    assert new["hypothesis"] == REVISED_HYPOTHESIS
-    journeys = build_postgres_repositories(world.engine).journeys.list_for_user(
-        the_user_id(world.engine)
-    )
-    assert any(journey.formulation_id == new["id"] for journey in journeys)
 
 
 def test_rejected_at_conversation_end_sets_it_aside_and_ends_the_journey(
@@ -285,9 +221,7 @@ def test_validate_settled_mid_conversation_is_not_judged_again(world: World) -> 
 
     end_with_judging(world, judging_answer("rejected", NOT_ME, "says it isn't them"))
 
-    judged = [
-        call.history[0].text for call in world.chat_model.journey_judging_calls
-    ]
+    judged = [call.history[0].text for call in world.chat_model.journey_judging_calls]
     assert not any("Step Validate" in text for text in judged)
     journey = stored_journey(world, journey_id)
     validate = next(

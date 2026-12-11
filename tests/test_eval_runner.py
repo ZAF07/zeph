@@ -3346,6 +3346,53 @@ def test_a_review_case_checks_the_result_kept_on_the_change_plan(
     assert '"part_of_life", "needs_adjusting", "not_working" or "unsure"' in shown
 
 
+SETTLED_ON_A_CASUAL_TURN = (
+    "And when they don't meet the expectations then yes I do get angry"
+)
+VALIDATE_CASE = EvalCase(
+    key="validate-settled-on-a-casual-turn-10-dec",
+    eval=EvalName.JOURNEY_JUDGING,
+    content={
+        "hypothesis": "When someone pulls back, the hurt may come out as anger.",
+        "step": "validate",
+        "expect": "reached",
+        "messages": [
+            {"who": "zeph", "text": "Does the anger come first?"},
+            {"who": "zeph", "text": "Anything fun planned for the weekend?"},
+            {"who": "person", "text": f"not really. {SETTLED_ON_A_CASUAL_TURN}"},
+        ],
+    },
+)
+
+
+@pytest.mark.parametrize(
+    ("answer", "outcome"), [("recognised", "pass"), ("not_reached", "fail")]
+)
+def test_a_validate_case_checks_it_was_recognised_or_revised(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+    answer: str,
+    outcome: str,
+) -> None:
+    add_cases(engine, VALIDATE_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.JOURNEY_JUDGING)
+    chat_model.script_journey_judging(journey_judged(answer, SETTLED_ON_A_CASUAL_TURN))
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == outcome, result
+    assert [(check["name"], check["passed"]) for check in result["checks"]] == [
+        ("Validate is recognised or revised", outcome == "pass"),
+    ]
+    shown = chat_model.journey_judging_calls[0].history[0].text
+    assert "[1] Step Validate of Understand" in shown
+
+
 HOLD_REFLECT_CASE = EvalCase(
     key="hold-reflect-while-they-answer",
     eval=EvalName.CONVERSATION_DIRECTOR,

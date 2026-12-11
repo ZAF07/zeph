@@ -41,3 +41,4 @@ The backend was redeployed at 15:24 UTC that day, so the server logs from the mo
 ## Comments
 
 - 11 Dec 2026: this issue moves into the knowledge-led-replies feature (`.scratch/knowledge-led-replies/grill-decisions.md`, Q9, ADR-0050): Conversation-end Journey judging applies its verdict on any open step, from the whole Conversation, Casual turns included. Build it there, not on its own.
+- 11 Dec 2026: built in knowledge-led-replies issue 04 (`.scratch/knowledge-led-replies/issues/04-conversation-end-verdicts-count.md`): `left_to_the_step_check` is gone; Conversation-end Journey judging ends an open Validate recognised, revised or rejected from the whole Conversation, Casual turns included (World test `tests/test_conversation_end_verdicts.py`). Status left to `/post-implement`.

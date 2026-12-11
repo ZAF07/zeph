@@ -1906,7 +1906,8 @@ JOURNEY_JUDGING_SHAPE = FormShape(
         ShapeSection(
             "The step",
             "A made-up Formulation whose Reflect Journey is at one step (or "
-            "whose Act Journey is at its Review), and a Conversation in which "
+            "whose Understand Journey is at Validate, or whose Act Journey is "
+            "at its Review), and a Conversation in which "
             "Zeph took it. The real Journey judging step "
             "reads it alone, with the Eval database's Journey judging prompt and "
             "model. No Judge: code checks the step and the Reflection.",
@@ -1919,7 +1920,8 @@ JOURNEY_JUDGING_SHAPE = FormShape(
                 ShapeField(
                     "step",
                     "Step taken",
-                    "The Reflect step Zeph took in the Conversation, or an Act Review.",
+                    "The Reflect step Zeph took in the Conversation, Validate "
+                    "(does the possible reason fit them?) or an Act Review.",
                     FieldKind.CHOICE,
                     required=True,
                     options=[
@@ -1928,6 +1930,7 @@ JOURNEY_JUDGING_SHAPE = FormShape(
                         ChoiceOption("costs_and_gains", "Costs and gains"),
                         ChoiceOption("links", "Links"),
                         ChoiceOption("what_i_see_now", "What I see now"),
+                        ChoiceOption("validate", "Validate"),
                         ChoiceOption("review", "Act Review"),
                     ],
                     default="meaning",
@@ -1949,7 +1952,9 @@ JOURNEY_JUDGING_SHAPE = FormShape(
                     "expect",
                     "Should be",
                     "For a Reflect step: whether it should be judged reached. "
-                    "Not reached also passes a step skipped or brushed off.",
+                    "Not reached also passes a step skipped or brushed off. For "
+                    "Validate: reached passes recognised or revised; not reached "
+                    "passes Validate still open.",
                     FieldKind.CHOICE,
                     options=[
                         ChoiceOption("reached", "Reached"),
