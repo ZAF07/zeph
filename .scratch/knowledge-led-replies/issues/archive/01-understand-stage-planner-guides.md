@@ -94,7 +94,7 @@ Spec: fixed one real gap. The prompt tells the planner to look at its earlier pl
 
 0184 changes `understand_stage_planner_prompt` (knowledge-led-replies issue 01, ADR-0050). It reloads only if you never edited it.
 
-Checked read-only on 11 Dec 2026: prod is at 0176 and its stored prompt (hash `dd10b8fd…`, saved by you at 13:04 SGT, Asia/Singapore) is your own rewrite (PURPOSE / CORE PRINCIPLES / … / ANSWER FORMAT), so 0184 keeps it. Merge these by hand after the deploy (step 6), in Dashboard → Platform Settings → Understand Stage Planner prompt. Step 12 is the one that matters most: without `"asks_question"` the planner never says a reply asks, so code's "no two questions in a row" never fires.
+Checked read-only on 11 Dec 2026 (re-checked 20:2x SGT, Asia/Singapore): prod is at 0183 and its stored prompt (hash `0a5efc67…`, with 0178's changes merged in by hand) is your own rewrite (PURPOSE / CORE PRINCIPLES / … / ANSWER FORMAT), so 0184 keeps it. The steps below match that text. Merge these by hand after the deploy (step 6), in Dashboard → Platform Settings → Understand Stage Planner prompt. Step 12 is the one that matters most: without `"asks_question"` the planner never says a reply asks, so code's "no two questions in a row" never fires.
 
 1. After the CORE PRINCIPLES list (after "- Do not move into advice, behaviour change or problem-solving. The purpose here is understanding."), add a new section:
 
