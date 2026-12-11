@@ -1,6 +1,6 @@
 # 05 — Lead in the chat
 
-Status: ready-for-agent
+Status: in-progress
 Type: feature
 Track: B
 Blocked by: conversation-director 22
@@ -48,3 +48,47 @@ When a User shares a strong moment, Zeph treats it as a **Lead** and goes after 
 ## Comments
 
 - 11 Dec 2026 (knowledge-led-replies grill, ADR-0050): the "asked toward within 2 replies" check stays as written. The reply that asks for another Occasion may also offer something first (say what a fitting idea means for their situation), and the question is open, about their life, never an either/or with two prepared answers. See `.scratch/knowledge-led-replies/grill-decisions.md`, Q5 and Q8.
+
+**11 Dec 2026, implemented** (branch `worktree-lead-in-the-chat`; migration 0181 after the rebase on issue 04, which took 0180).
+
+Decisions made while building (owner may revisit):
+- **Rules live in `core/leads.py`.** The planner holds the Lead as the Learning Aim (`purpose` "lead", with a `moment`) and says in a new form field `lead` what the reply does: `ask`, `reflect`, or a listed reason (`mid_story`, `urgent_new_topic`, `asked_to_stop`, `overwhelmed`). Code adds `promised_topic_first` and `not_asked`. Saved on the Casual Plan form as `lead_choice`.
+- **"Within 2 replies" in code.** A Lead set in the chat: the reply that sets it may ask at once; if neither it nor the next reply asked, the one after must ask or give a listed reason. A Lead carried over: the 2nd reply of the chat must. Replies held for a listed reason don't reset the count: when the reason ends, the next reply must ask.
+- **After the retry the plan is kept, only logged** (as the issue says). Code does not force the ask, unlike a Promised Topic. The plan is marked `lead_held_back_without_reason`, the backend log warns "Lead held back without a valid reason", and the Model Call Log shows it.
+- **A strong moment during a stage reply is not counted as a Drift.** The issue says "counts as a Drift, so the Director goes Casual", but a counted Drift makes the Stage Planner pull the User back (issue 22's rule). So the Director prompt treats it as "new and big": Casual with `drift` false. The result is what the issue wants (Casual, Lead set); the wording differs.
+- **One push per chat, shared with 03:** while a Promised Topic waits or was raised in the chat, the Lead is not asked in that chat (it is still held and kept). The Director is not shown it then.
+- **Order:** an Overdue Journey, and one whose agreed time has come, still go before a Lead; the Due Journey waits.
+- **None while Overwhelmed** means none asked: the moment is held as the aim, nothing is asked, and it is kept as a waiting Lead Curiosity at chat end. Calm again in the same chat, it is asked.
+- **Pattern cover:** the planner is shown the User's Patterns that haven't Faded (while the chat has no Lead yet) and names one in `covered_by_pattern`; code then drops the Lead. The model judges "covers".
+- **Brush-off needs words** ("I'd rather not", "drop it"). A vague answer, a change of subject or having to go keeps the Lead for the next chat (found in the first /run, see below).
+- **Carried over:** purpose `lead`, the `moment`, goal "one more time this happened", due at the next chat, never in the ordinary due list, never in a Check-in (07 builds that), never closed to make room. After 2 chats that raised it without another Occasion it is closed. The default ask-by day still applies (7 days in the run), so a Lead never raised in that time stops being offered.
+- **`occasion_ids` is not added:** the issue lists only `moment`; counting Occasions is issue 06.
+- **Not in the issue, added:** the Model Call Log and Dashboard trace show the aim's purpose, the Lead choice and the Promised Topic choice (PRD "Logs and measures"); the Casual Planner prompt limit went from 40,000 to 60,000 characters (issues 04 and 05 together pass 40,000).
+- **Three prompts changed** (`casual_planner_prompt`, `conversation_director_prompt`, `curiosity_keeping_prompt`). Stage Planners are told about a waiting Lead by a note code adds, like issue 03.
+
+Known limits:
+- A Lead set in the chat counts as asked from the plan's own `lead` choice; no model call checks the reply really asked (a carried-over Lead does go through the asked check).
+- A Journey whose agreed time has come and is already under way: its Stage Planner is still shown the Lead and may give `lead_first` (an Overdue Due Journey's planner is not shown it).
+- The reply sometimes words the question as an either/or ("…with other people too, or is it mostly those two?") although the plan and reply notes ask for one open question (11 Dec comment, ADR-0050). The Casual Planner prompt's Hurting example from issue 02 still reads that way.
+- A Lead retry can follow an Opening retry (issue 04), so a reply can make up to 4 Casual Planner calls in the worst case.
+- With a prod-edited Casual Planner prompt that lacks the `lead` field, a Lead is never set, so nothing is checked.
+
+Prod check (read-only, 11 Dec 2026): prod is at 0176; its `casual_planner_prompt` (`8ee524cc…`), `conversation_director_prompt` (`0b2399d0…`) and `curiosity_keeping_prompt` (`5b69e224…`) are the seeds 0178 and 0179 replace, so all reload by themselves. No hand-merge. Steps for a later edit are in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md` under "0181".
+
+**/run, 11 Dec 2026, worktree stack** (real models, sends logged by the load-test chat channel; run User "Fauziah", `Asia/Singapore`, Admin; all times Singapore time, SGT). First run, before the review fixes:
+- 16:02 SGT: Fauziah's 10 Dec opening line → Lead set (`moment`: "she gave support to her daughter and twin and it never came back → she is giving up on them"), `lead: ask`; reply: "Can I ask you something, though. Has this happened before, with other people? …".
+- An earlier try read "hmm not sure. anyway I need to go cook dinner now" as `asked_to_stop` and closed the Lead. The brush-off wording was tightened (prompt and notes); on the re-run the Lead stayed `learning`.
+- Conversation ended (times moved 3 hours back): one `lead` Curiosity, waiting, with the moment and the goal "one more time this happened…".
+- Shifted a day (times 21 hours back), "Pancakes ate all his food today!" → "Can I go back to something you said the other day, about your daughter and twin …"; Curiosity `raised`, `times_raised = 1`. Next reply asked about Pancakes, not the Lead (one push).
+
+**/run again on the final code, 11 Dec 2026** (after the review fixes and the rebase on issue 04; fresh worktree database at 0181):
+- 16:28 SGT: opening line → "That's a heavy thing to carry, giving and giving and getting nothing back. …" / "Can I ask — has it been like this with other people in your life too, or is it mostly those two?" Plan: `lead_choice: ask`, `opening: taken`, aim purpose `lead`. The question came in the first reply, so within 2 replies.
+- 16:29 SGT: "hmm not sure. anyway I need to go cook dinner now, Pancakes is hungry too" → "Fair enough. What you said about giving and getting nothing back — that stays with me …" / "Go on, enjoy dinner …". Plan: `opening: leaving`, Lead aim still `learning`.
+- Conversation ended (times moved 3 hours back). Saved: purpose `lead`, the moment, question "Has something like this happened before — giving a lot to someone and it not coming back?", `waiting`, `times_raised = 0`, no "not before" day.
+- Shifted a day (21 hours back), 16:31 SGT "Pancakes ate all his food today!" → "That's my boy! Empty bowl energy 😄" / "Can I go back to something you said earlier, about your daughter and twin? I keep thinking about it. Has that ever happened with anyone else — giving a lot to someone and it just never coming back?" Plan: `lead_choice: ask`, its one Curiosity marked `lead`, aim from the Curiosity. Curiosity: `raised`, `times_raised = 1`.
+- 16:32 SGT "Better, he's following me around again." → "Ha, clingy little shadow again. That's a good sign though — I'm glad." No second push; the Curiosity's reaction read `changed_subject`.
+- Not shown in the run: a Due Journey waiting behind the Lead (the run User has no Journeys; covered by `test_the_next_chat_raises_the_lead_before_the_due_journey`).
+
+**Code review (11 Dec 2026):** no hard standards breach. Fixed from it: a carried-over Lead held for a reply was turned into a second Lead (now its aim points at the Curiosity); a brush-off said on a reply holding another aim still saved a Curiosity; an Overdue Journey's Stage Planner was shown the Lead; an asked carried-over Lead showed an empty moment. Left as they are: the limits above, and naming and duplication notes (the Lead rules mirror the Promised Topic ones).
+
+**Lead Eval cases (new, not run):** 10 cases in `seed/evals/cases/understanding.yaml` with a new check `aim_lead` (the Casual Plan's aim is, or is not, a Lead): 3 yes (Fauziah's line, the boss taking credit, snapping at mum), 2 no (traffic, a long meeting), 2 "not yet" (a belief with no moment, a vague line), 3 borderline (sister forgot again "I'm used to it" = yes; forgot and laughed about it = no; an awful day = no). **No Eval was run: ask the owner first (they cost money).**
