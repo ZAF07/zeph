@@ -58,7 +58,8 @@ def version_row(
             `not_when`.
         embedding: The embedding of its search text.
         status: Whether it goes in as a draft or published.
-        clock: Tells when it was reviewed.
+        clock: Tells when it was reviewed, and when it went live if it
+            is published.
 
     Returns:
         The `knowledge_versions` columns, without its item and number.
@@ -81,6 +82,7 @@ def version_row(
         "status": status,
         "reviewed_by": SEED_REVIEWER,
         "reviewed_at": clock.now(),
+        "published_at": clock.now() if status == VersionStatus.PUBLISHED else None,
     }
 
 

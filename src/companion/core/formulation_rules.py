@@ -9,6 +9,7 @@ from companion.core.models import (
     Formulation,
     FormulationReaction,
     FormulationStatus,
+    KnowledgeEntry,
     Pattern,
     PatternObservation,
     PatternStatus,
@@ -83,11 +84,14 @@ class FormulationWork:
             one for the Pattern.
         new_evidence: How many of the Pattern's Observations it hasn't
             looked at yet.
+        knowledge_recheck: Whether it is due only because knowledge was
+            published since the Pattern was last looked at.
     """
 
     pattern: Pattern
     formulation: Formulation | None
     new_evidence: int
+    knowledge_recheck: bool = False
 
 
 def count_evidence(
@@ -564,31 +568,92 @@ def list_work(
             and knowledge_published_at > checked_at
         )
         if new_evidence or knowledge_is_newer:
-            work.append(FormulationWork(pattern, None, new_evidence))
+            work.append(
+                FormulationWork(
+                    pattern, None, new_evidence, knowledge_recheck=not new_evidence
+                )
+            )
     return work
+
+
+def oldest_check_first(rechecks: Sequence[FormulationWork]) -> list[FormulationWork]:
+    """Order knowledge re-checks by how long they have waited.
+
+    Args:
+        rechecks: Knowledge-only re-checks.
+
+    Returns:
+        Them, the Pattern looked at longest ago first.
+    """
+    return sorted(
+        rechecks,
+        key=lambda item: item.pattern.formulation_checked_at or item.pattern.created_at,
+    )
+
+
+def recheck_slots(other_work: int, cap: int) -> int:
+    """Say how many knowledge re-checks could be picked at this Conversation end.
+
+    One slot is kept for a re-check; the others go to re-checks only when
+    the rest of the work leaves them empty.
+
+    Args:
+        other_work: How many calls the rest of the work asks for.
+        cap: The most calls to make.
+
+    Returns:
+        How many due re-checks `pick_work` could use.
+    """
+    if cap <= 0:
+        return 0
+    return cap - min(other_work, cap - 1)
+
+
+def shows_newer_knowledge(
+    entries: Sequence[KnowledgeEntry], checked_at: datetime
+) -> bool:
+    """Say whether a Pattern's knowledge search shows something new to it.
+
+    Args:
+        entries: The knowledge entries its Formulation call would be shown.
+        checked_at: When the Pattern was last looked at for a Formulation.
+
+    Returns:
+        True when one of them went live after that.
+    """
+    return any(
+        entry.published_at is not None and entry.published_at > checked_at
+        for entry in entries
+    )
 
 
 def pick_work(work: Sequence[FormulationWork], cap: int) -> list[FormulationWork]:
     """Pick the Formulation calls to make at this Conversation end.
+
+    The knowledge re-check that has waited longest goes first, so new
+    knowledge reaches old Patterns even while others keep getting new
+    evidence. (Patterns made from a Lead will go before it, moment-to-journey.)
 
     Args:
         work: Every call the User's evidence asks for.
         cap: The most calls to make.
 
     Returns:
-        At most `cap` calls: the ones with the most new evidence first,
-        then updates before first Formulations, then the oldest. The rest
-        wait for the next Conversation end.
+        At most `cap` calls: the longest-waiting knowledge re-check, then
+        the ones with the most new evidence first, then updates before
+        first Formulations, then the oldest, then the other re-checks,
+        longest-waiting first. The rest wait for the next Conversation end.
     """
+    rechecks = oldest_check_first([item for item in work if item.knowledge_recheck])
     most_urgent_first = sorted(
-        work,
+        [item for item in work if not item.knowledge_recheck],
         key=lambda item: (
             -item.new_evidence,
             item.formulation is None,
             (item.formulation or item.pattern).created_at,
         ),
     )
-    return most_urgent_first[: max(cap, 0)]
+    return [*rechecks[:1], *most_urgent_first, *rechecks[1:]][: max(cap, 0)]
 
 
 def limits_from(settings: PlatformSettings) -> FormulationLimits:
