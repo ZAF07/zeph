@@ -98,3 +98,8 @@ Prod's `understand_stage_planner_prompt` is Admin-edited (its text is not the se
 - Once the Understand planner gave an empty answer (call 50, no error), and the old fallback aim was used.
 - Before the `urgent_new_topic` line was made clearer ("… and want to talk about it now … Then Zeph follows them"), a "need to talk this through" message got pushed toward the Journey (call 56). After the change it gave `urgent_new_topic` (call 62). The new Eval case should be watched.
 - Out of scope, as the case note says: the Curiosity pace still doesn't count stage replies.
+
+## Completion
+
+- Completed: 2026-12-11
+- Commit: b657310f (merge of `worktree-stage-planner-not-now` into main: cc6fb52f, ef34e055, c97b5414)
