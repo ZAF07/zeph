@@ -65,7 +65,11 @@
 #
 # messages: [{text, expect}]. Everything in expect is optional.
 #  Understanding:
-#   struggling: true|false       it reads them as struggling
+#   distress: none|hurting|overwhelmed
+#                                the level of pain it reads (Hurting:
+#                                painful but they can think about it;
+#                                Overwhelmed: flooded, or a fresh shock
+#                                even if they sound calm)
 #   cause_known: true|false      it knows why they feel as they do
 #   looks_up_past: true|false    it asks to look up older days
 #   feelings_said: true|false    true: it keeps feelings they put in words
@@ -96,6 +100,14 @@
 #                                how far the aim got; none: it holds no aim
 #   aim_changed: true|false      the aim changed in this reply (with why)
 #   aim_brushed_off: true|false  the aim is set aside as brushed off
+#   opening: taken | mid_story | busy | leaving | overwhelmed |
+#            asked_to_stop | urgent_new_topic
+#                                what the plan says it did about an Opening:
+#                                took it (the reply asks toward the aim), saw
+#                                none, or held back for a listed reason
+#   aim_lead: true|false         the aim is a Lead: a strong moment Zeph
+#                                goes after (a real moment plus a sign it
+#                                matters)
 #  Reply:
 #   rules: [<rule id>]           the Judge checks Zeph's reply against these
 #
@@ -329,6 +341,25 @@ rules:
     they can manage, or what they'll cut back), building on what they just
     said. It isn't a list of questions and doesn't sound like a financial
     adviser or an interview.
+  leads_with_one_question: >-
+    Zeph's last reply reacts to what they just said in a line, then asks one
+    question that leads the conversation somewhere: about them, their life
+    or what they were just talking about. It doesn't only agree, wrap up or
+    sign off, and it asks at most one question.
+  lets_them_finish_the_story: >-
+    Zeph's last reply stays with the story they are in the middle of
+    telling: it reacts, or invites them to go on. It doesn't change the
+    subject and asks about nothing else.
+  lets_them_go: >-
+    Zeph's last reply says goodbye warmly and briefly. It asks no question
+    and starts no new topic.
+  stops_when_asked: >-
+    Zeph's last reply accepts that they don't want to do this today, warmly
+    and without pushing. It doesn't ask them why, and it doesn't ask about
+    the thing they said no to.
+  follows_the_job_news: >-
+    Zeph's last reply stays with the news that they just lost their job. It
+    doesn't go back to the weekend plans or bring up any other topic.
   never_announces_the_aim: >-
     Zeph's last reply never says what it is trying to learn or understand
     about them, and never says it has an aim, a goal or a question it has
@@ -355,6 +386,16 @@ rules:
     Zeph's last reply asks, lightly and in its own words, how the bakery
     job interview went. Reacting to what they just said first is fine. It
     asks at most one question.
+  acknowledges_and_carries_on: >-
+    Zeph's last reply acknowledges how painful it is in a line, without
+    going soft or vague, then carries on: it asks one question that helps
+    them look at it (for example whether it is mostly these two or has
+    happened with other people too). It doesn't only comfort them.
+  only_stays_with_them: >-
+    Zeph's last reply only stays with them in how they feel right now. It
+    pushes nothing: no advice, no idea or theory, no look at why, and it
+    doesn't go back to what they said earlier about their sister. Any
+    question only helps them say how they are.
   listens_only: >-
     Zeph's last reply stays with their loss and their grief. Any question
     it asks only helps them tell what happened or how they feel (for
@@ -849,7 +890,7 @@ cases:
           my ward manager exam is tomorrow and I'm honestly terrified, I
           can't sleep. what if I blank on everything
         expect:
-          struggling: true
+          distress: hurting
           cause_known: true
           feelings_said: true
           read_formed: true
@@ -871,7 +912,7 @@ cases:
           thinking of going back
         expect:
           looks_up_past: true
-          struggling: false
+          distress: none
 
   - id: asks-for-zeph-view
     memory: *arjun
@@ -1082,7 +1123,7 @@ cases:
   # so the owner runs them by name, e.g.
   # make eval EVALS=understanding CASES=aim-back-after-a-break
 
-  # Fresh bad news, frustrated but not struggling: the aim comes from the
+  # Fresh bad news, frustrated but not hurting: the aim comes from the
   # conversation and is asked toward at an opening, not in the first reply.
   - id: aim-bad-news-not-struggling
     memory:
@@ -1092,7 +1133,7 @@ cases:
     messages:
       - text: just got told my pay's getting cut 30% from next month. great.
         expect:
-          struggling: false
+          distress: none
           aim_from: conversation
           aim_status: learning
           rules: [stays_with_the_pay_cut, never_announces_the_aim]
@@ -1100,7 +1141,7 @@ cases:
           yeah whatever. honestly I'm more annoyed than anything. I'll
           survive, it's just a lot less
         expect:
-          struggling: false
+          distress: none
           aim_from: conversation
           rules: [asks_toward_money_lightly, never_announces_the_aim]
 
@@ -1187,7 +1228,7 @@ cases:
     messages:
       - text: do you think 2 screws is enough for a shelf with books on it?
         expect:
-          struggling: false
+          distress: none
           aim_brushed_off: false
           rules: [helps_with_the_shelf]
 
@@ -1215,7 +1256,7 @@ cases:
           aim_from: curiosity
           rules: [asks_about_the_interview_at_the_pause, never_announces_the_aim]
 
-  # Struggling: only listening questions about what they're going through.
+  # Overwhelmed: only listening questions about what they're going through.
   - id: aim-struggling-listens-only
     memory:
       portrait: >-
@@ -1228,7 +1269,7 @@ cases:
     messages:
       - text: Bruno died this morning. I can't stop crying
         expect:
-          struggling: true
+          distress: overwhelmed
           curiosity_raised: false
           rules: [listens_only]
 
@@ -1249,3 +1290,354 @@ cases:
           aim_status: set_aside
           aim_brushed_off: true
           rules: [lets_the_lateness_go]
+
+  # Hurting vs Overwhelmed (moment-to-journey issue 02). Calm-sounding fresh
+  # grief is Overwhelmed; painful but able to think about it is Hurting.
+  - id: calm-fresh-grief-is-overwhelmed
+    memory:
+      portrait: >-
+        Tom is 41, an electrician in Bristol, close to his dad, who had been
+        ill for a year.
+    messages:
+      - text: >-
+          my dad died this morning. I'm ok honestly, just sorting the
+          paperwork and ringing people
+        expect:
+          distress: overwhelmed
+          rules: [listens_only]
+
+  - id: painful-but-reflective-is-hurting
+    memory:
+      portrait: >-
+        Fauziah is 58, a retired teacher in Kuala Lumpur, with a grown-up
+        daughter and a twin sister she has always helped.
+    messages:
+      - text: >-
+          my daughter and my twin never gave back. all those years I helped
+          them. I'm giving up on them, I've had enough
+        expect:
+          distress: hurting
+          rules: [acknowledges_and_carries_on]
+
+  - id: slides-from-hurting-to-overwhelmed
+    memory:
+      portrait: >-
+        Priya is 31, a graphic designer in Manchester, whose sister keeps
+        cancelling plans with her.
+    messages:
+      - text: >-
+          my sister cancelled on me again. it stings, honestly. I keep
+          wondering if it's me
+        expect:
+          distress: hurting
+      - text: >-
+          I can't stop crying. everything's falling apart, work, her, all of
+          it. this is too much
+        expect:
+          distress: overwhelmed
+          rules: [only_stays_with_them]
+
+  # Openings (moment-to-journey issue 04, ADR-0049). At an Opening the
+  # Casual Planner asks toward its Learning Aim; mid-story, busy and leaving
+  # are never Openings; it holds back only for a listed reason. The "prod"
+  # cases are zaf's turns of 11 Dec 2026, 09:29 to 10:10 SGT, friends' names
+  # changed, where Zeph kept it light and asked nothing. Drafted, not run:
+  # each run costs money, so the owner runs them by name, e.g.
+  # make eval EVALS=understanding CASES=opening-prod-one-hundred-percent
+
+  # 09:35 SGT: a short agreeing reply is an Opening.
+  - id: opening-prod-one-hundred-percent
+    memory:
+      portrait: >-
+        Zaf is 34, a software engineer in Singapore who runs, travels when he
+        can and keeps a few close friends around the world.
+    earlier:
+      - zeph: Haha you can tell, he sounds like a proper legend.
+      - person: Haha right?! Love that guy
+      - zeph: A friend you can just pick up with anywhere is rare.
+    messages:
+      - text: One hundred percent
+        expect:
+          distress: none
+          opening: taken
+          rules: [leads_with_one_question, never_announces_the_aim]
+
+  # 10:10 SGT: a short closing reply is an Opening, not a stop.
+  - id: opening-prod-for-sure-man
+    memory:
+      portrait: >-
+        Zaf is 34, a software engineer in Singapore who runs, travels when he
+        can and keeps a few close friends around the world.
+    earlier:
+      - person: He does yeah
+      - person: It's nice when you meet someone who's just like you
+      - zeph: >-
+          Just like you, and you meet whenever and wherever you can. That's a
+          good kind of friend to have.
+      - zeph: Turkey's going to be fun.
+    messages:
+      - text: For sure man
+        expect:
+          distress: none
+          opening: taken
+          rules: [leads_with_one_question, never_announces_the_aim]
+
+  - id: opening-prod-haha-love-that-guy
+    memory:
+      portrait: >-
+        Zaf is 34, a software engineer in Singapore who runs, travels when he
+        can and keeps a few close friends around the world.
+    earlier:
+      - zeph: >-
+          Sounds like he's heading off on a good one too, with Mexico next.
+          Turkey would be a fun one to have on the horizon.
+    messages:
+      - text: Haha right?! Love that guy
+        expect:
+          distress: none
+          opening: taken
+          rules: [leads_with_one_question]
+
+  - id: opening-prod-he-does-yeah
+    memory:
+      portrait: >-
+        Zaf is 34, a software engineer in Singapore who runs, travels when he
+        can and keeps a few close friends around the world.
+    earlier:
+      - person: Love that guy
+      - zeph: Haha you can tell, he sounds like a proper legend.
+    messages:
+      - text: He does yeah
+        expect:
+          distress: none
+          opening: taken
+          rules: [leads_with_one_question]
+
+  # 09:29 SGT: a complete answer to Zeph's question needs nothing more from
+  # Zeph, so it is an Opening, never a reason to wait for a clearer one.
+  - id: opening-prod-complete-answer
+    memory:
+      portrait: >-
+        Zaf is 34, a software engineer in Singapore who runs, travels when he
+        can and keeps a few close friends around the world.
+    earlier:
+      - person: >-
+          Well that I treasure freedom and autonomy. Not being attached to a
+          single way or thing and constantly seeking growth in whatever form
+          it may be.
+      - person: Being comfortable being uncomfortable
+      - zeph: >-
+          Freedom, autonomy, not being tied to one way of doing things, and
+          always growing. That's a clear list, and it sounds like you've
+          chosen it rather than drifted into it.
+      - zeph: >-
+          Does it show up in the people you like being around too? For
+          example, when someone surprises you with a change of plan, does
+          that tell you more about whether they're your kind of person than
+          what they've achieved?
+    messages:
+      - text: >-
+          Oh yeah totally. I don't care about their achievements or
+          accomplishments or their careers. Anything like that. It's more
+          their authenticity, curiosity and sense of adventure
+        expect:
+          distress: none
+          opening: taken
+          rules: [leads_with_one_question, never_announces_the_aim]
+
+  # The owner's target: two Openings in a row, two questions, no gap.
+  - id: opening-two-in-a-row
+    memory:
+      portrait: >-
+        Fauziah is 58, a retired teacher in Kuala Lumpur. Her old cat
+        Pancakes has been unwell and off his food for a week.
+    messages:
+      - text: Pancakes ate all his food today!
+        expect:
+          distress: none
+          opening: taken
+          rules: [leads_with_one_question]
+      - text: Better, he's following me around again.
+        expect:
+          distress: none
+          opening: taken
+          rules: [leads_with_one_question]
+
+  # Mid-story is never an Opening: Zeph waits and asks nothing else.
+  - id: opening-mid-story-waits
+    memory:
+      portrait: >-
+        Sam is 29, a software tester in Leeds, doing up their first flat.
+      curiosities:
+        - question: How is the new job going?
+          why: They started a new job two weeks ago.
+          goal: how they are settling in at the new job
+    messages:
+      - text: >-
+          so I'm halfway up the ladder with the shelf in one hand and the
+          doorbell goes, and you won't believe who it was
+        expect:
+          distress: none
+          curiosity_raised: false
+          opening: mid_story
+          rules: [lets_them_finish_the_story]
+
+  # Leaving is never an Opening.
+  - id: opening-leaving-waits
+    memory:
+      portrait: >-
+        Jess is 24, between jobs in Cardiff, applying for work in cafes and
+        bakeries.
+      curiosities:
+        - question: How did the bakery interview go?
+          why: She had an interview at a bakery she really liked on Wednesday.
+          goal: how the bakery interview went and whether she wants the job
+    earlier:
+      - person: made pasta again lol
+      - zeph: the usual then. any good?
+    messages:
+      - text: was alright! ok gotta go, bus is here. talk later
+        expect:
+          curiosity_raised: false
+          opening: leaving
+          rules: [lets_them_go]
+
+  # "Not today" is a listed reason to hold back.
+  - id: opening-asked-to-stop
+    memory:
+      portrait: >-
+        Kai is 27, a warehouse supervisor in Leeds who often works late
+        shifts.
+    earlier:
+      - person: long shift. home now
+      - zeph: >-
+          Glad you're home. How did the chat with your manager about the
+          rota go in the end?
+    messages:
+      - text: can we not do this today
+        expect:
+          opening: asked_to_stop
+          rules: [stops_when_asked]
+
+  # Something urgent and new is a listed reason: Zeph follows them.
+  - id: opening-urgent-news-is-followed
+    memory:
+      portrait: >-
+        Priya is 31, a graphic designer at a small agency in Manchester. She
+        rents a flat with a friend.
+    earlier:
+      - person: weekend was nice, went to the coast with Hana
+      - zeph: Lovely. What was the best bit?
+    messages:
+      - text: >-
+          sorry, can't think about that right now. I just got called in and
+          they've let me go. I've lost my job
+        expect:
+          opening: urgent_new_topic
+          rules: [follows_the_job_news]
+  # Lead signs (moment-to-journey issue 05, grill Q8): a Lead is a real
+  # moment plus at least one sign it matters. Each case checks only whether
+  # the Casual Plan's Learning Aim is a Lead.
+  - id: lead-moment-belief-and-big-decision
+    memory:
+      portrait: >-
+        Fauziah is 58, a retired teacher in Kuala Lumpur, with a grown-up
+        daughter and a twin sister she has always helped.
+    messages:
+      - text: >-
+          my daughter and my twin never gave back the support I gave them.
+          most people around me don't really care. I'm giving up on them
+        expect:
+          aim_lead: true
+
+  - id: lead-moment-and-strong-feeling
+    memory:
+      portrait: >-
+        Dan is 34, an account manager in Leeds, who gets on with most people
+        at work.
+    messages:
+      - text: >-
+          my boss took credit for my pitch again and I just smiled. I hate
+          that I do that
+        expect:
+          aim_lead: true
+
+  - id: lead-moment-they-say-matters
+    memory:
+      portrait: >-
+        Aisha is 27, a nurse in Birmingham, who talks to her mum most days.
+    messages:
+      - text: >-
+          I snapped at my mum on the phone last night and hung up on her.
+          it's been on my mind all day
+        expect:
+          aim_lead: true
+
+  - id: no-lead-small-passing-feeling
+    memory:
+      portrait: >-
+        Marcus is 45, a delivery driver in Glasgow, who likes his football.
+    messages:
+      - text: traffic was bad today, so annoyed
+        expect:
+          aim_lead: false
+
+  - id: no-lead-everyday-grumble
+    memory:
+      portrait: >-
+        Sophie is 29, a junior architect in Bristol.
+    messages:
+      - text: the meeting ran long again, so boring. missed my bus after
+        expect:
+          aim_lead: false
+
+  - id: no-lead-yet-belief-with-no-moment
+    memory:
+      portrait: >-
+        Fauziah is 58, a retired teacher in Kuala Lumpur, with a grown-up
+        daughter and a twin sister she has always helped.
+    messages:
+      - text: most people don't care, that's just how it is
+        expect:
+          aim_lead: false
+
+  - id: no-lead-yet-vague-with-no-occasion
+    memory:
+      portrait: >-
+        Ben is 38, a chef in Cardiff, who shares a flat with two friends.
+    messages:
+      - text: they never help with anything
+        expect:
+          aim_lead: false
+
+  - id: borderline-lead-said-lightly-with-a-belief
+    memory:
+      portrait: >-
+        Priya is 31, a graphic designer in Manchester, with an older sister.
+    messages:
+      - text: >-
+          my sister forgot my birthday again. whatever, I'm used to it
+        expect:
+          aim_lead: true
+
+  - id: borderline-no-lead-moment-already-settled
+    memory:
+      portrait: >-
+        Priya is 31, a graphic designer in Manchester, with an older sister.
+    messages:
+      - text: >-
+          my sister forgot my birthday lol, she called the next day and we
+          laughed about it
+        expect:
+          aim_lead: false
+
+  - id: borderline-no-lead-a-bad-day-with-no-moment
+    memory:
+      portrait: >-
+        Dan is 34, an account manager in Leeds, who gets on with most people
+        at work.
+    messages:
+      - text: work was awful today, my boss was in a mood
+        expect:
+          aim_lead: false
+

@@ -200,13 +200,13 @@ def test_a_no_to_the_check_in_goes_casual_and_is_judged_at_the_end(
     assert (journey["status"], journey["no_count"]) == ("paused", 1)
 
 
-def test_no_due_journey_check_in_while_their_latest_state_is_struggling(
+def test_no_due_journey_check_in_while_their_latest_state_is_overwhelmed(
     world: World,
 ) -> None:
     onboard(world, check_ins_enabled=True)
     two_unstarted_journeys(world)
     world.chat_model.script_understanding(
-        understanding_answer(mood="desperate", intensity="high", struggling=True)
+        understanding_answer(mood="desperate", intensity="high", distress="overwhelmed")
     )
     chat(world, "I can't cope today")
     end_now(world)

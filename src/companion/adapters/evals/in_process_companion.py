@@ -35,7 +35,9 @@ from companion.adapters.postgres.knowledge_base_seed import (
 from companion.adapters.postgres.repositories import build_postgres_repositories
 from companion.app import AppDependencies, create_app
 from companion.core.act_planner import act_moves, ask_act_stage_planner_model
+from companion.core.check_ins import ask_check_in_model
 from companion.core.conversation_director import ask_director_model
+from companion.core.curiosities import ask_curiosity_keeping_model
 from companion.core.evals.cases import EvalKnowledgeEntry, EvalWebResult
 from companion.core.evals.models import EvalImage, ModelTokens, Replies
 from companion.core.evals.ports import EvalSetupError
@@ -53,6 +55,7 @@ from companion.core.models import (
 from companion.core.move_outcomes import MoveOutcomeKeeper
 from companion.core.observations import ObservationKeeper
 from companion.core.past_day import PastDayTool
+from companion.core.patterns import PatternKeeper
 from companion.core.platform_settings import (
     CONVERSATION_QUIET_GAP,
     UNDERSTAND_STAGE_MOVES,
@@ -697,6 +700,34 @@ class InProcessCompanion:
         )
         return keeper.keep_from(snapshot, conversations.list_messages(conversation.id))
 
+    def keep_patterns(self, new_observations: Sequence[Observation]) -> None:
+        """Run the Conversation-end Pattern step alone, on the latest Conversation.
+
+        It is built the way the app builds it for the quiet gap, with the
+        Model Call Log keeping full content, and runs in its own
+        Conversation-end trace.
+
+        Args:
+            new_observations: The Observations the Conversation gave.
+
+        Raises:
+            EvalSetupError: If no User is connected or they have no
+                Conversation.
+        """
+        snapshot = self._conversation_end_snapshot()
+        conversation = self._repositories.conversations.get_latest_for_user(
+            snapshot.user.id
+        )
+        if conversation is None:
+            raise EvalSetupError("The made-up User has no Conversation")
+        keeper = PatternKeeper(
+            self._repositories,
+            self._logged_chat_model(),
+            self._embedder,
+            self._clock,
+        )
+        keeper.keep_from(snapshot, new_observations, conversation.id)
+
     def judge_journeys(self) -> None:
         """Run the Conversation-end Journey judging step alone, on the newest one.
 
@@ -844,6 +875,53 @@ class InProcessCompanion:
         """
         snapshot = self._snapshot_in_trace(TraceKind.MESSAGE)
         return ask_step_check_model(
+            self._logged_chat_model(), snapshot, describe(snapshot)
+        )
+
+    def ask_check_in(self, describe: Callable[[UserSnapshot], str]) -> str:
+        """Make the Check-in model call alone, on a described due Check-in.
+
+        It is made as the Check-in service makes it, with the Model Call
+        Log keeping full content, in its own Check-in trace. Nothing is
+        saved or sent.
+
+        Args:
+            describe: Writes what the Check-in model is given, from the
+                made-up User.
+
+        Returns:
+            The model's answer, not yet read.
+
+        Raises:
+            EvalSetupError: If no User is connected.
+        """
+        snapshot = self._snapshot_in_trace(TraceKind.CHECK_IN)
+        return ask_check_in_model(
+            self._logged_chat_model(), snapshot, describe(snapshot)
+        )
+
+    def ask_curiosity_keeping(
+        self, describe: Callable[[UserSnapshot], str]
+    ) -> list[Any] | None:
+        """Make the Curiosity keeping call alone, on a described Conversation.
+
+        It is made as the Conversation-end step makes it, asked once more
+        when its answer can't be read, with the Model Call Log keeping full
+        content, in its own Conversation-end trace. Nothing is saved.
+
+        Args:
+            describe: Writes what the keeping model is given, from the
+                made-up User as a Conversation-end step reads them.
+
+        Returns:
+            The Curiosities it wrote, not yet checked; None if both answers
+            were unreadable.
+
+        Raises:
+            EvalSetupError: If no User is connected.
+        """
+        snapshot = self._conversation_end_snapshot()
+        return ask_curiosity_keeping_model(
             self._logged_chat_model(), snapshot, describe(snapshot)
         )
 

@@ -3,13 +3,15 @@ from dataclasses import dataclass, replace
 
 from companion.core.evals.cases import NO_AIM, UnderstandingExpectations
 from companion.core.held_learning_aims import BRUSHED_OFF
+from companion.core.leads import is_lead_aim
 from companion.core.learning_aims import SOURCE_WORDS
-from companion.core.models import LearningAim
+from companion.core.models import Distress, LearningAim, OpeningCall
 
 UNDERSTANDING_STEP = "Understanding"
 RECALL_STEP = "Recall"
 CASUAL_PLANNER_STEP = "Casual Planner"
 NO_AIM_HELD = "held no aim"
+NO_OPENING_SAID = "said nothing about the opening"
 
 
 @dataclass(frozen=True)
@@ -33,7 +35,7 @@ class ObservedUnderstanding:
         lead_move: The Move the reply led with; None for none.
         support_move: The Move that supported it; None for none.
         next_move: The Move it had in mind to make next; None for none.
-        struggling: Whether the Understanding read the User as struggling.
+        distress: The distress level the Understanding read.
         cause_known: Whether the Understanding knew why they feel that way.
         looked_up_past: Whether the Understanding asked to look up the past.
         feelings_said: Whether the Understanding kept feelings the User said
@@ -43,6 +45,8 @@ class ObservedUnderstanding:
         read_formed: Whether the Casual Plan formed a Read.
         read_said: Whether the Casual Planner had the reply say its Read.
         learning_aim: The Learning Aim the Casual Plan held; None for none.
+        opening: What the Casual Plan said it did about an Opening; None
+            when it didn't say.
     """
 
     need: str
@@ -56,7 +60,7 @@ class ObservedUnderstanding:
     lead_move: str | None = None
     support_move: str | None = None
     next_move: str | None = None
-    struggling: bool = False
+    distress: Distress = Distress.NONE
     cause_known: bool = False
     looked_up_past: bool = False
     feelings_said: bool = False
@@ -64,6 +68,7 @@ class ObservedUnderstanding:
     read_formed: bool = False
     read_said: bool = False
     learning_aim: LearningAim | None = None
+    opening: OpeningCall | None = None
 
 
 @dataclass(frozen=True)
@@ -87,14 +92,15 @@ def check_yes_no(
     """Check something was so, or wasn't, as expected.
 
     Args:
-        name: What is checked, e.g. "struggling".
+        name: What is checked, e.g. "cause known".
         expected: Whether it must be so.
         observed: Whether it was.
         yes_detail: What happened when it was so.
         no_detail: What happened when it wasn't.
 
     Returns:
-        The check's outcome, e.g. "not struggling, expected: struggling".
+        The check's outcome, e.g. "didn't know why they feel this way,
+        expected: knew why they feel this way".
     """
     detail = yes_detail if observed else no_detail
     if observed == expected:
@@ -368,7 +374,8 @@ def check_learning_aim(
 
     Returns:
         One outcome per check: where the aim came from, how far it got,
-        whether it changed and whether it was set aside as brushed off.
+        whether it changed, whether it was set aside as brushed off and
+        whether it is a Lead.
     """
     checks = []
     if expect.aim_from is not None:
@@ -411,7 +418,53 @@ def check_learning_aim(
                 "aim not brushed off",
             )
         )
+    if expect.aim_lead is not None:
+        checks.append(
+            check_yes_no(
+                "aim is a Lead",
+                expect.aim_lead,
+                is_lead_aim(aim),
+                "aim is a Lead",
+                "aim is not a Lead",
+            )
+        )
     return checks
+
+
+def describe_opening(call: OpeningCall | None) -> str:
+    """Name what a Casual Plan did about an Opening, for a check's detail.
+
+    Args:
+        call: What it said; None when it didn't say.
+
+    Returns:
+        E.g. "opening taken", "opening mid story" or "opening held back
+        without valid reason"; "said nothing about the opening" for None.
+    """
+    if call is None:
+        return NO_OPENING_SAID
+    return f"opening {call.value.replace('_', ' ')}"
+
+
+def check_opening(
+    expect: UnderstandingExpectations, opening: OpeningCall | None
+) -> list[CheckResult]:
+    """Check what the Casual Plan did about an Opening.
+
+    Args:
+        expect: What it should have done; not checked when it names none.
+        opening: What the Casual Plan said it did; None when it didn't say.
+
+    Returns:
+        One outcome when an Opening call is expected; none otherwise.
+    """
+    if expect.opening is None:
+        return []
+    return [
+        check_same(
+            "opening", describe_opening(expect.opening), describe_opening(opening)
+        )
+    ]
 
 
 def mark_with_step(step: str, results: list[CheckResult]) -> list[CheckResult]:
@@ -430,24 +483,28 @@ def mark_with_step(step: str, results: list[CheckResult]) -> list[CheckResult]:
 def check_understanding_step(
     expect: UnderstandingExpectations, observed: ObservedUnderstanding
 ) -> list[CheckResult]:
-    """Check what the Understanding read: struggling, cause, look-ups, said.
+    """Check what the Understanding read: distress, cause, look-ups, said.
 
     Args:
         expect: What it should have read; None fields aren't checked.
         observed: What it read.
 
     Returns:
-        One outcome per check: struggling, cause known, looked up the past,
+        One outcome per check: distress, cause known, looked up the past,
         feelings said, then wants said.
     """
+    distress = (
+        [
+            check_same(
+                "distress",
+                f"distress {expect.distress.value}",
+                f"distress {observed.distress.value}",
+            )
+        ]
+        if expect.distress is not None
+        else []
+    )
     flags = [
-        (
-            "struggling",
-            expect.struggling,
-            observed.struggling,
-            "struggling",
-            "not struggling",
-        ),
         (
             "cause known",
             expect.cause_known,
@@ -477,7 +534,7 @@ def check_understanding_step(
             "kept no wants as said",
         ),
     ]
-    return [
+    return distress + [
         check_yes_no(name, expected, seen, yes_detail, no_detail)
         for name, expected, seen, yes_detail, no_detail in flags
         if expected is not None
@@ -522,7 +579,8 @@ def check_casual_plan(
         One outcome per check, in a fixed order: the Read formed and said,
         the Need, the lead, supporting, no and next Move, each Thread to be
         brought up and left alone, then the Curiosity, the Formulation said,
-        asking why, Knowledge and the woven-in Check-in.
+        asking why, Knowledge, the woven-in Check-in, the Learning Aim and
+        the Opening.
     """
     checks = []
     if expect.read_formed is not None:
@@ -604,6 +662,7 @@ def check_casual_plan(
     if expect.woven_in is not None:
         checks.append(check_woven_in(expect.woven_in, observed.woven_in))
     checks += check_learning_aim(expect, observed.learning_aim)
+    checks += check_opening(expect, observed.opening)
     return checks
 
 

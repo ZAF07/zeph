@@ -288,6 +288,24 @@ class EvalCompanion(Protocol):
         """
         ...
 
+    def keep_patterns(self, new_observations: Sequence[Observation]) -> None:
+        """Run the Conversation-end Pattern step alone, on the latest Conversation.
+
+        It runs as it does after the quiet gap, right after the Observation
+        step: shown the made-up User's open Leads, it links the new
+        Observations and code makes a Pattern from a Lead with 2 separate
+        Occasions.
+
+        Args:
+            new_observations: The Observations the Conversation gave, as
+                `keep_observations` returned them.
+
+        Raises:
+            EvalSetupError: If no User is connected or they have no
+                Conversation.
+        """
+        ...
+
     def judge_journeys(self) -> None:
         """Run the Conversation-end Journey judging step alone, on the newest one.
 
@@ -395,6 +413,47 @@ class EvalCompanion(Protocol):
 
         Returns:
             The model's answer, not yet read.
+
+        Raises:
+            EvalSetupError: If no User is connected.
+        """
+        ...
+
+    def ask_check_in(self, describe: Callable[[UserSnapshot], str]) -> str:
+        """Make the Check-in model call alone, on a described due Check-in.
+
+        It is made as the Check-in service makes it, in its own Check-in
+        trace, with the Eval database's Platform Settings. Nothing is
+        saved or sent.
+
+        Args:
+            describe: Writes what the Check-in model is given, from the
+                made-up User.
+
+        Returns:
+            The model's answer, not yet read.
+
+        Raises:
+            EvalSetupError: If no User is connected.
+        """
+        ...
+
+    def ask_curiosity_keeping(
+        self, describe: Callable[[UserSnapshot], str]
+    ) -> list[Any] | None:
+        """Make the Curiosity keeping call alone, on a described Conversation.
+
+        It is made as the Conversation-end step makes it, asked once more
+        when its answer can't be read, in its own Conversation-end trace,
+        with the Eval database's Platform Settings. Nothing is saved.
+
+        Args:
+            describe: Writes what the keeping model is given, from the
+                made-up User as a Conversation-end step reads them.
+
+        Returns:
+            The Curiosities it wrote, not yet checked; None if both answers
+            were unreadable.
 
         Raises:
             EvalSetupError: If no User is connected.

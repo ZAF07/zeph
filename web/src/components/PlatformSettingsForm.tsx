@@ -230,11 +230,6 @@ const fieldSections: {
         unit: "Formulations",
       },
       {
-        key: "formulations_open_per_user",
-        label: "Most open Formulations per User",
-        unit: "Formulations",
-      },
-      {
         key: "move_outcomes_per_understanding",
         label: "Most Move Outcomes per Understanding",
         unit: "outcomes",
@@ -275,21 +270,6 @@ const fieldSections: {
         unit: "days",
       },
       {
-        key: "curiosity_replies_between_gentle",
-        label: "Fewest replies between Curiosities: gentle",
-        unit: "replies",
-      },
-      {
-        key: "curiosity_replies_between",
-        label: "Fewest replies between Curiosities: balanced",
-        unit: "replies",
-      },
-      {
-        key: "curiosity_replies_between_direct",
-        label: "Fewest replies between Curiosities: direct",
-        unit: "replies",
-      },
-      {
         key: "follow_ups_per_conversation",
         label: "Most follow-up questions per Conversation",
         unit: "per chat",
@@ -300,9 +280,9 @@ const fieldSections: {
         unit: "in a row",
       },
       {
-        key: "curiosity_back_off_days",
-        label: "Days of doubled spacing",
-        unit: "days",
+        key: "life_map_chats_to_wait",
+        label: "Chats a Life Map Curiosity waits",
+        unit: "chats",
       },
       {
         key: "curiosity_check_ins_per_week",

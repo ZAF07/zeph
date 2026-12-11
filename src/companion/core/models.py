@@ -1118,6 +1118,20 @@ class MoodIntensity(StrEnum):
     HIGH = "high"
 
 
+class Distress(StrEnum):
+    """How much pain a User is in right now, as the Understanding reads it.
+
+    Hurting: talking about something painful but able to think about it;
+    Zeph acknowledges it and carries on. Overwhelmed: flooded right now
+    (too much, panic, can't think, or a fresh shock even if they sound
+    calm); Zeph only stays with them.
+    """
+
+    NONE = "none"
+    HURTING = "hurting"
+    OVERWHELMED = "overwhelmed"
+
+
 class ThreadReaction(StrEnum):
     """How the User took it when the Companion brought up a Life Thread or Curiosity."""
 
@@ -1261,6 +1275,16 @@ class Observation:
         thought: What they thought; None if they didn't say.
         emotion: What they felt; None if they didn't say.
         outcome: What came of it; None if they didn't say.
+        occasion: The one separate time it happened, e.g. "when she was
+            sick in March"; None for a belief, a vague line, or one not
+            judged.
+        occasion_judged: Whether the Observation step said if it is an
+            Occasion; False for those kept before Occasions, which count as
+            one Occasion per Conversation.
+        conversation_id: The Conversation it came from; None for an old one
+            whose message was gone before this was kept.
+        same_occasion_as: The Observation whose moment it tells again, as
+            the Pattern step said; None if it is its own.
     """
 
     id: UUID
@@ -1276,6 +1300,10 @@ class Observation:
     thought: str | None = None
     emotion: str | None = None
     outcome: str | None = None
+    occasion: str | None = None
+    occasion_judged: bool = False
+    conversation_id: UUID | None = None
+    same_occasion_as: UUID | None = None
 
 
 @dataclass(frozen=True)
@@ -1326,6 +1354,10 @@ class Pattern:
         reported_outcome: What the User says comes of it; None if not said.
         formulation_checked_at: When the Formulation step last looked for
             knowledge that fits it; None if it never has.
+        from_lead: Whether code made it from a Lead that found 2 separate
+            Occasions. Such a Pattern is checked first for a Formulation,
+            its Journey starts before those with more evidence, and with
+            no fitting knowledge the gap list marks it "from a Lead".
     """
 
     id: UUID
@@ -1341,6 +1373,7 @@ class Pattern:
     updated_at: datetime
     reported_outcome: str | None = None
     formulation_checked_at: datetime | None = None
+    from_lead: bool = False
 
 
 @dataclass(frozen=True)
@@ -1379,18 +1412,39 @@ class PatternToSave:
 
 
 @dataclass(frozen=True)
+class OccasionFacts:
+    """What counting Occasions needs to know about one Observation.
+
+    Attributes:
+        observation_id: The Observation.
+        occurred_at: When the User said it.
+        occasion: The one separate time it happened; None for none.
+        occasion_judged: Whether the Observation step said if it is an
+            Occasion.
+        conversation_id: The Conversation it came from; None if unknown.
+        same_occasion_as: The Observation whose moment it tells again; None
+            if it is its own.
+    """
+
+    observation_id: UUID
+    occurred_at: datetime
+    occasion: str | None = None
+    occasion_judged: bool = False
+    conversation_id: UUID | None = None
+    same_occasion_as: UUID | None = None
+
+
+@dataclass(frozen=True)
 class SupportingObservation:
     """What a Pattern's status needs to know about one supporting Observation.
 
     Attributes:
         pattern_id: The Pattern it supports.
-        situation: The situation the Observation was in; None if not said.
-        occurred_at: When the User said it.
+        observation: What counting Occasions needs to know about it.
     """
 
     pattern_id: UUID
-    situation: str | None
-    occurred_at: datetime
+    observation: OccasionFacts
 
 
 @dataclass(frozen=True)
@@ -1652,11 +1706,15 @@ class CuriosityPurpose(StrEnum):
     Every Curiosity saved since Curiosity purposes has one, with a Goal and
     a target; one saved before has none and still works until it closes.
     The only Journey ones were the Reflect and Act invitations, now retired:
-    none is written and the ones saved are closed.
+    none is written and the ones saved are closed. A Lead one carries a
+    Lead not found by its chat's end over to later chats (moment-to-journey
+    issue 05): its target is its moment, and code, never the due list,
+    puts it in a reply.
     """
 
     LIFE_MAP = "life_map"
     JOURNEY = "journey"
+    LEAD = "lead"
 
 
 class GuessKind(StrEnum):
@@ -1743,6 +1801,28 @@ class Curiosity:
         journey_step_id: The Journey Step it moves forward, a target when
             its purpose is Journey; None for any other, and for a Journey
             one saved before Journey Steps, which targets its Formulation.
+        promised: Whether it is a Promised Topic: the User asked to come
+            back to it, or Zeph agreed to. While it waits it is raised
+            first, at the next calm Opening.
+        raise_from: The date and time a Promised Topic is raised from, as
+            the clock reads where the User is (no time zone, so it follows
+            them when they travel); None for the next chat, and for any
+            other Curiosity.
+        promise_put_offs: How many chats in a row a Promised Topic was
+            raised and put off ("not today", or no answer); a new promise
+            starts again from 0.
+        moment: A Lead's moment, as a situation → response guess (e.g.
+            "when she needed support, her daughter and twin weren't there
+            → she is giving up on them"); None for any other Curiosity.
+        occasion_ids: The Observations found so far that tell an Occasion
+            of a Lead's moment, as the Pattern step linked them; empty for
+            any other Curiosity.
+        named_time: Whether the User named a time of day for a Promised
+            Topic ("tomorrow morning"): if no chat came by then, Zeph sends
+            it at that time.
+        lead_chat_day: The day, as the User's clock read, of the chat a
+            Lead came from: it may open the Check-in the day after; None
+            for any other Curiosity, and for a Lead saved before this.
     """
 
     id: UUID
@@ -1773,6 +1853,13 @@ class Curiosity:
     purpose: CuriosityPurpose | None = None
     missing_point: str | None = None
     journey_step_id: UUID | None = None
+    promised: bool = False
+    raise_from: datetime | None = None
+    promise_put_offs: int = 0
+    moment: str | None = None
+    occasion_ids: tuple[UUID, ...] = ()
+    named_time: bool = False
+    lead_chat_day: date | None = None
 
 
 @dataclass(frozen=True)
@@ -1870,11 +1957,14 @@ class LearningAimPurpose(StrEnum):
     A Life Map one not learned by the Conversation's end becomes a
     Curiosity; a Natural chat one only keeps the chat flowing so the User
     opens up, and is never saved as a Curiosity. A Stage Planner holds its
-    step's aim on the Journey instead.
+    step's aim on the Journey instead. A Lead one goes after one more
+    Occasion of a strong moment they shared; not found by the
+    Conversation's end, it becomes a Lead Curiosity.
     """
 
     LIFE_MAP = "life_map"
     NATURAL_CHAT = "natural_chat"
+    LEAD = "lead"
 
 
 class LearningAimStatus(StrEnum):
@@ -1907,6 +1997,8 @@ class LearningAim:
         purpose: Why Zeph holds it; None for one held before purposes.
         life_area: The life area a Life Map one fills a gap in; None
             otherwise.
+        moment: A Lead's moment, as a situation → response guess; "" for
+            any other aim.
     """
 
     aim: str
@@ -1921,6 +2013,7 @@ class LearningAim:
     changed_because: str = ""
     purpose: LearningAimPurpose | None = None
     life_area: LifeArea | None = None
+    moment: str = ""
 
 
 @dataclass(frozen=True)
@@ -1938,6 +2031,11 @@ class CuriosityToRaise:
         guess_kind: What its guess is about; None for one without.
         outcome: What came of asking it the last time; None if it was never
             asked and judged.
+        promised: Whether it is a Promised Topic, which code put in the
+            plan.
+        lead: Whether it is a Lead carried over from an earlier chat,
+            which code put in the plan.
+        moment: A Lead's moment; "" for any other.
     """
 
     curiosity_id: UUID
@@ -1949,6 +2047,41 @@ class CuriosityToRaise:
     goal: str | None = None
     guess_kind: GuessKind | None = None
     outcome: CuriosityOutcome | None = None
+    promised: bool = False
+    lead: bool = False
+    moment: str = ""
+
+
+class LeadChoice(StrEnum):
+    """What a Casual Plan does with the chat's open Lead.
+
+    Asking for another Occasion, or reflecting one their story already
+    gave, is the push. The others are the listed reasons to wait; "not
+    asked" is a plan that gave none, which code allows only in the first
+    replies. A Promised Topic first is set by code, never the model.
+    """
+
+    ASK = "ask"
+    REFLECT = "reflect"
+    MID_STORY = "mid_story"
+    URGENT_NEW_TOPIC = "urgent_new_topic"
+    ASKED_TO_STOP = "asked_to_stop"
+    OVERWHELMED = "overwhelmed"
+    PROMISED_TOPIC_FIRST = "promised_topic_first"
+    NOT_ASKED = "not_asked"
+
+
+class PromisedTopicChoice(StrEnum):
+    """What a Casual Plan does with the waiting Promised Topic.
+
+    Code raises it unless the plan gives one of the other three. A light
+    mood, a short reply or the late hour are never reasons to wait.
+    """
+
+    RAISE = "raise"
+    THEY_RAISED_IT = "they_raised_it"
+    NOT_TODAY = "not_today"
+    URGENT_NEW_TOPIC = "urgent_new_topic"
 
 
 @dataclass(frozen=True)
@@ -2024,8 +2157,7 @@ class UnderstandingForm:
         wants: What they want from Zeph: said, read and unclear.
         cause_known: Whether the Companion knows why they feel that way.
         look_up_past: Phrases to search older Summaries with.
-        struggling: Whether the User is struggling: upset, scared, grieving
-            or hurting.
+        distress: How much pain they are in: none, Hurting or Overwhelmed.
         asked_for_photo: Whether they asked to see one of their Shared
             Photos.
     """
@@ -2038,8 +2170,17 @@ class UnderstandingForm:
     feelings: SaidReadUnclear = SaidReadUnclear()
     wants: SaidReadUnclear = SaidReadUnclear()
     look_up_past: tuple[str, ...] = ()
-    struggling: bool = False
+    distress: Distress = Distress.NONE
     asked_for_photo: bool = False
+
+    @property
+    def overwhelmed(self) -> bool:
+        """Say whether the User is Overwhelmed, which every holding-back rule reads.
+
+        Returns:
+            True only for Overwhelmed; Hurting carries on as usual.
+        """
+        return self.distress == Distress.OVERWHELMED
 
 
 @dataclass(frozen=True)
@@ -2133,6 +2274,27 @@ class ActAsk:
         )
 
 
+class OpeningCall(StrEnum):
+    """What a Casual Plan did about an Opening in the User's latest message.
+
+    An Opening is a calm moment where Zeph can lead somewhere new. At one,
+    the reply asks toward its Learning Aim (taken). Mid-story, busy and
+    leaving are never Openings. Overwhelmed, asked to stop and an urgent new
+    topic are the only reasons to hold back at one; Overwhelmed counts only
+    while the Understanding reads them so. Anything else is held back
+    without a valid reason, which only code sets.
+    """
+
+    TAKEN = "taken"
+    MID_STORY = "mid_story"
+    BUSY = "busy"
+    LEAVING = "leaving"
+    OVERWHELMED = "overwhelmed"
+    ASKED_TO_STOP = "asked_to_stop"
+    URGENT_NEW_TOPIC = "urgent_new_topic"
+    HELD_BACK_WITHOUT_VALID_REASON = "held_back_without_valid_reason"
+
+
 @dataclass(frozen=True)
 class CasualPlanForm:
     """The form the Casual Planner model fills in: what the reply does.
@@ -2176,6 +2338,16 @@ class CasualPlanForm:
             answer, or circling back after a change of subject.
         learning_aim: What Zeph is trying to understand about them,
             carried across the Conversation's replies; None for none.
+        promised_topic: What the reply does with the waiting Promised
+            Topic; None when none waits.
+        opening: Whether the reply took an Opening to ask toward its
+            Learning Aim, or why not; None when the plan didn't say (a
+            fallback, or a prompt without the field).
+        lead_choice: What the reply does with the chat's open Lead; None
+            when no Lead is open.
+        lead_held_back_without_reason: Whether the Lead was due to be
+            asked and the plan, asked once more, still neither asked nor
+            gave a listed reason.
     """
 
     need: str
@@ -2202,6 +2374,10 @@ class CasualPlanForm:
     curiosity_taken: ThreadReaction | None = None
     follow_up_curiosity: bool = False
     learning_aim: LearningAim | None = None
+    promised_topic: PromisedTopicChoice | None = None
+    opening: OpeningCall | None = None
+    lead_choice: LeadChoice | None = None
+    lead_held_back_without_reason: bool = False
 
 
 @dataclass(frozen=True)
@@ -2777,6 +2953,13 @@ class CheckInKindOverview:
     sent_count: int
 
 
+class OpenerKind(StrEnum):
+    """What a Check-in opens with: a Promised Topic or a Lead (issue 07)."""
+
+    PROMISED_TOPIC = "promised_topic"
+    LEAD = "lead"
+
+
 class CheckInOutcome(StrEnum):
     """What the Check-in service decided for a User who was due."""
 
@@ -2829,6 +3012,8 @@ class CheckIn:
         starts_journey: Whether its message starts that Journey, not started
             yet when it was sent, so it counts toward the weekly cap until
             a reply's Journey ask counts it instead.
+        opener: What its message opened with, a Promised Topic or a Lead;
+            None for neither.
     """
 
     id: UUID
@@ -2847,6 +3032,7 @@ class CheckIn:
     learning_aim_casual_plan_id: UUID | None = None
     journey_id: UUID | None = None
     starts_journey: bool = False
+    opener: OpenerKind | None = None
 
     @property
     def was_sent(self) -> bool:
@@ -3353,7 +3539,7 @@ class DirectionRecord:
             for none, or once that Journey is deleted.
         held_journey_id: The Journey this Casual reply holds: one that was
             under way when code went Casual because they were upset
-            (struggling, or the Safeguard set off), kept until the Director
+            (Overwhelmed, or the Safeguard set off), kept until the Director
             goes back to it or it can't be picked; None for none.
     """
 
@@ -3413,11 +3599,16 @@ class NotNowReason(StrEnum):
 
     Holding back means the reply goes Casual with the Journey held. A light
     mood, a short reply, the late hour or earlier plans that held back are
-    never reasons.
+    never reasons. Overwhelmed counts only while the Understanding reads them
+    as Overwhelmed, and a Promised Topic or a Lead comes first only while
+    one waits.
     """
 
     ASKED_TO_STOP = "asked_to_stop"
     URGENT_NEW_TOPIC = "urgent_new_topic"
+    OVERWHELMED = "overwhelmed"
+    PROMISED_TOPIC_FIRST = "promised_topic_first"
+    LEAD_FIRST = "lead_first"
 
 
 @dataclass(frozen=True)
@@ -3689,6 +3880,9 @@ class JourneyFollowUp:
             it; None until then.
         replied_at: When the User replied to one sent on its own; None until
             then.
+        curiosity_id: The Promised Topic it was for, sent at the time the
+            User named; None for a Journey step's, and once that Curiosity
+            is gone.
     """
 
     id: UUID
@@ -3700,6 +3894,7 @@ class JourneyFollowUp:
     woven_in: bool = False
     conversation_id: UUID | None = None
     replied_at: datetime | None = None
+    curiosity_id: UUID | None = None
 
 
 @dataclass(frozen=True)
@@ -3841,18 +4036,18 @@ class UnderstandingShape:
     """The shape of an Understanding, kept for every User. Never any words.
 
     When the Understanding call failed or couldn't be read, it is the
-    fallback the reply followed: low, cause known, not struggling.
+    fallback the reply followed: low, cause known, no distress.
 
     Attributes:
         intensity: How strongly the User seemed to feel their mood.
         cause_known: Whether the Companion knew why they felt that way.
-        struggling: Whether they seemed to be struggling.
+        distress: How much pain they seemed to be in.
         past_look_ups: How many phrases older Summaries were searched with.
     """
 
     intensity: MoodIntensity
     cause_known: bool
-    struggling: bool
+    distress: Distress
     past_look_ups: int
 
 
@@ -3867,6 +4062,8 @@ class LearningAimShape:
         brushed_off: Whether it changed because the User brushed it off.
         learned: How many things Zeph has learned toward it.
         missing: How many things Zeph still wants to learn.
+        purpose: Why Zeph holds it; None for none, or on a shape saved
+            before this was recorded.
     """
 
     source: LearningAimSource
@@ -3875,6 +4072,7 @@ class LearningAimShape:
     brushed_off: bool
     learned: int
     missing: int
+    purpose: LearningAimPurpose | None = None
 
 
 @dataclass(frozen=True)
@@ -3912,6 +4110,16 @@ class CasualPlanShape:
             a shape saved before this was recorded.
         learning_aim: The shape of the Learning Aim it held; None when it
             held none, or on a shape saved before this was recorded.
+        opening: Whether the reply took an Opening, or why not (the reason,
+            or held back without a valid reason); None when the plan didn't
+            say, or on a shape saved before this was recorded.
+        lead: What the reply does with the chat's open Lead ("ask",
+            "reflect" or the reason it waits); None when no Lead is open.
+        lead_held_back_without_reason: Whether the Lead was held back
+            without a valid reason, even after the planner was asked once
+            more.
+        promised_topic: What the reply does with the waiting Promised
+            Topic; None when none waits.
     """
 
     need: str
@@ -3930,6 +4138,10 @@ class CasualPlanShape:
     curiosities_offered: int | None = None
     curiosity_asked: bool | None = None
     learning_aim: LearningAimShape | None = None
+    opening: OpeningCall | None = None
+    lead: str | None = None
+    lead_held_back_without_reason: bool = False
+    promised_topic: str | None = None
 
 
 @dataclass(frozen=True)

@@ -84,6 +84,16 @@ export const evalDetails: Record<EvalName, { label: string; checks: string }> =
       checks:
         "Runs the Act Stage Planner call alone on a made-up Act Journey at one step and the recent messages. It flags the step for the Step Check as expected, and its step aim holds the words asked for and none it must not; an unreadable answer fails.",
     },
+    curiosity_keeping: {
+      label: "Curiosity keeping",
+      checks:
+        "Runs the Curiosity keeping call alone on a made-up ended Conversation. A topic the User asked to come back to is kept as a Promised Topic, raised from the right date and time on their own clock; a plain goodbye or a dropped topic keeps none. An unreadable answer fails.",
+    },
+    check_in_opener: {
+      label: "Check-in opener",
+      checks:
+        "Runs the Check-in call alone on a made-up due Check-in that opens with a Lead from yesterday’s chat or a Promised Topic. It opens with the topic, and the Judge checks the message: feeling-first for a Lead, never a probing question. A skip or an unreadable answer fails.",
+    },
   };
 
 /**

@@ -1,7 +1,7 @@
 """The Conversation Director: picks what each reply is for (ADR-0044).
 
 After the Understanding, code lists the Journeys the Director may pick and
-goes Casual without asking it when the User is struggling, the Safeguard was
+goes Casual without asking it when the User is overwhelmed, the Safeguard was
 set off in the Conversation, or no Journey could be picked. Otherwise one
 model call picks Casual or one listed Journey's stage, with a one-line
 reason; a failed or unreadable call keeps the current Direction while its
@@ -14,7 +14,13 @@ Due Journey, which Zeph should start or carry on at the next Opening; once
 a Journey reaches a natural stop in the Conversation, none is due for the
 rest of it. One due for 2 Conversations without being taken is overdue: the
 Director takes it at the first calm message. While a commitment follow-up
-to ask by today is still waiting, it goes first and none is due. When code
+to ask by today is still waiting, it goes first and none is due. So too
+while a Promised Topic waits: the Director is shown it, no Journey is due,
+and a pick that would start or move to another Journey becomes Casual, so
+the Casual reply raises it. A Lead that waits to be asked comes next: the
+Director is shown it, no Journey is due unless it is overdue, and a pick
+that would start or move to another Journey becomes Casual, unless that
+Journey is overdue or its agreed time has come. When code
 goes Casual because they are upset, the Journey under way is held: the
 record keeps it, it counts as current and is due at the next calm message,
 and the Director is told it was paused because they were upset.
@@ -25,7 +31,7 @@ import logging
 from collections.abc import Mapping, Sequence
 from uuid import UUID, uuid4
 
-from companion.core.curiosities import CuriosityRaiser
+from companion.core.curiosities import NO_DUE_CURIOSITIES, CuriosityRaiser
 from companion.core.direction_rules import (
     CHECK_IN_REASON,
     NATURAL_STOP_NOTE,
@@ -42,6 +48,8 @@ from companion.core.direction_rules import (
     handoff_choice,
     held_back_record,
     hold_for_commitment,
+    hold_for_lead,
+    hold_for_promised_topic,
     marked_due_id,
     name_direction,
     ongoing_journey_id,
@@ -56,6 +64,7 @@ from companion.core.journeys import (
     formulations_by_id,
     journey_names,
 )
+from companion.core.leads import describe_lead_for_director
 from companion.core.memory_retrieval import format_local_time
 from companion.core.models import (
     ChatLine,
@@ -76,6 +85,7 @@ from companion.core.platform_settings import (
     thinking_to_use,
 )
 from companion.core.ports import Clock, Repositories
+from companion.core.promised_topics import describe_promised_topic_for_director
 from companion.core.recent_messages import RecentMessages, describe_recent_messages
 from companion.core.recognition_rules import summary_due_journey
 from companion.core.understanding import (
@@ -137,11 +147,14 @@ def describe_for_director(
     gaps_filled: str = "",
     may_direct_ask: bool = False,
     natural_stop: bool = False,
+    promised_topic: str = "",
+    lead: str = "",
 ) -> str:
     """Write what the Director is given.
 
     It is never given a step's goal or details, Curiosities or Learning
-    Aims.
+    Aims, but for the Promised Topic that comes before every Journey and
+    the Lead that comes before the Due Journey.
 
     Args:
         snapshot: The User being answered.
@@ -157,13 +170,19 @@ def describe_for_director(
             User's).
         natural_stop: Whether a Journey reached a natural stop in this
             Conversation, so none is due for the rest of it.
+        promised_topic: The note on the waiting Promised Topic
+            (`describe_promised_topic_for_director`); "" for none.
+        lead: The note on the waiting Lead (`describe_lead_for_director`);
+            "" for none.
 
     Returns:
         The time, the Understanding, any Journey gaps filled since their
         last message, the current Direction, the earlier Directions, the
-        Journeys it may pick (the Due Journey marked), the Held Journey, a
-        natural stop while no Journey is due, the Direct ask when it may
-        pick one and the recent messages.
+        Journeys it may pick (the Due Journey marked), the waiting
+        Promised Topic, the waiting Lead, the Held Journey, a natural stop
+        while no Journey
+        is due, the Direct ask when it may pick one and the recent
+        messages.
     """
     earlier_lines = "\n".join(
         describe_direction_record(record, names) for record in earlier
@@ -177,7 +196,9 @@ def describe_for_director(
     )
     show_stop = natural_stop and marked_due_id(listed) is None
     stop_note = NATURAL_STOP_NOTE if show_stop else ""
-    stop_section = "".join(f"{note}\n\n" for note in (held_note, stop_note) if note)
+    stop_section = "".join(
+        f"{note}\n\n" for note in (promised_topic, lead, held_note, stop_note) if note
+    )
     return (
         f"Time where they are: {format_local_time(snapshot.local_now)}\n\n"
         f"The Understanding of their latest message:\n"
@@ -257,7 +278,7 @@ class ConversationDirector:
         """Pick and save the Direction for the reply to the newest Message.
 
         While a recognised Formulation is owed its summary, code picks its
-        Understand Journey with no call (unless they are struggling or the
+        Understand Journey with no call (unless they are overwhelmed or the
         Safeguard was set off), so the reply sums it up; so too the
         Direction their choice on a Direct ask leads to, right after it. A
         Journey gap their words filled since their last message is shown to
@@ -267,7 +288,11 @@ class ConversationDirector:
         counted by `decide_drift`. The Due Journey is marked in the list,
         so the Director starts or carries it on at an Opening; none after a
         natural stop, nor while a commitment follow-up goes first, when a
-        pick that would start or move to another Journey becomes Casual. An
+        pick that would start or move to another Journey becomes Casual; so
+        too while a Promised Topic waits, which the Director is shown.
+        While a Lead waits to be asked, the Director is shown it too, only
+        an overdue Journey is due, and a pick that would start or move to
+        another Journey becomes Casual (`hold_for_lead`). An
         overdue one is marked so, and the record keeps which Journey was
         due, so the Conversation-end step can count it. Going Casual
         because they are upset holds the Journey under way (see
@@ -288,12 +313,12 @@ class ConversationDirector:
         earlier = self._repositories.directions.list_for_conversation(conversation_id)
         current = earlier[-1] if earlier else None
         now = self._clock.now()
-        struggling = understanding.form.struggling
+        overwhelmed = understanding.form.overwhelmed
         safeguard_set_off = self._safeguard_set_off(snapshot, conversation_id)
         may_direct_ask = snapshot.tier.includes(Tier.ACT)
         handoff = (
             None
-            if struggling or safeguard_set_off
+            if overwhelmed or safeguard_set_off
             else self._handoff(current, conversation_id)
         )
         journeys = self._repositories.journeys.list_for_user(snapshot.user.id)
@@ -303,16 +328,27 @@ class ConversationDirector:
         names = journey_names(journeys, formulations)
         owed_summary = (
             None
-            if struggling or safeguard_set_off
+            if overwhelmed or safeguard_set_off
             else summary_due_journey(journeys, formulations)
         )
         drift_limit = snapshot.settings.get(JOURNEY_DRIFT_LIMIT)
         natural_stop = reached_natural_stop(journeys, earlier, drift_limit)
         may_list_journeys = not (
-            struggling or safeguard_set_off or not journeys or owed_summary or handoff
+            overwhelmed or safeguard_set_off or not journeys or owed_summary or handoff
         )
-        commitment_first = may_list_journeys and self._commitment_goes_first(
-            snapshot, conversation_id
+        casual_would_ask = (
+            self._curiosity_raiser.due(snapshot, conversation_id, overwhelmed=False)
+            if may_list_journeys
+            else NO_DUE_CURIOSITIES
+        )
+        commitment_first = commitment_goes_first(
+            [item.curiosity for item in casual_would_ask.offered], snapshot.today
+        )
+        promised = casual_would_ask.promised
+        lead_note = describe_lead_for_director(
+            self._curiosity_raiser.lead_of_chat(casual_would_ask, conversation_id)
+            if may_list_journeys
+            else None
         )
         listed = (
             self._due_journeys.list_marked(
@@ -325,11 +361,13 @@ class ConversationDirector:
                 natural_stop,
                 commitment_first,
                 current.held_journey_id if current is not None else None,
+                promised is not None,
+                bool(lead_note),
             )
             if may_list_journeys
             else []
         )
-        reason = skip_reason(struggling, safeguard_set_off, listed, may_direct_ask)
+        reason = skip_reason(overwhelmed, safeguard_set_off, listed, may_direct_ask)
         if owed_summary is not None:
             reason = SUMMARY_REASON
             choice = DirectionChoice(Direction.UNDERSTAND, owed_summary.id, reason)
@@ -349,14 +387,24 @@ class ConversationDirector:
                 gaps_filled,
                 may_direct_ask,
                 natural_stop,
+                describe_promised_topic_for_director(promised),
+                lead_note,
             )
             asked = self._ask(snapshot, description, listed, may_direct_ask)
-            choice = hold_for_commitment(
+            picked = (
                 asked
                 if asked is not None
-                else fallback_choice(current, listed, may_direct_ask),
+                else fallback_choice(current, listed, may_direct_ask)
+            )
+            choice = hold_for_lead(
+                hold_for_promised_topic(
+                    hold_for_commitment(picked, current, commitment_first),
+                    current,
+                    promised is not None,
+                ),
                 current,
-                commitment_first,
+                bool(lead_note),
+                listed,
             )
         drift = decide_drift(choice, current, earlier, listed, drift_limit)
         choice = drift.choice
@@ -376,7 +424,7 @@ class ConversationDirector:
             direct_ask=choice.direct_ask,
             due_journey_id=marked_due_id(listed),
             held_journey_id=pick_held_journey_id(
-                choice, current, listed, upset=struggling or safeguard_set_off
+                choice, current, listed, upset=overwhelmed or safeguard_set_off
             ),
         )
         self._repositories.directions.add(record)
@@ -449,31 +497,6 @@ class ConversationDirector:
             return False
         return self._repositories.safeguard_events.happened_from(
             snapshot.user.id, conversation.started_at
-        )
-
-    def _commitment_goes_first(
-        self, snapshot: UserSnapshot, conversation_id: UUID
-    ) -> bool:
-        """Say whether a commitment follow-up goes before the Due Journey now.
-
-        Only while the Casual reply may ask it: it is among the Curiosities
-        the Curiosity raiser offers now, so the Curiosities Feature, the
-        per-Conversation limit, the pace and the back-off after brush-offs
-        all allow it. Struggling never gets here: code goes Casual first.
-
-        Args:
-            snapshot: The User being answered.
-            conversation_id: The Conversation being replied in.
-
-        Returns:
-            True when an offered, waiting commitment follow-up's "ask by"
-            day is today in their time zone.
-        """
-        offered = self._curiosity_raiser.due(
-            snapshot, conversation_id, struggling=False
-        ).offered
-        return commitment_goes_first(
-            [item.curiosity for item in offered], snapshot.today
         )
 
     def _ask(

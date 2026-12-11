@@ -58,17 +58,17 @@ describe("model call labels", () => {
     );
   });
 
-  it("writes an Understanding's intensity, cause, struggling and look-ups", () => {
+  it("writes an Understanding's intensity, cause, distress and look-ups", () => {
     const facts = understandingShapeFacts({
       intensity: "high",
       cause_known: true,
-      struggling: false,
+      distress: "hurting",
       past_look_ups: 1,
     });
     expect(facts).toEqual([
       { label: "Mood intensity", value: "Strong" },
       { label: "Cause known", value: "Yes" },
-      { label: "Struggling", value: "No" },
+      { label: "Distress", value: "Hurting" },
       { label: "Past look-ups", value: "1" },
     ]);
   });
@@ -95,6 +95,37 @@ describe("model call labels", () => {
       { label: "Curiosities offered", value: "2" },
       { label: "Curiosity asked", value: "Yes" },
     ]);
+  });
+
+  it("writes whether a Casual Plan took an Opening, or why not", () => {
+    const shape: CasualPlanShape = {
+      need: "Just chatting",
+      lead_move: null,
+      support_move: null,
+      next_move: null,
+      threads_reminded: 0,
+      threads_led_with: 0,
+      threads_woven_in: 0,
+      threads_left_alone: 0,
+      threads_held_back: 0,
+      read_formed: false,
+      read_said: false,
+      check_in_kinds_offered: 0,
+      check_in_kind: null,
+    };
+    const opening = (call: CasualPlanShape["opening"]) =>
+      casualPlanShapeFacts({ ...shape, opening: call }).find(
+        (fact) => fact.label === "Opening",
+      )?.value;
+
+    expect(opening("taken")).toBe("Taken");
+    expect(opening("mid_story")).toBe("No Opening: mid-story");
+    expect(opening("asked_to_stop")).toBe("Held back: asked to stop");
+    expect(opening("held_back_without_valid_reason")).toBe(
+      "Held back without a valid reason",
+    );
+    expect(opening(null)).toBeUndefined();
+    expect(opening(undefined)).toBeUndefined();
   });
 
   it("writes the Learning aim's source, status, change and counts", () => {
@@ -150,6 +181,49 @@ describe("model call labels", () => {
     );
     expect(aim(null)).toBeUndefined();
     expect(aim(undefined)).toBeUndefined();
+    expect(aim({ ...learning, source: "conversation", purpose: "lead" })).toBe(
+      "From conversation · a Lead · learning · 1 learned, 2 missing",
+    );
+  });
+
+  it("writes what a Casual Plan does with the Lead and the Promised Topic", () => {
+    const shape: CasualPlanShape = {
+      need: "Ask more",
+      lead_move: null,
+      support_move: null,
+      next_move: null,
+      threads_reminded: 0,
+      threads_led_with: 0,
+      threads_woven_in: 0,
+      threads_left_alone: 0,
+      threads_held_back: 0,
+      read_formed: false,
+      read_said: false,
+      check_in_kinds_offered: 0,
+      check_in_kind: null,
+    };
+    const lastFacts = (extra: Partial<CasualPlanShape>) =>
+      casualPlanShapeFacts({ ...shape, ...extra }).filter((fact) =>
+        ["Lead", "Promised Topic"].includes(fact.label),
+      );
+
+    expect(lastFacts({})).toEqual([]);
+    expect(lastFacts({ lead: null, promised_topic: null })).toEqual([]);
+    expect(lastFacts({ lead: "ask" })).toEqual([
+      { label: "Lead", value: "ask" },
+    ]);
+    expect(
+      lastFacts({ lead: "not_asked", lead_held_back_without_reason: true }),
+    ).toEqual([{ label: "Lead", value: "held back without a valid reason" }]);
+    expect(
+      lastFacts({
+        lead: "promised_topic_first",
+        promised_topic: "urgent_new_topic",
+      }),
+    ).toEqual([
+      { label: "Promised Topic", value: "urgent new topic" },
+      { label: "Lead", value: "promised topic first" },
+    ]);
   });
 
   it("writes a Casual Plan with no Moves or Threads brought up", () => {

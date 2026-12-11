@@ -195,7 +195,7 @@ def test_a_plain_users_understanding_and_casual_planner_show_shapes_and_never_wo
             mood="furious",
             intensity="high",
             cause_known=False,
-            struggling=True,
+            distress="overwhelmed",
             means="They are fuming about the lighthouse.",
             look_up_past=["sister wedding", "mum's care"],
         )
@@ -224,7 +224,7 @@ def test_a_plain_users_understanding_and_casual_planner_show_shapes_and_never_wo
     assert understanding["understanding_shape"] == {
         "intensity": "high",
         "cause_known": False,
-        "struggling": True,
+        "distress": "overwhelmed",
         "past_look_ups": 2,
     }
     assert understanding["casual_plan_shape"] is None
@@ -245,6 +245,10 @@ def test_a_plain_users_understanding_and_casual_planner_show_shapes_and_never_wo
         "curiosities_offered": 0,
         "curiosity_asked": False,
         "learning_aim": None,
+        "opening": "overwhelmed",
+        "lead": None,
+        "lead_held_back_without_reason": False,
+        "promised_topic": None,
     }
     assert casual_plan["understanding_shape"] is None
     for words in (
@@ -334,7 +338,7 @@ def test_a_failed_understanding_shows_the_fallback_it_used(
     assert understanding["understanding_shape"] == {
         "intensity": "low",
         "cause_known": True,
-        "struggling": False,
+        "distress": "none",
         "past_look_ups": 0,
     }
 

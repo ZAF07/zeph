@@ -6,8 +6,8 @@ from companion.core.direction_rules import (
     FAILED_KEEP_REASON,
     FOLLOW_UP_REASON,
     KEPT_DRIFTING_REASON,
+    OVERWHELMED_REASON,
     PULL_BACK_NOTE,
-    STRUGGLING_REASON,
 )
 from companion.core.stage_planner import (
     ASK_TO_GO_ON_AIM,
@@ -165,7 +165,7 @@ def test_the_understand_stage_planner_is_told_to_pull_them_back(
     assert records(world)[-1] == ("understand", 1, True)
 
 
-def test_struggling_mid_journey_goes_casual_with_no_pull_back_or_drift(
+def test_overwhelmed_mid_journey_goes_casual_with_no_pull_back_or_drift(
     world: World,
 ) -> None:
     journey_id = started_reflect_journey(world)
@@ -176,7 +176,7 @@ def test_struggling_mid_journey_goes_casual_with_no_pull_back_or_drift(
 
     world.clock.advance(timedelta(minutes=1))
     world.chat_model.script_understanding(
-        understanding_answer(mood="desperate", intensity="high", struggling=True)
+        understanding_answer(mood="desperate", intensity="high", distress="overwhelmed")
     )
     world.chat_model.script("I'm here.")
     send_to_webhook(world.client, telegram_text_update("I can't cope today"))
@@ -185,7 +185,7 @@ def test_struggling_mid_journey_goes_casual_with_no_pull_back_or_drift(
     assert len(world.chat_model.reflect_stage_planner_calls) == planner_calls
     last = directions(world)[-1]
     assert last["direction"] == "casual"
-    assert last["reason"] == STRUGGLING_REASON
+    assert last["reason"] == OVERWHELMED_REASON
     assert last["drift_count"] == 0
     assert not last["drifted"]
     assert journey(world, journey_id) == {"status": "active", "brush_offs": 0}

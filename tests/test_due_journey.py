@@ -1,11 +1,13 @@
 from datetime import timedelta
 from uuid import UUID
 
+from sqlalchemy import text
+
 from companion.adapters.postgres.repositories import build_postgres_repositories
 from companion.core.direction_rules import (
     DUE_NOTE,
     NATURAL_STOP_NOTE,
-    STRUGGLING_REASON,
+    OVERWHELMED_REASON,
 )
 from companion.core.journey_rules import understand_journey_for
 from companion.core.models import JourneyStepName, JourneyStepStatus
@@ -143,17 +145,46 @@ def test_a_short_reply_in_a_casual_chat_starts_explore_on_the_due_journey(
     assert PLEASING_HYPOTHESIS not in told
 
 
-def test_a_struggling_user_stays_casual_with_no_director_call(world: World) -> None:
+def fade_pattern_of(world: World, journey_id: UUID) -> None:
+    """Make a Journey's Pattern last seen longer ago than the fade time."""
+    with world.engine.begin() as connection:
+        connection.execute(
+            text(
+                "UPDATE patterns SET last_observed_at = :long_ago WHERE id = "
+                "(SELECT f.pattern_id FROM formulations f JOIN journeys j "
+                "ON j.formulation_id = f.id WHERE j.id = :journey_id)"
+            ),
+            {
+                "long_ago": world.clock.now() - timedelta(days=91),
+                "journey_id": journey_id,
+            },
+        )
+
+
+def test_an_unstarted_journey_whose_pattern_faded_is_never_the_due_journey(
+    world: World,
+) -> None:
+    faded_id = two_unstarted_journeys(world)
+    fade_pattern_of(world, faded_id)
+
+    chat(world, "hey!", director_answer("casual", None, "A hello, light chat."))
+
+    shown = director_sees(world)
+    assert DUE_NOTE not in journey_line(shown, PULL_BACK_NAME)
+    assert DUE_NOTE in journey_line(shown, YES_NAME)
+
+
+def test_an_overwhelmed_user_stays_casual_with_no_director_call(world: World) -> None:
     two_unstarted_journeys(world)
     world.chat_model.script_understanding(
-        understanding_answer(mood="desperate", intensity="high", struggling=True)
+        understanding_answer(mood="desperate", intensity="high", distress="overwhelmed")
     )
 
     chat(world, "I can't cope today")
 
     assert world.chat_model.director_calls == []
     [record] = directions(world)
-    assert (record["direction"], record["reason"]) == ("casual", STRUGGLING_REASON)
+    assert (record["direction"], record["reason"]) == ("casual", OVERWHELMED_REASON)
 
 
 def test_mid_story_and_upset_messages_stay_casual_while_a_journey_is_due(

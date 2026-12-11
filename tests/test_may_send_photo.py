@@ -1,14 +1,19 @@
 from companion.core.casual_planner import may_send_photo
-from companion.core.models import CasualPlanForm, MoodIntensity, UnderstandingForm
+from companion.core.models import (
+    CasualPlanForm,
+    Distress,
+    MoodIntensity,
+    UnderstandingForm,
+)
 
 
-def understanding(struggling: bool, asked_for_photo: bool) -> UnderstandingForm:
+def understanding(overwhelmed: bool, asked_for_photo: bool) -> UnderstandingForm:
     """An Understanding form that differs only in the two photo fields."""
     return UnderstandingForm(
         mood="scared",
         intensity=MoodIntensity.HIGH,
         cause_known=True,
-        struggling=struggling,
+        distress=Distress.OVERWHELMED if overwhelmed else Distress.HURTING,
         asked_for_photo=asked_for_photo,
     )
 
@@ -18,7 +23,7 @@ def plan(photo_fits: bool) -> CasualPlanForm:
     return CasualPlanForm(need="Be heard", photo_fits=photo_fits)
 
 
-def test_a_photo_may_be_sent_unless_the_user_is_struggling_and_did_not_ask() -> None:
+def test_a_photo_may_be_sent_unless_the_user_is_overwhelmed_and_did_not_ask() -> None:
     allowed = plan(photo_fits=True)
 
     assert may_send_photo(understanding(False, False), allowed)

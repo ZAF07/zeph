@@ -8,8 +8,8 @@ from companion.core.direction_rules import (
     DUE_NOTE,
     FAILED_KEEP_REASON,
     NO_JOURNEY_REASON,
+    OVERWHELMED_REASON,
     SAFEGUARD_REASON,
-    STRUGGLING_REASON,
 )
 from companion.core.journey_rules import STEP_GOALS, new_journey, start_step
 from companion.core.models import JourneyStage, JourneyStepName
@@ -139,10 +139,10 @@ def test_the_director_sees_its_earlier_records_and_the_turns_held_count_on(
     ] == [(journey_id, 1), (journey_id, 2)]
 
 
-def test_a_struggling_user_skips_the_director_call(world: World) -> None:
+def test_an_overwhelmed_user_skips_the_director_call(world: World) -> None:
     started_reflect_journey(world)
     world.chat_model.script_understanding(
-        understanding_answer(mood="desperate", intensity="high", struggling=True)
+        understanding_answer(mood="desperate", intensity="high", distress="overwhelmed")
     )
 
     send(world.client, world.chat_model, world.clock, "I can't cope today")
@@ -150,7 +150,7 @@ def test_a_struggling_user_skips_the_director_call(world: World) -> None:
     assert world.chat_model.director_calls == []
     [record] = directions(world)
     assert record["direction"] == "casual"
-    assert record["reason"] == STRUGGLING_REASON
+    assert record["reason"] == OVERWHELMED_REASON
     assert record["asked_director"] is False
 
 

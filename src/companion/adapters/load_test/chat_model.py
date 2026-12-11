@@ -165,7 +165,7 @@ def understanding_answer() -> str:
             "intensity": "low",
             "wants": no_view,
             "cause_known": True,
-            "struggling": False,
+            "distress": "none",
             "asked_for_photo": False,
             "look_up_past": [],
         }
@@ -173,7 +173,7 @@ def understanding_answer() -> str:
 
 
 def casual_planner_answer(need: str) -> str:
-    """Write a Casual Plan form that listens, with no extras picked.
+    """Write a Casual Plan form that listens and takes the Opening, with no extras.
 
     Args:
         need: The Need to pick; one Admins have set.
@@ -188,6 +188,7 @@ def casual_planner_answer(need: str) -> str:
             "say_read": False,
             "need": need,
             "guidance": "Listen and ask one open question.",
+            "opening": "taken",
             "lead_move": None,
             "support_move": None,
             "next_move": None,

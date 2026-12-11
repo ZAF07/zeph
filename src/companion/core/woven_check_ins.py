@@ -61,7 +61,7 @@ def may_weave_check_in(
     """Tell whether a reply may be offered the User's due Check-in.
 
     This is a rule, not a model choice: they must be opted in and onboarded
-    and the Understanding must not find them struggling. Then either an
+    and the Understanding must not find them overwhelmed. Then either an
     Admin's Check in Now is waiting, which goes past the Feature switch and
     the pause, or their Check-in must be due, with the Feature on and not
     paused. Quiet Hours don't matter, since they are already talking.
@@ -78,7 +78,7 @@ def may_weave_check_in(
     if (
         not settings.enabled
         or not snapshot.user.has_finished_onboarding
-        or form.struggling
+        or form.overwhelmed
     ):
         return False
     if settings.check_in_now is not None:

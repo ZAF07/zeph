@@ -5,7 +5,7 @@ The Understand, Reflect and Act Stage Planners each plan one stage's replies
 """
 
 from collections.abc import Callable, Collection, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 from uuid import UUID, uuid4
 
@@ -111,8 +111,8 @@ MOVE_THE_STEP_NOTE = (
     'Your plan for this reply held back: "{step_aim}", with no lead_move and '
     'no "not_now_reason". That is not allowed. Move the step (a lead_move, '
     "and a step aim that asks or says something toward the step), or give "
-    'one of the valid reasons in "not_now_reason": asked_to_stop or '
-    "urgent_new_topic."
+    'one of the valid reasons in "not_now_reason": asked_to_stop, '
+    "urgent_new_topic or overwhelmed."
 )
 HELD_BACK_WITHOUT_VALID_REASON = "held back without a valid reason"
 
@@ -212,17 +212,54 @@ def moves_the_step(form: StagePlanForm) -> bool:
     return form.lead_move is not None
 
 
+def valid_not_now_reason(
+    form: StagePlanForm,
+    overwhelmed: bool,
+    promised_topic_waits: bool = False,
+    lead_waits: bool = False,
+) -> NotNowReason | None:
+    """Keep a plan's "not now" reason only when code agrees it holds.
+
+    Overwhelmed holds only while the Understanding reads them as Overwhelmed,
+    "a Promised Topic comes first" only while one waits, and "a Lead comes
+    first" only while one waits; otherwise each counts as no reason.
+
+    Args:
+        form: The Stage Planner's form.
+        overwhelmed: Whether the Understanding reads them as Overwhelmed.
+        promised_topic_waits: Whether a Promised Topic waits to be raised.
+        lead_waits: Whether a Lead waits to be asked.
+
+    Returns:
+        The reason; None for none, for Overwhelmed when they aren't, or for
+        a Promised Topic or a Lead first when none waits.
+    """
+    holds = {
+        NotNowReason.OVERWHELMED: overwhelmed,
+        NotNowReason.PROMISED_TOPIC_FIRST: promised_topic_waits,
+        NotNowReason.LEAD_FIRST: lead_waits,
+    }
+    if form.not_now_reason is None or not holds.get(form.not_now_reason, True):
+        return None
+    return form.not_now_reason
+
+
 def plan_or_hold_back(
     ask_planner: Callable[[str], StagePlanForm | None],
     description: str,
     journey_id: UUID,
     must_move: bool,
+    overwhelmed: bool,
+    promised_topic: str = "",
+    lead: str = "",
 ) -> StagePlanForm | HeldBack | None:
     """Ask a Stage Planner for a plan that moves the step or validly holds back.
 
-    A plan with no "not now" reason that doesn't move the step is asked for
-    once more, with a note; if it still doesn't, the Journey is held back
-    without a valid reason.
+    A plan with no valid "not now" reason (`valid_not_now_reason`) that
+    doesn't move the step is asked for once more, with a note; if it still
+    doesn't, the Journey is held back without a valid reason. A plan that is
+    used never carries a "not now" reason. While a Promised Topic or a Lead
+    waits, the planner is told so and may hold back for it.
 
     Args:
         ask_planner: Makes the planner's call with a description and reads
@@ -231,25 +268,40 @@ def plan_or_hold_back(
         journey_id: The Journey planned for.
         must_move: Whether code holds the plan to moving the step
             (`must_move_the_step`).
+        overwhelmed: Whether the Understanding reads them as Overwhelmed,
+            which makes Overwhelmed a valid reason.
+        promised_topic: The note on the waiting Promised Topic
+            (`describe_promised_topic_for_stage_planner`); "" for none.
+        lead: The note on the waiting Lead
+            (`describe_lead_for_stage_planner`); "" for none.
 
     Returns:
         The plan to use; a HeldBack for a valid "not now" or a plan held
         back twice; None when the first call failed or can't be read.
     """
+    for note in (promised_topic, lead):
+        if note:
+            description = f"{description}\n\n{note}"
     form = ask_planner(description)
     if form is None:
         return None
-    if form.not_now_reason is not None:
-        return HeldBack(journey_id, form.not_now_reason)
+    reason = valid_not_now_reason(form, overwhelmed, bool(promised_topic), bool(lead))
+    if reason is not None:
+        return HeldBack(journey_id, reason)
     if not must_move or moves_the_step(form):
-        return form
+        return replace(form, not_now_reason=None)
     retried = ask_planner(
         f"{description}\n\n{MOVE_THE_STEP_NOTE.format(step_aim=form.step_aim)}"
     )
-    if retried is not None and retried.not_now_reason is not None:
-        return HeldBack(journey_id, retried.not_now_reason)
-    if retried is not None and moves_the_step(retried):
-        return retried
+    if retried is None:
+        return HeldBack(journey_id, None)
+    retried_reason = valid_not_now_reason(
+        retried, overwhelmed, bool(promised_topic), bool(lead)
+    )
+    if retried_reason is not None:
+        return HeldBack(journey_id, retried_reason)
+    if moves_the_step(retried):
+        return replace(retried, not_now_reason=None)
     return HeldBack(journey_id, None)
 
 

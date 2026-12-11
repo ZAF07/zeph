@@ -85,7 +85,12 @@ EMBEDDING = "[" + ",".join(["0.1"] * 384) + "]"
 
 
 def add_pattern(
-    engine: Engine, user_id: str, name: str, status: str, checked: bool
+    engine: Engine,
+    user_id: str,
+    name: str,
+    status: str,
+    checked: bool,
+    from_lead: bool = False,
 ) -> str:
     """Add a Pattern, checked by the Formulation step or not."""
     pattern_id = str(uuid4())
@@ -109,6 +114,11 @@ def add_pattern(
                 "checked_at": "2026-12-01" if checked else None,
             },
         )
+        if from_lead:
+            connection.execute(
+                text("UPDATE patterns SET from_lead = true WHERE id = :id"),
+                {"id": pattern_id},
+            )
     return pattern_id
 
 

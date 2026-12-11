@@ -554,6 +554,214 @@ def test_one_conversation_alone_never_starts_a_pattern(
     assert patterns_on_dashboard(client, headers) == []
 
 
+LET_DOWN_STORY = (
+    "My daughter didn't visit once when I was in hospital in March. "
+    "And my twin forgot my birthday last week. Most people don't care."
+)
+DAUGHTER_QUOTE = "My daughter didn't visit once when I was in hospital in March"
+TWIN_QUOTE = "my twin forgot my birthday last week"
+BELIEF_QUOTE = "Most people don't care"
+
+
+def let_down(quote: str, occasion: str | None, **changes: Any) -> dict[str, Any]:
+    """Build a let-down Observation as the model writes it, with its Occasion."""
+    return observed(
+        quote,
+        description="Someone close didn't show up for them.",
+        situation="Someone close could have shown up for them",
+        occasion=occasion,
+        **changes,
+    )
+
+
+def let_down_pattern(*observation_numbers: int) -> dict[str, Any]:
+    """Build the let-down Pattern as the model writes it."""
+    return {
+        **says_yes_pattern(*observation_numbers),
+        "name": "Let down by those close",
+        "situation": "Someone close could show up for them",
+        "response": "They feel let down and pull away",
+    }
+
+
+def stored_occasions(engine: Engine) -> list[tuple[str, str | None, bool, bool]]:
+    """Each Observation's quote, Occasion, whether judged, and whether a retelling."""
+    with engine.connect() as connection:
+        rows = connection.execute(
+            text(
+                "SELECT source_excerpt, occasion, occasion_judged, "
+                "same_occasion_as IS NOT NULL AS told_again "
+                "FROM observations ORDER BY occurred_at, created_at"
+            )
+        ).all()
+        return [
+            (row.source_excerpt, row.occasion, row.occasion_judged, row.told_again)
+            for row in rows
+        ]
+
+
+def test_two_separate_occasions_in_one_conversation_start_an_emerging_pattern(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    headers = auth_headers(auth_verifier, "user_maya")
+
+    end_conversation(
+        client,
+        chat_model,
+        clock,
+        scheduler,
+        seeded_settings,
+        LET_DOWN_STORY,
+        observation_answer(
+            let_down(DAUGHTER_QUOTE, "when she was in hospital in March"),
+            let_down(TWIN_QUOTE, "at her birthday last week"),
+            let_down(BELIEF_QUOTE, None, type="belief"),
+        ),
+        pattern_answer(new_patterns=[let_down_pattern(1, 2, 3)]),
+    )
+
+    shown = chat_model.pattern_calls[0].history[0].text
+    assert "Occasion: when she was in hospital in March." in shown
+    assert "Occasion: none (a belief or a vague line)." in shown
+    assert stored_occasions(engine) == [
+        (DAUGHTER_QUOTE, "when she was in hospital in March", True, False),
+        (TWIN_QUOTE, "at her birthday last week", True, False),
+        (BELIEF_QUOTE, None, True, False),
+    ]
+    [pattern] = patterns_on_dashboard(client, headers)
+    assert (pattern["name"], pattern["status"]) == (
+        "Let down by those close",
+        "emerging",
+    )
+
+
+@pytest.mark.parametrize(
+    ("observations", "same_occasions"),
+    [
+        (
+            [
+                let_down(DAUGHTER_QUOTE, "when she was in hospital in March"),
+                let_down(TWIN_QUOTE, "when she was in hospital in March"),
+            ],
+            [{"observation": 2, "same_as": 1}],
+        ),
+        (
+            [
+                let_down(TWIN_QUOTE, "at her birthday last week"),
+                let_down(BELIEF_QUOTE, None, type="belief"),
+            ],
+            [],
+        ),
+    ],
+    ids=["same-moment-told-twice", "belief-and-one-moment"],
+)
+def test_one_occasion_in_one_conversation_starts_no_pattern(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+    observations: list[dict[str, Any]],
+    same_occasions: list[dict[str, Any]],
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    headers = auth_headers(auth_verifier, "user_maya")
+    chat_model.script_patterns(
+        json.dumps(
+            {
+                "links": [],
+                "same_occasions": same_occasions,
+                "new_patterns": [let_down_pattern(1, 2)],
+            }
+        )
+    )
+
+    end_conversation(
+        client,
+        chat_model,
+        clock,
+        scheduler,
+        seeded_settings,
+        LET_DOWN_STORY,
+        observation_answer(*observations),
+    )
+
+    assert patterns_on_dashboard(client, headers) == []
+    told_again = [item[3] for item in stored_occasions(engine)]
+    assert told_again == [False, bool(same_occasions)]
+
+
+def test_a_moment_told_again_later_is_shown_as_the_same_moment(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    end_conversation(
+        client,
+        chat_model,
+        clock,
+        scheduler,
+        seeded_settings,
+        LET_DOWN_STORY,
+        observation_answer(let_down(TWIN_QUOTE, "at her birthday last week")),
+    )
+    clock.advance(timedelta(days=2))
+    retold = "I keep thinking how my twin forgot my birthday"
+    chat_model.script_patterns(
+        json.dumps(
+            {
+                "links": [],
+                "same_occasions": [{"observation": 1, "same_as": 2}],
+                "new_patterns": [let_down_pattern(1, 2)],
+            }
+        )
+    )
+    end_conversation(
+        client,
+        chat_model,
+        clock,
+        scheduler,
+        seeded_settings,
+        retold,
+        observation_answer(let_down(retold, "at her birthday last week")),
+    )
+    clock.advance(timedelta(days=1))
+    end_conversation(
+        client,
+        chat_model,
+        clock,
+        scheduler,
+        seeded_settings,
+        "My twin forgot my birthday, still hurts",
+        observation_answer(
+            let_down("My twin forgot my birthday", "at her birthday last week")
+        ),
+        pattern_answer(),
+    )
+
+    assert patterns_on_dashboard(client, auth_headers(auth_verifier, "user_maya")) == []
+    shown = chat_model.pattern_calls[-1].history[0].text
+    retold_line = next(line for line in shown.splitlines() if retold in line)
+    assert "Same moment as [" in retold_line
+
+
 def test_a_user_cannot_see_or_delete_another_users_pattern(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,

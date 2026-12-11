@@ -739,6 +739,23 @@ class ConversationRepository(Protocol):
         """
         ...
 
+    def count_started_since(
+        self, user_id: UUID, since: datetime, except_conversation_id: UUID
+    ) -> int:
+        """Count a User's Conversations started after a time, but for one.
+
+        Args:
+            user_id: The User's ID.
+            since: The time; Conversations started at it or before are left
+                out.
+            except_conversation_id: A Conversation never counted: the one
+                being answered.
+
+        Returns:
+            How many there are.
+        """
+        ...
+
     def add(self, conversation: Conversation) -> None:
         """Save a new Conversation.
 
@@ -1269,18 +1286,6 @@ class CasualPlanRepository(Protocol):
 
         Returns:
             The Casual Plan; None if there is none with that ID.
-        """
-        ...
-
-    def count_since(self, user_id: UUID, since: datetime) -> int:
-        """Count the Casual Plans made for a User after a time, in any Conversation.
-
-        Args:
-            user_id: The User's ID.
-            since: The time; Casual Plans made at it or before are left out.
-
-        Returns:
-            How many there are.
         """
         ...
 
@@ -1891,6 +1896,15 @@ class ObservationRepository(Protocol):
         """
         ...
 
+    def mark_same_occasions(self, same_as_by_id: Mapping[UUID, UUID]) -> None:
+        """Note which Observations tell a moment another one told.
+
+        Args:
+            same_as_by_id: Each Observation's ID, with the ID of the one
+                whose moment it tells again.
+        """
+        ...
+
     def delete_for_user(self, user_id: UUID) -> None:
         """Delete every one of a User's Observations, with their Pattern evidence.
 
@@ -2299,6 +2313,58 @@ class CuriosityRepository(Protocol):
             curiosity_id: The Curiosity's ID; left as it is unless it was
                 raised with no Conversation.
             conversation_id: The Conversation the User's reply started.
+        """
+        ...
+
+    def list_unanswered_openers(self, raised_before: datetime) -> list[Curiosity]:
+        """List the Promised Topics and Leads raised with no reply, for every User.
+
+        Args:
+            raised_before: Those raised at or after this may still get a
+                reply.
+
+        Returns:
+            The raised Promised Topics and Lead Curiosities that a Check-in
+            or named-time send raised before then and no Conversation was
+            linked to, oldest raised first.
+        """
+        ...
+
+    def list_named_times_due(self, now: datetime) -> list[Curiosity]:
+        """List every User's Promised Topics whose named time has come today.
+
+        Args:
+            now: The current time.
+
+        Returns:
+            The waiting Promised Topics with a named time that has come
+            on their User's clock today, read in the User's time zone now
+            (UTC without one), the one due longest first.
+        """
+        ...
+
+    def raise_with_follow_up(
+        self, follow_up: JourneyFollowUp, raised_at: datetime
+    ) -> bool:
+        """Mark a Promised Topic raised and save the Follow-up it was sent as.
+
+        Args:
+            follow_up: The Follow-up, with its Curiosity.
+            raised_at: When it was sent.
+
+        Returns:
+            True if saved; False when the Curiosity is no longer a waiting
+            Promised Topic with a named time, e.g. a reply raised it.
+        """
+        ...
+
+    def undo_follow_up_raise(self, follow_up_id: UUID, curiosity_id: UUID) -> None:
+        """Take back a named-time send that never arrived.
+
+        Args:
+            follow_up_id: The Follow-up it was saved as; deleted.
+            curiosity_id: Its Promised Topic, which waits again, no longer
+                counted as tried and with no named time.
         """
         ...
 

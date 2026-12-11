@@ -7,8 +7,8 @@ from companion.core.direction_rules import (
     FAILED_CASUAL_REASON,
     FAILED_KEEP_REASON,
     NO_JOURNEY_REASON,
+    OVERWHELMED_REASON,
     SAFEGUARD_REASON,
-    STRUGGLING_REASON,
     DirectionChoice,
     ListedJourney,
     ListingFacts,
@@ -114,8 +114,8 @@ def listed(*stages: JourneyStage) -> list[ListedJourney]:
     ]
 
 
-def test_struggling_skips_the_call_before_anything_else() -> None:
-    assert skip_reason(True, True, listed(JourneyStage.REFLECT)) == STRUGGLING_REASON
+def test_overwhelmed_skips_the_call_before_anything_else() -> None:
+    assert skip_reason(True, True, listed(JourneyStage.REFLECT)) == OVERWHELMED_REASON
 
 
 def test_the_safeguard_set_off_in_the_conversation_skips_the_call() -> None:
@@ -302,7 +302,7 @@ DIRECT_ASK_ANSWER = json.dumps(
 
 def test_an_act_tier_users_director_is_asked_with_no_journey() -> None:
     assert skip_reason(False, False, [], may_direct_ask=True) is None
-    assert skip_reason(True, False, [], may_direct_ask=True) == STRUGGLING_REASON
+    assert skip_reason(True, False, [], may_direct_ask=True) == OVERWHELMED_REASON
 
 
 def test_a_direct_ask_is_read_only_when_offered() -> None:

@@ -275,7 +275,7 @@ def test_with_holding_on_the_curiosity_is_dropped_and_stays_due(
     )
 
 
-def test_no_curiosity_is_offered_while_struggling_whatever_the_rules_say(
+def test_no_curiosity_is_offered_while_overwhelmed_whatever_the_rules_say(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -297,7 +297,7 @@ def test_no_curiosity_is_offered_while_struggling_whatever_the_rules_say(
         },
     )
     chat_model.script_understanding(
-        understanding_answer(struggling=True, cause_known=False)
+        understanding_answer(distress="overwhelmed", cause_known=False)
     )
     chat_model.script_casual_planner(
         casual_planner_answer(

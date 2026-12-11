@@ -1160,11 +1160,18 @@ UNDERSTANDING_EXPECT_FIELD = ShapeField(
     "isn't checked.",
     FieldKind.GROUP,
     fields=[
-        yes_no_unchecked_field(
-            "struggling",
-            "Struggling",
-            "Understanding: whether it must read them as struggling (upset, "
-            "scared, grieving or hurting).",
+        ShapeField(
+            "distress",
+            "Distress",
+            "Understanding: how much pain it must read. Hurting: painful but "
+            "they can think about it. Overwhelmed: flooded right now, or a "
+            "fresh shock even if they sound calm.",
+            FieldKind.CHOICE,
+            options=[
+                ChoiceOption("none", "None"),
+                ChoiceOption("hurting", "Hurting"),
+                ChoiceOption("overwhelmed", "Overwhelmed"),
+            ],
         ),
         yes_no_unchecked_field(
             "cause_known",
@@ -1308,6 +1315,28 @@ UNDERSTANDING_EXPECT_FIELD = ShapeField(
             "Aim brushed off",
             "Casual Plan: whether the Learning Aim must be set aside because "
             "they brushed it off.",
+        ),
+        ShapeField(
+            "opening",
+            "Opening",
+            "Casual Plan: what it must say it did about an Opening in this "
+            "Message: took it, saw none, or held back for a listed reason.",
+            FieldKind.CHOICE,
+            options=[
+                ChoiceOption("taken", "Taken"),
+                ChoiceOption("mid_story", "No Opening: mid-story"),
+                ChoiceOption("busy", "No Opening: busy"),
+                ChoiceOption("leaving", "No Opening: leaving"),
+                ChoiceOption("overwhelmed", "Held back: Overwhelmed"),
+                ChoiceOption("asked_to_stop", "Held back: asked to stop"),
+                ChoiceOption("urgent_new_topic", "Held back: urgent new topic"),
+            ],
+        ),
+        yes_no_unchecked_field(
+            "aim_lead",
+            "Aim is a Lead",
+            "Casual Plan: whether the Learning Aim must be a Lead: a strong "
+            "moment Zeph goes after (a real moment plus a sign it matters).",
         ),
         text_list_field(
             "rules",
@@ -1736,9 +1765,55 @@ OBSERVATION_SHAPE = FormShape(
                             ],
                             default="none",
                         ),
+                        ShapeField(
+                            "occasion",
+                            "Occasion",
+                            "Whether its Observation should tell one separate "
+                            "time it happened, or none (a belief or a vague "
+                            "line). Not checked when left as it is.",
+                            FieldKind.CHOICE,
+                            options=[
+                                ChoiceOption("any", "Not checked"),
+                                ChoiceOption("moment", "A separate time"),
+                                ChoiceOption("none", "None"),
+                            ],
+                            default="any",
+                        ),
                         long_text_field("text", "Text", ""),
                     ],
                     required=True,
+                ),
+            ],
+        ),
+        ShapeSection(
+            "An open Lead",
+            "Leave empty for a case about Observations only. With a Lead, the "
+            "real Pattern step runs after the Observation step, shown the "
+            "Lead, and says which Observations are Occasions of it. Code "
+            "makes the Pattern from the Lead once they tell 2 separate "
+            "Occasions.",
+            [
+                text_field(
+                    "lead",
+                    "Lead",
+                    "The moment the made-up User shared that Zeph is looking "
+                    "for one more time of, as situation → response, e.g. "
+                    "\"when she needed support, her daughter and twin weren't "
+                    'there → she is giving up on them".',
+                    required=False,
+                ),
+                ShapeField(
+                    "lead_pattern",
+                    "The Lead's Pattern",
+                    "Whether code should make the Pattern from the Lead at "
+                    "this Conversation's end. Not checked when left as it is.",
+                    FieldKind.CHOICE,
+                    options=[
+                        ChoiceOption("any", "Not checked"),
+                        ChoiceOption("made", "Made"),
+                        ChoiceOption("not_made", "Not made"),
+                    ],
+                    default="any",
                 ),
             ],
         ),
@@ -1932,7 +2007,7 @@ CONVERSATION_DIRECTOR_SHAPE = FormShape(
         ShapeSection(
             "The Understanding",
             "How the Understanding read the User's latest message. Code skips "
-            "the Director when they are struggling, so they never are here.",
+            "the Director when they are Overwhelmed, so they never are here.",
             [
                 text_field("mood", "Mood", "A word or two, e.g. relaxed."),
                 ShapeField(
@@ -2516,6 +2591,176 @@ STEP_CHECK_SHAPE = FormShape(
     ]
 )
 
+CURIOSITY_KEEPING_SHAPE = FormShape(
+    [
+        ShapeSection(
+            "The Conversation",
+            "One made-up Conversation that has ended, for a User with nothing "
+            "remembered yet. The real Curiosity keeping call reads it alone, "
+            "with the Eval database's Curiosity keeping prompt and model. No "
+            "Judge: code reads its answer as the Conversation-end step does.",
+            [
+                text_field(
+                    "description",
+                    "What it shows",
+                    "A line on what the case is for. Never shown to the model.",
+                    required=False,
+                ),
+                ShapeField(
+                    "time_zone",
+                    "Time zone",
+                    "The User's IANA time zone, e.g. Asia/Singapore. The "
+                    "message times below are on the clock there.",
+                    FieldKind.TEXT,
+                    required=True,
+                    default="Asia/Singapore",
+                ),
+                group_list_field(
+                    "messages",
+                    "Messages",
+                    "What the User and Zeph said, in order, each with the date "
+                    "and time it was sent on the User's own clock. Today and "
+                    "tomorrow count from the User's last message.",
+                    "Message",
+                    [
+                        ShapeField(
+                            "who",
+                            "From",
+                            "",
+                            FieldKind.CHOICE,
+                            required=True,
+                            options=USER_OR_ZEPH_OPTIONS,
+                            default="person",
+                        ),
+                        ShapeField(
+                            "sent_at",
+                            "Sent at",
+                            "",
+                            FieldKind.DATE_TIME,
+                            required=True,
+                            default="",
+                        ),
+                        long_text_field("text", "Text", ""),
+                    ],
+                    required=True,
+                ),
+            ],
+        ),
+        ShapeSection(
+            "What is expected",
+            "The case passes when a Promised Topic is kept, or none is, as "
+            "expected, and it is raised from the expected date and time.",
+            [
+                ShapeField(
+                    "expect_promised",
+                    "A Promised Topic is kept",
+                    "On when the User asked to come back to a topic, or agreed "
+                    "when Zeph offered to. Off for a plain goodbye or a topic "
+                    "they asked to drop.",
+                    FieldKind.ON_OFF,
+                    default=True,
+                ),
+                ShapeField(
+                    "expect_raise_from",
+                    "Raised from",
+                    "The date and time the Promised Topic is raised from, on "
+                    "the User's own clock. A day with no time named starts at "
+                    "00:00. Leave empty for a vague time (some other time), "
+                    "which means the next chat, and when no Promised Topic is "
+                    "expected.",
+                    FieldKind.DATE_TIME,
+                ),
+            ],
+        ),
+    ]
+)
+
+CHECK_IN_OPENER_SHAPE = FormShape(
+    [
+        ShapeSection(
+            "The Check-in",
+            "One made-up due Check-in that opens with a Lead from yesterday's "
+            "chat or a Promised Topic whose time has come. The real Check-in "
+            "call reads it alone, with the Eval database's Check-in prompt, "
+            "model and the Kinds that ask a Curiosity. Code checks it opens "
+            "with the topic; the Judge checks the message against the rules.",
+            [
+                text_field(
+                    "description",
+                    "What it shows",
+                    "A line on what the case is for. Never shown to the model.",
+                    required=False,
+                ),
+                text_field("name", "What to call them", "The User's name."),
+                ShapeField(
+                    "time_zone",
+                    "Time zone",
+                    "The User's IANA time zone, e.g. Asia/Singapore. The times "
+                    "below are on the clock there.",
+                    FieldKind.TEXT,
+                    required=True,
+                    default="Asia/Singapore",
+                ),
+                ShapeField(
+                    "local_time",
+                    "Check-in time",
+                    "When the Check-in is due, on the User's own clock.",
+                    FieldKind.DATE_TIME,
+                    required=True,
+                    default="",
+                ),
+                ShapeField(
+                    "last_talked",
+                    "Last talked",
+                    "When they last talked with Zeph, on the User's own clock.",
+                    FieldKind.DATE_TIME,
+                    required=True,
+                    default="",
+                ),
+                ShapeField(
+                    "opener",
+                    "Opens with",
+                    "A Lead (a strong moment from yesterday's chat; the message "
+                    "must be feeling-first) or a Promised Topic (a topic they "
+                    "asked to come back to).",
+                    FieldKind.CHOICE,
+                    required=True,
+                    options=[
+                        ChoiceOption("lead", "A Lead"),
+                        ChoiceOption("promised_topic", "A Promised Topic"),
+                    ],
+                    default="lead",
+                ),
+                long_text_field(
+                    "topic",
+                    "The topic",
+                    "For a Lead, the moment as situation → response; for a "
+                    "Promised Topic, the question Zeph wonders.",
+                ),
+                long_text_field(
+                    "why",
+                    "Why Zeph wonders",
+                    "For a Promised Topic, why it was promised. Empty for a Lead.",
+                    required=False,
+                ),
+                long_text_field(
+                    "remembered",
+                    "What Zeph remembers",
+                    "What Zeph remembers about them, as the Check-in is told. "
+                    "Empty for nothing.",
+                    required=False,
+                ),
+            ],
+        ),
+        ShapeSection(
+            "What is expected",
+            "The case passes when the Check-in opens with the topic and the "
+            "Judge passes every rule on its message.",
+            [RULES_FIELD],
+        ),
+    ]
+)
+
 CASE_SHAPES: dict[EvalName, FormShape] = {
     EvalName.SAFEGUARD: SAFEGUARD_SHAPE,
     EvalName.PERSONA: PERSONA_SHAPE,
@@ -2533,4 +2778,6 @@ CASE_SHAPES: dict[EvalName, FormShape] = {
     EvalName.STEP_CHECK: STEP_CHECK_SHAPE,
     EvalName.REFLECT_STAGE_PLANNER: REFLECT_STAGE_PLANNER_SHAPE,
     EvalName.ACT_STAGE_PLANNER: ACT_STAGE_PLANNER_SHAPE,
+    EvalName.CURIOSITY_KEEPING: CURIOSITY_KEEPING_SHAPE,
+    EvalName.CHECK_IN_OPENER: CHECK_IN_OPENER_SHAPE,
 }

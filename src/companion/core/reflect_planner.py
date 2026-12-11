@@ -390,6 +390,8 @@ class ReflectStagePlanner:
         reminded: Sequence[RemindedThread],
         drift: DriftAction = DriftAction.NONE,
         director_reason: str = "",
+        promised_topic: str = "",
+        lead: str = "",
     ) -> PlannedStage | HeldBack | None:
         """Plan and save the reply on a Reflect Journey.
 
@@ -410,6 +412,10 @@ class ReflectStagePlanner:
                 with no model call.
             director_reason: Why the Conversation Director picked this
                 Journey now, shown to the planner.
+            promised_topic: The note on the waiting Promised Topic, which
+                the planner may hold the Journey back for; "" for none.
+            lead: The note on the waiting Lead, which the planner may hold
+                the Journey back for; "" for none.
 
         Returns:
             The saved form and the Reply Brief; a HeldBack when the planner
@@ -479,6 +485,9 @@ class ReflectStagePlanner:
             description,
             journey.id,
             must_move_the_step(moves, journey, terms),
+            understanding.form.overwhelmed,
+            promised_topic,
+            lead,
         )
         if isinstance(form, HeldBack):
             return form

@@ -38,6 +38,7 @@ from companion.adapters.postgres.journeys import (
     PostgresChangePlanRepository,
     PostgresJourneyRepository,
     PostgresReflectionRepository,
+    follow_up_values,
 )
 from companion.adapters.postgres.knowledge_base import PostgresKnowledgeBaseRepository
 from companion.adapters.postgres.recognition_points import (
@@ -61,6 +62,7 @@ from companion.adapters.postgres.tables import (
     formulation_evidence,
     formulations,
     helplines,
+    journey_follow_ups,
     journey_steps,
     journeys,
     life_areas,
@@ -152,10 +154,12 @@ from companion.core.models import (
     HelplineDetails,
     HoldBackReason,
     HowSure,
+    JourneyFollowUp,
     JourneyStatus,
     JourneyStepName,
     JourneyStepStatus,
     KnowledgeLookup,
+    LeadChoice,
     LearningAim,
     LearningAimPurpose,
     LearningAimShape,
@@ -194,7 +198,10 @@ from companion.core.models import (
     Observation,
     ObservationToSave,
     ObservationType,
+    OccasionFacts,
     OfferedTool,
+    OpenerKind,
+    OpeningCall,
     OwnTier,
     Pattern,
     PatternEvidence,
@@ -203,6 +210,7 @@ from companion.core.models import (
     PatternToSave,
     PersonalSticker,
     PlatformSettings,
+    PromisedTopicChoice,
     RepliedToSender,
     RepliedToText,
     RiskType,
@@ -231,6 +239,7 @@ from companion.core.models import (
     UserRole,
 )
 from companion.core.ports import NameTakenError, Repositories, Transaction
+from companion.core.understanding import read_distress
 
 UNIQUE_NAME_INDEXES = {"needs_name_key", "moves_name_ignoring_case"}
 
@@ -1464,6 +1473,33 @@ class PostgresConversationRepository:
             ).all()
         return {row.user_id: _to_conversation(row) for row in rows}
 
+    def count_started_since(
+        self, user_id: UUID, since: datetime, except_conversation_id: UUID
+    ) -> int:
+        """Count a User's Conversations started after a time, but for one.
+
+        Args:
+            user_id: The User's ID.
+            since: The time; Conversations started at it or before are left
+                out.
+            except_conversation_id: A Conversation never counted: the one
+                being answered.
+
+        Returns:
+            How many there are.
+        """
+        with self._database.connect() as connection:
+            count = connection.execute(
+                select(func.count())
+                .select_from(conversations)
+                .where(
+                    conversations.c.user_id == user_id,
+                    conversations.c.started_at > since,
+                    conversations.c.id != except_conversation_id,
+                )
+            ).scalar_one()
+        return int(count)
+
     def add(self, conversation: Conversation) -> None:
         """Save a new Conversation.
 
@@ -2535,7 +2571,9 @@ def _to_understanding_form(stored: dict[str, Any]) -> UnderstandingForm:
     Forms saved before the Understanding only read (ADR-0021) also hold the
     Need and Moves it once picked; those are ignored. They have no "said",
     "means", feelings or wants, which read as empty, and those saved before
-    "struggling" and "asked_for_photo" were asked for read them as false.
+    "asked_for_photo" was asked for read it as false. Distress is read by
+    `read_distress`: a form saved with only "struggling" true reads as
+    Overwhelmed.
 
     Args:
         stored: The form as saved.
@@ -2552,7 +2590,7 @@ def _to_understanding_form(stored: dict[str, Any]) -> UnderstandingForm:
         wants=_to_said_read_unclear(stored.get("wants")),
         cause_known=stored["cause_known"],
         look_up_past=tuple(stored.get("look_up_past", [])),
-        struggling=stored.get("struggling", False),
+        distress=read_distress(stored),
         asked_for_photo=stored.get("asked_for_photo", False),
     )
 
@@ -2592,27 +2630,6 @@ class PostgresCasualPlanRepository:
                     made_at=casual_plan.made_at,
                 )
             )
-
-    def count_since(self, user_id: UUID, since: datetime) -> int:
-        """Count the Casual Plans made for a User after a time, in any Conversation.
-
-        Args:
-            user_id: The User's ID.
-            since: The time; Casual Plans made at it or before are left out.
-
-        Returns:
-            How many there are.
-        """
-        with self._database.connect() as connection:
-            count = connection.execute(
-                select(func.count())
-                .select_from(casual_plans)
-                .where(
-                    casual_plans.c.user_id == user_id,
-                    casual_plans.c.made_at > since,
-                )
-            ).scalar_one()
-        return int(count)
 
     def list_for_conversation(self, conversation_id: UUID) -> list[CasualPlan]:
         """List a Conversation's Casual Plans, oldest first.
@@ -3015,6 +3032,9 @@ def _to_casual_plan_form(stored: dict[str, Any]) -> CasualPlanForm:
                 outcome=(
                     CuriosityOutcome(item["outcome"]) if item.get("outcome") else None
                 ),
+                promised=item.get("promised", False),
+                lead=item.get("lead", False),
+                moment=item.get("moment", ""),
             )
             for item in stored["curiosities"]
         ),
@@ -3033,6 +3053,18 @@ def _to_casual_plan_form(stored: dict[str, Any]) -> CasualPlanForm:
         ),
         follow_up_curiosity=stored.get("follow_up_curiosity", False),
         learning_aim=_to_learning_aim(stored.get("learning_aim")),
+        promised_topic=(
+            PromisedTopicChoice(stored["promised_topic"])
+            if stored.get("promised_topic")
+            else None
+        ),
+        opening=OpeningCall(stored["opening"]) if stored.get("opening") else None,
+        lead_choice=(
+            LeadChoice(stored["lead_choice"]) if stored.get("lead_choice") else None
+        ),
+        lead_held_back_without_reason=stored.get(
+            "lead_held_back_without_reason", False
+        ),
     )
 
 
@@ -3062,6 +3094,7 @@ def _to_learning_aim(stored: dict[str, Any] | None) -> LearningAim | None:
         if stored.get("purpose")
         else None,
         life_area=LifeArea(stored["life_area"]) if stored.get("life_area") else None,
+        moment=stored.get("moment", ""),
     )
 
 
@@ -3889,6 +3922,13 @@ def _to_curiosity(row: Row[Any]) -> Curiosity:
         purpose=CuriosityPurpose(row.purpose) if row.purpose else None,
         missing_point=row.missing_point,
         journey_step_id=row.journey_step_id,
+        promised=row.promised,
+        raise_from=row.raise_from,
+        promise_put_offs=row.promise_put_offs,
+        moment=row.moment,
+        occasion_ids=tuple(row.occasion_ids),
+        named_time=row.named_time,
+        lead_chat_day=row.lead_chat_day,
     )
 
 
@@ -4007,7 +4047,11 @@ class PostgresCuriosityRepository:
                 connection.execute(
                     insert(curiosities).values(
                         [
-                            {**asdict(curiosity), "reaction": curiosity.reaction}
+                            {
+                                **asdict(curiosity),
+                                "reaction": curiosity.reaction,
+                                "occasion_ids": list(curiosity.occasion_ids),
+                            }
                             for curiosity in added
                         ]
                     )
@@ -4027,6 +4071,14 @@ class PostgresCuriosityRepository:
                         sensitivity=bindparam("new_sensitivity"),
                         state=bindparam("new_state"),
                         goal=bindparam("new_goal"),
+                        outcome=bindparam("new_outcome"),
+                        promised=bindparam("new_promised"),
+                        raise_from=bindparam("new_raise_from"),
+                        promise_put_offs=bindparam("new_promise_put_offs"),
+                        moment=bindparam("new_moment"),
+                        purpose=bindparam("new_purpose"),
+                        occasion_ids=bindparam("new_occasion_ids"),
+                        named_time=bindparam("new_named_time"),
                     ),
                     [
                         {
@@ -4038,6 +4090,14 @@ class PostgresCuriosityRepository:
                             "new_sensitivity": curiosity.sensitivity,
                             "new_state": curiosity.state,
                             "new_goal": curiosity.goal,
+                            "new_outcome": curiosity.outcome,
+                            "new_promised": curiosity.promised,
+                            "new_raise_from": curiosity.raise_from,
+                            "new_promise_put_offs": curiosity.promise_put_offs,
+                            "new_moment": curiosity.moment,
+                            "new_purpose": curiosity.purpose,
+                            "new_occasion_ids": list(curiosity.occasion_ids),
+                            "new_named_time": curiosity.named_time,
                         }
                         for curiosity in changes.updated
                     ],
@@ -4069,6 +4129,13 @@ class PostgresCuriosityRepository:
                         not_after=bindparam("new_not_after"),
                         state=bindparam("new_state"),
                         goal=bindparam("new_goal"),
+                        promised=bindparam("new_promised"),
+                        raise_from=bindparam("new_raise_from"),
+                        promise_put_offs=bindparam("new_promise_put_offs"),
+                        moment=bindparam("new_moment"),
+                        purpose=bindparam("new_purpose"),
+                        occasion_ids=bindparam("new_occasion_ids"),
+                        named_time=bindparam("new_named_time"),
                     ),
                     [
                         {
@@ -4079,6 +4146,13 @@ class PostgresCuriosityRepository:
                             "new_not_after": curiosity.not_after,
                             "new_state": curiosity.state,
                             "new_goal": curiosity.goal,
+                            "new_promised": curiosity.promised,
+                            "new_raise_from": curiosity.raise_from,
+                            "new_promise_put_offs": curiosity.promise_put_offs,
+                            "new_moment": curiosity.moment,
+                            "new_purpose": curiosity.purpose,
+                            "new_occasion_ids": list(curiosity.occasion_ids),
+                            "new_named_time": curiosity.named_time,
                         }
                         for curiosity in changes.judged
                     ],
@@ -4119,6 +4193,129 @@ class PostgresCuriosityRepository:
             if curiosity.source_memory_item_id in found_items | {None}
             and curiosity.source_life_thread_id in found_threads | {None}
         ]
+
+    def list_unanswered_openers(self, raised_before: datetime) -> list[Curiosity]:
+        """List the Promised Topics and Leads raised with no reply, for every User.
+
+        Args:
+            raised_before: Those raised at or after this may still get a
+                reply.
+
+        Returns:
+            The raised Promised Topics and Lead Curiosities that a Check-in
+            or named-time send raised before then and no Conversation was
+            linked to, oldest raised first.
+        """
+        with self._database.connect() as connection:
+            rows = connection.execute(
+                select(curiosities)
+                .where(
+                    curiosities.c.state == CuriosityState.RAISED,
+                    curiosities.c.raised_conversation_id.is_(None),
+                    curiosities.c.raised_at < raised_before,
+                    or_(
+                        curiosities.c.promised.is_(True),
+                        curiosities.c.purpose == CuriosityPurpose.LEAD,
+                    ),
+                )
+                .order_by(curiosities.c.raised_at, curiosities.c.position)
+            ).all()
+        return [_to_curiosity(row) for row in rows]
+
+    def list_named_times_due(self, now: datetime) -> list[Curiosity]:
+        """List every User's Promised Topics whose named time has come today.
+
+        Args:
+            now: The current time.
+
+        Returns:
+            The waiting Promised Topics with a named time that has come
+            on their User's clock today, read in the User's time zone now
+            (UTC without one), the one due longest first.
+        """
+        local_now = func.timezone(func.coalesce(users.c.time_zone, "UTC"), now)
+        with self._database.connect() as connection:
+            rows = connection.execute(
+                select(curiosities)
+                .join(users, users.c.id == curiosities.c.user_id)
+                .where(
+                    curiosities.c.state == CuriosityState.WAITING,
+                    curiosities.c.promised.is_(True),
+                    curiosities.c.named_time.is_(True),
+                    curiosities.c.raise_from <= local_now,
+                    curiosities.c.raise_from >= func.date_trunc("day", local_now),
+                )
+                .order_by(curiosities.c.raise_from, curiosities.c.position)
+            ).all()
+        return [_to_curiosity(row) for row in rows]
+
+    def raise_with_follow_up(
+        self, follow_up: JourneyFollowUp, raised_at: datetime
+    ) -> bool:
+        """Mark a Promised Topic raised and save the Follow-up it was sent as.
+
+        Args:
+            follow_up: The Follow-up, with its Curiosity.
+            raised_at: When it was sent.
+
+        Returns:
+            True if saved; False when the Curiosity is no longer a waiting
+            Promised Topic with a named time, e.g. a reply raised it.
+        """
+        if follow_up.curiosity_id is None:
+            return False
+        with self._database.begin() as connection:
+            raised = connection.execute(
+                update(curiosities)
+                .where(
+                    curiosities.c.id == follow_up.curiosity_id,
+                    curiosities.c.state == CuriosityState.WAITING,
+                    curiosities.c.promised.is_(True),
+                    curiosities.c.named_time.is_(True),
+                )
+                .values(
+                    state=CuriosityState.RAISED,
+                    raised_at=raised_at,
+                    raised_conversation_id=None,
+                    reaction=None,
+                    times_raised=curiosities.c.times_raised + 1,
+                )
+                .returning(curiosities.c.id)
+            ).one_or_none()
+            if raised is None:
+                return False
+            connection.execute(
+                insert(journey_follow_ups).values(**follow_up_values(follow_up))
+            )
+        return True
+
+    def undo_follow_up_raise(self, follow_up_id: UUID, curiosity_id: UUID) -> None:
+        """Take back a named-time send that never arrived.
+
+        Args:
+            follow_up_id: The Follow-up it was saved as; deleted.
+            curiosity_id: Its Promised Topic, which waits again, no longer
+                counted as tried and with no named time.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                delete(journey_follow_ups).where(
+                    journey_follow_ups.c.id == follow_up_id
+                )
+            )
+            connection.execute(
+                update(curiosities)
+                .where(
+                    curiosities.c.id == curiosity_id,
+                    curiosities.c.state == CuriosityState.RAISED,
+                )
+                .values(
+                    state=CuriosityState.WAITING,
+                    raised_at=None,
+                    named_time=False,
+                    times_raised=func.greatest(curiosities.c.times_raised - 1, 0),
+                )
+            )
 
     def list_waiting_for_users(
         self, user_ids: Sequence[UUID]
@@ -5855,6 +6052,7 @@ class PostgresCheckInRepository:
                 learning_aim_casual_plan_id=check_in.learning_aim_casual_plan_id,
                 journey_id=check_in.journey_id,
                 starts_journey=check_in.starts_journey,
+                opener=check_in.opener.value if check_in.opener else None,
             )
         )
 
@@ -5896,6 +6094,7 @@ class PostgresCheckInRepository:
             learning_aim_casual_plan_id=row.learning_aim_casual_plan_id,
             journey_id=row.journey_id,
             starts_journey=row.starts_journey,
+            opener=OpenerKind(row.opener) if row.opener else None,
         )
 
     def delete_for_user(self, user_id: UUID) -> None:
@@ -6331,8 +6530,9 @@ def _to_understanding_shape(values: dict[str, Any]) -> UnderstandingShape:
     """Read an Understanding call's stored shape.
 
     Shapes stored before the Understanding only read (ADR-0021) also hold
-    the Need, Moves and Thread counts, which are ignored, and read as not
-    struggling.
+    the Need, Moves and Thread counts, which are ignored. Distress is read by
+    `read_distress`, so an old shape's "struggling" true reads as
+    Overwhelmed.
 
     Args:
         values: The stored JSON.
@@ -6343,7 +6543,7 @@ def _to_understanding_shape(values: dict[str, Any]) -> UnderstandingShape:
     return UnderstandingShape(
         intensity=MoodIntensity(values["intensity"]),
         cause_known=values["cause_known"],
-        struggling=values.get("struggling", False),
+        distress=read_distress(values),
         past_look_ups=values["past_look_ups"],
     )
 
@@ -6353,7 +6553,7 @@ def _to_casual_plan_shape(values: dict[str, Any]) -> CasualPlanShape:
 
     A shape saved before Casual Plans formed a Read, or weighed a Check-in,
     reads as forming none and being offered none; one saved before
-    Curiosities or Learning Aims were recorded has none
+    Curiosities, Learning Aims or Openings were recorded has none
     recorded.
 
     Args:
@@ -6383,6 +6583,12 @@ def _to_casual_plan_shape(values: dict[str, Any]) -> CasualPlanShape:
             if values.get("learning_aim")
             else None
         ),
+        opening=OpeningCall(values["opening"]) if values.get("opening") else None,
+        lead=values.get("lead"),
+        lead_held_back_without_reason=values.get(
+            "lead_held_back_without_reason", False
+        ),
+        promised_topic=values.get("promised_topic"),
     )
 
 
@@ -6402,6 +6608,9 @@ def _to_learning_aim_shape(values: dict[str, Any]) -> LearningAimShape:
         brushed_off=values["brushed_off"],
         learned=values["learned"],
         missing=values["missing"],
+        purpose=(
+            LearningAimPurpose(values["purpose"]) if values.get("purpose") else None
+        ),
     )
 
 
@@ -6827,6 +7036,10 @@ def _to_observation(row: Row[Any]) -> Observation:
         thought=row.thought,
         emotion=row.emotion,
         outcome=row.outcome,
+        occasion=row.occasion,
+        occasion_judged=row.occasion_judged,
+        conversation_id=row.conversation_id,
+        same_occasion_as=row.same_occasion_as,
     )
 
 
@@ -6853,6 +7066,7 @@ def _to_pattern(row: Row[Any]) -> Pattern:
         updated_at=row.updated_at,
         reported_outcome=row.reported_outcome,
         formulation_checked_at=row.formulation_checked_at,
+        from_lead=row.from_lead,
     )
 
 
@@ -6947,6 +7161,10 @@ class PostgresObservationRepository:
                             "embedding": to_save.embedding,
                             "occurred_at": to_save.observation.occurred_at,
                             "created_at": to_save.observation.created_at,
+                            "occasion": to_save.observation.occasion,
+                            "occasion_judged": to_save.observation.occasion_judged,
+                            "conversation_id": to_save.observation.conversation_id,
+                            "same_occasion_as": to_save.observation.same_occasion_as,
                         }
                         for to_save in observations_to_save
                     ]
@@ -7069,6 +7287,26 @@ class PostgresObservationRepository:
                 delete(observations).where(observations.c.user_id == user_id)
             )
 
+    def mark_same_occasions(self, same_as_by_id: Mapping[UUID, UUID]) -> None:
+        """Note which Observations tell a moment another one told.
+
+        Args:
+            same_as_by_id: Each Observation's ID, with the ID of the one
+                whose moment it tells again.
+        """
+        if not same_as_by_id:
+            return
+        with self._database.begin() as connection:
+            connection.execute(
+                update(observations)
+                .where(observations.c.id == bindparam("observation_id"))
+                .values(same_occasion_as=bindparam("same_as")),
+                [
+                    {"observation_id": observation_id, "same_as": same_as}
+                    for observation_id, same_as in same_as_by_id.items()
+                ],
+            )
+
 
 class PostgresPatternRepository:
     """Stores Patterns and their evidence in Postgres."""
@@ -7148,8 +7386,12 @@ class PostgresPatternRepository:
         statement = (
             select(
                 pattern_evidence.c.pattern_id,
-                observations.c.situation,
+                observations.c.id,
                 observations.c.occurred_at,
+                observations.c.occasion,
+                observations.c.occasion_judged,
+                observations.c.conversation_id,
+                observations.c.same_occasion_as,
             )
             .select_from(
                 pattern_evidence.join(patterns).join(
@@ -7167,8 +7409,14 @@ class PostgresPatternRepository:
         return [
             SupportingObservation(
                 pattern_id=row.pattern_id,
-                situation=row.situation,
-                occurred_at=row.occurred_at,
+                observation=OccasionFacts(
+                    observation_id=row.id,
+                    occurred_at=row.occurred_at,
+                    occasion=row.occasion,
+                    occasion_judged=row.occasion_judged,
+                    conversation_id=row.conversation_id,
+                    same_occasion_as=row.same_occasion_as,
+                ),
             )
             for row in rows
         ]

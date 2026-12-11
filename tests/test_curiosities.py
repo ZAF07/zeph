@@ -276,11 +276,7 @@ def test_no_curiosity_is_offered_once_the_admin_set_number_was_raised(
         ],
     )
     clock.advance(timedelta(days=2))
-    set_settings(
-        client,
-        auth_verifier,
-        {"curiosities_per_conversation": 2, "curiosity_replies_between": 1},
-    )
+    set_settings(client, auth_verifier, {"curiosities_per_conversation": 2})
 
     bring_up_curiosity(chat_model, 1)
     first = casual_planner_sees(client, chat_model, "hey you")

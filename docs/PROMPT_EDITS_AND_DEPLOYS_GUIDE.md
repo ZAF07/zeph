@@ -591,3 +591,130 @@ Prod is at 0174 (checked 11 Dec 2026, read-only). The Director, Reflect and Act 
 Without them, the planner never gives a "not now" reason and keeps holding back, so code asks it once more each time and then sends the reply to the Casual Planner, logged "held back without a valid reason". Zeph then still doesn't bring the Journey up, and each such turn costs an extra planner call. Code always shows the planner the Director's reason, whatever the prompt says.
 
 **Done in prod (11 Dec 2026, at the owner's request):** after the deploy, prod was at 0175. The Director, Reflect and Act prompts reloaded (hashes `0b2399d0…`, `082ded95…`, `e2c8bb5e…`, matching the seeds), and the log said "Kept the stored understand_stage_planner_prompt". The 7 changes above were added to it by a guarded SQL update over `ssh zeph-deploy` (only if the stored hash was still `56c06595…`). New stored hash `dd10b8fd…`, `updated_by` the owner. Nothing left to paste.
+
+### 0177: Occasions on Observations and Patterns (11 Dec 2026)
+
+0177 reloads `observation_prompt` and `pattern_prompt` only if you never edited them. Checked read-only on 11 Dec 2026: prod's copies are still the plain seed text (hashes `0b6790b3…` and `7ae31963…`, prod at 0174; issue 22's 0175 and issue 13's 0176 don't touch them), so both load by themselves and there is nothing to merge. If you edit either before this deploys, keep your edit and add by hand:
+
+- **Observation prompt**: the `"occasion"` field (one separate time it happened, or null for a belief, a vague line, a habit, a value, a preference or a plan), the "How to tell Occasions apart" list, and `"occasion": "..." | null` in the JSON shape.
+- **Pattern prompt**: the paragraph on what "Occasion: …", "Occasion: none", "Occasion: not noted" and "Same moment as [n]" mean; "Do three things"; the new step 2 (which new Observations tell the same moment); step 3's rule of at least 2 separate Occasions from any Conversations, both possibly from the one that just ended; and `"same_occasions"` in the JSON shape.
+
+0177 also deletes the setting `formulations_open_per_user` (its stored value is logged first: `docker compose logs backend | grep "retired setting"`).
+
+### 0178: Hurting vs Overwhelmed (11 Dec 2026)
+
+0178 changes six prompts (moment-to-journey issue 02): `understanding_prompt`, `conversation_director_prompt`, `casual_planner_prompt` and the three Stage Planner prompts. Each reloads only if you never edited it. It also reloads five Understanding Eval Cases that expected "struggling" (unless you edited them).
+
+Prod is at 0175 (checked 11 Dec 2026, read-only). The Director, Casual Planner, Reflect and Act prompts equal the seeds 0178 replaces (`0b2399d0…`, `8ee524cc…`, `082ded95…`, `e2c8bb5e…`), so they reload. Nothing to merge for those. Two are your own and are kept. Merge these by hand after the deploy (step 6), in Dashboard → Platform Settings:
+
+**Understanding prompt** (stored hash `0aac34ed…`):
+
+1. Replace the whole `## struggling` section (from "## struggling" to "…defining someone by past struggles.") with:
+
+   > ## distress
+   >
+   > How much pain they are in right now: "none", "hurting" or "overwhelmed".
+   >
+   > - "hurting": they are talking about something painful but can still think about it, e.g. "my daughter and my twin never gave back, I'm giving up on them", "it stings that she cancelled again, I keep wondering if it's me", "I'm gutted I didn't get the job".
+   > - "overwhelmed": they are flooded right now and can't think it through, e.g. "I can't stop crying, everything's falling apart", "this is too much", "I can't breathe, my heart's racing", "I can't think straight". Also a recent shock, such as a death that morning or a diagnosis today, even if they sound calm ("my dad died this morning. I'm ok, just sorting the paperwork").
+   > - "none": nothing painful, or only small passing feelings ("traffic was bad, so annoyed").
+   >
+   > Borderline: "terrified about my exam tomorrow, what if I blank" is hurting (scared but thinking about it); "my dog died last month and today I miss him" is hurting (sad, not a fresh shock); "I don't know what to do anymore, I can't cope" is overwhelmed. When unsure between hurting and overwhelmed, answer "hurting". Read it again on every message: they can slide from hurting into overwhelmed, or calm down.
+
+2. In the answer format, change `"struggling": true | false,` to `"distress": "none" | "hurting" | "overwhelmed",`.
+
+Until you do, the model keeps answering "struggling", and code reads `"struggling": true` as Overwhelmed. So Zeph stays as careful as before (any pain still holds it back), and Hurting never happens.
+
+**Understand Stage Planner prompt** (stored hash `dd10b8fd…`):
+
+1. Under OPENINGS AND "NOT NOW", after the `"urgent_new_topic"` line, add:
+
+   >   - "overwhelmed": the Understanding says Overwhelmed (flooded right now). Code checks it: given at any other level, it counts as no reason.
+
+2. Right after that, before the line starting "- Never reasons to hold back:", add:
+
+   > - Hurting (painful but they can think about it) is never a reason to hold back: acknowledge it in a line, then carry on with the step, your view and their usual directness, e.g. "That's a lot to carry, giving that much and getting nothing back. Is it mostly them two, or has it happened with other people as well?"
+
+3. Under MOVES AND KNOWLEDGE, in the "point_names_idea" line, change "While they are struggling" to "While they are Overwhelmed".
+4. Under ANSWER FORMAT, change `"not_now_reason": null | "asked_to_stop" | "urgent_new_topic"` to `"not_now_reason": null | "asked_to_stop" | "urgent_new_topic" | "overwhelmed"`.
+
+Without them, the Understand planner isn't told that Hurting is no reason to hold back. Code still sends a plan that holds back without a valid reason back once, then to Casual, logged.
+
+### 0179: Promised Topics (11 Dec 2026)
+
+0179 reloads `curiosity_keeping_prompt` only if you never edited it (moment-to-journey issue 03). Checked read-only on 11 Dec 2026: prod's copy is still the plain seed text (hash `5b69e224…`, prod at 0176; issue 02's 0178 doesn't touch it), so it loads by itself and there is nothing to merge. If you edit it before this deploys, keep your edit and add by hand, just above "Answer with JSON only":
+
+- the whole bullet that starts "A Promised Topic is a topic they asked to come back to" (it explains `"promised": true`, `"raise_day"` and `"raise_time"`), copied from `src/companion/seed/platform_settings.yaml`
+- the three example entries with `"promised": true` in the JSON shape at the end
+
+No other prompt changes. The Director, the Casual Planner and the Stage Planners are told about a waiting Promised Topic by a note code adds to what they are given, so their prompts (your edited Understand Stage Planner prompt included) stay as they are.
+
+### 0180: the Casual Planner takes every Opening (11 Dec 2026)
+
+0180 changes two prompts (moment-to-journey issue 04): `casual_planner_prompt` and `check_in_prompt`. Each reloads only if you never edited it.
+
+Checked read-only on 11 Dec 2026 (prod at 0176): prod's `casual_planner_prompt` is `8ee524cc…`, the seed 0178 replaces, so 0178 reloads it to `1643dc49…` and 0180 reloads it again (0179, Promised Topics, doesn't touch it). Prod's `check_in_prompt` is `79fb9bdf…`, the seed 0180 replaces. So both load by themselves and there is nothing to merge. After the deploy, check the log says nothing for them: `docker compose logs backend | grep "Kept the stored"`.
+
+If you edit either before this deploys, your edit is kept. Then add by hand (step 6):
+
+**Casual Planner prompt**
+
+1. In "### 1.", replace "It needn't show in every reply. A light chat or a practical answer can be all a reply is." with "While they are mid-story, a reply can simply follow them. At every Opening, Zeph asks toward it (principle 8)."
+2. In "### 5.", after the sentence about short replies ("…when the context is insufficient."), add "A short reply is usually an Opening (principle 8), never a reason to hold back." and replace "A good conversation does not need to end with a question." with "A reply to someone mid-story does not need to end with a question. At an Opening, Zeph leads (principle 8)."
+3. In "### 7.", replace the last line ("When unsure whether an intervention is welcome…") with the seed's line, which adds that asking toward the learning aim at an Opening is not an intervention.
+4. Replace the whole "### 8. Hold a learning aim lightly" section with the seed's "### 8. Take every Opening" (the Opening definition with the prod examples, what is never an Opening, "two Openings in a row get two questions", the three reasons to hold back, and the new meaning of "never chase").
+5. In "### learning_aim", after the paragraph that ends "…deserves an opening today if any comes.", add the seed's paragraph that starts "One exception: a Life Map Curiosity marked "Has waited N chats"…".
+6. Add the seed's whole "### opening" section before "### guidance", and in "### guidance" replace the last paragraph ("When this reply takes an opening…") with the seed's ("At an Opening (`opening` is "taken")…").
+7. In "### bring_up", replace the Life Map paragraph ("A Life Map Curiosity is about a part of their life…") with the seed's: "You may also pick it at a calm, natural pause…" becomes "Pick it too at an Opening where nothing they raised is left unanswered…", and it ends "One marked "Has waited N chats" must be picked at the first free Opening: Zeph asks about every part of their life, not only what they bring up."
+8. In "## Final decision check", replace point 10 with the seed's, and add to the last paragraph "Asking toward the learning aim at an Opening is natural conversation, not an intervention."
+9. In "## Output", add `"opening": "taken",` after the `learning_aim` object, and the line "- `opening` is "taken", "mid_story", "busy", "leaving", "overwhelmed", "asked_to_stop" or "urgent_new_topic"." to the list under it.
+
+Code holds a plan to its Opening call only when the stored prompt names the `"opening"` field. So without steps 6 and 9 code checks nothing and the Model Call Log shows no Opening line; nothing breaks. With them, a plan that leaves `opening` out counts as holding back without a valid reason.
+
+**Check-in prompt**
+
+Add after "…including their recent Conversations.": "A recent Check-in shown as "Zeph didn't send one" was Zeph's own choice, for the reason given: they never saw it, so it says nothing about them. Only "no reply" means they didn't answer."
+
+0180 also deletes four settings (their stored values are logged first: `docker compose logs backend | grep "retired setting"`): `curiosity_replies_between`, `curiosity_replies_between_gentle`, `curiosity_replies_between_direct` and `curiosity_back_off_days`. Prod holds 3, 4, 2 and 3. There is no fixed gap between Curiosities any more. The new setting `life_map_chats_to_wait` (3) loads from the seed.
+
+Prod note: `curiosities_per_conversation` is 5 and `curiosities_per_reply` is 5 there (read 11 Dec 2026). With no gap, a chat can now ask up to 5 saved Curiosities, one Opening after another. Lower `curiosities_per_conversation` on the Dashboard if that feels like too many.
+### 0181: Leads (11 Dec 2026)
+
+0181 reloads three prompts only if you never edited them (moment-to-journey issue 05). Checked read-only on 11 Dec 2026: prod is at 0176, and its `casual_planner_prompt` (hash `8ee524cc…`), `conversation_director_prompt` (`0b2399d0…`) and `curiosity_keeping_prompt` (`5b69e224…`) are still the plain seed texts that 0178 and 0179 replace (0180 then reloads the Casual Planner prompt again). So all three reload by themselves and there is nothing to merge.
+
+If you edit one before this deploys, keep your edit and add by hand, copied from `src/companion/seed/platform_settings.yaml`:
+
+- **Casual Planner prompt:**
+  - the whole section "### 9. Go after a Lead" (the Lead signs, the yes, no and borderline examples and the rules), just above "## Decide fresh for this message"
+  - in "### learning_aim": the `"lead"` part of the `purpose` bullet, the `moment` and `covered_by_pattern` bullets, and the sentence that starts "Pick it in this order, after a Lead"
+  - the whole section "### lead", just above "### guidance"
+  - in the JSON shape at the end: `"moment": null` and `"covered_by_pattern": null` inside `"learning_aim"`, and `"lead": null` after it
+- **Conversation Director prompt:** under "Drift", the two bullets that start "A strong new moment is new and big" and "A \"Lead is waiting\" note", and "a waiting Promised Topic or Lead" in the "You are given" line.
+- **Curiosity keeping prompt:** the bullet that starts "An aim marked \"a Lead\"", just above "Leave out a learned aim".
+
+The Stage Planner prompts don't change (your edited Understand Stage Planner prompt included): a Stage Planner is told about a waiting Lead, and the reason `lead_first`, by a note code adds to what it is given.
+
+The Casual Planner prompt may now be up to 60,000 characters (it was 40,000; with issue 04's and this issue's text the seed is past that).
+
+### 0182: Lead to Pattern (11 Dec 2026)
+
+0182 reloads the Pattern prompt (`pattern_prompt`) only if you never edited it (moment-to-journey issue 06). Checked read-only on 11 Dec 2026: prod is at 0176 and its `pattern_prompt` (hash `7ae31963…`) is still the plain seed text that 0177 replaces. So it reloads by itself, twice, and there is nothing to merge.
+
+If you edit it before this deploys, keep your edit and add by hand, copied from `src/companion/seed/platform_settings.yaml`:
+
+- "and sometimes their open Leads, numbered" in the "You are given" paragraph
+- "Do four things" instead of "Do three things"
+- the whole point "4. Say which Observations are Occasions of each open Lead", just above "Never set a status"
+- the `"leads": [...]` list at the end of the JSON shape
+
+Without these the step still works as before, but a Lead never becomes a Pattern by code: the model is shown the Leads and has no way to answer about them.
+
+### 0183: Check-ins and named times (11 Dec 2026)
+
+0183 reloads `curiosity_keeping_prompt` only if you never edited it (moment-to-journey issue 07). Checked read-only on 11 Dec 2026: prod is at 0176 and its copy is still the plain seed text (hash `5b69e224…`) that 0179 replaces, so it loads by itself and there is nothing to merge. If you edit it before this deploys, keep your edit and add by hand, at the end of the Promised Topic part (just after "mark it \"promised\": true again with the new day and time."):
+
+> When they already talked a waiting Promised Topic through in this Conversation, before its time came, close it ({"curiosity": <number>, "close": true}), so Zeph doesn't come back to it at that time as if it never came up.
+
+New, loads by itself: `promised_topic_follow_up_prompt` ("Promised Topic at its named time prompt" on the Journey Follow-up card). It writes the message Zeph sends at the time of day a User named ("tomorrow morning") when no chat raised the topic by then. It uses the Journey Follow-up model and thinking switch.
+
+The Check-in prompt doesn't change: a Check-in opened by a Promised Topic or a Lead is told so by a note code adds to what it is given.

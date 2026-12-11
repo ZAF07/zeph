@@ -1,7 +1,7 @@
 import json
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 from typing import Any
-from uuid import UUID
+from uuid import UUID, uuid4
 
 import pytest
 from fastapi.testclient import TestClient
@@ -673,6 +673,7 @@ def test_an_unreadable_answer_is_asked_again_once_and_then_changes_nothing(
 
     assert len(chat_model.formulation_calls) == 2
     assert stored_formulations(engine) == []
+    assert pattern_checked_at(engine, "Goes along, says nothing") is None
 
 
 def test_the_model_can_read_a_past_day_before_it_answers(
@@ -1004,6 +1005,10 @@ def test_the_call_cap_holds_and_the_rest_wait_for_the_next_conversation_end(
 
     assert len(chat_model.formulation_calls) == 1
     assert len(stored_formulations(engine)) == 1
+    assert [
+        pattern_checked_at(engine, name)
+        for name in ("Goes along, says nothing", "Others keep asking")
+    ].count(None) == 1
 
     clock.advance(timedelta(days=1))
     end_conversation(
@@ -1026,7 +1031,48 @@ def test_the_call_cap_holds_and_the_rest_wait_for_the_next_conversation_end(
     }
 
 
-def test_no_new_formulation_is_written_for_a_user_who_is_full(
+def store_open_formulations(engine: Engine, version_id: UUID, count: int) -> None:
+    """Give the one User some open Formulations, each of its own older Pattern."""
+    with engine.begin() as connection:
+        user_id = connection.execute(text("SELECT id FROM users")).scalar_one()
+        for number in range(count):
+            pattern_id, now = uuid4(), datetime(2026, 11, 1, tzinfo=UTC)
+            connection.execute(
+                text(
+                    "INSERT INTO patterns (id, user_id, name, description, "
+                    "situation, response, status, embedding, first_observed_at, "
+                    "last_observed_at, created_at, updated_at) VALUES (:id, "
+                    ":user_id, :name, 'An older Pattern.', 'Some situation', "
+                    "'Some response', 'emerging', "
+                    "array_fill(0::real, ARRAY[384])::vector, :now, :now, :now, :now)"
+                ),
+                {
+                    "id": pattern_id,
+                    "user_id": user_id,
+                    "name": f"Older Pattern {number}",
+                    "now": now,
+                },
+            )
+            connection.execute(
+                text(
+                    "INSERT INTO formulations (id, user_id, pattern_id, "
+                    "knowledge_version_id, hypothesis, reasoning, missing_evidence, "
+                    "exploration_questions, status, created_at, updated_at) VALUES "
+                    "(:id, :user_id, :pattern_id, :version, :hypothesis, "
+                    "'Their words.', '{}', '{}', 'hypothesised', :now, :now)"
+                ),
+                {
+                    "id": uuid4(),
+                    "user_id": user_id,
+                    "pattern_id": pattern_id,
+                    "version": version_id,
+                    "hypothesis": f"An older hypothesis {number}",
+                    "now": now,
+                },
+            )
+
+
+def test_a_user_with_five_open_formulations_still_gets_a_new_one(
     client: TestClient,
     engine: Engine,
     auth_verifier: FakeAuthVerifier,
@@ -1038,8 +1084,8 @@ def test_no_new_formulation_is_written_for_a_user_who_is_full(
     seeded_settings: dict[str, Any],
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
-    publish_pleasing_and_avoidance(engine, embedder)
-    set_settings(client, auth_verifier, {"formulations_open_per_user": 1})
+    pleasing, _ = publish_pleasing_and_avoidance(engine, embedder)
+    store_open_formulations(engine, pleasing, 5)
 
     have_two_conversations(
         client,
@@ -1047,15 +1093,23 @@ def test_no_new_formulation_is_written_for_a_user_who_is_full(
         clock,
         scheduler,
         seeded_settings,
-        formulation_answer(
-            proposed(knowledge=1),
-            proposed(knowledge=2, hypothesis=AVOIDANCE_HYPOTHESIS),
-        ),
+        formulation_answer(proposed(knowledge=1)),
     )
 
-    assert [item["hypothesis"] for item in stored_formulations(engine)] == [
-        PLEASING_HYPOTHESIS
-    ]
+    hypotheses = [item["hypothesis"] for item in stored_formulations(engine)]
+    assert len(hypotheses) == 6
+    assert PLEASING_HYPOTHESIS in hypotheses
+    assert pattern_checked_at(engine, "Goes along, says nothing") is not None
+
+
+def pattern_checked_at(engine: Engine, name: str) -> datetime | None:
+    """When the Formulation step last checked the named Pattern; None for never."""
+    with engine.connect() as connection:
+        checked_at: datetime | None = connection.execute(
+            text("SELECT formulation_checked_at FROM patterns WHERE name = :name"),
+            {"name": name},
+        ).scalar_one()
+        return checked_at
 
 
 def test_a_failing_formulation_call_is_logged_and_the_rest_of_the_end_still_runs(
@@ -1286,7 +1340,7 @@ def test_formulation_settings_are_admin_set(
     assert seeded_settings["formulation_calls_per_conversation_end"] == 3
     assert seeded_settings["formulation_knowledge_entries"] == 5
     assert seeded_settings["formulations_open_per_pattern"] == 2
-    assert seeded_settings["formulations_open_per_user"] == 5
+    assert "formulations_open_per_user" not in seeded_settings
     assert seeded_settings["formulation_thinking"] is True
 
     set_settings(
@@ -1296,7 +1350,6 @@ def test_formulation_settings_are_admin_set(
             "formulation_calls_per_conversation_end": 5,
             "formulation_knowledge_entries": 8,
             "formulations_open_per_pattern": 3,
-            "formulations_open_per_user": 6,
             "formulation_prompt": "A new Formulation prompt.",
         },
     )

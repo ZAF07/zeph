@@ -97,7 +97,7 @@ def brush_off_two(
     set_settings(
         client,
         auth_verifier,
-        {"curiosities_per_conversation": 5, "curiosity_replies_between": 1},
+        {"curiosities_per_conversation": 5},
     )
     send(client, chat_model, clock, "hey you", **raise_first())
     send(client, chat_model, clock, "meh", curiosity_taken="brushed_off")
@@ -122,7 +122,8 @@ def test_an_admin_can_set_a_need_to_test_the_water_and_the_casual_planner_is_tol
         "test_the_water"
     )
     assert (
-        "- Just chatting: test the water: one light opener in a Conversation at most"
+        "- Just chatting: test the water: ask lightly, in passing, as something "
+        "they can let go"
     ) in saw
 
 
@@ -149,7 +150,7 @@ def test_under_test_the_water_the_opener_is_asked_lightly(
     assert f"- {PRESENTATION}" in instructions
 
 
-def test_under_test_the_water_none_is_asked_once_they_let_the_opener_pass(
+def test_under_test_the_water_one_brush_off_does_not_stop_the_next_curiosity(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -164,7 +165,7 @@ def test_under_test_the_water_none_is_asked_once_they_let_the_opener_pass(
     set_settings(
         client,
         auth_verifier,
-        {"curiosities_per_conversation": 5, "curiosity_replies_between": 1},
+        {"curiosities_per_conversation": 5},
     )
     send(client, chat_model, clock, "hey you", **raise_first("Just chatting"))
     after_opener = send(client, chat_model, clock, "meh", curiosity_taken="brushed_off")
@@ -178,13 +179,13 @@ def test_under_test_the_water_none_is_asked_once_they_let_the_opener_pass(
     assert "If Zeph's messages did ask it" in after_opener
     assert reactions(engine)[PRESENTATION] == "brushed_off"
     assert f"[1] {DESK}" in saw
-    assert (shape["curiosities_offered"], shape["curiosity_asked"]) == (0, False)
+    assert shape["curiosity_asked"] is True
     assert {row["question"]: row["state"] for row in stored_curiosities(engine)}[
         DESK
-    ] == "waiting"
+    ] == "raised"
 
 
-def test_under_test_the_water_none_more_is_asked_even_after_an_engaged_opener(
+def test_under_test_the_water_another_is_asked_after_an_engaged_opener(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -199,7 +200,7 @@ def test_under_test_the_water_none_more_is_asked_even_after_an_engaged_opener(
     set_settings(
         client,
         auth_verifier,
-        {"curiosities_per_conversation": 5, "curiosity_replies_between": 1},
+        {"curiosities_per_conversation": 5},
     )
     send(client, chat_model, clock, "hey you", **raise_first("Just chatting"))
     send(client, chat_model, clock, "it went great!", curiosity_taken="engaged")
@@ -208,36 +209,11 @@ def test_under_test_the_water_none_more_is_asked_even_after_an_engaged_opener(
 
     states = {row["question"]: row["state"] for row in stored_curiosities(engine)}
     assert reactions(engine)[PRESENTATION] == "engaged"
-    assert states[DESK] == "waiting"
+    assert states[DESK] == "raised"
 
 
-def test_no_curiosity_is_offered_until_the_set_number_of_replies_has_passed(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    chat_channel: FakeChatChannel,
-    chat_model: ScriptedChatModel,
-    clock: FakeClock,
-    scheduler: FakeScheduler,
-    seeded_settings: dict[str, Any],
-) -> None:
-    connect_telegram(client, auth_verifier, chat_channel)
-    three_are_due(client, chat_model, clock, scheduler, seeded_settings)
-    set_settings(client, auth_verifier, {"curiosities_per_conversation": 5})
-    send(client, chat_model, clock, "hey you", **raise_first())
-
-    waiting = [
-        send(client, chat_model, clock, text) for text in ("one", "two", "three")
-    ]
-    fourth = send(client, chat_model, clock, "four")
-
-    assert all(NONE_OFFERED in saw for saw in waiting)
-    assert f"[1] {DESK}" in fourth
-
-
-@pytest.mark.parametrize(
-    ("directness", "replies_between"), [("gentle", 4), ("balanced", 3), ("direct", 2)]
-)
-def test_directness_sets_the_fewest_replies_between_curiosities(
+@pytest.mark.parametrize("directness", ["gentle", "balanced", "direct"])
+def test_the_next_reply_is_offered_a_curiosity_whatever_their_directness(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -246,7 +222,6 @@ def test_directness_sets_the_fewest_replies_between_curiosities(
     scheduler: FakeScheduler,
     seeded_settings: dict[str, Any],
     directness: str,
-    replies_between: int,
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
     maya = auth_headers(auth_verifier, "user_maya")
@@ -255,48 +230,12 @@ def test_directness_sets_the_fewest_replies_between_curiosities(
     set_settings(client, auth_verifier, {"curiosities_per_conversation": 5})
     send(client, chat_model, clock, "hey you", **raise_first())
 
-    waiting = [
-        send(client, chat_model, clock, f"reply {number}")
-        for number in range(replies_between)
-    ]
-    after = send(client, chat_model, clock, "and one more")
+    next_reply = send(client, chat_model, clock, "it went fine")
 
-    assert all(NONE_OFFERED in saw for saw in waiting)
-    assert f"[1] {DESK}" in after
+    assert f"[1] {DESK}" in next_reply
 
 
-def test_a_direct_users_spacing_still_doubles_after_brush_offs(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    chat_channel: FakeChatChannel,
-    chat_model: ScriptedChatModel,
-    clock: FakeClock,
-    scheduler: FakeScheduler,
-    seeded_settings: dict[str, Any],
-) -> None:
-    connect_telegram(client, auth_verifier, chat_channel)
-    maya = auth_headers(auth_verifier, "user_maya")
-    client.patch("/api/me", json={"directness": "direct"}, headers=maya)
-    three_are_due(client, chat_model, clock, scheduler, seeded_settings)
-    set_settings(client, auth_verifier, {"curiosities_per_conversation": 5})
-    send(client, chat_model, clock, "hey you", **raise_first())
-    send(client, chat_model, clock, "meh", curiosity_taken="brushed_off")
-    send(client, chat_model, clock, "hm")
-    send(client, chat_model, clock, "anyway", **raise_first())
-    send(client, chat_model, clock, "whatever", curiosity_taken="brushed_off")
-    end_current_conversation(chat_model, clock, scheduler, seeded_settings, [])
-    clock.advance(timedelta(hours=12))
-
-    waiting = [
-        send(client, chat_model, clock, text) for text in ("one", "two", "three")
-    ]
-    fourth = send(client, chat_model, clock, "four")
-
-    assert all(NONE_OFFERED in saw for saw in waiting)
-    assert f"[1] {CAT}" in fourth
-
-
-def test_the_replies_between_curiosities_count_across_conversations(
+def test_the_next_conversation_is_offered_a_curiosity_in_its_first_reply(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -313,7 +252,7 @@ def test_the_replies_between_curiosities_count_across_conversations(
 
     next_conversation = send(client, chat_model, clock, "morning!")
 
-    assert NONE_OFFERED in next_conversation
+    assert f"[1] {DESK}" in next_conversation
 
 
 def test_follow_ups_stop_at_their_cap_and_use_none_of_the_curiosity_limit(
@@ -357,7 +296,7 @@ def test_after_brush_offs_in_a_row_none_is_offered_for_the_rest_of_the_conversat
     assert all(NONE_OFFERED in saw for saw in later)
 
 
-def test_after_backing_off_the_spacing_is_doubled_in_the_next_conversation(
+def test_after_backing_off_the_next_conversation_is_offered_one_at_once(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -372,32 +311,11 @@ def test_after_backing_off_the_spacing_is_doubled_in_the_next_conversation(
     clock.advance(timedelta(hours=12))
 
     first = send(client, chat_model, clock, "morning!")
-    second = send(client, chat_model, clock, "slept badly")
-
-    assert NONE_OFFERED in first
-    assert f"[1] {CAT}" in second
-
-
-def test_the_doubled_spacing_ends_after_the_set_days(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    chat_channel: FakeChatChannel,
-    chat_model: ScriptedChatModel,
-    clock: FakeClock,
-    scheduler: FakeScheduler,
-    seeded_settings: dict[str, Any],
-) -> None:
-    connect_telegram(client, auth_verifier, chat_channel)
-    brush_off_two(client, auth_verifier, chat_model, clock, scheduler, seeded_settings)
-    end_current_conversation(chat_model, clock, scheduler, seeded_settings, [])
-    clock.advance(timedelta(days=4))
-
-    first = send(client, chat_model, clock, "morning!")
 
     assert f"[1] {CAT}" in first
 
 
-def test_one_engaged_answer_returns_the_spacing_to_normal(
+def test_one_engaged_answer_ends_the_backing_off_in_the_same_conversation(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -408,20 +326,18 @@ def test_one_engaged_answer_returns_the_spacing_to_normal(
     engine: Engine,
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
-    brush_off_two(client, auth_verifier, chat_model, clock, scheduler, seeded_settings)
-    end_current_conversation(
-        chat_model,
-        clock,
-        scheduler,
-        seeded_settings,
-        [{"curiosity": 2, "reaction": "engaged"}],
-    )
-    clock.advance(timedelta(hours=12))
+    three_are_due(client, chat_model, clock, scheduler, seeded_settings)
+    set_settings(client, auth_verifier, {"curiosities_per_conversation": 5})
+    send(client, chat_model, clock, "hey you", **raise_first())
+    send(client, chat_model, clock, "meh", curiosity_taken="brushed_off")
+    send(client, chat_model, clock, "anyway", **raise_first())
 
-    first = send(client, chat_model, clock, "morning!")
+    after_engaging = send(
+        client, chat_model, clock, "oh it came, love it", curiosity_taken="engaged"
+    )
 
     assert list(reactions(engine).values()).count("engaged") == 1
-    assert f"[1] {CAT}" in first
+    assert f"[1] {CAT}" in after_engaging
 
 
 def test_a_curiosity_they_asked_to_drop_is_always_shown_to_the_keeping_step(

@@ -54,7 +54,7 @@ def publish_should_statements(
 def send_with_plan(
     client: TestClient,
     chat_model: ScriptedChatModel,
-    struggling: bool = False,
+    distress: str = "none",
     **plan: Any,
 ) -> tuple[ChatModelCall, ChatModelCall]:
     """Send the friends message with the Casual Plan answering `plan`.
@@ -66,7 +66,7 @@ def send_with_plan(
     chat_model.casual_planner_calls.clear()
     chat_model.script_understanding(
         understanding_answer(
-            struggling=struggling,
+            distress=distress,
             means="They hold friends to a rule that friends should ask.",
         )
     )
@@ -170,7 +170,30 @@ def test_when_they_ask_where_it_comes_from_the_reply_gets_the_claim_and_source(
     assert entry.claims[0].statement not in reply
 
 
-def test_a_point_naming_an_idea_never_reaches_the_reply_while_they_struggle(
+def test_a_point_naming_an_idea_reaches_the_reply_while_they_are_only_hurting(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    embedder: FakeEmbedder,
+    engine: Engine,
+    tmp_path: Path,
+) -> None:
+    publish_should_statements(engine, embedder, tmp_path)
+    connect_telegram(client, auth_verifier, chat_channel)
+
+    _, naming = send_with_plan(
+        client,
+        chat_model,
+        distress="hurting",
+        knowledge=[1],
+        knowledge_point=NAMING_POINT,
+    )
+
+    assert NAMING_POINT in naming.instructions
+
+
+def test_a_point_naming_an_idea_never_reaches_the_reply_while_overwhelmed(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -185,12 +208,12 @@ def test_a_point_naming_an_idea_never_reaches_the_reply_while_they_struggle(
     _, naming = send_with_plan(
         client,
         chat_model,
-        struggling=True,
+        distress="overwhelmed",
         knowledge=[1],
         knowledge_point=NAMING_POINT,
     )
     _, shaping = send_with_plan(
-        client, chat_model, struggling=True, knowledge=[1], knowledge_point=POINT
+        client, chat_model, distress="overwhelmed", knowledge=[1], knowledge_point=POINT
     )
 
     assert NAMING_POINT not in naming.instructions

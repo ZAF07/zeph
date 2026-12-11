@@ -10,6 +10,7 @@ from companion.core.curiosities import CuriosityRaiser
 from companion.core.direction_rules import drift_action
 from companion.core.gap_match import GapMatcher
 from companion.core.knowledge_retrieval import KnowledgeRetrieval
+from companion.core.leads import describe_lead_for_stage_planner
 from companion.core.life_threads import ThreadReminder
 from companion.core.memory_retrieval import MemoryRetrieval, SavedMemory
 from companion.core.model_call_log import ModelCallLog
@@ -24,6 +25,7 @@ from companion.core.models import (
 )
 from companion.core.move_outcomes import MoveOutcomeFinder
 from companion.core.platform_settings import JOURNEY_DRIFT_LIMIT
+from companion.core.promised_topics import describe_promised_topic_for_stage_planner
 from companion.core.recent_messages import RecentMessages, RecentMessagesReader
 from companion.core.reflect_planner import ReflectStagePlanner
 from companion.core.reply_attempt import ReplyAttempt
@@ -71,7 +73,9 @@ class ReplyService:
     Message is handled. A Stage Planner that holds its Journey back (a
     valid "not now", or no move even when asked once more) turns the
     Direction Casual, the Journey held, and the Casual Planner plans the
-    reply. An Act Tier User's Direct ask is planned by the Act
+    reply. While a Promised Topic waits, the Stage Planner is told and may
+    hold its Journey back for it, and code puts the topic in the Casual
+    plan. An Act Tier User's Direct ask is planned by the Act
     Stage Planner: what their choice does (a Formulation made at once, its
     Observation, a Journey) is worked out before the reply is written and
     kept once it is sent, with the Direction it leads the next reply to.
@@ -92,7 +96,7 @@ class ReplyService:
     Threads and Curiosities it brought up are marked raised and the Journey
     step it took is kept. Once the reply is sent, the Gap Match keeps a Gap
     note for each gap in a Journey the reply wasn't on that the User's
-    latest texts filled. A struggling
+    latest texts filled. An Overwhelmed
     User is offered none of their Shared Photos back unless they asked for
     one.
     Every step reads the User from the same snapshot.
@@ -241,6 +245,11 @@ class ReplyService:
             return
         held_journey_id = direction.held_journey_id
         held_because = ""
+        due = self._curiosity_raiser.due(
+            snapshot,
+            message.conversation_id,
+            understanding.form.overwhelmed,
+        )
         stage_planner = self._stage_planners().get(direction.direction)
         if stage_planner is not None and direction.journey_id is not None:
             planned_stage = stage_planner.plan(
@@ -254,6 +263,16 @@ class ReplyService:
                     direction, snapshot.settings.get(JOURNEY_DRIFT_LIMIT)
                 ),
                 director_reason=direction.reason,
+                promised_topic=describe_promised_topic_for_stage_planner(due.promised),
+                lead=(
+                    ""
+                    if direction.journey_id == direction.due_journey_id
+                    else describe_lead_for_stage_planner(
+                        self._curiosity_raiser.lead_of_chat(
+                            due, message.conversation_id
+                        )
+                    )
+                ),
             )
             if isinstance(planned_stage, HeldBack):
                 held_because = self._hold_back(direction, planned_stage)
@@ -270,11 +289,6 @@ class ReplyService:
                     planned_stage,
                 )
                 return
-        due = self._curiosity_raiser.due(
-            snapshot,
-            message.conversation_id,
-            understanding.form.struggling,
-        )
         move_outcomes = self._move_outcome_finder.find(
             snapshot, message.conversation_id
         )
@@ -302,7 +316,7 @@ class ReplyService:
             understanding.form.look_up_past,
         )
         knowledge_point = self._knowledge_retrieval.recall_point(
-            snapshot, plan.knowledge, understanding.form.struggling
+            snapshot, plan.knowledge, understanding.form.overwhelmed
         )
         offered = (
             self._woven_check_ins.save(snapshot, planned.check_in)
@@ -356,6 +370,12 @@ class ReplyService:
         self._curiosity_raiser.record_reaction(due, plan.curiosity_taken)
         curiosities_asked = self._curiosity_raiser.mark_asked(
             snapshot, message.conversation_id, plan.curiosities, reply.texts
+        )
+        self._curiosity_raiser.settle_promised_topic(
+            due, plan.promised_topic, message.conversation_id
+        )
+        self._curiosity_raiser.settle_lead(
+            due, plan.lead_choice, message.conversation_id
         )
         if planned.shape is not None and plan.curiosities:
             shape = replace(planned.shape, curiosity_asked=bool(curiosities_asked))
@@ -513,7 +533,7 @@ class ReplyService:
             brief = replace(
                 brief,
                 knowledge_point=self._knowledge_retrieval.recall_point(
-                    snapshot, knowledge, understanding.form.struggling
+                    snapshot, knowledge, understanding.form.overwhelmed
                 ),
             )
         else:

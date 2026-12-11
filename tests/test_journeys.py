@@ -476,9 +476,9 @@ def test_the_invitation_counts_toward_the_weekly_cap_and_carrying_on_doesnt(
     assert [ask["starts_journey"] for ask in asks] == [True, False]
 
 
-def test_no_journey_step_is_shown_while_the_user_is_struggling(world: World) -> None:
+def test_no_journey_step_is_shown_while_the_user_is_overwhelmed(world: World) -> None:
     started(world)
-    world.chat_model.script_understanding(understanding_answer(struggling=True))
+    world.chat_model.script_understanding(understanding_answer(distress="overwhelmed"))
 
     shown = take_step(world)
 

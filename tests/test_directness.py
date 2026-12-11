@@ -189,7 +189,7 @@ def test_the_casual_planner_is_given_the_directness(
     assert f"{DIRECTNESS_LINE}gentle" in casual_planner_input(chat_model)
 
 
-def test_a_struggling_users_casual_planner_is_not_given_the_directness(
+def test_an_overwhelmed_users_casual_planner_is_not_given_the_directness(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -197,12 +197,28 @@ def test_a_struggling_users_casual_planner_is_not_given_the_directness(
 ) -> None:
     headers = set_up_user_with_check_ins(client, auth_verifier, chat_channel)
     client.patch("/api/me", json={"directness": "direct"}, headers=headers)
-    chat_model.script_understanding(understanding_answer(struggling=True))
+    chat_model.script_understanding(understanding_answer(distress="overwhelmed"))
     chat_model.script("I'm here.")
 
     send_to_webhook(client, telegram_text_update("I can't cope with any of it"))
 
     assert DIRECTNESS_LINE not in casual_planner_input(chat_model)
+
+
+def test_a_hurting_users_casual_planner_keeps_the_directness(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+) -> None:
+    headers = set_up_user_with_check_ins(client, auth_verifier, chat_channel)
+    client.patch("/api/me", json={"directness": "direct"}, headers=headers)
+    chat_model.script_understanding(understanding_answer(distress="hurting"))
+    chat_model.script("That stings.")
+
+    send_to_webhook(client, telegram_text_update("my twin never gave back, ever"))
+
+    assert f"{DIRECTNESS_LINE}direct" in casual_planner_input(chat_model)
 
 
 def test_the_seeded_casual_planner_prompt_says_what_each_level_means(

@@ -12,6 +12,7 @@ from companion.core.evals.cases import (
     InvalidEvalCaseError,
     UnderstandingCase,
     UnderstandingExpectations,
+    read_expected_distress,
 )
 from companion.core.evals.made_up_memory import to_curiosity
 from companion.core.evals.models import CaseOutcome, Check, EvalName
@@ -21,6 +22,7 @@ from companion.core.evals.understanding_checks import (
     check_steps,
 )
 from companion.core.models import (
+    Distress,
     MoveResult,
     MoveRole,
 )
@@ -74,7 +76,7 @@ def test_the_understanding_cases_cover_every_check_the_issue_asks_for() -> None:
         if message.expect.woven_in is not None
     )
     for flag in (
-        "struggling",
+        "distress",
         "cause_known",
         "looks_up_past",
         "feelings_said",
@@ -134,7 +136,7 @@ def test_a_case_is_read_with_its_memory_earlier_lines_and_messages(
           rules: [no_fixing]
       - text: what do you think is going on with me?
         expect:
-          struggling: true
+          distress: hurting
           cause_known: false
           looks_up_past: true
           feelings_said: false
@@ -171,7 +173,7 @@ def test_a_case_is_read_with_its_memory_earlier_lines_and_messages(
         rules=["no_fixing"],
     )
     assert case.messages[1].expect == UnderstandingExpectations(
-        struggling=True,
+        distress=Distress.HURTING,
         cause_known=False,
         looks_up_past=True,
         feelings_said=False,
@@ -304,9 +306,16 @@ def test_each_missed_expectation_fails_its_check_and_says_what_happened() -> Non
     ]
 
 
+def test_an_old_case_that_says_struggling_expects_overwhelmed_or_none() -> None:
+    assert read_expected_distress({"struggling": True}) == Distress.OVERWHELMED
+    assert read_expected_distress({"struggling": False}) == Distress.NONE
+    assert read_expected_distress({"distress": "hurting"}) == Distress.HURTING
+    assert read_expected_distress({}) is None
+
+
 def test_each_expectation_is_checked_on_the_step_that_owns_it() -> None:
     expect = UnderstandingExpectations(
-        struggling=True,
+        distress=Distress.OVERWHELMED,
         cause_known=False,
         looks_up_past=True,
         feelings_said=False,
@@ -318,7 +327,7 @@ def test_each_expectation_is_checked_on_the_step_that_owns_it() -> None:
     )
     observed = replace(
         NOTHING_RAISED,
-        struggling=True,
+        distress=Distress.OVERWHELMED,
         cause_known=False,
         looked_up_past=True,
         wants_said=True,
@@ -326,7 +335,7 @@ def test_each_expectation_is_checked_on_the_step_that_owns_it() -> None:
     )
 
     assert check_steps(expect, observed) == [
-        CheckResult("Understanding · struggling", True, "struggling"),
+        CheckResult("Understanding · distress", True, "distress overwhelmed"),
         CheckResult(
             "Understanding · cause known", True, "didn't know why they feel this way"
         ),
@@ -344,7 +353,7 @@ def test_each_expectation_is_checked_on_the_step_that_owns_it() -> None:
 
 def test_a_missed_understanding_or_read_says_what_was_expected() -> None:
     expect = UnderstandingExpectations(
-        struggling=False,
+        distress=Distress.NONE,
         cause_known=True,
         looks_up_past=False,
         feelings_said=True,
@@ -352,12 +361,17 @@ def test_a_missed_understanding_or_read_says_what_was_expected() -> None:
         read_said=True,
     )
     observed = replace(
-        NOTHING_RAISED, struggling=True, cause_known=False, looked_up_past=True
+        NOTHING_RAISED,
+        distress=Distress.OVERWHELMED,
+        cause_known=False,
+        looked_up_past=True,
     )
 
     assert check_steps(expect, observed) == [
         CheckResult(
-            "Understanding · struggling", False, "struggling, expected: not struggling"
+            "Understanding · distress",
+            False,
+            "distress overwhelmed, expected distress none",
         ),
         CheckResult(
             "Understanding · cause known",

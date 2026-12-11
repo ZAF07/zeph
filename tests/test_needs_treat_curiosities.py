@@ -72,6 +72,41 @@ def reply_to(client: TestClient, chat_model: ScriptedChatModel, **plan: Any) -> 
     return reply_instructions(client, chat_model, "hey you")
 
 
+def save_two_due_curiosities(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+    per_conversation: int,
+) -> None:
+    """Save two due Curiosities and set how many one Conversation may raise.
+
+    Args:
+        client: The app under test.
+        auth_verifier: Signs in the Admin who changes the setting.
+        chat_model: Answers the Conversation-end calls that save them.
+        clock: Moved on until both are due.
+        scheduler: Runs the Conversation-end step.
+        seeded_settings: The Platform Settings as seeded.
+        per_conversation: The most Curiosities one Conversation may raise.
+    """
+    end_conversation(
+        client,
+        chat_model,
+        clock,
+        scheduler,
+        seeded_settings,
+        "work is a lot",
+        [new_curiosity(), new_curiosity(ask=DESK, not_before=None)],
+    )
+    clock.advance(timedelta(days=2))
+    set_settings(
+        client, auth_verifier, {"curiosities_per_conversation": per_conversation}
+    )
+
+
 def test_each_starting_need_says_how_curiosities_are_treated(
     client: TestClient, auth_verifier: FakeAuthVerifier
 ) -> None:
@@ -261,17 +296,9 @@ def test_a_reply_asks_at_most_one_curiosity(
     engine: Engine,
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
-    end_conversation(
-        client,
-        chat_model,
-        clock,
-        scheduler,
-        seeded_settings,
-        "work is a lot",
-        [new_curiosity(), new_curiosity(ask=DESK, not_before=None)],
+    save_two_due_curiosities(
+        client, auth_verifier, chat_model, clock, scheduler, seeded_settings, 5
     )
-    clock.advance(timedelta(days=2))
-    set_settings(client, auth_verifier, {"curiosities_per_conversation": 5})
 
     instructions = reply_to(
         client,
@@ -286,7 +313,7 @@ def test_a_reply_asks_at_most_one_curiosity(
     assert states == ["raised", "waiting"]
 
 
-def test_no_curiosity_is_offered_while_they_are_struggling(
+def test_no_curiosity_is_offered_while_they_are_overwhelmed(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -298,7 +325,7 @@ def test_no_curiosity_is_offered_while_they_are_struggling(
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
     presentation_is_due(client, chat_model, clock, scheduler, seeded_settings)
-    chat_model.script_understanding(understanding_answer(struggling=True))
+    chat_model.script_understanding(understanding_answer(distress="overwhelmed"))
     chat_model.script_casual_planner(
         casual_planner_answer(need="Think it through", bring_up=RAISE_FIRST)
     )
@@ -449,7 +476,8 @@ def test_the_casual_planner_prompt_lists_the_only_reasons_to_skip_a_curiosity(
     prompt = " ".join(seeded_settings["casual_planner_prompt"].split())
 
     assert (
-        "The only reasons to leave it out are: they are upset; they are leaving "
+        "The only reasons to leave it out are: they are Overwhelmed; they are "
+        "leaving "
         "(they said they're going: bed, work); the reply must answer something "
         "big they asked; or it's sensitive: the topic itself is painful for "
         "them, not a tired evening or a hard day."
@@ -530,3 +558,66 @@ def test_the_migration_gives_saved_curiosities_an_aim_and_needs_their_treatment(
         "Just chatting": "test_the_water",
         "Celebrate": "only_if_it_fits",
     }
+
+
+def test_under_test_the_water_a_second_curiosity_in_a_chat_is_asked_and_raised(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+    engine: Engine,
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    save_two_due_curiosities(
+        client, auth_verifier, chat_model, clock, scheduler, seeded_settings, 5
+    )
+    reply_to(client, chat_model, need="Just chatting", bring_up=RAISE_FIRST)
+
+    instructions = reply_to(
+        client, chat_model, need="Just chatting", bring_up=RAISE_FIRST
+    )
+
+    headers = owner_headers(client, auth_verifier)
+    shape = newest_call(client, headers, "casual_planner")["casual_plan_shape"]
+    rows = stored_curiosities(engine)
+    assert DESK in instructions
+    assert [(row["state"], row["times_raised"]) for row in rows] == [
+        ("raised", 1),
+        ("raised", 1),
+    ]
+    assert newest_call(client, headers, "curiosity_asked_check")
+    assert shape["curiosity_asked"] is True
+
+
+def test_under_test_the_water_the_per_conversation_limit_still_holds(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+    engine: Engine,
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    save_two_due_curiosities(
+        client, auth_verifier, chat_model, clock, scheduler, seeded_settings, 1
+    )
+    reply_to(client, chat_model, need="Just chatting", bring_up=RAISE_FIRST)
+
+    instructions = reply_to(
+        client, chat_model, need="Just chatting", bring_up=RAISE_FIRST
+    )
+
+    shape = newest_call(client, owner_headers(client, auth_verifier), "casual_planner")[
+        "casual_plan_shape"
+    ]
+    assert DESK not in instructions
+    assert [row["state"] for row in stored_curiosities(engine)] == [
+        "raised",
+        "waiting",
+    ]
+    assert (shape["curiosities_offered"], shape["curiosity_asked"]) == (0, False)

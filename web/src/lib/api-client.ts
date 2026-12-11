@@ -845,7 +845,7 @@ export type ModelCallContent = {
 export type UnderstandingShape = {
   intensity: "low" | "medium" | "high";
   cause_known: boolean;
-  struggling: boolean;
+  distress: "none" | "hurting" | "overwhelmed";
   past_look_ups: number;
 };
 
@@ -856,10 +856,14 @@ export type LearningAimSource =
 /** How far a Learning Aim has got. */
 export type LearningAimStatus = "learning" | "learned" | "set_aside";
 
+/** Why Zeph holds a Learning Aim. */
+export type LearningAimPurpose = "life_map" | "natural_chat" | "lead";
+
 /**
  * The shape of a Casual Plan's Learning Aim: where it came from, its status,
  * whether it changed in this reply and whether because it was brushed off,
- * and how many things were learned and are still missing. Never any words.
+ * how many things were learned and are still missing, and its purpose
+ * (missing or null on a trace saved before it was recorded). Never any words.
  */
 export type LearningAimShape = {
   source: LearningAimSource;
@@ -868,14 +872,32 @@ export type LearningAimShape = {
   brushed_off: boolean;
   learned: number;
   missing: number;
+  purpose?: LearningAimPurpose | null;
 };
+
+/** What a Casual Plan did about an Opening in the User's latest message. */
+export type OpeningCall =
+  | "taken"
+  | "mid_story"
+  | "busy"
+  | "leaving"
+  | "overwhelmed"
+  | "asked_to_stop"
+  | "urgent_new_topic"
+  | "held_back_without_valid_reason";
 
 /**
  * The shape of a Casual Plan: the Need, Move names, counts and whether a Read
  * was formed and said, never any words. `curiosities_offered` and
  * `curiosity_asked` are missing or null on a trace saved before they were
  * recorded. `learning_aim` is null when the Casual Plan held no aim or the
- * trace was saved before it was recorded.
+ * trace was saved before it was recorded. `opening` says whether the reply
+ * took an Opening or why not; null when the plan didn't say or the trace was
+ * saved before it was recorded.
+ * `lead` is what the reply does with the chat's open Lead ("ask",
+ * "reflect" or the reason it waits) and `promised_topic` what it does
+ * with the waiting Promised Topic; each is null when none is open or
+ * waiting.
  */
 export type CasualPlanShape = {
   need: string;
@@ -894,6 +916,10 @@ export type CasualPlanShape = {
   curiosities_offered?: number | null;
   curiosity_asked?: boolean | null;
   learning_aim?: LearningAimShape | null;
+  opening?: OpeningCall | null;
+  lead?: string | null;
+  lead_held_back_without_reason?: boolean;
+  promised_topic?: string | null;
 };
 
 /** The shape of a check on whether a reply brought up its Woven-in Check-in. */
@@ -1022,7 +1048,9 @@ export type EvalName =
   | "understand_stage_planner"
   | "step_check"
   | "reflect_stage_planner"
-  | "act_stage_planner";
+  | "act_stage_planner"
+  | "curiosity_keeping"
+  | "check_in_opener";
 
 /** An Eval and the cases a new run of it would run. */
 export type EvalSummary = { eval: EvalName; case_keys: string[] };

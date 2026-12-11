@@ -202,7 +202,7 @@ def test_a_point_naming_an_idea_is_dropped_while_they_struggle(
     world: World, tmp_path: Path
 ) -> None:
     friends_journey(world, tmp_path)
-    world.chat_model.script_understanding(understanding_answer(struggling=True))
+    world.chat_model.script_understanding(understanding_answer(distress="overwhelmed"))
 
     take_step(
         world,

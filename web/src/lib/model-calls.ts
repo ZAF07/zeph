@@ -1,11 +1,13 @@
 import type {
   CheckInShape,
   CuriosityKeepingShape,
+  LearningAimPurpose,
   LearningAimShape,
   LearningAimSource,
   LearningAimStatus,
   ModelStep,
   CasualPlanShape,
+  OpeningCall,
   TraceKind,
   UnderstandingShape,
 } from "@/lib/api-client";
@@ -155,12 +157,18 @@ const intensityLabels: Record<UnderstandingShape["intensity"], string> = {
   high: "Strong",
 };
 
+const distressLabels: Record<UnderstandingShape["distress"], string> = {
+  none: "None",
+  hurting: "Hurting",
+  overwhelmed: "Overwhelmed",
+};
+
 /**
  * Lists the facts of an Understanding's shape, as labels and values.
  *
  * @param shape - The Understanding's shape.
- * @returns E.g. "Mood intensity: Strong", "Cause known: Yes", "Struggling:
- * No", "Past look-ups: 1".
+ * @returns E.g. "Mood intensity: Strong", "Cause known: Yes", "Distress:
+ * Hurting", "Past look-ups: 1".
  */
 export function understandingShapeFacts(
   shape: UnderstandingShape,
@@ -168,7 +176,7 @@ export function understandingShapeFacts(
   return [
     { label: "Mood intensity", value: intensityLabels[shape.intensity] },
     { label: "Cause known", value: shape.cause_known ? "Yes" : "No" },
-    { label: "Struggling", value: shape.struggling ? "Yes" : "No" },
+    { label: "Distress", value: distressLabels[shape.distress] },
     { label: "Past look-ups", value: String(shape.past_look_ups) },
   ];
 }
@@ -205,17 +213,25 @@ const LEARNING_AIM_STATUS_LABELS: Record<LearningAimStatus, string> = {
   set_aside: "set aside",
 };
 
+const LEARNING_AIM_PURPOSE_LABELS: Record<LearningAimPurpose, string> = {
+  life_map: "for the Life Map",
+  natural_chat: "for natural chat",
+  lead: "a Lead",
+};
+
 /**
  * Writes a Learning Aim's shape in one line.
  *
  * @param aim - The aim's shape.
- * @returns E.g. "From curiosity · learning · 1 learned, 2 missing", with
- * "brushed off" or "changed" before the counts when it changed this reply.
+ * @returns E.g. "From curiosity · a Lead · learning · 1 learned, 2 missing",
+ * with "brushed off" or "changed" before the counts when it changed this
+ * reply; the purpose is left out on a trace saved before it was recorded.
  */
 function describeLearningAim(aim: LearningAimShape): string {
   const change = aim.brushed_off ? "brushed off" : aim.changed ? "changed" : "";
   return [
     LEARNING_AIM_SOURCE_LABELS[aim.source],
+    aim.purpose ? LEARNING_AIM_PURPOSE_LABELS[aim.purpose] : "",
     LEARNING_AIM_STATUS_LABELS[aim.status],
     change,
     `${aim.learned} learned, ${aim.missing} missing`,
@@ -243,6 +259,66 @@ function learningAimFacts(
   ];
 }
 
+const OPENING_LABELS: Record<OpeningCall, string> = {
+  taken: "Taken",
+  mid_story: "No Opening: mid-story",
+  busy: "No Opening: busy",
+  leaving: "No Opening: leaving",
+  overwhelmed: "Held back: Overwhelmed",
+  asked_to_stop: "Held back: asked to stop",
+  urgent_new_topic: "Held back: urgent new topic",
+  held_back_without_valid_reason: "Held back without a valid reason",
+};
+
+/**
+ * Says whether the Casual Plan took an Opening, or why not.
+ *
+ * @param shape - The Casual Plan's shape.
+ * @returns "Opening: Taken", "Opening: No Opening: mid-story" or "Opening:
+ * Held back without a valid reason"; nothing when the plan didn't say, or
+ * on a trace saved before it was recorded.
+ */
+function openingFacts(
+  shape: CasualPlanShape,
+): { label: string; value: string }[] {
+  if (!shape.opening) {
+    return [];
+  }
+  return [{ label: "Opening", value: OPENING_LABELS[shape.opening] }];
+}
+
+const HELD_BACK_WITHOUT_REASON = "held back without a valid reason";
+
+/**
+ * Says what the reply does with the chat's Lead and the waiting Promised
+ * Topic.
+ *
+ * @param shape - The Casual Plan's shape.
+ * @returns E.g. "Lead: ask", "Lead: held back without a valid reason" or
+ * "Promised Topic: raise"; nothing when none is open or waiting, or on a
+ * trace saved before they were recorded.
+ */
+function leadAndPromisedTopicFacts(
+  shape: CasualPlanShape,
+): { label: string; value: string }[] {
+  const facts = [];
+  if (shape.promised_topic) {
+    facts.push({
+      label: "Promised Topic",
+      value: shape.promised_topic.replaceAll("_", " "),
+    });
+  }
+  if (shape.lead) {
+    facts.push({
+      label: "Lead",
+      value: shape.lead_held_back_without_reason
+        ? HELD_BACK_WITHOUT_REASON
+        : shape.lead.replaceAll("_", " "),
+    });
+  }
+  return facts;
+}
+
 /**
  * Lists the facts of a Casual Plan's shape, as labels and values.
  *
@@ -251,7 +327,7 @@ function learningAimFacts(
  * up: 2 (1 lead, 1 weave)", "Read formed: Yes", "Read said: No", "Check-in
  * Kinds offered: 2", "Check-in Kind chosen: None", "Curiosities offered: 2",
  * "Curiosity asked: Yes", "Learning aim: From curiosity · learning · 1
- * learned, 2 missing".
+ * learned, 2 missing", "Opening: Taken", "Lead: ask".
  */
 export function casualPlanShapeFacts(
   shape: CasualPlanShape,
@@ -281,5 +357,7 @@ export function casualPlanShapeFacts(
     { label: "Check-in Kind chosen", value: shape.check_in_kind ?? "None" },
     ...curiosityFacts(shape),
     ...learningAimFacts(shape),
+    ...openingFacts(shape),
+    ...leadAndPromisedTopicFacts(shape),
   ];
 }

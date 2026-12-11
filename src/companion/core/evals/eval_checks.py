@@ -4,7 +4,9 @@ from typing import Any
 from companion.core.evals.act_planner_eval import check_act_planner_case
 from companion.core.evals.cases import (
     read_act_planner_case,
+    read_check_in_opener_case,
     read_conversation_director_case,
+    read_curiosity_keeping_case,
     read_day_summary_case,
     read_formulation_case,
     read_journey_judging_case,
@@ -20,9 +22,11 @@ from companion.core.evals.cases import (
     read_understand_planner_case,
     read_understanding_case,
 )
+from companion.core.evals.check_in_opener_eval import check_check_in_opener_case
 from companion.core.evals.conversation_director_eval import (
     check_conversation_director_case,
 )
+from companion.core.evals.curiosity_keeping_eval import check_curiosity_keeping_case
 from companion.core.evals.day_summary_eval import check_day_summary_case
 from companion.core.evals.formulation_eval import check_formulation_case
 from companion.core.evals.journey_judging_eval import check_journey_judging_case
@@ -147,6 +151,12 @@ CHECKERS: dict[EvalName, CaseChecker] = {
         read_reflect_planner_case, check_reflect_planner_case
     ),
     EvalName.ACT_STAGE_PLANNER: checker(read_act_planner_case, check_act_planner_case),
+    EvalName.CURIOSITY_KEEPING: checker(
+        read_curiosity_keeping_case, check_curiosity_keeping_case
+    ),
+    EvalName.CHECK_IN_OPENER: judged_checker(
+        read_check_in_opener_case, check_check_in_opener_case
+    ),
 }
 
 READERS: dict[EvalName, Callable[[str, dict[str, Any]], object]] = {
@@ -166,6 +176,8 @@ READERS: dict[EvalName, Callable[[str, dict[str, Any]], object]] = {
     EvalName.STEP_CHECK: read_step_check_case,
     EvalName.REFLECT_STAGE_PLANNER: read_reflect_planner_case,
     EvalName.ACT_STAGE_PLANNER: read_act_planner_case,
+    EvalName.CURIOSITY_KEEPING: read_curiosity_keeping_case,
+    EvalName.CHECK_IN_OPENER: read_check_in_opener_case,
 }
 
 

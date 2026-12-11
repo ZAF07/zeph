@@ -274,7 +274,6 @@ def test_a_partly_learned_curiosity_is_offered_again_only_after_the_wait(
     seeded_settings: dict[str, Any],
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
-    set_settings(client, auth_verifier, {"curiosity_replies_between": 1})
     presentation_is_asked(client, chat_model, clock, scheduler, seeded_settings)
     send(client, chat_model, clock, "it was fine")
     judge_presentation(chat_model, clock, scheduler, seeded_settings, outcome="partly")
@@ -298,7 +297,6 @@ def test_a_curiosity_left_after_a_subject_change_is_offered_at_the_next_chance(
     seeded_settings: dict[str, Any],
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
-    set_settings(client, auth_verifier, {"curiosity_replies_between": 1})
     presentation_is_asked(client, chat_model, clock, scheduler, seeded_settings)
     send(
         client,
@@ -404,7 +402,7 @@ def test_the_follow_up_never_uses_the_guess_as_its_own_thought(
     assert NEVER_THE_GUESS in seen_by_reply
 
 
-def test_no_follow_up_under_a_need_that_never_asks_or_while_struggling(
+def test_no_follow_up_under_a_need_that_never_asks_or_while_overwhelmed(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -423,16 +421,16 @@ def test_no_follow_up_under_a_need_that_never_asks_or_while_struggling(
     )
     under_never = reply_instructions(client, chat_model, "fine")
     clock.advance(timedelta(minutes=1))
-    chat_model.script_understanding(understanding_answer(struggling=True))
+    chat_model.script_understanding(understanding_answer(distress="overwhelmed"))
     chat_model.script_casual_planner(
         casual_planner_answer(curiosity_taken="brushed_off", follow_up_curiosity=True)
     )
-    struggling = reply_instructions(client, chat_model, "actually everything is awful")
-    plan_while_struggling = chat_model.casual_planner_calls[-1].history[0].text
+    overwhelmed = reply_instructions(client, chat_model, "actually everything is awful")
+    plan_while_overwhelmed = chat_model.casual_planner_calls[-1].history[0].text
 
     assert FOLLOW_UP_FOR_REPLY not in under_never
-    assert FOLLOW_UP_FOR_REPLY not in struggling
-    assert "Don't follow it up in this reply" in plan_while_struggling
+    assert FOLLOW_UP_FOR_REPLY not in overwhelmed
+    assert "Don't follow it up in this reply" in plan_while_overwhelmed
     assert row_for(engine)["reaction"] == "brushed_off"
 
 
@@ -563,7 +561,6 @@ def test_a_curiosity_back_after_partly_is_asked_from_a_different_angle(
     seeded_settings: dict[str, Any],
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
-    set_settings(client, auth_verifier, {"curiosity_replies_between": 1})
     presentation_is_asked(client, chat_model, clock, scheduler, seeded_settings)
     send(client, chat_model, clock, "it was fine")
     judge_presentation(chat_model, clock, scheduler, seeded_settings, outcome="partly")

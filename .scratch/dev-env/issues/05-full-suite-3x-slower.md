@@ -41,3 +41,5 @@ Not in scope: a worker cap (measured and rejected in issue 04).
 ## Comments
 
 Raised 10 Dec 2026. Do not start step 1 while other agents are running tests: the timing would be wrong and it adds load.
+
+11 Dec 2026 (noted during moment-to-journey issue 05): the suite is now about 3,700 tests and 181 migrations. Full runs recorded today on a busy machine (two or three agents testing, load 15 to 29): 19m46s (3691 passed, issue 03) and 20m55s (3527 passed, conversation-director 22). The same 24 whole-app Lead tests took 15s at load 4 and 62s at load 19, so load is a large share. At load above 20 runs also failed with Postgres "sorry, too many clients already" (test_eval_runner.py, test_leads.py), which reads as test failures but is not. Worth adding to step 1: record the Postgres `max_connections` and how many connections one 10-worker run opens. The owner asked for this issue to be picked up in its own session; step 1 still needs a quiet machine.

@@ -20,14 +20,27 @@ from companion.core.check_in_decision import (
     next_due_after_quiet_hours_move,
     retry_after_refusal,
 )
+from companion.core.check_in_openers import (
+    OPENER_ASK_ONCE_MORE_NOTE,
+    OPENER_NOT_TAKEN_WARNING,
+    CheckInOpener,
+    check_in_opener,
+    describe_opener_for_check_in,
+    opener_before_due_journey,
+    opener_was_taken,
+    quoted_kind_names,
+    settle_unanswered,
+)
 from companion.core.curiosities import (
     describe_goal,
     describe_guess_of,
     due_curiosities,
+    wait_before_asking_again,
 )
+from companion.core.direction_rules import is_overdue
 from companion.core.due_journey_check_ins import (
     describe_due_journey_for_check_in,
-    latest_is_struggling,
+    latest_is_overwhelmed,
 )
 from companion.core.due_journeys import DueJourney, DueJourneyFinder
 from companion.core.features import FeatureService
@@ -60,12 +73,14 @@ from companion.core.models import (
     CheckInSettings,
     CheckInStatus,
     Curiosity,
+    CuriosityChanges,
     Feature,
     HeldBack,
     HoldBackReason,
     JourneyFollowUp,
     ModelStep,
     NextDueTimeChange,
+    OpenerKind,
     PauseLength,
     PlatformSettings,
     SharedPhoto,
@@ -107,6 +122,13 @@ CHECK_INS_TOLD_TO_MODEL = 5
 CHECK_INS_LOOKED_BACK_FOR_LAST_SENT = 100
 MEMORY_INTRO = "What you remember about them:"
 BLOCKED_SKIP_REASON = "User has blocked the Companion on Telegram"
+FOLLOW_UP_SKIP_REASON_START = "A Journey Follow-up went out"
+FOLLOW_UP_SKIP_REASON = FOLLOW_UP_SKIP_REASON_START + " within the last {hours} hours"
+NOT_SENT = "Zeph didn't send one"
+NOT_SENT_REASON_WORDS = {
+    DAILY_LIMIT_SKIP_REASON: "daily limit reached",
+    BLOCKED_SKIP_REASON: "they blocked Zeph on Telegram",
+}
 CURIOSITY_CHECK_INS_COUNTED_OVER = timedelta(days=7)
 FOLLOW_UPS_TOLD_OVER = timedelta(days=7)
 PAUSE_LENGTHS = {
@@ -325,6 +347,28 @@ def due_time_change(user: User, plan: HoldBack) -> NextDueTimeChange | None:
     )
 
 
+def describe_not_sent(skip_reason: str | None) -> str:
+    """Say that Zeph chose not to send a Check-in, and why.
+
+    It is worded as Zeph's own choice, so the Check-in model never reads it
+    as the User ignoring a Check-in.
+
+    Args:
+        skip_reason: Why it wasn't sent: one of code's reasons, or the
+            Check-in model's own words; None or "" when none was kept.
+
+    Returns:
+        E.g. "Zeph didn't send one (daily limit reached)" or "Zeph didn't
+        send one (a Journey Follow-up went out)"; the model's own reason is
+        given as it wrote it; "Zeph didn't send one" with no reason.
+    """
+    if not skip_reason:
+        return NOT_SENT
+    if skip_reason.startswith(FOLLOW_UP_SKIP_REASON_START):
+        return f"{NOT_SENT} (a Journey Follow-up went out)"
+    return f"{NOT_SENT} ({NOT_SENT_REASON_WORDS.get(skip_reason, skip_reason)})"
+
+
 def describe_recent_check_ins(
     recent: list[RecentCheckIn], time_zone: str | None
 ) -> str:
@@ -335,7 +379,9 @@ def describe_recent_check_ins(
         time_zone: The User's IANA time zone, for the days.
 
     Returns:
-        One line per Check-in, or a note that there are none.
+        One line per Check-in, or a note that there are none. One Zeph
+        chose not to send reads "Zeph didn't send one (<reason>)"; one sent
+        and not answered reads "<kind>, no reply".
     """
     if not recent:
         return "None yet."
@@ -343,7 +389,7 @@ def describe_recent_check_ins(
     for item in recent:
         check_in = item.check_in
         if check_in.outcome == CheckInOutcome.SKIPPED:
-            happened = "skipped"
+            happened = describe_not_sent(check_in.skip_reason)
         else:
             sent_what = (
                 "asked if they'd like fewer check-ins"
@@ -628,6 +674,59 @@ def read_check_in_decision(
             due_journey=due_journey,
         )
     return CheckInDecision(kind=kind, message=message.strip(), carries_aim=carries_aim)
+
+
+def ask_check_in_model(
+    chat_model: UsageRecordingChatModel, snapshot: UserSnapshot, description: str
+) -> str:
+    """Make the Check-in model call once on a description.
+
+    Args:
+        chat_model: The model to ask.
+        snapshot: The User it is for, with the Platform Settings.
+        description: What the model is told (`describe_check_in`).
+
+    Returns:
+        The model's answer, not yet read.
+    """
+    settings = snapshot.settings
+    return chat_model.generate(
+        snapshot=snapshot,
+        step=ModelStep.CHECK_IN,
+        model=settings.get(CHECK_IN_MODEL),
+        thinking=thinking_to_use(settings, CHECK_IN_MODEL, CHECK_IN_THINKING),
+        instructions=f"{settings.get(PERSONA)}\n\n{settings.get(CHECK_IN_PROMPT)}",
+        history=[ChatLine(role=ChatRole.USER, text=description)],
+    )
+
+
+def kind_may_be_offered(
+    kind: CheckInKind,
+    opener: CheckInOpener | None,
+    due_journey: DueJourney | None,
+    curiosity_kinds_for_opener_only: bool,
+) -> bool:
+    """Say whether the Check-in model is offered a Kind the plan allows.
+
+    Args:
+        kind: The Kind.
+        opener: The Promised Topic or Lead the Check-in opens with; None
+            for none.
+        due_journey: The Due Journey it may start or carry on; None for
+            none.
+        curiosity_kinds_for_opener_only: Whether the Kinds that ask a
+            Curiosity are offered only for an opener.
+
+    Returns:
+        With an opener, only a Kind that asks a Curiosity. Otherwise any
+        Kind but one that starts the Due Journey with none due, or one that
+        asks a Curiosity when it was offered only for an opener.
+    """
+    if opener is not None:
+        return kind.raises_curiosity
+    if kind.starts_due_journey and due_journey is None:
+        return False
+    return not (curiosity_kinds_for_opener_only and kind.raises_curiosity)
 
 
 class CheckInService:
@@ -919,6 +1018,47 @@ class CheckInService:
             for entry, status in zip(entries, statuses, strict=True)
         ]
 
+    def settle_unanswered_openers(self, platform_settings: PlatformSettings) -> None:
+        """Settle the Promised Topics and Leads raised with no reply in the window.
+
+        A Check-in or named-time send that raised one and got no reply
+        within `check_in_reply_window_hours` leaves it with no Conversation
+        to judge it, so it is settled here (`settle_unanswered`): a
+        Promised Topic counts as put off, a Lead waits for the next chat
+        (the try counted) or closes after its 2nd. Read for every User in
+        one query.
+
+        Args:
+            platform_settings: The platform settings, read once for the tick.
+        """
+        now = self._clock.now()
+        store = self._repositories.curiosities
+        unanswered = store.list_unanswered_openers(
+            now - platform_settings.get(CHECK_IN_REPLY_WINDOW)
+        )
+        if not unanswered:
+            return
+        snapshots = {
+            snapshot.user.id: snapshot
+            for snapshot in self._user_snapshots.load_many(
+                list(dict.fromkeys(curiosity.user_id for curiosity in unanswered)),
+                platform_settings,
+                TraceKind.CHECK_IN,
+            )
+        }
+        settled = [
+            settle_unanswered(
+                curiosity,
+                snapshots[curiosity.user_id].today
+                + wait_before_asking_again(snapshots[curiosity.user_id]),
+            )
+            for curiosity in unanswered
+            if curiosity.user_id in snapshots
+        ]
+        store.save_changes(
+            CuriosityChanges(added=[], updated=[], reactions={}, judged=settled)
+        )
+
     def send_due(self, platform_settings: PlatformSettings) -> None:
         """Decide on a Check-in for every User who is due one right now.
 
@@ -1074,6 +1214,12 @@ class CheckInService:
                     curiosity_check_ins_this_week=curiosity_check_ins.get(user_id, 0),
                     last_sent_at=sent[0].decided_at if sent else None,
                     recent_follow_ups=tuple(follow_ups.get(user_id, [])),
+                    has_opener=check_in_opener(
+                        waiting_curiosities.get(user_id, []),
+                        snapshot.local_now,
+                        overwhelmed=False,
+                    )
+                    is not None,
                 )
             )
         return all_facts
@@ -1110,10 +1256,15 @@ class CheckInService:
     ) -> None:
         """Let the Check-in model send a Kind and message, or skip.
 
-        Kinds that send a Shared Photo come with the User's Shared Photos,
-        and Kinds that ask a Curiosity with their due Curiosities. A Kind
+        A Promised Topic, or a Lead from yesterday's chat unless the Due
+        Journey is Overdue, opens the Check-in (`check_in_opener`,
+        `opener_before_due_journey`): only the Kinds that ask a Curiosity
+        are offered, with it as the one Curiosity, and no Due Journey or
+        unfinished aim. Otherwise Kinds that send a Shared Photo come with
+        the User's Shared Photos, and Kinds that ask a Curiosity with their
+        due Curiosities, while the weekly limit allows. A Kind
         that starts the Due Journey comes with it, and is dropped when none
-        is due or the User's latest state is struggling. A
+        is due or the User's latest state is overwhelmed. A
         Curiosity is marked raised once its message counts as sent. The next
         Due Time is the one for a send or a skip, unless the chat channel
         refuses the message. Nothing is saved or sent if the User's Due Time
@@ -1129,11 +1280,23 @@ class CheckInService:
             InvalidCheckInAnswerError: If the model's answer can't be used.
         """
         user = snapshot.user
-        due_journey = self._due_journey(snapshot, plan, now)
+        found = self._opener(snapshot, plan)
+        due_journey = (
+            self._due_journey(snapshot, plan, now)
+            if found is None or found.kind == OpenerKind.LEAD
+            else None
+        )
+        opener = opener_before_due_journey(
+            found, due_journey is not None and is_overdue(due_journey.journey)
+        )
+        if opener is not None:
+            due_journey = None
         kinds = [
             kind
             for kind in plan.kinds
-            if due_journey is not None or not kind.starts_due_journey
+            if kind_may_be_offered(
+                kind, opener, due_journey, plan.curiosity_kinds_for_opener_only
+            )
         ]
         if not kinds:
             logger.warning("No Check-in Kind is left to send to this User")
@@ -1144,7 +1307,9 @@ class CheckInService:
             else []
         )
         curiosities_to_ask = (
-            due_curiosities(
+            [opener.curiosity]
+            if opener is not None
+            else due_curiosities(
                 self._repositories.curiosities.list_waiting(user.id),
                 snapshot,
                 for_check_in=True,
@@ -1155,7 +1320,7 @@ class CheckInService:
         requested_by = (
             plan.check_in_now.requested_by if plan.check_in_now is not None else None
         )
-        unfinished_aim = self._unfinished_aim(user)
+        unfinished_aim = None if opener is not None else self._unfinished_aim(user)
         decision = self._decide(
             snapshot,
             kinds,
@@ -1165,6 +1330,7 @@ class CheckInService:
             unfinished_aim,
             plan.recent_follow_ups,
             due_journey,
+            opener,
         )
         if decision.kind is None:
             skipped = CheckIn(
@@ -1208,6 +1374,11 @@ class CheckInService:
             starts_journey=(
                 decision.due_journey is not None
                 and not is_started(decision.due_journey.journey)
+            ),
+            opener=(
+                opener.kind
+                if opener is not None and opener_was_taken(curiosity, opener)
+                else None
             ),
         )
         was_sent = self._save_then_send(
@@ -1275,7 +1446,7 @@ class CheckInService:
             user_id=user.id,
             outcome=CheckInOutcome.SKIPPED,
             decided_at=now,
-            skip_reason=f"A Journey Follow-up went out within the last {hours} hours",
+            skip_reason=FOLLOW_UP_SKIP_REASON.format(hours=hours),
         )
         self._repositories.check_ins.add(
             skipped,
@@ -1477,8 +1648,13 @@ class CheckInService:
         unfinished_aim: HeldAim | None,
         recent_follow_ups: Sequence[JourneyFollowUp],
         due_journey: DueJourney | None,
+        opener: CheckInOpener | None = None,
     ) -> CheckInDecision:
         """Ask the Check-in model to choose a Kind and write the message, or skip.
+
+        With a topic to open with, an answer that doesn't open with it is
+        asked again once with a note; one that still doesn't is used as it
+        is and logged, and the topic stays waiting.
 
         Args:
             snapshot: The User it is for, with their local time, as read for
@@ -1494,6 +1670,8 @@ class CheckInService:
                 ask about again.
             due_journey: The Due Journey its message may start or carry on;
                 None for none.
+            opener: The Promised Topic or Lead it opens with, listed as its
+                one Curiosity; None for none.
 
         Returns:
             The decision.
@@ -1503,6 +1681,7 @@ class CheckInService:
         """
         settings = snapshot.settings
         user = snapshot.user
+        curiosity_kind_names = [kind.name for kind in kinds if kind.raises_curiosity]
         description = describe_check_in(
             user,
             kinds,
@@ -1513,28 +1692,69 @@ class CheckInService:
             ),
             self._memory(user, settings),
             describe_shared_photos(kinds, shared_photos, user.time_zone),
-            describe_due_curiosities_for_check_in(
-                kinds, due_curiosities, user.time_zone
+            (
+                describe_opener_for_check_in(opener, curiosity_kind_names)
+                if opener is not None
+                else describe_due_curiosities_for_check_in(
+                    kinds, due_curiosities, user.time_zone
+                )
             ),
             describe_unfinished_aim_for_check_in(unfinished_aim),
             describe_recent_follow_ups(recent_follow_ups, user.time_zone),
             describe_due_journey_for_check_in(kinds, due_journey, snapshot),
         )
-        answer = self._chat_model.generate(
-            snapshot=snapshot,
-            step=ModelStep.CHECK_IN,
-            model=settings.get(CHECK_IN_MODEL),
-            thinking=thinking_to_use(settings, CHECK_IN_MODEL, CHECK_IN_THINKING),
-            instructions=f"{settings.get(PERSONA)}\n\n{settings.get(CHECK_IN_PROMPT)}",
-            history=[ChatLine(role=ChatRole.USER, text=description)],
+
+        def decide(text: str) -> CheckInDecision:
+            """Ask the Check-in model once and read its decision.
+
+            Args:
+                text: What the model is told.
+
+            Returns:
+                The decision.
+            """
+            answer = ask_check_in_model(self._chat_model, snapshot, text)
+            return read_check_in_decision(
+                answer,
+                kinds,
+                shared_photos,
+                due_curiosities,
+                aim_offered=unfinished_aim is not None,
+                due_journey=due_journey,
+            )
+
+        decision = decide(description)
+        if opener is None or opener_was_taken(decision.curiosity, opener):
+            return decision
+        note = OPENER_ASK_ONCE_MORE_NOTE.format(
+            kind_names=quoted_kind_names(curiosity_kind_names)
         )
-        return read_check_in_decision(
-            answer,
-            kinds,
-            shared_photos,
-            due_curiosities,
-            aim_offered=unfinished_aim is not None,
-            due_journey=due_journey,
+        decision = decide(f"{description}\n\n{note}")
+        if not opener_was_taken(decision.curiosity, opener):
+            logger.warning(OPENER_NOT_TAKEN_WARNING)
+        return decision
+
+    def _opener(self, snapshot: UserSnapshot, plan: AskModel) -> CheckInOpener | None:
+        """Find the Promised Topic or Lead a Check-in opens with.
+
+        Args:
+            snapshot: The User, as read for this tick.
+            plan: The Kinds offered and their newest Conversation.
+
+        Returns:
+            The topic (`check_in_opener`); None when no offered Kind asks a
+            Curiosity, none is due, or their latest state is Overwhelmed.
+        """
+        if not any(kind.raises_curiosity for kind in plan.kinds):
+            return None
+        conversation_id = plan.latest_conversation_id
+        overwhelmed = conversation_id is not None and latest_is_overwhelmed(
+            self._repositories.understandings.list_for_conversation(conversation_id)
+        )
+        return check_in_opener(
+            self._repositories.curiosities.list_waiting(snapshot.user.id),
+            snapshot.local_now,
+            overwhelmed,
         )
 
     def _due_journey(
@@ -1549,12 +1769,12 @@ class CheckInService:
 
         Returns:
             The Due Journey; None when no offered Kind starts one, their
-            latest state is struggling, or none is due.
+            latest state is overwhelmed, or none is due.
         """
         if not any(kind.starts_due_journey for kind in plan.kinds):
             return None
         conversation_id = plan.latest_conversation_id
-        if conversation_id is not None and latest_is_struggling(
+        if conversation_id is not None and latest_is_overwhelmed(
             self._repositories.understandings.list_for_conversation(conversation_id)
         ):
             return None

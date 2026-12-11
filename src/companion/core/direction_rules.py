@@ -27,6 +27,7 @@ from companion.core.journey_rules import (
     may_start_another,
     next_step,
 )
+from companion.core.leads import LEAD_FIRST_REASON
 from companion.core.models import (
     Curiosity,
     CuriosityAim,
@@ -42,8 +43,9 @@ from companion.core.models import (
     NotNowReason,
     Tier,
 )
+from companion.core.promised_topics import PROMISED_TOPIC_FIRST_REASON
 
-STRUGGLING_REASON = "They are struggling: Casual, to listen."
+OVERWHELMED_REASON = "They are overwhelmed: Casual, to listen."
 SAFEGUARD_REASON = "The Safeguard was set off in this Conversation: Casual."
 NO_JOURNEY_REASON = "No Journey could be picked: Casual."
 FAILED_KEEP_REASON = "The Director's call failed: the current Direction is kept."
@@ -174,6 +176,13 @@ class DueFacts:
             goes first, so no Journey is due until it is raised.
         held_journey_id: The Held Journey: one under way when code went
             Casual because they were upset; None for none.
+        faded_journey_ids: The Journeys whose Pattern has Faded; one not
+            started yet is never started.
+        promised_journey_ids: The Journeys of a waiting Promised Topic
+            whose time has come; one not started yet starts first.
+        lead_born_journey_ids: The Journeys whose Pattern code made from a
+            Lead; one not started yet starts before those with more
+            supporting Observations.
     """
 
     supporting: Mapping[UUID, int]
@@ -181,6 +190,9 @@ class DueFacts:
     natural_stop: bool = False
     commitment_first: bool = False
     held_journey_id: UUID | None = None
+    faded_journey_ids: frozenset[UUID] = frozenset()
+    promised_journey_ids: frozenset[UUID] = frozenset()
+    lead_born_journey_ids: frozenset[UUID] = frozenset()
 
 
 @dataclass(frozen=True)
@@ -334,8 +346,8 @@ def due_journey(
     the Tier, ended or paused after a "no". The order is: a started, active
     Journey whose next step is waiting (carrying on), oldest first; then a
     Reflect or Act Journey not started, waiting for its invitation, oldest
-    first; then a Formulation's Understand Journey not started, with the
-    most supporting Observations, oldest first on a tie. An agreed
+    first; then a Formulation's Understand Journey not started, picked by
+    `understand_journey_to_start` (whose Pattern hasn't Faded). An agreed
     Follow-up time wins over everything, so none is due while one has come,
     and a commitment follow-up to ask by today goes first. Next comes the
     Held Journey, while it may be picked, is active and doesn't wait for an
@@ -387,21 +399,48 @@ def due_journey(
     awaiting_invitation = [
         journey for journey in candidates if awaits_invitation(journey)
     ]
-    to_understand = [
+    for group in (carrying_on, awaiting_invitation):
+        if group:
+            return min(group, key=lambda journey: journey.created_at).id
+    return understand_journey_to_start(candidates, facts)
+
+
+def understand_journey_to_start(
+    candidates: Sequence[Journey], facts: DueFacts
+) -> UUID | None:
+    """Pick the Formulation's Understand Journey to start next.
+
+    This is the sliding window: started Journeys are limited by
+    `journeys_active_at_once`, and when a slot is free this one starts.
+
+    Args:
+        candidates: The Journeys that may be due now.
+        facts: Supporting Observations per Journey and the Faded ones.
+
+    Returns:
+        The not-started Understand Journey of a Formulation whose Pattern
+        hasn't Faded: a Promised Topic's first, then one whose Pattern was
+        made from a Lead, then the one with the most supporting
+        Observations, oldest first on a tie; None when there is none.
+    """
+    waiting = [
         journey
         for journey in candidates
         if not is_started(journey)
         and journey.stage == JourneyStage.UNDERSTAND
         and journey.formulation_id is not None
+        and journey.id not in facts.faded_journey_ids
     ]
-    for group in (carrying_on, awaiting_invitation):
-        if group:
-            return min(group, key=lambda journey: journey.created_at).id
-    if not to_understand:
+    if not waiting:
         return None
     return min(
-        to_understand,
-        key=lambda journey: (-facts.supporting.get(journey.id, 0), journey.created_at),
+        waiting,
+        key=lambda journey: (
+            journey.id not in facts.promised_journey_ids,
+            journey.id not in facts.lead_born_journey_ids,
+            -facts.supporting.get(journey.id, 0),
+            journey.created_at,
+        ),
     ).id
 
 
@@ -543,6 +582,72 @@ def hold_for_commitment(
     return DirectionChoice(Direction.CASUAL, None, COMMITMENT_FIRST_REASON)
 
 
+def hold_for_promised_topic(
+    choice: DirectionChoice,
+    current: DirectionRecord | None,
+    promised_first: bool,
+) -> DirectionChoice:
+    """Keep the reply Casual while a Promised Topic comes first.
+
+    Args:
+        choice: The Direction the Director picked.
+        current: The Conversation's latest Direction record; None for none.
+        promised_first: Whether a Promised Topic waits to be raised in
+            this reply.
+
+    Returns:
+        Casual when one waits and the choice would start or move to a
+        Journey other than the ongoing one, so the Casual reply raises it;
+        the choice otherwise. A Direct ask, and holding or going back to
+        the Journey under way, are never changed: its Stage Planner may
+        hold it back for the topic at an Opening.
+    """
+    if (
+        not promised_first
+        or choice.direct_ask
+        or choice.journey_id is None
+        or ongoing_journey_id(current) == choice.journey_id
+    ):
+        return choice
+    return DirectionChoice(Direction.CASUAL, None, PROMISED_TOPIC_FIRST_REASON)
+
+
+def hold_for_lead(
+    choice: DirectionChoice,
+    current: DirectionRecord | None,
+    lead_first: bool,
+    listed: Sequence[ListedJourney],
+) -> DirectionChoice:
+    """Keep the reply Casual while a Lead comes before the Due Journey.
+
+    Args:
+        choice: The Direction the Director picked.
+        current: The Conversation's latest Direction record; None for none.
+        lead_first: Whether a Lead waits to be asked in this chat.
+        listed: The Journeys the Director may pick, the Due Journey marked.
+
+    Returns:
+        Casual when one waits and the choice would start or move to a
+        Journey other than the ongoing one, so the Casual reply asks about
+        the Lead; the choice otherwise. A Direct ask, holding or going back
+        to the Journey under way, the Due Journey still marked (an Overdue
+        one) and a Journey whose agreed time has come are never changed:
+        they come before a Lead.
+    """
+    goes_before_a_lead = {
+        item.journey_id for item in listed if item.due or item.follow_up_due
+    }
+    if (
+        not lead_first
+        or choice.direct_ask
+        or choice.journey_id is None
+        or ongoing_journey_id(current) == choice.journey_id
+        or choice.journey_id in goes_before_a_lead
+    ):
+        return choice
+    return DirectionChoice(Direction.CASUAL, None, LEAD_FIRST_REASON)
+
+
 def commitment_goes_first(waiting: Sequence[Curiosity], today: date) -> bool:
     """Say whether a commitment follow-up goes before the Due Journey.
 
@@ -632,7 +737,7 @@ def pick_held_journey_id(
 ) -> UUID | None:
     """Pick the Held Journey a reply's Direction record keeps.
 
-    When code goes Casual because they are upset (struggling, or the
+    When code goes Casual because they are upset (overwhelmed, or the
     Safeguard set off), the Journey under way is held, not dropped. A
     calm Casual reply keeps the hold while that Journey may still be picked,
     so the Director can go back to it at the next calm message. Any
@@ -644,7 +749,7 @@ def pick_held_journey_id(
         choice: The Direction picked for this reply.
         current: The Conversation's latest Direction record; None for none.
         listed: The Journeys the Director may pick; empty while upset.
-        upset: Whether code went Casual because they are struggling or the
+        upset: Whether code went Casual because they are overwhelmed or the
             Safeguard was set off.
 
     Returns:
@@ -679,7 +784,7 @@ def describe_held_journey_for_director(
 
 
 def skip_reason(
-    struggling: bool,
+    overwhelmed: bool,
     safeguard_set_off: bool,
     listed: Sequence[ListedJourney],
     may_direct_ask: bool = False,
@@ -687,7 +792,7 @@ def skip_reason(
     """Say why code picks Casual without asking the Director, if it does.
 
     Args:
-        struggling: Whether the Understanding found them struggling.
+        overwhelmed: Whether the Understanding found them overwhelmed.
         safeguard_set_off: Whether the Safeguard was set off in this
             Conversation.
         listed: The Journeys the Director may pick.
@@ -700,8 +805,8 @@ def skip_reason(
         Casual is the only choice, so a Direction that was on a Journey now
         gone goes Casual too.
     """
-    if struggling:
-        return STRUGGLING_REASON
+    if overwhelmed:
+        return OVERWHELMED_REASON
     if safeguard_set_off:
         return SAFEGUARD_REASON
     if not listed and not may_direct_ask:
@@ -1056,7 +1161,7 @@ def decide_drift(
     so the reply asks whether they want to go on now or come back another
     time. A Drift instead of answering that goes Casual; Conversation-end
     Journey judging then applies their answer, a brush-off included.
-    Struggling never reaches here: code goes Casual without asking the
+    Overwhelmed never reaches here: code goes Casual without asking the
     Director.
 
     Args:

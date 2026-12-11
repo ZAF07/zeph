@@ -534,7 +534,7 @@ def understanding_answer(
     intensity: str = "low",
     cause_known: bool = True,
     look_up_past: Sequence[str] = (),
-    struggling: bool = False,
+    distress: str = "none",
     asked_for_photo: bool = False,
     said: str = "They said hi.",
     means: str = "They're just saying hi.",
@@ -548,7 +548,8 @@ def understanding_answer(
         intensity: How strongly: "low", "medium" or "high".
         cause_known: Whether the Companion knows why they feel that way.
         look_up_past: Phrases to search older Day Summaries with.
-        struggling: Whether the User is struggling.
+        distress: How much pain they are in: "none", "hurting" or
+            "overwhelmed".
         asked_for_photo: Whether they asked to see one of their photos.
         said: What they said.
         means: What they mean.
@@ -567,7 +568,7 @@ def understanding_answer(
             "intensity": intensity,
             "wants": wants or {"said": "", "read": "", "unclear": ""},
             "cause_known": cause_known,
-            "struggling": struggling,
+            "distress": distress,
             "asked_for_photo": asked_for_photo,
             "look_up_past": list(look_up_past),
         }
@@ -733,6 +734,9 @@ def step_check_answer(
     )
 
 
+LEFT_OUT = object()
+
+
 def casual_planner_answer(
     need: str = "Just chatting",
     memory_categories: Sequence[str] = (),
@@ -758,6 +762,9 @@ def casual_planner_answer(
     knowledge_point: object = None,
     point_names_idea: object = None,
     knowledge_claims: object = None,
+    promised_topic: object = None,
+    opening: object = "taken",
+    lead: object = None,
 ) -> str:
     """Build the form the Casual Planner model answers with.
 
@@ -806,6 +813,13 @@ def casual_planner_answer(
             out of the answer.
         knowledge_claims: The claims to state, e.g. ["1.2"]; None leaves
             it out of the answer.
+        promised_topic: What the reply does with the waiting Promised
+            Topic, e.g. "not_today"; None leaves it out of the answer.
+        opening: What it did about an Opening, e.g. "taken" or "mid_story",
+            or anything else a model might write there; `LEFT_OUT` leaves
+            it out of the answer.
+        lead: What the reply does with the open Lead, e.g. "ask"; None
+            leaves it out of the answer.
 
     Returns:
         The form as JSON.
@@ -843,6 +857,12 @@ def casual_planner_answer(
         answer["point_names_idea"] = point_names_idea
     if knowledge_claims is not None:
         answer["knowledge_claims"] = knowledge_claims
+    if promised_topic is not None:
+        answer["promised_topic"] = promised_topic
+    if opening is not LEFT_OUT:
+        answer["opening"] = opening
+    if lead is not None:
+        answer["lead"] = lead
     return json.dumps(answer)
 
 

@@ -130,6 +130,36 @@ VALID_CONTENT: dict[EvalName, dict[str, Any]] = {
             {"who": "person", "text": "I keep the peace by giving myself away."},
         ],
     },
+    EvalName.CURIOSITY_KEEPING: {
+        "description": "They ask to come back to a topic tomorrow.",
+        "time_zone": "Asia/Singapore",
+        "messages": [
+            {
+                "who": "person",
+                "sent_at": "2026-12-10T23:50:00",
+                "text": "can we talk about my daughter tomorrow?",
+            },
+            {
+                "who": "zeph",
+                "sent_at": "2026-12-10T23:51:00",
+                "text": "Of course. Rest well.",
+            },
+        ],
+        "expect_promised": True,
+        "expect_raise_from": "2026-12-11T00:00:00",
+    },
+    EvalName.CHECK_IN_OPENER: {
+        "description": "A Lead from yesterday opens the Check-in.",
+        "name": "Fauziah",
+        "time_zone": "Asia/Singapore",
+        "local_time": "2026-12-11T07:30:00",
+        "last_talked": "2026-12-10T22:40:00",
+        "opener": "lead",
+        "topic": "her daughter and twin weren't there → she is giving up on them",
+        "why": "",
+        "remembered": "",
+        "rules": [{"id": "never-probing", "check": "No probing question."}],
+    },
     EvalName.CONVERSATION_DIRECTOR: {
         "mood": "thoughtful",
         "intensity": "medium",
@@ -229,6 +259,8 @@ EDITS: dict[EvalName, dict[str, Any]] = {
     EvalName.FORMULATION: {"expected_knowledge": ""},
     EvalName.JOURNEY_JUDGING: {"expect": "not_reached", "reflection_has": ""},
     EvalName.CONVERSATION_DIRECTOR: {"expect": "casual", "expect_journey": None},
+    EvalName.CURIOSITY_KEEPING: {"expect_promised": False, "expect_raise_from": None},
+    EvalName.CHECK_IN_OPENER: {"opener": "promised_topic"},
     EvalName.UNDERSTAND_STAGE_PLANNER: {"expect_check": False},
     EvalName.STEP_CHECK: {"expect": "not_reached"},
     EvalName.REFLECT_STAGE_PLANNER: {"expect_check": False},
@@ -556,6 +588,39 @@ def test_an_invalid_save_is_refused_with_a_message_per_field(
             "review",
             "Say how the Review should be judged: part_of_life, "
             "needs_adjusting, not_working or unsure.",
+        ),
+        (
+            EvalName.CURIOSITY_KEEPING,
+            {"time_zone": "Singapore time"},
+            "time_zone",
+            "Write an IANA time zone, e.g. Asia/Singapore.",
+        ),
+        (
+            EvalName.CURIOSITY_KEEPING,
+            {
+                "messages": [
+                    {"who": "person", "sent_at": "2026-12-10T23:50:00", "text": "hi"},
+                    {"who": "zeph", "sent_at": "2026-12-10T23:40:00", "text": "hey"},
+                ]
+            },
+            "messages.1.sent_at",
+            "Comes before the message above it",
+        ),
+        (
+            EvalName.CURIOSITY_KEEPING,
+            {
+                "messages": [
+                    {"who": "zeph", "sent_at": "2026-12-10T23:40:00", "text": "hey"}
+                ]
+            },
+            "messages",
+            "Add at least one message from the User.",
+        ),
+        (
+            EvalName.CURIOSITY_KEEPING,
+            {"expect_promised": False},
+            "expect_raise_from",
+            "Only a Promised Topic has a time to raise from; leave it empty.",
         ),
         (
             EvalName.CONVERSATION_DIRECTOR,

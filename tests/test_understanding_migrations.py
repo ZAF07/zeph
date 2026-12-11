@@ -13,6 +13,7 @@ from companion.adapters.postgres.database import (
     seed_platform_settings,
 )
 from companion.adapters.postgres.repositories import build_postgres_repositories
+from companion.core.models import Distress
 from tests.conftest import NEEDS_SEED_FILE, SEED_FILE
 from tests.fakes import FakeAuthVerifier, FakeChatChannel, ScriptedChatModel
 from tests.telegram_helpers import (
@@ -189,7 +190,7 @@ def test_an_existing_install_moves_deciding_to_casual_plans_and_resets_the_promp
     assert "lead_move" not in columns
     [understanding] = repositories.understandings.list_for_conversation(conversation_id)
     assert understanding.form.mood == "furious"
-    assert understanding.form.struggling is True
+    assert understanding.form.distress == Distress.OVERWHELMED
     assert understanding.form.look_up_past == ("boss review",)
     assert understanding.form.means == ""
     assert repositories.casual_plans.list_for_conversation(conversation_id) == []

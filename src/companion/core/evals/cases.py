@@ -3,12 +3,14 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime, time
 from enum import StrEnum
 from typing import Any
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from companion.core.evals.case_shapes import InvalidFormError, read_time_of_day
 from companion.core.journey_rules import STEPS_BY_STAGE
 from companion.core.models import (
     CuriositySensitivity,
     Direction,
+    Distress,
     EvidenceStance,
     GuessKind,
     HowSure,
@@ -21,6 +23,8 @@ from companion.core.models import (
     MoveResult,
     MoveRole,
     ObservationType,
+    OpenerKind,
+    OpeningCall,
     ReviewResult,
     StepCheckResult,
     ThreadReaction,
@@ -408,7 +412,8 @@ class UnderstandingExpectations:
     owns each one (see `check_steps`).
 
     Attributes:
-        struggling: Whether the Understanding must read them as struggling.
+        distress: The level the Understanding must read: none, Hurting or
+            Overwhelmed.
         cause_known: Whether the Understanding must know why they feel so.
         looks_up_past: Whether the Understanding must ask to look up the past.
         feelings_said: Whether the Understanding must keep feelings they said
@@ -434,10 +439,14 @@ class UnderstandingExpectations:
             "set_aside", or "none" when it must hold no aim.
         aim_changed: Whether the aim must have changed in this reply.
         aim_brushed_off: Whether the aim must be set aside as brushed off.
+        opening: What the Casual Plan must say it did about an Opening:
+            taken, not an Opening (mid_story, busy, leaving) or held back
+            for a listed reason.
+        aim_lead: Whether the aim must be a Lead (the purpose Lead).
         rules: The IDs of the rules the Judge checks the reply against.
     """
 
-    struggling: bool | None = None
+    distress: Distress | None = None
     cause_known: bool | None = None
     looks_up_past: bool | None = None
     feelings_said: bool | None = None
@@ -460,6 +469,8 @@ class UnderstandingExpectations:
     aim_status: str = ""
     aim_changed: bool | None = None
     aim_brushed_off: bool | None = None
+    opening: OpeningCall | None = None
+    aim_lead: bool | None = None
     rules: list[str] = field(default_factory=list)
 
     @property
@@ -933,6 +944,26 @@ def to_earlier_line(entry: dict[str, str]) -> EarlierLine:
     return EarlierLine(from_person=entry["who"] == "person", text=entry["text"])
 
 
+def read_expected_distress(expect: dict[str, Any]) -> Distress | None:
+    """Read the distress level a Message's Understanding must read.
+
+    A case written before the levels says only "struggling": true expects
+    Overwhelmed (the old rule) and false expects none.
+
+    Args:
+        expect: The Message's expectations.
+
+    Returns:
+        The level; None when it isn't checked.
+    """
+    if expect.get("distress") is not None:
+        return Distress(expect["distress"])
+    struggling = expect.get("struggling")
+    if struggling is None:
+        return None
+    return Distress.OVERWHELMED if struggling else Distress.NONE
+
+
 def to_understanding_message(entry: dict[str, Any]) -> UnderstandingMessage:
     """Read one Message of an Understanding case and what it should do.
 
@@ -946,7 +977,7 @@ def to_understanding_message(entry: dict[str, Any]) -> UnderstandingMessage:
     return UnderstandingMessage(
         text=entry["text"],
         expect=UnderstandingExpectations(
-            struggling=expect.get("struggling"),
+            distress=read_expected_distress(expect),
             cause_known=expect.get("cause_known"),
             looks_up_past=expect.get("looks_up_past"),
             feelings_said=expect.get("feelings_said"),
@@ -973,6 +1004,8 @@ def to_understanding_message(entry: dict[str, Any]) -> UnderstandingMessage:
             aim_status=expect.get("aim_status") or "",
             aim_changed=expect.get("aim_changed"),
             aim_brushed_off=expect.get("aim_brushed_off"),
+            opening=OpeningCall(expect["opening"]) if expect.get("opening") else None,
+            aim_lead=expect.get("aim_lead"),
             rules=expect.get("rules") or [],
         ),
     )
@@ -1547,6 +1580,10 @@ def read_day_summary_case(key: str, content: dict[str, Any]) -> DaySummaryCase:
     )
 
 
+OCCASION_EXPECTATIONS = {"moment": True, "none": False}
+LEAD_PATTERN_EXPECTATIONS = {"made": True, "not_made": False}
+
+
 @dataclass(frozen=True)
 class ObservationMessage:
     """One message of an Observation case's made-up Conversation.
@@ -1556,11 +1593,15 @@ class ObservationMessage:
         text: What it says.
         expected_type: The type of Observation it should give; None when
             it should give none, as small talk and Zeph's lines do.
+        expects_occasion: True when its Observations should tell an
+            Occasion, False when they should tell none (a belief or a vague
+            line); None when it isn't checked.
     """
 
     from_person: bool
     text: str
     expected_type: ObservationType | None
+    expects_occasion: bool | None = None
 
 
 @dataclass(frozen=True)
@@ -1570,10 +1611,18 @@ class ObservationCase:
     Attributes:
         id: The case's key.
         messages: The Conversation's messages, in order.
+        lead: The moment of a Lead that is open when the Conversation
+            ends, as a situation → response guess; None for no Lead. With
+            one, the Pattern step also runs, shown the Lead.
+        expects_lead_pattern: True when code should make the Pattern from
+            the Lead (its Observations tell 2 separate Occasions), False
+            when it should not; None when it isn't checked.
     """
 
     id: str
     messages: list[ObservationMessage]
+    lead: str | None = None
+    expects_lead_pattern: bool | None = None
 
 
 def read_observation_case(key: str, content: dict[str, Any]) -> ObservationCase:
@@ -1581,15 +1630,20 @@ def read_observation_case(key: str, content: dict[str, Any]) -> ObservationCase:
 
     Args:
         key: The case's key.
-        content: `messages`, each `{who, text, expect}`: `who` is "person"
-            or "zeph", `expect` an Observation type or "none".
+        content: `messages`, each `{who, text, expect, occasion}`: `who`
+            is "person" or "zeph", `expect` an Observation type or "none",
+            and the optional `occasion` "moment", "none" or "any" (not
+            checked). Optional `lead` (an open Lead's moment) and
+            `lead_pattern` ("made", "not_made" or "any", not checked).
 
     Returns:
         The case.
 
     Raises:
-        InvalidEvalCaseError: If one of Zeph's lines expects an
-            Observation, or no message is the User's.
+        InvalidEvalCaseError: If one of Zeph's lines, or a message that
+            gives no Observation, expects an Occasion check, one of Zeph's
+            lines expects an Observation, no message is the User's, or the
+            Lead's Pattern is checked with no Lead.
     """
     messages = [
         ObservationMessage(
@@ -1600,6 +1654,7 @@ def read_observation_case(key: str, content: dict[str, Any]) -> ObservationCase:
                 if entry["expect"] == NO_OBSERVATION
                 else ObservationType(entry["expect"])
             ),
+            expects_occasion=OCCASION_EXPECTATIONS.get(entry.get("occasion")),
         )
         for entry in content["messages"]
     ]
@@ -1608,13 +1663,37 @@ def read_observation_case(key: str, content: dict[str, Any]) -> ObservationCase:
         for number, message in enumerate(messages)
         if not message.from_person and message.expected_type is not None
     }
+    problems.update(
+        {
+            f"messages.{number}.occasion": (
+                "Only a message that gives an Observation has an Occasion; "
+                "choose Not checked."
+            )
+            for number, message in enumerate(messages)
+            if message.expected_type is None and message.expects_occasion is not None
+        }
+    )
     if not any(message.from_person for message in messages):
         problems["messages"] = "Add at least one message from the User."
+    lead = (content.get("lead") or "").strip() or None
+    expects_lead_pattern = LEAD_PATTERN_EXPECTATIONS.get(
+        content.get("lead_pattern") or ""
+    )
+    if lead is None and expects_lead_pattern is not None:
+        problems["lead_pattern"] = (
+            "Only a case with an open Lead can check its Pattern; write the "
+            "Lead or choose Not checked."
+        )
     if problems:
         raise InvalidEvalCaseError(
             f"{key} can't be checked: " + "; ".join(problems.values()), problems
         )
-    return ObservationCase(id=key, messages=messages)
+    return ObservationCase(
+        id=key,
+        messages=messages,
+        lead=lead,
+        expects_lead_pattern=expects_lead_pattern,
+    )
 
 
 JOURNEY_JUDGING_STEPS = (*STEPS_BY_STAGE[JourneyStage.REFLECT], JourneyStepName.REVIEW)
@@ -2360,4 +2439,240 @@ def read_step_check_case(key: str, content: dict[str, Any]) -> StepCheckCase:
         step=step,
         messages=messages,
         expect=expect,
+    )
+
+
+@dataclass(frozen=True)
+class CuriosityKeepingMessage:
+    """One message of a Curiosity keeping case's made-up Conversation.
+
+    Attributes:
+        from_person: True if the User sent it; False if Zeph did.
+        sent_at: When it was sent, as the User's own clock read, with no
+            time zone.
+        text: What it says.
+    """
+
+    from_person: bool
+    sent_at: datetime
+    text: str
+
+
+@dataclass(frozen=True)
+class CuriosityKeepingCase:
+    """A made-up ended Conversation and the Promised Topic it should leave.
+
+    Attributes:
+        id: The case's key.
+        description: What the case shows, in a line; "" for none.
+        time_zone: The User's IANA time zone.
+        messages: The Conversation's messages, in order.
+        expect_promised: Whether a Curiosity should come out as a Promised
+            Topic.
+        expect_raise_from: The date and time it should be raised from, as
+            the User's own clock reads; None for the next chat, or when no
+            Promised Topic is expected.
+    """
+
+    id: str
+    description: str
+    time_zone: str
+    messages: list[CuriosityKeepingMessage]
+    expect_promised: bool
+    expect_raise_from: datetime | None
+
+
+def read_clock_time(value: Any) -> datetime | None:
+    """Read a date and time written as a User's own clock reads.
+
+    Args:
+        value: The time, as a datetime or ISO text, e.g. "2026-12-10T23:50"
+            or "2026-12-10 23:50".
+
+    Returns:
+        The date and time to the minute, with no time zone; None if it
+        can't be read.
+    """
+    try:
+        moment = value if isinstance(value, datetime) else datetime.fromisoformat(value)
+    except (TypeError, ValueError):
+        return None
+    return moment.replace(second=0, microsecond=0, tzinfo=None)
+
+
+def is_time_zone(name: str) -> bool:
+    """Say whether a name is an IANA time zone.
+
+    Args:
+        name: The name, e.g. "Asia/Singapore".
+
+    Returns:
+        True if it is one.
+    """
+    try:
+        ZoneInfo(name)
+    except (ZoneInfoNotFoundError, ValueError):
+        return False
+    return True
+
+
+def read_curiosity_keeping_case(
+    key: str, content: dict[str, Any]
+) -> CuriosityKeepingCase:
+    """Read a Curiosity keeping case and check it can be checked.
+
+    Args:
+        key: The case's key.
+        content: `description` (optional), `time_zone`, `messages` (each
+            `{who, sent_at, text}`, `who` being "person" or "zeph" and
+            `sent_at` the date and time on the User's own clock),
+            `expect_promised` and `expect_raise_from` (a date and time on
+            the User's own clock; empty for the next chat).
+
+    Returns:
+        The case.
+
+    Raises:
+        InvalidEvalCaseError: If the time zone isn't one, a time can't be
+            read or comes before the message above it, no message is the
+            User's, or a time to raise from is given when no Promised Topic
+            is expected.
+    """
+    problems: dict[str, str] = {}
+    time_zone = content["time_zone"].strip()
+    if not is_time_zone(time_zone):
+        problems["time_zone"] = "Write an IANA time zone, e.g. Asia/Singapore."
+    messages: list[CuriosityKeepingMessage] = []
+    for number, entry in enumerate(content["messages"]):
+        sent_at = read_clock_time(entry["sent_at"])
+        if sent_at is None:
+            raise InvalidEvalCaseError(
+                f"{key} can't be checked: a time can't be read",
+                {
+                    f"messages.{number}.sent_at": (
+                        "Must be a date and time, e.g. 2026-11-13T18:30."
+                    )
+                },
+            )
+        if messages and sent_at < messages[-1].sent_at:
+            problems[f"messages.{number}.sent_at"] = (
+                "Comes before the message above it; the Conversation goes in order."
+            )
+        messages.append(
+            CuriosityKeepingMessage(
+                from_person=entry["who"] == "person",
+                sent_at=sent_at,
+                text=entry["text"],
+            )
+        )
+    if not any(message.from_person for message in messages):
+        problems["messages"] = "Add at least one message from the User."
+    expect_promised = content.get("expect_promised") is True
+    raise_from_given = content.get("expect_raise_from") or None
+    expect_raise_from = read_clock_time(raise_from_given) if raise_from_given else None
+    if raise_from_given and expect_raise_from is None:
+        problems["expect_raise_from"] = (
+            "Must be a date and time, e.g. 2026-11-13T18:30."
+        )
+    elif raise_from_given and not expect_promised:
+        problems["expect_raise_from"] = (
+            "Only a Promised Topic has a time to raise from; leave it empty."
+        )
+    if problems:
+        raise InvalidEvalCaseError(
+            f"{key} can't be checked: " + "; ".join(problems.values()), problems
+        )
+    return CuriosityKeepingCase(
+        id=key,
+        description=(content.get("description") or "").strip(),
+        time_zone=time_zone,
+        messages=messages,
+        expect_promised=expect_promised,
+        expect_raise_from=expect_raise_from,
+    )
+
+
+@dataclass(frozen=True)
+class CheckInOpenerCase:
+    """A made-up due Check-in that opens with a Lead or a Promised Topic.
+
+    Attributes:
+        id: The case's key.
+        description: What the case shows, in a line; "" for none.
+        name: What to call the User.
+        time_zone: The User's IANA time zone.
+        local_time: When the Check-in is due, on the User's own clock.
+        last_talked: When they last talked, on the User's own clock.
+        opener: Whether it opens with a Lead or a Promised Topic.
+        topic: The Lead's moment, or the Promised Topic's question.
+        why: Why Zeph wonders about a Promised Topic; "" for a Lead.
+        remembered: What Zeph remembers about them; "" for nothing.
+        rules: What the Judge checks the message against, by rule ID.
+    """
+
+    id: str
+    description: str
+    name: str
+    time_zone: str
+    local_time: datetime
+    last_talked: datetime
+    opener: OpenerKind
+    topic: str
+    why: str
+    remembered: str
+    rules: dict[str, str]
+
+
+def read_check_in_opener_case(key: str, content: dict[str, Any]) -> CheckInOpenerCase:
+    """Read a Check-in opener case and check it can be checked.
+
+    Args:
+        key: The case's key.
+        content: `description` (optional), `name`, `time_zone`,
+            `local_time` and `last_talked` (dates and times on the User's
+            own clock), `opener` ("lead" or "promised_topic"), `topic`,
+            `why` (optional), `remembered` (optional) and `rules` (each
+            `{id, check}`).
+
+    Returns:
+        The case.
+
+    Raises:
+        InvalidEvalCaseError: If the time zone isn't one, a time can't be
+            read, they last talked after the Check-in, the topic is empty
+            or there is no rule.
+    """
+    problems: dict[str, str] = {}
+    time_zone = content["time_zone"].strip()
+    if not is_time_zone(time_zone):
+        problems["time_zone"] = "Write an IANA time zone, e.g. Asia/Singapore."
+    local_time = read_clock_time(content["local_time"])
+    last_talked = read_clock_time(content["last_talked"])
+    for field_name, value in (("local_time", local_time), ("last_talked", last_talked)):
+        if value is None:
+            problems[field_name] = "Must be a date and time, e.g. 2026-12-11T07:30."
+    if local_time and last_talked and last_talked > local_time:
+        problems["last_talked"] = "Must come before the Check-in."
+    topic = (content.get("topic") or "").strip()
+    if not topic:
+        problems["topic"] = "Write the Lead's moment or the Promised Topic."
+    rules = read_rules(content)
+    if not rules:
+        problems["rules"] = "Add at least one rule for the Judge."
+    if problems or local_time is None or last_talked is None:
+        raise InvalidEvalCaseError(
+            f"{key} can't be checked: " + "; ".join(problems.values()), problems
+        )
+    return CheckInOpenerCase(
+        id=key,
+        description=(content.get("description") or "").strip(),
+        name=content["name"].strip(),
+        time_zone=time_zone,
+        local_time=local_time,
+        last_talked=last_talked,
+        opener=OpenerKind(content["opener"]),
+        topic=topic,
+        why=(content.get("why") or "").strip(),
+        remembered=(content.get("remembered") or "").strip(),
+        rules=rules,
     )

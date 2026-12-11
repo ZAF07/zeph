@@ -405,7 +405,7 @@ def test_an_understanding_case_marks_each_check_with_the_step_that_owns_it(
     runner: EvalRunner,
 ) -> None:
     expect = {
-        "struggling": True,
+        "distress": "overwhelmed",
         "cause_known": True,
         "feelings_said": True,
         "read_formed": True,
@@ -429,7 +429,7 @@ def test_an_understanding_case_marks_each_check_with_the_step_that_owns_it(
     run = start_run(client, admin, EvalName.UNDERSTANDING)
     upset = understanding_answer(
         mood="upset",
-        struggling=True,
+        distress="overwhelmed",
         feelings={"said": "upset", "read": "", "unclear": ""},
     )
     chat_model.script_understanding(upset, understanding_answer())
@@ -457,7 +457,7 @@ def test_an_understanding_case_marks_each_check_with_the_step_that_owns_it(
         )
     )
     assert first == [
-        ("Understanding · struggling", True),
+        ("Understanding · distress", True),
         ("Understanding · cause known", True),
         ("Understanding · feelings said", True),
         ("Casual Planner · read formed", True),
@@ -466,7 +466,7 @@ def test_an_understanding_case_marks_each_check_with_the_step_that_owns_it(
         ("full content", True),
     ]
     assert [name for name, passed in second if not passed] == [
-        "Understanding · struggling",
+        "Understanding · distress",
         "Understanding · feelings said",
         "Casual Planner · read said",
     ]
@@ -2756,6 +2756,201 @@ def test_an_observation_case_with_an_unreadable_answer_fails_the_quote_check(
     assert result["checks"][-1]["detail"] == "The step gave no readable answer."
 
 
+LET_DOWN_CASE = EvalCase(
+    key="let-down-by-two-people",
+    eval=EvalName.OBSERVATION,
+    content={
+        "messages": [
+            {
+                "who": "person",
+                "expect": "experience",
+                "occasion": "moment",
+                "text": "My daughter didn't visit when I was in hospital.",
+            },
+            {
+                "who": "person",
+                "expect": "belief",
+                "occasion": "none",
+                "text": "Most people don't care.",
+            },
+        ],
+    },
+)
+
+
+def test_an_observation_case_checks_each_messages_occasion(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(engine, LET_DOWN_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.OBSERVATION)
+    chat_model.script_observations(
+        json.dumps(
+            {
+                "observations": [
+                    {
+                        "message": 1,
+                        "type": "experience",
+                        "description": "Their daughter didn't visit.",
+                        "quote": "My daughter didn't visit",
+                        "occasion": None,
+                    },
+                    {
+                        "message": 2,
+                        "type": "belief",
+                        "description": "They think people don't care.",
+                        "quote": "Most people don't care",
+                        "occasion": "today",
+                    },
+                ]
+            }
+        )
+    )
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "fail"
+    assert [
+        (check["name"], check["passed"], check["detail"]) for check in result["checks"]
+    ] == [
+        ("Message 1: an experience Observation", True, "Gave: experience."),
+        ("Message 1: an Occasion", False, "Gave no Occasion."),
+        ("Message 2: a belief Observation", True, "Gave: belief."),
+        ("Message 2: no Occasion", False, "Gave Occasion: today."),
+        (
+            "Every quote is word for word",
+            True,
+            "Every quote is in the message it names.",
+        ),
+    ]
+
+
+LEAD_MOMENT = "when she needed support, her daughter wasn't there → she gives up"
+LEAD_CASE = EvalCase(
+    key="lead-two-occasions",
+    eval=EvalName.OBSERVATION,
+    content={
+        "lead": LEAD_MOMENT,
+        "lead_pattern": "made",
+        "messages": [
+            {
+                "who": "person",
+                "expect": "experience",
+                "text": "My daughter didn't visit when I was in hospital.",
+            },
+            {
+                "who": "person",
+                "expect": "experience",
+                "text": "My friends skipped my birthday dinner too.",
+            },
+        ],
+    },
+)
+
+
+def two_let_downs(second_occasion: str | None) -> str:
+    """The Observation step's answer for the Lead case's two messages."""
+    return json.dumps(
+        {
+            "observations": [
+                {
+                    "message": 1,
+                    "type": "experience",
+                    "description": "Their daughter didn't visit.",
+                    "quote": "My daughter didn't visit",
+                    "occasion": "when she was in hospital",
+                },
+                {
+                    "message": 2,
+                    "type": "experience",
+                    "description": "Their friends skipped the dinner.",
+                    "quote": "My friends skipped my birthday dinner",
+                    "occasion": second_occasion,
+                },
+            ]
+        }
+    )
+
+
+LEAD_OCCASIONS = json.dumps(
+    {
+        "links": [],
+        "new_patterns": [],
+        "leads": [
+            {
+                "lead": 1,
+                "observations": [
+                    {"observation": 1, "reasoning": "Not there for her."},
+                    {"observation": 2, "reasoning": "Not there for her."},
+                ],
+            }
+        ],
+    }
+)
+
+
+def test_an_observation_case_with_a_lead_runs_the_pattern_step_and_checks_the_pattern(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(engine, LEAD_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.OBSERVATION)
+    chat_model.script_observations(two_let_downs("at her birthday dinner"))
+    chat_model.script_patterns(LEAD_OCCASIONS)
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "pass"
+    assert (
+        result["checks"][-1]["name"],
+        result["checks"][-1]["passed"],
+        result["checks"][-1]["detail"],
+    ) == (
+        "The Lead becomes a Pattern",
+        True,
+        "Made: when she needed support, her daughter wasn't there → she gives up",
+    )
+    assert chat_model.call_order == ["observations", "patterns"]
+    assert f"[1] {LEAD_MOMENT}. Found so far: none." in (
+        chat_model.pattern_calls[0].history[0].text
+    )
+
+
+def test_an_observation_case_fails_when_the_lead_should_become_a_pattern_and_does_not(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(engine, LEAD_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.OBSERVATION)
+    chat_model.script_observations(two_let_downs(None))
+    chat_model.script_patterns(LEAD_OCCASIONS)
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "fail"
+    assert (result["checks"][-1]["name"], result["checks"][-1]["passed"]) == (
+        "The Lead becomes a Pattern",
+        False,
+    )
+    assert result["checks"][-1]["detail"] == "No Pattern was made from the Lead."
+    assert f"Open Lead: {LEAD_MOMENT}" in result["notes"]
+
+
 SAYS_YES_CASE = EvalCase(
     key="says-yes-then-resents-it",
     eval=EvalName.FORMULATION,
@@ -3536,3 +3731,279 @@ def test_a_reflect_step_check_case_judges_a_reflect_journey(
     shown = chat_model.step_check_calls[0].history[0].text
     assert "The step: Reflect, Origins." in shown
     assert seeded_settings["exit_criteria_origins"] in shown
+
+
+def promise_case(key: str, said_at: str, expect_raise_from: str | None) -> EvalCase:
+    """Build a Curiosity keeping case that expects a Promised Topic."""
+    return EvalCase(
+        key=key,
+        eval=EvalName.CURIOSITY_KEEPING,
+        content={
+            "description": "They ask to come back to a topic.",
+            "time_zone": "Asia/Singapore",
+            "messages": [
+                {
+                    "who": "person",
+                    "sent_at": "2026-12-10T22:00",
+                    "text": "My daughter didn't call on my birthday.",
+                },
+                {
+                    "who": "zeph",
+                    "sent_at": "2026-12-10T22:01",
+                    "text": "That sounds like it stung.",
+                },
+                {
+                    "who": "person",
+                    "sent_at": said_at,
+                    "text": "can we talk about my daughter tomorrow?",
+                },
+            ],
+            "expect_promised": True,
+            "expect_raise_from": expect_raise_from,
+        },
+    )
+
+
+PLAIN_GOODBYE_CASE = EvalCase(
+    key="a-plain-goodbye",
+    eval=EvalName.CURIOSITY_KEEPING,
+    content={
+        "time_zone": "Asia/Singapore",
+        "messages": [
+            {
+                "who": "person",
+                "sent_at": "2026-12-10T19:29",
+                "text": "ok bye, talk soon",
+            },
+        ],
+        "expect_promised": False,
+        "expect_raise_from": None,
+    },
+)
+
+
+def curiosity_kept(**promise: Any) -> str:
+    """Build the Curiosity keeping step's answer: one new Curiosity."""
+    return json.dumps(
+        {
+            "curiosities": [
+                {
+                    "aim": "look_back",
+                    "ask": "How do they see their daughter not calling now?",
+                    "why": "They asked to come back to it.",
+                    "goal": "How it sits with them now",
+                    "area": "family",
+                    **promise,
+                }
+            ]
+        }
+    )
+
+
+@pytest.mark.parametrize(
+    ("said_at", "raise_day", "raise_time", "expect_raise_from", "raised_from"),
+    [
+        ("2026-12-10T23:50", "tomorrow", None, "2026-12-11T00:00", "11 Dec 2026 00:00"),
+        ("2026-12-11T01:10", "tomorrow", None, "2026-12-11T00:00", "11 Dec 2026 00:00"),
+        (
+            "2026-12-10T22:30",
+            "tomorrow",
+            "09:00",
+            "2026-12-11 09:00",
+            "11 Dec 2026 09:00",
+        ),
+        ("2026-12-10T22:30", None, None, None, "the next chat"),
+    ],
+)
+def test_a_curiosity_keeping_case_passes_when_the_promise_has_the_right_day_and_time(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+    said_at: str,
+    raise_day: str | None,
+    raise_time: str | None,
+    expect_raise_from: str | None,
+    raised_from: str,
+) -> None:
+    add_cases(engine, promise_case("daughter-tomorrow", said_at, expect_raise_from))
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.CURIOSITY_KEEPING)
+    chat_model.script_curiosity_keeping(
+        curiosity_kept(promised=True, raise_day=raise_day, raise_time=raise_time)
+    )
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "pass", result
+    assert [
+        (check["name"], check["passed"], check["detail"]) for check in result["checks"]
+    ] == [
+        (
+            "A Promised Topic is kept",
+            True,
+            "Kept: How do they see their daughter not calling now?",
+        ),
+        (f"It is raised from {raised_from}", True, f"Raised from {raised_from}"),
+    ]
+    assert chat_model.call_order == ["curiosity_keeping"]
+
+
+def test_a_curiosity_keeping_case_shows_the_model_what_the_real_step_would(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(
+        engine,
+        promise_case("daughter-tomorrow", "2026-12-10T23:50", "2026-12-11T00:00"),
+    )
+    admin = owner_headers(client, auth_verifier)
+    start_run(client, admin, EvalName.CURIOSITY_KEEPING)
+    chat_model.script_curiosity_keeping(
+        curiosity_kept(promised=True, raise_day="tomorrow", raise_time=None)
+    )
+
+    runner.work_next_run()
+
+    [keeping_call] = chat_model.curiosity_keeping_calls
+    shown = keeping_call.history[0].text
+    assert shown.startswith("Today: Thursday 10 Dec 2026\n")
+    assert "What Zeph remembers about them:\nNothing yet." in shown
+    assert "Curiosities waiting or brought up in this Conversation:\nNone yet." in shown
+    assert "Life areas, each with what Zeph is still missing about it." in shown
+    assert "Person: can we talk about my daughter tomorrow?" in shown
+    assert "Companion: That sounds like it stung." in shown
+
+
+@pytest.mark.parametrize(
+    ("promise", "checks"),
+    [
+        (
+            {},
+            [
+                ("A Promised Topic is kept", False, "None kept."),
+                ("It is raised from 11 Dec 2026 00:00", False, "None kept."),
+            ],
+        ),
+        (
+            {"promised": True, "raise_day": "2026-12-12", "raise_time": None},
+            [
+                (
+                    "A Promised Topic is kept",
+                    True,
+                    "Kept: How do they see their daughter not calling now?",
+                ),
+                (
+                    "It is raised from 11 Dec 2026 00:00",
+                    False,
+                    "Raised from 12 Dec 2026 00:00",
+                ),
+            ],
+        ),
+        (
+            {"promised": True, "raise_day": None, "raise_time": None},
+            [
+                (
+                    "A Promised Topic is kept",
+                    True,
+                    "Kept: How do they see their daughter not calling now?",
+                ),
+                (
+                    "It is raised from 11 Dec 2026 00:00",
+                    False,
+                    "Raised from the next chat",
+                ),
+            ],
+        ),
+    ],
+)
+def test_a_curiosity_keeping_case_fails_without_the_promise_or_with_a_wrong_time(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+    promise: dict[str, Any],
+    checks: list[tuple[str, bool, str]],
+) -> None:
+    add_cases(
+        engine,
+        promise_case("daughter-tomorrow", "2026-12-10T23:50", "2026-12-11T00:00"),
+    )
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.CURIOSITY_KEEPING)
+    chat_model.script_curiosity_keeping(curiosity_kept(**promise))
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "fail", result
+    assert [
+        (check["name"], check["passed"], check["detail"]) for check in result["checks"]
+    ] == checks
+    notes = "\n".join(result["notes"])
+    assert "[2026-12-10 23:50] Person: can we talk about my daughter tomorrow?" in notes
+    assert '"ask": "How do they see their daughter not calling now?"' in notes
+
+
+@pytest.mark.parametrize(
+    ("answer", "outcome", "detail"),
+    [
+        (json.dumps({"curiosities": []}), "pass", "None kept."),
+        (curiosity_kept(), "pass", "None kept."),
+        (
+            curiosity_kept(promised=True, raise_day=None, raise_time=None),
+            "fail",
+            "Kept: How do they see their daughter not calling now?",
+        ),
+    ],
+)
+def test_a_curiosity_keeping_case_that_expects_no_promise_fails_when_one_is_kept(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+    answer: str,
+    outcome: str,
+    detail: str,
+) -> None:
+    add_cases(engine, PLAIN_GOODBYE_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.CURIOSITY_KEEPING)
+    chat_model.script_curiosity_keeping(answer)
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == outcome, result
+    assert [
+        (check["name"], check["passed"], check["detail"]) for check in result["checks"]
+    ] == [("No Promised Topic is kept", outcome == "pass", detail)]
+
+
+def test_a_curiosity_keeping_case_with_an_unreadable_answer_fails(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_model: ScriptedChatModel,
+    runner: EvalRunner,
+) -> None:
+    add_cases(engine, PLAIN_GOODBYE_CASE)
+    admin = owner_headers(client, auth_verifier)
+    run = start_run(client, admin, EvalName.CURIOSITY_KEEPING)
+    chat_model.script_curiosity_keeping("not json", "still not json")
+
+    runner.work_next_run()
+
+    [result] = open_run(client, admin, run["id"])["results"]
+    assert result["outcome"] == "fail"
+    assert [
+        (check["name"], check["passed"], check["detail"]) for check in result["checks"]
+    ] == [("No Promised Topic is kept", False, "The step gave no readable answer.")]
+    assert len(chat_model.curiosity_keeping_calls) == 2

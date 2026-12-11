@@ -28,6 +28,7 @@ from companion.core.formulation_rules import (
     counts_for,
     ready_to_share,
 )
+from companion.core.journey_rules import is_started
 from companion.core.journey_rules import limits_from as journey_limits_from
 from companion.core.journeys import (
     formulations_by_id,
@@ -38,9 +39,14 @@ from companion.core.models import (
     Formulation,
     Journey,
     JourneyStage,
+    Pattern,
+    PatternStatus,
     UserSnapshot,
 )
+from companion.core.patterns import shown_status
+from companion.core.platform_settings import PATTERN_FADE
 from companion.core.ports import Repositories
+from companion.core.promised_topics import promised_topics_due
 
 
 @dataclass(frozen=True)
@@ -81,6 +87,8 @@ class DueJourneyFinder:
         natural_stop: bool = False,
         commitment_first: bool = False,
         held_journey_id: UUID | None = None,
+        promised_first: bool = False,
+        lead_first: bool = False,
     ) -> list[ListedJourney]:
         """List the Journeys the Director may pick now, the Due Journey marked.
 
@@ -98,6 +106,10 @@ class DueJourneyFinder:
                 goes first, so no Journey is due.
             held_journey_id: The Held Journey, due even after a natural
                 stop; None for none.
+            promised_first: Whether a Promised Topic is raised first, so
+                no Journey is due.
+            lead_first: Whether a Lead waits to be asked, so no Journey is
+                due unless it is overdue.
 
         Returns:
             The Journeys code allows, numbered from 1, with the Due Journey
@@ -125,6 +137,10 @@ class DueJourneyFinder:
             if journey.formulation_id is not None
             and journey.formulation_id in formulations
         }
+        waiting_patterns = self._patterns_of_unstarted_journeys(
+            snapshot, journeys, formulations
+        )
+        fade_after = snapshot.settings.get(PATTERN_FADE)
         due_id = due_journey(
             journeys,
             listed,
@@ -132,12 +148,26 @@ class DueJourneyFinder:
                 supporting,
                 journey_limits_from(snapshot.settings).active_at_once,
                 natural_stop,
-                commitment_first,
+                commitment_first or promised_first,
                 held_journey_id,
+                faded_journey_ids=frozenset(
+                    journey_id
+                    for journey_id, pattern in waiting_patterns.items()
+                    if shown_status(pattern, now, fade_after) == PatternStatus.FADED
+                ),
+                promised_journey_ids=self._promised_journey_ids(snapshot, journeys),
+                lead_born_journey_ids=frozenset(
+                    journey_id
+                    for journey_id, pattern in waiting_patterns.items()
+                    if pattern.from_lead
+                ),
             ),
             now,
         )
-        return mark_due(listed, due_id, due_is_overdue(journeys, due_id))
+        overdue = due_is_overdue(journeys, due_id)
+        if lead_first and not overdue:
+            return list(listed)
+        return mark_due(listed, due_id, overdue)
 
     def find(self, snapshot: UserSnapshot, now: datetime) -> DueJourney | None:
         """Find the User's Due Journey between Conversations, for a Check-in.
@@ -169,6 +199,74 @@ class DueJourneyFinder:
                 else None
             ),
         )
+
+    def _promised_journey_ids(
+        self, snapshot: UserSnapshot, journeys: Sequence[Journey]
+    ) -> frozenset[UUID]:
+        """Find the not-started Journeys of a waiting Promised Topic.
+
+        Args:
+            snapshot: The User.
+            journeys: Their Journeys.
+
+        Returns:
+            The Journeys, not started, whose Formulation a waiting Promised
+            Topic whose time has come is about; the Curiosities are read
+            only when a Formulation's Journey waits to start.
+        """
+        journey_by_formulation = {
+            journey.formulation_id: journey.id
+            for journey in journeys
+            if not is_started(journey) and journey.formulation_id is not None
+        }
+        if not journey_by_formulation:
+            return frozenset()
+        promised = promised_topics_due(
+            self._repositories.curiosities.list_waiting(snapshot.user.id),
+            snapshot.local_now,
+        )
+        return frozenset(
+            journey_by_formulation[curiosity.formulation_id]
+            for curiosity in promised
+            if curiosity.formulation_id in journey_by_formulation
+        )
+
+    def _patterns_of_unstarted_journeys(
+        self,
+        snapshot: UserSnapshot,
+        journeys: Sequence[Journey],
+        formulations: Mapping[UUID, Formulation],
+    ) -> dict[UUID, Pattern]:
+        """Find the Pattern behind each not-started Journey of a Formulation.
+
+        Args:
+            snapshot: The User.
+            journeys: Their Journeys.
+            formulations: Their Formulations, by ID.
+
+        Returns:
+            The Patterns, by Journey ID; the Patterns are read only when a
+            Journey of a Pattern's Formulation waits to start.
+        """
+        pattern_by_journey = {
+            journey.id: formulation.pattern_id
+            for journey in journeys
+            if not is_started(journey)
+            and journey.formulation_id is not None
+            and (formulation := formulations.get(journey.formulation_id)) is not None
+            and formulation.pattern_id is not None
+        }
+        if not pattern_by_journey:
+            return {}
+        patterns = {
+            pattern.id: pattern
+            for pattern in self._repositories.patterns.list_for_user(snapshot.user.id)
+        }
+        return {
+            journey_id: patterns[pattern_id]
+            for journey_id, pattern_id in pattern_by_journey.items()
+            if pattern_id in patterns
+        }
 
     def _ready_ids(
         self,
