@@ -703,6 +703,14 @@ class CuriosityKeepingShapeResponse(BaseModel):
     skipped_as_brushed_off: int
 
 
+class StagePlanShapeResponse(BaseModel):
+    """Whether a Stage Plan asked a question and its planner was asked again."""
+
+    asked_a_question: bool
+    asked_again: bool
+    told_to_ask_nothing: bool
+
+
 class ModelCallResponse(BaseModel):
     """One model call in a trace; `content` is null unless full content was kept."""
 
@@ -721,6 +729,7 @@ class ModelCallResponse(BaseModel):
     check_in_shape: CheckInShapeResponse | None
     casual_plan_shape: CasualPlanShapeResponse | None
     curiosity_keeping_shape: CuriosityKeepingShapeResponse | None
+    stage_plan_shape: StagePlanShapeResponse | None
 
 
 class ModelCallTraceResponse(BaseModel):
@@ -1239,6 +1248,15 @@ def to_model_call_response(call: ModelCall) -> ModelCallResponse:
                 skipped_as_brushed_off=call.curiosity_keeping_shape.skipped_as_brushed_off,
             )
             if call.curiosity_keeping_shape
+            else None
+        ),
+        stage_plan_shape=(
+            StagePlanShapeResponse(
+                asked_a_question=call.stage_plan_shape.asked_a_question,
+                asked_again=call.stage_plan_shape.asked_again,
+                told_to_ask_nothing=call.stage_plan_shape.told_to_ask_nothing,
+            )
+            if call.stage_plan_shape
             else None
         ),
     )

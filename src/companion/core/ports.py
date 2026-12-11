@@ -88,6 +88,7 @@ from companion.core.models import (
     SafeguardEventOverview,
     SharedPhoto,
     StagePlan,
+    StagePlanShape,
     StickerImage,
     StoredSetting,
     SupportingObservation,
@@ -2839,6 +2840,16 @@ class ModelCallRepository(Protocol):
             trace_id: The trace's ID.
             shape: How many Curiosities were written from Learning Aims and
                 how many aims were skipped as brushed off.
+        """
+        ...
+
+    def set_stage_plan_shape(self, trace_id: UUID, shape: StagePlanShape) -> None:
+        """Save a Stage Plan's shape on a trace's newest Understand Stage Planner call.
+
+        Args:
+            trace_id: The trace's ID.
+            shape: Whether the plan asked a question and whether the planner
+                was asked again.
         """
         ...
 

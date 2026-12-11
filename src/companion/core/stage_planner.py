@@ -244,6 +244,23 @@ def valid_not_now_reason(
     return form.not_now_reason
 
 
+def with_waiting_notes(description: str, promised_topic: str, lead: str) -> str:
+    """Add the notes on a waiting Promised Topic and Lead to a planner's input.
+
+    Args:
+        description: What the planner is given.
+        promised_topic: The note on the waiting Promised Topic; "" for none.
+        lead: The note on the waiting Lead; "" for none.
+
+    Returns:
+        The input, with each note after it.
+    """
+    for note in (promised_topic, lead):
+        if note:
+            description = f"{description}\n\n{note}"
+    return description
+
+
 def plan_or_hold_back(
     ask_planner: Callable[[str], StagePlanForm | None],
     description: str,
@@ -279,9 +296,7 @@ def plan_or_hold_back(
         The plan to use; a HeldBack for a valid "not now" or a plan held
         back twice; None when the first call failed or can't be read.
     """
-    for note in (promised_topic, lead):
-        if note:
-            description = f"{description}\n\n{note}"
+    description = with_waiting_notes(description, promised_topic, lead)
     form = ask_planner(description)
     if form is None:
         return None
@@ -476,15 +491,17 @@ def format_earlier_stage_plan(stage_plan: StagePlan) -> str:
 
     Returns:
         E.g. "- Share: Ask whether they want to hear the theory (check: no).",
-        with its Read and knowledge point when it had them.
+        with its Read and knowledge point when it had them, and "asked a
+        question" when its reply asked one.
     """
     form = stage_plan.form
     read = f" Read: {form.read}" if form.read else ""
     point = f" Knowledge point: {form.knowledge_point}" if form.knowledge_point else ""
     check = "yes" if form.check_step_exit else "no"
+    asked = ", asked a question" if form.asks_question else ""
     return (
         f"- {STEP_NAMES[stage_plan.step]}: {form.step_aim}{read}{point} "
-        f"(check: {check})."
+        f"(check: {check}{asked})."
     )
 
 
@@ -552,6 +569,7 @@ def read_stage_plan_form(
         point_names_idea=lookup.names_idea if lookup else False,
         knowledge_claims=lookup.claims if lookup else (),
         not_now_reason=read_not_now_reason(parsed.get("not_now_reason")),
+        asks_question=parsed.get("asks_question") is True,
     )
 
 

@@ -220,6 +220,7 @@ from companion.core.models import (
     SharedPhoto,
     StagePlan,
     StagePlanForm,
+    StagePlanShape,
     StoredSetting,
     SupportingObservation,
     TelegramConnection,
@@ -2796,6 +2797,7 @@ class PostgresStagePlanRepository:
                         "support_move": form.support_move,
                         "check_step_exit": form.check_step_exit,
                         "starts_now": form.starts_now,
+                        "asks_question": form.asks_question,
                         "knowledge_point": form.knowledge_point,
                         "point_names_idea": form.point_names_idea,
                         "knowledge_claims": [
@@ -2872,6 +2874,7 @@ def _to_stage_plan(row: Row[Any]) -> StagePlan:
             support_move=form.get("support_move"),
             check_step_exit=bool(form.get("check_step_exit", False)),
             starts_now=bool(form.get("starts_now", False)),
+            asks_question=form.get("asks_question") is True,
             knowledge_point=form.get("knowledge_point") or "",
             point_names_idea=form.get("point_names_idea") is True,
             knowledge_claims=tuple(
@@ -6670,6 +6673,9 @@ def to_model_call(row: Row[Any]) -> ModelCall:
             if row.curiosity_keeping_shape
             else None
         ),
+        stage_plan_shape=(
+            StagePlanShape(**row.stage_plan_shape) if row.stage_plan_shape else None
+        ),
     )
 
 
@@ -6724,6 +6730,9 @@ class PostgresModelCallRepository:
                         asdict(call.curiosity_keeping_shape)
                         if call.curiosity_keeping_shape
                         else None
+                    ),
+                    stage_plan_shape=(
+                        asdict(call.stage_plan_shape) if call.stage_plan_shape else None
                     ),
                 )
             )
@@ -6827,6 +6836,31 @@ class PostgresModelCallRepository:
                 update(model_calls)
                 .where(model_calls.c.id == newest_keeping_call)
                 .values(curiosity_keeping_shape=asdict(shape))
+            )
+
+    def set_stage_plan_shape(self, trace_id: UUID, shape: StagePlanShape) -> None:
+        """Save a Stage Plan's shape on a trace's newest Understand Stage Planner call.
+
+        Args:
+            trace_id: The trace's ID.
+            shape: Whether the plan asked a question and whether the planner
+                was asked again.
+        """
+        newest_planner_call = (
+            select(model_calls.c.id)
+            .where(
+                model_calls.c.trace_id == trace_id,
+                model_calls.c.step == ModelStep.UNDERSTAND_STAGE_PLANNER.value,
+            )
+            .order_by(model_calls.c.position.desc())
+            .limit(1)
+            .scalar_subquery()
+        )
+        with self._database.begin() as connection:
+            connection.execute(
+                update(model_calls)
+                .where(model_calls.c.id == newest_planner_call)
+                .values(stage_plan_shape=asdict(shape))
             )
 
     def list_traces(

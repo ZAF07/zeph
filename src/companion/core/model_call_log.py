@@ -19,6 +19,7 @@ from companion.core.models import (
     ModelCallTraceOverview,
     ModelStep,
     OfferedTool,
+    StagePlanShape,
     TraceKind,
     UnderstandingShape,
     UserRole,
@@ -237,6 +238,26 @@ class ModelCallLog:
             )
         except Exception:
             logger.exception("Could not save a Curiosity keeping call's shape")
+
+    def record_stage_plan_shape(
+        self, snapshot: UserSnapshot, shape: StagePlanShape
+    ) -> None:
+        """Record whether an Understand Stage Plan asked a question.
+
+        The shape lands on the trace's newest Understand Stage Planner call,
+        so it must come after that call is recorded. Saving never raises: a
+        failure is logged and the reply goes on.
+
+        Args:
+            snapshot: The User the plan was for, with its trace.
+            shape: Whether it asked, and whether the planner was asked again.
+        """
+        try:
+            self._repositories.model_calls.set_stage_plan_shape(
+                snapshot.trace.id, shape
+            )
+        except Exception:
+            logger.exception("Could not save a Stage Plan's shape")
 
     def list_traces(
         self,

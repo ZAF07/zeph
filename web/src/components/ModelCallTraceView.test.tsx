@@ -46,6 +46,7 @@ const plainUsersTrace: ModelCallTraceDetails = {
       understanding_shape: null,
       check_in_shape: null,
       curiosity_keeping_shape: null,
+      stage_plan_shape: null,
       casual_plan_shape: null,
     },
     {
@@ -68,6 +69,7 @@ const plainUsersTrace: ModelCallTraceDetails = {
       },
       check_in_shape: null,
       curiosity_keeping_shape: null,
+      stage_plan_shape: null,
       casual_plan_shape: null,
     },
     {
@@ -85,6 +87,7 @@ const plainUsersTrace: ModelCallTraceDetails = {
       understanding_shape: null,
       check_in_shape: null,
       curiosity_keeping_shape: null,
+      stage_plan_shape: null,
       casual_plan_shape: {
         need: "Be heard",
         lead_move: "Calm",
@@ -124,6 +127,7 @@ const plainUsersTrace: ModelCallTraceDetails = {
       understanding_shape: null,
       check_in_shape: { kind: "A follow-up", brought_up: true },
       curiosity_keeping_shape: null,
+      stage_plan_shape: null,
       casual_plan_shape: null,
     },
     {
@@ -141,6 +145,7 @@ const plainUsersTrace: ModelCallTraceDetails = {
       understanding_shape: null,
       check_in_shape: null,
       curiosity_keeping_shape: null,
+      stage_plan_shape: null,
       casual_plan_shape: null,
     },
   ],
@@ -186,6 +191,7 @@ const adminsTrace: ModelCallTraceDetails = {
       understanding_shape: null,
       check_in_shape: null,
       curiosity_keeping_shape: null,
+      stage_plan_shape: null,
       casual_plan_shape: null,
     },
   ],
@@ -305,6 +311,38 @@ describe("ModelCallTraceView", () => {
       within(keeping).getByText(label).nextElementSibling?.textContent;
     expect(factValue("Curiosities from aims")).toBe("1");
     expect(factValue("Aims skipped as brushed off")).toBe("1");
+  });
+
+  it("shows whether a Stage Plan asked a question and its planner was asked again", async () => {
+    const [firstCall] = plainUsersTrace.calls;
+    apiClient.getModelCallTrace.mockResolvedValue({
+      ...plainUsersTrace,
+      calls: [
+        {
+          ...firstCall,
+          id: "c11",
+          step: "understand_stage_planner",
+          understanding_shape: null,
+          casual_plan_shape: null,
+          stage_plan_shape: {
+            asked_a_question: true,
+            asked_again: true,
+            told_to_ask_nothing: true,
+          },
+        },
+      ],
+    });
+
+    renderWithQueries(<ModelCallTraceView traceId="t1" />);
+
+    const planner = await screen.findByRole("article", {
+      name: "Understand Stage Planner",
+    });
+    const factValue = (label: string) =>
+      within(planner).getByText(label).nextElementSibling?.textContent;
+    expect(factValue("Asked a question")).toBe("Yes");
+    expect(factValue("Asked again")).toBe("Yes");
+    expect(factValue("Told to ask nothing")).toBe("Yes");
   });
 
   it("shows full content for an Admin's own chat, tool calls included", async () => {

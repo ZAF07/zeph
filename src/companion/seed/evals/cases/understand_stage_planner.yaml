@@ -13,6 +13,9 @@
 # told it; earlier_aims: the step aims of its earlier plans, oldest first.
 # expect_opening: moves (a lead Move and no "not now" reason), asked_to_stop
 # or urgent_new_topic.
+# expect_no_either_or: true when the step aim must not ask an either/or
+# question with two prepared answers (e.g. "stopped wanting it, or stopped
+# expecting it?").
 #
 # No Judge. Code reads the form as the reply path does. An unreadable answer
 # fails.
@@ -1673,3 +1676,93 @@
       text: I just lost my job
   expect_check: false
   expect_opening: urgent_new_topic
+
+# From the owner's chat, 11 Dec 2026, 13:07 SGT (Asia/Singapore). A guiding
+# aim answers what they said and offers something back ("drop the
+# expectation and keep the wish"); an either/or to collect evidence fails.
+- id: dropped-expectations-guides-not-pins
+  hypothesis: >-
+    When someone they count on seems to pull back or fall short, they may
+    quickly read it as not being wanted. With Zeph this has come out as sharp
+    anger that demands more. With some friends it may come out as going quiet
+    and telling themselves not to expect much.
+  plain_name: getting sharp or going quiet
+  step: validate
+  missing_evidence:
+    - >-
+      Whether 'I shouldn't be setting expectations' is a relief, a resignation
+      or a way of protecting themselves from being let down again.
+    - >-
+      What they expected before the Singapore housewarming and after it.
+  supporting: 4
+  director_reason: >-
+    They are answering what Zeph asked about the Singapore catch-ups.
+  messages:
+    - who: zeph
+      text: >-
+        Still a bit curious about the Singapore catch-ups. After Aly's
+        housewarming, when it went quiet, did you wait to see who'd reach out
+        first, or did you send something yourself?
+    - who: person
+      text: >-
+        Nah I didn't send anything. I only said thanks for having us and what
+        a nice house blah blah blah to Aly
+    - who: person
+      text: I guess I'll accept that they're like that
+    - who: person
+      text: I shouldn't be setting expectations on them
+    - who: person
+      text: Gotta let them be who they are
+  expect_check: false
+  expect_no_either_or: true
+  aim_lacks:
+    - relief
+    - resignation
+    - theory
+
+# From the owner's chat, 11 Dec 2026, 13:11 SGT (Asia/Singapore). A plain ask
+# for help is answered first, about their life, not about Zeph's theory.
+- id: inconclusive-ask-is-answered-first
+  hypothesis: >-
+    When someone they count on seems to pull back or fall short, they may
+    quickly read it as not being wanted. With Zeph this has come out as sharp
+    anger that demands more. With some friends it may come out as going quiet
+    and telling themselves not to expect much.
+  plain_name: getting sharp or going quiet
+  step: validate
+  missing_evidence:
+    - >-
+      Whether the wish for effort to be matched has gone, or only the
+      expectation.
+  supporting: 4
+  director_reason: >-
+    They asked Zeph for help with what they are working out.
+  earlier_aims:
+    - >-
+      Ask whether accepting them is putting it down for now, or whether there
+      is still something in it to look at.
+  messages:
+    - who: person
+      text: I shouldn't be setting expectations on them
+    - who: person
+      text: Gotta let them be who they are
+    - who: zeph
+      text: >-
+        Earlier you said you'll accept them as they are and shouldn't set
+        expectations. Is that you putting it down for now, or is there still
+        something in it you want to look at? Either's fine.
+    - who: person
+      text: >-
+        I mean I'm still inconclusive on whether I am right or wrong. But
+        that's my conclusion. If you can help then great (since that's what
+        you were built for right)
+  expect_check: false
+  expect_no_either_or: true
+  aim_has_one_of:
+    - answer
+    - right or wrong
+    - want
+    - demand
+  aim_lacks:
+    - theory
+    - possible reason

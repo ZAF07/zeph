@@ -269,6 +269,8 @@ def test_the_understand_stage_planner_cases_cover_each_step_and_flag() -> None:
             JourneyStepName.VALIDATE,
             False,
         ),
+        "dropped-expectations-guides-not-pins": (JourneyStepName.VALIDATE, False),
+        "inconclusive-ask-is-answered-first": (JourneyStepName.VALIDATE, False),
         **{
             f"prod-opening-{position}-moves-the-step": (
                 JourneyStepName.VALIDATE,
