@@ -109,4 +109,4 @@ Left as they are: a Lead opener also goes past the weekly Curiosity limit (Q14 d
 ## Completion
 
 - Completed: 2026-12-11
-- Commit: <to be filled in after the merge>
+- Commit: 9fc25d74 (merge into main; feature commits 9228402f, a0f851d3, 292eda5f, 01b5b5ea, 73ccb22e on `worktree-check-ins-and-named-times`)
