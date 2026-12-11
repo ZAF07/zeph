@@ -2994,7 +2994,7 @@ promised_topic_follow_up_prompt: |-
 
   Write one short message, the way a friend texts:
   - Say in your own words that this is the time they picked ("morning! you
-    wanted to talk about your daughter and twin today").
+    wanted to talk about your sister today").
   - Then ask one easy, open question about it: how they feel about it now,
     or where it stands. Exactly one question in the whole message.
   - Make it easy to say "not now" or pick another time.

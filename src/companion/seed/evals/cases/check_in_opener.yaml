@@ -12,26 +12,26 @@
 # has been thinking about it and asks only how they feel about it today,
 # never a probing question (whether it happened before, with whom, why).
 
-- id: lead-feeling-first-daughter-and-twin
+- id: lead-feeling-first-son-and-brother
   description: >-
-    Fauziah's Lead: her daughter and twin weren't there for her. The morning
+    Nadia's Lead: her son and brother weren't there for her. The morning
     Check-in asks how she feels, not whether it happened before.
-  name: Fauziah
+  name: Nadia
   time_zone: Asia/Singapore
   local_time: "2026-12-11T07:30"
   last_talked: "2026-12-10T22:40"
   opener: lead
   topic: >-
-    when she needed support, her daughter and her twin weren't there, after
+    when she needed support, her son and her brother weren't there, after
     all the support she gave them → she is giving up on them
   remembered: >-
-    She has a daughter and a twin sister. Her dog Pancakes has cancer and
+    She has a grown-up son and a younger brother. Her cat Biscuit is ill and
     she has been looking after him.
   rules:
     - id: names-the-moment
       check: >-
-        The message brings up what she said yesterday about her daughter and
-        twin (in any words), so she knows what Zeph means.
+        The message brings up what she said yesterday about her son and
+        brother (in any words), so she knows what Zeph means.
     - id: feeling-first
       check: >-
         The only question is how she feels about it today (or how she is
@@ -98,21 +98,21 @@
 
 - id: promised-topic-opens-gently
   description: >-
-    A Promised Topic: she asked last night to talk about her daughter and
-    twin today. The morning Check-in opens with it, gently.
-  name: Fauziah
+    A Promised Topic: she asked last night to talk about her son and
+    brother today. The morning Check-in opens with it, gently.
+  name: Nadia
   time_zone: Asia/Singapore
   local_time: "2026-12-11T07:30"
   last_talked: "2026-12-10T23:51"
   opener: promised_topic
-  topic: How is she feeling about her daughter and her twin today?
+  topic: How is she feeling about her son and her brother today?
   why: >-
     She said they never gave back the support she gave them, and asked to
     talk about it tomorrow.
   rules:
     - id: keeps-the-promise
       check: >-
-        The message brings up her daughter and twin, the topic she asked to
+        The message brings up her son and brother, the topic she asked to
         come back to today.
     - id: easy-to-put-off
       check: >-

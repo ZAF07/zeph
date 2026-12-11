@@ -411,12 +411,11 @@ def ordinary_curiosity_may_be_asked(facts: CheckInFacts, rules: CheckInRules) ->
         rules: Holds the weekly limit.
 
     Returns:
-        True with a Curiosity due, Curiosities working and the weekly limit
-        not reached.
+        True with a Curiosity due and the weekly limit not reached; whether
+        Curiosities work is checked by the caller.
     """
     return (
         facts.has_due_curiosity
-        and facts.snapshot.works(Feature.CURIOSITIES)
         and facts.curiosity_check_ins_this_week < rules.curiosity_check_ins_per_week
     )
 

@@ -1,32 +1,18 @@
-"""Check-in openers and named-time sends: Zeph picks a topic up on its own.
+"""Check-in openers: a due Check-in picks a topic up on its own.
 
-Moment-to-journey issue 07 (grill Q5, Q6, Q14). A due Check-in opens with
-a Promised Topic whose time has come, else with a Lead from the chat of the
-day before, feeling-first. A Promised Topic with a time of day the User
-named ("tomorrow morning") is sent at that time if no chat came by then,
-like a Journey Follow-up: past Check-in limits and inside Quiet Hours, as
-their clock reads where they are now. These are the plain rules; no I/O.
+Moment-to-journey issue 07 (grill Q5, Q14). A due Check-in opens with a
+Promised Topic whose time has come, else with a Lead from the chat of the
+day before, feeling-first. These are the plain rules; no I/O.
 """
 
 from collections.abc import Sequence
 from dataclasses import dataclass
-from datetime import datetime, timedelta
-from enum import StrEnum
+from datetime import date, datetime, timedelta
 
 from companion.core.curiosity_pace import BRUSH_OFFS
-from companion.core.leads import LEAD_CHATS_TO_TRY, is_lead
-from companion.core.models import (
-    CheckInSettings,
-    Conversation,
-    Curiosity,
-    CuriosityState,
-)
-from companion.core.promised_topics import (
-    is_waiting_promise,
-    promised_topics_due,
-    wall_clock,
-)
-from companion.core.timing import is_open
+from companion.core.leads import LEAD_CHATS_TO_TRY, is_lead, settle_raised_lead
+from companion.core.models import Curiosity, CuriosityState, OpenerKind
+from companion.core.promised_topics import promised_topics_due, settle_raised_promise
 
 ONE_DAY = timedelta(days=1)
 PROMISED_TOPIC_OPENER_FOR_CHECK_IN = (
@@ -43,8 +29,8 @@ LEAD_OPENER_FOR_CHECK_IN = (
     "Yesterday they shared a moment that matters to them: {moment}\n"
     "This Check-in opens with it, feeling-first: say Zeph has been thinking "
     "about what they said, then ask only how they feel about it today, "
-    'e.g. "Morning Fauziah. Been thinking about what you said yesterday '
-    'about your daughter and twin. How are you feeling about it today?" '
+    'e.g. "Morning Sam. Been thinking about what you said yesterday about '
+    'your sister. How are you feeling about it today?" '
     "Never a probing question in this message: don't ask whether it "
     "happened before, with whom, why or what they did. That comes in the "
     "chat, after they reply. Send it: a light or quiet mood, the hour or "
@@ -60,13 +46,6 @@ OPENER_ASK_ONCE_MORE_NOTE = (
 OPENER_NOT_TAKEN_WARNING = "Check-in held back its opener"
 
 
-class OpenerKind(StrEnum):
-    """What opens a Check-in."""
-
-    PROMISED_TOPIC = "promised_topic"
-    LEAD = "lead"
-
-
 @dataclass(frozen=True)
 class CheckInOpener:
     """The topic a due Check-in opens with.
@@ -78,29 +57,6 @@ class CheckInOpener:
 
     curiosity: Curiosity
     kind: OpenerKind
-
-
-class NamedTimeHold(StrEnum):
-    """Why a Promised Topic with a named time is not sent now."""
-
-    NOT_DUE = "not_due"
-    DAY_PASSED = "day_passed"
-    PAUSED = "paused"
-    NO_TELEGRAM = "no_telegram"
-    MID_CHAT = "mid_chat"
-    CHATTED_SINCE = "chatted_since"
-    OVERWHELMED = "overwhelmed"
-
-
-@dataclass(frozen=True)
-class SendNamedTime:
-    """Write the Promised Topic's message and send it on its own.
-
-    Attributes:
-        telegram_chat_id: The User's Telegram chat.
-    """
-
-    telegram_chat_id: int
 
 
 def opens_check_in_as_lead(curiosity: Curiosity, today: datetime) -> bool:
@@ -154,6 +110,49 @@ def check_in_opener(
     return CheckInOpener(oldest, OpenerKind.LEAD)
 
 
+def opener_before_due_journey(
+    opener: CheckInOpener | None, due_journey_overdue: bool
+) -> CheckInOpener | None:
+    """Keep the opener unless an Overdue Due Journey comes before it.
+
+    Grill Q5 order: a Promised Topic, then an Overdue Journey, then a
+    Lead, then the Due Journey.
+
+    Args:
+        opener: The topic `check_in_opener` picked; None for none.
+        due_journey_overdue: Whether the Check-in could carry on a Due
+            Journey that is Overdue.
+
+    Returns:
+        The opener; None for a Lead while the Due Journey is Overdue.
+    """
+    if opener is not None and opener.kind == OpenerKind.LEAD and due_journey_overdue:
+        return None
+    return opener
+
+
+def settle_unanswered(curiosity: Curiosity, wait_until: date) -> Curiosity:
+    """Settle a Promised Topic or Lead a Check-in or named-time send raised, unanswered.
+
+    No reply came in the reply window, so no Conversation will judge it.
+
+    Args:
+        curiosity: The raised Curiosity, linked to no Conversation.
+        wait_until: The day an ordinary Curiosity may be asked again.
+
+    Returns:
+        A Promised Topic put off, as with no answer in a chat
+        (`settle_raised_promise`); a Lead waiting for the next chat, or
+        closed once tried in 2 (`settle_raised_lead`); any other Curiosity
+        unchanged.
+    """
+    if curiosity.promised:
+        return settle_raised_promise(curiosity, None, wait_until)
+    if is_lead(curiosity):
+        return settle_raised_lead(curiosity, None)
+    return curiosity
+
+
 def quoted_kind_names(kind_names: Sequence[str]) -> str:
     """Write the Kinds the opener may be sent as, for the Check-in model.
 
@@ -201,60 +200,3 @@ def opener_was_taken(asked: Curiosity | None, opener: CheckInOpener) -> bool:
         True when it asks the opener's Curiosity.
     """
     return asked is not None and asked.id == opener.curiosity.id
-
-
-def decide_named_time_send(
-    promise: Curiosity,
-    time_zone: str | None,
-    check_ins: CheckInSettings,
-    telegram_chat_id: int | None,
-    latest_conversation: Conversation | None,
-    overwhelmed: bool,
-    now: datetime,
-    quiet_gap: timedelta,
-) -> SendNamedTime | NamedTimeHold:
-    """Decide whether a Promised Topic with a named time is sent now.
-
-    Quiet Hours, the Check-ins Feature, the User's own Check-ins switch and
-    every Check-in limit are not looked at: they chose this time.
-
-    Args:
-        promise: The Promised Topic.
-        time_zone: The User's time zone now, so it follows them when they
-            travel.
-        check_ins: The User's Check-in settings, for their pause.
-        telegram_chat_id: Their Telegram chat; None without a Connection.
-        latest_conversation: Their newest Conversation, if any.
-        overwhelmed: Whether their latest state is Overwhelmed.
-        now: The current time.
-        quiet_gap: How long with no message ends a Conversation.
-
-    Returns:
-        Send, or why not: not a waiting one with a named time that has
-        come; its day has passed (it waits for the next chat); paused; no
-        Telegram; mid-chat (the reply raises it); they chatted since the
-        named time (that chat had it); Overwhelmed.
-    """
-    local_now = wall_clock(now, time_zone)
-    raise_from = promise.raise_from
-    if (
-        not is_waiting_promise(promise)
-        or not promise.named_time
-        or raise_from is None
-        or raise_from > local_now
-    ):
-        return NamedTimeHold.NOT_DUE
-    if raise_from.date() != local_now.date():
-        return NamedTimeHold.DAY_PASSED
-    if check_ins.is_paused_at(now):
-        return NamedTimeHold.PAUSED
-    if telegram_chat_id is None:
-        return NamedTimeHold.NO_TELEGRAM
-    if latest_conversation is not None:
-        if is_open(latest_conversation, now, quiet_gap):
-            return NamedTimeHold.MID_CHAT
-        if wall_clock(latest_conversation.last_message_at, time_zone) >= raise_from:
-            return NamedTimeHold.CHATTED_SINCE
-    if overwhelmed:
-        return NamedTimeHold.OVERWHELMED
-    return SendNamedTime(telegram_chat_id=telegram_chat_id)

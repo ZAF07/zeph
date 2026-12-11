@@ -23,6 +23,7 @@ from companion.core.models import (
     MoveResult,
     MoveRole,
     ObservationType,
+    OpenerKind,
     OpeningCall,
     ReviewResult,
     StepCheckResult,
@@ -2591,13 +2592,6 @@ def read_curiosity_keeping_case(
     )
 
 
-class CheckInOpenerKind(StrEnum):
-    """What a Check-in opener case opens the Check-in with."""
-
-    LEAD = "lead"
-    PROMISED_TOPIC = "promised_topic"
-
-
 @dataclass(frozen=True)
 class CheckInOpenerCase:
     """A made-up due Check-in that opens with a Lead or a Promised Topic.
@@ -2622,7 +2616,7 @@ class CheckInOpenerCase:
     time_zone: str
     local_time: datetime
     last_talked: datetime
-    opener: CheckInOpenerKind
+    opener: OpenerKind
     topic: str
     why: str
     remembered: str
@@ -2676,7 +2670,7 @@ def read_check_in_opener_case(key: str, content: dict[str, Any]) -> CheckInOpene
         time_zone=time_zone,
         local_time=local_time,
         last_talked=last_talked,
-        opener=CheckInOpenerKind(content["opener"]),
+        opener=OpenerKind(content["opener"]),
         topic=topic,
         why=(content.get("why") or "").strip(),
         remembered=(content.get("remembered") or "").strip(),

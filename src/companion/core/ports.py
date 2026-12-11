@@ -2316,6 +2316,20 @@ class CuriosityRepository(Protocol):
         """
         ...
 
+    def list_unanswered_openers(self, raised_before: datetime) -> list[Curiosity]:
+        """List the Promised Topics and Leads raised with no reply, for every User.
+
+        Args:
+            raised_before: Those raised at or after this may still get a
+                reply.
+
+        Returns:
+            The raised Promised Topics and Lead Curiosities that a Check-in
+            or named-time send raised before then and no Conversation was
+            linked to, oldest raised first.
+        """
+        ...
+
     def list_named_times_due(self, now: datetime) -> list[Curiosity]:
         """List every User's Promised Topics whose named time has come today.
 

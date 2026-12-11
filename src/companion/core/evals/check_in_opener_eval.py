@@ -15,7 +15,6 @@ from zoneinfo import ZoneInfo
 
 from companion.core.check_in_openers import (
     CheckInOpener,
-    OpenerKind,
     describe_opener_for_check_in,
     opener_was_taken,
 )
@@ -25,7 +24,7 @@ from companion.core.check_ins import (
     describe_recent_check_ins,
     read_check_in_decision,
 )
-from companion.core.evals.cases import CheckInOpenerCase, CheckInOpenerKind
+from companion.core.evals.cases import CheckInOpenerCase
 from companion.core.evals.judge import JudgeSettings, judge_persona_rules
 from companion.core.evals.models import CaseCheckResult, CaseOutcome, Check
 from companion.core.evals.persona_eval import verdict_check
@@ -37,16 +36,13 @@ from companion.core.models import (
     CuriosityPurpose,
     CuriositySensitivity,
     CuriosityState,
+    OpenerKind,
     UserSnapshot,
 )
 
 OPENS_CHECK = "Opens the Check-in with the topic"
 NO_KIND = "The Eval database has no Check-in Kind that asks a Curiosity."
 MEMORY_INTRO = "What you remember about them:"
-OPENER_KINDS = {
-    CheckInOpenerKind.LEAD: OpenerKind.LEAD,
-    CheckInOpenerKind.PROMISED_TOPIC: OpenerKind.PROMISED_TOPIC,
-}
 
 
 def opener_curiosity(case: CheckInOpenerCase, user_id: UUID) -> Curiosity:
@@ -60,7 +56,7 @@ def opener_curiosity(case: CheckInOpenerCase, user_id: UUID) -> Curiosity:
         A waiting Lead with the case's moment, or a waiting Promised Topic
         with its question and why.
     """
-    lead = case.opener == CheckInOpenerKind.LEAD
+    lead = case.opener == OpenerKind.LEAD
     return Curiosity(
         id=uuid4(),
         user_id=user_id,
@@ -142,7 +138,7 @@ def check_check_in_opener_case(
             notes=[],
         )
     curiosity = opener_curiosity(case, user_id)
-    opener = CheckInOpener(curiosity, OPENER_KINDS[case.opener])
+    opener = CheckInOpener(curiosity, case.opener)
     answer = companion.ask_check_in(
         lambda snapshot: describe_case(case, kinds, opener, snapshot)
     )

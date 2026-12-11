@@ -7,9 +7,10 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine
 
 from companion.core.check_in_openers import LEAD_OPENER_FOR_CHECK_IN
-from companion.core.evals.cases import CheckInOpenerCase, CheckInOpenerKind
+from companion.core.evals.cases import CheckInOpenerCase
 from companion.core.evals.models import EvalCase, EvalName
 from companion.core.evals.runner import EvalRunner
+from companion.core.models import OpenerKind
 from tests.eval_run_helpers import add_cases, open_run, start_run
 from tests.fakes import FakeAuthVerifier, ScriptedChatModel
 from tests.telegram_helpers import owner_headers
@@ -134,10 +135,8 @@ def test_a_skip_fails_without_asking_the_judge(
 def test_the_seeded_cases_cover_feeling_first_leads_and_a_promised_topic() -> None:
     cases: list[CheckInOpenerCase] = seeded(EvalName.CHECK_IN_OPENER)
 
-    leads = [case for case in cases if case.opener == CheckInOpenerKind.LEAD]
-    promised = [
-        case for case in cases if case.opener == CheckInOpenerKind.PROMISED_TOPIC
-    ]
+    leads = [case for case in cases if case.opener == OpenerKind.LEAD]
+    promised = [case for case in cases if case.opener == OpenerKind.PROMISED_TOPIC]
     assert len(leads) == 3
     assert len(promised) == 1
     assert all("never-probing" in case.rules for case in leads)

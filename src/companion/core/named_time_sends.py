@@ -15,7 +15,6 @@ import logging
 from datetime import datetime
 from uuid import uuid4
 
-from companion.core.check_in_openers import SendNamedTime, decide_named_time_send
 from companion.core.due_journey_check_ins import latest_is_overwhelmed
 from companion.core.journey_follow_ups import read_follow_up_message
 from companion.core.memory_retrieval import format_local_time
@@ -30,6 +29,7 @@ from companion.core.models import (
     TraceKind,
     UserSnapshot,
 )
+from companion.core.named_time_rules import SendNamedTime, decide_named_time_send
 from companion.core.platform_settings import (
     CONVERSATION_QUIET_GAP,
     JOURNEY_FOLLOW_UP_MODEL,

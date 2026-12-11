@@ -18,6 +18,7 @@ from typing import Any
 from companion.core.models import (
     BringUpWay,
     Curiosity,
+    CuriosityPurpose,
     CuriosityState,
     CuriosityToRaise,
     PromisedTopicChoice,
@@ -324,9 +325,13 @@ def promised_topic_to_raise(
 
     Returns:
         The waiting Promised Topic due longest; None when none is due, or
-        this Conversation already raised one: one push per chat.
+        this Conversation already raised one or a Lead (also one a
+        Check-in opened): one push per chat.
     """
-    if any(curiosity.promised for curiosity in raised_here):
+    if any(
+        curiosity.promised or curiosity.purpose == CuriosityPurpose.LEAD
+        for curiosity in raised_here
+    ):
         return None
     due = promised_topics_due(waiting, now)
     return due[0] if due else None

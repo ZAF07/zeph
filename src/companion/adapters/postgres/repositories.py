@@ -200,6 +200,7 @@ from companion.core.models import (
     ObservationType,
     OccasionFacts,
     OfferedTool,
+    OpenerKind,
     OpeningCall,
     OwnTier,
     Pattern,
@@ -4193,6 +4194,34 @@ class PostgresCuriosityRepository:
             and curiosity.source_life_thread_id in found_threads | {None}
         ]
 
+    def list_unanswered_openers(self, raised_before: datetime) -> list[Curiosity]:
+        """List the Promised Topics and Leads raised with no reply, for every User.
+
+        Args:
+            raised_before: Those raised at or after this may still get a
+                reply.
+
+        Returns:
+            The raised Promised Topics and Lead Curiosities that a Check-in
+            or named-time send raised before then and no Conversation was
+            linked to, oldest raised first.
+        """
+        with self._database.connect() as connection:
+            rows = connection.execute(
+                select(curiosities)
+                .where(
+                    curiosities.c.state == CuriosityState.RAISED,
+                    curiosities.c.raised_conversation_id.is_(None),
+                    curiosities.c.raised_at < raised_before,
+                    or_(
+                        curiosities.c.promised.is_(True),
+                        curiosities.c.purpose == CuriosityPurpose.LEAD,
+                    ),
+                )
+                .order_by(curiosities.c.raised_at, curiosities.c.position)
+            ).all()
+        return [_to_curiosity(row) for row in rows]
+
     def list_named_times_due(self, now: datetime) -> list[Curiosity]:
         """List every User's Promised Topics whose named time has come today.
 
@@ -6023,7 +6052,7 @@ class PostgresCheckInRepository:
                 learning_aim_casual_plan_id=check_in.learning_aim_casual_plan_id,
                 journey_id=check_in.journey_id,
                 starts_journey=check_in.starts_journey,
-                opener=check_in.opener,
+                opener=check_in.opener.value if check_in.opener else None,
             )
         )
 
@@ -6065,7 +6094,7 @@ class PostgresCheckInRepository:
             learning_aim_casual_plan_id=row.learning_aim_casual_plan_id,
             journey_id=row.journey_id,
             starts_journey=row.starts_journey,
-            opener=row.opener,
+            opener=OpenerKind(row.opener) if row.opener else None,
         )
 
     def delete_for_user(self, user_id: UUID) -> None:

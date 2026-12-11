@@ -71,7 +71,9 @@ class ScheduledWork:
         messages past the retention period and auth accounts still to delete.
         A Conversation whose processing fails, or an auth account whose
         deletion fails, is tried again on the next tick; the others still go
-        ahead. Promised Topics whose named time has come go first, then
+        ahead. Promised Topics and Leads a Check-in or named-time send raised
+        with no reply in the reply window are settled first. Then Promised
+        Topics whose named time has come go, then
         Journey Follow-ups, then Check-ins: a Check-in due soon after
         either is skipped. Journeys whose rest after a
         "no" or two brush-offs is over are made active again before the
@@ -95,6 +97,7 @@ class ScheduledWork:
             except Exception:
                 logger.exception("Could not process an ended Conversation")
         self._portrait_writer.rewrite_requested(settings)
+        self._check_ins.settle_unanswered_openers(settings)
         self._named_time_sends.send_due(settings)
         self._journey_follow_ups.send_due(settings)
         self._check_ins.send_due(settings)

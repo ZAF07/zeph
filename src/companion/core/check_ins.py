@@ -26,14 +26,18 @@ from companion.core.check_in_openers import (
     CheckInOpener,
     check_in_opener,
     describe_opener_for_check_in,
+    opener_before_due_journey,
     opener_was_taken,
     quoted_kind_names,
+    settle_unanswered,
 )
 from companion.core.curiosities import (
     describe_goal,
     describe_guess_of,
     due_curiosities,
+    wait_before_asking_again,
 )
+from companion.core.direction_rules import is_overdue
 from companion.core.due_journey_check_ins import (
     describe_due_journey_for_check_in,
     latest_is_overwhelmed,
@@ -69,12 +73,14 @@ from companion.core.models import (
     CheckInSettings,
     CheckInStatus,
     Curiosity,
+    CuriosityChanges,
     Feature,
     HeldBack,
     HoldBackReason,
     JourneyFollowUp,
     ModelStep,
     NextDueTimeChange,
+    OpenerKind,
     PauseLength,
     PlatformSettings,
     SharedPhoto,
@@ -1012,6 +1018,47 @@ class CheckInService:
             for entry, status in zip(entries, statuses, strict=True)
         ]
 
+    def settle_unanswered_openers(self, platform_settings: PlatformSettings) -> None:
+        """Settle the Promised Topics and Leads raised with no reply in the window.
+
+        A Check-in or named-time send that raised one and got no reply
+        within `check_in_reply_window_hours` leaves it with no Conversation
+        to judge it, so it is settled here (`settle_unanswered`): a
+        Promised Topic counts as put off, a Lead waits for the next chat
+        (the try counted) or closes after its 2nd. Read for every User in
+        one query.
+
+        Args:
+            platform_settings: The platform settings, read once for the tick.
+        """
+        now = self._clock.now()
+        store = self._repositories.curiosities
+        unanswered = store.list_unanswered_openers(
+            now - platform_settings.get(CHECK_IN_REPLY_WINDOW)
+        )
+        if not unanswered:
+            return
+        snapshots = {
+            snapshot.user.id: snapshot
+            for snapshot in self._user_snapshots.load_many(
+                list(dict.fromkeys(curiosity.user_id for curiosity in unanswered)),
+                platform_settings,
+                TraceKind.CHECK_IN,
+            )
+        }
+        settled = [
+            settle_unanswered(
+                curiosity,
+                snapshots[curiosity.user_id].today
+                + wait_before_asking_again(snapshots[curiosity.user_id]),
+            )
+            for curiosity in unanswered
+            if curiosity.user_id in snapshots
+        ]
+        store.save_changes(
+            CuriosityChanges(added=[], updated=[], reactions={}, judged=settled)
+        )
+
     def send_due(self, platform_settings: PlatformSettings) -> None:
         """Decide on a Check-in for every User who is due one right now.
 
@@ -1209,8 +1256,9 @@ class CheckInService:
     ) -> None:
         """Let the Check-in model send a Kind and message, or skip.
 
-        A Promised Topic or a Lead from yesterday's chat opens the
-        Check-in (`check_in_opener`): only the Kinds that ask a Curiosity
+        A Promised Topic, or a Lead from yesterday's chat unless the Due
+        Journey is Overdue, opens the Check-in (`check_in_opener`,
+        `opener_before_due_journey`): only the Kinds that ask a Curiosity
         are offered, with it as the one Curiosity, and no Due Journey or
         unfinished aim. Otherwise Kinds that send a Shared Photo come with
         the User's Shared Photos, and Kinds that ask a Curiosity with their
@@ -1232,10 +1280,17 @@ class CheckInService:
             InvalidCheckInAnswerError: If the model's answer can't be used.
         """
         user = snapshot.user
-        opener = self._opener(snapshot, plan)
+        found = self._opener(snapshot, plan)
         due_journey = (
-            None if opener is not None else self._due_journey(snapshot, plan, now)
+            self._due_journey(snapshot, plan, now)
+            if found is None or found.kind == OpenerKind.LEAD
+            else None
         )
+        opener = opener_before_due_journey(
+            found, due_journey is not None and is_overdue(due_journey.journey)
+        )
+        if opener is not None:
+            due_journey = None
         kinds = [
             kind
             for kind in plan.kinds
@@ -1321,7 +1376,7 @@ class CheckInService:
                 and not is_started(decision.due_journey.journey)
             ),
             opener=(
-                opener.kind.value
+                opener.kind
                 if opener is not None and opener_was_taken(curiosity, opener)
                 else None
             ),

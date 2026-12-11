@@ -12,13 +12,11 @@ from companion.core.check_in_openers import (
     LEAD_OPENER_FOR_CHECK_IN,
     PROMISED_TOPIC_OPENER_FOR_CHECK_IN,
     CheckInOpener,
-    NamedTimeHold,
-    OpenerKind,
-    SendNamedTime,
     check_in_opener,
-    decide_named_time_send,
     describe_opener_for_check_in,
+    opener_before_due_journey,
     opener_was_taken,
+    settle_unanswered,
 )
 from companion.core.models import (
     CheckInFrequency,
@@ -29,9 +27,19 @@ from companion.core.models import (
     CuriosityPurpose,
     CuriositySensitivity,
     CuriosityState,
+    OpenerKind,
     ThreadReaction,
 )
-from companion.core.promised_topics import keep_promise, settle_raised_promise
+from companion.core.named_time_rules import (
+    NamedTimeHold,
+    SendNamedTime,
+    decide_named_time_send,
+)
+from companion.core.promised_topics import (
+    keep_promise,
+    promised_topic_to_raise,
+    settle_raised_promise,
+)
 
 SINGAPORE = "Asia/Singapore"
 LONDON = "Europe/London"
@@ -330,3 +338,44 @@ def test_a_promise_put_off_loses_its_named_time() -> None:
         None,
         False,
     )
+
+
+def test_an_overdue_due_journey_goes_before_a_lead_but_not_a_promised_topic() -> None:
+    lead_opener = CheckInOpener(lead(), OpenerKind.LEAD)
+    promise_opener = CheckInOpener(promise(None), OpenerKind.PROMISED_TOPIC)
+
+    assert opener_before_due_journey(lead_opener, due_journey_overdue=True) is None
+    assert opener_before_due_journey(lead_opener, due_journey_overdue=False) == (
+        lead_opener
+    )
+    assert opener_before_due_journey(promise_opener, due_journey_overdue=True) == (
+        promise_opener
+    )
+
+
+def test_an_unanswered_promised_topic_counts_as_put_off() -> None:
+    raised = promise(datetime(2026, 12, 12, 9, 0), state=CuriosityState.RAISED)
+
+    settled = settle_unanswered(raised, TODAY)
+
+    assert (settled.state, settled.promised, settled.raise_from) == (
+        CuriosityState.WAITING,
+        True,
+        None,
+    )
+    assert settled.promise_put_offs == 1
+
+
+def test_an_unanswered_lead_waits_and_closes_after_its_second_try() -> None:
+    once = lead(state=CuriosityState.RAISED, times_raised=1)
+    twice = lead(state=CuriosityState.RAISED, times_raised=2)
+
+    assert settle_unanswered(once, TODAY).state == CuriosityState.WAITING
+    assert settle_unanswered(twice, TODAY).state == CuriosityState.CLOSED
+
+
+def test_no_promised_topic_is_pushed_in_a_chat_that_raised_a_lead() -> None:
+    raised_lead = lead(state=CuriosityState.RAISED)
+
+    assert promised_topic_to_raise([promise(None)], [raised_lead], LOCAL_NOW) is None
+    assert promised_topic_to_raise([promise(None)], [], LOCAL_NOW) is not None

@@ -7,7 +7,7 @@ time; the morning Check-in is due on Thu 12 Nov at 07:30 Singapore time.
 
 import logging
 from dataclasses import replace
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from typing import Any
 
 import pytest
@@ -287,3 +287,37 @@ def test_after_the_lead_check_in_the_chat_asks_for_another_occasion(
     assert [(lead["question"], lead["state"]) for lead in leads] == [
         (LEAD_QUESTION, "waiting")
     ]
+
+
+def test_an_unanswered_promised_topic_check_in_is_put_off_to_the_next_chat(
+    world: World,
+) -> None:
+    chat(world, "can we talk about my daughter and my twin tomorrow?")
+    end_chat(world, promised_entry())
+    at_half_past_seven_next_morning(world)
+    world.chat_model.script(wondering_answer(PROMISE_OPENER, 1))
+    world.scheduler.tick()
+
+    world.clock.advance(timedelta(hours=24, minutes=1))
+    world.scheduler.tick()
+
+    topic = stored(world)
+    assert (topic["state"], topic["promised"], topic["raise_from"]) == (
+        "waiting",
+        True,
+        None,
+    )
+    assert topic["promise_put_offs"] == 1
+
+
+def test_an_unanswered_lead_check_in_counts_as_a_try_and_waits(world: World) -> None:
+    store_lead(world, chat_day=date(2026, 11, 11))
+    at_half_past_seven_next_morning(world)
+    world.chat_model.script(wondering_answer(FEELING_FIRST, 1))
+    world.scheduler.tick()
+
+    world.clock.advance(timedelta(hours=24, minutes=1))
+    world.scheduler.tick()
+
+    lead = stored(world, LEAD_QUESTION)
+    assert (lead["state"], lead["times_raised"]) == ("waiting", 1)

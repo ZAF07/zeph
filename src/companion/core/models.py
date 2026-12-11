@@ -2953,6 +2953,13 @@ class CheckInKindOverview:
     sent_count: int
 
 
+class OpenerKind(StrEnum):
+    """What a Check-in opens with: a Promised Topic or a Lead (issue 07)."""
+
+    PROMISED_TOPIC = "promised_topic"
+    LEAD = "lead"
+
+
 class CheckInOutcome(StrEnum):
     """What the Check-in service decided for a User who was due."""
 
@@ -3005,7 +3012,7 @@ class CheckIn:
         starts_journey: Whether its message starts that Journey, not started
             yet when it was sent, so it counts toward the weekly cap until
             a reply's Journey ask counts it instead.
-        opener: What its message opened with: "promised_topic" or "lead";
+        opener: What its message opened with, a Promised Topic or a Lead;
             None for neither.
     """
 
@@ -3025,7 +3032,7 @@ class CheckIn:
     learning_aim_casual_plan_id: UUID | None = None
     journey_id: UUID | None = None
     starts_journey: bool = False
-    opener: str | None = None
+    opener: OpenerKind | None = None
 
     @property
     def was_sent(self) -> bool:
