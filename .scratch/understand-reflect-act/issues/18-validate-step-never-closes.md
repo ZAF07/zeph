@@ -37,3 +37,7 @@ The backend was redeployed at 15:24 UTC that day, so the server logs from the mo
 - [ ] A Validate the User settles in a Conversation (including in turns the Director made Casual) ends recognised, revised or rejected by that Conversation's end
 - [ ] A test covers it: Validate in progress, Director turns Casual, the User settles it, the Conversation ends, and the step is no longer `in_progress`
 - [ ] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src` and the related `uv run pytest` tests pass
+
+## Comments
+
+- 11 Dec 2026: this issue moves into the knowledge-led-replies feature (`.scratch/knowledge-led-replies/grill-decisions.md`, Q9, ADR-0050): Conversation-end Journey judging applies its verdict on any open step, from the whole Conversation, Casual turns included. Build it there, not on its own.
