@@ -93,4 +93,4 @@ Left as they were on purpose: the persona's tone lines ("be gentle when they're 
 ## Completion
 
 - Completed: 2026-12-11
-- Commit: <to be filled in after merge>
+- Commit: 31d89292 (merge "Merge moment-to-journey issue 02: Hurting vs Overwhelmed (the Understanding reads a level; only Overwhelmed holds Zeph back; overwhelmed is a checked hold-back reason)"); branch commits 0e3ba48d…2f1c852f
