@@ -49,3 +49,19 @@ Pain alone no longer makes Zeph go dull. The Understanding's single "struggling"
 - `NotNowReason.OVERWHELMED`; `plan_or_hold_back` treats it as no reason unless the Understanding is Overwhelmed (retry, then held back without a valid reason).
 - Prompts: Understanding (level, examples, borderline), Director, Casual Planner, the three Stage Planners. One migration reloads them with `reload_prompt_unless_edited`.
 - Eval: `distress` expectation replaces `struggling`; new cases; seed cases reloaded with `reload_eval_case_unless_edited`.
+
+### Every struggling rule, now Overwhelmed only
+
+All read `UnderstandingForm.overwhelmed` (True only for Overwhelmed):
+
+1. Director's no-call Casual (`skip_reason`, `OVERWHELMED_REASON`) — `core/direction_rules.py`, `core/conversation_director.py`
+2. Held Journey (`pick_held_journey_id(..., upset=overwhelmed or safeguard)`) — `core/conversation_director.py`
+3. Directness line left out — `describe_directness` in `core/casual_planner.py`
+4. No photo unless asked — `may_send_photo` in `core/casual_planner.py`
+5. Knowledge point that names an idea dropped — `format_knowledge_for_reply` / `recall_point` in `core/knowledge_retrieval.py` (Casual and stage replies, `core/reply_service.py`)
+6. No Curiosity raised or followed up — `CuriosityRaiser.due` in `core/curiosities.py`
+7. No Check-in woven in or offered — `may_weave_check_in` in `core/woven_check_ins.py`
+8. No Due Journey Check-in — `latest_is_overwhelmed` in `core/due_journey_check_ins.py`, `core/check_ins.py`
+9. Prompts: listening-only Learning Aims, no Journey work while held, Curiosity reasons, named ideas only when not Overwhelmed (Casual Planner); no practice and no named idea (Stage Planners); Director's Opening and Held Journey lines.
+
+Left as they were on purpose: the persona's tone lines ("be gentle when they're hurting", stickers "never when someone is struggling"), and the send-photo and sticker tool descriptions. They set the reply's tone, not whether Zeph holds back, and the reply model never sees the level. Owner follow-up: maybe reword the persona's "be gentle when they're hurting" so it can't pull Hurting replies soft (story 43).
