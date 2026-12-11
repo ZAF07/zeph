@@ -8,23 +8,12 @@ import pytest
 from companion.adapters.postgres.approved_knowledge import load_approved_knowledge
 from companion.adapters.postgres.repositories import build_postgres_repositories
 from companion.core.journey_rules import reach_step, step_of, understand_journey_for
-<<<<<<< HEAD
 from companion.core.models import JourneyStepName
-from companion.main import APPROVED_KNOWLEDGE_DIR
-from tests.fakes import stage_plan_answer
-from tests.knowledge_base_helpers import fit_check_picks, published_names
-=======
-from companion.core.models import JourneyStepName, KnowledgeType
-from companion.core.stage_knowledge import stage_candidates
-from companion.core.understand_planner import (
-    ASK_TO_SHARE_NOTE,
-    EXPLORE_NOTE,
-    UNDERSTAND_EXTRA_TYPES,
-)
+from companion.core.understand_planner import ASK_TO_SHARE_NOTE, EXPLORE_NOTE
 from companion.main import APPROVED_KNOWLEDGE_DIR
 from tests.fakes import stage_plan_answer, understanding_answer
+from tests.knowledge_base_helpers import fit_check_picks, published_names
 from tests.telegram_helpers import send_to_webhook, telegram_text_update
->>>>>>> 89037225 (Issue 03: offer a perspective, and ideas said at any Understand step)
 from tests.test_formulation_sharing import seed_formulation, the_user_id
 from tests.test_journeys import World, rows, world
 from tests.test_reflect_stage_knowledge import published_version_of
@@ -236,31 +225,38 @@ def limitation_of(world: World, slug: str) -> str:
     return limitation
 
 
-def number_of(shown: str, name: str) -> int:
-    """The number an item is listed under in the planner's knowledge."""
-    line = next(line for line in shown.splitlines() if f"] {name} (" in line)
-    return int(line.split("]")[0].strip("["))
+def say_with_should_picked(world: World, message: str, plan: str) -> None:
+    """Send a message whose Knowledge Fit Check picks "Should" statements.
+
+    The planner then sees the possible reason's own item as [1] and "Should"
+    statements as [2].
+    """
+    world.chat_model.script_knowledge_fit_check(fit_check_picks(world.engine, SHOULD))
+    say(world, message, plan)
+
+
+OTHER = 2
 
 
 def test_at_explore_a_point_from_another_item_reaches_the_reply(
     world: World, tmp_path: Path
 ) -> None:
     friends_journey(world, tmp_path)
-    say(world, HIGH_EXPECTATIONS, stage_plan_answer("Say it."))
-    other = number_of(knowledge_shown(planner_sees(world)), SHOULD)
 
-    say(
+    say_with_should_picked(
         world,
         HIGH_EXPECTATIONS,
         stage_plan_answer(
             "Offer it back.",
             lead_move="Offer a perspective",
-            knowledge=[other],
+            knowledge=[OTHER],
             knowledge_point=POINT,
         ),
     )
 
-    assert "step Explore" in planner_sees(world)
+    shown = planner_sees(world)
+    assert "step Explore" in shown
+    assert f"[{OTHER}] {SHOULD} (mechanism" in knowledge_shown(shown)
     told = reply_told(world)
     assert POINT in told
     assert f"- {limitation_of(world, 'should-statements')}" in told
@@ -272,15 +268,13 @@ def test_at_explore_a_point_from_the_possible_reasons_own_item_does_not(
     world: World, tmp_path: Path, with_another: bool
 ) -> None:
     friends_journey(world, tmp_path)
-    say(world, HIGH_EXPECTATIONS, stage_plan_answer("Say it."))
-    other = number_of(knowledge_shown(planner_sees(world)), SHOULD)
 
-    say(
+    say_with_should_picked(
         world,
         HIGH_EXPECTATIONS,
         stage_plan_answer(
             "Ask what happened last time.",
-            knowledge=[1, other] if with_another else [1],
+            knowledge=[1, OTHER] if with_another else [1],
             knowledge_point=POINT,
         ),
     )
@@ -294,15 +288,6 @@ def test_at_explore_a_point_from_the_possible_reasons_own_item_does_not(
     assert plan["form"]["knowledge_point"] == POINT
 
 
-<<<<<<< HEAD
-def test_the_share_ask_gets_no_point_and_the_fit_check_finds_a_mechanism(
-    world: World, tmp_path: Path
-) -> None:
-    friends_journey(world, tmp_path, (NOT_REAL_FRIENDS,))
-    world.chat_model.script_knowledge_fit_check(
-        fit_check_picks(world.engine, MIND_READING)
-    )
-=======
 @pytest.mark.parametrize(
     ("chosen", "reaches"), [("own", False), ("both", False), ("other", True)]
 )
@@ -310,14 +295,9 @@ def test_on_the_share_ask_only_a_point_from_another_item_reaches_the_reply(
     world: World, tmp_path: Path, chosen: str, reaches: bool
 ) -> None:
     friends_journey(world, tmp_path, (NOT_REAL_FRIENDS,))
-    say(world, HIGH_EXPECTATIONS, stage_plan_answer("Say it."))
-    shown = planner_sees(world)
-    assert "step Share" in shown
-    other = number_of(knowledge_shown(shown), SHOULD)
-    knowledge = {"own": [1], "both": [1, other], "other": [other]}[chosen]
->>>>>>> 89037225 (Issue 03: offer a perspective, and ideas said at any Understand step)
+    knowledge = {"own": [1], "both": [1, OTHER], "other": [OTHER]}[chosen]
 
-    say(
+    say_with_should_picked(
         world,
         HIGH_EXPECTATIONS,
         stage_plan_answer(
@@ -327,13 +307,9 @@ def test_on_the_share_ask_only_a_point_from_another_item_reaches_the_reply(
         ),
     )
 
-<<<<<<< HEAD
     shown = planner_sees(world)
     assert "step Share" in shown
-    knowledge = knowledge_shown(shown)
-    assert f"[1] {REJECTION} (construct" in knowledge
-    assert f"[2] {MIND_READING} (mechanism" in knowledge
-=======
+    assert f"[1] {REJECTION} (construct" in knowledge_shown(shown)
     told = reply_told(world)
     assert (POINT in told) is reaches
     assert ASK_TO_SHARE_NOTE in told
@@ -343,14 +319,12 @@ def test_while_hurting_the_point_still_reaches_the_reply(
     world: World, tmp_path: Path
 ) -> None:
     friends_journey(world, tmp_path)
-    say(world, HIGH_EXPECTATIONS, stage_plan_answer("Say it."))
-    other = number_of(knowledge_shown(planner_sees(world)), SHOULD)
 
     world.chat_model.script_understanding(understanding_answer(distress="hurting"))
-    say(
+    say_with_should_picked(
         world,
         f"it hurts honestly. {HIGH_EXPECTATIONS}",
-        stage_plan_answer("Offer it back.", knowledge=[other], knowledge_point=POINT),
+        stage_plan_answer("Offer it back.", knowledge=[OTHER], knowledge_point=POINT),
     )
 
     assert POINT in reply_told(world)
@@ -360,7 +334,7 @@ def test_while_overwhelmed_no_point_reaches_the_reply(
     world: World, tmp_path: Path
 ) -> None:
     friends_journey(world, tmp_path)
-    say(world, HIGH_EXPECTATIONS, stage_plan_answer("Say it."))
+    say_with_should_picked(world, HIGH_EXPECTATIONS, stage_plan_answer("Say it."))
     planner_calls = len(world.chat_model.understand_stage_planner_calls)
 
     world.chat_model.script_understanding(understanding_answer(distress="overwhelmed"))
@@ -369,5 +343,4 @@ def test_while_overwhelmed_no_point_reaches_the_reply(
     send_to_webhook(world.client, telegram_text_update("I can't, it's all too much"))
 
     assert len(world.chat_model.understand_stage_planner_calls) == planner_calls
->>>>>>> 89037225 (Issue 03: offer a perspective, and ideas said at any Understand step)
     assert POINT not in reply_told(world)

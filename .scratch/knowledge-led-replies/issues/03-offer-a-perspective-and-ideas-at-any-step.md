@@ -84,9 +84,9 @@ Spec: fixed the two weak Eval cases (the Explore case no longer passes on "expec
 
 ### Hand-merge steps for prod's edited prompt and Moves
 
-0185 changes `understand_stage_planner_prompt` again (knowledge-led-replies issue 03, ADR-0050). It reloads only if you never edited it. It also changes Moves and the Understand Moves setting, which need nothing from you.
+0186 changes `understand_stage_planner_prompt` again (knowledge-led-replies issue 03, ADR-0050). It reloads only if you never edited it. It also changes Moves and the Understand Moves setting, which need nothing from you.
 
-Checked read-only on 11 Dec 2026 (20:45 SGT, Asia/Singapore): prod is at 0183, its prompt is your own rewrite (hash `0a5efc67…`), so 0185 keeps it, as 0184 does. Do 0184's steps first; these steps match the text as it is after them. Merge by hand after the deploy, in Dashboard → Platform Settings → Understand Stage Planner prompt:
+Checked read-only on 11 Dec 2026 (20:45 SGT, Asia/Singapore): prod is at 0183, its prompt is your own rewrite (hash `0a5efc67…`), so 0186 keeps it, as 0184 does. Do 0184's steps first; these steps match the text as it is after them. Merge by hand after the deploy, in Dashboard → Platform Settings → Understand Stage Planner prompt:
 
 1. Under "1. Explore", after "Never reveal the Formulation during Explore.", add: "It may still say what a fitting idea means for what they just said."
 2. Under MOVES AND KNOWLEDGE, replace the bullet "- At Explore, code keeps your point out of the reply, as it does the possible reason: there an idea only shapes what you say or ask about their life." (added by 0184's step 10) with:
@@ -104,4 +104,4 @@ Checked read-only on 11 Dec 2026 (20:45 SGT, Asia/Singapore): prod is at 0183, i
 
 Code does the rest whatever the prompt says: a point from any item but the possible reason's own reaches the reply at every step, and none while Overwhelmed or right after a revise.
 
-**Moves (nothing to do by hand).** Checked read-only at the same time: prod's Moves still match the seed, `understand_stage_moves` is `["Get curious", "Mirror", "Reframe"]`, and the Needs that rule out Reframe are Ask more and Be heard. So 0185 adds Offer a perspective last (not a question-asking Move), rules it out for Ask more and Be heard, adds "Repeating their words back is not a Mirror." to Mirror's "when it fits", and appends Offer a perspective to `understand_stage_moves`. An edited Mirror would have been kept; an edited Moves list keeps its own names and only gains the new one. To undo either, edit them on the Dashboard (Moves, and Platform Settings → Understand Stage Moves).
+**Moves (nothing to do by hand).** Checked read-only at the same time: prod's Moves still match the seed, `understand_stage_moves` is `["Get curious", "Mirror", "Reframe"]`, and the Needs that rule out Reframe are Ask more and Be heard. So 0186 adds Offer a perspective last (not a question-asking Move), rules it out for Ask more and Be heard, adds "Repeating their words back is not a Mirror." to Mirror's "when it fits", and appends Offer a perspective to `understand_stage_moves`. An edited Mirror would have been kept; an edited Moves list keeps its own names and only gains the new one. To undo either, edit them on the Dashboard (Moves, and Platform Settings → Understand Stage Moves).
