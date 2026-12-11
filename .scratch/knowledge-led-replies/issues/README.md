@@ -12,10 +12,11 @@ Two agents work in parallel, one per **Track**. Read this file, then your issue,
 | 02 | The Fit Check reads every Knowledge card | B | — |
 | 03 | Offer a perspective, and ideas said at any step | A | 01 |
 | 04 | Conversation-end verdicts count | B | — (after 02 on this Track) |
-| 05 | Replay, model pairs and prod counts | either | 01, 02, 03, 04 |
+| 05 | Replay, model pairs and prod counts | either | 01, 02, 03, 04, 06 |
+| 06 | Casual replies say the substance of an idea | B | — |
 
 - Round 1: 01 (A) and 02 (B).
-- Round 2: 03 (A) and 04 (B).
+- Round 2: 03 (A) and 04 (B), then 06 (B).
 - Round 3: 05 (one agent).
 
 An issue is unblocked only when every issue it lists is `Status: completed`. If yours is blocked, stop and say so.

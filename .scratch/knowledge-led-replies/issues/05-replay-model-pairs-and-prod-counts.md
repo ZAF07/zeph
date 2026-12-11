@@ -3,7 +3,7 @@
 Status: ready-for-agent
 Type: verification
 Track: either
-Blocked by: 01, 02, 03, 04
+Blocked by: 01, 02, 03, 04, 06
 Grill: Q10
 PRD stories: 37–39
 
@@ -39,3 +39,4 @@ Proof, for the owner, that Zeph now guides, and the evidence to choose its model
 - `.scratch/knowledge-led-replies/issues/02-fit-check-reads-every-knowledge-card.md`
 - `.scratch/knowledge-led-replies/issues/03-offer-a-perspective-and-ideas-at-any-step.md`
 - `.scratch/knowledge-led-replies/issues/04-conversation-end-verdicts-count.md`
+- `.scratch/knowledge-led-replies/issues/06-casual-says-the-substance.md`
