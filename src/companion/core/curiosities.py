@@ -267,7 +267,7 @@ class DueCuriosities:
         asked_to_drop: Every Curiosity the User asked Zeph to drop, however
             long ago, newest raised first.
         may_follow_up: Whether this reply may follow it up; False while
-            they are struggling, when how they took it is still read.
+            they are overwhelmed, when how they took it is still read.
     """
 
     offered: tuple[NumberedCuriosity, ...]
@@ -824,7 +824,7 @@ class CuriosityRaiser:
 
     It lists the User's waiting Curiosities whose "not before" day has come
     in their time zone, until the Conversation has raised as many as Admins
-    allow, never while they are struggling or before the pace allows one,
+    allow, never while they are overwhelmed or before the pace allows one,
     with every topic they asked Zeph to drop. Once a reply is sent, a small
     model call checks whether it really asked each Curiosity the Casual Plan
     picked, and only those are marked raised. It also saves how the User
@@ -852,24 +852,24 @@ class CuriosityRaiser:
         self,
         snapshot: UserSnapshot,
         conversation_id: UUID,
-        struggling: bool,
+        overwhelmed: bool,
     ) -> DueCuriosities:
         """List the Curiosities the Casual Planner may bring up now.
 
         Args:
             snapshot: The User being answered.
             conversation_id: The Conversation the Message is in.
-            struggling: Whether the Understanding found them struggling.
+            overwhelmed: Whether the Understanding found them overwhelmed.
 
         Returns:
             The due Curiosities, most to weigh first (`due_curiosity_sort_key`); none
-            when Curiosities doesn't work for the User, they are struggling,
+            when Curiosities doesn't work for the User, they are overwhelmed,
             the Conversation raised as many as it may, or the pace doesn't
             allow one yet. A Curiosity a Learning Aim of this Conversation
             marked learned is never among them, nor followed up. The one
             Zeph is following up in this Conversation, if any, and the
             topics they asked to drop are always there; while they are
-            struggling it may not be followed up.
+            overwhelmed it may not be followed up.
         """
         store = self._repositories.curiosities
         asked_to_drop = tuple(store.list_asked_to_drop(snapshot.user.id))
@@ -894,10 +894,10 @@ class CuriosityRaiser:
                 else None
             ),
             asked_to_drop=asked_to_drop,
-            may_follow_up=not struggling,
+            may_follow_up=not overwhelmed,
         )
         if (
-            struggling
+            overwhelmed
             or len(raised_here) >= per_conversation
             or not self._pace_allows(snapshot, conversation_id)
         ):

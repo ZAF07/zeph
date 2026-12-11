@@ -1,7 +1,7 @@
 """The Conversation Director: picks what each reply is for (ADR-0044).
 
 After the Understanding, code lists the Journeys the Director may pick and
-goes Casual without asking it when the User is struggling, the Safeguard was
+goes Casual without asking it when the User is overwhelmed, the Safeguard was
 set off in the Conversation, or no Journey could be picked. Otherwise one
 model call picks Casual or one listed Journey's stage, with a one-line
 reason; a failed or unreadable call keeps the current Direction while its
@@ -257,7 +257,7 @@ class ConversationDirector:
         """Pick and save the Direction for the reply to the newest Message.
 
         While a recognised Formulation is owed its summary, code picks its
-        Understand Journey with no call (unless they are struggling or the
+        Understand Journey with no call (unless they are overwhelmed or the
         Safeguard was set off), so the reply sums it up; so too the
         Direction their choice on a Direct ask leads to, right after it. A
         Journey gap their words filled since their last message is shown to
@@ -288,12 +288,12 @@ class ConversationDirector:
         earlier = self._repositories.directions.list_for_conversation(conversation_id)
         current = earlier[-1] if earlier else None
         now = self._clock.now()
-        struggling = understanding.form.struggling
+        overwhelmed = understanding.form.overwhelmed
         safeguard_set_off = self._safeguard_set_off(snapshot, conversation_id)
         may_direct_ask = snapshot.tier.includes(Tier.ACT)
         handoff = (
             None
-            if struggling or safeguard_set_off
+            if overwhelmed or safeguard_set_off
             else self._handoff(current, conversation_id)
         )
         journeys = self._repositories.journeys.list_for_user(snapshot.user.id)
@@ -303,13 +303,13 @@ class ConversationDirector:
         names = journey_names(journeys, formulations)
         owed_summary = (
             None
-            if struggling or safeguard_set_off
+            if overwhelmed or safeguard_set_off
             else summary_due_journey(journeys, formulations)
         )
         drift_limit = snapshot.settings.get(JOURNEY_DRIFT_LIMIT)
         natural_stop = reached_natural_stop(journeys, earlier, drift_limit)
         may_list_journeys = not (
-            struggling or safeguard_set_off or not journeys or owed_summary or handoff
+            overwhelmed or safeguard_set_off or not journeys or owed_summary or handoff
         )
         commitment_first = may_list_journeys and self._commitment_goes_first(
             snapshot, conversation_id
@@ -329,7 +329,7 @@ class ConversationDirector:
             if may_list_journeys
             else []
         )
-        reason = skip_reason(struggling, safeguard_set_off, listed, may_direct_ask)
+        reason = skip_reason(overwhelmed, safeguard_set_off, listed, may_direct_ask)
         if owed_summary is not None:
             reason = SUMMARY_REASON
             choice = DirectionChoice(Direction.UNDERSTAND, owed_summary.id, reason)
@@ -376,7 +376,7 @@ class ConversationDirector:
             direct_ask=choice.direct_ask,
             due_journey_id=marked_due_id(listed),
             held_journey_id=pick_held_journey_id(
-                choice, current, listed, upset=struggling or safeguard_set_off
+                choice, current, listed, upset=overwhelmed or safeguard_set_off
             ),
         )
         self._repositories.directions.add(record)
@@ -459,7 +459,7 @@ class ConversationDirector:
         Only while the Casual reply may ask it: it is among the Curiosities
         the Curiosity raiser offers now, so the Curiosities Feature, the
         per-Conversation limit, the pace and the back-off after brush-offs
-        all allow it. Struggling never gets here: code goes Casual first.
+        all allow it. Overwhelmed never gets here: code goes Casual first.
 
         Args:
             snapshot: The User being answered.
@@ -470,7 +470,7 @@ class ConversationDirector:
             day is today in their time zone.
         """
         offered = self._curiosity_raiser.due(
-            snapshot, conversation_id, struggling=False
+            snapshot, conversation_id, overwhelmed=False
         ).offered
         return commitment_goes_first(
             [item.curiosity for item in offered], snapshot.today

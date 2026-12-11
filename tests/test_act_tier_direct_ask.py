@@ -204,9 +204,9 @@ def test_an_understand_user_gets_no_offer(world: World) -> None:
     assert rows(world, "SELECT * FROM direct_asks") == []
 
 
-def test_a_struggling_act_user_gets_no_offer(world: World) -> None:
+def test_an_overwhelmed_act_user_gets_no_offer(world: World) -> None:
     give_tier(world, "act")
-    world.chat_model.script_understanding(understanding_answer(struggling=True))
+    world.chat_model.script_understanding(understanding_answer(distress="overwhelmed"))
 
     shown = casual_planner_sees(world.client, world.chat_model, ASK)
 

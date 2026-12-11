@@ -6,6 +6,8 @@ import yaml
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
 
+from companion.core.models import Distress, MoodIntensity, UnderstandingForm
+from companion.core.understanding import describe_understanding, read_understanding_form
 from tests.conftest import NEEDS_SEED_FILE
 from tests.fakes import (
     FakeAuthVerifier,
@@ -540,7 +542,7 @@ def test_each_understanding_and_casual_planner_is_saved_with_its_message(
     assert message == "what should I do?"
 
 
-def test_struggling_and_asked_for_photo_are_saved_and_odd_values_read_as_false(
+def test_distress_and_asked_for_photo_are_saved_and_odd_values_read_as_none(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -549,23 +551,64 @@ def test_struggling_and_asked_for_photo_are_saved_and_odd_values_read_as_false(
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
     odd = json.loads(understanding_answer())
-    odd.update(struggling="yes", asked_for_photo=1)
+    odd.update(distress="very", asked_for_photo=1)
     chat_model.script_understanding(
-        understanding_answer(struggling=True, asked_for_photo=True), json.dumps(odd)
+        understanding_answer(distress="hurting", asked_for_photo=True),
+        json.dumps(odd),
     )
     chat_model.script("I'm here", "ok")
 
-    send_to_webhook(client, telegram_text_update("I'm scared, send me mum's photo"))
+    send_to_webhook(client, telegram_text_update("I miss mum, send me her photo"))
     send_to_webhook(client, telegram_text_update("hmm"))
 
     [first, second] = saved_understandings(engine)
-    assert (first["form"]["struggling"], first["form"]["asked_for_photo"]) == (
-        True,
+    assert (first["form"]["distress"], first["form"]["asked_for_photo"]) == (
+        "hurting",
         True,
     )
-    assert (second["form"]["struggling"], second["form"]["asked_for_photo"]) == (
+    assert (second["form"]["distress"], second["form"]["asked_for_photo"]) == (
+        "none",
         False,
-        False,
+    )
+
+
+def test_an_old_answer_that_says_only_struggling_reads_as_overwhelmed() -> None:
+    old = json.loads(understanding_answer())
+    del old["distress"]
+
+    struggling = read_understanding_form(json.dumps({**old, "struggling": True}))
+    calm = read_understanding_form(json.dumps({**old, "struggling": False}))
+
+    assert struggling is not None and struggling.distress == Distress.OVERWHELMED
+    assert calm is not None and calm.distress == Distress.NONE
+
+
+def test_only_overwhelmed_counts_as_overwhelmed() -> None:
+    def form(distress: Distress) -> UnderstandingForm:
+        """A form that differs only in its distress."""
+        return UnderstandingForm(
+            mood="sad",
+            intensity=MoodIntensity.HIGH,
+            cause_known=True,
+            distress=distress,
+        )
+
+    assert form(Distress.OVERWHELMED).overwhelmed
+    assert not form(Distress.HURTING).overwhelmed
+    assert not form(Distress.NONE).overwhelmed
+
+
+def test_the_steps_after_it_are_told_the_level_in_words() -> None:
+    hurting = UnderstandingForm(
+        mood="sad",
+        intensity=MoodIntensity.MEDIUM,
+        cause_known=True,
+        distress=Distress.HURTING,
+    )
+
+    assert (
+        "Distress: Hurting (talking about something painful but able to think "
+        "about it)." in describe_understanding(hurting)
     )
 
 

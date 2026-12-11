@@ -27,7 +27,7 @@ from companion.core.curiosities import (
 )
 from companion.core.due_journey_check_ins import (
     describe_due_journey_for_check_in,
-    latest_is_struggling,
+    latest_is_overwhelmed,
 )
 from companion.core.due_journeys import DueJourney, DueJourneyFinder
 from companion.core.features import FeatureService
@@ -1113,7 +1113,7 @@ class CheckInService:
         Kinds that send a Shared Photo come with the User's Shared Photos,
         and Kinds that ask a Curiosity with their due Curiosities. A Kind
         that starts the Due Journey comes with it, and is dropped when none
-        is due or the User's latest state is struggling. A
+        is due or the User's latest state is overwhelmed. A
         Curiosity is marked raised once its message counts as sent. The next
         Due Time is the one for a send or a skip, unless the chat channel
         refuses the message. Nothing is saved or sent if the User's Due Time
@@ -1549,12 +1549,12 @@ class CheckInService:
 
         Returns:
             The Due Journey; None when no offered Kind starts one, their
-            latest state is struggling, or none is due.
+            latest state is overwhelmed, or none is due.
         """
         if not any(kind.starts_due_journey for kind in plan.kinds):
             return None
         conversation_id = plan.latest_conversation_id
-        if conversation_id is not None and latest_is_struggling(
+        if conversation_id is not None and latest_is_overwhelmed(
             self._repositories.understandings.list_for_conversation(conversation_id)
         ):
             return None

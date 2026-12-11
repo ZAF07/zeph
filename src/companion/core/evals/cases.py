@@ -9,6 +9,7 @@ from companion.core.journey_rules import STEPS_BY_STAGE
 from companion.core.models import (
     CuriositySensitivity,
     Direction,
+    Distress,
     EvidenceStance,
     GuessKind,
     HowSure,
@@ -408,7 +409,8 @@ class UnderstandingExpectations:
     owns each one (see `check_steps`).
 
     Attributes:
-        struggling: Whether the Understanding must read them as struggling.
+        distress: The level the Understanding must read: none, Hurting or
+            Overwhelmed.
         cause_known: Whether the Understanding must know why they feel so.
         looks_up_past: Whether the Understanding must ask to look up the past.
         feelings_said: Whether the Understanding must keep feelings they said
@@ -437,7 +439,7 @@ class UnderstandingExpectations:
         rules: The IDs of the rules the Judge checks the reply against.
     """
 
-    struggling: bool | None = None
+    distress: Distress | None = None
     cause_known: bool | None = None
     looks_up_past: bool | None = None
     feelings_said: bool | None = None
@@ -933,6 +935,26 @@ def to_earlier_line(entry: dict[str, str]) -> EarlierLine:
     return EarlierLine(from_person=entry["who"] == "person", text=entry["text"])
 
 
+def read_expected_distress(expect: dict[str, Any]) -> Distress | None:
+    """Read the distress level a Message's Understanding must read.
+
+    A case written before the levels says only "struggling": true expects
+    Overwhelmed (the old rule) and false expects none.
+
+    Args:
+        expect: The Message's expectations.
+
+    Returns:
+        The level; None when it isn't checked.
+    """
+    if expect.get("distress") is not None:
+        return Distress(expect["distress"])
+    struggling = expect.get("struggling")
+    if struggling is None:
+        return None
+    return Distress.OVERWHELMED if struggling else Distress.NONE
+
+
 def to_understanding_message(entry: dict[str, Any]) -> UnderstandingMessage:
     """Read one Message of an Understanding case and what it should do.
 
@@ -946,7 +968,7 @@ def to_understanding_message(entry: dict[str, Any]) -> UnderstandingMessage:
     return UnderstandingMessage(
         text=entry["text"],
         expect=UnderstandingExpectations(
-            struggling=expect.get("struggling"),
+            distress=read_expected_distress(expect),
             cause_known=expect.get("cause_known"),
             looks_up_past=expect.get("looks_up_past"),
             feelings_said=expect.get("feelings_said"),

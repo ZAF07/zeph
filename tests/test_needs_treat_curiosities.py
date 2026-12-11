@@ -286,7 +286,7 @@ def test_a_reply_asks_at_most_one_curiosity(
     assert states == ["raised", "waiting"]
 
 
-def test_no_curiosity_is_offered_while_they_are_struggling(
+def test_no_curiosity_is_offered_while_they_are_overwhelmed(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -298,7 +298,7 @@ def test_no_curiosity_is_offered_while_they_are_struggling(
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
     presentation_is_due(client, chat_model, clock, scheduler, seeded_settings)
-    chat_model.script_understanding(understanding_answer(struggling=True))
+    chat_model.script_understanding(understanding_answer(distress="overwhelmed"))
     chat_model.script_casual_planner(
         casual_planner_answer(need="Think it through", bring_up=RAISE_FIRST)
     )
@@ -449,7 +449,8 @@ def test_the_casual_planner_prompt_lists_the_only_reasons_to_skip_a_curiosity(
     prompt = " ".join(seeded_settings["casual_planner_prompt"].split())
 
     assert (
-        "The only reasons to leave it out are: they are upset; they are leaving "
+        "The only reasons to leave it out are: they are Overwhelmed; they are "
+        "leaving "
         "(they said they're going: bed, work); the reply must answer something "
         "big they asked; or it's sensitive: the topic itself is painful for "
         "them, not a tired evening or a hard day."

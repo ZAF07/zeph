@@ -141,7 +141,7 @@ def describe_what_was_done(
         lead_move=casual_plan.lead_move,
         support_move=casual_plan.support_move,
         next_move=casual_plan.next_move,
-        struggling=understanding_form.struggling,
+        distress=understanding_form.distress,
         cause_known=understanding_form.cause_known,
         looked_up_past=bool(understanding_form.look_up_past),
         feelings_said=bool(understanding_form.feelings.said.strip()),

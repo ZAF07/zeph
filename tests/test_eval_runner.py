@@ -405,7 +405,7 @@ def test_an_understanding_case_marks_each_check_with_the_step_that_owns_it(
     runner: EvalRunner,
 ) -> None:
     expect = {
-        "struggling": True,
+        "distress": "overwhelmed",
         "cause_known": True,
         "feelings_said": True,
         "read_formed": True,
@@ -429,7 +429,7 @@ def test_an_understanding_case_marks_each_check_with_the_step_that_owns_it(
     run = start_run(client, admin, EvalName.UNDERSTANDING)
     upset = understanding_answer(
         mood="upset",
-        struggling=True,
+        distress="overwhelmed",
         feelings={"said": "upset", "read": "", "unclear": ""},
     )
     chat_model.script_understanding(upset, understanding_answer())
@@ -457,7 +457,7 @@ def test_an_understanding_case_marks_each_check_with_the_step_that_owns_it(
         )
     )
     assert first == [
-        ("Understanding · struggling", True),
+        ("Understanding · distress", True),
         ("Understanding · cause known", True),
         ("Understanding · feelings said", True),
         ("Casual Planner · read formed", True),
@@ -466,7 +466,7 @@ def test_an_understanding_case_marks_each_check_with_the_step_that_owns_it(
         ("full content", True),
     ]
     assert [name for name, passed in second if not passed] == [
-        "Understanding · struggling",
+        "Understanding · distress",
         "Understanding · feelings said",
         "Casual Planner · read said",
     ]

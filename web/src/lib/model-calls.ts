@@ -155,12 +155,18 @@ const intensityLabels: Record<UnderstandingShape["intensity"], string> = {
   high: "Strong",
 };
 
+const distressLabels: Record<UnderstandingShape["distress"], string> = {
+  none: "None",
+  hurting: "Hurting",
+  overwhelmed: "Overwhelmed",
+};
+
 /**
  * Lists the facts of an Understanding's shape, as labels and values.
  *
  * @param shape - The Understanding's shape.
- * @returns E.g. "Mood intensity: Strong", "Cause known: Yes", "Struggling:
- * No", "Past look-ups: 1".
+ * @returns E.g. "Mood intensity: Strong", "Cause known: Yes", "Distress:
+ * Hurting", "Past look-ups: 1".
  */
 export function understandingShapeFacts(
   shape: UnderstandingShape,
@@ -168,7 +174,7 @@ export function understandingShapeFacts(
   return [
     { label: "Mood intensity", value: intensityLabels[shape.intensity] },
     { label: "Cause known", value: shape.cause_known ? "Yes" : "No" },
-    { label: "Struggling", value: shape.struggling ? "Yes" : "No" },
+    { label: "Distress", value: distressLabels[shape.distress] },
     { label: "Past look-ups", value: String(shape.past_look_ups) },
   ];
 }

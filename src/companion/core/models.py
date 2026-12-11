@@ -1118,6 +1118,20 @@ class MoodIntensity(StrEnum):
     HIGH = "high"
 
 
+class Distress(StrEnum):
+    """How much pain a User is in right now, as the Understanding reads it.
+
+    Hurting: talking about something painful but able to think about it;
+    Zeph acknowledges it and carries on. Overwhelmed: flooded right now
+    (too much, panic, can't think, or a fresh shock even if they sound
+    calm); Zeph only stays with them.
+    """
+
+    NONE = "none"
+    HURTING = "hurting"
+    OVERWHELMED = "overwhelmed"
+
+
 class ThreadReaction(StrEnum):
     """How the User took it when the Companion brought up a Life Thread or Curiosity."""
 
@@ -2059,8 +2073,7 @@ class UnderstandingForm:
         wants: What they want from Zeph: said, read and unclear.
         cause_known: Whether the Companion knows why they feel that way.
         look_up_past: Phrases to search older Summaries with.
-        struggling: Whether the User is struggling: upset, scared, grieving
-            or hurting.
+        distress: How much pain they are in: none, Hurting or Overwhelmed.
         asked_for_photo: Whether they asked to see one of their Shared
             Photos.
     """
@@ -2073,8 +2086,17 @@ class UnderstandingForm:
     feelings: SaidReadUnclear = SaidReadUnclear()
     wants: SaidReadUnclear = SaidReadUnclear()
     look_up_past: tuple[str, ...] = ()
-    struggling: bool = False
+    distress: Distress = Distress.NONE
     asked_for_photo: bool = False
+
+    @property
+    def overwhelmed(self) -> bool:
+        """Say whether the User is Overwhelmed, which every holding-back rule reads.
+
+        Returns:
+            True only for Overwhelmed; Hurting carries on as usual.
+        """
+        return self.distress == Distress.OVERWHELMED
 
 
 @dataclass(frozen=True)
@@ -3388,7 +3410,7 @@ class DirectionRecord:
             for none, or once that Journey is deleted.
         held_journey_id: The Journey this Casual reply holds: one that was
             under way when code went Casual because they were upset
-            (struggling, or the Safeguard set off), kept until the Director
+            (Overwhelmed, or the Safeguard set off), kept until the Director
             goes back to it or it can't be picked; None for none.
     """
 
@@ -3448,11 +3470,13 @@ class NotNowReason(StrEnum):
 
     Holding back means the reply goes Casual with the Journey held. A light
     mood, a short reply, the late hour or earlier plans that held back are
-    never reasons.
+    never reasons. Overwhelmed counts only while the Understanding reads them
+    as Overwhelmed.
     """
 
     ASKED_TO_STOP = "asked_to_stop"
     URGENT_NEW_TOPIC = "urgent_new_topic"
+    OVERWHELMED = "overwhelmed"
 
 
 @dataclass(frozen=True)
@@ -3876,18 +3900,18 @@ class UnderstandingShape:
     """The shape of an Understanding, kept for every User. Never any words.
 
     When the Understanding call failed or couldn't be read, it is the
-    fallback the reply followed: low, cause known, not struggling.
+    fallback the reply followed: low, cause known, no distress.
 
     Attributes:
         intensity: How strongly the User seemed to feel their mood.
         cause_known: Whether the Companion knew why they felt that way.
-        struggling: Whether they seemed to be struggling.
+        distress: How much pain they seemed to be in.
         past_look_ups: How many phrases older Summaries were searched with.
     """
 
     intensity: MoodIntensity
     cause_known: bool
-    struggling: bool
+    distress: Distress
     past_look_ups: int
 
 

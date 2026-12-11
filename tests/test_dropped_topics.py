@@ -97,7 +97,7 @@ def test_the_reply_is_told_the_dropped_topics_among_their_boundaries(
     )
 
 
-def test_dropped_topics_are_shown_while_struggling_and_with_curiosities_off(
+def test_dropped_topics_are_shown_while_overwhelmed_and_with_curiosities_off(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -109,12 +109,12 @@ def test_dropped_topics_are_shown_while_struggling_and_with_curiosities_off(
     connect_telegram(client, auth_verifier, chat_channel)
     drop_the_presentation(client, chat_model, clock, scheduler, seeded_settings)
 
-    chat_model.script_understanding(understanding_answer(struggling=True))
-    struggling = casual_planner_sees(client, chat_model, "it's all too much")
+    chat_model.script_understanding(understanding_answer(distress="overwhelmed"))
+    overwhelmed = casual_planner_sees(client, chat_model, "it's all too much")
     switch_for_everyone(
         client, owner_headers(client, auth_verifier), "curiosities", False
     )
     switched_off = casual_planner_sees(client, chat_model, "anyway")
 
-    for saw in (struggling, switched_off):
+    for saw in (overwhelmed, switched_off):
         assert f"{DROPPED_TOPICS_HEADER}\n- {PRESENTATION}" in saw

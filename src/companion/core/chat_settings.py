@@ -538,7 +538,7 @@ class ReplySettingsTools:
         return (
             f"You are now {DIRECTNESS_WORDS[directness]}. Whatever the setting, "
             f"you give your view when they ask, and take care when they are "
-            f"struggling. {TELL_THEM}"
+            f"overwhelmed. {TELL_THEM}"
         )
 
     def _list_memories(self, arguments: dict[str, Any]) -> str:

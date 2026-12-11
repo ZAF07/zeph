@@ -4,7 +4,7 @@ from uuid import UUID, uuid4
 
 from companion.core.direction_rules import (
     KEPT_DRIFTING_REASON,
-    STRUGGLING_REASON,
+    OVERWHELMED_REASON,
     DirectionChoice,
     DueFacts,
     ListingFacts,
@@ -40,7 +40,7 @@ USER_ID = uuid4()
 CONVERSATION_ID = uuid4()
 
 
-def casual(reason: str = STRUGGLING_REASON) -> DirectionChoice:
+def casual(reason: str = OVERWHELMED_REASON) -> DirectionChoice:
     """A Casual choice."""
     return DirectionChoice(Direction.CASUAL, None, reason)
 

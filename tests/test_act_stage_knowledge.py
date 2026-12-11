@@ -154,7 +154,7 @@ def test_a_point_naming_a_practice_is_dropped_while_they_struggle(
     world: World, tmp_path: Path
 ) -> None:
     picking_on_rejection_sensitivity(world, tmp_path)
-    world.chat_model.script_understanding(understanding_answer(struggling=True))
+    world.chat_model.script_understanding(understanding_answer(distress="overwhelmed"))
 
     take_act_step(
         world,

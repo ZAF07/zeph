@@ -2409,7 +2409,7 @@ CORE_SERVICES: tuple[CoreService, ...] = (
             "Picks what the reply is for: Casual, or one Journey’s stage "
             "(Understand, Reflect or Act), with a one-line reason. It sees "
             "only a short list of Journeys, never their step details. Code "
-            "goes Casual without asking it when the User is struggling or "
+            "goes Casual without asking it when the User is Overwhelmed or "
             "has no Journey to pick."
         ),
         prompt_key=CONVERSATION_DIRECTOR_PROMPT.key,

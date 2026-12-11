@@ -165,7 +165,7 @@ def understanding_answer() -> str:
             "intensity": "low",
             "wants": no_view,
             "cause_known": True,
-            "struggling": False,
+            "distress": "none",
             "asked_for_photo": False,
             "look_up_past": [],
         }

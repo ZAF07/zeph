@@ -124,7 +124,7 @@ def test_not_when_reaches_the_planner_at_every_tier() -> None:
 def test_the_reply_gets_the_point_and_never_say_lines_but_no_raw_item() -> None:
     entry = should_statements()
 
-    written = format_knowledge_for_reply(lookup_of(entry), [entry], struggling=False)
+    written = format_knowledge_for_reply(lookup_of(entry), [entry], overwhelmed=False)
 
     assert POINT in written
     assert "without changing what it says" in written
@@ -139,7 +139,7 @@ def test_a_chosen_claim_reaches_the_reply_with_its_sources_and_how_sure() -> Non
     chosen = (ChosenClaim(version_id=entry.version_id, number=1),)
 
     written = format_knowledge_for_reply(
-        lookup_of(entry, claims=chosen), [entry], struggling=False
+        lookup_of(entry, claims=chosen), [entry], overwhelmed=False
     )
 
     assert f"- {CLAIM} (how sure: mixed evidence). Sources: {SOURCE}" in written
@@ -150,12 +150,12 @@ def test_a_point_that_names_an_idea_is_dropped_while_they_struggle() -> None:
     entry = should_statements()
 
     flagged = format_knowledge_for_reply(
-        lookup_of(entry, names_idea=True), [entry], struggling=True
+        lookup_of(entry, names_idea=True), [entry], overwhelmed=True
     )
     by_name = format_knowledge_for_reply(
         lookup_of(entry, point="Tell them about should statements."),
         [entry],
-        struggling=True,
+        overwhelmed=True,
     )
 
     assert flagged == ""
@@ -167,7 +167,7 @@ def test_claims_they_asked_about_still_go_when_the_point_is_dropped() -> None:
     chosen = (ChosenClaim(version_id=entry.version_id, number=1),)
 
     written = format_knowledge_for_reply(
-        lookup_of(entry, names_idea=True, claims=chosen), [entry], struggling=True
+        lookup_of(entry, names_idea=True, claims=chosen), [entry], overwhelmed=True
     )
 
     assert POINT not in written
@@ -178,16 +178,16 @@ def test_claims_they_asked_about_still_go_when_the_point_is_dropped() -> None:
 def test_a_point_that_only_shapes_a_question_stays_while_they_struggle() -> None:
     entry = should_statements()
 
-    written = format_knowledge_for_reply(lookup_of(entry), [entry], struggling=True)
+    written = format_knowledge_for_reply(lookup_of(entry), [entry], overwhelmed=True)
 
     assert POINT in written
 
 
-def test_a_point_that_names_an_idea_stays_when_they_are_not_struggling() -> None:
+def test_a_point_that_names_an_idea_stays_when_they_are_not_overwhelmed() -> None:
     entry = should_statements()
 
     written = format_knowledge_for_reply(
-        lookup_of(entry, names_idea=True), [entry], struggling=False
+        lookup_of(entry, names_idea=True), [entry], overwhelmed=False
     )
 
     assert POINT in written

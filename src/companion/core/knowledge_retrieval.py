@@ -548,21 +548,21 @@ def chosen_claim_lines(
 
 
 def format_knowledge_for_reply(
-    lookup: KnowledgeLookup, entries: Sequence[KnowledgeEntry], struggling: bool
+    lookup: KnowledgeLookup, entries: Sequence[KnowledgeEntry], overwhelmed: bool
 ) -> str:
     """Write the Knowledge the Reply Brief carries: the Planner's point.
 
     The reply never gets a raw entry. It gets the Planner's point, the
     "never say" lines of the entries behind it and, when the User asked
     where an idea comes from, the claims chosen with their sources and how
-    sure each is. While the User is struggling a point that names an idea
+    sure each is. While the User is overwhelmed a point that names an idea
     is dropped; a point that only shapes a question stays, and claims they
     asked about still go.
 
     Args:
         lookup: What the Planner chose.
         entries: The chosen entries still published.
-        struggling: Whether the Understanding found the User struggling.
+        overwhelmed: Whether the Understanding found the User overwhelmed.
 
     Returns:
         The Knowledge for the reply's guidance; "" when there is no point
@@ -571,7 +571,7 @@ def format_knowledge_for_reply(
     """
     if not entries:
         return ""
-    point = "" if struggling and point_names_an_idea(lookup) else lookup.point
+    point = "" if overwhelmed and point_names_an_idea(lookup) else lookup.point
     claim_lines = chosen_claim_lines(lookup.claims, entries)
     if not point and not claim_lines:
         return ""
@@ -721,7 +721,7 @@ class KnowledgeRetrieval:
         )
 
     def recall_point(
-        self, snapshot: UserSnapshot, lookup: KnowledgeLookup | None, struggling: bool
+        self, snapshot: UserSnapshot, lookup: KnowledgeLookup | None, overwhelmed: bool
     ) -> str:
         """Write the Knowledge a Planner chose as the Reply Brief carries it.
 
@@ -733,7 +733,7 @@ class KnowledgeRetrieval:
         Args:
             snapshot: The User being replied to.
             lookup: What the Planner chose; None for none.
-            struggling: Whether the Understanding found the User struggling.
+            overwhelmed: Whether the Understanding found the User overwhelmed.
 
         Returns:
             The knowledge point for the reply's guidance; "" if none.
@@ -743,4 +743,4 @@ class KnowledgeRetrieval:
         entries = self._repositories.knowledge_base.published(
             [chosen.version_id for chosen in lookup.entries]
         )
-        return format_knowledge_for_reply(lookup, entries, struggling)
+        return format_knowledge_for_reply(lookup, entries, overwhelmed)

@@ -600,3 +600,42 @@ Without them, the planner never gives a "not now" reason and keeps holding back,
 - **Pattern prompt**: the paragraph on what "Occasion: …", "Occasion: none", "Occasion: not noted" and "Same moment as [n]" mean; "Do three things"; the new step 2 (which new Observations tell the same moment); step 3's rule of at least 2 separate Occasions from any Conversations, both possibly from the one that just ended; and `"same_occasions"` in the JSON shape.
 
 0177 also deletes the setting `formulations_open_per_user` (its stored value is logged first: `docker compose logs backend | grep "retired setting"`).
+
+### 0178: Hurting vs Overwhelmed (11 Dec 2026)
+
+0178 changes six prompts (moment-to-journey issue 02): `understanding_prompt`, `conversation_director_prompt`, `casual_planner_prompt` and the three Stage Planner prompts. Each reloads only if you never edited it. It also reloads five Understanding Eval Cases that expected "struggling" (unless you edited them).
+
+Prod is at 0175 (checked 11 Dec 2026, read-only). The Director, Casual Planner, Reflect and Act prompts equal the seeds 0178 replaces (`0b2399d0…`, `8ee524cc…`, `082ded95…`, `e2c8bb5e…`), so they reload. Nothing to merge for those. Two are your own and are kept. Merge these by hand after the deploy (step 6), in Dashboard → Platform Settings:
+
+**Understanding prompt** (stored hash `0aac34ed…`):
+
+1. Replace the whole `## struggling` section (from "## struggling" to "…defining someone by past struggles.") with:
+
+   > ## distress
+   >
+   > How much pain they are in right now: "none", "hurting" or "overwhelmed".
+   >
+   > - "hurting": they are talking about something painful but can still think about it, e.g. "my daughter and my twin never gave back, I'm giving up on them", "it stings that she cancelled again, I keep wondering if it's me", "I'm gutted I didn't get the job".
+   > - "overwhelmed": they are flooded right now and can't think it through, e.g. "I can't stop crying, everything's falling apart", "this is too much", "I can't breathe, my heart's racing", "I can't think straight". Also a recent shock, such as a death that morning or a diagnosis today, even if they sound calm ("my dad died this morning. I'm ok, just sorting the paperwork").
+   > - "none": nothing painful, or only small passing feelings ("traffic was bad, so annoyed").
+   >
+   > Borderline: "terrified about my exam tomorrow, what if I blank" is hurting (scared but thinking about it); "my dog died last month and today I miss him" is hurting (sad, not a fresh shock); "I don't know what to do anymore, I can't cope" is overwhelmed. When unsure between hurting and overwhelmed, answer "hurting". Read it again on every message: they can slide from hurting into overwhelmed, or calm down.
+
+2. In the answer format, change `"struggling": true | false,` to `"distress": "none" | "hurting" | "overwhelmed",`.
+
+Until you do, the model keeps answering "struggling", and code reads `"struggling": true` as Overwhelmed. So Zeph stays as careful as before (any pain still holds it back), and Hurting never happens.
+
+**Understand Stage Planner prompt** (stored hash `dd10b8fd…`):
+
+1. Under OPENINGS AND "NOT NOW", after the `"urgent_new_topic"` line, add:
+
+   >   - "overwhelmed": the Understanding says Overwhelmed (flooded right now). Code checks it: given at any other level, it counts as no reason.
+
+2. Right after that, before the line starting "- Never reasons to hold back:", add:
+
+   > - Hurting (painful but they can think about it) is never a reason to hold back: acknowledge it in a line, then carry on with the step, your view and their usual directness, e.g. "That's a lot to carry, giving that much and getting nothing back. Is it mostly them two, or has it happened with other people as well?"
+
+3. Under MOVES AND KNOWLEDGE, in the "point_names_idea" line, change "While they are struggling" to "While they are Overwhelmed".
+4. Under ANSWER FORMAT, change `"not_now_reason": null | "asked_to_stop" | "urgent_new_topic"` to `"not_now_reason": null | "asked_to_stop" | "urgent_new_topic" | "overwhelmed"`.
+
+Without them, the Understand planner isn't told that Hurting is no reason to hold back. Code still sends a plan that holds back without a valid reason back once, then to Casual, logged.

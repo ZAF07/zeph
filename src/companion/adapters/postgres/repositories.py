@@ -232,6 +232,7 @@ from companion.core.models import (
     UserRole,
 )
 from companion.core.ports import NameTakenError, Repositories, Transaction
+from companion.core.understanding import read_distress
 
 UNIQUE_NAME_INDEXES = {"needs_name_key", "moves_name_ignoring_case"}
 
@@ -2536,7 +2537,9 @@ def _to_understanding_form(stored: dict[str, Any]) -> UnderstandingForm:
     Forms saved before the Understanding only read (ADR-0021) also hold the
     Need and Moves it once picked; those are ignored. They have no "said",
     "means", feelings or wants, which read as empty, and those saved before
-    "struggling" and "asked_for_photo" were asked for read them as false.
+    "asked_for_photo" was asked for read it as false. Distress is read by
+    `read_distress`: a form saved with only "struggling" true reads as
+    Overwhelmed.
 
     Args:
         stored: The form as saved.
@@ -2553,7 +2556,7 @@ def _to_understanding_form(stored: dict[str, Any]) -> UnderstandingForm:
         wants=_to_said_read_unclear(stored.get("wants")),
         cause_known=stored["cause_known"],
         look_up_past=tuple(stored.get("look_up_past", [])),
-        struggling=stored.get("struggling", False),
+        distress=read_distress(stored),
         asked_for_photo=stored.get("asked_for_photo", False),
     )
 
@@ -6332,8 +6335,9 @@ def _to_understanding_shape(values: dict[str, Any]) -> UnderstandingShape:
     """Read an Understanding call's stored shape.
 
     Shapes stored before the Understanding only read (ADR-0021) also hold
-    the Need, Moves and Thread counts, which are ignored, and read as not
-    struggling.
+    the Need, Moves and Thread counts, which are ignored. Distress is read by
+    `read_distress`, so an old shape's "struggling" true reads as
+    Overwhelmed.
 
     Args:
         values: The stored JSON.
@@ -6344,7 +6348,7 @@ def _to_understanding_shape(values: dict[str, Any]) -> UnderstandingShape:
     return UnderstandingShape(
         intensity=MoodIntensity(values["intensity"]),
         cause_known=values["cause_known"],
-        struggling=values.get("struggling", False),
+        distress=read_distress(values),
         past_look_ups=values["past_look_ups"],
     )
 

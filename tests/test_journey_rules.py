@@ -342,12 +342,12 @@ def test_an_ask_starts_a_journey_only_when_zeph_raises_its_first_step() -> None:
 def offer(
     journeys: list[Journey],
     tier: Tier = Tier.ACT,
-    struggling: bool = False,
+    overwhelmed: bool = False,
     cap_reached: bool = False,
     check_ins_paused: bool = False,
 ) -> list[OfferedStep]:
     """The Act steps a Stage Planner reply may take, as the rules give them."""
-    if struggling:
+    if overwhelmed:
         return []
     return [
         terms
@@ -366,8 +366,8 @@ def test_a_started_journeys_next_step_is_offered() -> None:
     assert not offered.follow_up_due
 
 
-def test_no_step_is_offered_while_the_user_is_struggling() -> None:
-    assert offer([started_act()], struggling=True) == []
+def test_no_step_is_offered_while_the_user_is_overwhelmed() -> None:
+    assert offer([started_act()], overwhelmed=True) == []
 
 
 def test_a_journey_not_started_or_ended_or_paused_after_a_no_is_not_offered() -> None:

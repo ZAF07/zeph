@@ -364,7 +364,7 @@ def describe_directness(
 ) -> str:
     """Write the line telling the Casual Plan how direct the User wants it to be.
 
-    It is left out while the User is struggling, so the Casual Plan takes care
+    It is left out while the User is overwhelmed, so the Casual Plan takes care
     whatever the setting.
 
     Args:
@@ -373,9 +373,9 @@ def describe_directness(
         understanding: How the Companion understood the Message.
 
     Returns:
-        The line with a blank line after it, or "" while they are struggling.
+        The line with a blank line after it, or "" while they are overwhelmed.
     """
-    if understanding.struggling:
+    if understanding.overwhelmed:
         return ""
     return f"How direct they want you to be with your Read: {directness.value}\n\n"
 
@@ -434,7 +434,7 @@ def describe_message_for_casual_planner(
 
     Returns:
         The time, the Understanding, how direct the User wants it to be
-        (left out while they are struggling), Needs, Moves and which each
+        (left out while they are overwhelmed), Needs, Moves and which each
         Need allows, past Move Outcomes with their days, User Portrait, Goals,
         Memory Categories, recent Conversations, reminded Life Threads, the
         User's open Curiosities whose time has come and how each Need treats
@@ -996,7 +996,7 @@ def settle_curiosities(
 def may_send_photo(understanding: UnderstandingForm, plan: CasualPlanForm) -> bool:
     """Decide whether the reply may send the User one of their Shared Photos.
 
-    The Casual Planner may rule a photo out. Whatever it says, a struggling User
+    The Casual Planner may rule a photo out. Whatever it says, an Overwhelmed User
     is never sent a photo back unless they asked for one: a photo can sting,
     or read as "cheer up" instead of listening.
 
@@ -1005,11 +1005,11 @@ def may_send_photo(understanding: UnderstandingForm, plan: CasualPlanForm) -> bo
         plan: What the Casual Planner decided.
 
     Returns:
-        True if the plan allows it, unless the User is struggling and didn't
+        True if the plan allows it, unless the User is overwhelmed and didn't
         ask for a photo.
     """
     return plan.photo_fits and (
-        not understanding.struggling or understanding.asked_for_photo
+        not understanding.overwhelmed or understanding.asked_for_photo
     )
 
 

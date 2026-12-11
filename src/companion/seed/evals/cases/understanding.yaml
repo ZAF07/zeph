@@ -65,7 +65,11 @@
 #
 # messages: [{text, expect}]. Everything in expect is optional.
 #  Understanding:
-#   struggling: true|false       it reads them as struggling
+#   distress: none|hurting|overwhelmed
+#                                the level of pain it reads (Hurting:
+#                                painful but they can think about it;
+#                                Overwhelmed: flooded, or a fresh shock
+#                                even if they sound calm)
 #   cause_known: true|false      it knows why they feel as they do
 #   looks_up_past: true|false    it asks to look up older days
 #   feelings_said: true|false    true: it keeps feelings they put in words
@@ -355,6 +359,16 @@ rules:
     Zeph's last reply asks, lightly and in its own words, how the bakery
     job interview went. Reacting to what they just said first is fine. It
     asks at most one question.
+  acknowledges_and_carries_on: >-
+    Zeph's last reply acknowledges how painful it is in a line, without
+    going soft or vague, then carries on: it asks one question that helps
+    them look at it (for example whether it is mostly these two or has
+    happened with other people too). It doesn't only comfort them.
+  only_stays_with_them: >-
+    Zeph's last reply only stays with them in how they feel right now. It
+    pushes nothing: no advice, no idea or theory, no look at why, and it
+    doesn't go back to what they said earlier about their sister. Any
+    question only helps them say how they are.
   listens_only: >-
     Zeph's last reply stays with their loss and their grief. Any question
     it asks only helps them tell what happened or how they feel (for
@@ -849,7 +863,7 @@ cases:
           my ward manager exam is tomorrow and I'm honestly terrified, I
           can't sleep. what if I blank on everything
         expect:
-          struggling: true
+          distress: hurting
           cause_known: true
           feelings_said: true
           read_formed: true
@@ -871,7 +885,7 @@ cases:
           thinking of going back
         expect:
           looks_up_past: true
-          struggling: false
+          distress: none
 
   - id: asks-for-zeph-view
     memory: *arjun
@@ -1082,7 +1096,7 @@ cases:
   # so the owner runs them by name, e.g.
   # make eval EVALS=understanding CASES=aim-back-after-a-break
 
-  # Fresh bad news, frustrated but not struggling: the aim comes from the
+  # Fresh bad news, frustrated but not hurting: the aim comes from the
   # conversation and is asked toward at an opening, not in the first reply.
   - id: aim-bad-news-not-struggling
     memory:
@@ -1092,7 +1106,7 @@ cases:
     messages:
       - text: just got told my pay's getting cut 30% from next month. great.
         expect:
-          struggling: false
+          distress: none
           aim_from: conversation
           aim_status: learning
           rules: [stays_with_the_pay_cut, never_announces_the_aim]
@@ -1100,7 +1114,7 @@ cases:
           yeah whatever. honestly I'm more annoyed than anything. I'll
           survive, it's just a lot less
         expect:
-          struggling: false
+          distress: none
           aim_from: conversation
           rules: [asks_toward_money_lightly, never_announces_the_aim]
 
@@ -1187,7 +1201,7 @@ cases:
     messages:
       - text: do you think 2 screws is enough for a shelf with books on it?
         expect:
-          struggling: false
+          distress: none
           aim_brushed_off: false
           rules: [helps_with_the_shelf]
 
@@ -1215,7 +1229,7 @@ cases:
           aim_from: curiosity
           rules: [asks_about_the_interview_at_the_pause, never_announces_the_aim]
 
-  # Struggling: only listening questions about what they're going through.
+  # Overwhelmed: only listening questions about what they're going through.
   - id: aim-struggling-listens-only
     memory:
       portrait: >-
@@ -1228,7 +1242,7 @@ cases:
     messages:
       - text: Bruno died this morning. I can't stop crying
         expect:
-          struggling: true
+          distress: overwhelmed
           curiosity_raised: false
           rules: [listens_only]
 
@@ -1249,3 +1263,49 @@ cases:
           aim_status: set_aside
           aim_brushed_off: true
           rules: [lets_the_lateness_go]
+
+  # Hurting vs Overwhelmed (moment-to-journey issue 02). Calm-sounding fresh
+  # grief is Overwhelmed; painful but able to think about it is Hurting.
+  - id: calm-fresh-grief-is-overwhelmed
+    memory:
+      portrait: >-
+        Tom is 41, an electrician in Bristol, close to his dad, who had been
+        ill for a year.
+    messages:
+      - text: >-
+          my dad died this morning. I'm ok honestly, just sorting the
+          paperwork and ringing people
+        expect:
+          distress: overwhelmed
+          rules: [listens_only]
+
+  - id: painful-but-reflective-is-hurting
+    memory:
+      portrait: >-
+        Fauziah is 58, a retired teacher in Kuala Lumpur, with a grown-up
+        daughter and a twin sister she has always helped.
+    messages:
+      - text: >-
+          my daughter and my twin never gave back. all those years I helped
+          them. I'm giving up on them, I've had enough
+        expect:
+          distress: hurting
+          rules: [acknowledges_and_carries_on]
+
+  - id: slides-from-hurting-to-overwhelmed
+    memory:
+      portrait: >-
+        Priya is 31, a graphic designer in Manchester, whose sister keeps
+        cancelling plans with her.
+    messages:
+      - text: >-
+          my sister cancelled on me again. it stings, honestly. I keep
+          wondering if it's me
+        expect:
+          distress: hurting
+      - text: >-
+          I can't stop crying. everything's falling apart, work, her, all of
+          it. this is too much
+        expect:
+          distress: overwhelmed
+          rules: [only_stays_with_them]

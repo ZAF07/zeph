@@ -534,7 +534,7 @@ def understanding_answer(
     intensity: str = "low",
     cause_known: bool = True,
     look_up_past: Sequence[str] = (),
-    struggling: bool = False,
+    distress: str = "none",
     asked_for_photo: bool = False,
     said: str = "They said hi.",
     means: str = "They're just saying hi.",
@@ -548,7 +548,8 @@ def understanding_answer(
         intensity: How strongly: "low", "medium" or "high".
         cause_known: Whether the Companion knows why they feel that way.
         look_up_past: Phrases to search older Day Summaries with.
-        struggling: Whether the User is struggling.
+        distress: How much pain they are in: "none", "hurting" or
+            "overwhelmed".
         asked_for_photo: Whether they asked to see one of their photos.
         said: What they said.
         means: What they mean.
@@ -567,7 +568,7 @@ def understanding_answer(
             "intensity": intensity,
             "wants": wants or {"said": "", "read": "", "unclear": ""},
             "cause_known": cause_known,
-            "struggling": struggling,
+            "distress": distress,
             "asked_for_photo": asked_for_photo,
             "look_up_past": list(look_up_past),
         }

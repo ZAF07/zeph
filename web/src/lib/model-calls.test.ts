@@ -58,17 +58,17 @@ describe("model call labels", () => {
     );
   });
 
-  it("writes an Understanding's intensity, cause, struggling and look-ups", () => {
+  it("writes an Understanding's intensity, cause, distress and look-ups", () => {
     const facts = understandingShapeFacts({
       intensity: "high",
       cause_known: true,
-      struggling: false,
+      distress: "hurting",
       past_look_ups: 1,
     });
     expect(facts).toEqual([
       { label: "Mood intensity", value: "Strong" },
       { label: "Cause known", value: "Yes" },
-      { label: "Struggling", value: "No" },
+      { label: "Distress", value: "Hurting" },
       { label: "Past look-ups", value: "1" },
     ]);
   });

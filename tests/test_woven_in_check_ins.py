@@ -264,7 +264,7 @@ def assert_no_check_in_offered(
     assert admin_log(client, auth_verifier) == []
 
 
-def test_no_check_in_is_offered_while_the_user_is_struggling(
+def test_no_check_in_is_offered_while_the_user_is_overwhelmed(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -273,7 +273,7 @@ def test_no_check_in_is_offered_while_the_user_is_struggling(
 ) -> None:
     headers = set_up_user_with_check_ins(client, auth_verifier, chat_channel)
     open_a_conversation_until_due(client, chat_model, chat_channel, clock)
-    chat_model.script_understanding(understanding_answer(struggling=True))
+    chat_model.script_understanding(understanding_answer(distress="overwhelmed"))
     chat_model.script_casual_planner(weave_plan())
     chat_model.script("I'm here. that sounds really hard.")
 
@@ -799,7 +799,7 @@ def test_a_check_in_now_is_woven_in_past_the_pause_and_the_feature_switch(
     assert client.get("/api/check-ins", headers=headers).json()["paused"] is True
 
 
-def test_a_check_in_now_is_never_woven_in_while_the_user_is_struggling(
+def test_a_check_in_now_is_never_woven_in_while_the_user_is_overwhelmed(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -809,7 +809,7 @@ def test_a_check_in_now_is_never_woven_in_while_the_user_is_struggling(
     _, admin, _ = chat_then_check_in_now(
         client, auth_verifier, chat_channel, chat_model, clock
     )
-    chat_model.script_understanding(understanding_answer(struggling=True))
+    chat_model.script_understanding(understanding_answer(distress="overwhelmed"))
     chat_model.script_casual_planner(weave_plan())
     chat_model.script("I'm here. that sounds really hard.")
 

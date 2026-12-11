@@ -159,14 +159,14 @@ def test_shared_photos_not_picked_for_the_message_are_not_shown_or_offered(
     assert send_photo_tools(call) == []
 
 
-def test_a_struggling_user_who_did_not_ask_is_not_offered_their_photo(
+def test_an_overwhelmed_user_who_did_not_ask_is_not_offered_their_photo(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
     chat_model: ScriptedChatModel,
 ) -> None:
     connect_maya_with_a_shared_cat(client, auth_verifier, chat_channel)
-    chat_model.script_understanding(understanding_answer(struggling=True))
+    chat_model.script_understanding(understanding_answer(distress="overwhelmed"))
     chat_model.script_casual_planner(
         casual_planner_answer(memory_categories=["Shared Photos"])
     )
@@ -183,7 +183,7 @@ def test_a_struggling_user_who_did_not_ask_is_not_offered_their_photo(
     assert chat_channel.sent_photos == []
 
 
-def test_a_struggling_user_who_asks_for_their_photo_is_offered_it(
+def test_an_overwhelmed_user_who_asks_for_their_photo_is_offered_it(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -191,7 +191,7 @@ def test_a_struggling_user_who_asks_for_their_photo_is_offered_it(
 ) -> None:
     connect_maya_with_a_shared_cat(client, auth_verifier, chat_channel)
     chat_model.script_understanding(
-        understanding_answer(struggling=True, asked_for_photo=True)
+        understanding_answer(distress="overwhelmed", asked_for_photo=True)
     )
     chat_model.script_casual_planner(
         casual_planner_answer(memory_categories=["Shared Photos"])
@@ -212,7 +212,7 @@ def test_a_struggling_user_who_asks_for_their_photo_is_offered_it(
     ]
 
 
-def test_the_casual_planner_can_rule_out_a_photo_for_a_user_who_is_not_struggling(
+def test_the_casual_planner_can_rule_out_a_photo_for_a_user_who_is_not_overwhelmed(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
