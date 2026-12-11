@@ -235,13 +235,14 @@ def plan_or_hold_back(
     description: str,
     journey_id: UUID,
     must_move: bool,
-    overwhelmed: bool = False,
+    overwhelmed: bool,
 ) -> StagePlanForm | HeldBack | None:
     """Ask a Stage Planner for a plan that moves the step or validly holds back.
 
     A plan with no valid "not now" reason (`valid_not_now_reason`) that
     doesn't move the step is asked for once more, with a note; if it still
-    doesn't, the Journey is held back without a valid reason.
+    doesn't, the Journey is held back without a valid reason. A plan that is
+    used never carries a "not now" reason.
 
     Args:
         ask_planner: Makes the planner's call with a description and reads

@@ -70,7 +70,7 @@ def test_a_moving_plan_is_used_as_is_with_one_call() -> None:
     moving = StagePlanForm(step_aim=MOVING_AIM, lead_move="Get curious")
     given, ask = scripted(moving)
 
-    assert plan_or_hold_back(ask, "plan it", uuid4(), True) == moving
+    assert plan_or_hold_back(ask, "plan it", uuid4(), True, overwhelmed=False) == moving
     assert given == ["plan it"]
 
 
@@ -80,7 +80,7 @@ def test_a_valid_not_now_holds_the_journey_back() -> None:
         StagePlanForm(step_aim=HOLDING_AIM, not_now_reason=NotNowReason.ASKED_TO_STOP)
     )
 
-    held = plan_or_hold_back(ask, "plan it", journey_id, True)
+    held = plan_or_hold_back(ask, "plan it", journey_id, True, overwhelmed=False)
 
     assert held == HeldBack(journey_id, NotNowReason.ASKED_TO_STOP)
     assert len(given) == 1
@@ -90,7 +90,7 @@ def test_a_hold_back_with_no_reason_is_asked_once_more_and_a_move_is_used() -> N
     moving = StagePlanForm(step_aim=MOVING_AIM, lead_move="Get curious")
     given, ask = scripted(StagePlanForm(step_aim=HOLDING_AIM), moving)
 
-    assert plan_or_hold_back(ask, "plan it", uuid4(), True) == moving
+    assert plan_or_hold_back(ask, "plan it", uuid4(), True, overwhelmed=False) == moving
     assert given[1].startswith("plan it\n\n")
     assert HOLDING_AIM in given[1]
     assert "asked_to_stop, urgent_new_topic or overwhelmed" in given[1]
@@ -128,7 +128,7 @@ def test_overwhelmed_twice_when_they_are_not_counts_as_no_valid_reason() -> None
     )
     _, ask = scripted(overwhelmed_hold, overwhelmed_hold)
 
-    held = plan_or_hold_back(ask, "plan it", journey_id, True)
+    held = plan_or_hold_back(ask, "plan it", journey_id, True, overwhelmed=False)
 
     assert held == HeldBack(journey_id, None)
 
@@ -141,7 +141,7 @@ def test_holding_back_twice_with_no_reason_holds_it_back_without_one() -> None:
     journey_id = uuid4()
     _, ask = scripted(StagePlanForm(step_aim=HOLDING_AIM), None)
 
-    held = plan_or_hold_back(ask, "plan it", journey_id, True)
+    held = plan_or_hold_back(ask, "plan it", journey_id, True, overwhelmed=False)
 
     assert held == HeldBack(journey_id, None)
 
@@ -149,7 +149,7 @@ def test_holding_back_twice_with_no_reason_holds_it_back_without_one() -> None:
 def test_a_failed_first_call_is_left_to_the_fallback_aim() -> None:
     given, ask = scripted(None)
 
-    assert plan_or_hold_back(ask, "plan it", uuid4(), True) is None
+    assert plan_or_hold_back(ask, "plan it", uuid4(), True, overwhelmed=False) is None
     assert len(given) == 1
 
 
@@ -157,7 +157,9 @@ def test_a_plan_is_not_held_to_moving_when_it_may_not_take_the_step() -> None:
     holding = StagePlanForm(step_aim=HOLDING_AIM)
     _, ask = scripted(holding)
 
-    assert plan_or_hold_back(ask, "plan it", uuid4(), False) == holding
+    assert (
+        plan_or_hold_back(ask, "plan it", uuid4(), False, overwhelmed=False) == holding
+    )
 
 
 def test_only_offered_moves_and_a_step_open_now_hold_a_plan_to_moving() -> None:
