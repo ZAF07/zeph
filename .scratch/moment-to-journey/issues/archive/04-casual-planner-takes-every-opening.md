@@ -1,6 +1,6 @@
 # 04 — Casual Planner takes every Opening
 
-Status: in-progress
+Status: completed
 Type: feature
 Track: A
 Blocked by: conversation-director 22
@@ -25,19 +25,19 @@ The Casual Planner stops waiting. At every Opening it asks toward its aim, unles
 
 ## Acceptance criteria
 
-- [ ] Casual Planner prompt has the shared Opening examples and the rewritten Learning Aim rule
-- [ ] Two Openings in a row both ask toward an aim (World test, the Pancakes exchange)
-- [ ] Mid-story messages get no aim question (test)
-- [ ] After 2 brush-offs in a row, no saved Curiosity is offered for the rest of the chat; the next chat may (test)
-- [ ] `replies_between` removed (setting migration with its own test); pace no longer counts replies
-- [ ] A Life Map aim waiting 3 chats is offered at the first free Opening (test)
-- [ ] Check-in input shows "Zeph didn't send one (<reason>)" for skipped and "<kind>, no reply" for unanswered (rule test)
-- [ ] Casual plan log shows Opening taken / reason (test)
-- [ ] Casual Planner Eval cases from the prod Openings (zaf 11 Dec, e.g. "One hundred percent" at 09:35 SGT) (not run; ask the owner)
-- [ ] Prompt migrations use `reload_prompt_unless_edited`; hand-merge steps for prod-edited prompts
-- [ ] ADR-0033 and ADR-0037 noted as changed by ADR-0049 (status lines)
-- [ ] `/run`: replay the Pancakes exchange; both replies ask; evidence in Comments
-- [ ] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src` and the related `uv run pytest` tests pass
+- [x] Casual Planner prompt has the shared Opening examples and the rewritten Learning Aim rule
+- [x] Two Openings in a row both ask toward an aim (World test, the Pancakes exchange)
+- [x] Mid-story messages get no aim question (test)
+- [x] After 2 brush-offs in a row, no saved Curiosity is offered for the rest of the chat; the next chat may (test)
+- [x] `replies_between` removed (setting migration with its own test); pace no longer counts replies
+- [x] A Life Map aim waiting 3 chats is offered at the first free Opening (test)
+- [x] Check-in input shows "Zeph didn't send one (<reason>)" for skipped and "<kind>, no reply" for unanswered (rule test)
+- [x] Casual plan log shows Opening taken / reason (test)
+- [x] Casual Planner Eval cases from the prod Openings (zaf 11 Dec, e.g. "One hundred percent" at 09:35 SGT) (not run; ask the owner)
+- [x] Prompt migrations use `reload_prompt_unless_edited`; hand-merge steps for prod-edited prompts
+- [x] ADR-0033 and ADR-0037 noted as changed by ADR-0049 (status lines)
+- [x] `/run`: replay the Pancakes exchange; both replies ask; evidence in Comments
+- [x] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src` and the related `uv run pytest` tests pass
 
 ## Blocked by
 
@@ -75,10 +75,17 @@ The Casual Planner stops waiting. At every Opening it asks toward its aim, unles
 - **`curiosity_back_off_days` is removed too:** it only doubled the gap that no longer exists.
 - **Check-in reason words:** the daily limit, a Journey Follow-up and a Telegram block get short fixed words; the Check-in model's own skip reason is shown as it wrote it.
 - The Check-in prompt gained one sentence saying "Zeph didn't send one" was Zeph's own choice.
-- **Code review (11 Dec 2026), fixed:** a plan leaving `opening` out skipped the check; a long-waited Life Map Curiosity could be passed over for another saved one; the log could say `taken` while Overwhelmed; a wrong log line when the second ask failed; small naming and docstring points. The /run above was made before these fixes; the World and rule tests cover them (`test_a_plan_that_leaves_the_opening_out_is_asked_again`, `test_an_admins_prompt_without_the_opening_field_is_used_as_it_is`, `test_while_they_are_overwhelmed_the_log_never_says_the_opening_was_taken`, `test_asking_another_saved_curiosity_still_passes_the_life_map_one_over`).
+- **Code review (11 Dec 2026), fixed:** a plan leaving `opening` out skipped the check; a long-waited Life Map Curiosity could be passed over for another saved one; the log could say `taken` while Overwhelmed; a wrong log line when the second ask failed; small naming and docstring points. The /run above was made before these fixes, so the Pancakes exchange was replayed on the final code and prompt (rebuilt worktree backend, 15:10 SGT): "Pancakes ate all his food today!" → `taken`, "…What was he like when you first got him?"; "Better, he's following me around again." → `taken`, "Ha, he's decided you're his again. How long's he been trailing you round the house like that?". The World and rule tests cover the fixes (`test_a_plan_that_leaves_the_opening_out_is_asked_again`, `test_an_admins_prompt_without_the_opening_field_is_used_as_it_is`, `test_while_they_are_overwhelmed_the_log_never_says_the_opening_was_taken`, `test_asking_another_saved_curiosity_still_passes_the_life_map_one_over`).
 - **Known limits:** the model still judges whether a message is an Opening, so it can call a closing reply `mid_story` or `leaving` and be believed; the `opening-…` Eval cases are the check. The log shows the plan's call, not whether the reply's words really asked.
 
 **Seen in the run, not fixed here:**
 - Under a Need that tests the water (e.g. Just chatting), code allows one saved Curiosity per chat and drops a second pick silently. The plan's guidance still asked it ("So how did the school reunion go at the weekend?"), so the reply asked the question but the Curiosity was not marked raised and will be offered again. This is older behaviour (`offered_under`), but with no gap it will show more often. Worth its own issue: either don't show a Curiosity the Need won't allow, or decide test-the-water no longer fits "ask at every Opening".
 - Prod has `curiosities_per_conversation` 5 and `curiosities_per_reply` 5. With no gap a chat can ask up to 5 saved Curiosities, one Opening after another (noted in the deploy guide).
 - One reply held two question marks on one topic ("What kind of animal is Pancakes, and what does he get up to all day?"). The planner asked for one thing; the Reply worded it as two.
+
+## Completion
+
+- Completed: 2026-12-11
+- Checks, after the rebase onto main (5a0432ce): `uv run ruff check .`, `uv run ruff format --check .` and `uv run mypy src` pass. Full `uv run pytest`: 3686 passed, 2 failed in 11m12s. Both failures were the load-test fake chat model, whose canned Casual Plan had no `opening` (so every load-test reply would have been planned twice); it now says `taken`, and `tests/adapters/test_load_test_chat_model.py` passes (8 tests). The full suite was not run again after that one-line fix. Dashboard: `pnpm lint`, `format:check` and `typecheck` pass; `pnpm test` 944 passed.
+- Not done, for the owner: no Eval was run (the 10 `opening-…` cases); say when.
+- Commit: <merge commit, added after the merge>
