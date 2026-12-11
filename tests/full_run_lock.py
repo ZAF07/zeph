@@ -7,24 +7,35 @@ FULL_RUN_LOCK_FILE_NAME = "full-test-run.lock"
 
 
 def is_full_suite_run(
-    test_paths_given: bool, worker_count: int | str | None, is_xdist_worker: bool
+    test_paths: list[str],
+    invocation_dir: Path,
+    tests_folder: Path,
+    worker_count: int | str | None,
+    is_xdist_worker: bool,
 ) -> bool:
     """Whether a pytest process is the main process of a whole-suite run.
 
-    A whole-suite run is a parallel `pytest` with no test paths given: it
-    uses every core, so two at once overload the machine. Runs of named
-    files, one-process runs such as `make contract`, and pytest-xdist
+    A whole-suite run is a parallel `pytest` of the whole tests folder,
+    given as no paths or as the folder itself (`pytest tests`): it uses
+    every core, so two at once overload the machine. Runs of named files or
+    sub-folders, one-process runs such as `make contract`, and pytest-xdist
     workers are not.
 
     Args:
-        test_paths_given: Whether test paths were given on the command line.
+        test_paths: The test paths given on the command line.
+        invocation_dir: The folder pytest was started from.
+        tests_folder: The repo's tests folder.
         worker_count: pytest-xdist's `-n` value; 0 or None runs in one process.
         is_xdist_worker: Whether this process is a pytest-xdist worker.
 
     Returns:
         True for the main process of a whole-suite run.
     """
-    return not test_paths_given and bool(worker_count) and not is_xdist_worker
+    runs_whole_folder = all(
+        (invocation_dir / path).resolve() == tests_folder.resolve()
+        for path in test_paths
+    )
+    return runs_whole_folder and bool(worker_count) and not is_xdist_worker
 
 
 def full_run_lock_path() -> Path | None:

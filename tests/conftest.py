@@ -84,7 +84,13 @@ def pytest_configure(config: pytest.Config) -> None:
         config: This pytest process's config, which keeps the held lock.
     """
     full_suite_run = is_full_suite_run(
-        test_paths_given=config.args_source != pytest.Config.ArgsSource.TESTPATHS,
+        test_paths=(
+            []
+            if config.args_source == pytest.Config.ArgsSource.TESTPATHS
+            else list(config.args)
+        ),
+        invocation_dir=config.invocation_params.dir,
+        tests_folder=Path(__file__).parent,
         worker_count=config.getoption("numprocesses", default=None),
         is_xdist_worker=hasattr(config, "workerinput"),
     )
@@ -133,13 +139,19 @@ def throwaway_postgres() -> PostgresContainer:
     table. With the default of 64 locks per transaction a full run ran out
     ("out of shared memory") once there were 165 migrations, so it gets 256.
 
+    It is thrown away after the run, so it skips the writes that only guard
+    against a crash (fsync, synchronous commit, full page writes).
+
     Returns:
         The container, not started yet.
     """
     postgres = PostgresContainer("pgvector/pgvector:pg16", driver="psycopg")
     return postgres.with_tmpfs_mount(
         "/var/lib/postgresql/data", "size=2g"
-    ).with_command("postgres -c max_locks_per_transaction=256")
+    ).with_command(
+        "postgres -c max_locks_per_transaction=256 "
+        "-c fsync=off -c synchronous_commit=off -c full_page_writes=off"
+    )
 
 
 def shared_postgres_url(config: pytest.Config) -> str:

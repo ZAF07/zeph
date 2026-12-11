@@ -11,28 +11,60 @@ from tests.full_run_lock import (
     take_full_run_lock,
 )
 
+REPO = Path("/repo")
+TESTS_FOLDER = REPO / "tests"
 
-def test_a_parallel_run_with_no_test_paths_is_a_full_suite_run() -> None:
+
+@pytest.mark.parametrize(
+    ("test_paths", "invocation_dir"),
+    [
+        ([], REPO),
+        (["tests"], REPO),
+        (["tests/"], REPO),
+        (["./tests"], REPO),
+        ([str(TESTS_FOLDER)], REPO),
+        (["."], TESTS_FOLDER),
+    ],
+    ids=["no-paths", "tests", "tests-slash", "dot-tests", "absolute", "from-inside"],
+)
+def test_a_parallel_run_of_the_whole_tests_folder_is_a_full_suite_run(
+    test_paths: list[str], invocation_dir: Path
+) -> None:
     assert is_full_suite_run(
-        test_paths_given=False, worker_count=10, is_xdist_worker=False
+        test_paths=test_paths,
+        invocation_dir=invocation_dir,
+        tests_folder=TESTS_FOLDER,
+        worker_count=10,
+        is_xdist_worker=False,
     )
 
 
 @pytest.mark.parametrize(
-    ("test_paths_given", "worker_count", "is_xdist_worker"),
+    ("test_paths", "worker_count", "is_xdist_worker"),
     [
-        (True, 10, False),
-        (False, 0, False),
-        (False, None, False),
-        (False, 10, True),
+        (["tests/test_x.py"], 10, False),
+        (["tests", "tests/test_x.py"], 10, False),
+        (["tests/adapters"], 10, False),
+        ([], 0, False),
+        ([], None, False),
+        ([], 10, True),
     ],
-    ids=["named-test-files", "one-process-run", "no-xdist", "xdist-worker"],
+    ids=[
+        "named-test-file",
+        "folder-and-file",
+        "sub-folder",
+        "one-process-run",
+        "no-xdist",
+        "xdist-worker",
+    ],
 )
 def test_other_runs_are_not_full_suite_runs(
-    test_paths_given: bool, worker_count: int | None, is_xdist_worker: bool
+    test_paths: list[str], worker_count: int | None, is_xdist_worker: bool
 ) -> None:
     assert not is_full_suite_run(
-        test_paths_given=test_paths_given,
+        test_paths=test_paths,
+        invocation_dir=REPO,
+        tests_folder=TESTS_FOLDER,
         worker_count=worker_count,
         is_xdist_worker=is_xdist_worker,
     )
