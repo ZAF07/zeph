@@ -245,6 +245,7 @@ def test_a_plain_users_understanding_and_casual_planner_show_shapes_and_never_wo
         "curiosities_offered": 0,
         "curiosity_asked": False,
         "learning_aim": None,
+        "opening": "overwhelmed",
     }
     assert casual_plan["understanding_shape"] is None
     for words in (

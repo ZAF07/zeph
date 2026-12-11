@@ -107,6 +107,13 @@ CHECK_INS_TOLD_TO_MODEL = 5
 CHECK_INS_LOOKED_BACK_FOR_LAST_SENT = 100
 MEMORY_INTRO = "What you remember about them:"
 BLOCKED_SKIP_REASON = "User has blocked the Companion on Telegram"
+FOLLOW_UP_SKIP_REASON_START = "A Journey Follow-up went out"
+FOLLOW_UP_SKIP_REASON = FOLLOW_UP_SKIP_REASON_START + " within the last {hours} hours"
+NOT_SENT = "Zeph didn't send one"
+NOT_SENT_REASON_WORDS = {
+    DAILY_LIMIT_SKIP_REASON: "daily limit reached",
+    BLOCKED_SKIP_REASON: "they blocked Zeph on Telegram",
+}
 CURIOSITY_CHECK_INS_COUNTED_OVER = timedelta(days=7)
 FOLLOW_UPS_TOLD_OVER = timedelta(days=7)
 PAUSE_LENGTHS = {
@@ -325,6 +332,28 @@ def due_time_change(user: User, plan: HoldBack) -> NextDueTimeChange | None:
     )
 
 
+def describe_not_sent(skip_reason: str | None) -> str:
+    """Say that Zeph chose not to send a Check-in, and why.
+
+    It is worded as Zeph's own choice, so the Check-in model never reads it
+    as the User ignoring a Check-in.
+
+    Args:
+        skip_reason: Why it wasn't sent: one of code's reasons, or the
+            Check-in model's own words; None or "" when none was kept.
+
+    Returns:
+        E.g. "Zeph didn't send one (daily limit reached)" or "Zeph didn't
+        send one (a Journey Follow-up went out)"; the model's own reason is
+        given as it wrote it; "Zeph didn't send one" with no reason.
+    """
+    if not skip_reason:
+        return NOT_SENT
+    if skip_reason.startswith(FOLLOW_UP_SKIP_REASON_START):
+        return f"{NOT_SENT} (a Journey Follow-up went out)"
+    return f"{NOT_SENT} ({NOT_SENT_REASON_WORDS.get(skip_reason, skip_reason)})"
+
+
 def describe_recent_check_ins(
     recent: list[RecentCheckIn], time_zone: str | None
 ) -> str:
@@ -335,7 +364,9 @@ def describe_recent_check_ins(
         time_zone: The User's IANA time zone, for the days.
 
     Returns:
-        One line per Check-in, or a note that there are none.
+        One line per Check-in, or a note that there are none. One Zeph
+        chose not to send reads "Zeph didn't send one (<reason>)"; one sent
+        and not answered reads "<kind>, no reply".
     """
     if not recent:
         return "None yet."
@@ -343,7 +374,7 @@ def describe_recent_check_ins(
     for item in recent:
         check_in = item.check_in
         if check_in.outcome == CheckInOutcome.SKIPPED:
-            happened = "skipped"
+            happened = describe_not_sent(check_in.skip_reason)
         else:
             sent_what = (
                 "asked if they'd like fewer check-ins"
@@ -1275,7 +1306,7 @@ class CheckInService:
             user_id=user.id,
             outcome=CheckInOutcome.SKIPPED,
             decided_at=now,
-            skip_reason=f"A Journey Follow-up went out within the last {hours} hours",
+            skip_reason=FOLLOW_UP_SKIP_REASON.format(hours=hours),
         )
         self._repositories.check_ins.add(
             skipped,

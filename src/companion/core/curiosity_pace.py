@@ -1,27 +1,9 @@
 from collections.abc import Sequence
-from dataclasses import dataclass
-from datetime import datetime, timedelta
 from uuid import UUID
 
 from companion.core.models import Curiosity, ThreadReaction
 
 BRUSH_OFFS = {ThreadReaction.BRUSHED_OFF, ThreadReaction.ASKED_TO_DROP}
-
-
-@dataclass(frozen=True)
-class CuriosityPace:
-    """The Admin-set numbers for how often Curiosities are asked.
-
-    Attributes:
-        replies_between: The fewest replies between two Curiosities.
-        brush_offs_to_back_off: How many brush-offs in a row make Zeph back
-            off.
-        back_off_for: How long the spacing stays doubled after backing off.
-    """
-
-    replies_between: int
-    brush_offs_to_back_off: int
-    back_off_for: timedelta
 
 
 def brush_offs_in_a_row(recently_raised: Sequence[Curiosity]) -> list[Curiosity]:
@@ -46,70 +28,43 @@ def brush_offs_in_a_row(recently_raised: Sequence[Curiosity]) -> list[Curiosity]
 
 
 def backed_off_by(
-    recently_raised: Sequence[Curiosity], pace: CuriosityPace
+    recently_raised: Sequence[Curiosity], brush_offs_to_back_off: int
 ) -> Curiosity | None:
     """Find the brush-off that made Zeph back off, if it is backing off.
 
     Args:
         recently_raised: The Curiosities raised with the User, newest first.
-        pace: The Admin-set numbers.
+        brush_offs_to_back_off: How many brush-offs in a row make Zeph back
+            off, set by Admins.
 
     Returns:
         The newest brush-off, when the brush-offs in a row reached the
         Admin-set number; None otherwise.
     """
     streak = brush_offs_in_a_row(recently_raised)
-    return streak[0] if len(streak) >= pace.brush_offs_to_back_off else None
-
-
-def replies_needed(
-    recently_raised: Sequence[Curiosity], now: datetime, pace: CuriosityPace
-) -> int:
-    """Work out the fewest replies needed since the last Curiosity.
-
-    Args:
-        recently_raised: The Curiosities raised with the User, newest first.
-        now: The current time.
-        pace: The Admin-set numbers.
-
-    Returns:
-        The Admin-set number, doubled while Zeph backs off: from the brush-off
-        that made it back off until the Admin-set time has passed.
-    """
-    brush_off = backed_off_by(recently_raised, pace)
-    if (
-        brush_off is not None
-        and brush_off.raised_at is not None
-        and now < brush_off.raised_at + pace.back_off_for
-    ):
-        return pace.replies_between * 2
-    return pace.replies_between
+    return streak[0] if len(streak) >= brush_offs_to_back_off else None
 
 
 def may_offer_curiosity(
     recently_raised: Sequence[Curiosity],
     conversation_id: UUID,
-    replies_since_last: int | None,
-    now: datetime,
-    pace: CuriosityPace,
+    brush_offs_to_back_off: int,
 ) -> bool:
-    """Decide whether the pace lets a Curiosity be offered in this reply.
+    """Decide whether backing off lets a Curiosity be offered in this reply.
+
+    There is no fixed gap between Curiosities: Zeph asks at every Opening.
+    It only backs off after brush-offs in a row, and only for the rest of the
+    Conversation the last of them was raised in.
 
     Args:
         recently_raised: The Curiosities raised with the User, newest first.
         conversation_id: The Conversation being answered.
-        replies_since_last: The replies made since the last Curiosity was
-            raised, in any Conversation; None if none ever was.
-        now: The current time.
-        pace: The Admin-set numbers.
+        brush_offs_to_back_off: How many brush-offs in a row make Zeph back
+            off, set by Admins.
 
     Returns:
-        False for the rest of a Conversation in which Zeph backed off, and
-        until enough replies have passed since the last one; True otherwise.
+        False for the rest of a Conversation in which Zeph backed off; True
+        otherwise, the next Conversation included.
     """
-    brush_off = backed_off_by(recently_raised, pace)
-    if brush_off is not None and brush_off.raised_conversation_id == conversation_id:
-        return False
-    if replies_since_last is None:
-        return True
-    return replies_since_last >= replies_needed(recently_raised, now, pace)
+    brush_off = backed_off_by(recently_raised, brush_offs_to_back_off)
+    return brush_off is None or brush_off.raised_conversation_id != conversation_id

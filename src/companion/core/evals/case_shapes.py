@@ -1316,6 +1316,22 @@ UNDERSTANDING_EXPECT_FIELD = ShapeField(
             "Casual Plan: whether the Learning Aim must be set aside because "
             "they brushed it off.",
         ),
+        ShapeField(
+            "opening",
+            "Opening",
+            "Casual Plan: what it must say it did about an Opening in this "
+            "Message: took it, saw none, or held back for a listed reason.",
+            FieldKind.CHOICE,
+            options=[
+                ChoiceOption("taken", "Taken"),
+                ChoiceOption("mid_story", "No Opening: mid-story"),
+                ChoiceOption("busy", "No Opening: busy"),
+                ChoiceOption("leaving", "No Opening: leaving"),
+                ChoiceOption("overwhelmed", "Held back: Overwhelmed"),
+                ChoiceOption("asked_to_stop", "Held back: asked to stop"),
+                ChoiceOption("urgent_new_topic", "Held back: urgent new topic"),
+            ],
+        ),
         text_list_field(
             "rules",
             "Rules",

@@ -149,6 +149,7 @@ def describe_what_was_done(
         read_formed=read_formed,
         read_said=read_formed and form.say_read,
         learning_aim=form.learning_aim,
+        opening=form.opening,
     )
 
 

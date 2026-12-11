@@ -1,12 +1,7 @@
 from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
-from companion.core.curiosity_pace import (
-    CuriosityPace,
-    brush_offs_in_a_row,
-    may_offer_curiosity,
-    replies_needed,
-)
+from companion.core.curiosity_pace import brush_offs_in_a_row, may_offer_curiosity
 from companion.core.models import (
     Curiosity,
     CuriosityAim,
@@ -16,9 +11,7 @@ from companion.core.models import (
 )
 
 NOW = datetime(2026, 11, 24, 12, 0, tzinfo=UTC)
-PACE = CuriosityPace(
-    replies_between=3, brush_offs_to_back_off=2, back_off_for=timedelta(days=3)
-)
+BRUSH_OFFS_TO_BACK_OFF = 2
 THIS_CONVERSATION = uuid4()
 EARLIER_CONVERSATION = uuid4()
 ENGAGED = ThreadReaction.ENGAGED
@@ -65,14 +58,13 @@ def test_a_curiosity_whose_reaction_is_unknown_neither_counts_nor_breaks_a_strea
 
 
 def test_with_nothing_raised_before_a_curiosity_may_be_offered() -> None:
-    assert may_offer_curiosity([], THIS_CONVERSATION, None, NOW, PACE)
+    assert may_offer_curiosity([], THIS_CONVERSATION, BRUSH_OFFS_TO_BACK_OFF)
 
 
-def test_no_curiosity_is_offered_until_the_set_number_of_replies_has_passed() -> None:
-    history = [raised(ENGAGED)]
+def test_a_curiosity_may_be_offered_right_after_the_last_one() -> None:
+    history = [raised(ENGAGED, ago=timedelta(minutes=1))]
 
-    assert not may_offer_curiosity(history, THIS_CONVERSATION, 2, NOW, PACE)
-    assert may_offer_curiosity(history, THIS_CONVERSATION, 3, NOW, PACE)
+    assert may_offer_curiosity(history, THIS_CONVERSATION, BRUSH_OFFS_TO_BACK_OFF)
 
 
 def test_after_the_set_brush_offs_in_a_row_none_is_offered_for_the_rest_of_it() -> None:
@@ -81,44 +73,32 @@ def test_after_the_set_brush_offs_in_a_row_none_is_offered_for_the_rest_of_it() 
         raised(BRUSHED_OFF, ago=timedelta(days=1)),
     ]
 
-    assert not may_offer_curiosity(history, THIS_CONVERSATION, 50, NOW, PACE)
+    assert not may_offer_curiosity(history, THIS_CONVERSATION, BRUSH_OFFS_TO_BACK_OFF)
 
 
-def test_one_brush_off_short_of_the_set_number_only_keeps_the_normal_spacing() -> None:
+def test_one_brush_off_short_of_the_set_number_does_not_back_off() -> None:
     history = [raised(BRUSHED_OFF, conversation_id=THIS_CONVERSATION)]
 
-    assert may_offer_curiosity(history, THIS_CONVERSATION, 3, NOW, PACE)
-    assert replies_needed(history, NOW, PACE) == 3
+    assert may_offer_curiosity(history, THIS_CONVERSATION, BRUSH_OFFS_TO_BACK_OFF)
 
 
-def test_backing_off_doubles_the_spacing_in_later_conversations_for_the_set_time() -> (
-    None
-):
-    history = [raised(BRUSHED_OFF, ago=timedelta(days=1)), raised(BRUSHED_OFF)]
-
-    assert replies_needed(history, NOW, PACE) == 6
-    assert not may_offer_curiosity(history, THIS_CONVERSATION, 5, NOW, PACE)
-    assert may_offer_curiosity(history, THIS_CONVERSATION, 6, NOW, PACE)
-
-
-def test_the_doubled_spacing_ends_once_the_set_time_has_passed() -> None:
+def test_the_next_conversation_after_backing_off_may_offer_one_at_once() -> None:
     history = [
-        raised(BRUSHED_OFF, ago=timedelta(days=3, minutes=1)),
-        raised(BRUSHED_OFF, ago=timedelta(days=4)),
+        raised(BRUSHED_OFF, ago=timedelta(minutes=10)),
+        raised(BRUSHED_OFF, ago=timedelta(minutes=20)),
     ]
 
-    assert replies_needed(history, NOW, PACE) == 3
+    assert may_offer_curiosity(history, THIS_CONVERSATION, BRUSH_OFFS_TO_BACK_OFF)
 
 
-def test_one_engaged_answer_returns_the_spacing_to_normal() -> None:
+def test_one_engaged_answer_ends_the_backing_off() -> None:
     history = [
         raised(ENGAGED, conversation_id=THIS_CONVERSATION),
-        raised(BRUSHED_OFF, ago=timedelta(hours=2)),
-        raised(BRUSHED_OFF, ago=timedelta(hours=3)),
+        raised(BRUSHED_OFF, conversation_id=THIS_CONVERSATION),
+        raised(BRUSHED_OFF, conversation_id=THIS_CONVERSATION),
     ]
 
-    assert replies_needed(history, NOW, PACE) == 3
-    assert may_offer_curiosity(history, THIS_CONVERSATION, 3, NOW, PACE)
+    assert may_offer_curiosity(history, THIS_CONVERSATION, BRUSH_OFFS_TO_BACK_OFF)
 
 
 def test_a_changed_subject_neither_counts_as_a_brush_off_nor_ends_a_run() -> None:

@@ -870,12 +870,25 @@ export type LearningAimShape = {
   missing: number;
 };
 
+/** What a Casual Plan did about an Opening in the User's latest message. */
+export type OpeningCall =
+  | "taken"
+  | "mid_story"
+  | "busy"
+  | "leaving"
+  | "overwhelmed"
+  | "asked_to_stop"
+  | "urgent_new_topic"
+  | "held_back_without_valid_reason";
+
 /**
  * The shape of a Casual Plan: the Need, Move names, counts and whether a Read
  * was formed and said, never any words. `curiosities_offered` and
  * `curiosity_asked` are missing or null on a trace saved before they were
  * recorded. `learning_aim` is null when the Casual Plan held no aim or the
- * trace was saved before it was recorded.
+ * trace was saved before it was recorded. `opening` says whether the reply
+ * took an Opening or why not; null when the plan didn't say or the trace was
+ * saved before it was recorded.
  */
 export type CasualPlanShape = {
   need: string;
@@ -894,6 +907,7 @@ export type CasualPlanShape = {
   curiosities_offered?: number | null;
   curiosity_asked?: boolean | null;
   learning_aim?: LearningAimShape | null;
+  opening?: OpeningCall | null;
 };
 
 /** The shape of a check on whether a reply brought up its Woven-in Check-in. */

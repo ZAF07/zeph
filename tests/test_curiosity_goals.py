@@ -274,7 +274,6 @@ def test_a_partly_learned_curiosity_is_offered_again_only_after_the_wait(
     seeded_settings: dict[str, Any],
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
-    set_settings(client, auth_verifier, {"curiosity_replies_between": 1})
     presentation_is_asked(client, chat_model, clock, scheduler, seeded_settings)
     send(client, chat_model, clock, "it was fine")
     judge_presentation(chat_model, clock, scheduler, seeded_settings, outcome="partly")
@@ -298,7 +297,6 @@ def test_a_curiosity_left_after_a_subject_change_is_offered_at_the_next_chance(
     seeded_settings: dict[str, Any],
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
-    set_settings(client, auth_verifier, {"curiosity_replies_between": 1})
     presentation_is_asked(client, chat_model, clock, scheduler, seeded_settings)
     send(
         client,
@@ -563,7 +561,6 @@ def test_a_curiosity_back_after_partly_is_asked_from_a_different_angle(
     seeded_settings: dict[str, Any],
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
-    set_settings(client, auth_verifier, {"curiosity_replies_between": 1})
     presentation_is_asked(client, chat_model, clock, scheduler, seeded_settings)
     send(client, chat_model, clock, "it was fine")
     judge_presentation(chat_model, clock, scheduler, seeded_settings, outcome="partly")

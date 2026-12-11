@@ -196,11 +196,7 @@ def test_an_unasked_curiosity_never_counts_as_a_brush_off(
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
     three_are_due(client, chat_model, clock, scheduler, seeded_settings)
-    set_settings(
-        client,
-        auth_verifier,
-        {"curiosities_per_conversation": 5, "curiosity_replies_between": 1},
-    )
+    set_settings(client, auth_verifier, {"curiosities_per_conversation": 5})
 
     chat_model.script_asked_check("no")
     send(client, chat_model, clock, "hey you", **raise_first())

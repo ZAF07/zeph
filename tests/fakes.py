@@ -734,6 +734,9 @@ def step_check_answer(
     )
 
 
+LEFT_OUT = object()
+
+
 def casual_planner_answer(
     need: str = "Just chatting",
     memory_categories: Sequence[str] = (),
@@ -760,6 +763,7 @@ def casual_planner_answer(
     point_names_idea: object = None,
     knowledge_claims: object = None,
     promised_topic: object = None,
+    opening: object = "taken",
 ) -> str:
     """Build the form the Casual Planner model answers with.
 
@@ -810,6 +814,9 @@ def casual_planner_answer(
             it out of the answer.
         promised_topic: What the reply does with the waiting Promised
             Topic, e.g. "not_today"; None leaves it out of the answer.
+        opening: What it did about an Opening, e.g. "taken" or "mid_story",
+            or anything else a model might write there; `LEFT_OUT` leaves
+            it out of the answer.
 
     Returns:
         The form as JSON.
@@ -849,6 +856,8 @@ def casual_planner_answer(
         answer["knowledge_claims"] = knowledge_claims
     if promised_topic is not None:
         answer["promised_topic"] = promised_topic
+    if opening is not LEFT_OUT:
+        answer["opening"] = opening
     return json.dumps(answer)
 
 

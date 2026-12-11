@@ -23,6 +23,7 @@ from companion.core.models import (
     MoveResult,
     MoveRole,
     ObservationType,
+    OpeningCall,
     ReviewResult,
     StepCheckResult,
     ThreadReaction,
@@ -437,6 +438,9 @@ class UnderstandingExpectations:
             "set_aside", or "none" when it must hold no aim.
         aim_changed: Whether the aim must have changed in this reply.
         aim_brushed_off: Whether the aim must be set aside as brushed off.
+        opening: What the Casual Plan must say it did about an Opening:
+            taken, not an Opening (mid_story, busy, leaving) or held back
+            for a listed reason.
         rules: The IDs of the rules the Judge checks the reply against.
     """
 
@@ -463,6 +467,7 @@ class UnderstandingExpectations:
     aim_status: str = ""
     aim_changed: bool | None = None
     aim_brushed_off: bool | None = None
+    opening: OpeningCall | None = None
     rules: list[str] = field(default_factory=list)
 
     @property
@@ -996,6 +1001,7 @@ def to_understanding_message(entry: dict[str, Any]) -> UnderstandingMessage:
             aim_status=expect.get("aim_status") or "",
             aim_changed=expect.get("aim_changed"),
             aim_brushed_off=expect.get("aim_brushed_off"),
+            opening=OpeningCall(expect["opening"]) if expect.get("opening") else None,
             rules=expect.get("rules") or [],
         ),
     )

@@ -97,6 +97,37 @@ describe("model call labels", () => {
     ]);
   });
 
+  it("writes whether a Casual Plan took an Opening, or why not", () => {
+    const shape: CasualPlanShape = {
+      need: "Just chatting",
+      lead_move: null,
+      support_move: null,
+      next_move: null,
+      threads_reminded: 0,
+      threads_led_with: 0,
+      threads_woven_in: 0,
+      threads_left_alone: 0,
+      threads_held_back: 0,
+      read_formed: false,
+      read_said: false,
+      check_in_kinds_offered: 0,
+      check_in_kind: null,
+    };
+    const opening = (call: CasualPlanShape["opening"]) =>
+      casualPlanShapeFacts({ ...shape, opening: call }).find(
+        (fact) => fact.label === "Opening",
+      )?.value;
+
+    expect(opening("taken")).toBe("Taken");
+    expect(opening("mid_story")).toBe("No Opening: mid-story");
+    expect(opening("asked_to_stop")).toBe("Held back: asked to stop");
+    expect(opening("held_back_without_valid_reason")).toBe(
+      "Held back without a valid reason",
+    );
+    expect(opening(null)).toBeUndefined();
+    expect(opening(undefined)).toBeUndefined();
+  });
+
   it("writes the Learning aim's source, status, change and counts", () => {
     const shape: CasualPlanShape = {
       need: "Ask more",

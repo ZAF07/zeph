@@ -739,6 +739,23 @@ class ConversationRepository(Protocol):
         """
         ...
 
+    def count_started_since(
+        self, user_id: UUID, since: datetime, except_conversation_id: UUID
+    ) -> int:
+        """Count a User's Conversations started after a time, but for one.
+
+        Args:
+            user_id: The User's ID.
+            since: The time; Conversations started at it or before are left
+                out.
+            except_conversation_id: A Conversation never counted: the one
+                being answered.
+
+        Returns:
+            How many there are.
+        """
+        ...
+
     def add(self, conversation: Conversation) -> None:
         """Save a new Conversation.
 
@@ -1269,18 +1286,6 @@ class CasualPlanRepository(Protocol):
 
         Returns:
             The Casual Plan; None if there is none with that ID.
-        """
-        ...
-
-    def count_since(self, user_id: UUID, since: datetime) -> int:
-        """Count the Casual Plans made for a User after a time, in any Conversation.
-
-        Args:
-            user_id: The User's ID.
-            since: The time; Casual Plans made at it or before are left out.
-
-        Returns:
-            How many there are.
         """
         ...
 

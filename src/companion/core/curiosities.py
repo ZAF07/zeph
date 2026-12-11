@@ -7,11 +7,7 @@ from datetime import date, datetime, time, timedelta
 from typing import Any
 from uuid import UUID, uuid4
 
-from companion.core.curiosity_pace import (
-    BRUSH_OFFS,
-    CuriosityPace,
-    may_offer_curiosity,
-)
+from companion.core.curiosity_pace import BRUSH_OFFS, may_offer_curiosity
 from companion.core.curiosity_purpose import keep_only_purposeful
 from companion.core.formulation_reactions import (
     FormulationFollowUp,
@@ -80,17 +76,14 @@ from companion.core.platform_settings import (
     CURIOSITIES_PER_REPLY,
     CURIOSITIES_WAITING_LIMIT,
     CURIOSITY_ASK_BY,
-    CURIOSITY_BACK_OFF,
     CURIOSITY_BRUSH_OFFS_TO_BACK_OFF,
     CURIOSITY_KEEPING_MODEL,
     CURIOSITY_KEEPING_PROMPT,
     CURIOSITY_KEEPING_THINKING,
-    CURIOSITY_REPLIES_BETWEEN,
-    CURIOSITY_REPLIES_BETWEEN_DIRECT,
-    CURIOSITY_REPLIES_BETWEEN_GENTLE,
     CURIOSITY_WAIT_AGAIN,
     CURIOSITY_WAIT_AGAIN_DIRECT,
     CURIOSITY_WAIT_AGAIN_GENTLE,
+    LIFE_MAP_CHATS_TO_WAIT,
     thinking_for_model,
     thinking_to_use,
 )
@@ -110,12 +103,7 @@ from companion.core.usage import UsageRecordingChatModel
 logger = logging.getLogger(__name__)
 
 RECENTLY_RAISED_TO_SHOW = 10
-RAISED_FOR_PACE = 20
-CURIOSITY_REPLIES_BETWEEN_BY_DIRECTNESS: Mapping[Directness, Setting[int]] = {
-    Directness.GENTLE: CURIOSITY_REPLIES_BETWEEN_GENTLE,
-    Directness.BALANCED: CURIOSITY_REPLIES_BETWEEN,
-    Directness.DIRECT: CURIOSITY_REPLIES_BETWEEN_DIRECT,
-}
+RAISED_FOR_BACKING_OFF = 20
 CURIOSITY_WAIT_AGAIN_BY_DIRECTNESS: Mapping[Directness, Setting[timedelta]] = {
     Directness.GENTLE: CURIOSITY_WAIT_AGAIN_GENTLE,
     Directness.BALANCED: CURIOSITY_WAIT_AGAIN,
@@ -255,10 +243,14 @@ class NumberedCuriosity:
     Attributes:
         number: Its number in the list the model is shown, from 1.
         curiosity: The Curiosity.
+        chats_waited: For a Life Map one that has waited long enough to get
+            the first free Opening, how many Conversations it waited through;
+            None otherwise.
     """
 
     number: int
     curiosity: Curiosity
+    chats_waited: int | None = None
 
 
 @dataclass(frozen=True)
@@ -375,6 +367,18 @@ def due_curiosities(
     return sorted(
         due, key=lambda curiosity: due_curiosity_sort_key(curiosity, snapshot.today)
     )
+
+
+def waiting_since(curiosity: Curiosity) -> datetime:
+    """Say since when a waiting Curiosity has been waiting to be asked.
+
+    Args:
+        curiosity: The Curiosity.
+
+    Returns:
+        When it was last asked, or when it was saved if it never was.
+    """
+    return curiosity.raised_at or curiosity.created_at
 
 
 def due_curiosity_sort_key(
@@ -620,6 +624,45 @@ def describe_purpose_and_target(
     return ""
 
 
+def describe_long_wait(chats_waited: int | None) -> str:
+    """Tell the Casual Planner a Life Map Curiosity has waited long enough.
+
+    Args:
+        chats_waited: How many Conversations it waited through; None when
+            it hasn't waited long enough.
+
+    Returns:
+        E.g. " Has waited 3 chats: ask it at the first free Opening."; ""
+        when it hasn't.
+    """
+    if chats_waited is None:
+        return ""
+    return f" Has waited {chats_waited} chats: ask it at the first free Opening."
+
+
+def waited_long_first(
+    due: Sequence[Curiosity], chats_waited: Mapping[UUID, int]
+) -> list[NumberedCuriosity]:
+    """Number the due Curiosities, those that waited long enough first.
+
+    Args:
+        due: The due Curiosities, most to weigh first.
+        chats_waited: How many Conversations each Life Map Curiosity that
+            waited long enough waited through, by its ID.
+
+    Returns:
+        The Curiosities numbered from 1: first those that waited long
+        enough, then the rest, each group in the order given.
+    """
+    waited_long = [curiosity for curiosity in due if curiosity.id in chats_waited]
+    the_rest = [curiosity for curiosity in due if curiosity.id not in chats_waited]
+    ordered = [*waited_long, *the_rest]
+    return [
+        NumberedCuriosity(number, curiosity, chats_waited.get(curiosity.id))
+        for number, curiosity in enumerate(ordered, start=1)
+    ]
+
+
 def describe_due_curiosities(
     due: DueCuriosities,
     time_zone: str | None,
@@ -651,6 +694,7 @@ def describe_due_curiosities(
         f"{describe_purpose_and_target(item.curiosity, names)}"
         f"{describe_weight(item.curiosity, today)} "
         f"Saved {format_moment(item.curiosity.created_at, time_zone)}."
+        f"{describe_long_wait(item.chats_waited)}"
         for item in due.offered
     ]
     return "\n".join(lines) or "None."
@@ -863,7 +907,8 @@ class CuriosityRaiser:
 
     It lists the User's waiting Curiosities whose "not before" day has come
     in their time zone, until the Conversation has raised as many as Admins
-    allow, never while they are overwhelmed or before the pace allows one,
+    allow, never while they are overwhelmed or after brush-offs in a row in
+    the Conversation, with no fixed gap between them,
     with every topic they asked Zeph to drop. Once a reply is sent, a small
     model call checks whether it really asked each Curiosity the Casual Plan
     picked, and only those are marked raised. It also saves how the User
@@ -903,14 +948,16 @@ class CuriosityRaiser:
         Returns:
             The due Curiosities, most to weigh first (`due_curiosity_sort_key`); none
             when Curiosities doesn't work for the User, they are overwhelmed,
-            the Conversation raised as many as it may, or the pace doesn't
-            allow one yet. A Curiosity a Learning Aim of this Conversation
-            marked learned is never among them, nor followed up. The one
+            the Conversation raised as many as it may, or Zeph backed off
+            for the rest of it after brush-offs in a row. A Life Map one
+            that waited the Admin-set number of Conversations goes first. A
+            Curiosity a Learning Aim of this Conversation marked learned is
+            never among them, nor followed up. The one
             Zeph is following up in this Conversation, if any, and the
             topics they asked to drop are always there; while they are
             overwhelmed it may not be followed up. A Promised Topic whose
             time has come is there unless they are overwhelmed or this
-            Conversation already raised one: it skips the pace and the
+            Conversation already raised one: it skips backing off and the
             per-Conversation limit.
         """
         store = self._repositories.curiosities
@@ -949,7 +996,7 @@ class CuriosityRaiser:
         if (
             overwhelmed
             or len(raised_here) >= per_conversation
-            or not self._pace_allows(snapshot, conversation_id)
+            or not self._may_offer(snapshot, conversation_id)
         ):
             return due_here
         waiting = [
@@ -957,49 +1004,67 @@ class CuriosityRaiser:
             for curiosity in due_curiosities(all_waiting, snapshot)
             if curiosity.id not in learned_here
         ]
+        chats_waited = self._chats_waited_long(snapshot, conversation_id, waiting)
         return replace(
-            due_here,
-            offered=tuple(
-                NumberedCuriosity(number, curiosity)
-                for number, curiosity in enumerate(waiting, start=1)
-            ),
+            due_here, offered=tuple(waited_long_first(waiting, chats_waited))
         )
 
-    def _pace_allows(self, snapshot: UserSnapshot, conversation_id: UUID) -> bool:
-        """Check the pace and backing off allow a Curiosity in this reply.
+    def _may_offer(self, snapshot: UserSnapshot, conversation_id: UUID) -> bool:
+        """Check that Zeph hasn't backed off for the rest of this Conversation.
 
         Args:
             snapshot: The User being answered.
             conversation_id: The Conversation the Message is in.
 
         Returns:
-            Whether one may be offered.
+            False when the Admin-set number of Curiosities were brushed off
+            in a row, the last of them in this Conversation.
         """
-        settings = snapshot.settings
         recently_raised = self._repositories.curiosities.list_recently_raised(
-            snapshot.user.id, RAISED_FOR_PACE
-        )
-        newest = recently_raised[0] if recently_raised else None
-        replies_since_last = (
-            self._repositories.casual_plans.count_since(
-                snapshot.user.id, newest.raised_at
-            )
-            if newest is not None and newest.raised_at is not None
-            else None
+            snapshot.user.id, RAISED_FOR_BACKING_OFF
         )
         return may_offer_curiosity(
             recently_raised,
             conversation_id,
-            replies_since_last,
-            self._clock.now(),
-            CuriosityPace(
-                replies_between=settings.get(
-                    CURIOSITY_REPLIES_BETWEEN_BY_DIRECTNESS[snapshot.user.directness]
-                ),
-                brush_offs_to_back_off=settings.get(CURIOSITY_BRUSH_OFFS_TO_BACK_OFF),
-                back_off_for=settings.get(CURIOSITY_BACK_OFF),
-            ),
+            snapshot.settings.get(CURIOSITY_BRUSH_OFFS_TO_BACK_OFF),
         )
+
+    def _chats_waited_long(
+        self,
+        snapshot: UserSnapshot,
+        conversation_id: UUID,
+        waiting: Sequence[Curiosity],
+    ) -> dict[UUID, int]:
+        """Find the Life Map Curiosities that waited long enough to go first.
+
+        One count query per waiting Life Map Curiosity: code keeps one per
+        User, plus any a Life Map Learning Aim left behind. Every
+        Conversation started since counts, also one where it couldn't be
+        asked.
+
+        Args:
+            snapshot: The User being answered.
+            conversation_id: The Conversation the Message is in, which
+                doesn't count as waited through.
+            waiting: The User's due Curiosities.
+
+        Returns:
+            How many Conversations each one waited through, for those that
+            reached the Admin-set number; the others are left out.
+        """
+        chats_to_wait = snapshot.settings.get(LIFE_MAP_CHATS_TO_WAIT)
+        waited = {
+            curiosity.id: self._repositories.conversations.count_started_since(
+                snapshot.user.id, waiting_since(curiosity), conversation_id
+            )
+            for curiosity in waiting
+            if curiosity.purpose == CuriosityPurpose.LIFE_MAP
+        }
+        return {
+            curiosity_id: chats
+            for curiosity_id, chats in waited.items()
+            if chats >= chats_to_wait
+        }
 
     def record_reaction(
         self, due: DueCuriosities, reaction: ThreadReaction | None

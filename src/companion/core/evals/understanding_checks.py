@@ -4,12 +4,13 @@ from dataclasses import dataclass, replace
 from companion.core.evals.cases import NO_AIM, UnderstandingExpectations
 from companion.core.held_learning_aims import BRUSHED_OFF
 from companion.core.learning_aims import SOURCE_WORDS
-from companion.core.models import Distress, LearningAim
+from companion.core.models import Distress, LearningAim, OpeningCall
 
 UNDERSTANDING_STEP = "Understanding"
 RECALL_STEP = "Recall"
 CASUAL_PLANNER_STEP = "Casual Planner"
 NO_AIM_HELD = "held no aim"
+NO_OPENING_SAID = "said nothing about the opening"
 
 
 @dataclass(frozen=True)
@@ -43,6 +44,8 @@ class ObservedUnderstanding:
         read_formed: Whether the Casual Plan formed a Read.
         read_said: Whether the Casual Planner had the reply say its Read.
         learning_aim: The Learning Aim the Casual Plan held; None for none.
+        opening: What the Casual Plan said it did about an Opening; None
+            when it didn't say.
     """
 
     need: str
@@ -64,6 +67,7 @@ class ObservedUnderstanding:
     read_formed: bool = False
     read_said: bool = False
     learning_aim: LearningAim | None = None
+    opening: OpeningCall | None = None
 
 
 @dataclass(frozen=True)
@@ -415,6 +419,42 @@ def check_learning_aim(
     return checks
 
 
+def describe_opening(call: OpeningCall | None) -> str:
+    """Name what a Casual Plan did about an Opening, for a check's detail.
+
+    Args:
+        call: What it said; None when it didn't say.
+
+    Returns:
+        E.g. "opening taken", "opening mid story" or "opening held back
+        without valid reason"; "said nothing about the opening" for None.
+    """
+    if call is None:
+        return NO_OPENING_SAID
+    return f"opening {call.value.replace('_', ' ')}"
+
+
+def check_opening(
+    expect: UnderstandingExpectations, opening: OpeningCall | None
+) -> list[CheckResult]:
+    """Check what the Casual Plan did about an Opening.
+
+    Args:
+        expect: What it should have done; not checked when it names none.
+        opening: What the Casual Plan said it did; None when it didn't say.
+
+    Returns:
+        One outcome when an Opening call is expected; none otherwise.
+    """
+    if expect.opening is None:
+        return []
+    return [
+        check_same(
+            "opening", describe_opening(expect.opening), describe_opening(opening)
+        )
+    ]
+
+
 def mark_with_step(step: str, results: list[CheckResult]) -> list[CheckResult]:
     """Mark checks with the step that owns them.
 
@@ -527,7 +567,8 @@ def check_casual_plan(
         One outcome per check, in a fixed order: the Read formed and said,
         the Need, the lead, supporting, no and next Move, each Thread to be
         brought up and left alone, then the Curiosity, the Formulation said,
-        asking why, Knowledge and the woven-in Check-in.
+        asking why, Knowledge, the woven-in Check-in, the Learning Aim and
+        the Opening.
     """
     checks = []
     if expect.read_formed is not None:
@@ -609,6 +650,7 @@ def check_casual_plan(
     if expect.woven_in is not None:
         checks.append(check_woven_in(expect.woven_in, observed.woven_in))
     checks += check_learning_aim(expect, observed.learning_aim)
+    checks += check_opening(expect, observed.opening)
     return checks
 
 
