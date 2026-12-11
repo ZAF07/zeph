@@ -2685,6 +2685,28 @@ class PostgresDirectionRepository:
                 )
             )
 
+    def replace(self, record: DirectionRecord) -> None:
+        """Save a changed Direction record over the one with its ID.
+
+        Args:
+            record: The record as it now stands.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                update(directions)
+                .where(directions.c.id == record.id)
+                .values(
+                    direction=record.direction.value,
+                    journey_id=record.journey_id,
+                    reason=record.reason,
+                    turns_held=record.turns_held,
+                    drift_count=record.drift_count,
+                    drifted=record.drifted,
+                    due_journey_id=record.due_journey_id,
+                    held_journey_id=record.held_journey_id,
+                )
+            )
+
     def list_for_conversation(self, conversation_id: UUID) -> list[DirectionRecord]:
         """List a Conversation's Direction records, oldest first.
 

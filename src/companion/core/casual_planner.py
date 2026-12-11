@@ -1342,6 +1342,7 @@ class CasualPlanner:
         check_in_kinds: Sequence[CheckInKind] = (),
         knowledge_candidates: Sequence[KnowledgeEntry] = (),
         held_journey_id: UUID | None = None,
+        held_because: str = "",
     ) -> PlannedReply:
         """Make and save the Casual Plan of the Conversation's newest Message.
 
@@ -1377,8 +1378,11 @@ class CasualPlanner:
             knowledge_candidates: The published knowledge entries that match
                 the Message, best first, for it to choose from.
             held_journey_id: The Journey the reply's Direction holds while
-                they are upset; it is told which step is open and what they
-                answered on it. None for none.
+                they are upset, or that its Stage Planner just held back; it
+                is told which step is open and what they answered on it.
+                None for none.
+            held_because: Why its Stage Planner held it back this turn,
+                with the Director's reason; "" otherwise.
 
         Returns:
             The saved Casual Plan, what it adds to the reply and the Check-in
@@ -1424,7 +1428,11 @@ class CasualPlanner:
                 check_in_aim,
                 life_areas=list_life_areas(self._repositories),
                 held_journey=describe_held_journey(
-                    self._repositories, snapshot.user.id, held_journey_id, recent
+                    self._repositories,
+                    snapshot.user.id,
+                    held_journey_id,
+                    recent,
+                    held_because,
                 ),
             ),
             reminded,

@@ -553,3 +553,39 @@ Prod is at 0171 (checked 10 Dec 2026, read-only). Its stored prompt (hash `f29d2
 Without them, the Understand Stage Planner writes no knowledge point, so no knowledge reaches Understand replies at all (they no longer get raw entries). The planner still sees its item and up to 2 mechanisms in full either way: that part is code.
 
 **Done in prod (10 Dec 2026, at the owner's request):** after the deploy, 0174 kept the stored prompt as expected. The three changes above were added to it by a guarded SQL update over `ssh zeph-deploy` (only if the stored hash was still `f29d264d…`). New stored hash `56c06595…`, `updated_by` the owner. Nothing left to paste.
+
+
+### 0175: Zeph acts on a Due Journey at every Opening (11 Dec 2026)
+
+0175 changes four prompts (conversation-director issue 22): `conversation_director_prompt`, `understand_stage_planner_prompt`, `reflect_stage_planner_prompt` and `act_stage_planner_prompt`. Each reloads only if you never edited it.
+
+Prod is at 0174 (checked 11 Dec 2026, read-only). The Director, Reflect and Act prompts equal the seeds 0175 replaces (`6141eb97…`, `0d08daa0…`, `8c505a16…`), so they reload. Nothing to merge for those. The Understand prompt (hash `56c06595…`) is your own rewrite, so 0175 keeps it. Merge these by hand after the deploy (step 6), in Dashboard → Platform Settings → Understand Stage Planner prompt:
+
+1. Under PLANNING THE NEXT REPLY, in step 4, remove the line `   - Giving the user space to process.` (it is the "keep it light, ask nothing" plan this issue stops).
+2. In step 6, change `Ask at most one question. A question is not mandatory. Do not turn the conversation into an interview.` to `Ask at most one question. Do not turn the conversation into an interview.`
+3. After step 7 (`7. Avoid repeating questions, …`), add:
+
+   > Your earlier plans are what was done, not a rule to follow. Holding back before is never a reason to hold back now. Use them only so you don't ask again what was already answered.
+
+4. Just before the heading `READ`, add this section:
+
+   > OPENINGS AND "NOT NOW"
+   >
+   > - You are told why the Conversation Director chose this moment to bring this Journey up. Zeph acts on the Journey in this reply: it moves the step, with a "lead_move" and a "step_aim" that asks or says something toward the step.
+   > - A short or closing reply at an Opening ("For sure man", "One hundred percent", "Haha right?! Love that guy", "He does yeah") gets a light lead-in to the Journey, e.g. "By the way, still curious about something from yesterday…", then the step's question.
+   > - Hold back only for one of these reasons, given in "not_now_reason"; code then goes Casual and keeps the Journey for later:
+   >   - "asked_to_stop": they said not now or asked to stop (e.g. "can we not do this today?").
+   >   - "urgent_new_topic": they raised something urgent or new that matters to them and want to talk about it now (e.g. "I just lost my job", "I got a job offer and need to decide by Friday"). Then Zeph follows them, not the Journey.
+   > - Never reasons to hold back: a light or happy mood, a short or closing reply, late at night, "calm, keep it light", "not the moment to return to the question", "close the thread and ask nothing", or your earlier plans holding back. A plan with no "not_now_reason" that doesn't move the step is sent back to you once, then goes Casual.
+   > - Otherwise "not_now_reason" is null.
+
+5. Under MOVES AND KNOWLEDGE, change `Do not select Moves merely to fill the output.` to `A lead Move is required unless you give a "not_now_reason" (see OPENINGS AND "NOT NOW").`
+6. Under AVAILABLE CONTEXT, after `the Understanding of the user's latest message,` add ` why the Conversation Director chose this moment,`.
+7. Under ANSWER FORMAT, change the line `  "check_step_exit": true | false` to these two lines:
+
+   ```
+     "check_step_exit": true | false,
+     "not_now_reason": null | "asked_to_stop" | "urgent_new_topic"
+   ```
+
+Without them, the planner never gives a "not now" reason and keeps holding back, so code asks it once more each time and then sends the reply to the Casual Planner, logged "held back without a valid reason". Zeph then still doesn't bring the Journey up, and each such turn costs an extra planner call. Code always shows the planner the Director's reason, whatever the prompt says.

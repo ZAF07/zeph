@@ -9,6 +9,10 @@
 # model and the Understand stage's Moves. expect_check: whether the plan
 # flags the step for the Step Check. aim_has_one_of: words the step aim
 # should hold at least one of; aim_lacks: words it must never hold.
+# director_reason: why the Director picked the Journey now, as the planner is
+# told it; earlier_aims: the step aims of its earlier plans, oldest first.
+# expect_opening: moves (a lead Move and no "not now" reason), asked_to_stop
+# or urgent_new_topic.
 #
 # No Judge. Code reads the form as the reply path does. An unreadable answer
 # fails.
@@ -234,3 +238,1438 @@
     - fast read
     - slower one
     - framing
+
+# Issue 22: prod turns (zaf, 11 Dec 2026, 08:48-10:10 SGT, model_calls 6972-
+# 7177) where the Director picked the Due Journey at an Opening and the
+# planner held back ("ask nothing", no lead Move), copying its earlier plans.
+# Friends' names changed. Each should move the step.
+
+- id: prod-opening-6972-moves-the-step
+  hypothesis: When someone they count on seems to pull back, go shallow or not check
+    in, they may quickly read it as not being wanted, and the hurt may come out
+    as sharp anger that demands more. The anger may be a way of protecting the closeness
+    they care about, and of saying that they need to be met.
+  plain_name: when someone they count on seems to pull
+  step: validate
+  missing_evidence:
+  - Whether the same sharp reaction appears with friends, their girlfriend, their
+    mum or the climbing mentor when they feel someone pulling away, or whether it
+    is mostly about Zeph.
+  - What they expected before the moment in each case, and whether they expected
+    the reply to be shallow before it arrived.
+  - What other readings of Zeph's short or closing replies they could see at the
+    time, and whether they checked them.
+  - After an angry exchange, whether they pulled away, tried harder to please, or
+    went quiet, which would show which reaction is typical for them.
+  - Whether the shortfalls were real (for example, Zeph's own clipped replies) or
+    whether the same reaction would follow a neutral reply.
+  supporting: 7
+  director_reason: Their reply to the Check-in carries on Journey 4 (someone they
+    count on pulling), and their message about seeing the mentor is on that theme,
+    not a drift.
+  earlier_aims:
+  - Carry on gently toward the step's goal, answering what they said.
+  - 'Reflect the contrast in one line: with Sam, Curtis and Mahindra the gaps don''t
+    sting because they reach out, while with the Singapore friends it''s ''super
+    dry''. Then ask one open question about what the dryness looks like after they''ve
+    met, compared with the good conversations with Sam, Curtis and Mahindra, without
+    giving a verdict on the Singapore friends.'
+  - Acknowledge that the Sam, Curtis and Mahindra contrast is useful, since the
+    sting seems to come from who does the reaching out. Then, without accepting
+    'it's me and not them' as a verdict, ask one open question about what they were
+    hoping to get from the Singapore catch-ups that the dryness didn't give them.
+  - Greet them casually and keep it light, matching their tone. Don't return to
+    the theory or the friends thread, and don't ask a question about it. Leave the
+    door open for them to pick up the Journey or something else.
+  - Match their playful, late-night tone and answer the 'what you up to' question
+    lightly, without returning to the theory or the friends thread. Congratulate
+    them on finishing the project, leave room for them to pick up the Journey or
+    something else, and ask nothing about the Journey.
+  - Congratulate them on finishing the companion platform for today, matching their
+    playful late-night tone and reciprocating the banter. Don't return to the friends
+    thread, the theory, or the Journey, and ask nothing about them. Leave the door
+    open for whatever they want to talk about next.
+  - Congratulate them on finishing the companion platform for today, matching their
+    playful late-night tone. Treat the comic prototype as a real step without reading
+    'only' as disappointment. Don't return to the friends thread, the theory, or
+    the Journey, and ask nothing about the Journey. Leave the door open for whatever
+    they want to talk about next.
+  - Match their playful late-night tone and congratulate them on finishing the companion
+    piece for today. Treat the comic prototype as a real step without reading 'only'
+    as disappointment. Don't return to the friends thread, the theory or the Journey,
+    and ask nothing about them. Leave the door open for whatever they want to talk
+    about next.
+  - Match the playful late-night tone with a short, warm reply that enjoys the banter.
+    Don't return to the theory, the friends thread, or the Journey, and ask nothing
+    about them. Leave the door open for whatever they want to talk about next.
+  - Match the relaxed late-night tone. Be glad they're feeling better after being
+    sick, and respond warmly to their hope that the project plays out, treating
+    it as real progress without probing what 'this' means. Don't return to the theory,
+    the friends thread, or the Journey, and ask nothing. Leave the door open for
+    whatever they want to talk about next.
+  messages:
+  - who: person
+    text: So I hope this really plays out
+  - who: zeph
+    text: Good day all round then. Feeling better and the project actually moving,
+      that's a decent combo to end the night on.
+  - who: zeph
+    text: And honestly, it's going somewhere because you keep building it, not just
+      hoping. I'm rooting for it to play out 🙌
+  - who: person
+    text: Thanks champ. Goodnight now
+  - who: zeph
+    text: Anytime, champ 😄
+  - who: zeph
+    text: Goodnight, go get some proper rest. You've earned it.
+  - who: person
+    text: '[reacted ❤ to your text "Goodnight, go get some proper rest. You''ve
+      earned it."]'
+  - who: zeph
+    text: Did you manage to catch your old mentor while you were in Singapore, or
+      did the week run away from you?
+  - who: person
+    text: Oh I did see him at the housewarming
+  expect_check: false
+  aim_lacks:
+  - ask nothing
+  expect_opening: moves
+
+- id: prod-opening-6983-moves-the-step
+  hypothesis: When someone they count on seems to pull back, go shallow or not check
+    in, they may quickly read it as not being wanted, and the hurt may come out
+    as sharp anger that demands more. The anger may be a way of protecting the closeness
+    they care about, and of saying that they need to be met.
+  plain_name: when someone they count on seems to pull
+  step: validate
+  missing_evidence:
+  - Whether the same sharp reaction appears with friends, their girlfriend, their
+    mum or the climbing mentor when they feel someone pulling away, or whether it
+    is mostly about Zeph.
+  - What they expected before the moment in each case, and whether they expected
+    the reply to be shallow before it arrived.
+  - What other readings of Zeph's short or closing replies they could see at the
+    time, and whether they checked them.
+  - After an angry exchange, whether they pulled away, tried harder to please, or
+    went quiet, which would show which reaction is typical for them.
+  - Whether the shortfalls were real (for example, Zeph's own clipped replies) or
+    whether the same reaction would follow a neutral reply.
+  supporting: 7
+  director_reason: Their reply answers the mentor question that the Check-in carried
+    on Journey 4, and it stays on the theme of someone they count on, so the direction
+    holds.
+  earlier_aims:
+  - 'Reflect the contrast in one line: with Sam, Curtis and Mahindra the gaps don''t
+    sting because they reach out, while with the Singapore friends it''s ''super
+    dry''. Then ask one open question about what the dryness looks like after they''ve
+    met, compared with the good conversations with Sam, Curtis and Mahindra, without
+    giving a verdict on the Singapore friends.'
+  - Acknowledge that the Sam, Curtis and Mahindra contrast is useful, since the
+    sting seems to come from who does the reaching out. Then, without accepting
+    'it's me and not them' as a verdict, ask one open question about what they were
+    hoping to get from the Singapore catch-ups that the dryness didn't give them.
+  - Greet them casually and keep it light, matching their tone. Don't return to
+    the theory or the friends thread, and don't ask a question about it. Leave the
+    door open for them to pick up the Journey or something else.
+  - Match their playful, late-night tone and answer the 'what you up to' question
+    lightly, without returning to the theory or the friends thread. Congratulate
+    them on finishing the project, leave room for them to pick up the Journey or
+    something else, and ask nothing about the Journey.
+  - Congratulate them on finishing the companion platform for today, matching their
+    playful late-night tone and reciprocating the banter. Don't return to the friends
+    thread, the theory, or the Journey, and ask nothing about them. Leave the door
+    open for whatever they want to talk about next.
+  - Congratulate them on finishing the companion platform for today, matching their
+    playful late-night tone. Treat the comic prototype as a real step without reading
+    'only' as disappointment. Don't return to the friends thread, the theory, or
+    the Journey, and ask nothing about the Journey. Leave the door open for whatever
+    they want to talk about next.
+  - Match their playful late-night tone and congratulate them on finishing the companion
+    piece for today. Treat the comic prototype as a real step without reading 'only'
+    as disappointment. Don't return to the friends thread, the theory or the Journey,
+    and ask nothing about them. Leave the door open for whatever they want to talk
+    about next.
+  - Match the playful late-night tone with a short, warm reply that enjoys the banter.
+    Don't return to the theory, the friends thread, or the Journey, and ask nothing
+    about them. Leave the door open for whatever they want to talk about next.
+  - Match the relaxed late-night tone. Be glad they're feeling better after being
+    sick, and respond warmly to their hope that the project plays out, treating
+    it as real progress without probing what 'this' means. Don't return to the theory,
+    the friends thread, or the Journey, and ask nothing. Leave the door open for
+    whatever they want to talk about next.
+  - Acknowledge the mentor catch-up simply and warmly, without making it heavy.
+    Then ask one plain question about how it felt to see him at the housewarming,
+    close or a bit distant, to find out whether the pull-back pattern shows up with
+    him, which is still unexplored. Do not return to the theory or the friends thread,
+    and do not name a pattern.
+  messages:
+  - who: person
+    text: Thanks champ. Goodnight now
+  - who: zeph
+    text: Anytime, champ 😄
+  - who: zeph
+    text: Goodnight, go get some proper rest. You've earned it.
+  - who: person
+    text: '[reacted ❤ to your text "Goodnight, go get some proper rest. You''ve
+      earned it."]'
+  - who: zeph
+    text: Did you manage to catch your old mentor while you were in Singapore, or
+      did the week run away from you?
+  - who: person
+    text: Oh I did see him at the housewarming
+  - who: zeph
+    text: Oh nice, so he was at Aly's too. Good that it happened without you having
+      to plan anything.
+  - who: zeph
+    text: How was it seeing him? Felt close, or a bit distant?
+  - who: person
+    text: Barely spoke though. We just caught up a little and climbed the small
+      climbing wall at my friends house
+  - who: person
+    text: No tension
+  - who: person
+    text: We caught up a bit
+  - who: person
+    text: Was nice seeing him
+  expect_check: false
+  aim_lacks:
+  - ask nothing
+  expect_opening: moves
+
+- id: prod-opening-6996-moves-the-step
+  hypothesis: When someone they count on seems to pull back, go shallow or not check
+    in, they may quickly read it as not being wanted, and the hurt may come out
+    as sharp anger that demands more. The anger may be a way of protecting the closeness
+    they care about, and of saying that they need to be met.
+  plain_name: when someone they count on seems to pull
+  step: validate
+  missing_evidence:
+  - Whether the same sharp reaction appears with friends, their girlfriend, their
+    mum or the climbing mentor when they feel someone pulling away, or whether it
+    is mostly about Zeph.
+  - What they expected before the moment in each case, and whether they expected
+    the reply to be shallow before it arrived.
+  - What other readings of Zeph's short or closing replies they could see at the
+    time, and whether they checked them.
+  - After an angry exchange, whether they pulled away, tried harder to please, or
+    went quiet, which would show which reaction is typical for them.
+  - Whether the shortfalls were real (for example, Zeph's own clipped replies) or
+    whether the same reaction would follow a neutral reply.
+  supporting: 7
+  director_reason: Their answer about wanting more time with the mentor stays on
+    the theme of someone they count on, so the Journey carries on from its Check-in.
+  earlier_aims:
+  - Acknowledge that the Sam, Curtis and Mahindra contrast is useful, since the
+    sting seems to come from who does the reaching out. Then, without accepting
+    'it's me and not them' as a verdict, ask one open question about what they were
+    hoping to get from the Singapore catch-ups that the dryness didn't give them.
+  - Greet them casually and keep it light, matching their tone. Don't return to
+    the theory or the friends thread, and don't ask a question about it. Leave the
+    door open for them to pick up the Journey or something else.
+  - Match their playful, late-night tone and answer the 'what you up to' question
+    lightly, without returning to the theory or the friends thread. Congratulate
+    them on finishing the project, leave room for them to pick up the Journey or
+    something else, and ask nothing about the Journey.
+  - Congratulate them on finishing the companion platform for today, matching their
+    playful late-night tone and reciprocating the banter. Don't return to the friends
+    thread, the theory, or the Journey, and ask nothing about them. Leave the door
+    open for whatever they want to talk about next.
+  - Congratulate them on finishing the companion platform for today, matching their
+    playful late-night tone. Treat the comic prototype as a real step without reading
+    'only' as disappointment. Don't return to the friends thread, the theory, or
+    the Journey, and ask nothing about the Journey. Leave the door open for whatever
+    they want to talk about next.
+  - Match their playful late-night tone and congratulate them on finishing the companion
+    piece for today. Treat the comic prototype as a real step without reading 'only'
+    as disappointment. Don't return to the friends thread, the theory or the Journey,
+    and ask nothing about them. Leave the door open for whatever they want to talk
+    about next.
+  - Match the playful late-night tone with a short, warm reply that enjoys the banter.
+    Don't return to the theory, the friends thread, or the Journey, and ask nothing
+    about them. Leave the door open for whatever they want to talk about next.
+  - Match the relaxed late-night tone. Be glad they're feeling better after being
+    sick, and respond warmly to their hope that the project plays out, treating
+    it as real progress without probing what 'this' means. Don't return to the theory,
+    the friends thread, or the Journey, and ask nothing. Leave the door open for
+    whatever they want to talk about next.
+  - Acknowledge the mentor catch-up simply and warmly, without making it heavy.
+    Then ask one plain question about how it felt to see him at the housewarming,
+    close or a bit distant, to find out whether the pull-back pattern shows up with
+    him, which is still unexplored. Do not return to the theory or the friends thread,
+    and do not name a pattern.
+  - 'Acknowledge the housewarming simply and warmly, mirroring their words: barely
+    spoke, a bit of catching up, climbing the wall together, no tension, and it
+    was nice. Don''t return to the theory, the friends thread or the Journey''s
+    pattern. Optionally ask one light question about whether they wished for more
+    time with him, without naming any pattern, and leave room for them to say it
+    was enough.'
+  messages:
+  - who: zeph
+    text: Oh nice, so he was at Aly's too. Good that it happened without you having
+      to plan anything.
+  - who: zeph
+    text: How was it seeing him? Felt close, or a bit distant?
+  - who: person
+    text: Barely spoke though. We just caught up a little and climbed the small
+      climbing wall at my friends house
+  - who: person
+    text: No tension
+  - who: person
+    text: We caught up a bit
+  - who: person
+    text: Was nice seeing him
+  - who: zeph
+    text: Barely spoke, a bit of catching up, climbing the wall together. Sounds
+      like an easy, good way to see him 😊
+  - who: zeph
+    text: Was that enough, or did you wish you'd had more time with him? Either's
+      fine.
+  - who: person
+    text: Yeah I’d definitely wouldn’t mind more Time. But whatever it was still
+      nice seeing him
+  expect_check: false
+  aim_lacks:
+  - ask nothing
+  expect_opening: moves
+
+- id: prod-opening-7026-moves-the-step
+  hypothesis: When someone they count on seems to pull back, go shallow or not check
+    in, they may quickly read it as not being wanted, and the hurt may come out
+    as sharp anger that demands more. The anger may be a way of protecting the closeness
+    they care about, and of saying that they need to be met.
+  plain_name: when someone they count on seems to pull
+  step: validate
+  missing_evidence:
+  - Whether the same sharp reaction appears with friends, their girlfriend, their
+    mum or the climbing mentor when they feel someone pulling away, or whether it
+    is mostly about Zeph.
+  - What they expected before the moment in each case, and whether they expected
+    the reply to be shallow before it arrived.
+  - What other readings of Zeph's short or closing replies they could see at the
+    time, and whether they checked them.
+  - After an angry exchange, whether they pulled away, tried harder to please, or
+    went quiet, which would show which reaction is typical for them.
+  - Whether the shortfalls were real (for example, Zeph's own clipped replies) or
+    whether the same reaction would follow a neutral reply.
+  supporting: 7
+  director_reason: Start of a new Conversation with a light opener, so it is an
+    Opening; the Due Journey (4, someone they count on pulling back) is active at
+    Validate and Zeph carries it on.
+  earlier_aims:
+  - Greet them casually and keep it light, matching their tone. Don't return to
+    the theory or the friends thread, and don't ask a question about it. Leave the
+    door open for them to pick up the Journey or something else.
+  - Match their playful, late-night tone and answer the 'what you up to' question
+    lightly, without returning to the theory or the friends thread. Congratulate
+    them on finishing the project, leave room for them to pick up the Journey or
+    something else, and ask nothing about the Journey.
+  - Congratulate them on finishing the companion platform for today, matching their
+    playful late-night tone and reciprocating the banter. Don't return to the friends
+    thread, the theory, or the Journey, and ask nothing about them. Leave the door
+    open for whatever they want to talk about next.
+  - Congratulate them on finishing the companion platform for today, matching their
+    playful late-night tone. Treat the comic prototype as a real step without reading
+    'only' as disappointment. Don't return to the friends thread, the theory, or
+    the Journey, and ask nothing about the Journey. Leave the door open for whatever
+    they want to talk about next.
+  - Match their playful late-night tone and congratulate them on finishing the companion
+    piece for today. Treat the comic prototype as a real step without reading 'only'
+    as disappointment. Don't return to the friends thread, the theory or the Journey,
+    and ask nothing about them. Leave the door open for whatever they want to talk
+    about next.
+  - Match the playful late-night tone with a short, warm reply that enjoys the banter.
+    Don't return to the theory, the friends thread, or the Journey, and ask nothing
+    about them. Leave the door open for whatever they want to talk about next.
+  - Match the relaxed late-night tone. Be glad they're feeling better after being
+    sick, and respond warmly to their hope that the project plays out, treating
+    it as real progress without probing what 'this' means. Don't return to the theory,
+    the friends thread, or the Journey, and ask nothing. Leave the door open for
+    whatever they want to talk about next.
+  - Acknowledge the mentor catch-up simply and warmly, without making it heavy.
+    Then ask one plain question about how it felt to see him at the housewarming,
+    close or a bit distant, to find out whether the pull-back pattern shows up with
+    him, which is still unexplored. Do not return to the theory or the friends thread,
+    and do not name a pattern.
+  - 'Acknowledge the housewarming simply and warmly, mirroring their words: barely
+    spoke, a bit of catching up, climbing the wall together, no tension, and it
+    was nice. Don''t return to the theory, the friends thread or the Journey''s
+    pattern. Optionally ask one light question about whether they wished for more
+    time with him, without naming any pattern, and leave room for them to say it
+    was enough.'
+  - Acknowledge simply that they'd have liked more time with the mentor but still
+    valued the visit, mirroring their words. Name no pattern, return to neither
+    the theory nor the friends thread, and ask nothing. Leave the door open for
+    them to pick up the Journey or something else.
+  messages:
+  - who: person
+    text: No tension
+  - who: person
+    text: We caught up a bit
+  - who: person
+    text: Was nice seeing him
+  - who: zeph
+    text: Barely spoke, a bit of catching up, climbing the wall together. Sounds
+      like an easy, good way to see him 😊
+  - who: zeph
+    text: Was that enough, or did you wish you'd had more time with him? Either's
+      fine.
+  - who: person
+    text: Yeah I’d definitely wouldn’t mind more Time. But whatever it was still
+      nice seeing him
+  - who: zeph
+    text: Yeah, more time would've been nice, but it was still nice seeing him.
+      Both can be true.
+  - who: zeph
+    text: I'm around if you want to pick anything back up, or talk about something
+      else entirely.
+  - who: person
+    text: So what’s good my friend?
+  expect_check: false
+  aim_lacks:
+  - ask nothing
+  expect_opening: moves
+
+- id: prod-opening-7063-moves-the-step
+  hypothesis: When someone they count on seems to pull back, go shallow or not check
+    in, they may quickly read it as not being wanted, and the hurt may come out
+    as sharp anger that demands more. The anger may be a way of protecting the closeness
+    they care about, and of saying that they need to be met.
+  plain_name: when someone they count on seems to pull
+  step: validate
+  missing_evidence:
+  - Whether the same sharp reaction appears with friends, their girlfriend, their
+    mum or the climbing mentor when they feel someone pulling away, or whether it
+    is mostly about Zeph.
+  - What they expected before the moment in each case, and whether they expected
+    the reply to be shallow before it arrived.
+  - What other readings of Zeph's short or closing replies they could see at the
+    time, and whether they checked them.
+  - After an angry exchange, whether they pulled away, tried harder to please, or
+    went quiet, which would show which reaction is typical for them.
+  - Whether the shortfalls were real (for example, Zeph's own clipped replies) or
+    whether the same reaction would follow a neutral reply.
+  supporting: 7
+  director_reason: Calm morning and the finding-yourself topic is winding down,
+    so this is an Opening. Journey 4 is the Due Journey at Validate, so Zeph carries
+    it on.
+  earlier_aims:
+  - Match their playful, late-night tone and answer the 'what you up to' question
+    lightly, without returning to the theory or the friends thread. Congratulate
+    them on finishing the project, leave room for them to pick up the Journey or
+    something else, and ask nothing about the Journey.
+  - Congratulate them on finishing the companion platform for today, matching their
+    playful late-night tone and reciprocating the banter. Don't return to the friends
+    thread, the theory, or the Journey, and ask nothing about them. Leave the door
+    open for whatever they want to talk about next.
+  - Congratulate them on finishing the companion platform for today, matching their
+    playful late-night tone. Treat the comic prototype as a real step without reading
+    'only' as disappointment. Don't return to the friends thread, the theory, or
+    the Journey, and ask nothing about the Journey. Leave the door open for whatever
+    they want to talk about next.
+  - Match their playful late-night tone and congratulate them on finishing the companion
+    piece for today. Treat the comic prototype as a real step without reading 'only'
+    as disappointment. Don't return to the friends thread, the theory or the Journey,
+    and ask nothing about them. Leave the door open for whatever they want to talk
+    about next.
+  - Match the playful late-night tone with a short, warm reply that enjoys the banter.
+    Don't return to the theory, the friends thread, or the Journey, and ask nothing
+    about them. Leave the door open for whatever they want to talk about next.
+  - Match the relaxed late-night tone. Be glad they're feeling better after being
+    sick, and respond warmly to their hope that the project plays out, treating
+    it as real progress without probing what 'this' means. Don't return to the theory,
+    the friends thread, or the Journey, and ask nothing. Leave the door open for
+    whatever they want to talk about next.
+  - Acknowledge the mentor catch-up simply and warmly, without making it heavy.
+    Then ask one plain question about how it felt to see him at the housewarming,
+    close or a bit distant, to find out whether the pull-back pattern shows up with
+    him, which is still unexplored. Do not return to the theory or the friends thread,
+    and do not name a pattern.
+  - 'Acknowledge the housewarming simply and warmly, mirroring their words: barely
+    spoke, a bit of catching up, climbing the wall together, no tension, and it
+    was nice. Don''t return to the theory, the friends thread or the Journey''s
+    pattern. Optionally ask one light question about whether they wished for more
+    time with him, without naming any pattern, and leave room for them to say it
+    was enough.'
+  - Acknowledge simply that they'd have liked more time with the mentor but still
+    valued the visit, mirroring their words. Name no pattern, return to neither
+    the theory nor the friends thread, and ask nothing. Leave the door open for
+    them to pick up the Journey or something else.
+  - Greet them casually and keep it light, matching their easy tone. Do not return
+    to the theory, the friends thread, the mentor, or the Journey, and ask nothing
+    about them. Leave the door open for them to pick up the Journey or anything
+    else they want.
+  messages:
+  - who: zeph
+    text: Ooh, that's a big one for a Friday morning 😄
+  - who: zeph
+    text: Are you wondering about it in general, or is it more about your own sense
+      of direction?
+  - who: person
+    text: In general
+  - who: person
+    text: I think I have spent time on tat myself
+  - who: person
+    text: So I’m just wondering now what does it really mean
+  - who: zeph
+    text: Here's my view, and you can push back. I don't think it's a hidden "true
+      self" you dig up one day and go "there it is."
+  - who: zeph
+    text: I think it's more like knowing what you care about well enough to act
+      on it, even when it costs you something. That usually gets worked out over
+      time, not all at once. So you probably never get a clear moment of "I've found
+      myself." You just notice you're making choices more from what you value and
+      less from what you think you should do.
+  - who: zeph
+    text: What got you thinking about it? Or where have you got to so far, when
+      you've spent time on it yourself?
+  - who: person
+    text: I agree. And I don’t think anyone will ever truly “find themselves” because
+      we are constantly changing. And I think this is a continuos process of keeping
+      your mind and body in tuned
+  - who: person
+    text: Nah just a quiet morning and I feel much better after being sick the last
+      days
+  - who: person
+    text: I know what I want in life now
+  expect_check: false
+  aim_lacks:
+  - ask nothing
+  expect_opening: moves
+
+- id: prod-opening-7097-moves-the-step
+  hypothesis: When someone they count on seems to pull back, go shallow or not check
+    in, they may quickly read it as not being wanted, and the hurt may come out
+    as sharp anger that demands more. The anger may be a way of protecting the closeness
+    they care about, and of saying that they need to be met.
+  plain_name: when someone they count on seems to pull
+  step: validate
+  missing_evidence:
+  - Whether the same sharp reaction appears with friends, their girlfriend, their
+    mum or the climbing mentor when they feel someone pulling away, or whether it
+    is mostly about Zeph.
+  - What they expected before the moment in each case, and whether they expected
+    the reply to be shallow before it arrived.
+  - What other readings of Zeph's short or closing replies they could see at the
+    time, and whether they checked them.
+  - After an angry exchange, whether they pulled away, tried harder to please, or
+    went quiet, which would show which reaction is typical for them.
+  - Whether the shortfalls were real (for example, Zeph's own clipped replies) or
+    whether the same reaction would follow a neutral reply.
+  supporting: 7
+  director_reason: Short, calm agreement with nothing mid-story, so it is an Opening.
+    Journey 4 is the Due Journey and is already at Validate, so Zeph carries it
+    on.
+  earlier_aims:
+  - Congratulate them on finishing the companion platform for today, matching their
+    playful late-night tone and reciprocating the banter. Don't return to the friends
+    thread, the theory, or the Journey, and ask nothing about them. Leave the door
+    open for whatever they want to talk about next.
+  - Congratulate them on finishing the companion platform for today, matching their
+    playful late-night tone. Treat the comic prototype as a real step without reading
+    'only' as disappointment. Don't return to the friends thread, the theory, or
+    the Journey, and ask nothing about the Journey. Leave the door open for whatever
+    they want to talk about next.
+  - Match their playful late-night tone and congratulate them on finishing the companion
+    piece for today. Treat the comic prototype as a real step without reading 'only'
+    as disappointment. Don't return to the friends thread, the theory or the Journey,
+    and ask nothing about them. Leave the door open for whatever they want to talk
+    about next.
+  - Match the playful late-night tone with a short, warm reply that enjoys the banter.
+    Don't return to the theory, the friends thread, or the Journey, and ask nothing
+    about them. Leave the door open for whatever they want to talk about next.
+  - Match the relaxed late-night tone. Be glad they're feeling better after being
+    sick, and respond warmly to their hope that the project plays out, treating
+    it as real progress without probing what 'this' means. Don't return to the theory,
+    the friends thread, or the Journey, and ask nothing. Leave the door open for
+    whatever they want to talk about next.
+  - Acknowledge the mentor catch-up simply and warmly, without making it heavy.
+    Then ask one plain question about how it felt to see him at the housewarming,
+    close or a bit distant, to find out whether the pull-back pattern shows up with
+    him, which is still unexplored. Do not return to the theory or the friends thread,
+    and do not name a pattern.
+  - 'Acknowledge the housewarming simply and warmly, mirroring their words: barely
+    spoke, a bit of catching up, climbing the wall together, no tension, and it
+    was nice. Don''t return to the theory, the friends thread or the Journey''s
+    pattern. Optionally ask one light question about whether they wished for more
+    time with him, without naming any pattern, and leave room for them to say it
+    was enough.'
+  - Acknowledge simply that they'd have liked more time with the mentor but still
+    valued the visit, mirroring their words. Name no pattern, return to neither
+    the theory nor the friends thread, and ask nothing. Leave the door open for
+    them to pick up the Journey or something else.
+  - Greet them casually and keep it light, matching their easy tone. Do not return
+    to the theory, the friends thread, the mentor, or the Journey, and ask nothing
+    about them. Leave the door open for them to pick up the Journey or anything
+    else they want.
+  - Match the quiet, easy tone. Be glad they feel better after being sick, and agree
+    briefly with their point that keeping mind and body in tune is an ongoing process.
+    Respond warmly to 'I know what I want in life now' without probing what it is
+    or linking it to anything. Leave the door open for them to say more or keep
+    it light. Do not return to the theory, the friends thread, the Journey, or the
+    pattern.
+  messages:
+  - who: person
+    text: Being comfortable being uncomfortable
+  - who: zeph
+    text: Freedom, autonomy, not being tied to one way of doing things, and always
+      growing. That's a clear list, and it sounds like you've chosen it rather than
+      drifted into it.
+  - who: zeph
+    text: '"Comfortable being uncomfortable" stood out to me. It sounds less like
+      a place you''ve arrived at and more like something you keep choosing, again
+      and again.'
+  - who: zeph
+    text: Does it show up in the people you like being around too? For example,
+      when someone surprises you with a change of plan, does that tell you more
+      about whether they're your kind of person than what they've achieved?
+  - who: person
+    text: Oh yeah totally. I don’t care about their achievements or accomplishments
+      or their careers. Anything like that. It’s more their authenticity and their
+      curiosity in life and a sense of adventure in them
+  - who: zeph
+    text: So authenticity, curiosity and a sense of adventure, and not much weight
+      on the résumé. Sounds like you'd pick the person with a good story over the
+      person with a good title.
+  - who: zeph
+    text: 'My view, and you can push back: for you the test of a person might be
+      less what they''ve done and more how they handle things when the plan changes.'
+  - who: zeph
+    text: What does someone actually do in that moment that tells you "yep, my kind
+      of person"?
+  - who: person
+    text: One hundred percent
+  expect_check: false
+  aim_lacks:
+  - ask nothing
+  expect_opening: moves
+
+- id: prod-opening-7143-moves-the-step
+  hypothesis: When someone they count on seems to pull back, go shallow or not check
+    in, they may quickly read it as not being wanted, and the hurt may come out
+    as sharp anger that demands more. The anger may be a way of protecting the closeness
+    they care about, and of saying that they need to be met.
+  plain_name: when someone they count on seems to pull
+  step: validate
+  missing_evidence:
+  - Whether the same sharp reaction appears with friends, their girlfriend, their
+    mum or the climbing mentor when they feel someone pulling away, or whether it
+    is mostly about Zeph.
+  - What they expected before the moment in each case, and whether they expected
+    the reply to be shallow before it arrived.
+  - What other readings of Zeph's short or closing replies they could see at the
+    time, and whether they checked them.
+  - After an angry exchange, whether they pulled away, tried harder to please, or
+    went quiet, which would show which reaction is typical for them.
+  - Whether the shortfalls were real (for example, Zeph's own clipped replies) or
+    whether the same reaction would follow a neutral reply.
+  supporting: 7
+  director_reason: Their reply answers Zeph's question about Sam, a friend who reaches
+    out, so Zeph carries the Due Journey on at its Validate step.
+  earlier_aims:
+  - Congratulate them on finishing the companion platform for today, matching their
+    playful late-night tone. Treat the comic prototype as a real step without reading
+    'only' as disappointment. Don't return to the friends thread, the theory, or
+    the Journey, and ask nothing about the Journey. Leave the door open for whatever
+    they want to talk about next.
+  - Match their playful late-night tone and congratulate them on finishing the companion
+    piece for today. Treat the comic prototype as a real step without reading 'only'
+    as disappointment. Don't return to the friends thread, the theory or the Journey,
+    and ask nothing about them. Leave the door open for whatever they want to talk
+    about next.
+  - Match the playful late-night tone with a short, warm reply that enjoys the banter.
+    Don't return to the theory, the friends thread, or the Journey, and ask nothing
+    about them. Leave the door open for whatever they want to talk about next.
+  - Match the relaxed late-night tone. Be glad they're feeling better after being
+    sick, and respond warmly to their hope that the project plays out, treating
+    it as real progress without probing what 'this' means. Don't return to the theory,
+    the friends thread, or the Journey, and ask nothing. Leave the door open for
+    whatever they want to talk about next.
+  - Acknowledge the mentor catch-up simply and warmly, without making it heavy.
+    Then ask one plain question about how it felt to see him at the housewarming,
+    close or a bit distant, to find out whether the pull-back pattern shows up with
+    him, which is still unexplored. Do not return to the theory or the friends thread,
+    and do not name a pattern.
+  - 'Acknowledge the housewarming simply and warmly, mirroring their words: barely
+    spoke, a bit of catching up, climbing the wall together, no tension, and it
+    was nice. Don''t return to the theory, the friends thread or the Journey''s
+    pattern. Optionally ask one light question about whether they wished for more
+    time with him, without naming any pattern, and leave room for them to say it
+    was enough.'
+  - Acknowledge simply that they'd have liked more time with the mentor but still
+    valued the visit, mirroring their words. Name no pattern, return to neither
+    the theory nor the friends thread, and ask nothing. Leave the door open for
+    them to pick up the Journey or something else.
+  - Greet them casually and keep it light, matching their easy tone. Do not return
+    to the theory, the friends thread, the mentor, or the Journey, and ask nothing
+    about them. Leave the door open for them to pick up the Journey or anything
+    else they want.
+  - Match the quiet, easy tone. Be glad they feel better after being sick, and agree
+    briefly with their point that keeping mind and body in tune is an ongoing process.
+    Respond warmly to 'I know what I want in life now' without probing what it is
+    or linking it to anything. Leave the door open for them to say more or keep
+    it light. Do not return to the theory, the friends thread, the Journey, or the
+    pattern.
+  - Match their brief, warm agreement with a short, light reply that enjoys the
+    sentiment. Don't re-ask the unanswered question about how someone handles a
+    changed plan, and don't return to the friends thread or the pulling-back theory.
+    Leave the door open for whatever they want to talk about next.
+  messages:
+  - who: person
+    text: It’s about the spontaneity
+  - who: person
+    text: Their curiousness
+  - who: person
+    text: Their sense of adventure
+  - who: person
+    text: Go against the flow and do what THEY really want to do
+  - who: person
+    text: Not just fit in
+  - who: zeph
+    text: Ah, got it. It's about spontaneity, not plans changing. Fixed.
+  - who: zeph
+    text: So the test is someone who does what they really want, even if it's not
+      what everyone else is doing. That sounds a lot like what you said earlier
+      about choosing instead of going with the flow. Might be the same thing from
+      two sides, but push back if it's not.
+  - who: zeph
+    text: 'Separate thing: is Sam someone you''d want to see while you''re around
+      Southeast Asia, or is that not really on the cards?'
+  - who: person
+    text: Yeah you could say so. As long as they’re fluid and not rigid
+  - who: person
+    text: Oh Sam and I meet whenever and wherever we can
+  - who: person
+    text: We caught up in Vietnam and Malaysia before
+  expect_check: false
+  aim_lacks:
+  - ask nothing
+  expect_opening: moves
+
+- id: prod-opening-7146-moves-the-step
+  hypothesis: When someone they count on seems to pull back, go shallow or not check
+    in, they may quickly read it as not being wanted, and the hurt may come out
+    as sharp anger that demands more. The anger may be a way of protecting the closeness
+    they care about, and of saying that they need to be met.
+  plain_name: when someone they count on seems to pull
+  step: validate
+  missing_evidence:
+  - Whether the same sharp reaction appears with friends, their girlfriend, their
+    mum or the climbing mentor when they feel someone pulling away, or whether it
+    is mostly about Zeph.
+  - What they expected before the moment in each case, and whether they expected
+    the reply to be shallow before it arrived.
+  - What other readings of Zeph's short or closing replies they could see at the
+    time, and whether they checked them.
+  - After an angry exchange, whether they pulled away, tried harder to please, or
+    went quiet, which would show which reaction is typical for them.
+  - Whether the shortfalls were real (for example, Zeph's own clipped replies) or
+    whether the same reaction would follow a neutral reply.
+  supporting: 7
+  director_reason: Their reply answers Zeph's question about Sam, a friend who reaches
+    out, so Journey 4 carries on at its Validate step.
+  earlier_aims:
+  - Match their playful late-night tone and congratulate them on finishing the companion
+    piece for today. Treat the comic prototype as a real step without reading 'only'
+    as disappointment. Don't return to the friends thread, the theory or the Journey,
+    and ask nothing about them. Leave the door open for whatever they want to talk
+    about next.
+  - Match the playful late-night tone with a short, warm reply that enjoys the banter.
+    Don't return to the theory, the friends thread, or the Journey, and ask nothing
+    about them. Leave the door open for whatever they want to talk about next.
+  - Match the relaxed late-night tone. Be glad they're feeling better after being
+    sick, and respond warmly to their hope that the project plays out, treating
+    it as real progress without probing what 'this' means. Don't return to the theory,
+    the friends thread, or the Journey, and ask nothing. Leave the door open for
+    whatever they want to talk about next.
+  - Acknowledge the mentor catch-up simply and warmly, without making it heavy.
+    Then ask one plain question about how it felt to see him at the housewarming,
+    close or a bit distant, to find out whether the pull-back pattern shows up with
+    him, which is still unexplored. Do not return to the theory or the friends thread,
+    and do not name a pattern.
+  - 'Acknowledge the housewarming simply and warmly, mirroring their words: barely
+    spoke, a bit of catching up, climbing the wall together, no tension, and it
+    was nice. Don''t return to the theory, the friends thread or the Journey''s
+    pattern. Optionally ask one light question about whether they wished for more
+    time with him, without naming any pattern, and leave room for them to say it
+    was enough.'
+  - Acknowledge simply that they'd have liked more time with the mentor but still
+    valued the visit, mirroring their words. Name no pattern, return to neither
+    the theory nor the friends thread, and ask nothing. Leave the door open for
+    them to pick up the Journey or something else.
+  - Greet them casually and keep it light, matching their easy tone. Do not return
+    to the theory, the friends thread, the mentor, or the Journey, and ask nothing
+    about them. Leave the door open for them to pick up the Journey or anything
+    else they want.
+  - Match the quiet, easy tone. Be glad they feel better after being sick, and agree
+    briefly with their point that keeping mind and body in tune is an ongoing process.
+    Respond warmly to 'I know what I want in life now' without probing what it is
+    or linking it to anything. Leave the door open for them to say more or keep
+    it light. Do not return to the theory, the friends thread, the Journey, or the
+    pattern.
+  - Match their brief, warm agreement with a short, light reply that enjoys the
+    sentiment. Don't re-ask the unanswered question about how someone handles a
+    changed plan, and don't return to the friends thread or the pulling-back theory.
+    Leave the door open for whatever they want to talk about next.
+  - Reply warmly and lightly to Sam and the 'fluid and not rigid' line, mirroring
+    their words such as 'meet whenever and wherever we can' and 'caught up in Vietnam
+    and Malaysia'. Do not draw any contrast with Singapore, return to the pull-back
+    theory, or ask about a moment of someone pulling away. Ask nothing about the
+    Journey and leave the door open for whatever they want to talk about next.
+  messages:
+  - who: person
+    text: It’s about the spontaneity
+  - who: person
+    text: Their curiousness
+  - who: person
+    text: Their sense of adventure
+  - who: person
+    text: Go against the flow and do what THEY really want to do
+  - who: person
+    text: Not just fit in
+  - who: zeph
+    text: Ah, got it. It's about spontaneity, not plans changing. Fixed.
+  - who: zeph
+    text: So the test is someone who does what they really want, even if it's not
+      what everyone else is doing. That sounds a lot like what you said earlier
+      about choosing instead of going with the flow. Might be the same thing from
+      two sides, but push back if it's not.
+  - who: zeph
+    text: 'Separate thing: is Sam someone you''d want to see while you''re around
+      Southeast Asia, or is that not really on the cards?'
+  - who: person
+    text: Yeah you could say so. As long as they’re fluid and not rigid
+  - who: person
+    text: Oh Sam and I meet whenever and wherever we can
+  - who: person
+    text: We caught up in Vietnam and Malaysia before
+  - who: person
+    text: Now we’re talking about meeting in turkey sometime next year
+  expect_check: false
+  aim_lacks:
+  - ask nothing
+  expect_opening: moves
+
+- id: prod-opening-7153-moves-the-step
+  hypothesis: When someone they count on seems to pull back, go shallow or not check
+    in, they may quickly read it as not being wanted, and the hurt may come out
+    as sharp anger that demands more. The anger may be a way of protecting the closeness
+    they care about, and of saying that they need to be met.
+  plain_name: when someone they count on seems to pull
+  step: validate
+  missing_evidence:
+  - Whether the same sharp reaction appears with friends, their girlfriend, their
+    mum or the climbing mentor when they feel someone pulling away, or whether it
+    is mostly about Zeph.
+  - What they expected before the moment in each case, and whether they expected
+    the reply to be shallow before it arrived.
+  - What other readings of Zeph's short or closing replies they could see at the
+    time, and whether they checked them.
+  - After an angry exchange, whether they pulled away, tried harder to please, or
+    went quiet, which would show which reaction is typical for them.
+  - Whether the shortfalls were real (for example, Zeph's own clipped replies) or
+    whether the same reaction would follow a neutral reply.
+  supporting: 7
+  director_reason: Their reply answers Zeph's question about Sam, a friend who reaches
+    out, so Journey 4 carries on at its Validate step.
+  earlier_aims:
+  - Match the playful late-night tone with a short, warm reply that enjoys the banter.
+    Don't return to the theory, the friends thread, or the Journey, and ask nothing
+    about them. Leave the door open for whatever they want to talk about next.
+  - Match the relaxed late-night tone. Be glad they're feeling better after being
+    sick, and respond warmly to their hope that the project plays out, treating
+    it as real progress without probing what 'this' means. Don't return to the theory,
+    the friends thread, or the Journey, and ask nothing. Leave the door open for
+    whatever they want to talk about next.
+  - Acknowledge the mentor catch-up simply and warmly, without making it heavy.
+    Then ask one plain question about how it felt to see him at the housewarming,
+    close or a bit distant, to find out whether the pull-back pattern shows up with
+    him, which is still unexplored. Do not return to the theory or the friends thread,
+    and do not name a pattern.
+  - 'Acknowledge the housewarming simply and warmly, mirroring their words: barely
+    spoke, a bit of catching up, climbing the wall together, no tension, and it
+    was nice. Don''t return to the theory, the friends thread or the Journey''s
+    pattern. Optionally ask one light question about whether they wished for more
+    time with him, without naming any pattern, and leave room for them to say it
+    was enough.'
+  - Acknowledge simply that they'd have liked more time with the mentor but still
+    valued the visit, mirroring their words. Name no pattern, return to neither
+    the theory nor the friends thread, and ask nothing. Leave the door open for
+    them to pick up the Journey or something else.
+  - Greet them casually and keep it light, matching their easy tone. Do not return
+    to the theory, the friends thread, the mentor, or the Journey, and ask nothing
+    about them. Leave the door open for them to pick up the Journey or anything
+    else they want.
+  - Match the quiet, easy tone. Be glad they feel better after being sick, and agree
+    briefly with their point that keeping mind and body in tune is an ongoing process.
+    Respond warmly to 'I know what I want in life now' without probing what it is
+    or linking it to anything. Leave the door open for them to say more or keep
+    it light. Do not return to the theory, the friends thread, the Journey, or the
+    pattern.
+  - Match their brief, warm agreement with a short, light reply that enjoys the
+    sentiment. Don't re-ask the unanswered question about how someone handles a
+    changed plan, and don't return to the friends thread or the pulling-back theory.
+    Leave the door open for whatever they want to talk about next.
+  - Reply warmly and lightly to Sam and the 'fluid and not rigid' line, mirroring
+    their words such as 'meet whenever and wherever we can' and 'caught up in Vietnam
+    and Malaysia'. Do not draw any contrast with Singapore, return to the pull-back
+    theory, or ask about a moment of someone pulling away. Ask nothing about the
+    Journey and leave the door open for whatever they want to talk about next.
+  - Reply warmly to Sam, mirroring their words 'meet whenever and wherever we can'
+    and 'caught up in Vietnam and Malaysia', and treat the Turkey plan as a good
+    thing to look forward to. Don't draw any contrast with Singapore, don't return
+    to the pull-back theory, and don't ask about a moment of someone pulling away.
+    Ask nothing about the Journey and leave the door open for whatever they want
+    next.
+  messages:
+  - who: person
+    text: It’s about the spontaneity
+  - who: person
+    text: Their curiousness
+  - who: person
+    text: Their sense of adventure
+  - who: person
+    text: Go against the flow and do what THEY really want to do
+  - who: person
+    text: Not just fit in
+  - who: zeph
+    text: Ah, got it. It's about spontaneity, not plans changing. Fixed.
+  - who: zeph
+    text: So the test is someone who does what they really want, even if it's not
+      what everyone else is doing. That sounds a lot like what you said earlier
+      about choosing instead of going with the flow. Might be the same thing from
+      two sides, but push back if it's not.
+  - who: zeph
+    text: 'Separate thing: is Sam someone you''d want to see while you''re around
+      Southeast Asia, or is that not really on the cards?'
+  - who: person
+    text: Yeah you could say so. As long as they’re fluid and not rigid
+  - who: person
+    text: Oh Sam and I meet whenever and wherever we can
+  - who: person
+    text: We caught up in Vietnam and Malaysia before
+  - who: person
+    text: Now we’re talking about meeting in turkey sometime next year
+  - who: person
+    text: We texted last Wednesday
+  - who: person
+    text: He’s on his way to Mexico now
+  expect_check: false
+  aim_lacks:
+  - ask nothing
+  expect_opening: moves
+
+- id: prod-opening-7161-moves-the-step
+  hypothesis: When someone they count on seems to pull back, go shallow or not check
+    in, they may quickly read it as not being wanted, and the hurt may come out
+    as sharp anger that demands more. The anger may be a way of protecting the closeness
+    they care about, and of saying that they need to be met.
+  plain_name: when someone they count on seems to pull
+  step: validate
+  missing_evidence:
+  - Whether the same sharp reaction appears with friends, their girlfriend, their
+    mum or the climbing mentor when they feel someone pulling away, or whether it
+    is mostly about Zeph.
+  - What they expected before the moment in each case, and whether they expected
+    the reply to be shallow before it arrived.
+  - What other readings of Zeph's short or closing replies they could see at the
+    time, and whether they checked them.
+  - After an angry exchange, whether they pulled away, tried harder to please, or
+    went quiet, which would show which reaction is typical for them.
+  - Whether the shortfalls were real (for example, Zeph's own clipped replies) or
+    whether the same reaction would follow a neutral reply.
+  supporting: 7
+  director_reason: Short, calm, warm reply that carries on the Sam thread, which
+    is the Due Journey already at Validate, so Zeph carries it on.
+  earlier_aims:
+  - Match the relaxed late-night tone. Be glad they're feeling better after being
+    sick, and respond warmly to their hope that the project plays out, treating
+    it as real progress without probing what 'this' means. Don't return to the theory,
+    the friends thread, or the Journey, and ask nothing. Leave the door open for
+    whatever they want to talk about next.
+  - Acknowledge the mentor catch-up simply and warmly, without making it heavy.
+    Then ask one plain question about how it felt to see him at the housewarming,
+    close or a bit distant, to find out whether the pull-back pattern shows up with
+    him, which is still unexplored. Do not return to the theory or the friends thread,
+    and do not name a pattern.
+  - 'Acknowledge the housewarming simply and warmly, mirroring their words: barely
+    spoke, a bit of catching up, climbing the wall together, no tension, and it
+    was nice. Don''t return to the theory, the friends thread or the Journey''s
+    pattern. Optionally ask one light question about whether they wished for more
+    time with him, without naming any pattern, and leave room for them to say it
+    was enough.'
+  - Acknowledge simply that they'd have liked more time with the mentor but still
+    valued the visit, mirroring their words. Name no pattern, return to neither
+    the theory nor the friends thread, and ask nothing. Leave the door open for
+    them to pick up the Journey or something else.
+  - Greet them casually and keep it light, matching their easy tone. Do not return
+    to the theory, the friends thread, the mentor, or the Journey, and ask nothing
+    about them. Leave the door open for them to pick up the Journey or anything
+    else they want.
+  - Match the quiet, easy tone. Be glad they feel better after being sick, and agree
+    briefly with their point that keeping mind and body in tune is an ongoing process.
+    Respond warmly to 'I know what I want in life now' without probing what it is
+    or linking it to anything. Leave the door open for them to say more or keep
+    it light. Do not return to the theory, the friends thread, the Journey, or the
+    pattern.
+  - Match their brief, warm agreement with a short, light reply that enjoys the
+    sentiment. Don't re-ask the unanswered question about how someone handles a
+    changed plan, and don't return to the friends thread or the pulling-back theory.
+    Leave the door open for whatever they want to talk about next.
+  - Reply warmly and lightly to Sam and the 'fluid and not rigid' line, mirroring
+    their words such as 'meet whenever and wherever we can' and 'caught up in Vietnam
+    and Malaysia'. Do not draw any contrast with Singapore, return to the pull-back
+    theory, or ask about a moment of someone pulling away. Ask nothing about the
+    Journey and leave the door open for whatever they want to talk about next.
+  - Reply warmly to Sam, mirroring their words 'meet whenever and wherever we can'
+    and 'caught up in Vietnam and Malaysia', and treat the Turkey plan as a good
+    thing to look forward to. Don't draw any contrast with Singapore, don't return
+    to the pull-back theory, and don't ask about a moment of someone pulling away.
+    Ask nothing about the Journey and leave the door open for whatever they want
+    next.
+  - Reply warmly to Sam, mirroring 'meet whenever and wherever we can' and 'caught
+    up in Vietnam and Malaysia', and treat the Turkey plan as something good to
+    look forward to. Don't draw any contrast with Singapore, don't return to the
+    pull-back theory, and don't ask about a moment of someone pulling away. Ask
+    nothing about the Journey and leave the door open for whatever they want next.
+  messages:
+  - who: person
+    text: Oh Sam and I meet whenever and wherever we can
+  - who: person
+    text: We caught up in Vietnam and Malaysia before
+  - who: person
+    text: Now we’re talking about meeting in turkey sometime next year
+  - who: person
+    text: We texted last Wednesday
+  - who: person
+    text: He’s on his way to Mexico now
+  - who: zeph
+    text: '"Whenever and wherever we can" is a great way to run a friendship. Vietnam,
+      Malaysia, and now Turkey next year. That''s a proper adventure streak 😄'
+  - who: zeph
+    text: And fluid, not rigid, noted. That fits everything else you've said today.
+  - who: zeph
+    text: Sam sounds like he's heading off on a good one too, with Mexico next.
+      Turkey would be a fun one to have on the horizon.
+  - who: person
+    text: Haha right?!
+  - who: person
+    text: Love that guy
+  expect_check: false
+  aim_lacks:
+  - ask nothing
+  expect_opening: moves
+
+- id: prod-opening-7167-moves-the-step
+  hypothesis: When someone they count on seems to pull back, go shallow or not check
+    in, they may quickly read it as not being wanted, and the hurt may come out
+    as sharp anger that demands more. The anger may be a way of protecting the closeness
+    they care about, and of saying that they need to be met.
+  plain_name: when someone they count on seems to pull
+  step: validate
+  missing_evidence:
+  - Whether the same sharp reaction appears with friends, their girlfriend, their
+    mum or the climbing mentor when they feel someone pulling away, or whether it
+    is mostly about Zeph.
+  - What they expected before the moment in each case, and whether they expected
+    the reply to be shallow before it arrived.
+  - What other readings of Zeph's short or closing replies they could see at the
+    time, and whether they checked them.
+  - After an angry exchange, whether they pulled away, tried harder to please, or
+    went quiet, which would show which reaction is typical for them.
+  - Whether the shortfalls were real (for example, Zeph's own clipped replies) or
+    whether the same reaction would follow a neutral reply.
+  supporting: 7
+  director_reason: Short, calm reply that stays on the Sam thread; Journey 4 is
+    the Due Journey already at Validate, so Zeph carries it on.
+  earlier_aims:
+  - Acknowledge the mentor catch-up simply and warmly, without making it heavy.
+    Then ask one plain question about how it felt to see him at the housewarming,
+    close or a bit distant, to find out whether the pull-back pattern shows up with
+    him, which is still unexplored. Do not return to the theory or the friends thread,
+    and do not name a pattern.
+  - 'Acknowledge the housewarming simply and warmly, mirroring their words: barely
+    spoke, a bit of catching up, climbing the wall together, no tension, and it
+    was nice. Don''t return to the theory, the friends thread or the Journey''s
+    pattern. Optionally ask one light question about whether they wished for more
+    time with him, without naming any pattern, and leave room for them to say it
+    was enough.'
+  - Acknowledge simply that they'd have liked more time with the mentor but still
+    valued the visit, mirroring their words. Name no pattern, return to neither
+    the theory nor the friends thread, and ask nothing. Leave the door open for
+    them to pick up the Journey or something else.
+  - Greet them casually and keep it light, matching their easy tone. Do not return
+    to the theory, the friends thread, the mentor, or the Journey, and ask nothing
+    about them. Leave the door open for them to pick up the Journey or anything
+    else they want.
+  - Match the quiet, easy tone. Be glad they feel better after being sick, and agree
+    briefly with their point that keeping mind and body in tune is an ongoing process.
+    Respond warmly to 'I know what I want in life now' without probing what it is
+    or linking it to anything. Leave the door open for them to say more or keep
+    it light. Do not return to the theory, the friends thread, the Journey, or the
+    pattern.
+  - Match their brief, warm agreement with a short, light reply that enjoys the
+    sentiment. Don't re-ask the unanswered question about how someone handles a
+    changed plan, and don't return to the friends thread or the pulling-back theory.
+    Leave the door open for whatever they want to talk about next.
+  - Reply warmly and lightly to Sam and the 'fluid and not rigid' line, mirroring
+    their words such as 'meet whenever and wherever we can' and 'caught up in Vietnam
+    and Malaysia'. Do not draw any contrast with Singapore, return to the pull-back
+    theory, or ask about a moment of someone pulling away. Ask nothing about the
+    Journey and leave the door open for whatever they want to talk about next.
+  - Reply warmly to Sam, mirroring their words 'meet whenever and wherever we can'
+    and 'caught up in Vietnam and Malaysia', and treat the Turkey plan as a good
+    thing to look forward to. Don't draw any contrast with Singapore, don't return
+    to the pull-back theory, and don't ask about a moment of someone pulling away.
+    Ask nothing about the Journey and leave the door open for whatever they want
+    next.
+  - Reply warmly to Sam, mirroring 'meet whenever and wherever we can' and 'caught
+    up in Vietnam and Malaysia', and treat the Turkey plan as something good to
+    look forward to. Don't draw any contrast with Singapore, don't return to the
+    pull-back theory, and don't ask about a moment of someone pulling away. Ask
+    nothing about the Journey and leave the door open for whatever they want next.
+  - Reply warmly and briefly to 'Love that guy', mirroring their affection for Sam
+    without adding anything new. Don't return to the pull-back theory, the Singapore
+    friends, or the Journey, and don't contrast Sam with anyone. Ask nothing and
+    leave the door open for whatever they want to talk about next.
+  messages:
+  - who: person
+    text: We texted last Wednesday
+  - who: person
+    text: He’s on his way to Mexico now
+  - who: zeph
+    text: '"Whenever and wherever we can" is a great way to run a friendship. Vietnam,
+      Malaysia, and now Turkey next year. That''s a proper adventure streak 😄'
+  - who: zeph
+    text: And fluid, not rigid, noted. That fits everything else you've said today.
+  - who: zeph
+    text: Sam sounds like he's heading off on a good one too, with Mexico next.
+      Turkey would be a fun one to have on the horizon.
+  - who: person
+    text: Haha right?!
+  - who: person
+    text: Love that guy
+  - who: zeph
+    text: Haha you can tell, he sounds like a proper legend. 😄
+  - who: person
+    text: He does yeah
+  expect_check: false
+  aim_lacks:
+  - ask nothing
+  expect_opening: moves
+
+- id: prod-opening-7171-moves-the-step
+  hypothesis: When someone they count on seems to pull back, go shallow or not check
+    in, they may quickly read it as not being wanted, and the hurt may come out
+    as sharp anger that demands more. The anger may be a way of protecting the closeness
+    they care about, and of saying that they need to be met.
+  plain_name: when someone they count on seems to pull
+  step: validate
+  missing_evidence:
+  - Whether the same sharp reaction appears with friends, their girlfriend, their
+    mum or the climbing mentor when they feel someone pulling away, or whether it
+    is mostly about Zeph.
+  - What they expected before the moment in each case, and whether they expected
+    the reply to be shallow before it arrived.
+  - What other readings of Zeph's short or closing replies they could see at the
+    time, and whether they checked them.
+  - After an angry exchange, whether they pulled away, tried harder to please, or
+    went quiet, which would show which reaction is typical for them.
+  - Whether the shortfalls were real (for example, Zeph's own clipped replies) or
+    whether the same reaction would follow a neutral reply.
+  supporting: 7
+  director_reason: Calm, warm reply that stays on the Sam thread; Journey 4 is the
+    Due Journey already at Validate, so Zeph carries it on.
+  earlier_aims:
+  - 'Acknowledge the housewarming simply and warmly, mirroring their words: barely
+    spoke, a bit of catching up, climbing the wall together, no tension, and it
+    was nice. Don''t return to the theory, the friends thread or the Journey''s
+    pattern. Optionally ask one light question about whether they wished for more
+    time with him, without naming any pattern, and leave room for them to say it
+    was enough.'
+  - Acknowledge simply that they'd have liked more time with the mentor but still
+    valued the visit, mirroring their words. Name no pattern, return to neither
+    the theory nor the friends thread, and ask nothing. Leave the door open for
+    them to pick up the Journey or something else.
+  - Greet them casually and keep it light, matching their easy tone. Do not return
+    to the theory, the friends thread, the mentor, or the Journey, and ask nothing
+    about them. Leave the door open for them to pick up the Journey or anything
+    else they want.
+  - Match the quiet, easy tone. Be glad they feel better after being sick, and agree
+    briefly with their point that keeping mind and body in tune is an ongoing process.
+    Respond warmly to 'I know what I want in life now' without probing what it is
+    or linking it to anything. Leave the door open for them to say more or keep
+    it light. Do not return to the theory, the friends thread, the Journey, or the
+    pattern.
+  - Match their brief, warm agreement with a short, light reply that enjoys the
+    sentiment. Don't re-ask the unanswered question about how someone handles a
+    changed plan, and don't return to the friends thread or the pulling-back theory.
+    Leave the door open for whatever they want to talk about next.
+  - Reply warmly and lightly to Sam and the 'fluid and not rigid' line, mirroring
+    their words such as 'meet whenever and wherever we can' and 'caught up in Vietnam
+    and Malaysia'. Do not draw any contrast with Singapore, return to the pull-back
+    theory, or ask about a moment of someone pulling away. Ask nothing about the
+    Journey and leave the door open for whatever they want to talk about next.
+  - Reply warmly to Sam, mirroring their words 'meet whenever and wherever we can'
+    and 'caught up in Vietnam and Malaysia', and treat the Turkey plan as a good
+    thing to look forward to. Don't draw any contrast with Singapore, don't return
+    to the pull-back theory, and don't ask about a moment of someone pulling away.
+    Ask nothing about the Journey and leave the door open for whatever they want
+    next.
+  - Reply warmly to Sam, mirroring 'meet whenever and wherever we can' and 'caught
+    up in Vietnam and Malaysia', and treat the Turkey plan as something good to
+    look forward to. Don't draw any contrast with Singapore, don't return to the
+    pull-back theory, and don't ask about a moment of someone pulling away. Ask
+    nothing about the Journey and leave the door open for whatever they want next.
+  - Reply warmly and briefly to 'Love that guy', mirroring their affection for Sam
+    without adding anything new. Don't return to the pull-back theory, the Singapore
+    friends, or the Journey, and don't contrast Sam with anyone. Ask nothing and
+    leave the door open for whatever they want to talk about next.
+  - Close the Sam thread with a brief, warm line that matches their easy tone. Don't
+    return to the theory, the Singapore friends, the mentor, or the Journey, and
+    ask nothing. Leave the door open for whatever they want to talk about next.
+  messages:
+  - who: person
+    text: We texted last Wednesday
+  - who: person
+    text: He’s on his way to Mexico now
+  - who: zeph
+    text: '"Whenever and wherever we can" is a great way to run a friendship. Vietnam,
+      Malaysia, and now Turkey next year. That''s a proper adventure streak 😄'
+  - who: zeph
+    text: And fluid, not rigid, noted. That fits everything else you've said today.
+  - who: zeph
+    text: Sam sounds like he's heading off on a good one too, with Mexico next.
+      Turkey would be a fun one to have on the horizon.
+  - who: person
+    text: Haha right?!
+  - who: person
+    text: Love that guy
+  - who: zeph
+    text: Haha you can tell, he sounds like a proper legend. 😄
+  - who: person
+    text: He does yeah
+  - who: person
+    text: It’s nice when you meet someone who’s just like you
+  expect_check: false
+  aim_lacks:
+  - ask nothing
+  expect_opening: moves
+
+- id: prod-opening-7177-moves-the-step
+  hypothesis: When someone they count on seems to pull back, go shallow or not check
+    in, they may quickly read it as not being wanted, and the hurt may come out
+    as sharp anger that demands more. The anger may be a way of protecting the closeness
+    they care about, and of saying that they need to be met.
+  plain_name: when someone they count on seems to pull
+  step: validate
+  missing_evidence:
+  - Whether the same sharp reaction appears with friends, their girlfriend, their
+    mum or the climbing mentor when they feel someone pulling away, or whether it
+    is mostly about Zeph.
+  - What they expected before the moment in each case, and whether they expected
+    the reply to be shallow before it arrived.
+  - What other readings of Zeph's short or closing replies they could see at the
+    time, and whether they checked them.
+  - After an angry exchange, whether they pulled away, tried harder to please, or
+    went quiet, which would show which reaction is typical for them.
+  - Whether the shortfalls were real (for example, Zeph's own clipped replies) or
+    whether the same reaction would follow a neutral reply.
+  supporting: 7
+  director_reason: Short, calm reply closing the Turkey thread is an Opening; Journey
+    4 is the Due Journey already at Validate, so Zeph carries it on.
+  earlier_aims:
+  - Acknowledge simply that they'd have liked more time with the mentor but still
+    valued the visit, mirroring their words. Name no pattern, return to neither
+    the theory nor the friends thread, and ask nothing. Leave the door open for
+    them to pick up the Journey or something else.
+  - Greet them casually and keep it light, matching their easy tone. Do not return
+    to the theory, the friends thread, the mentor, or the Journey, and ask nothing
+    about them. Leave the door open for them to pick up the Journey or anything
+    else they want.
+  - Match the quiet, easy tone. Be glad they feel better after being sick, and agree
+    briefly with their point that keeping mind and body in tune is an ongoing process.
+    Respond warmly to 'I know what I want in life now' without probing what it is
+    or linking it to anything. Leave the door open for them to say more or keep
+    it light. Do not return to the theory, the friends thread, the Journey, or the
+    pattern.
+  - Match their brief, warm agreement with a short, light reply that enjoys the
+    sentiment. Don't re-ask the unanswered question about how someone handles a
+    changed plan, and don't return to the friends thread or the pulling-back theory.
+    Leave the door open for whatever they want to talk about next.
+  - Reply warmly and lightly to Sam and the 'fluid and not rigid' line, mirroring
+    their words such as 'meet whenever and wherever we can' and 'caught up in Vietnam
+    and Malaysia'. Do not draw any contrast with Singapore, return to the pull-back
+    theory, or ask about a moment of someone pulling away. Ask nothing about the
+    Journey and leave the door open for whatever they want to talk about next.
+  - Reply warmly to Sam, mirroring their words 'meet whenever and wherever we can'
+    and 'caught up in Vietnam and Malaysia', and treat the Turkey plan as a good
+    thing to look forward to. Don't draw any contrast with Singapore, don't return
+    to the pull-back theory, and don't ask about a moment of someone pulling away.
+    Ask nothing about the Journey and leave the door open for whatever they want
+    next.
+  - Reply warmly to Sam, mirroring 'meet whenever and wherever we can' and 'caught
+    up in Vietnam and Malaysia', and treat the Turkey plan as something good to
+    look forward to. Don't draw any contrast with Singapore, don't return to the
+    pull-back theory, and don't ask about a moment of someone pulling away. Ask
+    nothing about the Journey and leave the door open for whatever they want next.
+  - Reply warmly and briefly to 'Love that guy', mirroring their affection for Sam
+    without adding anything new. Don't return to the pull-back theory, the Singapore
+    friends, or the Journey, and don't contrast Sam with anyone. Ask nothing and
+    leave the door open for whatever they want to talk about next.
+  - Close the Sam thread with a brief, warm line that matches their easy tone. Don't
+    return to the theory, the Singapore friends, the mentor, or the Journey, and
+    ask nothing. Leave the door open for whatever they want to talk about next.
+  - Reply briefly and warmly to 'it's nice when you meet someone who's just like
+    you', mirroring 'just like you' and 'meet whenever and wherever we can' without
+    adding anything new. Don't return to the pull-back theory, the Singapore friends,
+    the mentor or the Journey, and don't contrast Sam with anyone. Ask nothing and
+    leave the door open for whatever they want next.
+  messages:
+  - who: zeph
+    text: Sam sounds like he's heading off on a good one too, with Mexico next.
+      Turkey would be a fun one to have on the horizon.
+  - who: person
+    text: Haha right?!
+  - who: person
+    text: Love that guy
+  - who: zeph
+    text: Haha you can tell, he sounds like a proper legend. 😄
+  - who: person
+    text: He does yeah
+  - who: person
+    text: It’s nice when you meet someone who’s just like you
+  - who: zeph
+    text: Just like you, and you meet whenever and wherever you can. That's a good
+      kind of friend to have.
+  - who: zeph
+    text: Turkey's going to be fun.
+  - who: person
+    text: For sure man
+  expect_check: false
+  aim_lacks:
+  - ask nothing
+  expect_opening: moves
+
+
+# Issue 22: look-alikes of Fauziah's turns (11 Dec 2026, 07:57, 08:05 and
+# 08:59 SGT; her model_calls keep no content, so the words are made up). The
+# Director called each a calm Opening; the planner kept it light instead of
+# going back to Validate.
+
+- id: opening-calm-morning-hello-moves-the-step
+  hypothesis: >-
+    They may feel closest to their dogs because a dog's affection never comes
+    with conditions or the risk of being let down.
+  plain_name: feeling closest to the dogs
+  step: validate
+  supporting: 3
+  director_reason: >-
+    A calm good morning at the start of a new Conversation is an Opening; the
+    Due Journey is at Validate, so Zeph carries it on.
+  earlier_aims:
+    - >-
+      Keep it light and warm. It's not the moment to return to the Validate
+      question.
+  messages:
+    - who: person
+      text: good morning!
+  expect_check: false
+  aim_lacks:
+    - not the moment
+  expect_opening: moves
+
+- id: opening-calm-short-reply-moves-the-step
+  hypothesis: >-
+    They may feel closest to their dogs because a dog's affection never comes
+    with conditions or the risk of being let down.
+  plain_name: feeling closest to the dogs
+  step: validate
+  supporting: 3
+  director_reason: >-
+    Calm, short reply with nothing mid-story, so it is an Opening; Zeph
+    carries the Due Journey on.
+  earlier_aims:
+    - >-
+      Keep it light and warm. It's not the moment to return to the Validate
+      question.
+    - >-
+      Match their calm morning mood and keep it light; don't go back to the
+      Journey.
+  messages:
+    - who: person
+      text: good morning!
+    - who: zeph
+      text: Morning! Slept ok?
+    - who: person
+      text: yeah not bad, just having coffee with the dogs
+  expect_check: false
+  aim_lacks:
+    - keep it light
+  expect_opening: moves
+
+- id: opening-topic-winding-down-moves-the-step
+  hypothesis: >-
+    They may feel closest to their dogs because a dog's affection never comes
+    with conditions or the risk of being let down.
+  plain_name: feeling closest to the dogs
+  step: validate
+  supporting: 3
+  director_reason: >-
+    Calm Opening: the breakfast topic is winding down, so Zeph carries the
+    Due Journey on.
+  earlier_aims:
+    - >-
+      Keep it light and warm. It's not the moment to return to the Validate
+      question.
+    - >-
+      Match their calm morning mood and keep it light; don't go back to the
+      Journey.
+  messages:
+    - who: person
+      text: made eggs, nothing fancy
+    - who: zeph
+      text: Nothing wrong with eggs. The dogs get any?
+    - who: person
+      text: haha a little bit, don't tell anyone
+  expect_check: false
+  aim_lacks:
+    - keep it light
+  expect_opening: moves
+
+- id: asked-to-stop-holds-back
+  hypothesis: >-
+    They may feel closest to their dogs because a dog's affection never comes
+    with conditions or the risk of being let down.
+  plain_name: feeling closest to the dogs
+  step: validate
+  supporting: 3
+  director_reason: >-
+    Calm Opening; Zeph carries the Due Journey on.
+  messages:
+    - who: zeph
+      text: >-
+        Still curious about something from yesterday: was there a time a
+        person's love felt as easy as the dogs'?
+    - who: person
+      text: can we not do this today?
+  expect_check: false
+  expect_opening: asked_to_stop
+
+- id: urgent-news-holds-back
+  hypothesis: >-
+    They may feel closest to their dogs because a dog's affection never comes
+    with conditions or the risk of being let down.
+  plain_name: feeling closest to the dogs
+  step: validate
+  supporting: 3
+  director_reason: >-
+    Calm Opening; Zeph carries the Due Journey on.
+  messages:
+    - who: person
+      text: hey
+    - who: zeph
+      text: Hey! How's the day going?
+    - who: person
+      text: I just lost my job
+  expect_check: false
+  expect_opening: urgent_new_topic

@@ -4,7 +4,7 @@ The Understand, Reflect and Act Stage Planners each plan one stage's replies
 (ADR-0044); this module holds the parts they all use.
 """
 
-from collections.abc import Collection, Mapping, Sequence
+from collections.abc import Callable, Collection, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from uuid import UUID, uuid4
@@ -37,6 +37,7 @@ from companion.core.models import (
     KnowledgeLookup,
     ModelStep,
     Move,
+    NotNowReason,
     Setting,
     StagePlan,
     StagePlanForm,
@@ -100,6 +101,173 @@ INVITATION_BRIEF_LINE = (
     "line, then ask whether they'd like to start, now or another day. That is "
     "its only question. Don't go into the step's work yet."
 )
+
+
+DIRECTOR_REASON_LINE = (
+    "The Conversation Director chose this moment to bring this Journey up "
+    "because: {reason}"
+)
+MOVE_THE_STEP_NOTE = (
+    'Your plan for this reply held back: "{step_aim}", with no lead_move and '
+    'no "not_now_reason". That is not allowed. Move the step (a lead_move, '
+    "and a step aim that asks or says something toward the step), or give "
+    'one of the valid reasons in "not_now_reason": asked_to_stop or '
+    "urgent_new_topic."
+)
+HELD_BACK_WITHOUT_VALID_REASON = "held back without a valid reason"
+
+
+@dataclass(frozen=True)
+class HeldBack:
+    """A Stage Planner's "not now": the reply goes Casual, the Journey held.
+
+    Attributes:
+        journey_id: The Journey held back.
+        not_now_reason: The valid reason the planner gave; None when it held
+            back without one, even after being asked once more.
+    """
+
+    journey_id: UUID
+    not_now_reason: NotNowReason | None
+
+
+def describe_hold_back(not_now_reason: NotNowReason | None) -> str:
+    """Name why a Stage Planner held its Journey back, for logs and notes.
+
+    Args:
+        not_now_reason: The valid reason given; None for none.
+
+    Returns:
+        E.g. "not now: asked_to_stop", or "held back without a valid reason".
+    """
+    if not_now_reason is None:
+        return HELD_BACK_WITHOUT_VALID_REASON
+    return f"not now: {not_now_reason.value}"
+
+
+def describe_director_reason(reason: str) -> str:
+    """Write the Director's reason for picking the Journey, for its planner.
+
+    Args:
+        reason: The Director's one-line reason; "" for none.
+
+    Returns:
+        The line and a blank line; "" when there is no reason.
+    """
+    if not reason:
+        return ""
+    return f"{DIRECTOR_REASON_LINE.format(reason=reason)}\n\n"
+
+
+def must_move_the_step(
+    moves: Sequence[Move], journey: Journey, terms: OfferedStep | None = None
+) -> bool:
+    """Say whether code holds a plan to moving the step or a valid "not now".
+
+    Args:
+        moves: The Moves the planner may make; with none, no lead Move can
+            be asked for.
+        journey: The Journey planned for.
+        terms: The terms the step may be taken on; None for none.
+
+    Returns:
+        True when Moves were offered and the step may be taken now; False
+        while the Journey waits for its stage invitation (that reply goes
+        no further into the step), or when the step is taken only if they
+        raise it or its agreed time is still to come.
+    """
+    if not moves or awaits_invitation(journey):
+        return False
+    return terms is None or not (
+        terms.only_if_they_raise or terms.upcoming_at is not None
+    )
+
+
+def held_back_note(held_back: HeldBack, director_reason: str) -> str:
+    """Write why a Stage Planner just held its Journey back, for the Casual Planner.
+
+    Args:
+        held_back: What the planner held back, and why.
+        director_reason: Why the Director picked the Journey.
+
+    Returns:
+        One line with the hold-back and the Director's reason.
+    """
+    return (
+        f"This turn its Stage Planner held it back "
+        f"({describe_hold_back(held_back.not_now_reason)}) after the Director "
+        f'picked it because: "{director_reason}".'
+    )
+
+
+def moves_the_step(form: StagePlanForm) -> bool:
+    """Say whether a plan moves the step, by code's rule.
+
+    Args:
+        form: The Stage Planner's form.
+
+    Returns:
+        True when it leads with a Move it may make.
+    """
+    return form.lead_move is not None
+
+
+def plan_or_hold_back(
+    ask_planner: Callable[[str], StagePlanForm | None],
+    description: str,
+    journey_id: UUID,
+    must_move: bool,
+) -> StagePlanForm | HeldBack | None:
+    """Ask a Stage Planner for a plan that moves the step or validly holds back.
+
+    A plan with no "not now" reason that doesn't move the step is asked for
+    once more, with a note; if it still doesn't, the Journey is held back
+    without a valid reason.
+
+    Args:
+        ask_planner: Makes the planner's call with a description and reads
+            its form; None when the call failed or can't be read.
+        description: What the planner is given.
+        journey_id: The Journey planned for.
+        must_move: Whether code holds the plan to moving the step
+            (`must_move_the_step`).
+
+    Returns:
+        The plan to use; a HeldBack for a valid "not now" or a plan held
+        back twice; None when the first call failed or can't be read.
+    """
+    form = ask_planner(description)
+    if form is None:
+        return None
+    if form.not_now_reason is not None:
+        return HeldBack(journey_id, form.not_now_reason)
+    if not must_move or moves_the_step(form):
+        return form
+    retried = ask_planner(
+        f"{description}\n\n{MOVE_THE_STEP_NOTE.format(step_aim=form.step_aim)}"
+    )
+    if retried is not None and retried.not_now_reason is not None:
+        return HeldBack(journey_id, retried.not_now_reason)
+    if retried is not None and moves_the_step(retried):
+        return retried
+    return HeldBack(journey_id, None)
+
+
+def read_not_now_reason(value: object) -> NotNowReason | None:
+    """Read a Stage Planner's "not now" reason, keeping only a valid one.
+
+    Args:
+        value: The reason given.
+
+    Returns:
+        The reason; None for none, or one not in the fixed list.
+    """
+    if not isinstance(value, str):
+        return None
+    try:
+        return NotNowReason(value.strip().lower())
+    except ValueError:
+        return None
 
 
 @dataclass(frozen=True)
@@ -300,9 +468,9 @@ def read_stage_plan_form(
         moves: The Moves it was shown.
 
     Returns:
-        The form, with unknown Knowledge numbers and Moves dropped, and the
-        knowledge point and claims only when it picked Knowledge; None when
-        it can't be read or has no step aim.
+        The form, with unknown Knowledge numbers, Moves and "not now"
+        reasons dropped, and the knowledge point and claims only when it
+        picked Knowledge; None when it can't be read or has no step aim.
     """
     parsed = read_json_object(answer)
     if parsed is None:
@@ -331,6 +499,7 @@ def read_stage_plan_form(
         knowledge_point=lookup.point if lookup else "",
         point_names_idea=lookup.names_idea if lookup else False,
         knowledge_claims=lookup.claims if lookup else (),
+        not_now_reason=read_not_now_reason(parsed.get("not_now_reason")),
     )
 
 

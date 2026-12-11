@@ -628,12 +628,13 @@ def stage_plan_answer(
     step_aim: str = "Ask an easy question about their week.",
     check_step_exit: bool = False,
     read: str = "",
-    lead_move: str | None = None,
+    lead_move: str | None = "Get curious",
     knowledge: Sequence[int] = (),
     starts_now: bool = False,
     knowledge_point: str | None = None,
     point_names_idea: bool = False,
     knowledge_claims: Sequence[str] = (),
+    not_now_reason: str | None = None,
 ) -> str:
     """Write a Stage Planner answer.
 
@@ -641,13 +642,17 @@ def stage_plan_answer(
         step_aim: What the reply says or asks toward the step's goal.
         check_step_exit: Whether to ask the Step Check to judge the step.
         read: The Read about the possible reason; "" for none.
-        lead_move: The Move to lead with; None for none.
+        lead_move: The Move to lead with, "Get curious" by default, as each
+            stage may make it; None for none, so the plan doesn't move the
+            step.
         knowledge: The Knowledge entry numbers picked.
         starts_now: Whether they said yes to starting a Journey not started
             yet, so the reply goes straight into its first step.
         knowledge_point: The point to make with the Knowledge; None for none.
         point_names_idea: Whether the point names an idea.
         knowledge_claims: The claims to state, e.g. ["1.2"].
+        not_now_reason: Why the reply holds the Journey back, e.g.
+            "asked_to_stop"; None to work on the step.
 
     Returns:
         The answer as JSON.
@@ -664,6 +669,7 @@ def stage_plan_answer(
             "knowledge_claims": list(knowledge_claims),
             "check_step_exit": check_step_exit,
             "starts_now": starts_now,
+            "not_now_reason": not_now_reason,
         }
     )
 

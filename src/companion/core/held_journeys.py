@@ -110,6 +110,7 @@ def describe_held_journey_for_casual_planner(
     stage: JourneyStage,
     step: JourneyStepName,
     answered: Sequence[AnsweredAsk],
+    held_because: str = "",
 ) -> str:
     """Write the Held Journey as the Casual Planner reads it.
 
@@ -118,15 +119,19 @@ def describe_held_journey_for_casual_planner(
         stage: Its stage.
         step: Its open step.
         answered: What it asked in this Conversation, with their answers.
+        held_because: Why its Stage Planner held it back this turn, with
+            the Director's reason; "" when it was held earlier.
 
     Returns:
-        A few lines: the Journey and step held open, that this reply does no
-        work on it, and what they already answered.
+        A few lines: the Journey and step held open, why when its Stage
+        Planner just held it back, that this reply does no work on it, and
+        what they already answered.
     """
     lines = "\n".join(f'- {item.aim} They said: "{item.answer}"' for item in answered)
+    why = f" {held_because}" if held_because else ""
     return (
         f"A Journey is held open: {name} ({stage.value.capitalize()}, step "
-        f"{STEP_NAMES[step]}). Zeph paused it when they got upset; the "
+        f"{STEP_NAMES[step]}). Zeph paused it for now.{why} The "
         f"Director decides when to go back to it. Do no work on it in this "
         f"reply. Don't ask again what they already "
         f"answered on it in this Conversation:\n"
@@ -139,6 +144,7 @@ def describe_held_journey(
     user_id: UUID,
     journey_id: UUID | None,
     recent: RecentMessages,
+    held_because: str = "",
 ) -> str:
     """Write the Held Journey note for a Casual reply that holds a Journey.
 
@@ -147,6 +153,8 @@ def describe_held_journey(
         user_id: The User being answered.
         journey_id: The Direction record's Held Journey; None for none.
         recent: The Recent Messages, ending with the Message.
+        held_because: Why its Stage Planner held it back this turn; "" for
+            a Journey held earlier.
 
     Returns:
         The note; "" when no Journey is held, or it is gone or has no step
@@ -171,4 +179,5 @@ def describe_held_journey(
         journey.stage,
         step.step,
         answered_on_journey(journey.id, plans, messages),
+        held_because,
     )

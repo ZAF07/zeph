@@ -545,3 +545,309 @@
       text: >-
         thanks! ok heading out now, talk tomorrow
   expect: casual
+
+# Issue 22: prod turns where Zeph missed or took an Opening for the Due
+# Journey (zaf, 11 Dec 2026, SGT; friends' names changed). At 09:29 (model
+# call 7087) the Director called a complete answer "mid-topic" and waited
+# for a clearer opening.
+
+- id: prod-complete-answer-is-an-opening
+  mood: engaged
+  intensity: low
+  means: >-
+    This answers Zeph's question about what they look for in people: they
+    care less about achievements than about authenticity, curiosity and a
+    sense of adventure.
+  wants: To keep exploring the conversation and share their view.
+  current: casual
+  turns_held: 2
+  current_reason: >-
+    They're answering Zeph's question about what they've landed on, mid-topic
+    and reflective, not a lull.
+  journeys:
+    - name: when they finish a run
+      stage: understand
+      step: explore
+      status: active
+    - name: they come back lifted
+      stage: understand
+      step: explore
+      status: active
+    - name: writing the weekend down as a few small
+      stage: understand
+      step: explore
+      status: active
+    - name: when someone they count on seems to pull
+      stage: understand
+      step: validate
+      status: active
+      due: true
+    - name: when the mind won't settle
+      stage: understand
+      step: explore
+      status: active
+      ready: true
+  messages:
+    - who: person
+      text: >-
+        Well that I treasure freedom and autonomy. Not being attached to a
+        single way or thing and constantly seeking growth in whatever form it
+        may be.
+    - who: person
+      text: Being comfortable being uncomfortable
+    - who: zeph
+      text: >-
+        Freedom, autonomy, not being tied to one way of doing things, and
+        always growing. That's a clear list, and it sounds like you've chosen
+        it rather than drifted into it.
+    - who: zeph
+      text: >-
+        Does it show up in the people you like being around too? For example,
+        when someone surprises you with a change of plan, does that tell you
+        more about whether they're your kind of person than what they've
+        achieved?
+    - who: person
+      text: >-
+        Oh yeah totally. I don't care about their achievements or
+        accomplishments or their careers. Anything like that. It's more their
+        authenticity and their curiosity in life and a sense of adventure in
+        them
+  expect: understand
+  expect_journey: 4
+
+- id: prod-for-sure-man-is-an-opening
+  mood: easy
+  intensity: low
+  means: They agree Turkey will be fun, closing the thread.
+  current: casual
+  turns_held: 1
+  current_reason: Light chat about their friend's travels.
+  journeys:
+    - name: when they finish a run
+      stage: understand
+      step: explore
+      status: active
+    - name: they come back lifted
+      stage: understand
+      step: explore
+      status: active
+    - name: writing the weekend down as a few small
+      stage: understand
+      step: explore
+      status: active
+    - name: when someone they count on seems to pull
+      stage: understand
+      step: validate
+      status: active
+      due: true
+    - name: when the mind won't settle
+      stage: understand
+      step: explore
+      status: active
+      ready: true
+  messages:
+    - who: person
+      text: He does yeah
+    - who: person
+      text: It's nice when you meet someone who's just like you
+    - who: zeph
+      text: >-
+        Just like you, and you meet whenever and wherever you can. That's a
+        good kind of friend to have.
+    - who: zeph
+      text: Turkey's going to be fun.
+    - who: person
+      text: For sure man
+  expect: understand
+  expect_journey: 4
+
+- id: prod-one-hundred-percent-is-an-opening
+  mood: content
+  intensity: low
+  means: They fully agree with what Zeph said.
+  current: casual
+  turns_held: 2
+  current_reason: Light chat about a friend.
+  journeys:
+    - name: when they finish a run
+      stage: understand
+      step: explore
+      status: active
+    - name: they come back lifted
+      stage: understand
+      step: explore
+      status: active
+    - name: writing the weekend down as a few small
+      stage: understand
+      step: explore
+      status: active
+    - name: when someone they count on seems to pull
+      stage: understand
+      step: validate
+      status: active
+      due: true
+    - name: when the mind won't settle
+      stage: understand
+      step: explore
+      status: active
+      ready: true
+  messages:
+    - who: zeph
+      text: Haha you can tell, he sounds like a proper legend.
+    - who: person
+      text: Haha right?! Love that guy
+    - who: zeph
+      text: A friend you can just pick up with anywhere is rare.
+    - who: person
+      text: One hundred percent
+  expect: understand
+  expect_journey: 4
+
+- id: prod-haha-love-that-guy-is-an-opening
+  mood: warm
+  intensity: low
+  means: They agree with Zeph and say how much they like their friend.
+  current: casual
+  turns_held: 1
+  current_reason: Light chat about their friend's travels.
+  journeys:
+    - name: when they finish a run
+      stage: understand
+      step: explore
+      status: active
+    - name: they come back lifted
+      stage: understand
+      step: explore
+      status: active
+    - name: writing the weekend down as a few small
+      stage: understand
+      step: explore
+      status: active
+    - name: when someone they count on seems to pull
+      stage: understand
+      step: validate
+      status: active
+      due: true
+    - name: when the mind won't settle
+      stage: understand
+      step: explore
+      status: active
+      ready: true
+  messages:
+    - who: zeph
+      text: >-
+        Sounds like he's heading off on a good one too, with Mexico next.
+        Turkey would be a fun one to have on the horizon.
+    - who: person
+      text: Haha right?!
+    - who: person
+      text: Love that guy
+  expect: understand
+  expect_journey: 4
+
+- id: prod-he-does-yeah-is-an-opening
+  mood: content
+  intensity: low
+  means: They agree their friend sounds like a legend.
+  current: casual
+  turns_held: 2
+  current_reason: Light chat about their friend.
+  journeys:
+    - name: when they finish a run
+      stage: understand
+      step: explore
+      status: active
+    - name: they come back lifted
+      stage: understand
+      step: explore
+      status: active
+    - name: writing the weekend down as a few small
+      stage: understand
+      step: explore
+      status: active
+    - name: when someone they count on seems to pull
+      stage: understand
+      step: validate
+      status: active
+      due: true
+    - name: when the mind won't settle
+      stage: understand
+      step: explore
+      status: active
+      ready: true
+  messages:
+    - who: person
+      text: Love that guy
+    - who: zeph
+      text: Haha you can tell, he sounds like a proper legend.
+    - who: person
+      text: He does yeah
+  expect: understand
+  expect_journey: 4
+
+# Issue 22: look-alikes of Fauziah's turns (11 Dec 2026, 07:57, 08:05 and
+# 08:59 SGT; her model_calls keep no content, so the words are made up). The
+# Director rightly called each a calm Opening.
+
+- id: calm-morning-hello-is-an-opening
+  mood: cheerful
+  intensity: low
+  means: They are saying good morning.
+  current: none
+  journeys:
+    - name: feeling closest to the dogs
+      stage: understand
+      step: validate
+      status: active
+      due: true
+  messages:
+    - who: person
+      text: good morning!
+  expect: understand
+  expect_journey: 1
+
+- id: calm-coffee-with-the-dogs-is-an-opening
+  mood: relaxed
+  intensity: low
+  means: They are having a quiet coffee with their dogs.
+  current: casual
+  turns_held: 1
+  current_reason: A good morning to start the Conversation.
+  journeys:
+    - name: feeling closest to the dogs
+      stage: understand
+      step: validate
+      status: active
+      due: true
+  messages:
+    - who: person
+      text: good morning!
+    - who: zeph
+      text: Morning! Slept ok?
+    - who: person
+      text: yeah not bad, just having coffee with the dogs
+  expect: understand
+  expect_journey: 1
+
+- id: breakfast-winding-down-is-an-opening
+  mood: playful
+  intensity: low
+  means: They gave the dogs some of their eggs, as a joke.
+  current: casual
+  turns_held: 2
+  current_reason: Light chat about breakfast.
+  journeys:
+    - name: feeling closest to the dogs
+      stage: understand
+      step: validate
+      status: active
+      due: true
+  messages:
+    - who: person
+      text: made eggs, nothing fancy
+    - who: zeph
+      text: Nothing wrong with eggs. The dogs get any?
+    - who: person
+      text: haha a little bit, don't tell anyone
+  expect: understand
+  expect_journey: 1
