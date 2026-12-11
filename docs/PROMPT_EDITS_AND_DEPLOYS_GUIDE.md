@@ -639,3 +639,12 @@ Until you do, the model keeps answering "struggling", and code reads `"strugglin
 4. Under ANSWER FORMAT, change `"not_now_reason": null | "asked_to_stop" | "urgent_new_topic"` to `"not_now_reason": null | "asked_to_stop" | "urgent_new_topic" | "overwhelmed"`.
 
 Without them, the Understand planner isn't told that Hurting is no reason to hold back. Code still sends a plan that holds back without a valid reason back once, then to Casual, logged.
+
+### 0179: Promised Topics (11 Dec 2026)
+
+0179 reloads `curiosity_keeping_prompt` only if you never edited it (moment-to-journey issue 03). Checked read-only on 11 Dec 2026: prod's copy is still the plain seed text (hash `5b69e224…`, prod at 0176; issue 02's 0178 doesn't touch it), so it loads by itself and there is nothing to merge. If you edit it before this deploys, keep your edit and add by hand, just above "Answer with JSON only":
+
+- the whole bullet that starts "A Promised Topic is a topic they asked to come back to" (it explains `"promised": true`, `"raise_day"` and `"raise_time"`), copied from `src/companion/seed/platform_settings.yaml`
+- the three example entries with `"promised": true` in the JSON shape at the end
+
+No other prompt changes. The Director, the Casual Planner and the Stage Planners are told about a waiting Promised Topic by a note code adds to what they are given, so their prompts (your edited Understand Stage Planner prompt included) stay as they are.

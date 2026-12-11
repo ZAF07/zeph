@@ -24,6 +24,7 @@ CASE_FILES = {
     EvalName.STEP_CHECK: "step_check.yaml",
     EvalName.REFLECT_STAGE_PLANNER: "reflect_stage_planner.yaml",
     EvalName.ACT_STAGE_PLANNER: "act_stage_planner.yaml",
+    EvalName.CURIOSITY_KEEPING: "curiosity_keeping.yaml",
 }
 
 

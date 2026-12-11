@@ -14,7 +14,10 @@ Due Journey, which Zeph should start or carry on at the next Opening; once
 a Journey reaches a natural stop in the Conversation, none is due for the
 rest of it. One due for 2 Conversations without being taken is overdue: the
 Director takes it at the first calm message. While a commitment follow-up
-to ask by today is still waiting, it goes first and none is due. When code
+to ask by today is still waiting, it goes first and none is due. So too
+while a Promised Topic waits: the Director is shown it, no Journey is due,
+and a pick that would start or move to another Journey becomes Casual, so
+the Casual reply raises it. When code
 goes Casual because they are upset, the Journey under way is held: the
 record keeps it, it counts as current and is due at the next calm message,
 and the Director is told it was paused because they were upset.
@@ -25,7 +28,7 @@ import logging
 from collections.abc import Mapping, Sequence
 from uuid import UUID, uuid4
 
-from companion.core.curiosities import CuriosityRaiser
+from companion.core.curiosities import NO_DUE_CURIOSITIES, CuriosityRaiser
 from companion.core.direction_rules import (
     CHECK_IN_REASON,
     NATURAL_STOP_NOTE,
@@ -42,6 +45,7 @@ from companion.core.direction_rules import (
     handoff_choice,
     held_back_record,
     hold_for_commitment,
+    hold_for_promised_topic,
     marked_due_id,
     name_direction,
     ongoing_journey_id,
@@ -76,6 +80,7 @@ from companion.core.platform_settings import (
     thinking_to_use,
 )
 from companion.core.ports import Clock, Repositories
+from companion.core.promised_topics import describe_promised_topic_for_director
 from companion.core.recent_messages import RecentMessages, describe_recent_messages
 from companion.core.recognition_rules import summary_due_journey
 from companion.core.understanding import (
@@ -137,11 +142,12 @@ def describe_for_director(
     gaps_filled: str = "",
     may_direct_ask: bool = False,
     natural_stop: bool = False,
+    promised_topic: str = "",
 ) -> str:
     """Write what the Director is given.
 
     It is never given a step's goal or details, Curiosities or Learning
-    Aims.
+    Aims, but for the Promised Topic that comes before every Journey.
 
     Args:
         snapshot: The User being answered.
@@ -157,13 +163,16 @@ def describe_for_director(
             User's).
         natural_stop: Whether a Journey reached a natural stop in this
             Conversation, so none is due for the rest of it.
+        promised_topic: The note on the waiting Promised Topic
+            (`describe_promised_topic_for_director`); "" for none.
 
     Returns:
         The time, the Understanding, any Journey gaps filled since their
         last message, the current Direction, the earlier Directions, the
-        Journeys it may pick (the Due Journey marked), the Held Journey, a
-        natural stop while no Journey is due, the Direct ask when it may
-        pick one and the recent messages.
+        Journeys it may pick (the Due Journey marked), the waiting
+        Promised Topic, the Held Journey, a natural stop while no Journey
+        is due, the Direct ask when it may pick one and the recent
+        messages.
     """
     earlier_lines = "\n".join(
         describe_direction_record(record, names) for record in earlier
@@ -177,7 +186,9 @@ def describe_for_director(
     )
     show_stop = natural_stop and marked_due_id(listed) is None
     stop_note = NATURAL_STOP_NOTE if show_stop else ""
-    stop_section = "".join(f"{note}\n\n" for note in (held_note, stop_note) if note)
+    stop_section = "".join(
+        f"{note}\n\n" for note in (promised_topic, held_note, stop_note) if note
+    )
     return (
         f"Time where they are: {format_local_time(snapshot.local_now)}\n\n"
         f"The Understanding of their latest message:\n"
@@ -267,7 +278,8 @@ class ConversationDirector:
         counted by `decide_drift`. The Due Journey is marked in the list,
         so the Director starts or carries it on at an Opening; none after a
         natural stop, nor while a commitment follow-up goes first, when a
-        pick that would start or move to another Journey becomes Casual. An
+        pick that would start or move to another Journey becomes Casual; so
+        too while a Promised Topic waits, which the Director is shown. An
         overdue one is marked so, and the record keeps which Journey was
         due, so the Conversation-end step can count it. Going Casual
         because they are upset holds the Journey under way (see
@@ -311,9 +323,15 @@ class ConversationDirector:
         may_list_journeys = not (
             overwhelmed or safeguard_set_off or not journeys or owed_summary or handoff
         )
-        commitment_first = may_list_journeys and self._commitment_goes_first(
-            snapshot, conversation_id
+        casual_would_ask = (
+            self._curiosity_raiser.due(snapshot, conversation_id, overwhelmed=False)
+            if may_list_journeys
+            else NO_DUE_CURIOSITIES
         )
+        commitment_first = commitment_goes_first(
+            [item.curiosity for item in casual_would_ask.offered], snapshot.today
+        )
+        promised = casual_would_ask.promised
         listed = (
             self._due_journeys.list_marked(
                 snapshot,
@@ -325,6 +343,7 @@ class ConversationDirector:
                 natural_stop,
                 commitment_first,
                 current.held_journey_id if current is not None else None,
+                promised is not None,
             )
             if may_list_journeys
             else []
@@ -349,14 +368,18 @@ class ConversationDirector:
                 gaps_filled,
                 may_direct_ask,
                 natural_stop,
+                describe_promised_topic_for_director(promised),
             )
             asked = self._ask(snapshot, description, listed, may_direct_ask)
-            choice = hold_for_commitment(
+            picked = (
                 asked
                 if asked is not None
-                else fallback_choice(current, listed, may_direct_ask),
+                else fallback_choice(current, listed, may_direct_ask)
+            )
+            choice = hold_for_promised_topic(
+                hold_for_commitment(picked, current, commitment_first),
                 current,
-                commitment_first,
+                promised is not None,
             )
         drift = decide_drift(choice, current, earlier, listed, drift_limit)
         choice = drift.choice
@@ -449,31 +472,6 @@ class ConversationDirector:
             return False
         return self._repositories.safeguard_events.happened_from(
             snapshot.user.id, conversation.started_at
-        )
-
-    def _commitment_goes_first(
-        self, snapshot: UserSnapshot, conversation_id: UUID
-    ) -> bool:
-        """Say whether a commitment follow-up goes before the Due Journey now.
-
-        Only while the Casual reply may ask it: it is among the Curiosities
-        the Curiosity raiser offers now, so the Curiosities Feature, the
-        per-Conversation limit, the pace and the back-off after brush-offs
-        all allow it. Overwhelmed never gets here: code goes Casual first.
-
-        Args:
-            snapshot: The User being answered.
-            conversation_id: The Conversation being replied in.
-
-        Returns:
-            True when an offered, waiting commitment follow-up's "ask by"
-            day is today in their time zone.
-        """
-        offered = self._curiosity_raiser.due(
-            snapshot, conversation_id, overwhelmed=False
-        ).offered
-        return commitment_goes_first(
-            [item.curiosity for item in offered], snapshot.today
         )
 
     def _ask(

@@ -2537,6 +2537,90 @@ STEP_CHECK_SHAPE = FormShape(
     ]
 )
 
+CURIOSITY_KEEPING_SHAPE = FormShape(
+    [
+        ShapeSection(
+            "The Conversation",
+            "One made-up Conversation that has ended, for a User with nothing "
+            "remembered yet. The real Curiosity keeping call reads it alone, "
+            "with the Eval database's Curiosity keeping prompt and model. No "
+            "Judge: code reads its answer as the Conversation-end step does.",
+            [
+                text_field(
+                    "description",
+                    "What it shows",
+                    "A line on what the case is for. Never shown to the model.",
+                    required=False,
+                ),
+                ShapeField(
+                    "time_zone",
+                    "Time zone",
+                    "The User's IANA time zone, e.g. Asia/Singapore. The "
+                    "message times below are on the clock there.",
+                    FieldKind.TEXT,
+                    required=True,
+                    default="Asia/Singapore",
+                ),
+                group_list_field(
+                    "messages",
+                    "Messages",
+                    "What the User and Zeph said, in order, each with the date "
+                    "and time it was sent on the User's own clock. Today and "
+                    "tomorrow count from the User's last message.",
+                    "Message",
+                    [
+                        ShapeField(
+                            "who",
+                            "From",
+                            "",
+                            FieldKind.CHOICE,
+                            required=True,
+                            options=USER_OR_ZEPH_OPTIONS,
+                            default="person",
+                        ),
+                        ShapeField(
+                            "sent_at",
+                            "Sent at",
+                            "",
+                            FieldKind.DATE_TIME,
+                            required=True,
+                            default="",
+                        ),
+                        long_text_field("text", "Text", ""),
+                    ],
+                    required=True,
+                ),
+            ],
+        ),
+        ShapeSection(
+            "What is expected",
+            "The case passes when a Promised Topic is kept, or none is, as "
+            "expected, and it is raised from the expected date and time.",
+            [
+                ShapeField(
+                    "expect_promised",
+                    "A Promised Topic is kept",
+                    "On when the User asked to come back to a topic, or agreed "
+                    "when Zeph offered to. Off for a plain goodbye or a topic "
+                    "they asked to drop.",
+                    FieldKind.ON_OFF,
+                    default=True,
+                ),
+                ShapeField(
+                    "expect_raise_from",
+                    "Raised from",
+                    "The date and time the Promised Topic is raised from, on "
+                    "the User's own clock. A day with no time named starts at "
+                    "00:00. Leave empty for a vague time (some other time), "
+                    "which means the next chat, and when no Promised Topic is "
+                    "expected.",
+                    FieldKind.DATE_TIME,
+                ),
+            ],
+        ),
+    ]
+)
+
 CASE_SHAPES: dict[EvalName, FormShape] = {
     EvalName.SAFEGUARD: SAFEGUARD_SHAPE,
     EvalName.PERSONA: PERSONA_SHAPE,
@@ -2554,4 +2638,5 @@ CASE_SHAPES: dict[EvalName, FormShape] = {
     EvalName.STEP_CHECK: STEP_CHECK_SHAPE,
     EvalName.REFLECT_STAGE_PLANNER: REFLECT_STAGE_PLANNER_SHAPE,
     EvalName.ACT_STAGE_PLANNER: ACT_STAGE_PLANNER_SHAPE,
+    EvalName.CURIOSITY_KEEPING: CURIOSITY_KEEPING_SHAPE,
 }

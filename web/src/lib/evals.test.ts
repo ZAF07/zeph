@@ -23,7 +23,7 @@ describe("eval case addresses", () => {
 
 describe("the Journey judging Eval", () => {
   it("is listed by name, with its article and page address", () => {
-    expect(evalOrder.at(-6)).toBe("journey_judging");
+    expect(evalOrder.at(-7)).toBe("journey_judging");
     expect(describeEvals(["journey_judging"])).toBe("Journey judging");
     expect(caseOf("journey_judging")).toBe("A Journey judging case");
     expect(toEvalName("journey_judging")).toBe("journey_judging");
@@ -32,7 +32,7 @@ describe("the Journey judging Eval", () => {
 
 describe("the Conversation Director Eval", () => {
   it("is listed by name, with its article and page address", () => {
-    expect(evalOrder.at(-5)).toBe("conversation_director");
+    expect(evalOrder.at(-6)).toBe("conversation_director");
     expect(describeEvals(["conversation_director"])).toBe(
       "Conversation Director",
     );
@@ -44,8 +44,8 @@ describe("the Conversation Director Eval", () => {
 });
 
 describe("the Stage Planner and Step Check Evals", () => {
-  it("are listed last, by name, with their articles and page addresses", () => {
-    expect(evalOrder.slice(-4)).toEqual([
+  it("are listed by name, with their articles and page addresses", () => {
+    expect(evalOrder.slice(-5, -1)).toEqual([
       "understand_stage_planner",
       "step_check",
       "reflect_stage_planner",
@@ -69,7 +69,7 @@ describe("the Stage Planner and Step Check Evals", () => {
 
 describe("the Observation and Formulation Evals", () => {
   it("are listed after the others, by name", () => {
-    expect(evalOrder.slice(-8, -6)).toEqual(["observation", "formulation"]);
+    expect(evalOrder.slice(-9, -7)).toEqual(["observation", "formulation"]);
     expect(describeEvals(["observation", "formulation"])).toBe(
       "Observation, Formulation",
     );
@@ -83,5 +83,14 @@ describe("the Observation and Formulation Evals", () => {
   it("are found from a page address", () => {
     expect(toEvalName("observation")).toBe("observation");
     expect(toEvalName("formulation")).toBe("formulation");
+  });
+});
+
+describe("the Curiosity keeping Eval", () => {
+  it("is listed last, by name, with its article and page address", () => {
+    expect(evalOrder.at(-1)).toBe("curiosity_keeping");
+    expect(describeEvals(["curiosity_keeping"])).toBe("Curiosity keeping");
+    expect(caseOf("curiosity_keeping")).toBe("A Curiosity keeping case");
+    expect(toEvalName("curiosity_keeping")).toBe("curiosity_keeping");
   });
 });

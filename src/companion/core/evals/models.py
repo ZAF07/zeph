@@ -27,6 +27,7 @@ class EvalName(StrEnum):
     STEP_CHECK = "step_check"
     REFLECT_STAGE_PLANNER = "reflect_stage_planner"
     ACT_STAGE_PLANNER = "act_stage_planner"
+    CURIOSITY_KEEPING = "curiosity_keeping"
 
 
 EVALS_RUN_ONLY_WHEN_NAMED: frozenset[EvalName] = frozenset()

@@ -3,7 +3,7 @@ import logging
 import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field, replace
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, time, timedelta
 from typing import Any
 from uuid import UUID, uuid4
 
@@ -31,6 +31,7 @@ from companion.core.life_threads import (
     REACTION_WORDS,
     describe_thread,
     find_threads_in,
+    incoming_messages,
     incoming_texts,
     read_text,
 )
@@ -68,6 +69,7 @@ from companion.core.models import (
     MemoryItem,
     ModelStep,
     Need,
+    PromisedTopicChoice,
     Setting,
     ThreadReaction,
     UserSnapshot,
@@ -93,12 +95,20 @@ from companion.core.platform_settings import (
     thinking_to_use,
 )
 from companion.core.ports import Clock, Embedder, Repositories
+from companion.core.promised_topics import (
+    ONE_DAY,
+    PROMISED_TOPIC_FOR_CASUAL_PLANNER,
+    PROMISED_TOPIC_FOR_REPLY,
+    keep_promise,
+    promised_topic_to_raise,
+    settle_raised_promise,
+    wall_clock,
+)
 from companion.core.transcripts import to_transcript_lines
 from companion.core.usage import UsageRecordingChatModel
 
 logger = logging.getLogger(__name__)
 
-ONE_DAY = timedelta(days=1)
 RECENTLY_RAISED_TO_SHOW = 10
 RAISED_FOR_PACE = 20
 CURIOSITY_REPLIES_BETWEEN_BY_DIRECTNESS: Mapping[Directness, Setting[int]] = {
@@ -268,6 +278,9 @@ class DueCuriosities:
             long ago, newest raised first.
         may_follow_up: Whether this reply may follow it up; False while
             they are overwhelmed, when how they took it is still read.
+        promised: The Promised Topic code puts in this reply's plan; None
+            when none waits whose time has come, while they are
+            overwhelmed, or once this Conversation raised one.
     """
 
     offered: tuple[NumberedCuriosity, ...]
@@ -277,6 +290,7 @@ class DueCuriosities:
     following_up: Curiosity | None = None
     asked_to_drop: tuple[Curiosity, ...] = ()
     may_follow_up: bool = True
+    promised: Curiosity | None = None
 
     @property
     def left(self) -> int:
@@ -346,7 +360,9 @@ def due_curiosities(
     Returns:
         Those with no "not before" day or whose day has come, and whose
         last day, if any, hasn't passed, in the
-        order `due_curiosity_sort_key` gives.
+        order `due_curiosity_sort_key` gives. A Promised Topic is never
+        among them: code puts it in a reply's plan
+        (`promised_topic_to_raise`).
     """
     due = [
         curiosity
@@ -354,6 +370,7 @@ def due_curiosities(
         if (curiosity.not_before is None or curiosity.not_before <= snapshot.today)
         and (curiosity.not_after is None or snapshot.today <= curiosity.not_after)
         and not (for_check_in and curiosity.aim in AIMS_NEVER_ASKED_IN_A_CHECK_IN)
+        and not curiosity.promised
     ]
     return sorted(
         due, key=lambda curiosity: due_curiosity_sort_key(curiosity, snapshot.today)
@@ -666,6 +683,24 @@ def describe_dropped_topics(due: DueCuriosities) -> str:
     return f"\n\n{DROPPED_TOPICS_HEADER}\n{list_dropped_topics(due.asked_to_drop)}"
 
 
+def describe_promised_topic(due: DueCuriosities) -> str:
+    """Write the waiting Promised Topic as the Casual Planner model reads it.
+
+    Args:
+        due: The Curiosities read for this reply, with the Promised Topic
+            code puts in the plan.
+
+    Returns:
+        The topic with its why and goal, and the only things the plan may
+        do with it, after a blank line; "" when none waits.
+    """
+    promised = due.promised
+    if promised is None:
+        return ""
+    topic = f"{promised.question} Why: {promised.why}{describe_goal(promised.goal)}"
+    return f"\n\n{PROMISED_TOPIC_FOR_CASUAL_PLANNER.format(topic=topic)}"
+
+
 def format_dropped_topics_for_reply(due: DueCuriosities) -> str:
     """Write the reply's section on the topics the User asked to drop.
 
@@ -792,7 +827,8 @@ def format_curiosities_for_reply(
     Returns:
         The section, with what Zeph wants to learn and each one's guess to
         check if it has them, and a note that more than one question is
-        fine when the reply asks more than one; "" if none was chosen.
+        fine when the reply asks more than one; "" if none was chosen. A
+        Promised Topic is raised with a gentle bridge back to it.
     """
     if not chosen:
         return ""
@@ -803,15 +839,18 @@ def format_curiosities_for_reply(
         f"{describe_guess(item.guess, item.how_sure, item.guess_kind)}"
         for item in chosen
     ]
-    how_to_ask = (
-        "Ask them this lightly, in passing, as something they can let go"
-        if need.curiosities == CuriosityTreatment.TEST_THE_WATER
-        else "Ask them this in this reply, the way a friend would"
-    )
-    section = (
-        f"{how_to_ask}. It is part of the plan, not an extra to leave out:\n"
-        + "\n".join(lines)
-    )
+    if any(item.promised for item in chosen):
+        section = f"{PROMISED_TOPIC_FOR_REPLY}:\n" + "\n".join(lines)
+    else:
+        how_to_ask = (
+            "Ask them this lightly, in passing, as something they can let go"
+            if need.curiosities == CuriosityTreatment.TEST_THE_WATER
+            else "Ask them this in this reply, the way a friend would"
+        )
+        section = (
+            f"{how_to_ask}. It is part of the plan, not an extra to leave out:\n"
+            + "\n".join(lines)
+        )
     notes = [
         *([ASK_WHY_FIRST_NOTE] if also_asks_why else []),
         *([MORE_THAN_ONE_QUESTION_NOTE] if len(chosen) + also_asks_why > 1 else []),
@@ -869,7 +908,10 @@ class CuriosityRaiser:
             marked learned is never among them, nor followed up. The one
             Zeph is following up in this Conversation, if any, and the
             topics they asked to drop are always there; while they are
-            overwhelmed it may not be followed up.
+            overwhelmed it may not be followed up. A Promised Topic whose
+            time has come is there unless they are overwhelmed or this
+            Conversation already raised one: it skips the pace and the
+            per-Conversation limit.
         """
         store = self._repositories.curiosities
         asked_to_drop = tuple(store.list_asked_to_drop(snapshot.user.id))
@@ -881,6 +923,7 @@ class CuriosityRaiser:
             self._repositories.casual_plans.list_for_conversation(conversation_id)
         )
         newest_here = raised_here[-1] if raised_here else None
+        all_waiting = store.list_waiting(snapshot.user.id)
         due_here = DueCuriosities(
             offered=(),
             raised_here=len(raised_here),
@@ -895,6 +938,13 @@ class CuriosityRaiser:
             ),
             asked_to_drop=asked_to_drop,
             may_follow_up=not overwhelmed,
+            promised=(
+                None
+                if overwhelmed
+                else promised_topic_to_raise(
+                    all_waiting, raised_here, snapshot.local_now
+                )
+            ),
         )
         if (
             overwhelmed
@@ -904,9 +954,7 @@ class CuriosityRaiser:
             return due_here
         waiting = [
             curiosity
-            for curiosity in due_curiosities(
-                store.list_waiting(snapshot.user.id), snapshot
-            )
+            for curiosity in due_curiosities(all_waiting, snapshot)
             if curiosity.id not in learned_here
         ]
         return replace(
@@ -1007,6 +1055,40 @@ class CuriosityRaiser:
         self._repositories.curiosities.mark_raised(asked_ids, conversation_id, now)
         return asked
 
+    def settle_promised_topic(
+        self,
+        due: DueCuriosities,
+        choice: PromisedTopicChoice | None,
+        conversation_id: UUID,
+    ) -> None:
+        """Keep what a sent reply's plan said of the waiting Promised Topic.
+
+        One the reply raised is marked by `mark_asked`, and one held for
+        something urgent stays waiting for the next calm moment.
+
+        Args:
+            due: The Curiosities offered to the reply, with the Promised
+                Topic.
+            choice: What the plan did with it; None when none waited.
+            conversation_id: The Conversation the reply was sent in.
+        """
+        promised = due.promised
+        if promised is None or choice not in {
+            PromisedTopicChoice.THEY_RAISED_IT,
+            PromisedTopicChoice.NOT_TODAY,
+        }:
+            return
+        store = self._repositories.curiosities
+        store.mark_raised([promised.id], conversation_id, self._clock.now())
+        if choice == PromisedTopicChoice.NOT_TODAY:
+            store.save_changes(
+                CuriosityChanges(
+                    added=[],
+                    updated=[],
+                    reactions={promised.id: ThreadReaction.BRUSHED_OFF},
+                )
+            )
+
     def _was_asked(
         self,
         snapshot: UserSnapshot,
@@ -1074,6 +1156,9 @@ class CuriosityKeepingContext:
         aims: The Learning Aims held in the Conversation, each as it last
             stood, by the number the model was shown; "engaging" ones are
             left out.
+        said_at: When the User last wrote in the Conversation, as their
+            clock read; a Promised Topic's "tomorrow" counts from it. None
+            counts from midday today.
     """
 
     user_id: UUID
@@ -1086,6 +1171,17 @@ class CuriosityKeepingContext:
     items: dict[int, MemoryItem]
     threads: dict[int, LifeThread]
     aims: Mapping[int, AimAsItLastStood] = field(default_factory=dict)
+    said_at: datetime | None = None
+
+    @property
+    def promise_said_at(self) -> datetime:
+        """When a promise made in the Conversation counts from.
+
+        Returns:
+            When the User last wrote, as their clock read; midday today
+            when that isn't known.
+        """
+        return self.said_at or datetime.combine(self.today, time(hour=12))
 
 
 def read_curiosity_keeping_answer(answer: str) -> list[Any] | None:
@@ -1287,10 +1383,13 @@ def plan_new_curiosity(
         question, no aim or a "not before" day that can't be read. An
         unknown Memory Item, Thread or life area is left out, so a
         Curiosity missing its goal or target is checked out later
-        (`keep_only_purposeful`).
+        (`keep_only_purposeful`). One the model marks promised is a
+        Promised Topic (`keep_promise`), looking back when it names no
+        aim.
     """
     question = read_text(entry, "ask")
-    aim = read_aim(entry)
+    promised = entry.get("promised") is True
+    aim = read_aim(entry) or (CuriosityAim.LOOK_BACK if promised else None)
     not_before_given = entry.get("not_before")
     not_before = read_day(not_before_given)
     if (
@@ -1302,7 +1401,7 @@ def plan_new_curiosity(
     item = context.items.get(read_number(entry, "memory_item") or 0)
     thread = context.threads.get(read_number(entry, "thread") or 0)
     guess = read_text(entry, "guess")
-    return Curiosity(
+    new = Curiosity(
         id=uuid4(),
         user_id=context.user_id,
         question=question,
@@ -1327,6 +1426,7 @@ def plan_new_curiosity(
         life_area=read_life_area(entry.get("area")),
         missing_point=read_text(entry, "missing_point") if guess else None,
     )
+    return keep_promise(new, entry, context.promise_said_at)
 
 
 def plan_judged_curiosity(
@@ -1393,7 +1493,8 @@ def plan_waiting_change(
         It closed, or with its new details; a "not before" day that can't be
         read keeps the old one. Its "ask by" day is worked out again when
         the model gives a readable one or moves "not before"; otherwise it
-        is kept.
+        is kept. One the model marks promised becomes a Promised Topic
+        (`keep_promise`).
     """
     if entry.get("close") is True:
         return replace(existing, state=CuriosityState.CLOSED)
@@ -1409,7 +1510,7 @@ def plan_waiting_change(
         not_after = plan_ask_by(
             entry.get("not_after"), not_before, context.today, context.ask_by_days
         )
-    return replace(
+    changed = replace(
         existing,
         question=read_text(entry, "ask") or existing.question,
         why=read_text(entry, "why") or existing.why,
@@ -1417,6 +1518,7 @@ def plan_waiting_change(
         not_after=not_after,
         sensitivity=read_sensitivity(entry.get("sensitivity"), existing.sensitivity),
     )
+    return keep_promise(changed, entry, context.promise_said_at)
 
 
 def plan_curiosity_changes(
@@ -1427,7 +1529,9 @@ def plan_curiosity_changes(
     An entry without a number is a new Curiosity. One with the number of a
     waiting Curiosity changes or closes it, and one with the number of a
     Curiosity raised in this Conversation records how the User took it and
-    what came of asking it. One about a Formulation is a reaction, read by
+    what came of asking it; a Promised Topic raised in it is settled even
+    when the model wrote nothing for it (`settle_promise_raised_here`). One
+    about a Formulation is a reaction, read by
     `read_formulation_reactions`, and skipped here. An unknown number, or a
     number already used, is skipped. One with a Learning Aim's number only
     words the Curiosity code writes from that aim; then the aims are applied
@@ -1465,15 +1569,24 @@ def plan_curiosity_changes(
             reaction = entry.get("reaction")
             if reaction in {value.value for value in ThreadReaction}:
                 reactions[existing.id] = ThreadReaction(reaction)
-            outcome = plan_judged_curiosity(
-                entry, existing, reactions.get(existing.id, existing.reaction), context
+            taken = reactions.get(existing.id, existing.reaction)
+            outcome = plan_judged_curiosity(entry, existing, taken, context)
+            settled = settle_promise_raised_here(
+                outcome or existing, entry, taken, context
             )
-            if outcome is not None:
-                judged.append(outcome)
+            if outcome is not None or settled != existing:
+                judged.append(settled)
             continue
         changed = plan_waiting_change(entry, existing, context)
         if changed != existing:
             updated.append(changed)
+    judged.extend(
+        settle_promise_raised_here(existing, {}, existing.reaction, context)
+        for number, existing in context.known.items()
+        if existing.id in context.raised_here
+        and existing.promised
+        and number not in used_numbers
+    )
     return apply_learning_aims(
         CuriosityChanges(
             added=[*added, *plan_curiosities_from_aims(entries, context)],
@@ -1482,6 +1595,36 @@ def plan_curiosity_changes(
             judged=judged,
         ),
         context,
+    )
+
+
+def settle_promise_raised_here(
+    curiosity: Curiosity,
+    entry: dict[str, Any],
+    reaction: ThreadReaction | None,
+    context: CuriosityKeepingContext,
+) -> Curiosity:
+    """Apply the Promised Topic rules to a Curiosity raised in the Conversation.
+
+    Args:
+        curiosity: The raised Curiosity, as judged so far.
+        entry: What the keeping model wrote for it; empty for nothing.
+        reaction: How the User took it; None if not known.
+        context: Today, the wait before an ordinary Curiosity is asked
+            again and when the User last wrote.
+
+    Returns:
+        A Promised Topic again when the model marks it promised (they
+        asked to come back to it, maybe at a new time); a Promised Topic
+        that was raised settled by `settle_raised_promise`; any other
+        Curiosity unchanged.
+    """
+    if entry.get("promised") is True:
+        return keep_promise(curiosity, entry, context.promise_said_at)
+    if not curiosity.promised:
+        return curiosity
+    return settle_raised_promise(
+        curiosity, reaction, context.today + context.wait_again
     )
 
 
@@ -1520,24 +1663,29 @@ def plan_curiosity_from_aim(
         missing (the aim itself when nothing is listed), linked to the Life
         Thread the aim came from, with purpose Life Map and the aim's life
         area. None for an aim from a Curiosity or for keeping it engaging,
-        one learned, one they brushed off, or one held for natural chat. One
-        held before purposes has none, so it is checked out later
-        (`keep_only_purposeful`).
+        one learned, one they brushed off, or one held for natural chat,
+        unless the model marks it promised: then it is always written, as
+        a Promised Topic (`keep_promise`). One held before purposes has
+        none, so it is checked out later (`keep_only_purposeful`).
     """
     aim = held.aim
-    if (
-        aim.source not in {LearningAimSource.CONVERSATION, LearningAimSource.THREAD}
-        or aim.status == LearningAimStatus.LEARNED
+    promised = entry.get("promised") is True
+    left_out = (
+        aim.status == LearningAimStatus.LEARNED
         or held.brushed_off
         or aim.purpose == LearningAimPurpose.NATURAL_CHAT
-    ):
+    )
+    if aim.source not in {
+        LearningAimSource.CONVERSATION,
+        LearningAimSource.THREAD,
+    } or (left_out and not promised):
         return None
     purpose = (
         CuriosityPurpose.LIFE_MAP
         if aim.purpose == LearningAimPurpose.LIFE_MAP
         else None
     )
-    return Curiosity(
+    new = Curiosity(
         id=uuid4(),
         user_id=context.user_id,
         question=read_text(entry, "ask") or aim.aim,
@@ -1555,6 +1703,7 @@ def plan_curiosity_from_aim(
         purpose=purpose,
         life_area=aim.life_area if purpose == CuriosityPurpose.LIFE_MAP else None,
     )
+    return keep_promise(new, entry, context.promise_said_at)
 
 
 def plan_curiosities_from_aims(
@@ -1671,7 +1820,8 @@ def close_oldest_over_limit(
 
     Returns:
         The changes, closing the oldest still waiting; if the new ones alone
-        are over the limit, only the newest of them are added.
+        are over the limit, only the newest of them are added. A waiting
+        Promised Topic is never closed for room.
     """
     updated = {curiosity.id: curiosity for curiosity in changes.updated}
     still_waiting = [
@@ -1682,7 +1832,8 @@ def close_oldest_over_limit(
     over = len(still_waiting) + len(changes.added) - limit
     if over <= 0:
         return changes
-    for curiosity in still_waiting[:over]:
+    may_close = [curiosity for curiosity in still_waiting if not curiosity.promised]
+    for curiosity in may_close[:over]:
         updated[curiosity.id] = replace(curiosity, state=CuriosityState.CLOSED)
     added_over = max(over - len(still_waiting), 0)
     return replace(
@@ -1703,8 +1854,11 @@ def describe_curiosity(curiosity: Curiosity, raised_here: set[UUID]) -> str:
         nervous.", then "Goal: ..." and "Guess (fact; how sure: low): ..."
         if it has them.
     """
+    promise = describe_promise(curiosity)
     if curiosity.id in raised_here:
-        state = "brought up in this Conversation"
+        state = f"brought up in this Conversation{promise}"
+    elif curiosity.promised:
+        state = f"waiting{promise}; sensitivity {curiosity.sensitivity.value}"
     else:
         day = (
             f"not before {format_date(curiosity.not_before)}"
@@ -1730,6 +1884,26 @@ def describe_curiosity(curiosity: Curiosity, raised_here: set[UUID]) -> str:
         else ""
     )
     return f"({state}) {curiosity.question} Why: {curiosity.why}{goal}{guess}"
+
+
+def describe_promise(curiosity: Curiosity) -> str:
+    """Say that a Curiosity is a Promised Topic, for the keeping model.
+
+    Args:
+        curiosity: The Curiosity.
+
+    Returns:
+        E.g. "; a Promised Topic, to raise from 12 Dec 2026 09:00" or "; a
+        Promised Topic, to raise at the next chat"; "" for any other.
+    """
+    if not curiosity.promised:
+        return ""
+    when = (
+        f"from {format_date(curiosity.raise_from.date())} {curiosity.raise_from:%H:%M}"
+        if curiosity.raise_from
+        else "at the next chat"
+    )
+    return f"; a Promised Topic, to raise {when}"
 
 
 def describe_unmade_next_move(casual_plans: Sequence[CasualPlan]) -> str:
@@ -2035,6 +2209,40 @@ def plan_life_map_curiosity(
     )
 
 
+def ask_curiosity_keeping_model(
+    chat_model: UsageRecordingChatModel, snapshot: UserSnapshot, description: str
+) -> list[Any] | None:
+    """Make the Curiosity keeping call, once more if its answer can't be read.
+
+    It uses the keeping step's prompt, model and thinking.
+
+    Args:
+        chat_model: Makes the call and records the tokens used.
+        snapshot: The User whose Conversation it was, with the Platform
+            Settings.
+        description: What the keeping model is given.
+
+    Returns:
+        The Curiosities it wrote, or None if both answers were unreadable.
+    """
+    settings = snapshot.settings
+    for _ in range(2):
+        answer = chat_model.generate(
+            snapshot=snapshot,
+            step=ModelStep.CURIOSITIES,
+            model=settings.get(CURIOSITY_KEEPING_MODEL),
+            thinking=thinking_to_use(
+                settings, CURIOSITY_KEEPING_MODEL, CURIOSITY_KEEPING_THINKING
+            ),
+            instructions=settings.get(CURIOSITY_KEEPING_PROMPT),
+            history=[ChatLine(role=ChatRole.USER, text=description)],
+        )
+        entries = read_curiosity_keeping_answer(answer)
+        if entries is not None:
+            return entries
+    return None
+
+
 class CuriosityKeeper:
     """Writes, updates and closes a User's Curiosities when a Conversation ends.
 
@@ -2123,6 +2331,7 @@ class CuriosityKeeper:
         }
         users_formulations = self._formulation_follow_up.load(user_id)
         now = self._clock.now()
+        last_incoming = incoming_messages(messages)[-1]
         context = CuriosityKeepingContext(
             user_id=user_id,
             now=now,
@@ -2153,6 +2362,7 @@ class CuriosityKeeper:
                     start=1,
                 )
             ),
+            said_at=wall_clock(last_incoming.sent_at, snapshot.user.time_zone),
         )
         recently_raised = [
             curiosity
@@ -2260,19 +2470,4 @@ class CuriosityKeeper:
         Returns:
             The Curiosities it wrote, or None if both answers were unreadable.
         """
-        settings = snapshot.settings
-        for _ in range(2):
-            answer = self._chat_model.generate(
-                snapshot=snapshot,
-                step=ModelStep.CURIOSITIES,
-                model=settings.get(CURIOSITY_KEEPING_MODEL),
-                thinking=thinking_to_use(
-                    settings, CURIOSITY_KEEPING_MODEL, CURIOSITY_KEEPING_THINKING
-                ),
-                instructions=settings.get(CURIOSITY_KEEPING_PROMPT),
-                history=[ChatLine(role=ChatRole.USER, text=description)],
-            )
-            entries = read_curiosity_keeping_answer(answer)
-            if entries is not None:
-                return entries
-        return None
+        return ask_curiosity_keeping_model(self._chat_model, snapshot, description)

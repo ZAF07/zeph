@@ -12,6 +12,7 @@ from companion.core.curiosities import (
     describe_dropped_topics,
     describe_due_curiosities,
     describe_following_up,
+    describe_promised_topic,
     format_curiosity_sections_for_reply,
     format_dropped_topics_for_reply,
     offered_under,
@@ -64,6 +65,7 @@ from companion.core.models import (
     Move,
     MoveOutcome,
     Need,
+    PromisedTopicChoice,
     ThreadLeftAlone,
     ThreadReaction,
     ThreadToBringUp,
@@ -85,6 +87,11 @@ from companion.core.platform_settings import (
     thinking_to_use,
 )
 from companion.core.ports import Clock, Repositories
+from companion.core.promised_topics import (
+    held_too_long_for_something_urgent,
+    promised_topic_in_plan,
+    read_promised_topic_choice,
+)
 from companion.core.recent_messages import RecentMessages, describe_recent_messages
 from companion.core.reply_brief import ReplyBrief
 from companion.core.understanding import (
@@ -438,7 +445,8 @@ def describe_message_for_casual_planner(
         Need allows, past Move Outcomes with their days, User Portrait, Goals,
         Memory Categories, recent Conversations, reminded Life Threads, the
         User's open Curiosities whose time has come and how each Need treats
-        them, the topics they asked to drop, the knowledge entries found,
+        them, the waiting Promised Topic, the topics they asked to drop,
+        the knowledge entries found,
         the due Check-in's Kinds when one is due, where the previous
         Conversation was, the Learning Aim carried over a break or by a
         Check-in, the Held Journey, earlier Casual Plans, earlier messages
@@ -506,6 +514,7 @@ def describe_message_for_casual_planner(
         f"whose time has come:\n"
         f"{due_lines}"
         f"{describe_following_up(due)}"
+        f"{describe_promised_topic(due)}"
         f"{describe_dropped_topics(due)}"
         f"{describe_life_areas_for_aims(life_areas)}"
         f"\n\nHow each Need treats them:\n{describe_curiosity_treatments(needs)}"
@@ -933,6 +942,9 @@ def read_casual_plan_form(
             {item.number: item for item in due.offered},
             by_number,
         ),
+        promised_topic=read_promised_topic_choice(
+            parsed.get("promised_topic"), due.promised
+        ),
     )
     return keep_held_back_threads_alone(form, reminded)
 
@@ -990,6 +1002,43 @@ def settle_curiosities(
             if aim is not None and never_asks
             else aim
         ),
+    )
+
+
+def put_promised_topic_in_plan(
+    form: CasualPlanForm, due: DueCuriosities, earlier: Sequence[CasualPlan]
+) -> CasualPlanForm:
+    """Make the reply raise the waiting Promised Topic, whatever the form chose.
+
+    Code does this, so the model can't drop it: the Need's way with
+    Curiosities, the pace and a reply that asks why don't hold it back.
+
+    Args:
+        form: The form, its Curiosities settled.
+        due: The Curiosities read for this reply, with the Promised Topic.
+        earlier: This Conversation's earlier Casual Plans, oldest first.
+
+    Returns:
+        The form asking only the Promised Topic, following no other
+        Curiosity up; unchanged when none waits, or the form says they
+        raised it themselves, said not today, or have something urgent.
+        Something urgent holds it for two replies in a row at most: then
+        the form raises it.
+    """
+    if due.promised is None:
+        return form
+    waited_enough = held_too_long_for_something_urgent(
+        [plan.form.promised_topic for plan in earlier]
+    )
+    if form.promised_topic == PromisedTopicChoice.URGENT_NEW_TOPIC and waited_enough:
+        form = replace(form, promised_topic=PromisedTopicChoice.RAISE)
+    if form.promised_topic != PromisedTopicChoice.RAISE:
+        return form
+    return replace(
+        form,
+        curiosities=(promised_topic_in_plan(due.promised),),
+        curiosity_not_asked_why="",
+        follow_up_curiosity=False,
     )
 
 
@@ -1357,7 +1406,8 @@ class CasualPlanner:
         Curiosity. No Curiosity is raised under a Need that never asks one,
         or, while Admins hold Curiosities back then, in a reply that asks why;
         under a Need that asks by default, why none was asked is saved
-        with the form. An unreadable form or a
+        with the form. A waiting Promised Topic is put in the plan by code
+        (`put_promised_topic_in_plan`). An unreadable form or a
         failed call falls back to the fallback Need with no Moves and no
         Memory Categories, so the reply still goes, with no Life Thread,
         no Curiosity brought up and no Check-in.
@@ -1452,12 +1502,13 @@ class CasualPlanner:
         held_by_asking_why = asked_why and snapshot.settings.get(
             CURIOSITY_HELD_WHEN_ASKING_WHY
         )
-        form = settle_curiosities(
+        settled = settle_curiosities(
             form,
             need,
             due_under_need,
             ASKS_WHY_INSTEAD if held_by_asking_why else "",
         )
+        form = put_promised_topic_in_plan(settled, due, earlier)
         asks_another_question = (
             asked_why or bool(form.curiosities) or form.follow_up_curiosity
         )

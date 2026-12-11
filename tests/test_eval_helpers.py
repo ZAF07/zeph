@@ -20,6 +20,7 @@ from companion.core.direction_rules import OVERDUE_NOTE, describe_listed_journey
 from companion.core.evals.cases import (
     ActPlannerCase,
     ConversationDirectorCase,
+    CuriosityKeepingCase,
     EvalKnowledgeEntry,
     EvalPhoto,
     EvalSharedPhoto,
@@ -141,6 +142,35 @@ def test_the_observation_cases_hold_small_talk_several_types_and_occasions() -> 
         False,
         None,
     }
+
+
+def test_the_curiosity_keeping_cases_cover_each_way_a_promise_is_timed() -> None:
+    cases: list[CuriosityKeepingCase] = seeded(EvalName.CURIOSITY_KEEPING)
+
+    raised_from = {
+        case.id: case.expect_raise_from for case in cases if case.expect_promised
+    }
+    assert len(cases) == 9
+    assert [case.id for case in cases if not case.expect_promised] == [
+        "a-hard-day-and-a-plain-goodbye",
+        "asks-not-to-talk-about-it-again",
+    ]
+    assert raised_from == {
+        "asks-to-talk-about-daughter-and-twin-tomorrow": datetime(2026, 12, 11),
+        "continue-tomorrow-said-after-midnight": datetime(2026, 12, 11),
+        "talk-tomorrow-morning": datetime(2026, 12, 11, 9),
+        "tonight-after-work": datetime(2026, 12, 10, 18, 30),
+        "pick-this-up-some-other-time": None,
+        "zeph-offers-tomorrow-and-they-agree": datetime(2026, 12, 11),
+        "carry-on-tomorrow-evening-in-london": datetime(2026, 12, 11, 19, 30),
+    }
+    assert {case.time_zone for case in cases} == {"Asia/Singapore", "Europe/London"}
+    for case in cases:
+        last = [message for message in case.messages if message.from_person][-1]
+        said_after_midnight = last.sent_at.hour < 4
+        assert said_after_midnight == (
+            case.id == "continue-tomorrow-said-after-midnight"
+        ), case.id
 
 
 def test_the_formulation_cases_include_one_where_no_knowledge_fits() -> None:

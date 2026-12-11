@@ -36,6 +36,7 @@ from companion.adapters.postgres.repositories import build_postgres_repositories
 from companion.app import AppDependencies, create_app
 from companion.core.act_planner import act_moves, ask_act_stage_planner_model
 from companion.core.conversation_director import ask_director_model
+from companion.core.curiosities import ask_curiosity_keeping_model
 from companion.core.evals.cases import EvalKnowledgeEntry, EvalWebResult
 from companion.core.evals.models import EvalImage, ModelTokens, Replies
 from companion.core.evals.ports import EvalSetupError
@@ -844,6 +845,31 @@ class InProcessCompanion:
         """
         snapshot = self._snapshot_in_trace(TraceKind.MESSAGE)
         return ask_step_check_model(
+            self._logged_chat_model(), snapshot, describe(snapshot)
+        )
+
+    def ask_curiosity_keeping(
+        self, describe: Callable[[UserSnapshot], str]
+    ) -> list[Any] | None:
+        """Make the Curiosity keeping call alone, on a described Conversation.
+
+        It is made as the Conversation-end step makes it, asked once more
+        when its answer can't be read, with the Model Call Log keeping full
+        content, in its own Conversation-end trace. Nothing is saved.
+
+        Args:
+            describe: Writes what the keeping model is given, from the
+                made-up User as a Conversation-end step reads them.
+
+        Returns:
+            The Curiosities it wrote, not yet checked; None if both answers
+            were unreadable.
+
+        Raises:
+            EvalSetupError: If no User is connected.
+        """
+        snapshot = self._conversation_end_snapshot()
+        return ask_curiosity_keeping_model(
             self._logged_chat_model(), snapshot, describe(snapshot)
         )
 

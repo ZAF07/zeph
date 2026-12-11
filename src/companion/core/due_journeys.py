@@ -45,6 +45,7 @@ from companion.core.models import (
 from companion.core.patterns import shown_status
 from companion.core.platform_settings import PATTERN_FADE
 from companion.core.ports import Repositories
+from companion.core.promised_topics import promised_topics_due
 
 
 @dataclass(frozen=True)
@@ -85,6 +86,7 @@ class DueJourneyFinder:
         natural_stop: bool = False,
         commitment_first: bool = False,
         held_journey_id: UUID | None = None,
+        promised_first: bool = False,
     ) -> list[ListedJourney]:
         """List the Journeys the Director may pick now, the Due Journey marked.
 
@@ -102,6 +104,8 @@ class DueJourneyFinder:
                 goes first, so no Journey is due.
             held_journey_id: The Held Journey, due even after a natural
                 stop; None for none.
+            promised_first: Whether a Promised Topic is raised first, so
+                no Journey is due.
 
         Returns:
             The Journeys code allows, numbered from 1, with the Due Journey
@@ -136,9 +140,10 @@ class DueJourneyFinder:
                 supporting,
                 journey_limits_from(snapshot.settings).active_at_once,
                 natural_stop,
-                commitment_first,
+                commitment_first or promised_first,
                 held_journey_id,
                 self._faded_journey_ids(snapshot, journeys, formulations, now),
+                self._promised_journey_ids(snapshot, journeys),
             ),
             now,
         )
@@ -173,6 +178,37 @@ class DueJourneyFinder:
                 if journey.formulation_id is not None
                 else None
             ),
+        )
+
+    def _promised_journey_ids(
+        self, snapshot: UserSnapshot, journeys: Sequence[Journey]
+    ) -> frozenset[UUID]:
+        """Find the not-started Journeys of a waiting Promised Topic.
+
+        Args:
+            snapshot: The User.
+            journeys: Their Journeys.
+
+        Returns:
+            The Journeys, not started, whose Formulation a waiting Promised
+            Topic whose time has come is about; the Curiosities are read
+            only when a Formulation's Journey waits to start.
+        """
+        journey_by_formulation = {
+            journey.formulation_id: journey.id
+            for journey in journeys
+            if not is_started(journey) and journey.formulation_id is not None
+        }
+        if not journey_by_formulation:
+            return frozenset()
+        promised = promised_topics_due(
+            self._repositories.curiosities.list_waiting(snapshot.user.id),
+            snapshot.local_now,
+        )
+        return frozenset(
+            journey_by_formulation[curiosity.formulation_id]
+            for curiosity in promised
+            if curiosity.formulation_id in journey_by_formulation
         )
 
     def _faded_journey_ids(

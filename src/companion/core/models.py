@@ -1792,6 +1792,16 @@ class Curiosity:
         journey_step_id: The Journey Step it moves forward, a target when
             its purpose is Journey; None for any other, and for a Journey
             one saved before Journey Steps, which targets its Formulation.
+        promised: Whether it is a Promised Topic: the User asked to come
+            back to it, or Zeph agreed to. While it waits it is raised
+            first, at the next calm Opening.
+        raise_from: The date and time a Promised Topic is raised from, as
+            the clock reads where the User is (no time zone, so it follows
+            them when they travel); None for the next chat, and for any
+            other Curiosity.
+        promise_put_offs: How many chats in a row a Promised Topic was
+            raised and put off ("not today", or no answer); a new promise
+            starts again from 0.
     """
 
     id: UUID
@@ -1822,6 +1832,9 @@ class Curiosity:
     purpose: CuriosityPurpose | None = None
     missing_point: str | None = None
     journey_step_id: UUID | None = None
+    promised: bool = False
+    raise_from: datetime | None = None
+    promise_put_offs: int = 0
 
 
 @dataclass(frozen=True)
@@ -1987,6 +2000,8 @@ class CuriosityToRaise:
         guess_kind: What its guess is about; None for one without.
         outcome: What came of asking it the last time; None if it was never
             asked and judged.
+        promised: Whether it is a Promised Topic, which code put in the
+            plan.
     """
 
     curiosity_id: UUID
@@ -1998,6 +2013,20 @@ class CuriosityToRaise:
     goal: str | None = None
     guess_kind: GuessKind | None = None
     outcome: CuriosityOutcome | None = None
+    promised: bool = False
+
+
+class PromisedTopicChoice(StrEnum):
+    """What a Casual Plan does with the waiting Promised Topic.
+
+    Code raises it unless the plan gives one of the other three. A light
+    mood, a short reply or the late hour are never reasons to wait.
+    """
+
+    RAISE = "raise"
+    THEY_RAISED_IT = "they_raised_it"
+    NOT_TODAY = "not_today"
+    URGENT_NEW_TOPIC = "urgent_new_topic"
 
 
 @dataclass(frozen=True)
@@ -2233,6 +2262,8 @@ class CasualPlanForm:
             answer, or circling back after a change of subject.
         learning_aim: What Zeph is trying to understand about them,
             carried across the Conversation's replies; None for none.
+        promised_topic: What the reply does with the waiting Promised
+            Topic; None when none waits.
     """
 
     need: str
@@ -2259,6 +2290,7 @@ class CasualPlanForm:
     curiosity_taken: ThreadReaction | None = None
     follow_up_curiosity: bool = False
     learning_aim: LearningAim | None = None
+    promised_topic: PromisedTopicChoice | None = None
 
 
 @dataclass(frozen=True)
@@ -3471,12 +3503,13 @@ class NotNowReason(StrEnum):
     Holding back means the reply goes Casual with the Journey held. A light
     mood, a short reply, the late hour or earlier plans that held back are
     never reasons. Overwhelmed counts only while the Understanding reads them
-    as Overwhelmed.
+    as Overwhelmed, and a Promised Topic comes first only while one waits.
     """
 
     ASKED_TO_STOP = "asked_to_stop"
     URGENT_NEW_TOPIC = "urgent_new_topic"
     OVERWHELMED = "overwhelmed"
+    PROMISED_TOPIC_FIRST = "promised_topic_first"
 
 
 @dataclass(frozen=True)

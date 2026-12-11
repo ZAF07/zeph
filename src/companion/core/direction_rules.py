@@ -42,6 +42,7 @@ from companion.core.models import (
     NotNowReason,
     Tier,
 )
+from companion.core.promised_topics import PROMISED_TOPIC_FIRST_REASON
 
 OVERWHELMED_REASON = "They are overwhelmed: Casual, to listen."
 SAFEGUARD_REASON = "The Safeguard was set off in this Conversation: Casual."
@@ -176,6 +177,8 @@ class DueFacts:
             Casual because they were upset; None for none.
         faded_journey_ids: The Journeys whose Pattern has Faded; one not
             started yet is never started.
+        promised_journey_ids: The Journeys of a waiting Promised Topic
+            whose time has come; one not started yet starts first.
     """
 
     supporting: Mapping[UUID, int]
@@ -184,6 +187,7 @@ class DueFacts:
     commitment_first: bool = False
     held_journey_id: UUID | None = None
     faded_journey_ids: frozenset[UUID] = frozenset()
+    promised_journey_ids: frozenset[UUID] = frozenset()
 
 
 @dataclass(frozen=True)
@@ -410,8 +414,9 @@ def understand_journey_to_start(
 
     Returns:
         The not-started Understand Journey of a Formulation whose Pattern
-        hasn't Faded, with the most supporting Observations, oldest first
-        on a tie; None when there is none.
+        hasn't Faded: a Promised Topic's first, then the one with the most
+        supporting Observations, oldest first on a tie; None when there is
+        none.
     """
     waiting = [
         journey
@@ -425,7 +430,11 @@ def understand_journey_to_start(
         return None
     return min(
         waiting,
-        key=lambda journey: (-facts.supporting.get(journey.id, 0), journey.created_at),
+        key=lambda journey: (
+            journey.id not in facts.promised_journey_ids,
+            -facts.supporting.get(journey.id, 0),
+            journey.created_at,
+        ),
     ).id
 
 
@@ -565,6 +574,36 @@ def hold_for_commitment(
     ):
         return choice
     return DirectionChoice(Direction.CASUAL, None, COMMITMENT_FIRST_REASON)
+
+
+def hold_for_promised_topic(
+    choice: DirectionChoice,
+    current: DirectionRecord | None,
+    promised_first: bool,
+) -> DirectionChoice:
+    """Keep the reply Casual while a Promised Topic comes first.
+
+    Args:
+        choice: The Direction the Director picked.
+        current: The Conversation's latest Direction record; None for none.
+        promised_first: Whether a Promised Topic waits to be raised in
+            this reply.
+
+    Returns:
+        Casual when one waits and the choice would start or move to a
+        Journey other than the ongoing one, so the Casual reply raises it;
+        the choice otherwise. A Direct ask, and holding or going back to
+        the Journey under way, are never changed: its Stage Planner may
+        hold it back for the topic at an Opening.
+    """
+    if (
+        not promised_first
+        or choice.direct_ask
+        or choice.journey_id is None
+        or ongoing_journey_id(current) == choice.journey_id
+    ):
+        return choice
+    return DirectionChoice(Direction.CASUAL, None, PROMISED_TOPIC_FIRST_REASON)
 
 
 def commitment_goes_first(waiting: Sequence[Curiosity], today: date) -> bool:

@@ -24,6 +24,7 @@ from companion.core.models import (
 )
 from companion.core.move_outcomes import MoveOutcomeFinder
 from companion.core.platform_settings import JOURNEY_DRIFT_LIMIT
+from companion.core.promised_topics import describe_promised_topic_for_stage_planner
 from companion.core.recent_messages import RecentMessages, RecentMessagesReader
 from companion.core.reflect_planner import ReflectStagePlanner
 from companion.core.reply_attempt import ReplyAttempt
@@ -71,7 +72,9 @@ class ReplyService:
     Message is handled. A Stage Planner that holds its Journey back (a
     valid "not now", or no move even when asked once more) turns the
     Direction Casual, the Journey held, and the Casual Planner plans the
-    reply. An Act Tier User's Direct ask is planned by the Act
+    reply. While a Promised Topic waits, the Stage Planner is told and may
+    hold its Journey back for it, and code puts the topic in the Casual
+    plan. An Act Tier User's Direct ask is planned by the Act
     Stage Planner: what their choice does (a Formulation made at once, its
     Observation, a Journey) is worked out before the reply is written and
     kept once it is sent, with the Direction it leads the next reply to.
@@ -241,6 +244,11 @@ class ReplyService:
             return
         held_journey_id = direction.held_journey_id
         held_because = ""
+        due = self._curiosity_raiser.due(
+            snapshot,
+            message.conversation_id,
+            understanding.form.overwhelmed,
+        )
         stage_planner = self._stage_planners().get(direction.direction)
         if stage_planner is not None and direction.journey_id is not None:
             planned_stage = stage_planner.plan(
@@ -254,6 +262,7 @@ class ReplyService:
                     direction, snapshot.settings.get(JOURNEY_DRIFT_LIMIT)
                 ),
                 director_reason=direction.reason,
+                promised_topic=describe_promised_topic_for_stage_planner(due.promised),
             )
             if isinstance(planned_stage, HeldBack):
                 held_because = self._hold_back(direction, planned_stage)
@@ -270,11 +279,6 @@ class ReplyService:
                     planned_stage,
                 )
                 return
-        due = self._curiosity_raiser.due(
-            snapshot,
-            message.conversation_id,
-            understanding.form.overwhelmed,
-        )
         move_outcomes = self._move_outcome_finder.find(
             snapshot, message.conversation_id
         )
@@ -356,6 +360,9 @@ class ReplyService:
         self._curiosity_raiser.record_reaction(due, plan.curiosity_taken)
         curiosities_asked = self._curiosity_raiser.mark_asked(
             snapshot, message.conversation_id, plan.curiosities, reply.texts
+        )
+        self._curiosity_raiser.settle_promised_topic(
+            due, plan.promised_topic, message.conversation_id
         )
         if planned.shape is not None and plan.curiosities:
             shape = replace(planned.shape, curiosity_asked=bool(curiosities_asked))

@@ -401,6 +401,28 @@ class EvalCompanion(Protocol):
         """
         ...
 
+    def ask_curiosity_keeping(
+        self, describe: Callable[[UserSnapshot], str]
+    ) -> list[Any] | None:
+        """Make the Curiosity keeping call alone, on a described Conversation.
+
+        It is made as the Conversation-end step makes it, asked once more
+        when its answer can't be read, in its own Conversation-end trace,
+        with the Eval database's Platform Settings. Nothing is saved.
+
+        Args:
+            describe: Writes what the keeping model is given, from the
+                made-up User as a Conversation-end step reads them.
+
+        Returns:
+            The Curiosities it wrote, not yet checked; None if both answers
+            were unreadable.
+
+        Raises:
+            EvalSetupError: If no User is connected.
+        """
+        ...
+
     def keep_formulations(self) -> None:
         """Run the Conversation-end Formulation step alone, for the made-up User.
 

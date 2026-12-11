@@ -204,6 +204,7 @@ from companion.core.models import (
     PatternToSave,
     PersonalSticker,
     PlatformSettings,
+    PromisedTopicChoice,
     RepliedToSender,
     RepliedToText,
     RiskType,
@@ -3019,6 +3020,7 @@ def _to_casual_plan_form(stored: dict[str, Any]) -> CasualPlanForm:
                 outcome=(
                     CuriosityOutcome(item["outcome"]) if item.get("outcome") else None
                 ),
+                promised=item.get("promised", False),
             )
             for item in stored["curiosities"]
         ),
@@ -3037,6 +3039,11 @@ def _to_casual_plan_form(stored: dict[str, Any]) -> CasualPlanForm:
         ),
         follow_up_curiosity=stored.get("follow_up_curiosity", False),
         learning_aim=_to_learning_aim(stored.get("learning_aim")),
+        promised_topic=(
+            PromisedTopicChoice(stored["promised_topic"])
+            if stored.get("promised_topic")
+            else None
+        ),
     )
 
 
@@ -3893,6 +3900,9 @@ def _to_curiosity(row: Row[Any]) -> Curiosity:
         purpose=CuriosityPurpose(row.purpose) if row.purpose else None,
         missing_point=row.missing_point,
         journey_step_id=row.journey_step_id,
+        promised=row.promised,
+        raise_from=row.raise_from,
+        promise_put_offs=row.promise_put_offs,
     )
 
 
@@ -4031,6 +4041,9 @@ class PostgresCuriosityRepository:
                         sensitivity=bindparam("new_sensitivity"),
                         state=bindparam("new_state"),
                         goal=bindparam("new_goal"),
+                        promised=bindparam("new_promised"),
+                        raise_from=bindparam("new_raise_from"),
+                        promise_put_offs=bindparam("new_promise_put_offs"),
                     ),
                     [
                         {
@@ -4042,6 +4055,9 @@ class PostgresCuriosityRepository:
                             "new_sensitivity": curiosity.sensitivity,
                             "new_state": curiosity.state,
                             "new_goal": curiosity.goal,
+                            "new_promised": curiosity.promised,
+                            "new_raise_from": curiosity.raise_from,
+                            "new_promise_put_offs": curiosity.promise_put_offs,
                         }
                         for curiosity in changes.updated
                     ],
@@ -4073,6 +4089,9 @@ class PostgresCuriosityRepository:
                         not_after=bindparam("new_not_after"),
                         state=bindparam("new_state"),
                         goal=bindparam("new_goal"),
+                        promised=bindparam("new_promised"),
+                        raise_from=bindparam("new_raise_from"),
+                        promise_put_offs=bindparam("new_promise_put_offs"),
                     ),
                     [
                         {
@@ -4083,6 +4102,9 @@ class PostgresCuriosityRepository:
                             "new_not_after": curiosity.not_after,
                             "new_state": curiosity.state,
                             "new_goal": curiosity.goal,
+                            "new_promised": curiosity.promised,
+                            "new_raise_from": curiosity.raise_from,
+                            "new_promise_put_offs": curiosity.promise_put_offs,
                         }
                         for curiosity in changes.judged
                     ],

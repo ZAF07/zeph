@@ -60,7 +60,8 @@ def keep_only_purposeful(changes: CuriosityChanges) -> CuriosityChanges:
     """Leave out every new Curiosity missing a purpose, a Goal or a target.
 
     Each one left out is logged with its aim and what it misses, never its
-    words. Changes to Curiosities already saved are kept as they are.
+    words. Changes to Curiosities already saved are kept as they are. A
+    Promised Topic is always kept: its purpose is the User's own ask.
 
     Args:
         changes: The changes to be saved.
@@ -71,7 +72,7 @@ def keep_only_purposeful(changes: CuriosityChanges) -> CuriosityChanges:
     kept: list[Curiosity] = []
     for curiosity in changes.added:
         missing = missing_for_purpose(curiosity)
-        if missing:
+        if missing and not curiosity.promised:
             logger.warning(
                 "A new %s Curiosity was not saved: it has no %s",
                 curiosity.aim.value,
