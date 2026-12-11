@@ -154,7 +154,7 @@ class AskModel:
         recent_follow_ups: The Journey Follow-ups sent or woven in lately,
             newest first, which the Check-in must not ask about again.
         latest_conversation_id: Their newest Conversation, whose last
-            Understanding says whether they are struggling; None if they
+            Understanding says whether they are overwhelmed; None if they
             never talked.
     """
 
@@ -352,7 +352,7 @@ def kinds_that_may_be_sent(
     working. Kinds that ask a Curiosity are offered only with a Curiosity
     due, Curiosities working and the weekly limit not reached. A Kind that
     starts the Due Journey is kept here; the Check-in service drops it when
-    no Journey is due or the User is struggling, which needs their
+    no Journey is due or the User is overwhelmed, which needs their
     Journeys, read only for a User the model is asked for.
 
     Args:

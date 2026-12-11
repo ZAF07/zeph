@@ -1,7 +1,7 @@
 """How a Check-in starts or carries on the User's Due Journey (GRILL Q4).
 
 The Check-in model is offered a Kind with `starts_due_journey` only when code
-found a Due Journey and the User's latest state isn't struggling. It is told
+found a Due Journey and the User's latest state isn't overwhelmed. It is told
 what its message does for that Journey's stage: an Understand Journey gets a
 quiet Explore-style question about their life that never says the reason; a
 Reflect or Act Journey not started yet gets its stage invitation; one already
@@ -39,17 +39,17 @@ RE_ANCHOR_CHECK_IN = (
 )
 
 
-def latest_is_struggling(understandings: Sequence[Understanding]) -> bool:
-    """Say whether the User's latest state, as last read, is struggling.
+def latest_is_overwhelmed(understandings: Sequence[Understanding]) -> bool:
+    """Say whether the User's latest state, as last read, is overwhelmed.
 
     Args:
         understandings: Their latest Conversation's Understandings, oldest
             first.
 
     Returns:
-        True when the newest one found them struggling; False with none.
+        True when the newest one found them overwhelmed; False with none.
     """
-    return bool(understandings) and understandings[-1].form.struggling
+    return bool(understandings) and understandings[-1].form.overwhelmed
 
 
 def describe_due_journey_for_check_in(

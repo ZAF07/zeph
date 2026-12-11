@@ -63,7 +63,7 @@ const plainUsersTrace: ModelCallTraceDetails = {
       understanding_shape: {
         intensity: "high",
         cause_known: false,
-        struggling: true,
+        distress: "overwhelmed",
         past_look_ups: 2,
       },
       check_in_shape: null,
@@ -235,7 +235,7 @@ describe("ModelCallTraceView", () => {
       within(card).getByText(label).nextElementSibling?.textContent;
     expect(factValue(understanding, "Mood intensity")).toBe("Strong");
     expect(factValue(understanding, "Cause known")).toBe("No");
-    expect(factValue(understanding, "Struggling")).toBe("Yes");
+    expect(factValue(understanding, "Distress")).toBe("Overwhelmed");
     expect(factValue(understanding, "Past look-ups")).toBe("2");
     expect(
       within(understanding).queryByText("Need picked"),

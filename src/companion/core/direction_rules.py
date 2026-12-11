@@ -43,7 +43,7 @@ from companion.core.models import (
     Tier,
 )
 
-STRUGGLING_REASON = "They are struggling: Casual, to listen."
+OVERWHELMED_REASON = "They are overwhelmed: Casual, to listen."
 SAFEGUARD_REASON = "The Safeguard was set off in this Conversation: Casual."
 NO_JOURNEY_REASON = "No Journey could be picked: Casual."
 FAILED_KEEP_REASON = "The Director's call failed: the current Direction is kept."
@@ -656,7 +656,7 @@ def pick_held_journey_id(
 ) -> UUID | None:
     """Pick the Held Journey a reply's Direction record keeps.
 
-    When code goes Casual because they are upset (struggling, or the
+    When code goes Casual because they are upset (overwhelmed, or the
     Safeguard set off), the Journey under way is held, not dropped. A
     calm Casual reply keeps the hold while that Journey may still be picked,
     so the Director can go back to it at the next calm message. Any
@@ -668,7 +668,7 @@ def pick_held_journey_id(
         choice: The Direction picked for this reply.
         current: The Conversation's latest Direction record; None for none.
         listed: The Journeys the Director may pick; empty while upset.
-        upset: Whether code went Casual because they are struggling or the
+        upset: Whether code went Casual because they are overwhelmed or the
             Safeguard was set off.
 
     Returns:
@@ -703,7 +703,7 @@ def describe_held_journey_for_director(
 
 
 def skip_reason(
-    struggling: bool,
+    overwhelmed: bool,
     safeguard_set_off: bool,
     listed: Sequence[ListedJourney],
     may_direct_ask: bool = False,
@@ -711,7 +711,7 @@ def skip_reason(
     """Say why code picks Casual without asking the Director, if it does.
 
     Args:
-        struggling: Whether the Understanding found them struggling.
+        overwhelmed: Whether the Understanding found them overwhelmed.
         safeguard_set_off: Whether the Safeguard was set off in this
             Conversation.
         listed: The Journeys the Director may pick.
@@ -724,8 +724,8 @@ def skip_reason(
         Casual is the only choice, so a Direction that was on a Journey now
         gone goes Casual too.
     """
-    if struggling:
-        return STRUGGLING_REASON
+    if overwhelmed:
+        return OVERWHELMED_REASON
     if safeguard_set_off:
         return SAFEGUARD_REASON
     if not listed and not may_direct_ask:
@@ -1080,7 +1080,7 @@ def decide_drift(
     so the reply asks whether they want to go on now or come back another
     time. A Drift instead of answering that goes Casual; Conversation-end
     Journey judging then applies their answer, a brush-off included.
-    Struggling never reaches here: code goes Casual without asking the
+    Overwhelmed never reaches here: code goes Casual without asking the
     Director.
 
     Args:

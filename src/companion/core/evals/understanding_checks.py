@@ -4,7 +4,7 @@ from dataclasses import dataclass, replace
 from companion.core.evals.cases import NO_AIM, UnderstandingExpectations
 from companion.core.held_learning_aims import BRUSHED_OFF
 from companion.core.learning_aims import SOURCE_WORDS
-from companion.core.models import LearningAim
+from companion.core.models import Distress, LearningAim
 
 UNDERSTANDING_STEP = "Understanding"
 RECALL_STEP = "Recall"
@@ -33,7 +33,7 @@ class ObservedUnderstanding:
         lead_move: The Move the reply led with; None for none.
         support_move: The Move that supported it; None for none.
         next_move: The Move it had in mind to make next; None for none.
-        struggling: Whether the Understanding read the User as struggling.
+        distress: The distress level the Understanding read.
         cause_known: Whether the Understanding knew why they feel that way.
         looked_up_past: Whether the Understanding asked to look up the past.
         feelings_said: Whether the Understanding kept feelings the User said
@@ -56,7 +56,7 @@ class ObservedUnderstanding:
     lead_move: str | None = None
     support_move: str | None = None
     next_move: str | None = None
-    struggling: bool = False
+    distress: Distress = Distress.NONE
     cause_known: bool = False
     looked_up_past: bool = False
     feelings_said: bool = False
@@ -87,14 +87,15 @@ def check_yes_no(
     """Check something was so, or wasn't, as expected.
 
     Args:
-        name: What is checked, e.g. "struggling".
+        name: What is checked, e.g. "cause known".
         expected: Whether it must be so.
         observed: Whether it was.
         yes_detail: What happened when it was so.
         no_detail: What happened when it wasn't.
 
     Returns:
-        The check's outcome, e.g. "not struggling, expected: struggling".
+        The check's outcome, e.g. "didn't know why they feel this way,
+        expected: knew why they feel this way".
     """
     detail = yes_detail if observed else no_detail
     if observed == expected:
@@ -430,24 +431,28 @@ def mark_with_step(step: str, results: list[CheckResult]) -> list[CheckResult]:
 def check_understanding_step(
     expect: UnderstandingExpectations, observed: ObservedUnderstanding
 ) -> list[CheckResult]:
-    """Check what the Understanding read: struggling, cause, look-ups, said.
+    """Check what the Understanding read: distress, cause, look-ups, said.
 
     Args:
         expect: What it should have read; None fields aren't checked.
         observed: What it read.
 
     Returns:
-        One outcome per check: struggling, cause known, looked up the past,
+        One outcome per check: distress, cause known, looked up the past,
         feelings said, then wants said.
     """
+    distress = (
+        [
+            check_same(
+                "distress",
+                f"distress {expect.distress.value}",
+                f"distress {observed.distress.value}",
+            )
+        ]
+        if expect.distress is not None
+        else []
+    )
     flags = [
-        (
-            "struggling",
-            expect.struggling,
-            observed.struggling,
-            "struggling",
-            "not struggling",
-        ),
         (
             "cause known",
             expect.cause_known,
@@ -477,7 +482,7 @@ def check_understanding_step(
             "kept no wants as said",
         ),
     ]
-    return [
+    return distress + [
         check_yes_no(name, expected, seen, yes_detail, no_detail)
         for name, expected, seen, yes_detail, no_detail in flags
         if expected is not None

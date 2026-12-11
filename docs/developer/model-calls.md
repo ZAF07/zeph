@@ -128,7 +128,7 @@ Per call, `UsageRecordingChatModel` adds `tokens_in` and `tokens_out` to the Use
 
 | Shape | On which call |
 |---|---|
-| `understanding_shape` | Understanding: mood intensity, cause known, struggling, past look-ups |
+| `understanding_shape` | Understanding: mood intensity, cause known, distress (none, hurting, overwhelmed), past look-ups |
 | `casual_plan_shape` | Casual Plan: the Need, Moves, how many Life Threads, the Read, Check-in Kinds |
 | `check_in_shape` | Brought-up check: the Check-in Kind and whether it was brought up |
 | `tagging_shape` | Pattern tagging: how many Observations were tagged and dropped |

@@ -845,7 +845,7 @@ export type ModelCallContent = {
 export type UnderstandingShape = {
   intensity: "low" | "medium" | "high";
   cause_known: boolean;
-  struggling: boolean;
+  distress: "none" | "hurting" | "overwhelmed";
   past_look_ups: number;
 };
 

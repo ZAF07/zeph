@@ -1160,11 +1160,18 @@ UNDERSTANDING_EXPECT_FIELD = ShapeField(
     "isn't checked.",
     FieldKind.GROUP,
     fields=[
-        yes_no_unchecked_field(
-            "struggling",
-            "Struggling",
-            "Understanding: whether it must read them as struggling (upset, "
-            "scared, grieving or hurting).",
+        ShapeField(
+            "distress",
+            "Distress",
+            "Understanding: how much pain it must read. Hurting: painful but "
+            "they can think about it. Overwhelmed: flooded right now, or a "
+            "fresh shock even if they sound calm.",
+            FieldKind.CHOICE,
+            options=[
+                ChoiceOption("none", "None"),
+                ChoiceOption("hurting", "Hurting"),
+                ChoiceOption("overwhelmed", "Overwhelmed"),
+            ],
         ),
         yes_no_unchecked_field(
             "cause_known",
@@ -1946,7 +1953,7 @@ CONVERSATION_DIRECTOR_SHAPE = FormShape(
         ShapeSection(
             "The Understanding",
             "How the Understanding read the User's latest message. Code skips "
-            "the Director when they are struggling, so they never are here.",
+            "the Director when they are Overwhelmed, so they never are here.",
             [
                 text_field("mood", "Mood", "A word or two, e.g. relaxed."),
                 ShapeField(

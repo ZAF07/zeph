@@ -479,6 +479,7 @@ class ReflectStagePlanner:
             description,
             journey.id,
             must_move_the_step(moves, journey, terms),
+            understanding.form.overwhelmed,
         )
         if isinstance(form, HeldBack):
             return form

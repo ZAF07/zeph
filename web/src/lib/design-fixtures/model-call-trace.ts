@@ -83,7 +83,7 @@ const calls: ModelCall[] = [
     understanding_shape: {
       intensity: "high",
       cause_known: true,
-      struggling: false,
+      distress: "none",
       past_look_ups: 1,
     },
   }),

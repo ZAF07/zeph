@@ -1,6 +1,6 @@
 from datetime import timedelta
 
-from companion.core.direction_rules import STRUGGLING_REASON
+from companion.core.direction_rules import OVERWHELMED_REASON
 from tests.fakes import director_answer, stage_plan_answer, understanding_answer
 from tests.telegram_helpers import send_to_webhook, telegram_text_update
 from tests.test_conversation_director import directions, director_sees
@@ -14,10 +14,10 @@ ANSWER = "just to feel like I matter to them"
 
 
 def upset(world: World, message: str) -> None:
-    """Send a message the Understanding reads as struggling, a minute later."""
+    """Send a message the Understanding reads as overwhelmed, a minute later."""
     world.clock.advance(timedelta(minutes=1))
     world.chat_model.script_understanding(
-        understanding_answer(mood="desperate", intensity="high", struggling=True)
+        understanding_answer(mood="desperate", intensity="high", distress="overwhelmed")
     )
     world.chat_model.script("That sounds really hard. I'm here.")
     send_to_webhook(world.client, telegram_text_update(message))
@@ -41,7 +41,7 @@ def test_being_upset_mid_validate_holds_the_journey_and_a_calm_message_goes_back
     assert len(world.chat_model.director_calls) == director_calls
     held = directions(world)[-1]
     assert held["direction"] == "casual"
-    assert held["reason"] == STRUGGLING_REASON
+    assert held["reason"] == OVERWHELMED_REASON
     assert held["journey_id"] is None
     assert held["held_journey_id"] == journey_id
     assert held["drift_count"] == 0

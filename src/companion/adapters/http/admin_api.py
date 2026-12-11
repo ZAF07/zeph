@@ -34,6 +34,7 @@ from companion.core.models import (
     CheckInScheduleEntry,
     CheckInStatus,
     CuriosityTreatment,
+    Distress,
     EveryoneTier,
     Feature,
     FeatureReason,
@@ -639,7 +640,7 @@ class UnderstandingShapeResponse(BaseModel):
 
     intensity: MoodIntensity
     cause_known: bool
-    struggling: bool
+    distress: Distress
     past_look_ups: int
 
 
@@ -1117,7 +1118,7 @@ def to_understanding_shape_response(
     return UnderstandingShapeResponse(
         intensity=shape.intensity,
         cause_known=shape.cause_known,
-        struggling=shape.struggling,
+        distress=shape.distress,
         past_look_ups=shape.past_look_ups,
     )
 

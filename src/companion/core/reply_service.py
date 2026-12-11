@@ -92,7 +92,7 @@ class ReplyService:
     Threads and Curiosities it brought up are marked raised and the Journey
     step it took is kept. Once the reply is sent, the Gap Match keeps a Gap
     note for each gap in a Journey the reply wasn't on that the User's
-    latest texts filled. A struggling
+    latest texts filled. An Overwhelmed
     User is offered none of their Shared Photos back unless they asked for
     one.
     Every step reads the User from the same snapshot.
@@ -273,7 +273,7 @@ class ReplyService:
         due = self._curiosity_raiser.due(
             snapshot,
             message.conversation_id,
-            understanding.form.struggling,
+            understanding.form.overwhelmed,
         )
         move_outcomes = self._move_outcome_finder.find(
             snapshot, message.conversation_id
@@ -302,7 +302,7 @@ class ReplyService:
             understanding.form.look_up_past,
         )
         knowledge_point = self._knowledge_retrieval.recall_point(
-            snapshot, plan.knowledge, understanding.form.struggling
+            snapshot, plan.knowledge, understanding.form.overwhelmed
         )
         offered = (
             self._woven_check_ins.save(snapshot, planned.check_in)
@@ -513,7 +513,7 @@ class ReplyService:
             brief = replace(
                 brief,
                 knowledge_point=self._knowledge_retrieval.recall_point(
-                    snapshot, knowledge, understanding.form.struggling
+                    snapshot, knowledge, understanding.form.overwhelmed
                 ),
             )
         else:

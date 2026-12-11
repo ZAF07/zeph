@@ -7,7 +7,7 @@ from companion.adapters.postgres.repositories import build_postgres_repositories
 from companion.core.direction_rules import (
     DUE_NOTE,
     NATURAL_STOP_NOTE,
-    STRUGGLING_REASON,
+    OVERWHELMED_REASON,
 )
 from companion.core.journey_rules import understand_journey_for
 from companion.core.models import JourneyStepName, JourneyStepStatus
@@ -174,17 +174,17 @@ def test_an_unstarted_journey_whose_pattern_faded_is_never_the_due_journey(
     assert DUE_NOTE in journey_line(shown, YES_NAME)
 
 
-def test_a_struggling_user_stays_casual_with_no_director_call(world: World) -> None:
+def test_an_overwhelmed_user_stays_casual_with_no_director_call(world: World) -> None:
     two_unstarted_journeys(world)
     world.chat_model.script_understanding(
-        understanding_answer(mood="desperate", intensity="high", struggling=True)
+        understanding_answer(mood="desperate", intensity="high", distress="overwhelmed")
     )
 
     chat(world, "I can't cope today")
 
     assert world.chat_model.director_calls == []
     [record] = directions(world)
-    assert (record["direction"], record["reason"]) == ("casual", STRUGGLING_REASON)
+    assert (record["direction"], record["reason"]) == ("casual", OVERWHELMED_REASON)
 
 
 def test_mid_story_and_upset_messages_stay_casual_while_a_journey_is_due(

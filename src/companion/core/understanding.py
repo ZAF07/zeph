@@ -1,6 +1,6 @@
 import json
 import logging
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from typing import Any, TypeGuard
 from uuid import UUID, uuid4
 
@@ -10,6 +10,7 @@ from companion.core.models import (
     ChatLine,
     ChatRole,
     ConversationMessage,
+    Distress,
     MessageDirection,
     ModelStep,
     MoodIntensity,
@@ -30,6 +31,15 @@ from companion.core.recent_messages import RecentMessages, describe_recent_messa
 from companion.core.usage import UsageRecordingChatModel
 
 logger = logging.getLogger(__name__)
+
+DISTRESS_LINES = {
+    Distress.NONE: "Distress: none.",
+    Distress.HURTING: (
+        "Distress: Hurting (talking about something painful but able to think "
+        "about it)."
+    ),
+    Distress.OVERWHELMED: "Distress: Overwhelmed (flooded right now).",
+}
 
 
 def describe_said_read_unclear(label: str, value: SaidReadUnclear) -> str:
@@ -64,7 +74,8 @@ def describe_understanding(form: UnderstandingForm) -> str:
 
     Returns:
         What they said and mean, their feelings, mood and wants, whether the
-        cause is known, whether they are struggling or asked for a photo.
+        cause is known, how much pain they are in, whether they asked for a
+        photo.
     """
     lines = []
     if form.said:
@@ -76,7 +87,7 @@ def describe_understanding(form: UnderstandingForm) -> str:
         f"Mood: {form.mood or 'unclear'} ({form.intensity.value}).",
         describe_said_read_unclear("What they want", form.wants),
         f"Cause known: {'yes' if form.cause_known else 'no'}.",
-        f"Struggling: {'yes' if form.struggling else 'no'}.",
+        DISTRESS_LINES[form.distress],
     ]
     if form.asked_for_photo:
         lines.append("They asked to see one of their photos.")
@@ -90,15 +101,14 @@ def format_earlier_understanding(understanding: Understanding) -> str:
         understanding: The earlier Understanding.
 
     Returns:
-        E.g. "- Mood: furious (high); cause known: no; struggling: yes. They
-        mean: their boss undercut them again."
+        E.g. "- Mood: furious (high); cause known: no; distress:
+        overwhelmed. They mean: their boss undercut them again."
     """
     form = understanding.form
     cause_known = "yes" if form.cause_known else "no"
-    struggling = "yes" if form.struggling else "no"
     line = (
         f"- Mood: {form.mood or 'unclear'} ({form.intensity.value}); "
-        f"cause known: {cause_known}; struggling: {struggling}."
+        f"cause known: {cause_known}; distress: {form.distress.value}."
     )
     return f"{line} They mean: {form.means}" if form.means else line
 
@@ -202,13 +212,35 @@ def read_said_read_unclear(value: Any) -> SaidReadUnclear:
     )
 
 
+def read_distress(values: Mapping[str, object]) -> Distress:
+    """Read how much pain a form says the User is in.
+
+    An old form (an older stored row, or an Admin-kept prompt that still asks
+    for it) says only "struggling"; true reads as Overwhelmed, the old rule,
+    so nothing old gets less careful.
+
+    Args:
+        values: The form's fields, as the model answered or as stored.
+
+    Returns:
+        The level given; Overwhelmed for an old "struggling" true; none for
+        a missing or odd one.
+    """
+    distress = values.get("distress")
+    if isinstance(distress, str) and distress in {level.value for level in Distress}:
+        return Distress(distress)
+    if values.get("struggling") is True:
+        return Distress.OVERWHELMED
+    return Distress.NONE
+
+
 def read_understanding_form(answer: str) -> UnderstandingForm | None:
     """Read the Understanding model's JSON form.
 
     Text around the JSON object, such as a code fence, is ignored. A missing
     or odd mood, intensity or cause reads as an unclear, low mood whose
     cause is known, so it never makes the reply ask why. A missing or odd
-    "struggling" or "asked_for_photo" reads as false.
+    "asked_for_photo" reads as false; distress is read by `read_distress`.
 
     Args:
         answer: The model's answer.
@@ -240,7 +272,7 @@ def read_understanding_form(answer: str) -> UnderstandingForm | None:
         wants=read_said_read_unclear(parsed.get("wants")),
         cause_known=cause_known if isinstance(cause_known, bool) else True,
         look_up_past=read_text_list(parsed.get("look_up_past")),
-        struggling=parsed.get("struggling") is True,
+        distress=read_distress(parsed),
         asked_for_photo=parsed.get("asked_for_photo") is True,
     )
 
@@ -262,13 +294,13 @@ def describe_understanding_shape(form: UnderstandingForm) -> UnderstandingShape:
         form: The form the reply follows.
 
     Returns:
-        Intensity, whether the cause is known, whether they are struggling
+        Intensity, whether the cause is known, how much pain they are in
         and how many past look-ups there were; never any words.
     """
     return UnderstandingShape(
         intensity=form.intensity,
         cause_known=form.cause_known,
-        struggling=form.struggling,
+        distress=form.distress,
         past_look_ups=len(form.look_up_past),
     )
 
@@ -297,8 +329,9 @@ class UnderstandingService:
     One model call reads the Message and decides nothing about the reply:
     what the User said and means, how they feel and what they want (each
     keeping what they said apart from what is guessed and what is unclear),
-    how strongly they feel it and whether the Companion knows why, whether
-    they are struggling or asked for a photo, and what past to look up. It
+    how strongly they feel it and whether the Companion knows why, how much
+    pain they are in, whether they asked for a photo, and what past to look
+    up. It
     sees the User Portrait, this Conversation's earlier Understandings, so
     it knows how their mood is moving, and the Recent Messages: every message
     from the last hours, across Conversations.

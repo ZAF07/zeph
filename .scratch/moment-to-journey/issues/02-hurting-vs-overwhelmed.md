@@ -39,3 +39,13 @@ Pain alone no longer makes Zeph go dull. The Understanding's single "struggling"
 ## Blocked by
 
 - `.scratch/conversation-director/issues/22-stage-planner-not-now-hands-to-casual.md`
+
+## Comments
+
+### Plan (11 Dec 2026)
+
+- `Distress` (none / hurting / overwhelmed) replaces `UnderstandingForm.struggling`; `form.overwhelmed` is what every old struggling rule reads. Saved in the same JSON form as `distress`; an old row or answer with `"struggling": true` reads as Overwhelmed (the old rule, so nothing old gets less careful).
+- `UnderstandingShape.struggling` becomes `distress` (Model Call Log, Admin API, Dashboard trace shows "Distress").
+- `NotNowReason.OVERWHELMED`; `plan_or_hold_back` treats it as no reason unless the Understanding is Overwhelmed (retry, then held back without a valid reason).
+- Prompts: Understanding (level, examples, borderline), Director, Casual Planner, the three Stage Planners. One migration reloads them with `reload_prompt_unless_edited`.
+- Eval: `distress` expectation replaces `struggling`; new cases; seed cases reloaded with `reload_eval_case_unless_edited`.

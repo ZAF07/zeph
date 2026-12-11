@@ -326,9 +326,9 @@ def test_origins_is_skipped_when_they_avoid_it_and_costs_and_gains_comes_next(
     assert "step Costs and gains" in take(world)
 
 
-def test_origins_is_never_offered_while_they_are_struggling(world: World) -> None:
+def test_origins_is_never_offered_while_they_are_overwhelmed(world: World) -> None:
     ready(world, "origins", meaning=MEANING_SAID)
-    world.chat_model.script_understanding(understanding_answer(struggling=True))
+    world.chat_model.script_understanding(understanding_answer(distress="overwhelmed"))
 
     shown = take(world)
 
