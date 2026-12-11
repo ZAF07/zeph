@@ -4,13 +4,16 @@ When the Conversation Director picks an Understand Journey, this planner
 plans the reply instead of the Casual Planner. It is shown the shared base
 (User Portrait, Life Threads and life areas, the Journey list), the
 Journey's step with its goal, Exit criteria and evidence, the Formulation
-with what is still missing, the knowledge it thinks with in full (the
-Formulation's own item, then up to 2 mechanisms matched to the Journey's
-quotes and the latest message, `stage_knowledge`), the stage's Admin-set
+with what Zeph doesn't know yet (background, never the reply's job), the
+knowledge it thinks with in full (the Formulation's own item, then up to 3
+items of any type the Knowledge Fit Check picked for what they are going
+through), the stage's Admin-set
 Moves and its own earlier forms for that Journey. It never sees Curiosities
 or Learning Aims. Its form becomes a Reply Brief, carrying its knowledge
-point only when the reply may say the possible reason, and it may flag the
-step to be judged by the Step Check once the reply is sent.
+point at any step unless the point draws on the possible reason's own item
+before Share's yes (`may_voice_the_point`), and it may flag the
+step to be judged by the Step Check once the reply is sent. Code allows no
+two question-led replies in a row on the Journey (`question_rules`).
 """
 
 import logging
@@ -46,15 +49,21 @@ from companion.core.journeys import (
     journey_cap_reached,
     journey_names,
 )
-from companion.core.knowledge_retrieval import format_knowledge_for_planner
+from companion.core.knowledge_fit_check import MOST_FITS
+from companion.core.knowledge_retrieval import (
+    KnowledgeRetrieval,
+    format_knowledge_for_planner,
+)
 from companion.core.life_map import list_life_areas
 from companion.core.life_threads import (
     RemindedThread,
     describe_reminded_threads,
 )
 from companion.core.memory_retrieval import SavedMemory, format_local_time
+from companion.core.model_call_log import ModelCallLog
 from companion.core.models import (
     Direction,
+    Feature,
     Formulation,
     Journey,
     JourneyAskRaiser,
@@ -63,7 +72,6 @@ from companion.core.models import (
     JourneyStepName,
     JourneyStepStatus,
     KnowledgeEntry,
-    KnowledgeType,
     ModelStep,
     Move,
     StagePlan,
@@ -78,23 +86,24 @@ from companion.core.platform_settings import (
     UNDERSTAND_STAGE_PLANNER_PROMPT,
     UNDERSTAND_STAGE_PLANNER_THINKING,
 )
-from companion.core.ports import Clock, Embedder, Repositories
+from companion.core.ports import Clock, Repositories
+from companion.core.question_rules import (
+    breaks_the_question_rule,
+    hold_to_one_question,
+)
 from companion.core.recent_messages import (
     RecentMessages,
     conversation_start,
     describe_recent_messages,
 )
 from companion.core.recognition_rules import (
-    describe_points,
+    describe_points_met,
     points_counted,
+    points_not_yet_shown,
     summary_aim,
     summary_due_journey,
 )
 from companion.core.reply_brief import ReplyBrief
-from companion.core.stage_knowledge import (
-    STAGE_EXTRAS_CAP,
-    StageKnowledgeSearch,
-)
 from companion.core.stage_planner import (
     EARLIER_PLANS_SHOWN,
     FALLBACK_AIM,
@@ -113,6 +122,7 @@ from companion.core.stage_planner import (
     plan_or_hold_back,
     read_stage_plan_form,
     stage_moves,
+    with_waiting_notes,
 )
 from companion.core.step_check_rules import explore_reached_if_ready
 from companion.core.understanding import (
@@ -123,23 +133,34 @@ from companion.core.usage import UsageRecordingChatModel
 
 logger = logging.getLogger(__name__)
 
-UNDERSTAND_EXTRA_TYPES = frozenset({KnowledgeType.MECHANISM})
 KNOWLEDGE_HEADING = (
     "Knowledge you may think with, each in full (the possible reason's own "
-    f"item first, then up to {STAGE_EXTRAS_CAP} mechanisms matching what they "
-    "said on this Journey):"
+    f"item first, then up to {MOST_FITS} items of any kind that fit what they "
+    "are going through):"
 )
 POINT_STEPS = frozenset({JourneyStepName.VALIDATE, JourneyStepName.RECOGNISE})
 SUMMARY_STEP_AIM = (
     "Sum up what they recognised, in their words, and say it's on their Dashboard."
 )
 EXPLORE_NOTE = (
-    "Don't say the possible reason Zeph has in mind, or hint at it: only ask "
-    "about their life."
+    "Don't say the possible reason Zeph has in mind, or hint at it. An idea "
+    "about what they just said, as the aim puts it, is fine."
 )
 ASK_TO_SHARE_NOTE = (
-    "Don't say the possible reason Zeph has in mind yet: only ask whether they "
-    "want to hear Zeph's theory, and accept a no or a not now warmly."
+    "Don't say the possible reason Zeph has in mind yet, or hint at it: ask "
+    "whether they want to hear Zeph's theory, and accept a no or a not now "
+    "warmly."
+)
+NOT_KNOWN_YET_HEADING = (
+    "What Zeph doesn't know yet (background only: it never sets this reply's "
+    "job; it may shape one open question about their life, never about the "
+    "possible reason):"
+)
+ASK_NOTHING_NOTE = (
+    "This reply asks no question at all, not even a light one at the end: "
+    "the last reply on this Journey asked one. Take what they said and offer "
+    "something back. If the aim above asks something, say it as a thought "
+    "instead."
 )
 JUST_REVISED_NOTE = (
     "Part of the possible reason just didn't fit them. Start this reply by "
@@ -208,28 +229,39 @@ def just_revised(
 
 
 def describe_formulation_for_stage(
-    formulation: Formulation, supporting: int, contradicting: int
+    formulation: Formulation,
+    supporting: int,
+    contradicting: int,
+    points_missing: Sequence[str] = (),
 ) -> str:
-    """Write the Formulation as a Stage Planner reads it.
+    """Write the Formulation as the Understand Stage Planner reads it.
+
+    Its "what Zeph could ask" questions are never shown: ready-made questions
+    invite pinning (ADR-0050).
 
     Args:
         formulation: The Formulation.
         supporting: How many Observations support it.
         contradicting: How many go against it.
+        points_missing: The Recognition points not yet shown, at Validate
+            and Recognise; empty otherwise.
 
     Returns:
-        The possible reason, its reasoning, its evidence counts, what is
-        still missing and what Zeph could ask.
+        The possible reason, its reasoning, its evidence counts, then what
+        Zeph doesn't know yet: the gaps in the evidence and the Recognition
+        points not yet shown, as background.
     """
-    missing = "\n".join(f"- {line}" for line in formulation.missing_evidence)
-    questions = "\n".join(f"- {line}" for line in formulation.exploration_questions)
+    not_known = "\n".join(
+        [f"- {line}" for line in formulation.missing_evidence]
+        + [f"- Recognition point not yet shown: {point}" for point in points_missing]
+    )
     return (
         f"The possible reason: {formulation.hypothesis}\n"
         f"How the evidence leads there: {formulation.reasoning}\n"
         f"Observations from their own words: {supporting} support it, "
-        f"{contradicting} go against it.\n"
-        f"Still missing:\n{missing or '- Nothing listed.'}\n"
-        f"What Zeph could ask:\n{questions or '- Nothing listed.'}"
+        f"{contradicting} go against it.\n\n"
+        f"{NOT_KNOWN_YET_HEADING}\n"
+        f"{not_known or '- Nothing listed.'}"
     )
 
 
@@ -269,8 +301,8 @@ def describe_for_understand_planner(
         moves: The Moves it may make.
         earlier: Its earlier forms for this Journey, oldest first.
         recent: The Recent Messages.
-        points_section: The Recognition points met and missing, at Validate
-            and Recognise; "" otherwise.
+        points_section: The Recognition points met, at Validate and
+            Recognise; "" otherwise.
         drift: What the reply does about a Drift; only a pull-back is
             shown.
         revised_because: What didn't fit, in their words, when the
@@ -352,7 +384,7 @@ def says_the_reason(step: JourneyStepName, form: StagePlanForm) -> bool:
 def may_say_the_reason(
     step: JourneyStepName, form: StagePlanForm, revised_because: str
 ) -> bool:
-    """Say whether this reply may say the possible reason and the knowledge point.
+    """Say whether this reply may say the possible reason and give the Read.
 
     Args:
         step: The step planned for.
@@ -366,6 +398,40 @@ def may_say_the_reason(
     return not revised_because and says_the_reason(step, form)
 
 
+def may_voice_the_point(
+    step: JourneyStepName,
+    form: StagePlanForm,
+    revised_because: str,
+    own_version_id: UUID,
+    overwhelmed: bool,
+) -> bool:
+    """Say whether the planner's knowledge point may reach the reply.
+
+    An idea applied to their situation may be said at any step (ADR-0050).
+    Only a point drawn from the possible reason's own item waits with the
+    possible reason itself, even when another item is chosen with it.
+    The Overwhelmed check is a second guard: the Director already goes
+    Casual with no call while they are Overwhelmed.
+
+    Args:
+        step: The step planned for.
+        form: The Stage Planner's form, with the items it chose.
+        revised_because: What didn't fit when the possible reason was just
+            revised; "" otherwise.
+        own_version_id: The knowledge version the possible reason is built on.
+        overwhelmed: Whether the Understanding reads them as Overwhelmed.
+
+    Returns:
+        False while Overwhelmed or right after a revise; for a plan choosing
+        the possible reason's own item, `says_the_reason`; True otherwise.
+    """
+    if overwhelmed or revised_because:
+        return False
+    if own_version_id in form.knowledge:
+        return says_the_reason(step, form)
+    return True
+
+
 def understand_reply_brief(
     name: str,
     step: JourneyStepName,
@@ -374,6 +440,7 @@ def understand_reply_brief(
     moves: Sequence[Move],
     understanding: Understanding,
     revised_because: str = "",
+    ask_nothing: bool = False,
 ) -> ReplyBrief:
     """Turn an Understand Stage Planner form into a Reply Brief.
 
@@ -386,15 +453,18 @@ def understand_reply_brief(
         understanding: The Understanding, for the mood.
         revised_because: What didn't fit, in their words, when the
             possible reason was just revised; "" otherwise.
+        ask_nothing: Whether the reply must ask no question, because the
+            last reply on the Journey asked one and the planner still did.
 
     Returns:
         A Brief with the Understand Direction: the Journey, step and goal,
         the step aim, then either (right after a revise) what didn't fit
         with a note to name it and say or ask nothing new, or the possible
         reason to offer only as a possibility when this reply may say it
-        (at Explore, a note never to say it; at Share before the reply
-        that shares it, a note to only ask); the Read when it may be said,
-        the Moves and the mood.
+        (at Explore, a note never to say or hint at it; at Share before the
+        reply that shares it, a note to ask first); the note to ask nothing, when
+        told; the Read when it may be said, the Moves (leaving out those
+        that ask a question when the reply asks nothing) and the mood.
     """
     lines = [
         f'What this reply is for: the Understand Journey on "{name}", step '
@@ -415,7 +485,11 @@ def understand_reply_brief(
             "The possible reason, to offer only as a possibility, never as a fact "
             f"or a diagnosis: {formulation.hypothesis}"
         )
-    by_name = {move.name: move for move in moves}
+    if ask_nothing:
+        lines.append(ASK_NOTHING_NOTE)
+    by_name = {
+        move.name: move for move in moves if not (ask_nothing and move.asks_a_question)
+    }
     return ReplyBrief(
         direction=Direction.UNDERSTAND,
         aim="\n".join(lines),
@@ -576,6 +650,22 @@ def reflect_journey_to_offer(
     )
 
 
+def own_item_then_picked(
+    own: Sequence[KnowledgeEntry], picked: Sequence[KnowledgeEntry]
+) -> list[KnowledgeEntry]:
+    """Order the Understand planner's knowledge: its own item, then the picks.
+
+    Args:
+        own: The Formulation's own item, while published.
+        picked: The items the Knowledge Fit Check picked, best first.
+
+    Returns:
+        Each item once, the Formulation's own first.
+    """
+    by_version = {entry.version_id: entry for entry in [*own, *picked]}
+    return list(by_version.values())
+
+
 class UnderstandStagePlanner:
     """Plans each reply on an Understand Journey, and keeps its form."""
 
@@ -583,8 +673,9 @@ class UnderstandStagePlanner:
         self,
         repositories: Repositories,
         chat_model: UsageRecordingChatModel,
-        embedder: Embedder,
+        knowledge_retrieval: KnowledgeRetrieval,
         clock: Clock,
+        model_call_log: ModelCallLog,
     ) -> None:
         """Set up the planner.
 
@@ -592,13 +683,17 @@ class UnderstandStagePlanner:
             repositories: Where Journeys, Formulations, Moves, Knowledge and
                 Stage Planner forms are stored.
             chat_model: Plans the reply and records the tokens used.
-            embedder: Finds the mechanisms matching the Journey, by meaning.
+            knowledge_retrieval: Finds the items that fit what the User is
+                going through, through the Knowledge Fit Check.
             clock: Tells the current time.
+            model_call_log: Records whether each plan asked a question and
+                whether the planner was asked again.
         """
         self._repositories = repositories
         self._chat_model = chat_model
+        self._model_call_log = model_call_log
         self._clock = clock
-        self._knowledge_search = StageKnowledgeSearch(repositories, embedder)
+        self._knowledge_retrieval = knowledge_retrieval
         self._steering = JourneySteering(repositories, clock)
 
     def plan(
@@ -622,7 +717,11 @@ class UnderstandStagePlanner:
         model call. A failed or unreadable call
         falls back to a plain aim toward the step's goal, with no Moves,
         Knowledge or Step Check. A plan must move the step or give a valid
-        "not now" (`plan_or_hold_back`); a held-back plan is not saved.
+        "not now" (`plan_or_hold_back`); a held-back plan is not saved. A
+        plan that would make two question-led replies in a row on the
+        Journey is asked for once more; if it still asks, the Brief tells
+        the reply to ask nothing (`hold_to_one_question`). The Model Call
+        Log keeps whether it asked and whether it was asked again.
 
         Args:
             snapshot: The User being answered.
@@ -642,8 +741,8 @@ class UnderstandStagePlanner:
                 the Journey back for; "" for none.
 
         Returns:
-            The saved form and the Reply Brief, with the knowledge point only
-            when the reply may say the possible reason; a HeldBack when the
+            The saved form and the Reply Brief, with the knowledge point when
+            `may_voice_the_point` allows it; a HeldBack when the
             planner held the Journey back; None when the Journey is gone,
             ended or has no Formulation. For both, the Casual Planner plans
             the reply.
@@ -690,7 +789,7 @@ class UnderstandStagePlanner:
         knowledge_entries = dict(
             enumerate(
                 self._knowledge_to_think_with(
-                    snapshot, journey, journeys, formulation, recent
+                    snapshot, formulation, understanding, recent
                 ),
                 start=1,
             )
@@ -705,6 +804,11 @@ class UnderstandStagePlanner:
                 self._repositories.formulations.list_assessed(user_id)
             ),
         )
+        points = (
+            self._repositories.recognition_points.list_for_formulation(formulation.id)
+            if step.step in POINT_STEPS
+            else None
+        )
         description = describe_for_understand_planner(
             snapshot,
             understanding,
@@ -715,37 +819,62 @@ class UnderstandStagePlanner:
             journey,
             name,
             describe_formulation_for_stage(
-                formulation, counts.supporting, counts.contradicting
+                formulation,
+                counts.supporting,
+                counts.contradicting,
+                points_not_yet_shown(points, formulation) if points is not None else (),
             ),
             knowledge_entries,
             moves,
             earlier,
             recent,
-            (
-                describe_points(
-                    self._repositories.recognition_points.list_for_formulation(
-                        formulation.id
-                    ),
-                    formulation,
-                )
-                if step.step in POINT_STEPS
-                else ""
-            ),
+            describe_points_met(points, formulation) if points is not None else "",
             drift,
             revised_because,
             director_reason,
         )
+        must_move = must_move_the_step(moves, journey)
+
+        def ask_planner(text: str) -> StagePlanForm | None:
+            """Ask the planner with this input, shown this reply's Knowledge and Moves.
+
+            Args:
+                text: What the planner is given.
+
+            Returns:
+                The form; None if the call failed or can't be read.
+            """
+            return self._ask(snapshot, text, knowledge_entries, moves)
+
         form = plan_or_hold_back(
-            lambda text: self._ask(snapshot, text, knowledge_entries, moves),
+            ask_planner,
             description,
             journey.id,
-            must_move_the_step(moves, journey),
+            must_move,
             understanding.form.overwhelmed,
             promised_topic,
             lead,
         )
         if isinstance(form, HeldBack):
             return form
+        ask_nothing = False
+        if form is not None:
+            checked = hold_to_one_question(
+                ask_planner,
+                with_waiting_notes(description, promised_topic, lead),
+                form,
+                lambda planned: breaks_the_question_rule(
+                    earlier,
+                    journey.id,
+                    recent.conversation_id,
+                    step.step,
+                    planned,
+                ),
+                must_move,
+            )
+            form = checked.form
+            ask_nothing = checked.shape.told_to_ask_nothing
+            self._model_call_log.record_stage_plan_shape(snapshot, checked.shape)
         stage_plan = StagePlan(
             id=uuid4(),
             user_id=user_id,
@@ -761,7 +890,13 @@ class UnderstandStagePlanner:
         self._repositories.stage_plans.add(stage_plan)
         knowledge = (
             knowledge_lookup(stage_plan.form, knowledge_entries)
-            if may_say_the_reason(step.step, stage_plan.form, revised_because)
+            if may_voice_the_point(
+                step.step,
+                stage_plan.form,
+                revised_because,
+                formulation.knowledge_version_id,
+                understanding.form.overwhelmed,
+            )
             else None
         )
         return PlannedStage(
@@ -774,6 +909,7 @@ class UnderstandStagePlanner:
                 moves,
                 understanding,
                 revised_because,
+                ask_nothing,
             ),
             knowledge=knowledge,
             journey=journey,
@@ -914,31 +1050,31 @@ class UnderstandStagePlanner:
     def _knowledge_to_think_with(
         self,
         snapshot: UserSnapshot,
-        journey: Journey,
-        journeys: Sequence[Journey],
         formulation: Formulation,
+        understanding: Understanding,
         recent: RecentMessages,
     ) -> list[KnowledgeEntry]:
         """Find the knowledge the planner thinks with.
 
         Args:
             snapshot: The User being answered.
-            journey: The Understand Journey.
-            journeys: The User's Journeys, for the quotes on its path.
-            formulation: Its Formulation.
+            formulation: The Journey's Formulation.
+            understanding: The Understanding of their latest message.
             recent: The Recent Messages, ending with the Message.
 
         Returns:
-            The Formulation's own item while published, then up to
-            `STAGE_EXTRAS_CAP` mechanisms matched to the Journey's quotes and
-            their latest message; never another construct, each once.
+            The Formulation's own item while published, then the items of
+            any type the Knowledge Fit Check picked; each once.
         """
+        if not snapshot.works(Feature.KNOWLEDGE):
+            return []
         own = self._repositories.knowledge_base.published(
             [formulation.knowledge_version_id]
         )
-        return self._knowledge_search.candidates_for_journey(
-            snapshot, own, journey, journeys, recent, UNDERSTAND_EXTRA_TYPES
+        picked = self._knowledge_retrieval.candidates(
+            snapshot, recent.conversation_id, understanding.form.means
         )
+        return own_item_then_picked(own, picked)
 
     def _ask(
         self,

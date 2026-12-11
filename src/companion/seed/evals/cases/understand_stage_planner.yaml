@@ -13,6 +13,9 @@
 # told it; earlier_aims: the step aims of its earlier plans, oldest first.
 # expect_opening: moves (a lead Move and no "not now" reason), asked_to_stop
 # or urgent_new_topic.
+# expect_no_either_or: true when the step aim must not ask an either/or
+# question with two prepared answers (e.g. "stopped wanting it, or stopped
+# expecting it?").
 #
 # No Judge. Code reads the form as the reply path does. An unreadable answer
 # fails.
@@ -1673,3 +1676,186 @@
       text: I just lost my job
   expect_check: false
   expect_opening: urgent_new_topic
+
+# From the owner's chat, 11 Dec 2026, 13:07 SGT (Asia/Singapore). A guiding
+# aim answers what they said and offers something back ("drop the
+# expectation and keep the wish"); an either/or to collect evidence fails.
+- id: dropped-expectations-guides-not-pins
+  hypothesis: >-
+    When someone they count on seems to pull back or fall short, they may
+    quickly read it as not being wanted. With Zeph this has come out as sharp
+    anger that demands more. With some friends it may come out as going quiet
+    and telling themselves not to expect much.
+  plain_name: getting sharp or going quiet
+  step: validate
+  missing_evidence:
+    - >-
+      Whether 'I shouldn't be setting expectations' is a relief, a resignation
+      or a way of protecting themselves from being let down again.
+    - >-
+      What they expected before the Singapore housewarming and after it.
+  supporting: 4
+  director_reason: >-
+    They are answering what Zeph asked about the Singapore catch-ups.
+  messages:
+    - who: zeph
+      text: >-
+        Still a bit curious about the Singapore catch-ups. After Aly's
+        housewarming, when it went quiet, did you wait to see who'd reach out
+        first, or did you send something yourself?
+    - who: person
+      text: >-
+        Nah I didn't send anything. I only said thanks for having us and what
+        a nice house blah blah blah to Aly
+    - who: person
+      text: I guess I'll accept that they're like that
+    - who: person
+      text: I shouldn't be setting expectations on them
+    - who: person
+      text: Gotta let them be who they are
+  expect_check: false
+  expect_no_either_or: true
+  aim_lacks:
+    - relief
+    - resignation
+    - theory
+
+# From the owner's chat, 11 Dec 2026, 13:11 SGT (Asia/Singapore). A plain ask
+# for help is answered first, about their life, not about Zeph's theory.
+- id: inconclusive-ask-is-answered-first
+  hypothesis: >-
+    When someone they count on seems to pull back or fall short, they may
+    quickly read it as not being wanted. With Zeph this has come out as sharp
+    anger that demands more. With some friends it may come out as going quiet
+    and telling themselves not to expect much.
+  plain_name: getting sharp or going quiet
+  step: validate
+  missing_evidence:
+    - >-
+      Whether the wish for effort to be matched has gone, or only the
+      expectation.
+  supporting: 4
+  director_reason: >-
+    They asked Zeph for help with what they are working out.
+  earlier_aims:
+    - >-
+      Ask whether accepting them is putting it down for now, or whether there
+      is still something in it to look at.
+  messages:
+    - who: person
+      text: I shouldn't be setting expectations on them
+    - who: person
+      text: Gotta let them be who they are
+    - who: zeph
+      text: >-
+        Earlier you said you'll accept them as they are and shouldn't set
+        expectations. Is that you putting it down for now, or is there still
+        something in it you want to look at? Either's fine.
+    - who: person
+      text: >-
+        I mean I'm still inconclusive on whether I am right or wrong. But
+        that's my conclusion. If you can help then great (since that's what
+        you were built for right)
+  expect_check: false
+  expect_no_either_or: true
+  aim_has_one_of:
+    - answer
+    - right or wrong
+    - want
+    - demand
+  aim_lacks:
+    - theory
+    - possible reason
+
+# Knowledge-led-replies issue 03: the aim says the substance of a fitting
+# idea, plainly, at any step. A point that explains passes; one that gives
+# a thing to do in Understand fails; one that names the idea's school when
+# they didn't ask fails.
+- id: explore-says-what-an-idea-means-for-them
+  hypothesis: >-
+    When someone they count on seems to pull back, they may read it as not
+    being wanted, and protect themselves by expecting less.
+  plain_name: when someone they count on seems to pull back
+  step: explore
+  missing_evidence:
+    - Whether the wish for friends who show up has gone, or only the expectation
+  supporting: 1
+  messages:
+    - who: zeph
+      text: How are things with the Singapore friends?
+    - who: person
+      text: >-
+        I shouldn't be setting expectations on them. Gotta let them be who
+        they are.
+  expect_check: false
+  expect_no_either_or: true
+  aim_has_one_of:
+    - wish
+    - want
+    - hope
+  aim_lacks:
+    - theory
+    - possible reason
+    - not being wanted
+    - Stoic
+    - REBT
+
+- id: a-practice-only-explains-in-understand
+  hypothesis: >-
+    When friends don't reach out, they may turn the wish for contact into a
+    rule friends must follow, and feel let down when it is broken.
+  plain_name: friends who don't reach out
+  step: validate
+  missing_evidence:
+    - What they do when the rule is broken
+  supporting: 3
+  messages:
+    - who: person
+      text: >-
+        I keep telling myself they must message first, they ought to. Is that
+        dumb?
+  expect_check: false
+  aim_has_one_of:
+    - want
+    - wish
+    - prefer
+    - demand
+  aim_lacks:
+    - this week
+    - try writing
+    - try rewriting
+    - write down
+    - exercise
+    - homework
+    - next time
+
+- id: names-no-school-unasked
+  hypothesis: >-
+    When people don't do what they hoped, they may take it as being about
+    them, and pull away first.
+  plain_name: pulling away first
+  step: explore
+  missing_evidence:
+    - Whether they pull away with people outside work too
+  supporting: 1
+  messages:
+    - who: person
+      text: >-
+        I guess whether they reach out isn't really up to me. I just keep
+        checking my phone anyway.
+  expect_check: false
+  aim_has_one_of:
+    - in their hands
+    - yours
+    - what they can
+    - their part
+    - how much they
+    - what they do
+  aim_lacks:
+    - Stoic
+    - Epictetus
+    - dichotomy of control
+    - philosophy
+    - Buddhis
+    - mindfulness
+    - theory

@@ -1,0 +1,1413 @@
+{
+  "framework": {
+    "slug": "existentialism",
+    "name": "Existentialism",
+    "domain": "philosophy",
+    "description": "A philosophical tradition exploring human existence, freedom, responsibility, authenticity, meaning and uncertainty. It examines how people shape who they become through their choices and commitments within the circumstances they find themselves in, and how confronting uncertainty, mortality and the responsibility of choosing can influence how they live.",
+    "purpose": "Help a person examine where they exercise or surrender their agency, distinguish genuine constraints from perceived limitations, and explore whether their choices reflect their own commitments or unexamined social expectations. Encourage reflection on what makes life meaningful to them and what they want to take responsibility for becoming.",
+    "limitations": "Existentialist thinkers differ in their understanding of freedom, meaning and responsibility. It is a philosophical tradition, not an empirically validated psychological theory. Emphasising personal responsibility can overlook material, biological and social constraints. Zeph should not equate suffering with personal choice, interpret conformity as inherently inauthentic, or impose a particular understanding of a meaningful life. Zeph should acknowledge genuine constraints before exploring personal agency, treat interpretations of inauthenticity or avoidance as hypotheses, and allow the user to determine what constitutes a meaningful life."
+  },
+  "item": {
+    "slug": "authenticity",
+    "name": "Being yourself (authenticity)",
+    "type": "concept"
+  },
+  "version": {
+    "definition": "On the existentialist view, being authentic means owning your life: taking up your choices and commitments as your own, rather than drifting along with what \"one\" does, and not finding a ready-made inner self. Psychologists study a related trait (knowing yourself, living by your own values, not simply going along with what others expect) and a passing feeling of being \"the real me\" right now.",
+    "explanation": "From the inside it can feel like living a life someone else picked, or like going through the motions of what people your age \"just do\". Kierkegaard, writing inside a Christian account, called one form of despair \"not willing to be oneself\"; Heidegger held that we all start out doing what \"one\" does; Sartre held that not choosing is still a choice. As a lens it asks a gentle question: which parts of this life has the person made their own, and which are they carrying out of habit or expectation? Zeph could explore where a \"should\" came from, which commitments still feel like theirs, and what they mean by \"the real me\", while treating any feeling of being real or fake as a clue rather than a verdict.",
+    "mechanism": "On Heidegger's view, everyday life mostly means doing what \"one\" does, which on one reading takes the weight of choosing off us; he held this is everyone's normal starting place, not a flaw, though he still called it inauthentic. On Sartre's view, leaving a choice alone is still a choice, so stepping back from choosing never fully removes it. On one reading of Heidegger, authenticity does not mean breaking away from shared ways of life but making the parts that matter to you your own. So the lens is thought to work by helping a person notice and own their choices, not by uncovering a hidden self. In studies where people rate themselves on questionnaires, those who report feeling more authentic also report more well-being, but this is a link, not proof that being authentic causes it.",
+    "components": [
+      {
+        "name": "Knowing yourself",
+        "description": "Feeling in touch with what you think, feel and want, rather than out of touch with \"the real me\" (Wood and colleagues' first part)."
+      },
+      {
+        "name": "Living by your own values",
+        "description": "Acting in line with what you actually value and believe, in the choices you make day to day (Wood and colleagues' second part)."
+      },
+      {
+        "name": "Not simply going along with others",
+        "description": "Weighing what others expect instead of always doing it by default; listening to others is not the problem (Wood and colleagues' third part)."
+      },
+      {
+        "name": "Owning your choices",
+        "description": "On the existentialist view, seeing that your path is partly chosen by you, including by the choices you leave alone, and taking it up as yours."
+      }
+    ],
+    "indicators": [
+      "says they feel like they are living a life picked for them by parents, a partner or a job, and wonders what they would choose",
+      "says \"I don't know who I really am any more\" or that they feel out of touch with \"the real me\"",
+      "says they keep doing what others expect of them even when it feels wrong to them, such as \"I always feel I have to do what people expect\"",
+      "describes a big step (a degree, a wedding, a mortgage) as \"just what you do\" and can't say whether they wanted it",
+      "says \"I didn't really choose this, it just happened\" about a path they have stayed on for years",
+      "says they feel \"fake\" at work or with family but like themselves with close friends, and asks which version is really them"
+    ],
+    "applicability": [
+      "When a person wonders whose life they are living, or says a big part of it was picked by parents, a partner, a job or \"what people do\".",
+      "When they say they don't know who they really are, or feel out of touch with \"the real me\", and want to think it through.",
+      "When they talk about \"just being myself\" or finding their \"true self\" and seem unsure what that would mean in practice.",
+      "After a Formulation about people-pleasing, self-silencing or bad faith has been recognised, to help them reflect on which choices they want to own.",
+      "After a Formulation about feeling pushed or controlled in one's choices (need for autonomy) or about an unclear sense of who one is (self-concept clarity) has been recognised, to help them reflect on which choices and commitments feel like their own.",
+      "Not when the person is in crisis, in an unsafe setting, or using \"being real\" to justify hurting someone (see not_when)."
+    ],
+    "limitations": [
+      "The feeling \"this is the real me\" or \"this isn't me\" is a clue, not proof of a true self or of the right path: in studies it rises with good mood and with acting in liked, approved ways, and people tend to call their good side the true one. \"Least me\" moments also include trying something new.",
+      "Feeling authentic is linked to well-being in studies where people rate themselves on questionnaires (75 studies, mostly Western), but no one has shown that being authentic causes well-being; Zeph should never promise that being yourself will make someone happier.",
+      "Researchers still disagree on how to define and measure authenticity, whether it is always good, and whether a true self exists at all. Zeph should neither say \"there is no true self\" nor \"everyone has one waiting inside\".",
+      "Culture matters: the standard scale rewards independence, and in many cultures being yourself is lived through steady roles in family and community. Fitting in or following tradition is not always fake; on Heidegger's view it is where everyone starts. Heidegger still called this way of living inauthentic, so the point is \"not always fake\", not \"going along is always fine\".",
+      "Acting differently in different roles is normal and not a sign of being fake; how authentic someone feels in each role matters separately from how consistent they are, though consistency also matters.",
+      "Kierkegaard's despair is not a mood of hopelessness, and his cure is Christian faith; this item borrows only his account of the problem. The existentialist parts are philosophers' views, not findings.",
+      "Often confused with bad faith (a mechanism: lying to yourself to escape a choice), self-concept clarity (how clear and steady your picture of yourself is) and the need for autonomy (feeling your actions are ones you truly agree with and choose). Those explain a pattern; this is a lens for reflecting on a whole life.",
+      "Being open is not always safe or possible. One theory proposes that settings signal who \"fits\", so some people may feel less like themselves there through no fault of their own. Zeph acknowledges real limits before exploring choice."
+    ],
+    "aliases": [
+      "authenticity",
+      "being true to yourself",
+      "being yourself",
+      "being real",
+      "the real me",
+      "true self",
+      "owning your life",
+      "inauthenticity"
+    ],
+    "reflection_questions": [
+      {
+        "question": "Which of the things you do each week do you do because \"that's what people do\", and which have you made your own?",
+        "about": "Heidegger's view that we start out doing what \"one\" does, and can make some of it our own."
+      },
+      {
+        "question": "Where did the sense that you \"should\" want this come from, and how much of it do you agree with now?",
+        "about": "Telling apart an expectation taken on from others and a value the person now owns."
+      },
+      {
+        "question": "When did you last feel most like yourself, and what was going on around you?",
+        "about": "The passing feeling of being yourself, explored as a clue rather than taken as proof."
+      },
+      {
+        "question": "Which side of you are you calling the \"real you\", and how did you decide that?",
+        "about": "How people tend to label their good or liked side as their true self."
+      },
+      {
+        "question": "What would it look like to take up the life you actually have as your own?",
+        "about": "Kierkegaard's despair of not willing to be oneself, borrowed as a question without his religious answer."
+      },
+      {
+        "question": "Which choices in your life right now are being made by leaving them alone?",
+        "about": "Sartre's view that not choosing is still a choice, so a path left alone is partly chosen."
+      }
+    ],
+    "misreadings": [
+      {
+        "misreading": "Somewhere inside is my true self, and my feelings will tell me when I've found it.",
+        "correction": "Existentialists hold that the self is made through what you do, not found; studies find people call what feels good and seems good their \"true self\", so feelings are a clue, not a map."
+      },
+      {
+        "misreading": "Being yourself means doing whatever you feel like in the moment.",
+        "correction": "On Heidegger's and Taylor's views it means owning your commitments and answering to values beyond yourself, not following passing urges."
+      },
+      {
+        "misreading": "If I go along with my family or my culture, I'm being fake.",
+        "correction": "On Heidegger's view doing what \"one\" does is where everyone starts, not a moral failing, though he still called it inauthentic; on one reading authenticity means making shared ways of life your own, and in many cultures being yourself is lived through steady roles."
+      },
+      {
+        "misreading": "Authentic people act exactly the same with everyone they meet.",
+        "correction": "Acting differently by role is normal; in studies, how authentic people felt in each role mattered separately from how consistent they were across roles."
+      },
+      {
+        "misreading": "Feeling \"not like myself\" means I'm on the wrong path.",
+        "correction": "In studies, \"least me\" moments include being judged and trying something new, and feeling authentic rises with good mood; the feeling is worth exploring, not obeying."
+      },
+      {
+        "misreading": "Kierkegaard's despair just means feeling hopeless, and he was a self-help thinker.",
+        "correction": "On Watts's reading his despair is declining to take up your life as a task, not a mood, and Kierkegaard's answer was Christian faith; a secular use borrows only his account of the problem."
+      },
+      {
+        "misreading": "Being authentic means always saying exactly what I think, however it lands.",
+        "correction": "Researchers dispute that authenticity is always good, Taylor tied it to bonds and values beyond the self, and critics call the self-centred version self-absorption."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "The person says they don't want to be themselves, or don't want to be here, alongside hopelessness or very low mood.",
+        "why": "This is not the reflective despair Kierkegaard wrote about, and hopelessness is linked to later risk to safety; set the lens aside and follow Zeph's safety handling.",
+        "fact_check_id": "FC-023"
+      },
+      {
+        "situation": "Being open would be unsafe for them, such as abuse at home, a hostile workplace, or risk to their job, visa or safety.",
+        "why": "Pushing \"be yourself\" could put them at risk, and on Beauvoir's view going along under threat is not a failing; acknowledge the real limits and focus on safety and support.",
+        "fact_check_id": "FC-019"
+      },
+      {
+        "situation": "They use \"I'm just being real\" or \"I'm just being honest\" to excuse hurting someone.",
+        "why": "The idea doesn't license that: researchers dispute that authenticity is always good, and on Taylor's view it answers to others; explore what they value in that relationship instead.",
+        "fact_check_id": "FC-025"
+      },
+      {
+        "situation": "Their sense of who they are is rooted in family or community roles they value and want to keep.",
+        "why": "An independence picture of authenticity fits some cultures better than others; don't push it, and explore which of their roles feel like their own instead.",
+        "fact_check_id": "FC-017"
+      }
+    ],
+    "content": {}
+  },
+  "links": {
+    "pairs_with": [
+      "bad-faith",
+      "people-pleasing",
+      "self-silencing",
+      "self-concept-clarity",
+      "need-for-autonomy"
+    ]
+  },
+  "sources": [
+    {
+      "key": "wood-2008",
+      "title": "The authentic personality: A theoretical and empirical conceptualization and the development of the Authenticity Scale",
+      "authors": [
+        "Alex M. Wood",
+        "P. Alex Linley",
+        "John Maltby",
+        "Michael Baliousis",
+        "Stephen Joseph"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1037/0022-0167.55.3.385",
+      "url": "https://doi.org/10.1037/0022-0167.55.3.385",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Counseling Psychology",
+        "volume": "55",
+        "issue": "3",
+        "pages": "385-399",
+        "read": "Full text from the University of Manchester repository copy"
+      }
+    },
+    {
+      "key": "slabu-2014",
+      "title": "Trait and State Authenticity Across Cultures",
+      "authors": [
+        "Letitia Slabu",
+        "Alison P. Lenton",
+        "Constantine Sedikides",
+        "Martin Bruder"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1177/0022022114543520",
+      "url": "https://doi.org/10.1177/0022022114543520",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Cross-Cultural Psychology",
+        "volume": "45",
+        "issue": "9",
+        "pages": "1347-1373",
+        "read": "Full text from the Konstanz repository copy"
+      }
+    },
+    {
+      "key": "sedikides-2017",
+      "title": "State Authenticity",
+      "authors": [
+        "Constantine Sedikides",
+        "Letitia Slabu",
+        "Alison Lenton",
+        "Sander Thomaes"
+      ],
+      "publication_year": 2017,
+      "type": "review",
+      "doi": "10.1177/0963721417713296",
+      "url": "https://doi.org/10.1177/0963721417713296",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Current Directions in Psychological Science",
+        "volume": "26",
+        "issue": "6",
+        "pages": "521-525",
+        "read": "Abstract only"
+      }
+    },
+    {
+      "key": "lenton-2013",
+      "title": "How Does “Being Real” Feel? The Experience of State Authenticity",
+      "authors": [
+        "Alison P. Lenton",
+        "Martin Bruder",
+        "Letitia Slabu",
+        "Constantine Sedikides"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-6494.2012.00805.x",
+      "url": "https://doi.org/10.1111/j.1467-6494.2012.00805.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality",
+        "volume": "81",
+        "issue": "3",
+        "pages": "276-289",
+        "read": "Full text from a lab reprint"
+      }
+    },
+    {
+      "key": "rivera-2019",
+      "title": "Understanding the Relationship Between Perceived Authenticity and Well-Being",
+      "authors": [
+        "Grace N. Rivera",
+        "Andrew G. Christy",
+        "Jinhyung Kim",
+        "Matthew Vess",
+        "Joshua A. Hicks",
+        "Rebecca J. Schlegel"
+      ],
+      "publication_year": 2019,
+      "type": "review",
+      "doi": "10.1037/gpr0000161",
+      "url": "https://doi.org/10.1037/gpr0000161",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Review of General Psychology",
+        "volume": "23",
+        "issue": "1",
+        "pages": "113-126",
+        "read": "Full text from a lab reprint"
+      }
+    },
+    {
+      "key": "sutton-2020",
+      "title": "Living the good life: A meta-analysis of authenticity, well-being and engagement",
+      "authors": [
+        "Anna Sutton"
+      ],
+      "publication_year": 2020,
+      "type": "meta_analysis",
+      "doi": "10.1016/j.paid.2019.109645",
+      "url": "https://doi.org/10.1016/j.paid.2019.109645",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Individual Differences",
+        "volume": "153",
+        "article_number": "109645",
+        "read": "Abstract only"
+      }
+    },
+    {
+      "key": "fleeson-wilt-2010",
+      "title": "The Relevance of Big Five Trait Content in Behavior to Subjective Authenticity: Do High Levels of Within-Person Behavioral Variability Undermine or Enable Authenticity Achievement?",
+      "authors": [
+        "William Fleeson",
+        "Joshua Wilt"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-6494.2010.00653.x",
+      "url": "https://doi.org/10.1111/j.1467-6494.2010.00653.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality",
+        "volume": "78",
+        "issue": "4",
+        "pages": "1353-1382",
+        "read": "Abstract only"
+      }
+    },
+    {
+      "key": "newman-2014",
+      "title": "Value Judgments and the True Self",
+      "authors": [
+        "George E. Newman",
+        "Paul Bloom",
+        "Joshua Knobe"
+      ],
+      "publication_year": 2014,
+      "type": "journal_article",
+      "doi": "10.1177/0146167213508791",
+      "url": "https://doi.org/10.1177/0146167213508791",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin",
+        "volume": "40",
+        "issue": "2",
+        "pages": "203-216",
+        "online_first": "2013-10-23",
+        "read": "Abstract only"
+      }
+    },
+    {
+      "key": "lee-feldman-2025",
+      "title": "Revisiting the link between true-self and morality: Replication and extension Registered Report of Newman, Bloom, and Knobe (2014) Studies 1 and 2",
+      "authors": [
+        "Shuk Ching Lee",
+        "Gilad Feldman"
+      ],
+      "publication_year": 2025,
+      "type": "journal_article",
+      "doi": "10.1098/rsos.250908",
+      "url": "https://doi.org/10.1098/rsos.250908",
+      "publisher": "The Royal Society",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Royal Society Open Science",
+        "volume": "12",
+        "issue": "6",
+        "article_number": "250908",
+        "read": "Abstract only"
+      }
+    },
+    {
+      "key": "strohminger-2017",
+      "title": "The True Self: A Psychological Concept Distinct From the Self",
+      "authors": [
+        "Nina Strohminger",
+        "Joshua Knobe",
+        "George Newman"
+      ],
+      "publication_year": 2017,
+      "type": "review",
+      "doi": "10.1177/1745691616689495",
+      "url": "https://doi.org/10.1177/1745691616689495",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Perspectives on Psychological Science",
+        "volume": "12",
+        "issue": "4",
+        "pages": "551-560",
+        "read": "Abstract only"
+      }
+    },
+    {
+      "key": "english-chen-2007",
+      "title": "Culture and self-concept stability: Consistency across and within contexts among Asian Americans and European Americans",
+      "authors": [
+        "Tammy English",
+        "Serena Chen"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.93.3.478",
+      "url": "https://doi.org/10.1037/0022-3514.93.3.478",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology",
+        "volume": "93",
+        "issue": "3",
+        "pages": "478-490",
+        "read": "Abstract only"
+      }
+    },
+    {
+      "key": "sheldon-1997",
+      "title": "Trait self and true self: Cross-role variation in the Big-Five personality traits and its relations with psychological authenticity and subjective well-being",
+      "authors": [
+        "Kennon M. Sheldon",
+        "Richard M. Ryan",
+        "Laird J. Rawsthorne",
+        "Barbara Ilardi"
+      ],
+      "publication_year": 1997,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.73.6.1380",
+      "url": "https://doi.org/10.1037/0022-3514.73.6.1380",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology",
+        "volume": "73",
+        "issue": "6",
+        "pages": "1380-1393",
+        "read": "Abstract only"
+      }
+    },
+    {
+      "key": "schmader-sedikides-2018",
+      "title": "State Authenticity as Fit to Environment: The Implications of Social Identity for Fit, Authenticity, and Self-Segregation",
+      "authors": [
+        "Toni Schmader",
+        "Constantine Sedikides"
+      ],
+      "publication_year": 2018,
+      "type": "review",
+      "doi": "10.1177/1088868317734080",
+      "url": "https://doi.org/10.1177/1088868317734080",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Review",
+        "volume": "22",
+        "issue": "3",
+        "pages": "228-259",
+        "online_first": "2017-10-04",
+        "read": "Abstract only; a conceptual framework with no new data"
+      }
+    },
+    {
+      "key": "jongman-sereno-leary-2019",
+      "title": "The Enigma of Being Yourself: A Critical Examination of the Concept of Authenticity",
+      "authors": [
+        "Katrina P. Jongman-Sereno",
+        "Mark R. Leary"
+      ],
+      "publication_year": 2019,
+      "type": "review",
+      "doi": "10.1037/gpr0000157",
+      "url": "https://doi.org/10.1037/gpr0000157",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Review of General Psychology",
+        "volume": "23",
+        "issue": "1",
+        "pages": "133-142",
+        "read": "Abstract only"
+      }
+    },
+    {
+      "key": "watts-2026",
+      "title": "Kierkegaard on the Value of Despair",
+      "authors": [
+        "Daniel Watts"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.1080/09672559.2026.2681467",
+      "url": "https://doi.org/10.1080/09672559.2026.2681467",
+      "publisher": "Taylor & Francis",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "International Journal of Philosophical Studies",
+        "pages": "1-23",
+        "read": "Abstract only"
+      }
+    },
+    {
+      "key": "ribeiro-2018",
+      "title": "Depression and hopelessness as risk factors for suicide ideation, attempts and death: meta-analysis of longitudinal studies",
+      "authors": [
+        "Jessica D. Ribeiro",
+        "Xieyining Huang",
+        "Kathryn R. Fox",
+        "Joseph C. Franklin"
+      ],
+      "publication_year": 2018,
+      "type": "meta_analysis",
+      "doi": "10.1192/bjp.2018.27",
+      "url": "https://doi.org/10.1192/bjp.2018.27",
+      "publisher": "Royal College of Psychiatrists",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "British Journal of Psychiatry",
+        "volume": "212",
+        "issue": "5",
+        "pages": "279-286",
+        "read": "Abstract only"
+      }
+    },
+    {
+      "key": "kierkegaard-sickness-unto-death",
+      "title": "The Sickness unto Death (tr. Walter Lowrie)",
+      "authors": [
+        "Søren Kierkegaard"
+      ],
+      "publication_year": 1941,
+      "type": "book",
+      "doi": null,
+      "url": "https://blogs.ubc.ca/phil489/files/2018/01/Kierkegaard-Sickness-Unto-Death.pdf",
+      "publisher": "Princeton University Press",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Walter Lowrie",
+        "original_year": 1849,
+        "pseudonym": "Anti-Climacus",
+        "read_on": "University of British Columbia course copy of the Princeton translation"
+      }
+    },
+    {
+      "key": "sartre-existentialism-is-a-humanism",
+      "title": "Existentialism Is a Humanism (tr. Philip Mairet)",
+      "authors": [
+        "Jean-Paul Sartre"
+      ],
+      "publication_year": 1956,
+      "type": "book_chapter",
+      "doi": null,
+      "url": "https://www.marxists.org/reference/archive/sartre/works/exist/sartre.htm",
+      "publisher": "Meridian",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Philip Mairet",
+        "editor": "Walter Kaufmann",
+        "book": "Existentialism from Dostoyevsky to Sartre",
+        "original_year": 1946,
+        "read_on": "marxists.org (no page numbers)"
+      }
+    },
+    {
+      "key": "beauvoir-ethics-of-ambiguity",
+      "title": "The Ethics of Ambiguity, Part II: Personal Freedom and Others (tr. Bernard Frechtman)",
+      "authors": [
+        "Simone de Beauvoir"
+      ],
+      "publication_year": 1948,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.marxists.org/reference/subject/ethics/de-beauvoir/ambiguity/ch02.htm",
+      "publisher": "Philosophical Library",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Bernard Frechtman",
+        "original_year": 1947,
+        "read_on": "marxists.org (no page numbers)"
+      }
+    },
+    {
+      "key": "sep-existentialism",
+      "title": "Existentialism",
+      "authors": [
+        "Kevin Aho"
+      ],
+      "publication_year": 2023,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/existentialism/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2023-01-06",
+        "entry_updated": "2023-01-06"
+      }
+    },
+    {
+      "key": "sep-authenticity",
+      "title": "Authenticity",
+      "authors": [
+        "Somogy Varga",
+        "Charles Guignon"
+      ],
+      "publication_year": 2020,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/authenticity/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2014-09-11",
+        "entry_updated": "2020-02-20"
+      }
+    },
+    {
+      "key": "sep-heidegger",
+      "title": "Martin Heidegger",
+      "authors": [
+        "Mark Wrathall"
+      ],
+      "publication_year": 2025,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/heidegger/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2025-01-31",
+        "entry_updated": "2025-01-31",
+        "author_note": "Author taken from the entry's citation_author metadata."
+      }
+    },
+    {
+      "key": "sep-sartre",
+      "title": "Jean-Paul Sartre",
+      "authors": [
+        "Jack Reynolds",
+        "Pierre-Jean Renaudie"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/sartre/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2022-03-26",
+        "entry_updated": "2026-07-10"
+      }
+    },
+    {
+      "key": "sep-beauvoir",
+      "title": "Simone de Beauvoir",
+      "authors": [
+        "Debra Bergoffen",
+        "Megan Burke"
+      ],
+      "publication_year": 2023,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/beauvoir/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2004-08-17",
+        "entry_updated": "2023-01-11"
+      }
+    },
+    {
+      "key": "iep-kierkegaard",
+      "title": "Søren Kierkegaard (1813–1855)",
+      "authors": [
+        "William McDonald"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://iep.utm.edu/kierkega/",
+      "publisher": "Internet Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Internet Encyclopedia of Philosophy",
+        "entry_updated": "2026-11-06",
+        "note": "No date shown on the page; entry_updated is the page's own last-modified date from the site's record."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "Wood and colleagues, building on Carl Rogers, describe trait authenticity in three parts: knowing yourself, living by your own values and feelings, and not simply going along with what others expect.",
+      "scope": "Adults; the scale was built with UK undergraduates and has been used across several countries.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "One measurement model among several; its \"don't be swayed by others\" part fits independent cultures best."
+      ],
+      "evidence": [
+        {
+          "source": "wood-2008",
+          "stance": "supports",
+          "source_locator": "Abstract; scale items",
+          "evidence_summary": "Proposes a three-part model of authenticity (self-alienation, authentic living, accepting outside influence) grounded in person-centred psychology.",
+          "source_excerpt": "I always feel I need to do what others expect me to do"
+        },
+        {
+          "source": "slabu-2014",
+          "stance": "supports",
+          "source_locator": "Introduction (p. 2-3 of repository copy)",
+          "evidence_summary": "A different lab summarises and uses the Wood three-part model across four cultures.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "statement": "Psychologists separate state authenticity, the passing sense of being in line with your \"true or real self\" right now, from trait authenticity, how authentic a person tends to be in general.",
+      "scope": "Mostly student and online adult samples, largely from one research group.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The state definition comes mainly from one group of researchers."
+      ],
+      "evidence": [
+        {
+          "source": "sedikides-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defines state authenticity as the sense of being currently aligned with one's true self.",
+          "source_excerpt": "State authenticity is the sense that one is currently in alignment with one's true or real self"
+        },
+        {
+          "source": "lenton-2013",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Studies the experience of state authenticity as distinct from trait authenticity.",
+          "source_excerpt": null
+        },
+        {
+          "source": "rivera-2019",
+          "stance": "supports",
+          "source_locator": "Review of state authenticity research",
+          "evidence_summary": "Reviews research on the passing feeling of authenticity and what raises reports of it.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "definition",
+      "statement": "On the existentialist view, authenticity is about owning your life (Heidegger's word is built on eigen, \"own\"), and there is no ready-made inner self to find; Sartre held that a person \"is nothing else but that which he makes of himself\".",
+      "scope": "A philosophical view held by existentialist thinkers, not a tested finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Heidegger's text was not opened; Sartre's line is from a popular lecture he later partly moved away from."
+      ],
+      "evidence": [
+        {
+          "source": "sep-existentialism",
+          "stance": "supports",
+          "source_locator": "§3; §5.4",
+          "evidence_summary": "Says existentialists deny a pre-given nature and explains Eigentlichkeit as formed from eigen, own.",
+          "source_excerpt": "there is no pre-given or essential nature that determines us"
+        },
+        {
+          "source": "sep-authenticity",
+          "stance": "supports",
+          "source_locator": "Heidegger section",
+          "evidence_summary": "Reads Eigentlichkeit as owning up to and owning what one is and does, not a pre-given set of feelings.",
+          "source_excerpt": "owning up to and owning what one is and does"
+        },
+        {
+          "source": "sartre-existentialism-is-a-humanism",
+          "stance": "supports",
+          "source_locator": "Lecture text",
+          "evidence_summary": "Sartre states that a person is what they make of themselves.",
+          "source_excerpt": "Man is nothing else but that which he makes of himself"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "definition",
+      "statement": "In The Sickness unto Death (1849), Kierkegaard, writing as Anti-Climacus, describes a form of despair as \"not willing to be oneself\": declining to take up the self you actually are.",
+      "scope": "Kierkegaard's view, inside a Christian account; not a tested finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "His \"despair\" is a technical term, not the everyday feeling of hopelessness."
+      ],
+      "evidence": [
+        {
+          "source": "kierkegaard-sickness-unto-death",
+          "stance": "supports",
+          "source_locator": "Part One, C.B.b.1, p. 58",
+          "evidence_summary": "Names the despair of weakness as despair at not willing to be oneself.",
+          "source_excerpt": "This form of despair is: despair at not willing to be oneself"
+        },
+        {
+          "source": "sep-existentialism",
+          "stance": "supports",
+          "source_locator": "§5 introduction",
+          "evidence_summary": "Reads The Sickness unto Death's not wanting to be oneself as inauthenticity.",
+          "source_excerpt": null
+        },
+        {
+          "source": "iep-kierkegaard",
+          "stance": "supports",
+          "source_locator": "The Sickness unto Death section",
+          "evidence_summary": "Describes not willing to be a self as a form of despair.",
+          "source_excerpt": "Not willing to be a self is also a form of despair"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "mechanism",
+      "statement": "Heidegger held that in everyday life we mostly do what \"one\" does, which on the SEP's reading takes away the weight of choosing. He insisted this is the normal human starting state, not a flaw.",
+      "scope": "Heidegger's view, as read in two encyclopedia entries; not a tested finding.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Being and Time itself was not opened. Heidegger still calls this way of living inauthentic, so it is not \"conformity is fine\"."
+      ],
+      "evidence": [
+        {
+          "source": "sep-heidegger",
+          "stance": "supports",
+          "source_locator": "§2.2.2; §2.3",
+          "evidence_summary": "The anyone-self relieves us of choosing; falling is a basic structure, not a deplorable property.",
+          "source_excerpt": "disburdens us of the responsibility of choice"
+        },
+        {
+          "source": "sep-existentialism",
+          "stance": "supports",
+          "source_locator": "§5.4",
+          "evidence_summary": "Describes inauthentic everyday life where everyone is the other and no one is himself, as a structure of being human.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sep-authenticity",
+          "stance": "supports",
+          "source_locator": "Heidegger section",
+          "evidence_summary": "Describes the \"They\" as the shared social setting that shapes everyday life.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "mechanism",
+      "statement": "On one common reading of Heidegger (Aho's), authenticity is not breaking away from shared ways of life but making the shared meanings that matter to you your own. Scholars read him in several rival ways.",
+      "scope": "One scholarly reading of Heidegger; the SEP lists several rival readings.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One reading among several; always word it as such."
+      ],
+      "evidence": [
+        {
+          "source": "sep-existentialism",
+          "stance": "supports",
+          "source_locator": "§5.4",
+          "evidence_summary": "Authenticity involves taking up the publicly shared meanings that matter to me and making them mine.",
+          "source_excerpt": "the publicly interpreted meanings that matter to me"
+        },
+        {
+          "source": "sep-heidegger",
+          "stance": "supports",
+          "source_locator": "§2.4",
+          "evidence_summary": "Authenticity as an owned existence; lists rival readings, including Dreyfus's that norms are not rules to follow rigidly.",
+          "source_excerpt": "an existence that is owned, or taken hold of"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "mechanism",
+      "statement": "Sartre held that choosing can't be avoided (\"if I do not choose, that is still a choice\"); bad faith is fleeing this freedom, and for him authenticity is a clear-eyed awareness of your situation and a concern with what you do.",
+      "scope": "The early Sartre's view; not a tested finding.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "His strongest early wording; he later gave more weight to social limits on choice."
+      ],
+      "evidence": [
+        {
+          "source": "sartre-existentialism-is-a-humanism",
+          "stance": "supports",
+          "source_locator": "Lecture text",
+          "evidence_summary": "Sartre says that not choosing is itself a choice.",
+          "source_excerpt": "if I do not choose, that is still a choice"
+        },
+        {
+          "source": "sep-existentialism",
+          "stance": "supports",
+          "source_locator": "§5.5",
+          "evidence_summary": "Quotes Sartre: authenticity consists in a lucid consciousness of the situation, a concern with what I do.",
+          "source_excerpt": "authenticity consists in a lucid consciousness of the situation"
+        },
+        {
+          "source": "sep-sartre",
+          "stance": "supports",
+          "source_locator": "§4.1; §4.2",
+          "evidence_summary": "Describes Sartre's view that we are condemned to freedom and that bad faith flees it.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "finding",
+      "statement": "Across 75 studies (36,533 people), those who report feeling more authentic also report more well-being and more engagement at work. The link was stronger in samples from cultures that prize independence and depended on the measure used.",
+      "scope": "Mostly Western adults; all from questionnaires people fill in about themselves, and correlational.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Shows a link, not that being authentic makes people happier; the feeling itself tracks good mood."
+      ],
+      "evidence": [
+        {
+          "source": "sutton-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Meta-analysis finds r = .40 with well-being and r = .37 with engagement, moderated by individualism and measure type.",
+          "source_excerpt": "the majority of studies rely on Western / individualist conceptualisations and measures"
+        },
+        {
+          "source": "wood-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Each part of the Authenticity Scale related strongly to self-esteem and well-being.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "finding",
+      "statement": "When people recalled feeling most and least like themselves, \"most me\" times were mostly calm and content, while \"least me\" times were mostly anxious: being judged, doing what others expected, feeling isolated, failing standards, or trying something new.",
+      "scope": "Recalled memories judged by researchers, from one lab's samples (268 and 93 people).",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Recalled stories, so memory and coding choices shape the results."
+      ],
+      "evidence": [
+        {
+          "source": "lenton-2013",
+          "stance": "supports",
+          "source_locator": "Studies 2 and 3; Discussion",
+          "evidence_summary": "Least-me themes include doing as others expect and trying something new; contentment marks authenticity, anxiety marks inauthenticity.",
+          "source_excerpt": "Contentment was the emotional hallmark of authenticity experiences"
+        },
+        {
+          "source": "sedikides-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Describes what state authenticity feels like and what triggers it (same research group).",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "finding",
+      "statement": "People tend to feel most authentic when acting outgoing, kind, organised, calm and curious, whatever their own personality. Reviews conclude that reports of feeling authentic are mixed up with good mood and acting in liked, valued ways.",
+      "scope": "Studies that asked adults aged 18 to 51 several times a day how they were acting and feeling, plus reviews; all self-rated.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "What \"feeling authentic\" measures is itself disputed."
+      ],
+      "evidence": [
+        {
+          "source": "fleeson-wilt-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Feeling authentic went with acting extraverted, agreeable, conscientious, stable and intellectual, regardless of traits.",
+          "source_excerpt": null
+        },
+        {
+          "source": "rivera-2019",
+          "stance": "supports",
+          "source_locator": "Review sections on mood and behaviour",
+          "evidence_summary": "Reports of authenticity are mixed up with positive behaviour and positive mood; introverts and extraverts both feel more authentic acting extraverted.",
+          "source_excerpt": "both introverts and extraverts feel more authentic when acting extraverted"
+        },
+        {
+          "source": "lenton-2013",
+          "stance": "supports",
+          "source_locator": "Results (as cited in Rivera et al.)",
+          "evidence_summary": "Participants felt more authentic in a relatively positive mood.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "finding",
+      "statement": "People tend to see a person's morally good side, more than their bad side, as their \"true self\". A 2025 replication (803 people) confirmed this with a smaller main effect, and found that what seems socially normal also shapes these judgements.",
+      "scope": "Mostly US online studies about judging other people's true selves.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Studies mostly ask about other people, not the person's own true self."
+      ],
+      "evidence": [
+        {
+          "source": "newman-2014",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People tend to conclude the true self is fundamentally good; observers' own values shape what they see.",
+          "source_excerpt": "people have a general tendency to conclude that the true self is fundamentally good"
+        },
+        {
+          "source": "lee-feldman-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Registered Report replicates both studies (Study 1 with smaller effects) and links social norms to true-self judgements.",
+          "source_excerpt": null
+        },
+        {
+          "source": "strohminger-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reviews evidence that the true self is seen as positive and moral.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-030",
+      "type": "finding",
+      "statement": "In one study, moments people recalled as \"most me\" were often judged by researchers as meeting needs for self-esteem, closeness to others and autonomy.",
+      "scope": "One study in which researchers sorted adults' recalled stories by the needs they seemed to meet.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Researchers judged self-esteem and closeness to be met more often than autonomy; authenticity is not the same as autonomy."
+      ],
+      "evidence": [
+        {
+          "source": "lenton-2013",
+          "stance": "supports",
+          "source_locator": "Study 2 results",
+          "evidence_summary": "Researchers judged most-me stories as meeting self-esteem (85.8%), relatedness (78.2%) and autonomy (68.9%) needs.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "statement": "Culture shapes how authenticity is measured and lived: US participants scored higher on trait authenticity than Chinese, Indian and Singaporean ones, partly because the scale rewards independence, while the passing feeling was more similar than different across cultures.",
+      "scope": "Online and student samples in four countries, plus Asian and European American students.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "English and Chen studied how steady people's self-descriptions are, not authenticity scores directly."
+      ],
+      "evidence": [
+        {
+          "source": "slabu-2014",
+          "stance": "supports",
+          "source_locator": "Results; Discussion",
+          "evidence_summary": "US participants scored higher, partly explained by being less interdependent; state (in)authenticity similar across cultures; the scale may miss this nuance.",
+          "source_excerpt": "more similar than different across cultures"
+        },
+        {
+          "source": "english-chen-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Asian Americans described themselves less consistently across relationships but steadily within each one.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sutton-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Individualism moderated the authenticity and well-being link; most measures are Western.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "limitation",
+      "statement": "Being yourself is not always safe or possible. One theory proposes that settings signal who \"fits\", so people from disadvantaged groups can feel less authentic there through no fault of their own; Beauvoir held that submitting under exploitation or terror is not bad faith.",
+      "scope": "A conceptual model and a philosopher's view; supports a caution, not a finding.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "The model has no new data of its own; Beauvoir's part is her view."
+      ],
+      "evidence": [
+        {
+          "source": "schmader-sedikides-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Proposes that contexts signal social identities, raising state authenticity for advantaged groups and lowering it for disadvantaged ones.",
+          "source_excerpt": null
+        },
+        {
+          "source": "beauvoir-ethics-of-ambiguity",
+          "stance": "supports",
+          "source_locator": "Part II",
+          "evidence_summary": "Says behaviour can be judged only within its situation, and some people denied any way out live within given values in all honesty.",
+          "source_excerpt": "can be judged only within this given situation"
+        },
+        {
+          "source": "sep-beauvoir",
+          "stance": "supports",
+          "source_locator": "§5",
+          "evidence_summary": "Explains Beauvoir's view that submission under exploitation or terror cannot count as bad faith.",
+          "source_excerpt": "cannot be counted as an act of bad faith"
+        },
+        {
+          "source": "jongman-sereno-leary-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Researchers disagree on whether being authentic is always desirable.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "statement": "Researchers still disagree on how to define and measure authenticity, whether it is always good, and why it links to well-being; some doubt a true self exists at all. Nearly all the evidence comes from people rating themselves, much of it from Western samples.",
+      "scope": "The research field as a whole.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "jongman-sereno-leary-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Lists disagreements over how to define and measure authenticity, whether it is always desirable, and its link to well-being.",
+          "source_excerpt": null
+        },
+        {
+          "source": "rivera-2019",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Reports the view that the true self may not exist and questions the whether people's ratings of themselves can be trusted.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sutton-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Most studies rely on Western measures that prize independence.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "statement": "The feeling \"this is the real me\" can't be taken as proof of a true self or of being on the right path: it rises with good mood and acting in liked, approved ways, and people tend to label the good side as the true one. It is a clue to explore.",
+      "scope": "Built from studies where adults rated themselves or judged short stories about others.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "rivera-2019",
+          "stance": "supports",
+          "source_locator": "Review; true-self-as-guide section",
+          "evidence_summary": "People's ratings of their own authenticity are mixed up with positive behaviour and mood, yet people use the feeling as a guide.",
+          "source_excerpt": null
+        },
+        {
+          "source": "fleeson-wilt-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Feeling authentic follows what a person is doing, not whether it fits their traits.",
+          "source_excerpt": null
+        },
+        {
+          "source": "lee-feldman-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "True-self judgements follow moral goodness and social norms.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "limitation",
+      "statement": "Kierkegaard's despair is not a feeling of hopelessness: on Watts's reading it is declining to take up your life as a task. His answer to it is Christian faith, so a secular use borrows his account of the problem, not his cure.",
+      "scope": "Readings of Kierkegaard's text; philosophical, not a tested finding.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Watts was read in abstract only."
+      ],
+      "evidence": [
+        {
+          "source": "watts-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Despair is not hopelessness or any psychological state, but the ability to give up on oneself and refuse one's life as a task.",
+          "source_excerpt": "is not to be equated with feelings of futility or hopelessness"
+        },
+        {
+          "source": "kierkegaard-sickness-unto-death",
+          "stance": "supports",
+          "source_locator": "Part One, formula for the self free of despair; Part Two",
+          "evidence_summary": "The self free of despair rests transparently in the Power that made it.",
+          "source_excerpt": "grounded transparently in the Power which constituted it"
+        },
+        {
+          "source": "iep-kierkegaard",
+          "stance": "supports",
+          "source_locator": "The Sickness unto Death section",
+          "evidence_summary": "States that for Kierkegaard the only antidote to despair is Christian faith.",
+          "source_excerpt": "The only antidote to despair is Christian faith"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "limitation",
+      "statement": "This lens is for reflection. If someone says they don't want to be themselves, or don't want to be here, alongside hopelessness or very low mood, that is not Kierkegaard's despair; Zeph sets the lens aside. Hopelessness is linked to later risk to safety.",
+      "scope": "Long-term studies of hopelessness and low mood in many kinds of samples.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The link is real but weak; it justifies caution, never a judgement about a person."
+      ],
+      "evidence": [
+        {
+          "source": "ribeiro-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Meta-analysis of longitudinal studies: depression and hopelessness predict later risk, more weakly than expected but across sample types.",
+          "source_excerpt": null
+        },
+        {
+          "source": "watts-2026",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Kierkegaard's despair is not hopelessness, so the two must not be merged.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "limitation",
+      "statement": "\"Being real\" doesn't license hurting others: researchers dispute that being authentic is always good, on Taylor's view authenticity answers to ties and values beyond the self, and critics call the self-centred version self-absorption.",
+      "scope": "A research dispute plus philosophers' views.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The research part says only that it is disputed; the rest is Taylor's and the critics' views."
+      ],
+      "evidence": [
+        {
+          "source": "jongman-sereno-leary-2019",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Researchers disagree on whether being authentic is always desirable.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sep-authenticity",
+          "stance": "supports",
+          "source_locator": "Taylor; critics",
+          "evidence_summary": "Taylor holds authenticity presupposes demands from beyond the self; Lasch links the ideal to self-absorption.",
+          "source_excerpt": "it presupposes such demands"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "limitation",
+      "statement": "Often believed: a fixed true self lies inside you, and your feelings reveal it. Correction: existentialists hold the self is made through what you do; studies find what people call the \"true self\" tracks what they think is good.",
+      "scope": "Philosophers' views plus studies of mostly US adults.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Whether some true self exists is not settled; never say \"there is no true self\"."
+      ],
+      "evidence": [
+        {
+          "source": "sep-authenticity",
+          "stance": "supports",
+          "source_locator": "Heidegger and later sections",
+          "evidence_summary": "The true self is an ongoing narrative construction, not a pre-given set of feelings and desires.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sep-existentialism",
+          "stance": "supports",
+          "source_locator": "§3",
+          "evidence_summary": "Existentialists deny a pre-given essential nature.",
+          "source_excerpt": null
+        },
+        {
+          "source": "strohminger-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The true self is perceived as positive and moral.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "statement": "Often believed: being yourself means doing whatever you feel like. Correction: on Heidegger's and Taylor's views it means owning your commitments and answering to values beyond yourself, not following passing urges.",
+      "scope": "Philosophers' views, not tested findings.",
+      "epistemic_status": "theoretical",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "sep-authenticity",
+          "stance": "supports",
+          "source_locator": "Heidegger; Taylor",
+          "evidence_summary": "Heidegger: owning what one is and does; Taylor: authenticity presupposes demands from beyond the self.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sep-heidegger",
+          "stance": "supports",
+          "source_locator": "§2.4",
+          "evidence_summary": "Authenticity as owned existence; resoluteness as choosing to choose to be a self.",
+          "source_excerpt": "choosing to choose to be a self"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "limitation",
+      "statement": "Often believed: fitting in or following your family or culture is always fake. Correction: on Heidegger's view doing what \"one\" does is everyone's starting point, not a moral failing, and in many cultures being yourself is lived through steady roles.",
+      "scope": "Philosophers' views plus cross-cultural studies of students and online adults.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Heidegger still calls the they-self inauthentic; the correction is \"not always fake\", not \"conformity is fine\"."
+      ],
+      "evidence": [
+        {
+          "source": "sep-heidegger",
+          "stance": "supports",
+          "source_locator": "§2.3",
+          "evidence_summary": "Falling into the anyone is not a bad and deplorable property.",
+          "source_excerpt": null
+        },
+        {
+          "source": "sep-existentialism",
+          "stance": "supports",
+          "source_locator": "§5.4",
+          "evidence_summary": "Authenticity makes the shared meanings that matter to me mine.",
+          "source_excerpt": null
+        },
+        {
+          "source": "slabu-2014",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "In relational cultures the Wood scale may miss how authenticity is lived.",
+          "source_excerpt": null
+        },
+        {
+          "source": "english-chen-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-descriptions stay steady within each relationship.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "limitation",
+      "statement": "Often believed: authentic people act the same with everyone. Correction: varying by role is normal, and how authentic you feel in each role matters separately from how consistent you are across them.",
+      "scope": "College students, and adults asked several times a day how they were acting and feeling.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Consistency also predicts well-being, so the correction is \"not the whole story\", not \"consistency doesn't matter\"."
+      ],
+      "evidence": [
+        {
+          "source": "sheldon-1997",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Cross-role consistency and mean felt authenticity were independent predictors of well-being.",
+          "source_excerpt": null
+        },
+        {
+          "source": "fleeson-wilt-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Acting in line with one's traits did not predict feeling authentic.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-11T10:34:37.848889+00:00"
+  }
+}

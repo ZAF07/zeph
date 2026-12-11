@@ -1,13 +1,68 @@
 # Cases for scripts/measure_knowledge_search.py (knowledge-steering issue 07).
 #
-# kind: casual — the Casual search. `means` is the Understanding's "They mean";
-#   `texts` is every text of the Message, each after its Replied-to Text.
+# kind: casual — the Knowledge Fit Check (Casual and Understand replies).
+#   `means` is the Understanding's "They mean"; `earlier` is the User's last few
+#   texts before Zeph's last reply (optional); `texts` is every text of the
+#   Message, each after its Replied-to Text.
 #   No `should_find` means off-topic: it must find nothing.
 # kind: stage — a Journey stage's extras (guard). `types` are the stage's types.
 # kind: formulation — a Formulation's knowledge search (guard): Pattern text.
 # Guards list in `expect` what today's search finds; they must keep finding it.
 # Item names are the full names in the approved item files.
 cases:
+  # The owner's chat, 11 Dec 2026 SGT (prod, read-only): knowledge-led-replies
+  # issue 02. "They mean" is written for the case.
+  - name: owner 13:07, accept them as they are
+    kind: casual
+    means: >-
+      They've decided to accept their Singapore friends as they are and stop
+      expecting them to reach out, though it still stings a little.
+    earlier: ["Thanks for the reminder Zeph! ❤️"]
+    texts:
+      - Nah I didn’t send anything. I only said thanks for having us and what a nice house blah blah blah to Aly
+      - I guess I’ll accept that they’re like that
+      - I shouldn’t be setting expectations on them
+      - Gotta let them be who they are
+      - And accept them for who they are
+    should_find:
+      - Dichotomy of control
+      - Wanting without demanding
+      - '"Should" statements'
+      - Keeping score (feeling you give more than you get)
+    must_not_find: []
+  - name: owner 13:11, inconclusive, if you can help then great
+    kind: casual
+    means: >-
+      They're unsure whether dropping their expectations of their friends is
+      right or wrong, and they'd like Zeph's help with it.
+    earlier:
+      - I shouldn’t be setting expectations on them
+      - Gotta let them be who they are
+      - And accept them for who they are
+      - No no I just meant that I said stuff along those lines
+    texts:
+      - I mean I’m still inconclusive on whether I am right or wrong. But that’s my conclusion. If you can help then great (since that’s what you were built for right)
+    should_find:
+      - Dichotomy of control
+      - Wanting without demanding
+      - '"Should" statements'
+      - Keeping score (feeling you give more than you get)
+    must_not_find: []
+  - name: typo note after the owner's chat
+    kind: casual
+    means: They're saying the 'i' was a typo.
+    earlier:
+      - I shouldn’t be setting expectations on them
+      - Gotta let them be who they are
+      - And accept them for who they are
+    texts: ["the 'i' was just a typo 😁"]
+  - name: small talk after the owner's chat
+    kind: casual
+    means: A light thank-you that closes the exchange.
+    earlier:
+      - I shouldn’t be setting expectations on them
+      - Gotta let them be who they are
+    texts: ["haha ok thanks, gotta go eat now"]
   # Issue 03 examples.
   - name: typo on its own
     kind: casual

@@ -1,0 +1,887 @@
+{
+  "framework": {
+    "slug": "positive-psychology",
+    "name": "Positive psychology",
+    "domain": "psychology",
+    "description": "Research on what helps people do well, not only on what goes wrong: positive emotions, strengths, meaning, good relationships, and practices such as savouring and gratitude that may build them.",
+    "purpose": "Offer small, tested things a person can try to notice and build on what is already good in their life, alongside work on what troubles them.",
+    "limitations": "Many effects are small and some early findings have not held up. Practices can feel forced or dismissive when someone is struggling, and \"think positive\" must never replace taking a problem seriously. Zeph should suggest, not prescribe."
+  },
+  "item": {
+    "slug": "reflected-best-self",
+    "name": "Asking others when you're at your best",
+    "type": "practice"
+  },
+  "version": {
+    "definition": "A one-off exercise, called the Reflected Best Self Exercise by the researchers who made it, in which a person asks people who know them from different parts of life for short stories of times they were at their best, then reads the stories, looks for themes that repeat and writes a short \"best-self portrait\". Unlike writing about your own best moments, or imagining a best future self, the material is real past events as other people saw them, and it asks only about strengths, not weak spots.",
+    "explanation": "Many people find it easier to list their faults than to say what they bring when things go well, and general praise like \"good job\" rarely tells them what others actually value. This exercise collects concrete stories instead: what happened, and what the person did that made it go well. The developers, Roberts and colleagues, describe the result as a clearer picture of who someone is at their best, built partly from other people's eyes. Reading the replies can feel moving, surprising or uncomfortable, and the developers themselves note people may doubt the praise or worry about living up to it. Zeph could explore what the person hopes to learn, who they would feel comfortable asking, how they usually take compliments, and whether this is a good moment for it, or whether something else would help more right now.",
+    "mechanism": "How it works has not been tested, and the main accounts are the developers' views. Roberts and colleagues propose that others' stories act as \"jolts\", surprising positive input that can make a person's picture of themselves at their best clearer or richer; they also say not every jolt leads to change. Research on self-knowledge suggests other people sometimes see things about us that we miss, which is one reason to ask them, though that research is about traits in general, not these stories. One team proposes that reading such stories before joining a new group raises a sense of being valued and eases worry about being accepted; this was tested only in team settings. Nobody knows which part of the exercise matters, and there is no evidence that others' stories work better than writing about yourself.",
+    "components": [
+      {
+        "name": "Choosing who to ask",
+        "description": "Picking people who know you from different parts of life, such as friends, family, coworkers, teachers or teammates."
+      },
+      {
+        "name": "Asking for stories",
+        "description": "A short request for concrete stories of times you were at your best, not ratings or general praise."
+      },
+      {
+        "name": "Finding the themes",
+        "description": "Reading all the replies together and noting what comes up more than once, with the examples behind it."
+      },
+      {
+        "name": "The best-self portrait",
+        "description": "A short written description of who you are when at your best, built from the themes, often followed by a small plan to use it."
+      }
+    ],
+    "indicators": [
+      "says \"I honestly can't name one thing I'm good at\" when asked about strengths",
+      "says they hear \"good job\" a lot but have no idea what people actually value in them",
+      "says they would like to know how others see them but couldn't face hearing criticism right now",
+      "is choosing a job, course or project and asks what situations bring out their best",
+      "is joining a new team or role and wonders aloud what they actually bring to it"
+    ],
+    "applicability": [
+      "When someone wants to understand what they bring when things go well and finds it hard to say for themselves, and they have a handful of people they could comfortably ask.",
+      "Not knowing your strengths can be plain uncertainty, or part of a harsh view of yourself. Before suggesting this, ask how the person feels when they hear praise; if praise usually feels fake or makes them feel worse, follow the first not_when instead, since related research suggests praise can be discounted or backfire for some people and no study of this exercise included them.",
+      "When they are facing a choice (a job, a course, a project) and want concrete examples of when they are at their best to think it through with.",
+      "When they are curious how others see them but want to start with the strengths side; Zeph should say plainly that this will not show weak spots.",
+      "When they are entering a new team or role: the only controlled studies near this exercise were in team settings, where reading such stories went with more sharing of what people knew, but this is early evidence about teams, not about how anyone feels.",
+      "Always as something to try with early evidence, never as a proven way to feel better."
+    ],
+    "limitations": [
+      "The evidence is early. No trial has compared the full exercise with doing nothing; the people studied were high-achieving teenagers at a leadership camp, executives, military cadets and online teams; the outcomes were short-term or about teams; and no study included people with low self-esteem or in treatment. Zeph should present it as something to try, not as proven.",
+      "In the one trial, the stories went to the researchers first and were handed out and worked on in a supportive camp, with a facilitator and peers. Doing it alone and reading unscreened replies has not been tested, so Zeph should go gently and check in after the person reads their replies.",
+      "Correction to a claim sometimes made: \"Cable, Gino and Staats (2013) showed that asking others for best-self stories raised engagement and lowered burnout.\" That paper tested writing about yourself, not asking others, and did not measure burnout. No peer-reviewed study shows this exercise lowers burnout or stress, raises engagement, or improves well-being, health or self-esteem, so Zeph never promises any of these.",
+      "Correction to a common belief: \"focus only on strengths; hearing about weak spots just puts people off.\" In the one test, strengths-only stories did not clearly beat stories that also said how to improve, and people who got improvement feedback made more specific plans.",
+      "Correction to a common belief: \"hearing what people love about you will boost anyone's self-esteem.\" Related research suggests people with low self-esteem often discount compliments from close others, and repeating a positive statement about themselves made some feel worse. This has not been tested for this exercise, so Zeph should not say it harms anyone either.",
+      "Correction to a common worry: \"asking people to say nice things about you is needy and will annoy them.\" Studies of small favours and of compliments suggest people expect more refusals than they get, and underestimate how good a compliment makes the other person feel; neither was tested for this exercise.",
+      "Not the same as writing alone about a time you were at your best: in one study that version gave a short boost in happiness that did not last and matched a placebo exercise. That does not show others' stories are what makes the difference; nobody has tested that in a peer-reviewed study.",
+      "Not the same as imagining your best possible future self (written alone, about the future), as taking a strengths questionnaire, or as frank feedback that includes weak spots. This exercise asks only for strengths, so on its own it will not show someone how they come across badly or what part they play in a conflict.",
+      "Not the same as asking again and again \"am I OK?\" to calm doubt. The exercise is a one-off, structured request for concrete stories, not a habit of seeking reassurance.",
+      "Not wanting to ask is not a problem to fix. Someone may value privacy, come from a setting where asking for praise feels wrong, or simply have few people to ask right now. A match with this item is a guess about what might help, never a fact about the person."
+    ],
+    "aliases": [
+      "Reflected Best Self Exercise",
+      "RBSE",
+      "reflected best-self portrait",
+      "best-self feedback",
+      "asking people for stories of you at your best",
+      "best self stories"
+    ],
+    "content": {},
+    "steps": [
+      {
+        "do": "Make a list of people who know you from different parts of your life, such as friends, family, coworkers, teachers or teammates. The one trial asked 10 to 20 people; fewer is fine, but no one has tested how many is enough.",
+        "how_long": "about 10 minutes (a rough guide, not from a study)",
+        "notice": "Who you would feel comfortable asking, and whether your list covers more than one part of your life."
+      },
+      {
+        "do": "Send each person a short message asking for two stories of times they saw you at your best: what happened, and what you did that made it go well. Say it is an exercise you are trying, and give them a few weeks to reply.",
+        "how_long": "about 20 minutes to write and send (a rough guide); in the trial, requests went out about a month ahead",
+        "notice": "Whether your message asks for real examples, not ratings or a general \"you're great\"."
+      },
+      {
+        "do": "When the replies are in, sit down at a quiet time and read them all through once, without judging them yet.",
+        "how_long": "part of about an hour for reading and writing, the time an unreviewed write-up of the team studies gives",
+        "notice": "How it feels to read them, and any story that surprises you. If something stings or you feel worse, pause and talk it over with someone you trust before going on."
+      },
+      {
+        "do": "Write down the themes that come up in more than one story, and under each theme list the examples people gave.",
+        "how_long": "part of the same hour",
+        "notice": "Which qualities several different people describe, and what kinds of situations keep coming up."
+      },
+      {
+        "do": "Write a short portrait, one or two paragraphs starting \"When I am at my best, I…\", using the themes and examples you found.",
+        "how_long": "part of the same hour",
+        "notice": "Whether it sounds like you, and what you would want to add or change."
+      },
+      {
+        "do": "A day or two later, pick one or two concrete ways to use one theme more in the next few weeks, such as a task, a role or a way of working.",
+        "how_long": "about 15 minutes (a rough guide); in the trial, the plan was written two days after reading the stories",
+        "notice": "Whether the plan is specific enough that you would actually do it, with a when and a where."
+      }
+    ],
+    "dose": {
+      "how_long": "about an hour to read the stories and write the portrait in one sitting, the time an unreviewed write-up of the team studies gives, plus some time beforehand to send the requests",
+      "how_often": "once; the one trial did it a single time, and repeating it has not been tested",
+      "try_for": "about a month from sending the requests to writing the portrait, as in the one trial; this is the protocol that was used, not a tested amount",
+      "fact_check_id": "FC-018"
+    },
+    "signs_its_working": [
+      "They can name two or three things they bring when at their best, each with a real example from the stories.",
+      "They say some of what people wrote described things they had not realised they did.",
+      "They talk about the stories as things people actually saw happen, rather than brushing them all off as politeness.",
+      "They have picked one specific situation in the coming weeks where they plan to use one of the themes."
+    ],
+    "obstacles": [
+      {
+        "obstacle": "Feeling awkward about asking",
+        "feels_like": "Asking people to say nice things about them feels vain or needy, and they worry people will be annoyed.",
+        "way_through": "Keep the message short and say it is an exercise you are trying; people often say yes more than we expect, and writing a compliment may feel less awkward to them than you fear."
+      },
+      {
+        "obstacle": "Few or slow replies",
+        "feels_like": "Only a handful of people answer, and the silence starts to feel personal.",
+        "way_through": "Ask more people than you need and send one gentle reminder; silence often has ordinary reasons, like a busy week, so try not to read too much into it, and work with the stories you do get."
+      },
+      {
+        "obstacle": "Not believing the praise",
+        "feels_like": "They read the stories and think \"they're just being nice\" or \"if they really knew me…\".",
+        "way_through": "Go slowly and don't force yourself to agree; treat each story as a description of what one person saw, and if the doubt is loud, talking about that harsh inner voice may matter more than finishing the exercise."
+      },
+      {
+        "obstacle": "Hunting for hidden criticism",
+        "feels_like": "They look for what was not said, or hear a strength as a flaw in disguise.",
+        "way_through": "Read the stories as accounts of real events, and give more weight to themes that several different people mention."
+      },
+      {
+        "obstacle": "Stories that are too vague",
+        "feels_like": "The replies are kind but so general, like \"you're always great\", that there is nothing to learn from.",
+        "way_through": "Ask the writer a short follow-up about one moment they had in mind: what happened and what you did."
+      },
+      {
+        "obstacle": "The portrait leads nowhere",
+        "feels_like": "The portrait feels nice to read but nothing changes afterwards, and it ends up forgotten.",
+        "way_through": "Pick one theme and one specific situation this month where you will use it, and write down when."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "They talk about themselves in very harsh terms, or say praise always feels fake or makes them feel worse.",
+        "why": "Related research suggests praise can be discounted or even backfire for some people with a low view of themselves; don't push the exercise, and explore the harsh self-view with them first.",
+        "fact_check_id": "FC-013"
+      },
+      {
+        "situation": "They seem low for a long stretch, or say they keep asking people whether they are OK or still liked.",
+        "why": "Repeatedly asking for reassurance is linked to low mood and to being pushed away, and people with a negative view of themselves may find praise feels untrue; suggest support first, including a professional if the low mood lasts.",
+        "fact_check_id": "FC-015"
+      },
+      {
+        "situation": "They want to find their weak spots, understand how they come across badly, or make sense of a conflict.",
+        "why": "This exercise asks only for strengths, so it cannot show that; help them look at frank feedback from a few trusted people instead, or alongside it.",
+        "fact_check_id": "FC-016"
+      },
+      {
+        "situation": "They say they have very few people they could ask, or their relationships feel strained right now.",
+        "why": "On the developers' own untested view, praise is less likely to change how someone sees themselves when close relationships are thin or strained; suggest setting it aside for now, or a smaller version with two or three trusted people.",
+        "fact_check_id": "FC-021"
+      }
+    ]
+  },
+  "links": {
+    "targets": [
+      "self-knowledge-blind-spots"
+    ]
+  },
+  "sources": [
+    {
+      "key": "roberts-2005",
+      "title": "Composing The Reflected Best-Self Portrait: Building Pathways For Becoming Extraordinary In Work Organizations",
+      "authors": [
+        "Laura Morgan Roberts",
+        "Jane E. Dutton",
+        "Gretchen M. Spreitzer",
+        "Emily D. Heaphy",
+        "Robert E. Quinn"
+      ],
+      "publication_year": 2005,
+      "type": "journal_article",
+      "doi": "10.5465/amr.2005.18378874",
+      "url": "https://doi.org/10.5465/amr.2005.18378874",
+      "publisher": "Academy of Management",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Academy of Management Review"
+      }
+    },
+    {
+      "key": "spreitzer-2009",
+      "title": "The Reflected Best Self field experiment with adolescent leaders: exploring the psychological resources associated with feedback source and valence",
+      "authors": [
+        "Gretchen Spreitzer",
+        "John Paul Stephens",
+        "David Sweetman"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1080/17439760902992340",
+      "url": "https://doi.org/10.1080/17439760902992340",
+      "publisher": "Informa UK Limited",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "The Journal of Positive Psychology",
+        "access_note": "Numbers checked in the author preprint, not the typeset version."
+      }
+    },
+    {
+      "key": "lee-cunningham-2021",
+      "title": "Seeing Oneself as a Valued Contributor: Social Worth Affirmation Improves Team Information Sharing",
+      "authors": [
+        "Julia Lee Cunningham",
+        "Francesca Gino",
+        "Dan M. Cable",
+        "Bradley R. Staats"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.5465/amj.2018.0790",
+      "url": "https://doi.org/10.5465/amj.2018.0790",
+      "publisher": "Academy of Management",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Academy of Management Journal",
+        "provenance_note": "Two co-authors state on the Many Co-Authors project that Gino was not involved in collecting, analysing or reviewing the data in any of the three studies; no correction notice found."
+      }
+    },
+    {
+      "key": "lee-2016-working-paper",
+      "title": "Preparing the self for team entry: How relational affirmation improves team performance",
+      "authors": [
+        "J. J. Lee",
+        "F. Gino",
+        "D. M. Cable",
+        "B. R. Staats"
+      ],
+      "publication_year": 2016,
+      "type": "website",
+      "doi": null,
+      "url": "https://dash.harvard.edu/entities/publication/73120379-1db0-6bd4-e053-0100007fdf3b",
+      "publisher": "Harvard Business School",
+      "access_level": "open",
+      "publication_status": "preprint",
+      "metadata": {
+        "series": "Harvard Business School Working Paper 16-111",
+        "note": "Unreviewed earlier version of lee-cunningham-2021; used only for protocol detail (about one hour to read stories and write the portrait)."
+      }
+    },
+    {
+      "key": "flynn-lake-2008",
+      "title": "If you need help, just ask: Underestimating compliance with direct requests for help.",
+      "authors": [
+        "Francis J. Flynn",
+        "Vanessa K. B. Lake"
+      ],
+      "publication_year": 2008,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.95.1.128",
+      "url": "https://doi.org/10.1037/0022-3514.95.1.128",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "zhao-epley-2021",
+      "title": "Insufficiently complimentary?: Underestimating the positive impact of compliments creates a barrier to expressing them.",
+      "authors": [
+        "Xuan Zhao",
+        "Nicholas Epley"
+      ],
+      "publication_year": 2021,
+      "type": "journal_article",
+      "doi": "10.1037/pspa0000277",
+      "url": "https://doi.org/10.1037/pspa0000277",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "marigold-2007",
+      "title": "More than words: Reframing compliments from romantic partners fosters security in low self-esteem individuals.",
+      "authors": [
+        "Denise C. Marigold",
+        "John G. Holmes",
+        "Michael Ross"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.92.2.232",
+      "url": "https://doi.org/10.1037/0022-3514.92.2.232",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology"
+      }
+    },
+    {
+      "key": "kille-2017",
+      "title": "Who can't take a compliment? The role of construal level and self-esteem in accepting positive feedback from close others",
+      "authors": [
+        "David R. Kille",
+        "Richard P. Eibach",
+        "Joanne V. Wood",
+        "John G. Holmes"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1016/j.jesp.2016.05.003",
+      "url": "https://doi.org/10.1016/j.jesp.2016.05.003",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Experimental Social Psychology"
+      }
+    },
+    {
+      "key": "wood-2009",
+      "title": "Positive Self-Statements: Power for Some, Peril for Others",
+      "authors": [
+        "Joanne V. Wood",
+        "W. Q. Elaine Perunovic",
+        "John W. Lee"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-9280.2009.02370.x",
+      "url": "https://doi.org/10.1111/j.1467-9280.2009.02370.x",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Science",
+        "title_note": "Crossref lists only the main title, 'Positive Self-Statements'.",
+        "author_note": "Crossref splits the second author's name wrongly (given 'W.Q.', family 'Elaine Perunovic'); the article gives W. Q. Elaine Perunovic."
+      }
+    },
+    {
+      "key": "swann-1992",
+      "title": "Allure of negative feedback: Self-verification strivings among depressed persons.",
+      "authors": [
+        "William B. Swann",
+        "Richard M. Wenzlaff",
+        "Douglas S. Krull",
+        "Brett W. Pelham"
+      ],
+      "publication_year": 1992,
+      "type": "journal_article",
+      "doi": "10.1037/0021-843x.101.2.293",
+      "url": "https://doi.org/10.1037/0021-843x.101.2.293",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Abnormal Psychology"
+      }
+    },
+    {
+      "key": "starr-davila-2008",
+      "title": "Excessive reassurance seeking, depression, and interpersonal rejection: A meta-analytic review.",
+      "authors": [
+        "Lisa R. Starr",
+        "Joanne Davila"
+      ],
+      "publication_year": 2008,
+      "type": "meta_analysis",
+      "doi": "10.1037/a0013866",
+      "url": "https://doi.org/10.1037/a0013866",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Abnormal Psychology"
+      }
+    },
+    {
+      "key": "seligman-2005",
+      "title": "Positive Psychology Progress: Empirical Validation of Interventions.",
+      "authors": [
+        "Martin E. P. Seligman",
+        "Tracy A. Steen",
+        "Nansook Park",
+        "Christopher Peterson"
+      ],
+      "publication_year": 2005,
+      "type": "journal_article",
+      "doi": "10.1037/0003-066x.60.5.410",
+      "url": "https://doi.org/10.1037/0003-066x.60.5.410",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "American Psychologist"
+      }
+    },
+    {
+      "key": "vazire-carlson-2011",
+      "title": "Others Sometimes Know Us Better Than We Know Ourselves",
+      "authors": [
+        "Simine Vazire",
+        "Erika N. Carlson"
+      ],
+      "publication_year": 2011,
+      "type": "review",
+      "doi": "10.1177/0963721411402478",
+      "url": "https://doi.org/10.1177/0963721411402478",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Current Directions in Psychological Science"
+      }
+    },
+    {
+      "key": "bollich-2011",
+      "title": "In Search of Our True Selves: Feedback as a Path to Self-Knowledge",
+      "authors": [
+        "Kathryn L. Bollich",
+        "Paul M. Johannet",
+        "Simine Vazire"
+      ],
+      "publication_year": 2011,
+      "type": "review",
+      "doi": "10.3389/fpsyg.2011.00312",
+      "url": "https://doi.org/10.3389/fpsyg.2011.00312",
+      "publisher": "Frontiers Media SA",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "In the Reflected Best Self Exercise, a person asks people from different parts of their life for short stories of times they were at their best, reads them, looks for repeating themes and writes a short best-self portrait.",
+      "scope": "As described by one research group (Roberts, Dutton, Spreitzer, Quinn, Heaphy); the number of people asked varies by version.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "All descriptions come from the group that made the exercise, so no one number of people or stories is required."
+      ],
+      "evidence": [
+        {
+          "source": "spreitzer-2009",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Participants asked 10 to 20 people for two stories each, read the feedback, looked for common themes and wrote a best-self portrait, then an action plan.",
+          "source_excerpt": null
+        },
+        {
+          "source": "roberts-2005",
+          "stance": "supports",
+          "source_locator": "Composing the reflected best-self portrait",
+          "evidence_summary": "Sets out the theory the exercise rests on: the portrait is composed from others' reflections.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "statement": "Roberts and colleagues define the \"reflected best self\" as a person's mental picture of the qualities they show at their best, built partly through other people's reflections and able to change over time.",
+      "scope": "The developers' own definition; no independent group uses the idea.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A definition from the theory paper that introduced it."
+      ],
+      "evidence": [
+        {
+          "source": "roberts-2005",
+          "stance": "supports",
+          "source_locator": "Abstract; definition section",
+          "evidence_summary": "Defines the reflected best self as a person's mental picture of the qualities they show at their best, and calls it a changing self-knowledge structure.",
+          "source_excerpt": "We define the RBS as an individual's cognitive representation of the qualities and characteristics the individual displays when at his or her best"
+        },
+        {
+          "source": "spreitzer-2009",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Uses the same idea for the exercise it tests.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "mechanism",
+      "statement": "Roberts and colleagues propose that others' stories can act as \"jolts\" that make a person's picture of themselves at their best clearer or richer; they also say not every jolt leads to change, and people may doubt the praise or worry about living up to it.",
+      "scope": "A theory with propositions and no data.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Never tested as a mechanism.",
+        "\"Clearer\" here means the best-self picture, not the measured idea of self-concept clarity."
+      ],
+      "evidence": [
+        {
+          "source": "roberts-2005",
+          "stance": "supports",
+          "source_locator": "Jolts; propositions",
+          "evidence_summary": "Proposes jolts increase the clarity or enrich the content of the portrait; notes not every jolt leads to revision and people may question affirming feedback.",
+          "source_excerpt": "not every jolt results in a revision"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "mechanism",
+      "statement": "One team proposes that reading stories of the good you have done, from people who know you, raises your sense of being valued and so eases worry about being accepted when joining a new group.",
+      "scope": "Team-entry settings only (military cadets tested for this step).",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One paper; only the abstract was readable.",
+        "Tested in new teams, not in everyday life."
+      ],
+      "evidence": [
+        {
+          "source": "lee-cunningham-2021",
+          "stance": "supports",
+          "source_locator": "Abstract; Study 2",
+          "evidence_summary": "Affirmation of social worth from trusted people outside the team reduced concerns about being accepted.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "finding",
+      "statement": "In one early study of 108 high-achieving teenagers at a leadership camp, those whose stories also came from friends and family, not only teachers or coaches, showed a rise in feeling empowered and wrote warmer portraits.",
+      "scope": "US 15-year-olds at a leadership camp; compares two ways of doing the exercise, not the exercise against nothing.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "No no-feedback group; people were sorted into groups after the fact by the feedback they got.",
+        "Small effects; warmth was measured by counting words; the authors call it preliminary."
+      ],
+      "evidence": [
+        {
+          "source": "spreitzer-2009",
+          "stance": "supports",
+          "source_locator": "Abstract; Results",
+          "evidence_summary": "Feedback from both personal and work sources was associated with more positive resources than feedback from work sources only.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "finding",
+      "statement": "In that same study, strengths-only stories did not clearly beat stories that also said how to improve: positive feelings rose slightly with mixed feedback and fell slightly with strengths only, and improvement feedback went with more specific plans.",
+      "scope": "The same single study of teenagers at a leadership camp.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Mixed results; \"more specific plans\" is the authors' reading, not a measured outcome."
+      ],
+      "evidence": [
+        {
+          "source": "spreitzer-2009",
+          "stance": "supports",
+          "source_locator": "Results; Discussion",
+          "evidence_summary": "Little support for strengths-only feedback generating more positive resources; strengths-only action plans were less specific and actionable.",
+          "source_excerpt": "Little support was found for the hypothesis that strengths-based feedback generates more positive emotional, agentic, or relational resources"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "statement": "In three experiments with senior executives, military cadets and online teams, people who read best-self stories from their own contacts before a team task shared more of what they uniquely knew, and their teams did better than control teams.",
+      "scope": "Work teams; tested reading stories already gathered, not the asking.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "One paper by one group; outcomes are about teams, not how anyone feels."
+      ],
+      "evidence": [
+        {
+          "source": "lee-cunningham-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Executive teams outperformed control teams on a task needing information sharing; virtual teams shared more unique information.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "finding",
+      "statement": "People tend to underestimate how willing others are to say yes to a direct request for help, by as much as half in some studies, which can make asking feel harder than it is.",
+      "scope": "Small favours in experiments and field settings; not requests to write personal stories.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Not tested for this exercise."
+      ],
+      "evidence": [
+        {
+          "source": "flynn-lake-2008",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across six studies, people underestimated by as much as 50% how likely others were to agree to a direct request for help.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "finding",
+      "statement": "People who give a genuine compliment tend to underestimate how good it makes the other person feel and overestimate how awkward it will be.",
+      "scope": "Nine experiments on people choosing to give compliments; not people asked to write stories on request.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Applying it to this exercise is an extrapolation."
+      ],
+      "evidence": [
+        {
+          "source": "zhao-epley-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Those giving compliments consistently underestimated how positive receivers would feel and overestimated how awkward they would feel.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "statement": "Related research suggests praise does not land the same for everyone: people with low self-esteem tend to resist or discount compliments from close others, and in one set of experiments repeating a positive statement about themselves made them feel worse.",
+      "scope": "Studies of partners' compliments and self-repeated statements, mostly student samples; none tested this exercise.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Never say the exercise harms people with low self-esteem; that is untested.",
+        "The papers share authors."
+      ],
+      "evidence": [
+        {
+          "source": "marigold-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People with low self-esteem tend to resist positive feedback from their partners.",
+          "source_excerpt": null
+        },
+        {
+          "source": "kille-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People with low self-esteem devalued compliments from close others and reported more negative feelings after them.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wood-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Low self-esteem participants who repeated a positive self-statement felt worse.",
+          "source_excerpt": null
+        },
+        {
+          "source": "roberts-2005",
+          "stance": "supports",
+          "source_locator": "Jolts",
+          "evidence_summary": "The developers note people may question the accuracy of affirming feedback.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "statement": "People with a negative view of themselves, including people who are depressed, often prefer and even seek out feedback that confirms that view, so strengths stories may feel untrue to them.",
+      "scope": "Small samples of college students.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "That strengths stories will feel untrue is an inference, not tested."
+      ],
+      "evidence": [
+        {
+          "source": "swann-1992",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Depressed people preferred partners who saw them unfavourably, and people with negative self-views sought unfavourable feedback even though it made them unhappy.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "statement": "Repeatedly asking others for reassurance is linked to depression and to being rejected by others, so for someone caught in that loop, an exercise built on asking for praise may not be the right step.",
+      "scope": "Meta-analysis of 38 studies; links measured at the same time.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Linked, not shown to cause.",
+        "The exercise is a one-off structured request, not reassurance seeking; the step to this exercise is an inference."
+      ],
+      "evidence": [
+        {
+          "source": "starr-davila-2008",
+          "stance": "supports",
+          "source_locator": "Abstract; Results",
+          "evidence_summary": "Excessive reassurance seeking was linked to depression and, more weakly, to rejection by others.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-016",
+      "type": "limitation",
+      "statement": "The exercise asks only for strengths, so on its own it will not show a person their weak points or how they come across badly.",
+      "scope": "True by design of the exercise.",
+      "epistemic_status": "supported",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "roberts-2005",
+          "stance": "supports",
+          "source_locator": "Definition",
+          "evidence_summary": "The portrait is of the self at one's best, by definition not the full picture.",
+          "source_excerpt": null
+        },
+        {
+          "source": "spreitzer-2009",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Strengths-only action plans were less specific; improvement feedback gave more specific plans.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "limitation",
+      "statement": "The evidence is early: no trial has compared the full exercise with doing nothing; those studied were high-achieving teenagers, executives, cadets and online teams; outcomes were short-term or about teams; no study included people with low self-esteem or in treatment.",
+      "scope": "All published studies found of this exercise.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A small unpublished study could exist."
+      ],
+      "evidence": [
+        {
+          "source": "spreitzer-2009",
+          "stance": "supports",
+          "source_locator": "Limitations",
+          "evidence_summary": "The authors could not run a true experiment or include a no-feedback group, and say findings may not apply to other groups.",
+          "source_excerpt": "we were unable to implement a true experiment"
+        },
+        {
+          "source": "lee-cunningham-2021",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Samples were executives, cadets and online teams, with team outcomes.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "finding",
+      "statement": "In the one trial, people asked 10 to 20 people for two stories each about a month ahead, then read them, found themes and wrote a portrait once, in one sitting, with a short plan two days later; team studies used about an hour for reading and portrait.",
+      "scope": "The protocols the studies used, not a tested amount.",
+      "epistemic_status": "emerging",
+      "limitations": [
+        "Nobody has compared different numbers of people or repeating the exercise.",
+        "The one-hour figure comes from an unreviewed working paper."
+      ],
+      "evidence": [
+        {
+          "source": "spreitzer-2009",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Requests went to 10 to 20 people a month before the camp, two stories each; portrait written when feedback was handed out; action plan two days later.",
+          "source_excerpt": null
+        },
+        {
+          "source": "lee-2016-working-paper",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "Team-study protocol: 5 to 10 contacts, up to three stories, about one hour to read and write the portrait.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-019",
+      "type": "finding",
+      "statement": "A related exercise where people wrote alone about a time they were at their best, and reread it daily for a week, gave a short boost in happiness that did not last and matched a placebo exercise.",
+      "scope": "One randomised online study of self-selected volunteers.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Does not show that stories from others work better; that has not been tested in a peer-reviewed study."
+      ],
+      "evidence": [
+        {
+          "source": "seligman-2005",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "The \"you at your best\" exercise showed the same short boost as the placebo, with neither lasting beyond the posttest.",
+          "source_excerpt": "this exercise is not an effective intervention, at least not in isolation"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "limitation",
+      "statement": "On the developers' own theory, others' praise is more likely to change how someone sees themselves when they have good relationships, positive mood and a sense of agency to draw on, and less likely when those are low; this is untested.",
+      "scope": "Theory only.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Nobody has tested the exercise in people with few or strained relationships."
+      ],
+      "evidence": [
+        {
+          "source": "roberts-2005",
+          "stance": "supports",
+          "source_locator": "Propositions on socially embedded resources",
+          "evidence_summary": "Revisions are most likely when people have positive feelings, positive relationships and personal agency, and may not happen when these are low.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "mechanism",
+      "statement": "Research on self-knowledge suggests other people sometimes see things about us that we miss, which is one reason to ask them.",
+      "scope": "Mostly one research group; about personality traits in general, not strengths stories.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Not evidence that this exercise reduces blind spots; it reaches only the strengths side."
+      ],
+      "evidence": [
+        {
+          "source": "vazire-carlson-2011",
+          "stance": "supports",
+          "source_locator": "Main text",
+          "evidence_summary": "Self-views are largely accurate but have important omissions that others can see.",
+          "source_excerpt": null
+        },
+        {
+          "source": "bollich-2011",
+          "stance": "supports",
+          "source_locator": "Main text",
+          "evidence_summary": "Discusses feedback from others as a possible path to self-knowledge.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "statement": "In the one trial, the stories went to the researchers first and were handed out and worked on in a supportive camp with facilitators and peers; doing the exercise alone, reading unscreened replies, has not been tested.",
+      "scope": "The one trial's set-up.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "What difference the set-up makes is unknown."
+      ],
+      "evidence": [
+        {
+          "source": "spreitzer-2009",
+          "stance": "supports",
+          "source_locator": "Method; Limitations",
+          "evidence_summary": "Feedback was forwarded to the research team rather than directly to participants; portraits were shared in home groups with a facilitator.",
+          "source_excerpt": null
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-11T10:34:37.848889+00:00"
+  }
+}

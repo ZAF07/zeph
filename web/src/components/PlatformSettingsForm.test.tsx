@@ -118,7 +118,7 @@ const settings: AdminSettings = {
   life_map_chats_to_wait: seeded(3),
   knowledge_entries_per_reply: seeded(3),
   knowledge_closeness_percent: seeded(60),
-  knowledge_stand_out_points: seeded(0),
+  knowledge_cards_trim_past: seeded(300),
   photo_retry_count: seeded(2),
   model_retry_count: seeded(2),
   reply_failed_messages: seeded([
@@ -823,18 +823,19 @@ describe("PlatformSettingsForm", () => {
     });
   });
 
-  it("shows and saves the Knowledge stand-out points", async () => {
+  it("shows and saves the knowledge cards trim point", async () => {
     const user = userEvent.setup();
     renderWithQueries(<PlatformSettingsForm />);
-    const points = await screen.findByLabelText("Knowledge stand-out points");
-    expect(points).toHaveValue(0);
+    const trimPast = await screen.findByLabelText(
+      "Knowledge cards trimmed past",
+    );
 
-    await user.clear(points);
-    await user.type(points, "6");
+    await user.clear(trimPast);
+    await user.type(trimPast, "500");
     await user.click(screen.getByRole("button", { name: "Save settings" }));
 
     expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
-      knowledge_stand_out_points: 6,
+      knowledge_cards_trim_past: 500,
     });
   });
 

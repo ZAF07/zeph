@@ -49,6 +49,7 @@ domains:
     - journals.vu.lt # Vilnius University Press open journals (e.g. Problemos, a peer-reviewed philosophy journal)
     - rrh.org.au # Rural and Remote Health: peer-reviewed, MEDLINE-indexed journal
     - ijpsy.com # International Journal of Psychology and Psychological Therapy: peer-reviewed journal
+    - revistas.uminho.pt # University of Minho journal portal (e.g. Ethics, Politics & Society): peer-reviewed academic journals
   "2":
     - plato.stanford.edu
     - iep.utm.edu
@@ -67,6 +68,8 @@ domains:
     - apa.org
     - bmcr.brynmawr.edu # Bryn Mawr Classical Review, scholarly review journal
     - upress.umn.edu # University of Minnesota Press
+    - sunypress.edu # State University of New York Press (university press)
+    - undpress.nd.edu # University of Notre Dame Press (university press)
     - dcc.dickinson.edu # Dickinson College Commentaries: peer-reviewed scholarly commentaries on Latin and Greek texts (university)
   "3":
     - nhs.uk
@@ -88,8 +91,11 @@ domains:
     - business.ku.edu # University of Kansas School of Business news office press releases; context only
     - eurekalert.org # AAAS press-release service reposting university and society releases; context only
     - news.cornell.edu # Cornell Chronicle news office press releases; context only
+    - www.northwestern.edu # Northwestern University magazine and news pages (e.g. a faculty's interview prompts); context only
+    - www.buffalo.edu # University at Buffalo news office press releases; context only
     - bps.org.uk # British Psychological Society Research Digest: science journalism summarising single studies; context only
     - warrington.ufl.edu # University of Florida Warrington College of Business news office press releases; context only
+    - poole.ncsu.edu # NC State Poole College of Management news office pieces on its own faculty's research; context only
     - news.wwu.edu # Western Washington University news office media round-ups; context only
     - westerntoday.wwu.edu # Western Washington University news office; context only
     - kirkusreviews.com # Kirkus Reviews: trade book reviews; context only, tier the book itself
@@ -117,6 +123,7 @@ domains:
     - drdansiegel.com # Dan Siegel's own site (trade books, coined "name it to tame it")
     - mq.edu.au # Macquarie Centre for Emotional Health: questionnaire forms hosted by the measure's own developers
     - viacharacter.org # VIA Institute on Character: sells the VIA strengths survey; hosts its staff's papers
+    - authentichappiness.sas.upenn.edu # Penn Positive Psychology Center site run by Seligman's group: free questionnaires (incl. the VIA survey) for its own research
     - jubileecentre.ac.uk # Jubilee Centre for Character and Virtues: character-education centre; hosts unpublished conference papers
     - clarkrelationshiplab.yale.edu # Margaret Clark's own lab site (hosts copies of her papers; cite the journal DOI instead)
     - tricycle.org # Tricycle: Buddhist popular magazine; essays by practitioners and clinicians, not peer-reviewed
@@ -131,6 +138,14 @@ domains:
     - franklincovey.com # FranklinCovey: sells Stephen Covey's 7 Habits training; interested party, not research
     - jeltewicherts.net # Jelte Wicherts's own site (hosts copies of his papers; cite the journal DOI instead)
     - kellogg.northwestern.edu # Kellogg School media pages: faculty working-paper copies, not peer-reviewed versions; cite the published DOI instead
+    - asc.ohio-state.edu # Ohio State psychology pages, incl. Jennifer Crocker's own lab (measure downloads, scoring keys); researcher's own site, cite the paper
+    - search.r-project.org # CRAN package reference manuals (e.g. dataset docs that reprint scale items); not peer-reviewed, trace to the original measure
+    - positiveorgs.bus.umich.edu # Michigan Center for Positive Organizations: developers of the Reflected Best Self Exercise; promotes and sells its own tools; interested party
+    - webuser.bus.umich.edu # Michigan Ross faculty personal pages (author preprints); researcher's own site, cite the journal DOI
+    - kenaninstitute.unc.edu # UNC Kenan Institute: summaries written by the study's own authors of their working papers; detail only
+    - london.edu # London Business School Think/LBSR: faculty opinion pieces about their own research; detail only
+    - blogs.owen.vanderbilt.edu # Vanderbilt Owen course pages hosting copies of the Michigan RBS teaching tool (developers' own instructions)
+    - manycoauthors.org # Many Co-Authors project: co-authors' own statements on who collected and analysed each study's data (Gino papers); interested parties, provenance detail only
   "5":
     - wikipedia.org
     - britannica.com
@@ -190,13 +205,17 @@ domains:
     - research.tue.nl # Eindhoven University of Technology research portal: tier the item it lists (a journal article = its journal's tier)
     - research.rug.nl # University of Groningen research portal: records and publisher PDFs; tier the deposited item (a journal article = its journal's tier)
     - ora.ox.ac.uk # Oxford University Research Archive: tier the deposited item
+    - dash.harvard.edu # Harvard DASH repository: working papers and author copies; tier the deposited item (an HBS working paper is unreviewed, T4)
     - users.manchester.edu # Manchester University (Indiana) course readers hosting public-domain translations; tier the edition
     - postprint.nivel.nl # NIVEL (Dutch health research institute) postprint repository: tier the deposited item
     - philarchive.org # PhilPapers open archive and index: tier the item it lists or holds
+    - anglicanhistory.org # Project Canterbury: transcriptions of public-domain Anglican texts (e.g. Butler's sermons); tier the edition
     - orbi.uliege.be # University of Liege repository: tier the deposited item (e.g. a doctoral thesis reprinting journal papers)
     - suicideinfo.ca # Centre for Suicide Prevention library: abstract records of published papers; tier the paper
     - research.gold.ac.uk # Goldsmiths, University of London repository: records and author copies; tier the deposited item (a journal article = its journal's tier)
     - era.ed.ac.uk # Edinburgh Research Archive (University of Edinburgh): tier the deposited item (an unpublished PhD thesis = T4; a journal article = its journal's tier)
+    - psychclassics.yorku.ca # Classics in the History of Psychology (York University): transcriptions of public-domain texts (e.g. James 1890); tier the edition
+    - ubwp.buffalo.edu # University at Buffalo lab sites hosting author copies of journal papers; tier the paper by its journal
     - eprints.whiterose.ac.uk # White Rose Research Online (Leeds, Sheffield, York repository): author copies; tier the deposited item (a journal article = its journal's tier)
     - ucalgary.scholaris.ca # University of Calgary repository (PRISM): author copies and theses; tier the deposited item (a journal article = its journal's tier)
     - eprints.bbk.ac.uk # Birkbeck repository (BIROn): author copies; tier the deposited item (a journal article = its journal's tier)
@@ -224,6 +243,7 @@ domains:
     - e-revistas.uc3m.es # Universidad Carlos III de Madrid journal hosting; tier the journal (e.g. PEGE/FONS, peer-reviewed = T1)
     - books.openedition.org # OpenEdition Books: hosts books from many academic publishers, mostly university presses; tier the book (e.g. Presses Universitaires de Bordeaux = T2)
     - repository.essex.ac.uk # University of Essex open repository: author copies of papers and theses; tier the item it holds (a journal article = its journal's tier)
+    - repub.eur.nl # Erasmus University Rotterdam repository (RePub): author copies of papers and book chapters; tier the item it holds
     - phil.uu.nl # Utrecht University philosophy staff pages: author copies of published texts (e.g. J. Anderson's translator's introduction to Honneth, MIT Press); tier the item it holds
     - people.clas.ufl.edu # University of Florida faculty pages: hosts author copies (e.g. B. J. Paris, chapters of his NYU Press / Yale UP Horney books); tier the item (a university-press book = T2)
     - myweb.rollins.edu # Rollins College faculty pages: teaching pages of page-cited quotations; tier the quoted work
@@ -234,7 +254,9 @@ domains:
     - research-repository.uwa.edu.au # University of Western Australia repository: abstract pages and author copies of papers; tier the deposited item (a journal article = its journal's tier)
     - asset.library.wisc.edu # University of Wisconsin-Madison library assets: hosts PhD dissertations; tier the item (an unpublished dissertation = T4; a chapter later published in a journal = that journal's tier)
     - kar.kent.ac.uk # Kent Academic Repository (University of Kent): author copies of papers; tier the deposited item (a journal article = its journal's tier)
+    - lirias.kuleuven.be # Lirias, KU Leuven institutional repository: author copies of papers; tier the deposited item (a journal article = its journal's tier)
     - web.ics.purdue.edu # Purdue University personal and course pages: hosts copies of papers; tier the item it holds
+    - sites.brown.edu # Brown University lab and faculty sites (e.g. Britton lab reprint folder): author copies of papers; tier the item it holds (a journal article = its journal's tier)
     - web.stanford.edu # Stanford University lab and personal pages: author copies of papers (e.g. Whitmer & Gotlib 2011, Cognitive Therapy and Research); tier the item it holds
     - web.sas.upenn.edu # University of Pennsylvania lab pages (redirects to a wpmucdn file host): author copies of papers (e.g. Stade & Ruscio 2022, Clinical Psychological Science); tier the item it holds
     - so03.tci-thaijo.org # Thai Journals Online (ThaiJO): hosts many Thai journals of mixed standing; tier the journal (e.g. Journal of International Buddhist Studies College, a university journal; check its review status)
@@ -253,6 +275,11 @@ domains:
     - psyarxiv.org # PsyArXiv preprint server (OSF): tier the published version it matches (a preprint of a journal article = that journal's tier); an unpublished preprint = T4
     - pure.uva.nl # University of Amsterdam repository (UvA-DARE): author copies and theses; tier the deposited item (an unpublished PhD thesis = T4; a journal article = its journal's tier)
     - discovery.ucl.ac.uk # UCL Discovery repository: author copies and publisher PDFs; tier the deposited item (a journal article = its journal's tier)
+    - blogs.ubc.ca # University of British Columbia course blogs: host course copies of texts (e.g. Lowrie's Princeton UP translation of Kierkegaard); tier the item it holds
+    - pure.manchester.ac.uk # University of Manchester repository (Pure): author copies; tier the deposited item (a journal article = its journal's tier)
+    - southampton.ac.uk # University of Southampton pages (e.g. a lab's reprint folder ~crsi): tier the item it holds (a journal article = its journal's tier)
+    - existentialpsych.sites.tamu.edu # Texas A&M lab site hosting reprints of its members' journal papers; tier the reprinted item (a journal article = its journal's tier)
+    - kops.uni-konstanz.de # University of Konstanz repository (KOPS): author copies; tier the deposited item (a journal article = its journal's tier)
 
 # Publisher DOI prefixes. A doi.org link is tiered by these.
 doi_prefixes:
@@ -307,10 +334,15 @@ doi_prefixes:
     - "10.5964" # PsychOpen journals (e.g. Europe's Journal of Psychology), peer-reviewed
     - "10.32872" # PsychOpen GOLD / Leibniz ZPID journals (e.g. Clinical Psychology in Europe), peer-reviewed
     - "10.1257" # American Economic Association journals (e.g. American Economic Review), peer-reviewed
+    - "10.1027" # Hogrefe journals (e.g. Journal of Media Psychology, European Psychologist), peer-reviewed
+    - "10.1215" # Duke University Press journals (e.g. The Philosophical Review), peer-reviewed
+    - "10.1287" # INFORMS journals (e.g. Management Science), peer-reviewed
+    - "10.5840" # Philosophy Documentation Center journals (e.g. Philosophy Today), peer-reviewed
     # 10.24839 (Psi Chi) is deliberately NOT listed: it covers the peer-reviewed Psi Chi Journal (T1)
     # and the Eye on Psi Chi magazine. Its doi.org links resolve as CONTAINER; write the item's own tier.
   "2":
     - "10.4324" # Routledge books
     - "10.7208" # University of Chicago Press books (Chicago Scholarship Online); its journals use 10.1086
+    - "10.7591" # Cornell University Press books
     # 10.1525 (University of California Press) is deliberately NOT listed: it covers UC Press books (T2)
     # and the journal Collabra (T1). Its doi.org links resolve as CONTAINER; write the item's own tier.

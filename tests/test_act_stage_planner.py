@@ -111,6 +111,7 @@ def test_the_casual_planners_call_no_longer_shows_act_steps(world: World) -> Non
     item_id = acting(world)
     publish_practice(world, targets=item_id)
     at_act_step(world, "pick_a_practice")
+    world.chat_model.script_knowledge_fit_check('{"fits": []}')
 
     shown = send(world.client, world.chat_model, world.clock, "hello again")
 

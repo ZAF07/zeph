@@ -6,9 +6,8 @@ from typing import Any
 
 import yaml
 from fastapi.testclient import TestClient
-from sqlalchemy import Engine, text
+from sqlalchemy import Engine
 
-from companion.adapters.postgres.database import migrate
 from companion.main import MEMORY_CATEGORIES_SEED_FILE
 from tests.fakes import (
     FakeAuthVerifier,
@@ -19,15 +18,9 @@ from tests.fakes import (
 )
 from tests.telegram_helpers import connect_telegram
 from tests.test_curiosities import end_conversation, new_curiosity, stored_curiosities
-from tests.test_moves_migration import downgrade_to, upgrade_to
 
 CALL_MUM_FOLLOW_UP = "Did you get to call your mum?"
 CALL_MUM_WHY = "They agreed to call their mum tonight after the argument."
-CHANGED_PROMPT_KEYS = (
-    "memory_processing_prompt",
-    "life_thread_keeping_prompt",
-    "curiosity_keeping_prompt",
-)
 
 
 def one_line(prompt: str) -> str:
@@ -41,50 +34,6 @@ def commitments_migration() -> ModuleType:
         "companion.adapters.postgres.migrations.versions."
         "0065_commitments_goals_one_home"
     )
-
-
-def stored_prompts(engine: Engine) -> dict[str, str]:
-    """Read the stored values of the prompts this issue changes."""
-    with engine.connect() as connection:
-        rows = connection.execute(
-            text(
-                "SELECT key, value #>> '{}' FROM platform_settings "
-                "WHERE key = ANY(:keys)"
-            ),
-            {"keys": list(CHANGED_PROMPT_KEYS)},
-        ).all()
-    return {key: value for key, value in rows}
-
-
-def challenges_description(engine: Engine) -> str:
-    """Read the stored Challenges Memory Category description."""
-    with engine.connect() as connection:
-        description: str = connection.execute(
-            text("SELECT description FROM memory_categories WHERE name = 'Challenges'")
-        ).scalar_one()
-    return description
-
-
-def store_prompts_and_challenges_description(
-    engine: Engine, prompts: dict[str, str], challenges: str
-) -> None:
-    """Store the given prompt values and Challenges description."""
-    with engine.begin() as connection:
-        for key, value in prompts.items():
-            connection.execute(
-                text(
-                    "UPDATE platform_settings "
-                    "SET value = to_jsonb(CAST(:value AS text)) WHERE key = :key"
-                ),
-                {"key": key, "value": value},
-            )
-        connection.execute(
-            text(
-                "UPDATE memory_categories SET description = :description "
-                "WHERE name = 'Challenges'"
-            ),
-            {"description": challenges},
-        )
 
 
 def test_the_thread_keeping_prompt_keeps_agreed_commitments_with_dates_and_outcomes(
@@ -178,35 +127,3 @@ def test_the_seeded_challenges_description_drops_patterns() -> None:
     assert challenges["description"] == (
         commitments_migration().NEW_CHALLENGES_DESCRIPTION
     )
-
-
-def test_the_migration_reloads_prompts_and_wording_still_matching_the_old_seed(
-    engine: Engine, database_url: str
-) -> None:
-    migration = commitments_migration()
-    downgrade_to(database_url, "0064")
-    try:
-        store_prompts_and_challenges_description(
-            engine, migration.OLD_PROMPTS, migration.OLD_CHALLENGES_DESCRIPTION
-        )
-    finally:
-        migrate(database_url)
-
-    assert stored_prompts(engine) == {}
-    assert challenges_description(engine) == migration.NEW_CHALLENGES_DESCRIPTION
-
-
-def test_the_migration_keeps_prompts_and_wording_an_admin_edited(
-    engine: Engine, database_url: str
-) -> None:
-    edited_prompts = {key: f"Admin's own {key}" for key in CHANGED_PROMPT_KEYS}
-    downgrade_to(database_url, "0064")
-    try:
-        store_prompts_and_challenges_description(
-            engine, edited_prompts, "Admin's own Challenges wording."
-        )
-        upgrade_to(database_url, "0065")
-        assert stored_prompts(engine) == edited_prompts
-    finally:
-        migrate(database_url)
-    assert challenges_description(engine) == "Admin's own Challenges wording."

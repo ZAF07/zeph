@@ -4,10 +4,14 @@ from pathlib import Path
 from typing import Any
 
 from fastapi.testclient import TestClient
-from sqlalchemy import Engine
+from sqlalchemy import Engine, text
 
 from companion.adapters.postgres.approved_knowledge import load_approved_knowledge
 from companion.adapters.postgres.knowledge_base import PostgresKnowledgeBaseRepository
+from companion.core.casual_planner import (
+    PRACTICES_EXPLAIN_ONLY,
+    PRACTICES_MAY_BE_TRIED,
+)
 from companion.core.models import KnowledgeEntry
 from companion.main import APPROVED_KNOWLEDGE_DIR
 from tests.fakes import (
@@ -24,12 +28,13 @@ from tests.telegram_helpers import (
     send_to_webhook,
     telegram_text_update,
 )
+from tests.test_formulation_sharing import the_user_id
 
 SHOULD_STATEMENTS = "should-statements"
 FRIENDS_MESSAGE = "friends should ask about my life, so they're not real friends"
 POINT = (
-    "Ask whether 'friends should ask' feels like a rule to them, so it hurts "
-    "more when it's broken. Don't call it a flaw."
+    "Say they can drop the rule that friends should ask and keep the wish "
+    "that they would, so it hurts less when it doesn't happen."
 )
 NAMING_POINT = "Tell them this sounds like Should statements, a known habit."
 
@@ -193,7 +198,7 @@ def test_a_point_naming_an_idea_reaches_the_reply_while_they_are_only_hurting(
     assert NAMING_POINT in naming.instructions
 
 
-def test_a_point_naming_an_idea_never_reaches_the_reply_while_overwhelmed(
+def test_no_point_reaches_the_reply_while_overwhelmed_named_or_not(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -212,10 +217,41 @@ def test_a_point_naming_an_idea_never_reaches_the_reply_while_overwhelmed(
         knowledge=[1],
         knowledge_point=NAMING_POINT,
     )
-    _, shaping = send_with_plan(
+    _, plain = send_with_plan(
         client, chat_model, distress="overwhelmed", knowledge=[1], knowledge_point=POINT
     )
 
     assert NAMING_POINT not in naming.instructions
-    assert f"- {entry.limitations[0]}" not in naming.instructions
-    assert POINT in shaping.instructions
+    assert POINT not in plain.instructions
+    assert f"- {entry.limitations[0]}" not in plain.instructions
+
+
+def test_practices_only_explain_below_act_and_may_be_tried_on_act(
+    client: TestClient,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    embedder: FakeEmbedder,
+    engine: Engine,
+    tmp_path: Path,
+) -> None:
+    publish_should_statements(engine, embedder, tmp_path)
+    connect_telegram(client, auth_verifier, chat_channel)
+
+    free_tier_call, _ = send_with_plan(client, chat_model)
+    with engine.begin() as connection:
+        connection.execute(
+            text(
+                "INSERT INTO user_tiers (user_id, tier, changed_at) "
+                "VALUES (:user_id, 'act', now())"
+            ),
+            {"user_id": the_user_id(engine)},
+        )
+    act_tier_call, _ = send_with_plan(client, chat_model)
+
+    free_tier_input = free_tier_call.history[0].text
+    act_tier_input = act_tier_call.history[0].text
+    assert PRACTICES_EXPLAIN_ONLY in free_tier_input
+    assert PRACTICES_MAY_BE_TRIED not in free_tier_input
+    assert PRACTICES_MAY_BE_TRIED in act_tier_input
+    assert PRACTICES_EXPLAIN_ONLY not in act_tier_input

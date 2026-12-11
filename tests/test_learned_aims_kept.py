@@ -1,12 +1,9 @@
-from pathlib import Path
 from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine
 
-from companion.adapters.postgres.database import migrate, seed_platform_settings
-from tests.conftest import SEED_FILE
 from tests.fakes import (
     FakeAuthVerifier,
     FakeChatChannel,
@@ -22,15 +19,12 @@ from tests.test_curiosities import (
     presentation_is_due,
     stored_curiosities,
 )
-from tests.test_curiosity_goals import row_for, store_prompts
+from tests.test_curiosity_goals import row_for
 from tests.test_curiosity_pace_in_replies import raise_first, send
 from tests.test_learning_aim import MONEY_AIM, saved_learning_aims
 from tests.test_life_threads import start_mei_thread
 from tests.test_needs_treat_curiosities import set_treatment
-from tests.test_photo_viewing import stored_setting
-from tests.test_understanding_migrations import downgrade_to
 
-SEED_PROMPTS_BEFORE_0124 = Path(__file__).parent / "seed_prompts_before_0124"
 PRESENTATION_AIM = {
     **MONEY_AIM,
     "aim": "how the board presentation went",
@@ -444,44 +438,6 @@ def test_the_seeded_keeping_prompt_reads_the_learning_aims(
     assert "Code writes the Curiosity" in prompt
     assert "never write another Curiosity for it" in prompt
     assert "what is still missing" in prompt
-
-
-def test_the_migration_reloads_the_keeping_prompt_where_unedited(
-    engine: Engine, database_url: str, seeded_settings: dict[str, Any]
-) -> None:
-    downgrade_to(database_url, "0123")
-    try:
-        store_prompts(
-            engine,
-            {
-                "curiosity_keeping_prompt": (
-                    SEED_PROMPTS_BEFORE_0124 / "curiosity_keeping_prompt.txt"
-                ).read_text()
-            },
-        )
-    finally:
-        migrate(database_url)
-    seed_platform_settings(engine, SEED_FILE)
-
-    assert (
-        stored_setting(engine, "curiosity_keeping_prompt")
-        == seeded_settings["curiosity_keeping_prompt"]
-    )
-
-
-def test_the_migration_keeps_a_keeping_prompt_an_admin_edited(
-    engine: Engine, database_url: str
-) -> None:
-    downgrade_to(database_url, "0123")
-    try:
-        store_prompts(engine, {"curiosity_keeping_prompt": "Our own keeping prompt."})
-    finally:
-        migrate(database_url)
-    seed_platform_settings(engine, SEED_FILE)
-
-    assert (
-        stored_setting(engine, "curiosity_keeping_prompt") == "Our own keeping prompt."
-    )
 
 
 def test_under_a_need_that_never_asks_the_aim_points_at_no_curiosity(

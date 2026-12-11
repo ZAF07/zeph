@@ -289,7 +289,7 @@ def test_deleting_a_move_clears_it_from_every_needs_rule_outs(
     assert all("Push" not in moves for moves in stored_rule_outs(engine).values())
     be_heard = need_named(client, admin, "Be heard")
     assert push_id not in be_heard["ruled_out_move_ids"]
-    assert len(be_heard["ruled_out_move_ids"]) == 4
+    assert len(be_heard["ruled_out_move_ids"]) == 5
 
 
 def test_a_needs_ruled_out_moves_are_shown_and_saved(

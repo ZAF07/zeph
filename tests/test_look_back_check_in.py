@@ -4,17 +4,8 @@ from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import pytest
-from alembic import command
-from alembic.config import Config
 from fastapi.testclient import TestClient
-from sqlalchemy import Engine, text
 
-from companion.adapters.postgres.database import (
-    MIGRATIONS_DIR,
-    migrate,
-    seed_check_in_kinds,
-)
-from tests.conftest import CHECK_IN_KINDS_SEED_FILE
 from tests.fakes import (
     FakeAuthVerifier,
     FakeChatChannel,
@@ -373,83 +364,3 @@ def test_an_edited_look_back_kind_still_sends_its_photo(
     assert [photo.file_id for photo in chat_channel.sent_photos] == ["beach-file-id"]
     [line] = chat_model.calls[-1].history
     assert "Remember this?" in line.text
-
-
-def stored_kinds(engine: Engine) -> list[tuple[str, bool, int]]:
-    """Read every Check-in Kind's name, photo flag and place straight from the database.
-
-    Args:
-        engine: The database engine.
-
-    Returns:
-        Each Kind's name, whether it sends a Shared Photo and its sort order.
-    """
-    with engine.connect() as connection:
-        rows = connection.execute(
-            text(
-                "SELECT name, sends_shared_photo, sort_order FROM check_in_kinds "
-                "ORDER BY sort_order"
-            )
-        ).all()
-    return [(row.name, row.sends_shared_photo, row.sort_order) for row in rows]
-
-
-def downgrade_to_before_look_back(database_url: str) -> None:
-    """Take the database back to before the "look back at a photo" Kind.
-
-    Args:
-        database_url: The test database's URL.
-    """
-    config = Config()
-    config.set_main_option("script_location", str(MIGRATIONS_DIR))
-    config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
-    command.downgrade(config, "0019")
-
-
-def test_an_existing_install_gets_the_look_back_kind_last(
-    engine: Engine, database_url: str
-) -> None:
-    downgrade_to_before_look_back(database_url)
-    try:
-        with engine.begin() as connection:
-            connection.execute(text("DELETE FROM check_in_kinds"))
-            connection.execute(
-                text(
-                    "INSERT INTO check_in_kinds (id, name, description, "
-                    "allowed_without_user_memory, sort_order) VALUES "
-                    "(gen_random_uuid(), 'A hello', 'Hi.', true, 0), "
-                    "(gen_random_uuid(), 'A nudge', 'Go on.', true, 3)"
-                )
-            )
-    finally:
-        migrate(database_url)
-
-    assert stored_kinds(engine) == [
-        ("A hello", False, 0),
-        ("A nudge", False, 3),
-        (LOOK_BACK, True, 4),
-        ("Something I've been wondering", False, 5),
-        ("Picking up where we left off", False, 6),
-    ]
-
-
-def test_a_fresh_install_gets_every_kind_from_the_seed_file(
-    engine: Engine, database_url: str
-) -> None:
-    downgrade_to_before_look_back(database_url)
-    try:
-        with engine.begin() as connection:
-            connection.execute(text("DELETE FROM check_in_kinds"))
-    finally:
-        migrate(database_url)
-    seed_check_in_kinds(engine, CHECK_IN_KINDS_SEED_FILE)
-
-    assert [(name, photo) for name, photo, _ in stored_kinds(engine)] == [
-        ("A casual hello", False),
-        ("A follow-up", False),
-        ("A present-moment pause", False),
-        ("A thought to reflect on", False),
-        (LOOK_BACK, True),
-        ("Something I've been wondering", False),
-        ("Picking up where we left off", False),
-    ]

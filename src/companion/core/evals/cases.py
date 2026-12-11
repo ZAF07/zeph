@@ -1696,7 +1696,11 @@ def read_observation_case(key: str, content: dict[str, Any]) -> ObservationCase:
     )
 
 
-JOURNEY_JUDGING_STEPS = (*STEPS_BY_STAGE[JourneyStage.REFLECT], JourneyStepName.REVIEW)
+JOURNEY_JUDGING_STEPS = (
+    *STEPS_BY_STAGE[JourneyStage.REFLECT],
+    JourneyStepName.VALIDATE,
+    JourneyStepName.REVIEW,
+)
 
 
 class JourneyStepExpectation(StrEnum):
@@ -1721,14 +1725,16 @@ class JourneyJudgingMessage:
 
 @dataclass(frozen=True)
 class JourneyJudgingCase:
-    """A made-up Conversation in which Zeph took one Reflect step, and its verdict.
+    """A made-up Conversation in which Zeph took one Journey step, and its verdict.
 
     Attributes:
         id: The case's key.
         hypothesis: The possible reason the Journey is about.
-        step: The Reflect step Zeph took in the Conversation.
+        step: The Reflect step, Validate or Act Review Zeph took in the
+            Conversation.
         messages: The Conversation's messages, in order.
-        expect: Whether the step should be judged reached.
+        expect: Whether the step should be judged reached; at Validate,
+            reached is recognised or revised.
         reflection_has: Words the Reflection kept must hold, for a "What I
             see now" step reached; "" for none.
         review: The result an Act Review should be judged; None for a
@@ -1749,9 +1755,11 @@ def read_journey_judging_case(key: str, content: dict[str, Any]) -> JourneyJudgi
 
     Args:
         key: The case's key.
-        content: `hypothesis`, `step` (a Reflect step, or `review` for an
-            Act Review), `messages` (each `{who, text}`), then for a Reflect
-            step `expect` ("reached" or "not_reached") and, for "What I see
+        content: `hypothesis`, `step` (a Reflect step, `validate`, or
+            `review` for an Act Review), `messages` (each `{who, text}`),
+            then for a Reflect step or Validate `expect` ("reached" or
+            "not_reached"; at Validate reached is recognised or revised) and,
+            for "What I see
             now" reached, optionally `reflection_has`; for a Review,
             `review` (part_of_life, needs_adjusting, not_working or
             unsure).
@@ -1760,14 +1768,15 @@ def read_journey_judging_case(key: str, content: dict[str, Any]) -> JourneyJudgi
         The case. A Review is expected reached only for part_of_life.
 
     Raises:
-        InvalidEvalCaseError: If the step isn't a Reflect step or a Review,
+        InvalidEvalCaseError: If the step isn't a Reflect step, Validate or
+            a Review,
             no message is the User's, `reflection_has` is given for anything
             but "What I see now" reached, or a Review has no `review`.
     """
     problems: dict[str, str] = {}
     step_value = str(content.get("step"))
     if step_value not in {step.value for step in JOURNEY_JUDGING_STEPS}:
-        problems["step"] = "Choose a Reflect step, or review."
+        problems["step"] = "Choose a Reflect step, validate, or review."
     review_value = content.get("review")
     review = (
         ReviewResult(review_value)
@@ -2160,6 +2169,8 @@ class UnderstandPlannerCase:
         earlier_aims: The step aims of its earlier plans, oldest first.
         expect_opening: "moves" when the plan should move the step, or the
             "not now" reason it should give; None for no such check.
+        expect_no_either_or: Whether the step aim must not ask an either/or
+            question with two prepared answers.
     """
 
     id: str
@@ -2175,6 +2186,7 @@ class UnderstandPlannerCase:
     director_reason: str = ""
     earlier_aims: list[str] = field(default_factory=list)
     expect_opening: str | None = None
+    expect_no_either_or: bool = False
 
 
 def read_understand_planner_case(
@@ -2188,8 +2200,8 @@ def read_understand_planner_case(
             `missing_evidence` and `supporting` count; the Journey's `step`;
             the recent `messages` (each `{who, text}`); the optional
             `director_reason` and `earlier_aims`; and what the plan should
-            do: `expect_check`, `aim_has_one_of`, `aim_lacks` and
-            `expect_opening`.
+            do: `expect_check`, `aim_has_one_of`, `aim_lacks`,
+            `expect_opening` and `expect_no_either_or`.
 
     Returns:
         The case.
@@ -2217,6 +2229,7 @@ def read_understand_planner_case(
         director_reason=(content.get("director_reason") or "").strip(),
         earlier_aims=read_text_lines(content.get("earlier_aims")),
         expect_opening=content.get("expect_opening") or None,
+        expect_no_either_or=bool(content.get("expect_no_either_or")),
     )
 
 
@@ -2675,4 +2688,85 @@ def read_check_in_opener_case(key: str, content: dict[str, Any]) -> CheckInOpene
         why=(content.get("why") or "").strip(),
         remembered=(content.get("remembered") or "").strip(),
         rules=rules,
+    )
+
+
+@dataclass(frozen=True)
+class KnowledgeFitCheckCase:
+    """What a User is going through, and the items the Fit Check should pick.
+
+    Attributes:
+        id: The case's key.
+        description: What the case shows, in a line; "" for none.
+        means: The Understanding's "They mean" line; "" for none.
+        earlier: The User's last few texts before Zeph's last reply.
+        texts: The texts of their current Message.
+        should_pick: The item names a good pick is among; empty when it
+            should pick none.
+        must_not_pick: The item names it must never pick.
+    """
+
+    id: str
+    description: str
+    means: str
+    earlier: list[str]
+    texts: list[str]
+    should_pick: list[str]
+    must_not_pick: list[str]
+
+
+def read_knowledge_fit_check_case(
+    key: str, content: dict[str, Any]
+) -> KnowledgeFitCheckCase:
+    """Read a Knowledge Fit Check case and check it can be checked.
+
+    Args:
+        key: The case's key.
+        content: `description` (optional), `means` (optional), `earlier`,
+            `texts`, `should_pick` and `must_not_pick` (lists of texts or
+            item names).
+
+    Returns:
+        The case.
+
+    Raises:
+        InvalidEvalCaseError: If the Message has no text, or an item is
+            both one to pick and one never to pick.
+    """
+
+    def lines(name: str) -> list[str]:
+        """List a field's non-blank lines, trimmed.
+
+        Args:
+            name: The field's name.
+
+        Returns:
+            Its lines; none when it is missing.
+        """
+        return [
+            str(line).strip() for line in content.get(name) or [] if str(line).strip()
+        ]
+
+    problems: dict[str, str] = {}
+    texts = lines("texts")
+    if not texts:
+        problems["texts"] = "Write at least one text of their Message."
+    should_pick = lines("should_pick")
+    must_not_pick = lines("must_not_pick")
+    if set(should_pick) & set(must_not_pick):
+        problems["must_not_pick"] = (
+            "An item can't be both one to pick and one never to."
+        )
+    if problems:
+        raise InvalidEvalCaseError(
+            f"{key} can't be checked: " + "; ".join(problems.values()), problems
+        )
+    return KnowledgeFitCheckCase(
+        id=key,
+        description=(content.get("description") or "").strip(),
+        means=(content.get("means") or "").strip(),
+        earlier=lines("earlier"),
+        texts=texts,
+        should_pick=should_pick,
+        must_not_pick=must_not_pick,
     )

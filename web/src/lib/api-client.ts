@@ -937,6 +937,17 @@ export type CuriosityKeepingShape = {
   skipped_as_brushed_off: number;
 };
 
+/**
+ * Whether an Understand Stage Plan asked a question, whether its planner was
+ * asked again for asking twice in a row, and whether the reply was then told
+ * to ask nothing.
+ */
+export type StagePlanShape = {
+  asked_a_question: boolean;
+  asked_again: boolean;
+  told_to_ask_nothing: boolean;
+};
+
 /** One model call in a trace; `content` is null unless it was kept. */
 export type ModelCall = {
   id: string;
@@ -954,6 +965,7 @@ export type ModelCall = {
   check_in_shape: CheckInShape | null;
   casual_plan_shape: CasualPlanShape | null;
   curiosity_keeping_shape: CuriosityKeepingShape | null;
+  stage_plan_shape: StagePlanShape | null;
 };
 
 /** One Model Call Log trace with every call in it, in order. */
@@ -1050,7 +1062,8 @@ export type EvalName =
   | "reflect_stage_planner"
   | "act_stage_planner"
   | "curiosity_keeping"
-  | "check_in_opener";
+  | "check_in_opener"
+  | "knowledge_fit_check";
 
 /** An Eval and the cases a new run of it would run. */
 export type EvalSummary = { eval: EvalName; case_keys: string[] };

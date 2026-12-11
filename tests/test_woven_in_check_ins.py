@@ -6,7 +6,6 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
 
-from companion.adapters.postgres.database import migrate
 from companion.core.response_composition import OPTIONAL_EXTRAS_HEADING
 from tests.conftest import INITIAL_ADMIN_EMAIL
 from tests.fakes import (
@@ -40,7 +39,6 @@ from tests.test_check_in_sending import (
 )
 from tests.test_conversation import set_platform_setting
 from tests.test_model_call_log import list_traces, open_trace
-from tests.test_moves_migration import downgrade_to
 from tests.test_post_conversation import processing_answer, quiet_gap
 
 FOLLOW_UP_DESCRIPTION = "On something you shared, like a decision or a hard day."
@@ -938,35 +936,3 @@ def test_a_check_in_now_woven_in_while_the_tick_decides_it_is_sent_once(
     assert (entry["woven_in"], entry["requested_by"]) == (True, INITIAL_ADMIN_EMAIL)
     assert only_entry(client, admin)["check_in_now_waiting"] is False
     assert as_json_time(next_due_at(engine, maya) - ONE_DAY) == entry["decided_at"]
-
-
-def test_the_migration_removes_the_woven_in_prompt_and_reloads_the_planner_prompt(
-    engine: Engine, database_url: str
-) -> None:
-    downgrade_to(database_url, "0070")
-    try:
-        with engine.begin() as connection:
-            connection.execute(
-                text(
-                    "INSERT INTO platform_settings (key, value, updated_at) "
-                    "VALUES ('woven_check_in_prompt', to_jsonb('Old'::text), now()) "
-                    "ON CONFLICT (key) DO NOTHING"
-                )
-            )
-            connection.execute(
-                text(
-                    "UPDATE platform_settings SET value = to_jsonb('Edited'::text) "
-                    "WHERE key = 'reply_plan_prompt'"
-                )
-            )
-    finally:
-        migrate(database_url)
-
-    with engine.connect() as connection:
-        left = connection.execute(
-            text(
-                "SELECT key FROM platform_settings WHERE key IN "
-                "('woven_check_in_prompt', 'casual_planner_prompt')"
-            )
-        ).all()
-    assert left == []

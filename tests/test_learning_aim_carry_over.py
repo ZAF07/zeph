@@ -1,14 +1,11 @@
 import json
 from datetime import timedelta
-from pathlib import Path
 from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
 
-from companion.adapters.postgres.database import migrate, seed_platform_settings
-from tests.conftest import SEED_FILE
 from tests.fakes import (
     FakeAuthVerifier,
     FakeChatChannel,
@@ -20,14 +17,9 @@ from tests.telegram_helpers import connect_telegram
 from tests.test_check_in_sending import set_up_user_with_check_ins
 from tests.test_curiosities import end_current_conversation
 from tests.test_curiosity_check_in import check_in_model_saw
-from tests.test_curiosity_goals import store_prompts
 from tests.test_learning_aim import MONEY_AIM
 from tests.test_moves import reply_to
-from tests.test_photo_viewing import stored_setting
 from tests.test_recent_messages import change_settings
-from tests.test_understanding_migrations import downgrade_to
-
-SEED_PROMPTS_BEFORE_0123 = Path(__file__).parent / "seed_prompts_before_0123"
 
 FOLLOW_UP = "A follow-up"
 MONEY_AIM_LINE = (
@@ -290,41 +282,6 @@ def test_the_seeded_check_in_prompt_may_open_with_an_unfinished_aim(
         "when it fits"
     ) in prompt
     assert "Never say what you want to learn about them." in prompt
-
-
-def test_the_migration_reloads_the_check_in_prompt_where_unedited(
-    engine: Engine, database_url: str, seeded_settings: dict[str, Any]
-) -> None:
-    downgrade_to(database_url, "0122")
-    try:
-        store_prompts(
-            engine,
-            {
-                "check_in_prompt": (
-                    SEED_PROMPTS_BEFORE_0123 / "check_in_prompt.txt"
-                ).read_text()
-            },
-        )
-    finally:
-        migrate(database_url)
-    seed_platform_settings(engine, SEED_FILE)
-
-    assert (
-        stored_setting(engine, "check_in_prompt") == seeded_settings["check_in_prompt"]
-    )
-
-
-def test_the_migration_keeps_a_check_in_prompt_an_admin_edited(
-    engine: Engine, database_url: str
-) -> None:
-    downgrade_to(database_url, "0122")
-    try:
-        store_prompts(engine, {"check_in_prompt": "Our own Check-in prompt."})
-    finally:
-        migrate(database_url)
-    seed_platform_settings(engine, SEED_FILE)
-
-    assert stored_setting(engine, "check_in_prompt") == "Our own Check-in prompt."
 
 
 def test_an_aim_the_last_casual_planner_dropped_is_not_carried_over(

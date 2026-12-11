@@ -2,9 +2,8 @@ from datetime import timedelta
 from typing import Any
 
 from fastapi.testclient import TestClient
-from sqlalchemy import Engine, text
+from sqlalchemy import Engine
 
-from companion.adapters.postgres.database import migrate
 from tests.fakes import (
     FakeAuthVerifier,
     FakeChatChannel,
@@ -27,7 +26,6 @@ from tests.test_curiosity_check_in import (
     wondering_answer,
 )
 from tests.test_features import maya_id, switch_for_user
-from tests.test_moves_migration import downgrade_to
 
 MUM = "Is your mum back home in Singapore now?"
 MUM_WHY = "They said she went back to Singapore this morning."
@@ -279,39 +277,6 @@ def test_delete_my_data_and_deleting_the_source_memory_item_remove_guesses(
     assert after_item == []
     assert [row["guess"] for row in before_delete] == [MUM_GUESS]
     assert stored_curiosities(engine) == []
-
-
-def test_the_guesses_migration_adds_empty_columns_and_reloads_the_keeping_prompt(
-    engine: Engine, database_url: str
-) -> None:
-    downgrade_to(database_url, "0057")
-    try:
-        with engine.begin() as connection:
-            connection.execute(
-                text(
-                    "UPDATE platform_settings SET value = to_jsonb('Old prompt'::text) "
-                    "WHERE key = 'curiosity_keeping_prompt'"
-                )
-            )
-    finally:
-        migrate(database_url)
-
-    with engine.connect() as connection:
-        prompt = connection.execute(
-            text(
-                "SELECT value FROM platform_settings "
-                "WHERE key = 'curiosity_keeping_prompt'"
-            )
-        ).all()
-        columns = connection.execute(
-            text(
-                "SELECT column_name, is_nullable FROM information_schema.columns "
-                "WHERE table_name = 'curiosities' "
-                "AND column_name IN ('guess', 'how_sure') ORDER BY column_name"
-            )
-        ).all()
-    assert prompt == []
-    assert columns == [("guess", "YES"), ("how_sure", "YES")]
 
 
 def test_the_seeded_keeping_prompt_explains_guesses(

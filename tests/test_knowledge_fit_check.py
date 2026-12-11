@@ -2,6 +2,7 @@ from uuid import uuid4
 
 import pytest
 
+from companion.core.knowledge_cards import KnowledgeCard, build_card
 from companion.core.knowledge_fit_check import (
     MOST_FITS,
     describe_for_fit_check,
@@ -44,27 +45,35 @@ SHOULDS = entry(
 SCORE = entry("Keeping score", "Feeling you give more than you get.")
 
 
-def test_the_fit_check_reads_what_they_mean_their_message_and_numbered_items() -> None:
+def card(found: KnowledgeEntry) -> KnowledgeCard:
+    """Make the card of an entry."""
+    return KnowledgeCard(found, build_card(found))
+
+
+def test_the_fit_check_reads_what_they_go_through_and_numbered_cards() -> None:
     description = describe_for_fit_check(
-        "They hold their girlfriend to a standard they don't meet.",
-        ["Hmm", "say more"],
-        [SHOULDS, SCORE],
+        "They wonder if expecting friends to reach out is wrong.",
+        ["I shouldn't be setting expectations on them", "Gotta let them be"],
+        ["I'm still inconclusive", "if you can help then great"],
+        [card(SHOULDS), card(SCORE)],
     )
 
     assert description == (
-        "What they seem to mean: They hold their girlfriend to a standard they "
-        "don't meet.\n\n"
-        "Their latest message:\nHmm\nsay more\n\n"
+        "What they seem to mean: They wonder if expecting friends to reach out "
+        "is wrong.\n\n"
+        "Their texts just before, oldest first:\n"
+        "I shouldn't be setting expectations on them\nGotta let them be\n\n"
+        "Their latest message:\nI'm still inconclusive\nif you can help then "
+        "great\n\n"
         "Knowledge items:\n"
         '[1] "Should" statements (mechanism): Judging by how things should be. '
-        "When it fits: When they hold someone to a rule. When a result others "
-        "see as fine upsets them.\n"
+        "When it fits: When they hold someone to a rule.\n"
         "[2] Keeping score (mechanism): Feeling you give more than you get."
     )
 
 
-def test_with_no_they_mean_the_line_is_left_out() -> None:
-    description = describe_for_fit_check("", ["ok"], [SCORE])
+def test_with_no_they_mean_and_no_earlier_texts_those_parts_are_left_out() -> None:
+    description = describe_for_fit_check("", [], ["ok"], [card(SCORE)])
 
     assert description.startswith("Their latest message:\nok\n\n")
 

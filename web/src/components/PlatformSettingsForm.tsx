@@ -371,9 +371,9 @@ const fieldSections: {
         unit: "%",
       },
       {
-        key: "knowledge_stand_out_points",
-        label: "Knowledge stand-out points",
-        unit: "points",
+        key: "knowledge_cards_trim_past",
+        label: "Knowledge cards trimmed past",
+        unit: "items",
       },
     ],
   },

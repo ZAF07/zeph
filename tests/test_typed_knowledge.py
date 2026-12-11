@@ -352,7 +352,7 @@ def test_the_casual_planner_is_told_each_entrys_type_and_its_rule(
         "A mechanism is a possible why. Offer it as a question",
         "A concept is a way of seeing. Share it as one way to look at things; "
         "never preach it",
-        'A practice is something to try. Offer it as an invitation ("want to try...?")',
+        'offer it as an invitation ("want to try...?")',
     ):
         assert rule in prompt
     assert ", knowledge version " not in reply_call.instructions

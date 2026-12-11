@@ -196,7 +196,7 @@ def test_points_met_at_recognise_over_two_messages_recognise_it(
         step_check_answer("not_reached", None, None, ALL_THREE[2:]),
     )
 
-    assert "Recognition points still missing: Understands it" in (
+    assert "- Recognition point not yet shown: Understands it" in (
         world.chat_model.understand_stage_planner_calls[-1].history[0].text
     )
     assert stored_formulation(world.engine, formulation_id)["status"] == (

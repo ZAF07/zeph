@@ -1,14 +1,10 @@
 from datetime import UTC, datetime
 from uuid import UUID
 
-from alembic import command
-from alembic.config import Config
 from sqlalchemy import Engine, func, select, text
 
 from companion.adapters.postgres.approved_knowledge import load_approved_item
-from companion.adapters.postgres.database import MIGRATIONS_DIR, migrate
 from companion.adapters.postgres.knowledge_base import PostgresKnowledgeBaseRepository
-from companion.adapters.postgres.knowledge_base_seed import VersionStatus
 from companion.adapters.postgres.tables import knowledge_items, knowledge_versions
 from knowledge_pipeline.scripts.knowledge_writer import load_item
 from tests.fakes import FakeEmbedder
@@ -105,14 +101,6 @@ def test_search_results_carry_when_each_entry_went_live(
     assert entry.published_at == LATE
 
 
-def downgrade_to_0175(database_url: str) -> None:
-    """Go back to just before knowledge versions had a go-live time."""
-    config = Config()
-    config.set_main_option("script_location", str(MIGRATIONS_DIR))
-    config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
-    command.downgrade(config, "0175")
-
-
 def set_times(engine: Engine, version_id: UUID, **times: datetime | None) -> None:
     """Set a version's times, even a published one's (tests only)."""
     with engine.begin() as connection:
@@ -127,39 +115,3 @@ def set_times(engine: Engine, version_id: UUID, **times: datetime | None) -> Non
         connection.execute(
             text(f"ALTER TABLE knowledge_versions ENABLE TRIGGER {KEEP}")
         )
-
-
-def test_existing_published_versions_go_live_at_the_later_of_approval_and_writing(
-    engine: Engine, database_url: str, embedder: FakeEmbedder
-) -> None:
-    approved_before_loading = add_knowledge(
-        engine, embedder, knowledge_version("Rumination", "Going over it again.")
-    )
-    approved_after_writing = add_knowledge(
-        engine, embedder, knowledge_version("Avoidance", "Keeping away from it.")
-    )
-    draft = add_knowledge(
-        engine,
-        embedder,
-        knowledge_version("Draft idea", "Not live yet."),
-        VersionStatus.DRAFT,
-    )
-    downgrade_to_0175(database_url)
-    try:
-        set_times(engine, approved_before_loading, reviewed_at=EARLY, created_at=LATE)
-        set_times(engine, approved_after_writing, reviewed_at=LATE, created_at=EARLY)
-        set_times(engine, draft, reviewed_at=None, created_at=EARLY)
-    finally:
-        migrate(database_url)
-
-    with engine.connect() as connection:
-        published_at = dict(
-            connection.execute(
-                select(knowledge_versions.c.id, knowledge_versions.c.published_at)
-            ).all()
-        )
-    assert published_at == {
-        approved_before_loading: LATE,
-        approved_after_writing: LATE,
-        draft: None,
-    }

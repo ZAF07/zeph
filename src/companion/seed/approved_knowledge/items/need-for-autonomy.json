@@ -1,0 +1,1357 @@
+{
+  "framework": {
+    "slug": "motivation-research",
+    "name": "Motivation research",
+    "domain": "psychology",
+    "description": "Research on how people set, pursue and avoid goals, including achievement motivation, fear of failure and how plans turn intentions into action (for example Elliot, Conroy, Gollwitzer).",
+    "purpose": "Explain why people hold back from or stall on what they want, and offer tested ways to turn an intention into action.",
+    "limitations": "Findings are average effects from studies, often with students and short follow-ups; they do not say why one person acts as they do, and motives are inferred, not seen."
+  },
+  "item": {
+    "slug": "need-for-autonomy",
+    "name": "Needing to feel your life is your own (autonomy)",
+    "type": "construct"
+  },
+  "version": {
+    "definition": "In self-determination theory (a well-studied theory of what drives people), autonomy is a need everyone shares: to feel that what you do is willing and your own, not pushed on you. This item is about a lasting sense that the need is frustrated (feeling pressured, forced or controlled much of the time) and the ways a person reacts to that; it is not a wish for independence or for doing things alone.",
+    "explanation": "From the inside, life can feel like a list of things they have to do, set by a boss, a partner, family or their own strict rules, with little that feels chosen. Self-determination theory proposes that people react in different ways: some lose drive and feel low, some dig in or do the opposite of what is asked, and some chase things like money or status instead. In one set of studies, feeling short of autonomy went with wanting more of it, so they may talk about wanting more say over their own life. Zeph could explore which parts of life feel chosen and which feel forced, where the pressure seems to come from, and whether anything they do still feels like \"I want to\" rather than \"I have to\". It is worth asking first whether the pressure comes from a real situation, such as a controlling job, before treating it as a pattern in the person.",
+    "mechanism": "Self-determination theory proposes that when the need is frustrated, people react in ways that can help in the moment but leave the frustration in place. Pushing back or doing the opposite of what is asked can feel like taking some freedom back, yet in one two-year study of teenagers, blunt defiance was followed by feeling less that their actions were their own, while feeling willing went with less defiance later. Rigid self-made routines, or chasing money, image or status, may stand in for what is missing without meeting the need, on the theory's account. These are proposed links from mostly questionnaire studies, not proven causes.",
+    "components": [
+      {
+        "name": "Feeling pressured or forced",
+        "description": "Much of what they do feels like \"I have to\": forced into things they wouldn't choose, pushed to do too much, days like a chain of obligations."
+      },
+      {
+        "name": "Direct costs",
+        "description": "The theory proposes that frustration can drain motivation and bring distress."
+      },
+      {
+        "name": "Pushing back or holding on tight",
+        "description": "The theory proposes some people compensate by doing the opposite of what is asked, or by keeping rigid self-made rules and routines."
+      },
+      {
+        "name": "Chasing substitutes",
+        "description": "The theory proposes some people go after money, popularity, image or status in place of feeling that their life is their own."
+      }
+    ],
+    "indicators": [
+      "says most of what they do feels like \"I have to\", or that their days are a chain of obligations",
+      "says they feel forced into things at work or at home that they would never choose for themselves",
+      "says they are pushed to do too much by a boss, a partner or family, and that none of it feels like their choice",
+      "digs in or does the opposite when told what to do, then says they might have agreed if they had been asked",
+      "says they want more say over their own life, right after describing how controlled they feel",
+      "says they feel drained because someone else decides everything at work, and that the same \"no say\" feeling shows up in other parts of life too"
+    ],
+    "applicability": [
+      "When someone describes much of life as obligations set by others (\"I have to\", \"I have no choice\", \"it's never my call\") at work, at home or in a relationship.",
+      "When they chafe at a job or a relationship where someone else decides everything. In work studies, feeling autonomous is linked with more job satisfaction and engagement and less burnout and wish to quit, and managers who support autonomy are linked with better well-being. These are links in adults' present lives: they describe the setting now, not where a pattern came from.",
+      "When they describe actively feeling forced or controlled, not just a week that felt dull: the theory treats feeling forced as stronger and more harmful than simply not feeling especially free.",
+      "When they keep pushing back against pressure and the pushing back doesn't seem to leave them feeling any freer.",
+      "When they say they want more freedom or more say over their life: explore what feels controlled now, without assuming they need to leave a job, a partner or a family.",
+      "Ask about where it came from (the origins) only if the person brings up their own past."
+    ],
+    "limitations": [
+      "A common mistake is to think autonomy means not needing anyone or doing everything yourself. In self-determination theory, people can be autonomous while willingly relying on others or following their advice, and autonomy goes along with closeness. It is not the same as avoidant attachment or plain independence.",
+      "How this develops is only partly known. The studies behind the origins are short-term, rely mostly on young people's own views of their parents, and show links, not causes. Influence runs both ways: a child's defiance or withdrawal can draw more control from parents. Rousseau's and Mill's accounts are views, not findings. Zeph offers the listed routes only as possibilities, only if the person raises their past, and never blames parents.",
+      "Whether autonomy matters the same in every culture is debated. Large reviews link it with well-being in East Asian and Western samples alike, but the size of the link varies by region, and one study found Asian American children most motivated when trusted adults or peers chose for them. Someone who willingly lets family guide their choices may not be frustrated at all; Zeph should not treat that as a problem.",
+      "Whether some people need autonomy more than others is contested: the theory's own review says differences matter only a little, but two studies found people with a weak unconscious autonomy motive gained less from feeling autonomous. Zeph should not tell someone they \"have a high need for autonomy\"; it can talk about what feels controlled instead.",
+      "Feeling controlled may simply reflect a controlling situation: a micromanaging boss, a partner who decides everything, money pressures or caring duties. Many \"have to\"s are ordinary duties that most people would find hard. Zeph should not turn a fair complaint about a setting into a fixed trait of the person.",
+      "Wanting money or status, or keeping firm routines, is ordinary and has many reasons. The theory's grouping of reactions (losing drive, pushing back or rigid routines, chasing substitutes) is proposed, not tested in one person. Zeph considers these part of this item only when the person links them to feeling controlled.",
+      "Can look like contingent self-worth or perfectionism: rigid rules and \"I have to\" pressure also show up when someone feels they must earn their worth. The theory sees rigid routines as one possible reaction to feeling controlled. If the person's \"have to\" is about proving they are good enough, those items may fit better.",
+      "Not the same as one flash of pushback. Reactance theory holds that a specific threat to a freedom sets off a short urge to win it back, often by wanting the forbidden thing more. One \"don't tell me what to do\" moment is ordinary; this item is about a lasting feeling of being controlled.",
+      "Fighting control head-on is not a reliable way back to feeling free: in one two-year study of Belgian teenagers, blunt defiance of parents was followed by feeling less that their actions were their own. Adults were not studied, so Zeph treats this as a possibility, not a rule.",
+      "Not the same as feeling in control of outcomes (locus of control). Feeling able to affect results is closer to the theory's need to feel capable. It also differs from the older personality idea of a learned \"need for autonomy\" that people have in different amounts.",
+      "Nearly all this research uses questionnaires, often at one point in time, and much comes from the theory's founders and their network. An independent work review found some of the needs' links statistically real but too small to matter much in practice."
+    ],
+    "aliases": [
+      "autonomy",
+      "need for autonomy",
+      "autonomy need frustration",
+      "feeling controlled",
+      "feeling like I have no choice",
+      "wanting to feel free",
+      "self-determination"
+    ],
+    "origins": [
+      {
+        "route": "Psychologically controlling parenting in the early teens",
+        "looked_like": "A parent may have used guilt, gone cold or withdrawn affection when the teen disagreed, or pried into their private life; teens who saw a parent this way tended, slightly, to hold their own view less in disagreements later, or to feel more pressured.",
+        "fact_check_id": "FC-017"
+      },
+      {
+        "route": "Love that depended on meeting expectations",
+        "looked_like": "Warmth and approval at home may have come mainly after good marks or sport results, hiding feelings or helping others; people who remember this often describe doing things because they \"have to\" and feeling resentful toward their parents.",
+        "fact_check_id": "FC-018"
+      },
+      {
+        "route": "A cycle of blunt defiance in the teen years",
+        "looked_like": "As a teenager they may have met rules by flatly rejecting them, and over a couple of years fighting control can drift into feeling less that what they do reflects their own values; feeling willing can also go with less defiance later.",
+        "fact_check_id": "FC-008"
+      },
+      {
+        "route": "On Rousseau's view, a childhood ruled by other people's wills",
+        "looked_like": "On Rousseau's view in Emile, a child bound by adults' commands and wills, rather than by the real limits of things, is harmed; on that view a home built on obedience and domineering adults could be where this started.",
+        "fact_check_id": "FC-022"
+      },
+      {
+        "route": "On Mill's view, a life planned by custom or by others",
+        "looked_like": "On Mill's view in On Liberty, someone whose plan of life was chosen for them, by custom or by the people around them, got little practice in choosing, so their power to choose for themselves had little chance to grow.",
+        "fact_check_id": "FC-023"
+      }
+    ],
+    "content": {}
+  },
+  "links": {},
+  "sources": [
+    {
+      "key": "deci-ryan-2000",
+      "title": "The \"What\" and \"Why\" of Goal Pursuits: Human Needs and the Self-Determination of Behavior",
+      "authors": [
+        "Edward L. Deci",
+        "Richard M. Ryan"
+      ],
+      "publication_year": 2000,
+      "type": "journal_article",
+      "doi": "10.1207/S15327965PLI1104_01",
+      "url": "https://doi.org/10.1207/S15327965PLI1104_01",
+      "publisher": "Informa UK Limited",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Inquiry",
+        "volume": "11",
+        "issue": "4",
+        "pages": "227-268"
+      }
+    },
+    {
+      "key": "vansteenkiste-2020",
+      "title": "Basic psychological need theory: Advancements, critical themes, and future directions",
+      "authors": [
+        "Maarten Vansteenkiste",
+        "Richard M. Ryan",
+        "Bart Soenens"
+      ],
+      "publication_year": 2020,
+      "type": "review",
+      "doi": "10.1007/s11031-019-09818-1",
+      "url": "https://doi.org/10.1007/s11031-019-09818-1",
+      "publisher": "Springer Science and Business Media LLC",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Motivation and Emotion",
+        "volume": "44",
+        "issue": "1",
+        "pages": "1-31",
+        "read_via": "author copy"
+      }
+    },
+    {
+      "key": "van-den-broeck-2016",
+      "title": "A Review of Self-Determination Theory's Basic Psychological Needs at Work",
+      "authors": [
+        "Anja Van den Broeck",
+        "D. Lance Ferris",
+        "Chu-Hsiang Chang",
+        "Christopher C. Rosen"
+      ],
+      "publication_year": 2016,
+      "type": "meta_analysis",
+      "doi": "10.1177/0149206316632058",
+      "url": "https://doi.org/10.1177/0149206316632058",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Management",
+        "volume": "42",
+        "issue": "5",
+        "pages": "1195-1229",
+        "read_via": "author copy on lirias.kuleuven.be"
+      }
+    },
+    {
+      "key": "soenens-2007",
+      "title": "Conceptualizing parental autonomy support: Adolescent perceptions of promotion of independence versus promotion of volitional functioning",
+      "authors": [
+        "Bart Soenens",
+        "Maarten Vansteenkiste",
+        "Willy Lens",
+        "Koen Luyckx",
+        "Luc Goossens",
+        "Wim Beyers",
+        "Richard M. Ryan"
+      ],
+      "publication_year": 2007,
+      "type": "journal_article",
+      "doi": "10.1037/0012-1649.43.3.633",
+      "url": "https://doi.org/10.1037/0012-1649.43.3.633",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Developmental Psychology",
+        "volume": "43",
+        "issue": "3",
+        "pages": "633-646"
+      }
+    },
+    {
+      "key": "bartholomew-2011",
+      "title": "Self-Determination Theory and Diminished Functioning",
+      "authors": [
+        "Kimberley J. Bartholomew",
+        "Nikos Ntoumanis",
+        "Richard M. Ryan",
+        "Jos A. Bosch",
+        "Cecilie Thøgersen-Ntoumani"
+      ],
+      "publication_year": 2011,
+      "type": "journal_article",
+      "doi": "10.1177/0146167211413125",
+      "url": "https://doi.org/10.1177/0146167211413125",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin",
+        "volume": "37",
+        "issue": "11",
+        "pages": "1459-1473",
+        "subtitle": "The Role of Interpersonal Control and Psychological Need Thwarting"
+      }
+    },
+    {
+      "key": "bpnsfs-manual-2020",
+      "title": "Manual of the Basic Psychological Need Satisfaction and Frustration Scale (BPNSFS)",
+      "authors": [
+        "J. Van der Kaap-Deeder",
+        "Bart Soenens",
+        "Richard M. Ryan",
+        "Maarten Vansteenkiste"
+      ],
+      "publication_year": 2020,
+      "type": "website",
+      "doi": null,
+      "url": "https://selfdeterminationtheory.org/wp-content/uploads/2022/02/BPNSFS_Complete_2020.pdf",
+      "publisher": "Ghent University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "selfdeterminationtheory.org",
+        "author_note": "The manual's own citation gives the first author only as J. Van der Kaap-Deeder.",
+        "interest_note": "The scale manual of the theory's founders' group; used only for the wording of everyday signs."
+      }
+    },
+    {
+      "key": "rosenberg-siegel-2018",
+      "title": "A 50-year review of psychological reactance theory: Do not read this article",
+      "authors": [
+        "Benjamin D. Rosenberg",
+        "Jason T. Siegel"
+      ],
+      "publication_year": 2018,
+      "type": "review",
+      "doi": "10.1037/mot0000091",
+      "url": "https://doi.org/10.1037/mot0000091",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Motivation Science",
+        "volume": "4",
+        "issue": "4",
+        "pages": "281-300"
+      }
+    },
+    {
+      "key": "steindl-2015",
+      "title": "Understanding Psychological Reactance",
+      "authors": [
+        "Christina Steindl",
+        "Eva Jonas",
+        "Sandra Sittenthaler",
+        "Eva Traut-Mattausch",
+        "Jeff Greenberg"
+      ],
+      "publication_year": 2015,
+      "type": "review",
+      "doi": "10.1027/2151-2604/a000222",
+      "url": "https://doi.org/10.1027/2151-2604/a000222",
+      "publisher": "Hogrefe Publishing Group",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Zeitschrift für Psychologie",
+        "volume": "223",
+        "issue": "4",
+        "pages": "205-214",
+        "subtitle": "New Developments and Findings"
+      }
+    },
+    {
+      "key": "sheldon-gunz-2009",
+      "title": "Psychological Needs as Basic Motives, Not Just Experiential Requirements",
+      "authors": [
+        "Kennon M. Sheldon",
+        "Alexander Gunz"
+      ],
+      "publication_year": 2009,
+      "type": "journal_article",
+      "doi": "10.1111/j.1467-6494.2009.00589.x",
+      "url": "https://doi.org/10.1111/j.1467-6494.2009.00589.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality",
+        "volume": "77",
+        "issue": "5",
+        "pages": "1467-1492"
+      }
+    },
+    {
+      "key": "van-petegem-2015-defiance",
+      "title": "Examining the longitudinal association between oppositional defiance and autonomy in adolescence",
+      "authors": [
+        "Stijn Van Petegem",
+        "Maarten Vansteenkiste",
+        "Bart Soenens",
+        "Wim Beyers",
+        "Nathalie Aelterman"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1037/a0038374",
+      "url": "https://doi.org/10.1037/a0038374",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Developmental Psychology",
+        "volume": "51",
+        "issue": "1",
+        "pages": "67-74",
+        "read_via": "author copy, Ghent University"
+      }
+    },
+    {
+      "key": "slemp-2018",
+      "title": "Leader autonomy support in the workplace: A meta-analytic review",
+      "authors": [
+        "Gavin R. Slemp",
+        "Margaret L. Kern",
+        "Kent J. Patrick",
+        "Richard M. Ryan"
+      ],
+      "publication_year": 2018,
+      "type": "meta_analysis",
+      "doi": "10.1007/s11031-018-9698-y",
+      "url": "https://doi.org/10.1007/s11031-018-9698-y",
+      "publisher": "Springer Science and Business Media LLC",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Motivation and Emotion",
+        "volume": "42",
+        "issue": "5",
+        "pages": "706-724"
+      }
+    },
+    {
+      "key": "iyengar-lepper-1999",
+      "title": "Rethinking the value of choice: A cultural perspective on intrinsic motivation",
+      "authors": [
+        "Sheena S. Iyengar",
+        "Mark R. Lepper"
+      ],
+      "publication_year": 1999,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.76.3.349",
+      "url": "https://doi.org/10.1037/0022-3514.76.3.349",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology",
+        "volume": "76",
+        "issue": "3",
+        "pages": "349-366"
+      }
+    },
+    {
+      "key": "vite-2024",
+      "title": "Relationships Between Experiences of Autonomy and Well(Ill)-Being for K-12 Youth: A Meta-Analysis",
+      "authors": [
+        "Amanda Vite",
+        "Erika A. Patall",
+        "Man Chen"
+      ],
+      "publication_year": 2024,
+      "type": "meta_analysis",
+      "doi": "10.1007/s10648-024-09967-x",
+      "url": "https://doi.org/10.1007/s10648-024-09967-x",
+      "publisher": "Springer Science and Business Media LLC",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Educational Psychology Review",
+        "volume": "36",
+        "issue": "4"
+      }
+    },
+    {
+      "key": "chirkov-2003",
+      "title": "Differentiating autonomy from individualism and independence: A self-determination theory perspective on internalization of cultural orientations and well-being",
+      "authors": [
+        "Valery Chirkov",
+        "Richard M. Ryan",
+        "Youngmee Kim",
+        "Ulas Kaplan"
+      ],
+      "publication_year": 2003,
+      "type": "journal_article",
+      "doi": "10.1037/0022-3514.84.1.97",
+      "url": "https://doi.org/10.1037/0022-3514.84.1.97",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality and Social Psychology",
+        "volume": "84",
+        "issue": "1",
+        "pages": "97-110",
+        "read_via": "as summarised in Vansteenkiste, Ryan and Soenens 2020, p. 17"
+      }
+    },
+    {
+      "key": "schuler-2016",
+      "title": "Do Some People Need Autonomy More Than Others? Implicit Dispositions Toward Autonomy Moderate the Effects of Felt Autonomy on Well-Being",
+      "authors": [
+        "Julia Schüler",
+        "Kennon M. Sheldon",
+        "Mike Prentice",
+        "Marc Halusic"
+      ],
+      "publication_year": 2016,
+      "type": "journal_article",
+      "doi": "10.1111/jopy.12133",
+      "url": "https://doi.org/10.1111/jopy.12133",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality",
+        "volume": "84",
+        "issue": "1",
+        "pages": "5-20",
+        "read_via": "author copy",
+        "year_note": "Published online in 2014; the year given is the print issue (volume 84, issue 1, 2016)."
+      }
+    },
+    {
+      "key": "vasquez-2016",
+      "title": "Parent Autonomy Support, Academic Achievement, and Psychosocial Functioning: a Meta-analysis of Research",
+      "authors": [
+        "Ariana C. Vasquez",
+        "Erika A. Patall",
+        "Carlton J. Fong",
+        "Andrew S. Corrigan",
+        "Lisa Pine"
+      ],
+      "publication_year": 2016,
+      "type": "meta_analysis",
+      "doi": "10.1007/s10648-015-9329-z",
+      "url": "https://doi.org/10.1007/s10648-015-9329-z",
+      "publisher": "Springer Science and Business Media LLC",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Educational Psychology Review",
+        "volume": "28",
+        "issue": "3",
+        "pages": "605-644",
+        "read_via": "author copy"
+      }
+    },
+    {
+      "key": "hare-2015",
+      "title": "Undermining Adolescent Autonomy With Parents and Peers: The Enduring Implications of Psychologically Controlling Parenting",
+      "authors": [
+        "Amanda L. Hare",
+        "David E. Szwedo",
+        "Megan M. Schad",
+        "Joseph P. Allen"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1111/jora.12167",
+      "url": "https://doi.org/10.1111/jora.12167",
+      "publisher": "Wiley",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Research on Adolescence",
+        "volume": "25",
+        "issue": "4",
+        "pages": "739-752",
+        "read_via": "PMC4715895"
+      }
+    },
+    {
+      "key": "wang-liu-2026",
+      "title": "Divergent Mechanisms Linking Parental Psychological Control to Perfectionism Among Adolescents: The Longitudinal Role of Need Frustration",
+      "authors": [
+        "Binxu Wang",
+        "Yan Liu"
+      ],
+      "publication_year": 2026,
+      "type": "journal_article",
+      "doi": "10.3390/bs16071145",
+      "url": "https://doi.org/10.3390/bs16071145",
+      "publisher": "MDPI AG",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavioral Sciences",
+        "volume": "16",
+        "issue": "7",
+        "pages": "1145"
+      }
+    },
+    {
+      "key": "van-petegem-2015-rebels",
+      "title": "Rebels With a Cause? Adolescent Defiance From the Perspective of Reactance Theory and Self-Determination Theory",
+      "authors": [
+        "Stijn Van Petegem",
+        "Bart Soenens",
+        "Maarten Vansteenkiste",
+        "Wim Beyers"
+      ],
+      "publication_year": 2015,
+      "type": "journal_article",
+      "doi": "10.1111/cdev.12355",
+      "url": "https://doi.org/10.1111/cdev.12355",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Child Development",
+        "volume": "86",
+        "issue": "3",
+        "pages": "903-918"
+      }
+    },
+    {
+      "key": "assor-2004",
+      "title": "The Emotional Costs of Parents' Conditional Regard: A Self-Determination Theory Analysis",
+      "authors": [
+        "Avi Assor",
+        "Guy Roth",
+        "Edward L. Deci"
+      ],
+      "publication_year": 2004,
+      "type": "journal_article",
+      "doi": "10.1111/j.0022-3506.2004.00256.x",
+      "url": "https://doi.org/10.1111/j.0022-3506.2004.00256.x",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Personality",
+        "volume": "72",
+        "issue": "1",
+        "pages": "47-88"
+      }
+    },
+    {
+      "key": "bradshaw-2025",
+      "title": "Disentangling autonomy-supportive and psychologically controlling parenting: A meta-analysis of self-determination theory's dual process model across cultures",
+      "authors": [
+        "Emma L. Bradshaw",
+        "Jasper J. Duineveld",
+        "James H. Conigrave",
+        "Ben A. Steward",
+        "Kelly A. Ferber",
+        "Mireille Joussemet",
+        "Philip D. Parker",
+        "Richard M. Ryan"
+      ],
+      "publication_year": 2025,
+      "type": "meta_analysis",
+      "doi": "10.1037/amp0001389",
+      "url": "https://doi.org/10.1037/amp0001389",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "American Psychologist",
+        "volume": "80",
+        "issue": "6",
+        "pages": "879-895"
+      }
+    },
+    {
+      "key": "church-2013",
+      "title": "Need Satisfaction and Well-Being",
+      "authors": [
+        "A. Timothy Church",
+        "Marcia S. Katigbak",
+        "Kenneth D. Locke",
+        "Hengsheng Zhang",
+        "Jiliang Shen",
+        "José de Jesús Vargas-Flores",
+        "Joselina Ibáñez-Reyes",
+        "Junko Tanaka-Matsumi",
+        "Guy J. Curtis",
+        "Helena F. Cabrera",
+        "Khairul A. Mastor",
+        "Juan M. Alvarez",
+        "Fernando A. Ortiz",
+        "Jean-Yves R. Simon",
+        "Charles M. Ching"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1177/0022022112466590",
+      "url": "https://doi.org/10.1177/0022022112466590",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Cross-Cultural Psychology",
+        "volume": "44",
+        "issue": "4",
+        "pages": "507-534",
+        "subtitle": "Testing Self-Determination Theory in Eight Cultures"
+      }
+    },
+    {
+      "key": "rousseau-emile",
+      "title": "Emile, or Education (tr. Barbara Foxley)",
+      "authors": [
+        "Jean-Jacques Rousseau"
+      ],
+      "publication_year": 1911,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.gutenberg.org/ebooks/5427",
+      "publisher": "J. M. Dent & Sons (Everyman)",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Barbara Foxley",
+        "original_year": "1762",
+        "read_via": "Project Gutenberg"
+      }
+    },
+    {
+      "key": "bertram-sep-rousseau",
+      "title": "Jean Jacques Rousseau",
+      "authors": [
+        "Christopher Bertram"
+      ],
+      "publication_year": 2023,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/rousseau/",
+      "publisher": "Stanford University",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2010-09-27",
+        "entry_updated": "2023-04-21"
+      }
+    },
+    {
+      "key": "mill-on-liberty",
+      "title": "On Liberty",
+      "authors": [
+        "John Stuart Mill"
+      ],
+      "publication_year": 1859,
+      "type": "book",
+      "doi": null,
+      "url": "https://www.gutenberg.org/ebooks/34901",
+      "publisher": "Project Gutenberg",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "Public-domain text, read on Project Gutenberg.",
+        "original_year": "1859"
+      }
+    },
+    {
+      "key": "sep-mill",
+      "title": "Mill's Moral and Political Philosophy",
+      "authors": [
+        "David Brink"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/mill-moral-political/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Stanford Encyclopedia of Philosophy",
+        "first_published": "2007",
+        "entry_updated": "2026-10-04"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "In self-determination theory, autonomy is the experience of acting willingly. When the need is met, what you do, think and feel feels your own; when it is frustrated, you feel pressure and often conflict, like being pushed where you don't want to go.",
+      "scope": "Self-determination theory's definition, shared by its founders and an independent work-psychology team.",
+      "limitations": [
+        "Other traditions use \"autonomy\" differently, for example as independence or as a learned motive."
+      ],
+      "evidence": [
+        {
+          "source": "vansteenkiste-2020",
+          "stance": "supports",
+          "source_locator": "p. 2",
+          "evidence_summary": "Defines autonomy as volition and willingness; frustration brings pressure and conflict.",
+          "source_excerpt": "Autonomy refers to the experience of volition and willingness."
+        },
+        {
+          "source": "deci-ryan-2000",
+          "stance": "supports",
+          "source_locator": "p. 231",
+          "evidence_summary": "The founders describe autonomy as integration and freedom.",
+          "source_excerpt": "autonomy concerns the experience of integration and freedom"
+        },
+        {
+          "source": "van-den-broeck-2016",
+          "stance": "supports",
+          "source_locator": "Basic psychological needs section",
+          "evidence_summary": "An independent team gives the same definition: acting with ownership and feeling psychologically free.",
+          "source_excerpt": "being the origin of one's actions rather than being pushed and pulled around by external forces"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "Self-determination theory counts autonomy as one of three basic needs, with feeling capable (competence) and feeling connected (relatedness). The theory holds these are inborn needs everyone shares, not preferences only some people have.",
+      "scope": "What the theory holds; whether autonomy matters equally for everyone is debated.",
+      "limitations": [
+        "\"Inborn and shared by all\" is the theory's position, not a settled fact about human nature."
+      ],
+      "evidence": [
+        {
+          "source": "deci-ryan-2000",
+          "stance": "supports",
+          "source_locator": "pp. 227-229",
+          "evidence_summary": "Names innate needs for competence, autonomy and relatedness, unlike Murray's acquired needs.",
+          "source_excerpt": "innate psychological needs for competence, autonomy, and relatedness"
+        },
+        {
+          "source": "vansteenkiste-2020",
+          "stance": "supports",
+          "source_locator": "p. 17",
+          "evidence_summary": "Says the theory conceives autonomy as a universal need.",
+          "source_excerpt": "by conceiving autonomy as a universal psychological need"
+        },
+        {
+          "source": "van-den-broeck-2016",
+          "stance": "supports",
+          "source_locator": "Basic psychological needs section",
+          "evidence_summary": "Independent team: the theory treats basic needs as innate and necessary for growth and well-being.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "definition",
+      "epistemic_status": "well_established",
+      "statement": "In self-determination theory, autonomy is not independence or doing things alone. It means acting from a sense of choice, which can include willingly following someone's advice or request.",
+      "scope": "The theory's definition; the teen evidence comes mostly from the Ghent group, with an independent work team agreeing.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "deci-ryan-2000",
+          "stance": "supports",
+          "source_locator": "p. 231",
+          "evidence_summary": "Autonomy is often wrongly equated with independence or individualism.",
+          "source_excerpt": "is often incorrectly equated with the ideas of internal locus of control, independence, or individualism"
+        },
+        {
+          "source": "vansteenkiste-2020",
+          "stance": "supports",
+          "source_locator": "p. 17",
+          "evidence_summary": "Volition can include independent action or willingly relying on others.",
+          "source_excerpt": "a willing dependency on others for inputs and guidance"
+        },
+        {
+          "source": "van-den-broeck-2016",
+          "stance": "supports",
+          "source_locator": "Basic psychological needs section",
+          "evidence_summary": "The need is to act with choice, even when complying with others' wishes.",
+          "source_excerpt": "even if doing so means complying with the wishes of others"
+        },
+        {
+          "source": "soenens-2007",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across three studies, promoting volition predicted teens' adjustment more strongly than promoting independence.",
+          "source_excerpt": "was a stronger predictor of adjustment"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "Self-determination theory separates not feeling especially free from actively feeling forced or controlled; it sees the second as a stronger and more harmful experience.",
+      "scope": "Mainly studies from the theory's own network, using questionnaires, in adults and athletes.",
+      "limitations": [
+        "The scale used to measure it comes from the theory's founders' group."
+      ],
+      "evidence": [
+        {
+          "source": "vansteenkiste-2020",
+          "stance": "supports",
+          "source_locator": "p. 2",
+          "evidence_summary": "Frustration is a stronger, more threatening experience than the absence of satisfaction.",
+          "source_excerpt": "frustration representing a stronger and more threatening experience than the mere absence of its fulfilment"
+        },
+        {
+          "source": "bartholomew-2011",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Need thwarting was better predicted by coach control and more consistently predicted poor outcomes than low satisfaction.",
+          "source_excerpt": null
+        },
+        {
+          "source": "bpnsfs-manual-2020",
+          "stance": "supports",
+          "source_locator": "pp. 24-25, English adult version",
+          "evidence_summary": "The scale has separate frustration items, such as feeling forced and pressured.",
+          "source_excerpt": "I feel forced to do many things I wouldn't choose to do."
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-032",
+      "type": "definition",
+      "epistemic_status": "supported",
+      "statement": "The standard scale words adult autonomy frustration this way: most of what you do feels like \"I have to\"; you feel forced to do things you wouldn't choose; you feel pressured to do too much; your days feel like a chain of obligations.",
+      "scope": "Adults; the scale works the same way in Chinese, Belgian, American and Peruvian university students.",
+      "limitations": [
+        "Scale items from the theory's founders' group."
+      ],
+      "evidence": [
+        {
+          "source": "bpnsfs-manual-2020",
+          "stance": "supports",
+          "source_locator": "pp. 24-25, items 2, 8, 14, 20",
+          "evidence_summary": "The four autonomy frustration items of the adult scale.",
+          "source_excerpt": "My daily activities feel like a chain of obligations."
+        },
+        {
+          "source": "vansteenkiste-2020",
+          "stance": "supports",
+          "source_locator": "p. 17",
+          "evidence_summary": "Reports the scale measures the same thing across four countries.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "mechanism",
+      "epistemic_status": "supported",
+      "statement": "Self-determination theory proposes three reactions to a frustrated need: direct costs (losing motivation, distress), compensation (rigid self-made routines, or doing the opposite of what is asked) and substitutes (chasing money, image or status instead).",
+      "scope": "A grouping proposed by the theory's authors; each part rests on a few mostly correlational studies.",
+      "limitations": [
+        "A theoretical grouping, not a tested model of one person's reactions."
+      ],
+      "evidence": [
+        {
+          "source": "vansteenkiste-2020",
+          "stance": "supports",
+          "source_locator": "pp. 10-11",
+          "evidence_summary": "Describes rigid behaviour, oppositional defiance and need substitutes such as materialism and fame.",
+          "source_excerpt": "oppositional defiance, thereby doing the opposite of what is requested"
+        },
+        {
+          "source": "van-petegem-2015-defiance",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defiance predicted later drops in volition, supporting the defiance strand.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "mechanism",
+      "epistemic_status": "well_established",
+      "statement": "Reactance theory holds that when a freedom is threatened or taken away, people feel a pull to win it back, often by wanting or doing the forbidden thing more.",
+      "scope": "Short-term reactions to a specific threat, in many experiments.",
+      "limitations": [
+        "Reactance is short and tied to one threat; it is not the same as a lasting feeling of being controlled."
+      ],
+      "evidence": [
+        {
+          "source": "rosenberg-siegel-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Fifty-year review: threats to freedom cause reactance, which drives restoring the freedom.",
+          "source_excerpt": "a motivational state that drives freedom restoration"
+        },
+        {
+          "source": "steindl-2015",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Review of reactance research on what happens when freedoms are threatened.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "In one set of three studies (one at a single time, one experiment, one over time), feeling short of autonomy went with a stronger wish for it; having plenty of autonomy did not lower the wish.",
+      "scope": "One paper, student samples.",
+      "limitations": [
+        "It measured wanting autonomy, not plans or fantasies of escaping a job or a life."
+      ],
+      "evidence": [
+        {
+          "source": "sheldon-gunz-2009",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Felt deficits in each need aroused desire for it; a surplus did not reduce desire.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "In 387 Belgian teenagers followed for two years, bluntly rejecting parents' rules predicted later drops in feeling that what they did reflected their own values, while feeling willing predicted less defiance later.",
+      "scope": "Belgian teenagers aged 14 to 20; one study, two time points.",
+      "limitations": [
+        "Self-report, one research group, not yet repeated by an independent team.",
+        "Defiance can also draw more control from parents, so the cycle runs both ways."
+      ],
+      "evidence": [
+        {
+          "source": "van-petegem-2015-defiance",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Two-wave study: defiance predicted lower volition later, and volition predicted lower defiance.",
+          "source_excerpt": "oppositional defiance predicted … decreases in volitional functioning across time"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "A meta-analysis of work studies found feeling autonomous linked with job satisfaction and engagement (both r = .54), and with less burnout (r = −.50) and less wish to quit (r = −.31).",
+      "scope": "Employees; dozens of studies (26 to 50 per outcome), pooled.",
+      "limitations": [
+        "Questionnaire links, mostly at one time; they do not show cause."
+      ],
+      "evidence": [
+        {
+          "source": "van-den-broeck-2016",
+          "stance": "supports",
+          "source_locator": "Table 5",
+          "evidence_summary": "Pooled correlations of autonomy with engagement, burnout, job satisfaction and turnover intentions.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Across 72 studies (32,870 people), employees who saw their managers as supporting their autonomy reported more self-driven motivation, more need satisfaction and well-being, and less distress; the links did not differ by country.",
+      "scope": "Employees in many countries.",
+      "limitations": [
+        "Both manager support and outcomes are self-reported, mostly at one time."
+      ],
+      "evidence": [
+        {
+          "source": "slemp-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Leader autonomy support linked with needs and well-being and negatively with distress; not moderated by country.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "finding",
+      "epistemic_status": "supported",
+      "statement": "Controlling parenting in the early teens (guilt, withdrawing love, prying) is linked to later autonomy problems: in US teens it predicted holding their own view less at 16, and in Chinese teens more autonomy frustration six months on. Effects were small.",
+      "scope": "Two longitudinal studies from unrelated labs: 184 US teens and 1,432 Chinese teens; a Belgian four-study paper agrees.",
+      "limitations": [
+        "Parenting is the teen's own report; the US study lost a quarter of its sample; the Chinese effect held between people, not within a person over time; neither shows cause."
+      ],
+      "evidence": [
+        {
+          "source": "hare-2015",
+          "stance": "supports",
+          "source_locator": "Results and Discussion",
+          "evidence_summary": "Maternal psychological control at 13 predicted relative declines in observed autonomy with mother and a close friend at 16; small effects.",
+          "source_excerpt": "of relatively small magnitude"
+        },
+        {
+          "source": "wang-liu-2026",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Parental psychological control predicted later autonomy frustration in three waves six months apart.",
+          "source_excerpt": null
+        },
+        {
+          "source": "van-petegem-2015-rebels",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Across four studies, controlling parenting related to autonomy frustration and reactance.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-018",
+      "type": "finding",
+      "epistemic_status": "emerging",
+      "statement": "College students who said their parents gave love and approval mainly when they met expectations (in school, sport, hiding feelings or helping others) reported more inner \"I have to\" pressure, more resentment of their parents and a more up-and-down self-esteem.",
+      "scope": "College students describing their parents, at one time; one paper.",
+      "limitations": [
+        "Rests on how people remember or describe their parents, so it shows a possible route, not a cause."
+      ],
+      "evidence": [
+        {
+          "source": "assor-2004",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Perceived conditional regard related to inner compulsion, self-esteem swings and resentment of parents.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "finding",
+      "epistemic_status": "theoretical",
+      "statement": "On Rousseau's view in Emile, depending on things (natural limits) does no harm to freedom, but depending on other people's wills breeds vice; he would raise a child with \"no question of obedience for him or tyranny for you\".",
+      "scope": "A philosopher's view, not a finding.",
+      "limitations": [
+        "Rousseau's own tutor secretly arranges the child's world, so the freedom he describes is staged."
+      ],
+      "evidence": [
+        {
+          "source": "rousseau-emile",
+          "stance": "supports",
+          "source_locator": "Book II",
+          "evidence_summary": "Distinguishes dependence on things from dependence on men, and rejects obedience and tyranny.",
+          "source_excerpt": "Let there be no question of obedience for him or tyranny for you."
+        },
+        {
+          "source": "bertram-sep-rousseau",
+          "stance": "supports",
+          "source_locator": "Section 5",
+          "evidence_summary": "Reads Emile's education as shielding the child from others' domineering wills, through the tutor's arranging of the setting.",
+          "source_excerpt": "from the domineering wills of others"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-023",
+      "type": "finding",
+      "epistemic_status": "theoretical",
+      "statement": "On Mill's view in On Liberty, someone who does things only by custom, or lets the world choose their plan of life, gets no practice in choosing; the powers of judgement, like muscles, improve only by being used.",
+      "scope": "A philosopher's view, not a finding.",
+      "limitations": [
+        "Mill writes about developing a capacity, not about a felt need; joining him to the theory's need is a reading."
+      ],
+      "evidence": [
+        {
+          "source": "mill-on-liberty",
+          "stance": "supports",
+          "source_locator": "Chapter III, Of Individuality",
+          "evidence_summary": "Doing things by custom involves no choice; judgement grows only through use.",
+          "source_excerpt": "He who does anything because it is the custom, makes no choice."
+        },
+        {
+          "source": "sep-mill",
+          "stance": "supports",
+          "source_locator": "Sections 2.3 and 3.4",
+          "evidence_summary": "Reads Mill as holding that a good life uses the capacity to form and revise one's own plan of life.",
+          "source_excerpt": "He who chooses his plan for himself employs all his faculties"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-024",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "How lasting autonomy frustration develops is only partly known: studies are short-term, rely mostly on young people's views of their parents, and show links, not causes. Influence runs both ways. Rousseau's and Mill's accounts are views, not findings.",
+      "scope": "The small set of developmental studies behind this item's origins.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "vansteenkiste-2020",
+          "stance": "supports",
+          "source_locator": "p. 15",
+          "evidence_summary": "Socialization is not a one-way street; children's defiance can draw more need-thwarting responses.",
+          "source_excerpt": "is not a one-way street"
+        },
+        {
+          "source": "hare-2015",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "Cross-lagged designs cannot establish cause; effects were small.",
+          "source_excerpt": null
+        },
+        {
+          "source": "wang-liu-2026",
+          "stance": "supports",
+          "source_locator": "Limitations",
+          "evidence_summary": "Self-report only; child effects and two-way influence not ruled out.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "epistemic_status": "contested",
+      "statement": "Whether autonomy matters the same everywhere is debated. In one study Asian American children were most motivated when trusted adults or peers chose for them, and links with well-being vary by region; the theory replies that autonomy means acting willingly.",
+      "scope": "Children and teens in the critics' studies; adults in four countries in the theory's reply.",
+      "limitations": [
+        "The two sides measure different things: personal choice versus feeling willing."
+      ],
+      "evidence": [
+        {
+          "source": "iyengar-lepper-1999",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Asian American children were most motivated when trusted adults or peers chose for them.",
+          "source_excerpt": null
+        },
+        {
+          "source": "vite-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "In 90 reports, the size of autonomy's links with well-being and ill-being varied by region.",
+          "source_excerpt": null
+        },
+        {
+          "source": "vansteenkiste-2020",
+          "stance": "supports",
+          "source_locator": "pp. 17-18",
+          "evidence_summary": "The theory's reply: universality without uniformity; critics defined autonomy as independent choice.",
+          "source_excerpt": "universality without uniformity"
+        },
+        {
+          "source": "chirkov-2003",
+          "stance": "supports",
+          "source_locator": "As summarised in Vansteenkiste et al. 2020, p. 17",
+          "evidence_summary": "Willingly endorsing cultural practices went with well-being in Russia, the US, South Korea and Turkey.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "limitation",
+      "epistemic_status": "contested",
+      "statement": "Whether some people need autonomy more than others is contested. The theory's review says such differences change its benefits only a little; but two studies found people with a weak unconscious autonomy motive gained less from feeling autonomous.",
+      "scope": "Few studies; a debate inside the field.",
+      "limitations": [
+        "Measures of unconscious motives are themselves debated."
+      ],
+      "evidence": [
+        {
+          "source": "vansteenkiste-2020",
+          "stance": "supports",
+          "source_locator": "pp. 18-19",
+          "evidence_summary": "Need strength moderates benefits only a little; nobody benefits from frustration.",
+          "source_excerpt": "only to a very limited degree"
+        },
+        {
+          "source": "schuler-2016",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The benefit of felt autonomy depended on people's implicit autonomy disposition.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-025",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "A common mistake is to think autonomy means not needing anyone or doing everything yourself. In self-determination theory, you can be autonomous while willingly relying on others, and autonomy goes along with closeness.",
+      "scope": "Correction of an everyday belief, based on the theory's definition.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "vansteenkiste-2020",
+          "stance": "supports",
+          "source_locator": "p. 17",
+          "evidence_summary": "Earlier work defined autonomy as acting independently; the theory includes willing dependence on others.",
+          "source_excerpt": null
+        },
+        {
+          "source": "van-den-broeck-2016",
+          "stance": "supports",
+          "source_locator": "Basic psychological needs section",
+          "evidence_summary": "Autonomy does not mean acting independently of others' desires.",
+          "source_excerpt": "does not imply a need to act independently from the desires of others"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-026",
+      "type": "limitation",
+      "epistemic_status": "theoretical",
+      "statement": "A common belief is that autonomy is a Western value that doesn't matter in more group-focused cultures. Large reviews find autonomy linked with well-being in East Asian and Western samples alike, though how strong the link is and how it shows can differ.",
+      "scope": "Children, teens and adults in many countries; questionnaire studies.",
+      "limitations": [
+        "Only the strong belief (it doesn't matter at all) is corrected; how much it matters in each place is still debated."
+      ],
+      "evidence": [
+        {
+          "source": "bradshaw-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Parenting effects applied across regions and degrees of national individualism.",
+          "source_excerpt": null
+        },
+        {
+          "source": "vite-2024",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Autonomy related to well-being across cultures, with variation in size.",
+          "source_excerpt": null
+        },
+        {
+          "source": "church-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Need satisfaction predicted well-being to a similar degree in eight cultures.",
+          "source_excerpt": "to a similar degree in all cultures"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-027",
+      "type": "limitation",
+      "epistemic_status": "emerging",
+      "statement": "Fighting control head-on is not a reliable way to get a sense of freedom back: in one two-year study of teenagers, blunt defiance of parents was followed by feeling less that their actions were their own.",
+      "scope": "One longitudinal study of Belgian teenagers; adults not studied.",
+      "limitations": [],
+      "evidence": [
+        {
+          "source": "van-petegem-2015-defiance",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Defiance predicted decreases in volition over two years.",
+          "source_excerpt": null
+        },
+        {
+          "source": "vansteenkiste-2020",
+          "stance": "supports",
+          "source_locator": "p. 11",
+          "evidence_summary": "Calls defiance an unskilful way of resisting that can leave teens cut off from their own preferences.",
+          "source_excerpt": "an unskillful way of expressing resistance"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-029",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Autonomy is not the same as feeling in control of outcomes (locus of control); Deci and Ryan say the two are often wrongly equated. Feeling able to affect results is closer to the theory's need to feel capable.",
+      "scope": "The theory's definitions.",
+      "limitations": [
+        "The link to the competence need is a reading of the theory's definition of competence."
+      ],
+      "evidence": [
+        {
+          "source": "deci-ryan-2000",
+          "stance": "supports",
+          "source_locator": "p. 231",
+          "evidence_summary": "Autonomy is often wrongly equated with internal locus of control.",
+          "source_excerpt": null
+        },
+        {
+          "source": "vansteenkiste-2020",
+          "stance": "supports",
+          "source_locator": "p. 2",
+          "evidence_summary": "Competence concerns effectiveness and mastery.",
+          "source_excerpt": "concerns the experience of effectiveness and mastery"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-028",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Self-determination theory's autonomy differs from the older personality idea of a \"need for autonomy\" in Murray's tradition, where needs were learned motives people have in different amounts.",
+      "scope": "Deci and Ryan's description of Murray's tradition.",
+      "limitations": [
+        "Murray's own book was not opened; the contrast is as Deci and Ryan describe it."
+      ],
+      "evidence": [
+        {
+          "source": "deci-ryan-2000",
+          "stance": "supports",
+          "source_locator": "p. 228",
+          "evidence_summary": "Murray viewed needs as mainly acquired, unlike the theory's innate shared needs.",
+          "source_excerpt": "primarily as acquired rather than innate"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-015",
+      "type": "limitation",
+      "epistemic_status": "supported",
+      "statement": "Nearly all autonomy research is questionnaire data, often at one time, and much comes from the theory's founders and their network. An independent work review found some links statistically significant but too small to matter in practice.",
+      "scope": "The research base behind this item.",
+      "limitations": [
+        "\"Much from the network\" is a count of this item's sources, not a published audit."
+      ],
+      "evidence": [
+        {
+          "source": "van-den-broeck-2016",
+          "stance": "supports",
+          "source_locator": "Abstract and Discussion",
+          "evidence_summary": "Some needs' links are statistically significant but practically insignificant; raises problems with the most-used scale.",
+          "source_excerpt": "statistically significant but practically insignificant"
+        },
+        {
+          "source": "vasquez-2016",
+          "stance": "supports",
+          "source_locator": "Method",
+          "evidence_summary": "All studies in the parent autonomy support meta-analysis were correlational.",
+          "source_excerpt": "The studies included in the meta-analysis were all correlational"
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-11T10:34:37.848889+00:00"
+  }
+}

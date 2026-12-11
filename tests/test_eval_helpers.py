@@ -269,6 +269,11 @@ def test_the_understand_stage_planner_cases_cover_each_step_and_flag() -> None:
             JourneyStepName.VALIDATE,
             False,
         ),
+        "dropped-expectations-guides-not-pins": (JourneyStepName.VALIDATE, False),
+        "inconclusive-ask-is-answered-first": (JourneyStepName.VALIDATE, False),
+        "explore-says-what-an-idea-means-for-them": (JourneyStepName.EXPLORE, False),
+        "a-practice-only-explains-in-understand": (JourneyStepName.VALIDATE, False),
+        "names-no-school-unasked": (JourneyStepName.EXPLORE, False),
         **{
             f"prod-opening-{position}-moves-the-step": (
                 JourneyStepName.VALIDATE,

@@ -88,6 +88,7 @@ from companion.core.models import (
     SafeguardEventOverview,
     SharedPhoto,
     StagePlan,
+    StagePlanShape,
     StickerImage,
     StoredSetting,
     SupportingObservation,
@@ -2842,6 +2843,16 @@ class ModelCallRepository(Protocol):
         """
         ...
 
+    def set_stage_plan_shape(self, trace_id: UUID, shape: StagePlanShape) -> None:
+        """Save a Stage Plan's shape on a trace's newest Understand Stage Planner call.
+
+        Args:
+            trace_id: The trace's ID.
+            shape: Whether the plan asked a question and whether the planner
+                was asked again.
+        """
+        ...
+
     def list_traces(
         self,
         user_id: UUID | None,
@@ -2921,18 +2932,6 @@ class KnowledgeBaseRepository(Protocol):
         """
         ...
 
-    def average_closeness(self, embedding: list[float]) -> float:
-        """Average how close in meaning every published version is to an embedding.
-
-        Args:
-            embedding: What to search with.
-
-        Returns:
-            The mean cosine similarity, from -1 to 1; 0 when nothing is
-            published.
-        """
-        ...
-
     def matching_words(
         self,
         text: str,
@@ -2972,6 +2971,14 @@ class KnowledgeBaseRepository(Protocol):
 
         Returns:
             Those still published, in the order asked for.
+        """
+        ...
+
+    def published_version_ids(self) -> list[UUID]:
+        """List the published versions of active items, without their fields.
+
+        Returns:
+            Their IDs, by item name.
         """
         ...
 

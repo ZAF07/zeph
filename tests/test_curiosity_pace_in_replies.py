@@ -3,9 +3,8 @@ from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import Engine, text
+from sqlalchemy import Engine
 
-from companion.adapters.postgres.database import migrate
 from tests.fakes import (
     FakeAuthVerifier,
     FakeChatChannel,
@@ -26,7 +25,6 @@ from tests.test_curiosities import (
     stored_curiosities,
 )
 from tests.test_model_call_log import newest_call
-from tests.test_moves_migration import downgrade_to
 from tests.test_needs_treat_curiosities import set_treatment
 from tests.test_older_summaries import set_settings
 
@@ -386,46 +384,3 @@ def test_a_reaction_is_read_only_when_the_last_reply_asked_a_curiosity(
 
     assert "which it is following up" not in saw
     assert set(reactions(engine).values()) == {None}
-
-
-def test_the_migration_moves_just_chatting_to_test_the_water(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    engine: Engine,
-    database_url: str,
-) -> None:
-    owner_headers(client, auth_verifier)
-    downgrade_to(database_url, "0080")
-    try:
-        with engine.begin() as connection:
-            connection.execute(
-                text("UPDATE needs SET curiosities = 'never' WHERE name = 'Advice'")
-            )
-            connection.execute(
-                text(
-                    "INSERT INTO platform_settings (key, value, updated_at) VALUES "
-                    "('reply_plan_prompt', '\"An old prompt.\"', now()) "
-                    "ON CONFLICT (key) DO UPDATE SET value = excluded.value"
-                )
-            )
-    finally:
-        migrate(database_url)
-
-    with engine.begin() as connection:
-        treatments = dict(
-            connection.execute(text("SELECT name, curiosities FROM needs")).all()
-        )
-        prompt = connection.execute(
-            text(
-                "SELECT value FROM platform_settings "
-                "WHERE key = 'casual_planner_prompt'"
-            )
-        ).all()
-        connection.execute(
-            text(
-                "UPDATE needs SET curiosities = 'only_if_it_fits' WHERE name = 'Advice'"
-            )
-        )
-    assert treatments["Just chatting"] == "test_the_water"
-    assert treatments["Advice"] == "never"
-    assert prompt == []

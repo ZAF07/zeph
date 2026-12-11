@@ -30,6 +30,7 @@ STARTER_MOVES = [
     "Push",
     "Research",
     "Get curious",
+    "Offer a perspective",
 ]
 
 
@@ -114,6 +115,7 @@ def test_a_fresh_install_has_the_starter_moves_and_rule_outs_in_order(
     rule_outs = stored_rule_outs(engine)
     assert rule_outs["Be heard"] == {
         "Reframe",
+        "Offer a perspective",
         "Suggest",
         "Plan steps",
         "Push",
@@ -124,6 +126,7 @@ def test_a_fresh_install_has_the_starter_moves_and_rule_outs_in_order(
         "Calm",
         "Ground",
         "Reframe",
+        "Offer a perspective",
         "Mirror",
         "Plan steps",
         "Push",
@@ -163,7 +166,7 @@ def test_the_casual_planner_is_shown_the_moves_and_which_each_need_allows(
     assert "- Be heard: Calm, Ground, Mirror, Get curious\n" in allowed
     assert (
         "- Think it through: Calm, Ground, Reframe, Mirror, Plan steps, Push, "
-        "Get curious\n"
+        "Get curious, Offer a perspective\n"
     ) in allowed
     assert f"- Advice: {', '.join(STARTER_MOVES)}\n" in allowed
     assert "- Get it done: none\n" in allowed
@@ -251,7 +254,14 @@ def test_being_heard_is_never_given_a_move_it_rules_out(
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
     ruled_out = seeded_needs()["Be heard"]["ruled_out_moves"]
-    assert set(ruled_out) == {"Push", "Suggest", "Plan steps", "Research", "Reframe"}
+    assert set(ruled_out) == {
+        "Push",
+        "Suggest",
+        "Plan steps",
+        "Research",
+        "Reframe",
+        "Offer a perspective",
+    }
 
     for move in ruled_out:
         instructions = reply_to(
@@ -372,7 +382,7 @@ def test_with_web_search_off_research_is_never_offered_and_the_reply_says_so(
     assert "- Research:" not in asked
     assert (
         "- Advice: Calm, Ground, Reframe, Mirror, Suggest, Plan steps, Push, "
-        "Get curious\n"
+        "Get curious, Offer a perspective\n"
     ) in asked
     assert how_to_do_it("Research") not in instructions
     assert how_to_do_it("Suggest") in instructions

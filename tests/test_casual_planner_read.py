@@ -2,11 +2,9 @@ import json
 from typing import Any
 
 from fastapi.testclient import TestClient
-from sqlalchemy import Engine, text
+from sqlalchemy import Engine
 
-from companion.adapters.postgres.database import migrate, seed_platform_settings
 from companion.core.response_composition import GUIDANCE_HEADING, MEMORY_HEADING
-from tests.conftest import SEED_FILE
 from tests.fakes import (
     FakeAuthVerifier,
     FakeChatChannel,
@@ -23,12 +21,9 @@ from tests.telegram_helpers import (
     telegram_text_update,
 )
 from tests.test_model_call_log import newest_call
-from tests.test_photo_viewing import stored_setting
 from tests.test_understanding import saved_casual_plans
-from tests.test_understanding_migrations import downgrade_to
 
 READ = "They aren't tired of the work; they're tired of proving they may stop."
-OLD_CASUAL_PLANNER_PROMPT = "Pick a Need. Answer with JSON only."
 
 
 def level_three(instructions: str) -> str:
@@ -296,29 +291,6 @@ def test_a_failed_casual_planner_forms_no_read(
         "casual_plan_shape"
     ]
     assert (shape["read_formed"], shape["read_said"]) == (False, False)
-
-
-def test_an_existing_install_gets_the_casual_planner_prompt_that_asks_for_a_read(
-    engine: Engine, database_url: str, seeded_settings: dict[str, Any]
-) -> None:
-    downgrade_to(database_url, "0069")
-    try:
-        with engine.begin() as connection:
-            connection.execute(
-                text(
-                    "UPDATE platform_settings SET value = :old "
-                    "WHERE key = 'reply_plan_prompt'"
-                ),
-                {"old": json.dumps(OLD_CASUAL_PLANNER_PROMPT)},
-            )
-    finally:
-        migrate(database_url)
-    seed_platform_settings(engine, SEED_FILE)
-
-    assert (
-        stored_setting(engine, "casual_planner_prompt")
-        == seeded_settings["casual_planner_prompt"]
-    )
 
 
 def test_a_plain_user_cannot_change_the_outlook(

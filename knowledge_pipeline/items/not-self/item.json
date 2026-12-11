@@ -1,0 +1,1092 @@
+{
+  "framework": {
+    "slug": "mindfulness",
+    "name": "Mindfulness",
+    "domain": "mindfulness",
+    "description": "Practices, rooted in Buddhist contemplative traditions and adapted in modern psychology, that train paying attention to present experience on purpose and without judging it, so thoughts, feelings and sensations are seen as passing events rather than facts or commands.",
+    "purpose": "Notice when a person is caught in autopilot, rumination or reactivity, and explore whether stepping back to observe their experience, or a specific practice, could give them more room to choose how to respond.",
+    "limitations": "Not a cure-all: effects in studies are often modest, and much research is small or uncontrolled. For some people, especially after trauma, turning attention inward can raise distress. Being present does not replace acting on real problems, and secular mindfulness simplifies the traditions it comes from."
+  },
+  "item": {
+    "slug": "not-self",
+    "name": "Not-self (not taking any part as 'me')",
+    "type": "concept"
+  },
+  "version": {
+    "definition": "Not-self (anatta) is an early Buddhist way of looking at experience: body, feelings, perceptions, mental habits and awareness are each seen as \"This is not mine, this is not I, this is not myself.\" It asks what a person is taking as \"me\" or \"mine\". What it claims beyond that, including whether any lasting self exists, is debated by scholars.",
+    "explanation": "From the inside, the lens fits when one feeling, habit, body or role starts to feel like the whole of who someone is: \"I'm just an anxious person\", \"without this job I'm nobody\". The early texts teach that taking a part as \"me\" or \"mine\" means its change brings sorrow and despair; the lens invites holding that part a little more lightly, while still saying \"I\" in ordinary ways. Zeph could explore which part the person is calling \"me\" right now, how much say they really have over it, how long they have described themselves this way, and what they would still care about if the story loosened. It is offered as a question to wonder about together, never as a claim that the person does not exist or does not matter.",
+    "mechanism": "On the early texts' view, taking a part of experience as \"me\" or \"mine\" turns its change into sorrow, while seeing it as not-self lets the same change be met without despair. SN 22.59 gives two reasons a part is not fit to be called self: it keeps changing, and it does not obey our command. This is the texts' account; psychology has no direct test of it, only nearby findings, such as that personality traits change on average over adult life and that a questionnaire of not getting caught up in thoughts about yourself is linked to less rumination (going over the same worries again and again) in students.",
+    "components": [
+      {
+        "name": "Body",
+        "description": "The physical body and its looks, health and abilities, seen as \"not mine, not I\"."
+      },
+      {
+        "name": "Feelings",
+        "description": "Pleasant, painful or neutral feelings, such as a mood that seems to define the person."
+      },
+      {
+        "name": "Perceptions",
+        "description": "How things are recognised and labelled, including labels a person puts on themselves."
+      },
+      {
+        "name": "Mental habits",
+        "description": "Habits of mind, urges and choices (\"formations\"), such as a familiar way of reacting."
+      },
+      {
+        "name": "Awareness",
+        "description": "Consciousness itself, which the sutta also calls not self, unlike ideas of a fixed observer."
+      }
+    ],
+    "indicators": [
+      "says \"I'm just an anxious person\" or \"that's just who I am\" about a feeling or habit, as a reason it can never change",
+      "says \"without this job (or this relationship) I'd be nobody\" about a role they still have, and panics at any sign it could change",
+      "talks about one mood as the whole of them, such as \"this sadness is me\" or \"I am my anxiety\"",
+      "says \"I should be able to just stop feeling this\" and is hard on themselves when the feeling doesn't obey",
+      "says \"people like me don't change\" about a way they described themselves years ago",
+      "asks calmly, out of curiosity rather than distress, \"who am I, really?\" or \"what counts as me?\""
+    ],
+    "applicability": [
+      "When someone treats one feeling, habit or label as the whole of who they are, and says it as a fixed fact (\"I'm just like this\").",
+      "When someone's sense of worth or self rests heavily on one role, body or achievement, and they are steady enough to look at that with curiosity.",
+      "When someone keeps trying to order a feeling or a part of themselves to obey and blames themselves when it doesn't.",
+      "When someone asks, with curiosity, what the \"real me\" is, and would like a way to look at the question rather than an answer.",
+      "Only after the person's feelings have been heard, offered as one view from Buddhist tradition to try on, not as a fact about them.",
+      "Not when the person feels unreal, is shaken about who they are after an upheaval, is freshly grieving, or is using \"that wasn't the real me\" to brush off harm (see not_when)."
+    ],
+    "limitations": [
+      "This is a teaching, worded as the early texts' view, not a tested finding. Psychology has no direct test of it; personality-change studies and a one-time student questionnaire are nearby parallels, not support for the lens.",
+      "What the teaching finally claims about the self is contested: most scholars, with the tradition, read it as denying any lasting self, others read it more narrowly. Zeph never says \"the self doesn't exist\", \"you don't exist\", \"the Buddha did not deny the self\" or \"there is a hidden true self\".",
+      "Myth: \"Buddhism says you don't exist.\" The texts show the Buddha declining to say \"there is no self\" and still speaking of \"I\" without grasping; the lens is about not taking any part as \"me\" or \"mine\", and the wider question is left debated.",
+      "Myth: \"The goal is to kill your ego.\" On one psychiatrist's reading, selflessness is an invitation to loosen how solid the \"I\" feels, not to stop functioning as a person; ordinary \"I\" talk is kept.",
+      "Myth: \"Seeing through the self makes you fearless and calm.\" One study found monks who most denied a lasting self feared death more, and changes in the sense of self can bring fear. Zeph never promises calm.",
+      "Often confused with impermanence (everything changes; not-self is about what you take as \"me\"), non-attachment (holding outcomes and views loosely; the two overlap strongly in one questionnaire study), and decentering (a practice of stepping back from thoughts; not-self is a lens on body, feelings, perceptions, habits and awareness, often extended to roles).",
+      "Not the same as acceptance and commitment therapy's (ACT's) \"self-as-context\", which teaches a stable observing self, nor as low self-concept clarity (being unsure who you are), nor as feeling unreal, which can be a sign to get help rather than an insight.",
+      "Saying \"I'm an anxious person\" or \"my work is a big part of me\" is often just ordinary shorthand or a real, valued commitment to family, faith, culture or a calling. A match is a possibility to explore, never a sign the person is clinging or wrong.",
+      "If a person's faith or culture holds that there is a soul or true self, offer not-self only as one tradition's way of looking, never as a correction of their belief. Belief in a true self is common across cultures, and whether the teaching denies a self is itself debated.",
+      "Not-self does not remove responsibility: the same texts ask people to see themselves as owners of their actions."
+    ],
+    "aliases": [
+      "not-self",
+      "non-self",
+      "anatta",
+      "anatman",
+      "no-self",
+      "selflessness",
+      "not mine, not I, not my self"
+    ],
+    "content": {},
+    "reflection_questions": [
+      {
+        "question": "Which part of this are you calling \"me\" right now: your body, a feeling, a thought, or a role?",
+        "about": "Sorting experience into the parts the sutta names (and roles, by extension), to see which one is being taken as self."
+      },
+      {
+        "question": "What changes when you see this feeling as something passing through you, rather than as who you are?",
+        "about": "The refrain \"this is not I\" applied to one feeling at a time."
+      },
+      {
+        "question": "How much say do you have over this part of yourself, and how does that sit with you?",
+        "about": "The text's control argument: a part that does not obey us is not fit to call self."
+      },
+      {
+        "question": "When did you first start describing yourself this way, and what has shifted since then?",
+        "about": "Change as a reason not to treat a self-description as fixed."
+      },
+      {
+        "question": "What hurts most about this change, and what does it touch in how you see yourself?",
+        "about": "How taking a part as \"me\" can turn its change into a loss of self."
+      },
+      {
+        "question": "How could you still say \"I\" about this, while holding that word a little more lightly?",
+        "about": "Using ordinary words about yourself without grasping them, as in DN 9."
+      }
+    ],
+    "misreadings": [
+      {
+        "misreading": "So I don't really exist, and nothing I do matters.",
+        "correction": "The texts show the Buddha declining to say \"there is no self\" and still speaking of \"I\"; the lens asks what you take as \"me\", and what it claims beyond that is debated."
+      },
+      {
+        "misreading": "I need to destroy my ego and stop having any self-esteem.",
+        "correction": "On one psychiatrist's reading, the teaching invites loosening how solid the \"I\" feels; it does not ask anyone to stop functioning as a person."
+      },
+      {
+        "misreading": "If it wasn't really me, I'm not responsible for what I did.",
+        "correction": "The same texts ask people to see themselves as owners and heirs of their actions; the lens keeps the focus on what was done and on repair."
+      },
+      {
+        "misreading": "Once I see there's no fixed self, I'll stop being afraid.",
+        "correction": "One study found monks who most denied a lasting self feared death more, and changes in sense of self can bring fear; the lens is not a promise of calm."
+      },
+      {
+        "misreading": "My real self is hidden underneath all this, and I just have to find it.",
+        "correction": "The sutta looks at each part and finds none fit to call self; it points to holding parts lightly, not to digging out a hidden good core, and the deeper question is debated."
+      }
+    ],
+    "not_when": [
+      {
+        "situation": "The person says they feel unreal, cut off from their body or \"not really here\", or that they lost their sense of self after meditation.",
+        "why": "Talk of not being a fixed self could feed this; stay grounded and practical, and suggest a professional, plus a meditation teacher if it began on a retreat.",
+        "fact_check_id": "FC-011"
+      },
+      {
+        "situation": "The person says \"I don't even know who I am anymore\" after a break-up, job loss or other upheaval.",
+        "why": "Their sense of self may already be shaken, and loosening it further may not help; help them name what still matters and steadies them instead.",
+        "fact_check_id": "FC-012"
+      },
+      {
+        "situation": "The person says \"that wasn't the real me\" to brush off having hurt someone.",
+        "why": "The lens does not remove responsibility; keep the focus gently on what happened and on how they might repair it.",
+        "fact_check_id": "FC-009"
+      },
+      {
+        "situation": "The person is freshly grieving someone, or a role, that was central to who they were.",
+        "why": "\"It was never really yours\" can feel dismissive; let them grieve at their own pace and follow what they need.",
+        "fact_check_id": "FC-013"
+      }
+    ]
+  },
+  "links": {
+    "pairs_with": [
+      "contingent-self-worth",
+      "labelling",
+      "rumination",
+      "shame-and-guilt"
+    ]
+  },
+  "sources": [
+    {
+      "key": "ati-sn-22-59",
+      "title": "Anattalakkhana Sutta: The Discourse on the Not-self Characteristic (SN 22.59), tr. Nanamoli Thera",
+      "authors": [
+        "Nanamoli Thera"
+      ],
+      "publication_year": 2010,
+      "type": "website",
+      "doi": null,
+      "url": "https://www.accesstoinsight.org/tipitaka/sn/sn22/sn22.059.nymo.html",
+      "publisher": "Access to Insight",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Nanamoli Thera",
+        "edition": "Access to Insight (BCBS Edition), 13 June 2010"
+      }
+    },
+    {
+      "key": "ati-sn-22-1",
+      "title": "Nakulapita Sutta: To Nakulapita (SN 22.1), tr. Thanissaro Bhikkhu",
+      "authors": [
+        "Thanissaro Bhikkhu"
+      ],
+      "publication_year": 2013,
+      "type": "website",
+      "doi": null,
+      "url": "https://www.accesstoinsight.org/tipitaka/sn/sn22/sn22.001.than.html",
+      "publisher": "Access to Insight",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Thanissaro Bhikkhu",
+        "edition": "Access to Insight (BCBS Edition), 2013"
+      }
+    },
+    {
+      "key": "ati-sn-44-10",
+      "title": "Ananda Sutta: To Ananda (SN 44.10), tr. Thanissaro Bhikkhu",
+      "authors": [
+        "Thanissaro Bhikkhu"
+      ],
+      "publication_year": 2013,
+      "type": "website",
+      "doi": null,
+      "url": "https://www.accesstoinsight.org/tipitaka/sn/sn44/sn44.010.than.html",
+      "publisher": "Access to Insight",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Thanissaro Bhikkhu",
+        "edition": "Access to Insight (BCBS Edition), 2013"
+      }
+    },
+    {
+      "key": "ati-mn-2",
+      "title": "Sabbasava Sutta: All the Fermentations (MN 2), tr. Thanissaro Bhikkhu",
+      "authors": [
+        "Thanissaro Bhikkhu"
+      ],
+      "publication_year": 2013,
+      "type": "website",
+      "doi": null,
+      "url": "https://www.accesstoinsight.org/tipitaka/mn/mn.002.than.html",
+      "publisher": "Access to Insight",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Thanissaro Bhikkhu",
+        "edition": "Access to Insight (BCBS Edition), 2013"
+      }
+    },
+    {
+      "key": "ati-dn-9",
+      "title": "Potthapada Sutta: About Potthapada (DN 9), tr. Thanissaro Bhikkhu",
+      "authors": [
+        "Thanissaro Bhikkhu"
+      ],
+      "publication_year": 2013,
+      "type": "website",
+      "doi": null,
+      "url": "https://www.accesstoinsight.org/tipitaka/dn/dn.09.0.than.html",
+      "publisher": "Access to Insight",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Thanissaro Bhikkhu",
+        "edition": "Access to Insight (BCBS Edition), 2013"
+      }
+    },
+    {
+      "key": "ati-an-5-57",
+      "title": "Upajjhatthana Sutta: Subjects for Contemplation (AN 5.57), tr. Thanissaro Bhikkhu",
+      "authors": [
+        "Thanissaro Bhikkhu"
+      ],
+      "publication_year": 2013,
+      "type": "website",
+      "doi": null,
+      "url": "https://www.accesstoinsight.org/tipitaka/an/an05/an05.057.than.html",
+      "publisher": "Access to Insight",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Thanissaro Bhikkhu",
+        "edition": "Access to Insight (BCBS Edition), 2013"
+      }
+    },
+    {
+      "key": "ati-sn-47-13",
+      "title": "Cunda Sutta: About Cunda (SN 47.13), tr. Thanissaro Bhikkhu",
+      "authors": [
+        "Thanissaro Bhikkhu"
+      ],
+      "publication_year": 2013,
+      "type": "website",
+      "doi": null,
+      "url": "https://www.accesstoinsight.org/tipitaka/sn/sn47/sn47.013.than.html",
+      "publisher": "Access to Insight",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "translator": "Thanissaro Bhikkhu",
+        "edition": "Access to Insight (BCBS Edition), 2013"
+      }
+    },
+    {
+      "key": "siderits-sep-buddha",
+      "title": "Buddha",
+      "authors": [
+        "Mark Siderits"
+      ],
+      "publication_year": 2023,
+      "type": "website",
+      "doi": null,
+      "url": "https://plato.stanford.edu/entries/buddha/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "note": "First published 17 February 2011; substantive revision 6 March 2023."
+      }
+    },
+    {
+      "key": "velez-iep-buddha",
+      "title": "Buddha",
+      "authors": [
+        "Abraham Velez"
+      ],
+      "publication_year": 2026,
+      "type": "website",
+      "doi": null,
+      "url": "https://iep.utm.edu/buddha/",
+      "publisher": "Internet Encyclopedia of Philosophy",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "website": "Internet Encyclopedia of Philosophy",
+        "note": "The page shows no publication date; the year is the year it was read (2026). The author is listed on the page as Abraham Velez (Abraham Velez de Cea)."
+      }
+    },
+    {
+      "key": "michalon-2001",
+      "title": "“Selflessness” in the Service of the Ego: Contributions, Limitations and Dangers of Buddhist Psychology for Western Psychotherapy",
+      "authors": [
+        "Max Michalon"
+      ],
+      "publication_year": 2001,
+      "type": "review",
+      "doi": "10.1176/appi.psychotherapy.2001.55.2.202",
+      "url": "https://doi.org/10.1176/appi.psychotherapy.2001.55.2.202",
+      "publisher": "American Psychiatric Association Publishing",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "American Journal of Psychotherapy"
+      }
+    },
+    {
+      "key": "nichols-2018",
+      "title": "Death and the Self",
+      "authors": [
+        "Shaun Nichols",
+        "Nina Strohminger",
+        "Arun Rai",
+        "Jay Garfield"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.1111/cogs.12590",
+      "url": "https://doi.org/10.1111/cogs.12590",
+      "publisher": "Wiley",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Cognitive Science"
+      }
+    },
+    {
+      "key": "lindahl-2017",
+      "title": "The varieties of contemplative experience: A mixed-methods study of meditation-related challenges in Western Buddhists",
+      "authors": [
+        "Jared R. Lindahl",
+        "Nathan E. Fisher",
+        "David J. Cooper",
+        "Rochelle K. Rosen",
+        "Willoughby B. Britton"
+      ],
+      "publication_year": 2017,
+      "type": "journal_article",
+      "doi": "10.1371/journal.pone.0176239",
+      "url": "https://doi.org/10.1371/journal.pone.0176239",
+      "publisher": "Public Library of Science",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "PLOS ONE"
+      }
+    },
+    {
+      "key": "lindahl-britton-2019",
+      "title": "‘I Have This Feeling of Not Really Being Here’: Buddhist Meditation and Changes in Sense of Self",
+      "authors": [
+        "Jared R. Lindahl",
+        "Willoughby B. Britton"
+      ],
+      "publication_year": 2019,
+      "type": "journal_article",
+      "doi": null,
+      "url": "https://sites.brown.edu/britton/files/2023/10/Lindahl-Britton-2019-Buddhist-meditation-and-changes-in-the-Sense-of-Self.pdf",
+      "publisher": "Imprint Academic",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consciousness Studies",
+        "volume": "26",
+        "issue": "7-8",
+        "pages": "157-183",
+        "note": "Author copy hosted by Brown University."
+      }
+    },
+    {
+      "key": "farias-2020",
+      "title": "Adverse events in meditation practices and meditation-based therapies: a systematic review",
+      "authors": [
+        "M. Farias",
+        "E. Maraldi",
+        "K. C. Wallenkampf",
+        "G. Lucchetti"
+      ],
+      "publication_year": 2020,
+      "type": "review",
+      "doi": "10.1111/acps.13225",
+      "url": "https://doi.org/10.1111/acps.13225",
+      "publisher": "Wiley",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Acta Psychiatrica Scandinavica"
+      }
+    },
+    {
+      "key": "slotter-gardner-finkel-2010",
+      "title": "Who Am I Without You? The Influence of Romantic Breakup on the Self-Concept",
+      "authors": [
+        "Erica B. Slotter",
+        "Wendi L. Gardner",
+        "Eli J. Finkel"
+      ],
+      "publication_year": 2010,
+      "type": "journal_article",
+      "doi": "10.1177/0146167209352250",
+      "url": "https://doi.org/10.1177/0146167209352250",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Personality and Social Psychology Bulletin"
+      }
+    },
+    {
+      "key": "light-visser-2013",
+      "title": "The Ins and Outs of the Self: Contrasting Role Exits and Role Entries as Predictors of Self-concept Clarity",
+      "authors": [
+        "Alysson E. Light",
+        "Penny S. Visser"
+      ],
+      "publication_year": 2013,
+      "type": "journal_article",
+      "doi": "10.1080/15298868.2012.667914",
+      "url": "https://doi.org/10.1080/15298868.2012.667914",
+      "publisher": "Informa UK Limited",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Self and Identity"
+      }
+    },
+    {
+      "key": "wortman-silver-1989",
+      "title": "The myths of coping with loss",
+      "authors": [
+        "Camille B. Wortman",
+        "Roxane C. Silver"
+      ],
+      "publication_year": 1989,
+      "type": "review",
+      "doi": "10.1037/0022-006x.57.3.349",
+      "url": "https://doi.org/10.1037/0022-006x.57.3.349",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Journal of Consulting and Clinical Psychology"
+      }
+    },
+    {
+      "key": "tognela-2025",
+      "title": "Informal social support following bereavement: A scoping review of provider and recipient perspectives of helpful and unhelpful interactions",
+      "authors": [
+        "Josephine A. Tognela",
+        "Daniel Rudaizky",
+        "Kylie T. Robinson",
+        "Hannah M. Mason",
+        "Lauren J. Breen"
+      ],
+      "publication_year": 2025,
+      "type": "review",
+      "doi": "10.1080/07481187.2025.2454506",
+      "url": "https://doi.org/10.1080/07481187.2025.2454506",
+      "publisher": "Informa UK Limited",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Death Studies"
+      }
+    },
+    {
+      "key": "roberts-walton-viechtbauer-2006",
+      "title": "Patterns of mean-level change in personality traits across the life course: A meta-analysis of longitudinal studies",
+      "authors": [
+        "Brent W. Roberts",
+        "Kate E. Walton",
+        "Wolfgang Viechtbauer"
+      ],
+      "publication_year": 2006,
+      "type": "meta_analysis",
+      "doi": "10.1037/0033-2909.132.1.1",
+      "url": "https://doi.org/10.1037/0033-2909.132.1.1",
+      "publisher": "American Psychological Association",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Psychological Bulletin"
+      }
+    },
+    {
+      "key": "whitehead-2018",
+      "title": "Letting go of self: The creation of the Nonattachment to Self Scale",
+      "authors": [
+        "Richard Whitehead",
+        "Glen Bates",
+        "Brad Elphinstone",
+        "Yan Yang",
+        "Greg Murray"
+      ],
+      "publication_year": 2018,
+      "type": "journal_article",
+      "doi": "10.3389/fpsyg.2018.02544",
+      "url": "https://doi.org/10.3389/fpsyg.2018.02544",
+      "publisher": "Frontiers Media",
+      "access_level": "open",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Frontiers in Psychology"
+      }
+    },
+    {
+      "key": "godbee-kangas-2020",
+      "title": "The Relationship Between Flexible Perspective Taking and Emotional Well-Being: A Systematic Review of the “Self-as-Context” Component of Acceptance and Commitment Therapy",
+      "authors": [
+        "Megan Godbee",
+        "Maria Kangas"
+      ],
+      "publication_year": 2020,
+      "type": "review",
+      "doi": "10.1016/j.beth.2019.12.010",
+      "url": "https://doi.org/10.1016/j.beth.2019.12.010",
+      "publisher": "Elsevier",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Behavior Therapy"
+      }
+    },
+    {
+      "key": "strohminger-knobe-newman-2017",
+      "title": "The True Self: A Psychological Concept Distinct From the Self",
+      "authors": [
+        "Nina Strohminger",
+        "Joshua Knobe",
+        "George Newman"
+      ],
+      "publication_year": 2017,
+      "type": "review",
+      "doi": "10.1177/1745691616689495",
+      "url": "https://doi.org/10.1177/1745691616689495",
+      "publisher": "SAGE Publications",
+      "access_level": "paywalled",
+      "publication_status": "published",
+      "metadata": {
+        "journal": "Perspectives on Psychological Science"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "fact_check_id": "FC-001",
+      "type": "definition",
+      "statement": "In the Anattalakkhana Sutta (SN 22.59) the Buddha takes body, feelings, perceptions, mental habits and awareness in turn and says each, since it changes and does not satisfy, should be seen as \"This is not mine, this is not I, this is not myself.\"",
+      "scope": "What the early Pali texts teach, in English translation, with scholarly readings.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "Translations differ slightly in wording; this item uses Nanamoli's.",
+        "This is a teaching, not a tested psychological finding."
+      ],
+      "evidence": [
+        {
+          "source": "ati-sn-22-59",
+          "stance": "supports",
+          "source_locator": "SN 22.59",
+          "evidence_summary": "Goes through all five parts of a person and gives the same refrain for each.",
+          "source_excerpt": "This is not mine, this is not I, this is not myself."
+        },
+        {
+          "source": "siderits-sep-buddha",
+          "stance": "supports",
+          "source_locator": "Sec. 3",
+          "evidence_summary": "Reads the discourse as arguing that none of the five parts is the self.",
+          "source_excerpt": null
+        },
+        {
+          "source": "velez-iep-buddha",
+          "stance": "supports",
+          "source_locator": "Non-self",
+          "evidence_summary": "Gives the refrain as the right way to see the five parts.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-002",
+      "type": "mechanism",
+      "statement": "SN 22.59 gives two reasons: each part changes, and none obeys our command. If the body were self, the text says, one could tell it \"let my form be thus\"; since we cannot, it is not fit to be taken as self.",
+      "scope": "What the early Pali texts teach, in English translation, with scholarly readings.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "This is the text's argument, not a fact about how minds work."
+      ],
+      "evidence": [
+        {
+          "source": "ati-sn-22-59",
+          "stance": "supports",
+          "source_locator": "SN 22.59",
+          "evidence_summary": "Argues from lack of control: a self would obey our wishes, and the parts do not.",
+          "source_excerpt": "Let my form be thus, let my form be not thus"
+        },
+        {
+          "source": "siderits-sep-buddha",
+          "stance": "supports",
+          "source_locator": "Sec. 3",
+          "evidence_summary": "Reads two arguments in the discourse: from change and from lack of control.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-003",
+      "type": "mechanism",
+      "statement": "The early texts teach (SN 22.1) that distress comes from taking a part of experience as self (\"I am form\", \"form is mine\"): when it changes, sorrow and despair follow, while someone who does not take it as self meets the same change without despair.",
+      "scope": "What the early Pali texts teach, in English translation, with scholarly readings.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "This is the texts' account; no study tests it."
+      ],
+      "evidence": [
+        {
+          "source": "ati-sn-22-1",
+          "stance": "supports",
+          "source_locator": "SN 22.1",
+          "evidence_summary": "The untaught person who takes form as self or as theirs falls into sorrow when it changes; the taught disciple does not.",
+          "source_excerpt": "I am form"
+        },
+        {
+          "source": "siderits-sep-buddha",
+          "stance": "supports",
+          "source_locator": "Sec. 2",
+          "evidence_summary": "In the causal chain, ignorance leads to taking things as 'I' and 'mine', which brings attachment and suffering.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-004",
+      "type": "definition",
+      "statement": "The early texts present not-self as a way of looking at experience. In one discourse (SN 44.10) the Buddha stays silent when asked both \"Is there a self?\" and \"Is there no self?\", and MN 2 calls both \"I have a self\" and \"I have no self\" a \"thicket of views\".",
+      "scope": "What the early Pali texts teach, in English translation, with scholarly readings.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "What the silence means is disputed (see FC-005); this does not show that the Buddha did not deny the self."
+      ],
+      "evidence": [
+        {
+          "source": "ati-sn-44-10",
+          "stance": "supports",
+          "source_locator": "SN 44.10",
+          "evidence_summary": "The Buddha is silent at both questions and explains that either answer would side with a wrong view.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ati-mn-2",
+          "stance": "supports",
+          "source_locator": "MN 2",
+          "evidence_summary": "Both the view that one has a self and the view that one has no self are called a thicket of views.",
+          "source_excerpt": "This is called a thicket of views"
+        },
+        {
+          "source": "velez-iep-buddha",
+          "stance": "supports",
+          "source_locator": "Non-self",
+          "evidence_summary": "Reads non-self as not implying that no self of any kind exists.",
+          "source_excerpt": null
+        },
+        {
+          "source": "siderits-sep-buddha",
+          "stance": "supports",
+          "source_locator": "Sec. 3",
+          "evidence_summary": "The Buddha calls views on such metaphysical questions distractions.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-005",
+      "type": "limitation",
+      "statement": "Scholars disagree on what the teaching finally claims. Most, with the tradition, read the Buddha as denying any lasting self; a minority say he denied only that the five parts are the self; another reading says he rejected fixed selves but kept changing, process selves.",
+      "scope": "Scholarly readings of the early Buddhist texts.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "Zeph never says \"the self doesn't exist\", \"the Buddha did not deny the self\" or \"there is a hidden true self\"."
+      ],
+      "evidence": [
+        {
+          "source": "siderits-sep-buddha",
+          "stance": "supports",
+          "source_locator": "Sec. 3",
+          "evidence_summary": "Reports the tradition's reading that the Buddha denied the self outright, and Albahari's minority reading that he never denied a self beyond what is experienced.",
+          "source_excerpt": null
+        },
+        {
+          "source": "velez-iep-buddha",
+          "stance": "supports",
+          "source_locator": "Non-self",
+          "evidence_summary": "Reads the Buddha as rejecting substance-selves but accepting process-selves.",
+          "source_excerpt": "the Buddha rejects substance-selves but accepts process-selves"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-006",
+      "type": "definition",
+      "statement": "Ordinary talk of \"I\" and of persons is kept: in DN 9 the Buddha uses the world's ways of speaking \"without grasping to them\", and scholars describe persons as real in ordinary, conventional terms.",
+      "scope": "What the early Pali texts teach, in English translation, with scholarly readings.",
+      "epistemic_status": "well_established",
+      "limitations": [
+        "The 'two levels of truth' framing is a later way of organising the early texts."
+      ],
+      "evidence": [
+        {
+          "source": "ati-dn-9",
+          "stance": "supports",
+          "source_locator": "DN 9, closing section",
+          "evidence_summary": "The Buddha uses ordinary designations and expressions without holding on to them.",
+          "source_excerpt": "without grasping to them"
+        },
+        {
+          "source": "siderits-sep-buddha",
+          "stance": "supports",
+          "source_locator": "Sec. 3",
+          "evidence_summary": "Persons are conventionally real.",
+          "source_excerpt": "It is thus conventionally true that there are persons"
+        },
+        {
+          "source": "velez-iep-buddha",
+          "stance": "supports",
+          "source_locator": "Two levels of discourse",
+          "evidence_summary": "Describes a level of discourse that freely uses personal terms.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-007",
+      "type": "limitation",
+      "statement": "A common mistake is \"Buddhism says you don't exist.\" The texts show the Buddha declining to say \"there is no self\" and still speaking of \"I\" without grasping, and scholars still disagree about what the teaching claims.",
+      "scope": "Popular readings of the teaching, compared with the early texts and scholarship.",
+      "epistemic_status": "contested",
+      "limitations": [
+        "The correction must not swing to \"the Buddha taught a self\"."
+      ],
+      "evidence": [
+        {
+          "source": "ati-sn-44-10",
+          "stance": "supports",
+          "source_locator": "SN 44.10",
+          "evidence_summary": "Silent at 'Is there no self?'; saying so would side with annihilationism.",
+          "source_excerpt": null
+        },
+        {
+          "source": "ati-dn-9",
+          "stance": "supports",
+          "source_locator": "DN 9, closing section",
+          "evidence_summary": "Ordinary 'I' used without grasping.",
+          "source_excerpt": null
+        },
+        {
+          "source": "siderits-sep-buddha",
+          "stance": "supports",
+          "source_locator": "Sec. 3",
+          "evidence_summary": "Persons are conventionally real, while the tradition denies an ultimate self.",
+          "source_excerpt": null
+        },
+        {
+          "source": "velez-iep-buddha",
+          "stance": "supports",
+          "source_locator": "Non-self",
+          "evidence_summary": "Non-self is not the absolute non-existence of any self.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-008",
+      "type": "limitation",
+      "statement": "A psychiatrist's review argues that Westerners often take Buddhist \"selflessness\" as advice to dissolve the ego, rather than as an invitation to loosen how solid and owned the \"I\" feels.",
+      "scope": "One narrative review, read as abstract.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "One author's reading, not data."
+      ],
+      "evidence": [
+        {
+          "source": "michalon-2001",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Selflessness is often perceived as a call to dissolve the ego instead of to loosen the compactness of the 'I'.",
+          "source_excerpt": "an invitation to dispel the artificial compactness of their 'I'"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-009",
+      "type": "limitation",
+      "statement": "Not-self does not remove responsibility: the same texts have people reflect \"I am the owner of my actions\". Saying \"that wasn't the real me\" after hurting someone is a \"true self\" move, which studies link to seeing the true self as good, not a not-self insight.",
+      "scope": "The early texts, one scholarly reading, and a review of mostly vignette studies of true-self beliefs.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "No study tests people using not-self language to excuse harm; the true-self link is by idea."
+      ],
+      "evidence": [
+        {
+          "source": "ati-an-5-57",
+          "stance": "supports",
+          "source_locator": "AN 5.57",
+          "evidence_summary": "Daily reflection that one owns and inherits one's actions.",
+          "source_excerpt": "I am the owner of my actions, heir to my actions"
+        },
+        {
+          "source": "velez-iep-buddha",
+          "stance": "supports",
+          "source_locator": "Non-self",
+          "evidence_summary": "Non-self is not a rejection of moral agency; the moral agent is a changing process.",
+          "source_excerpt": null
+        },
+        {
+          "source": "strohminger-knobe-newman-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "People see the true self as positive and moral.",
+          "source_excerpt": "the true self is perceived as positive and moral"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-010",
+      "type": "limitation",
+      "statement": "Believing there is no lasting self does not by itself bring calm. One study across five groups found that Tibetan monks, who most strongly denied that the self continues, feared death more and were less generous than any other group.",
+      "scope": "One cross-cultural study, read as abstract; a monastic sample and beliefs about death.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "One study; not a reason to avoid the lens, only a reason never to promise calm."
+      ],
+      "evidence": [
+        {
+          "source": "nichols-2018",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Monastic Tibetans gave the strongest denials of a continuing self and showed greater fear of death than any other group.",
+          "source_excerpt": null
+        },
+        {
+          "source": "lindahl-2017",
+          "stance": "supports",
+          "source_locator": "Sense of self domain",
+          "evidence_summary": "Changes in sense of self met reactions ranging from curiosity and joy to fear and terror.",
+          "source_excerpt": "from neutral curiosity, to bliss and joy, to fear and terror"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-011",
+      "type": "limitation",
+      "statement": "Meditation can change the sense of self in distressing ways. In meditators chosen because they had had hard experiences, many reported such changes, some felt unreal, and bigger changes went with more trouble in daily life. Harms can occur in people with no mental health history.",
+      "scope": "Western Buddhist meditators selected for difficult experiences, plus a systematic review of 83 studies.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "The Lindahl samples were chosen for difficulties, so they do not show how often this happens.",
+        "How often harms occur varies widely between study types."
+      ],
+      "evidence": [
+        {
+          "source": "lindahl-2017",
+          "stance": "supports",
+          "source_locator": "Sense of self domain; Methods",
+          "evidence_summary": "Changes in sense of self were common in a sample deliberately chosen for meditation-related difficulties.",
+          "source_excerpt": null
+        },
+        {
+          "source": "lindahl-britton-2019",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Appraisals ranged from Buddhist insight to depersonalisation; more global changes went with more impairment.",
+          "source_excerpt": "more global changes in sense of self were associated with higher levels of impairment"
+        },
+        {
+          "source": "farias-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Adverse events in meditation are not rare and may occur in people with no previous mental health problems.",
+          "source_excerpt": "may occur in individuals with no previous history of mental health problems"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-012",
+      "type": "limitation",
+      "statement": "When someone's sense of who they are is already shaken, loosening it may not be the move: lower clarity about the self after a break-up or role loss is linked to more distress. No study tests not-self talk with people in that state.",
+      "scope": "An inference across correlational studies of break-ups, role exits and meditators; not a test of the lens.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "Do not single out people with a mental health history; the evidence does not support it."
+      ],
+      "evidence": [
+        {
+          "source": "slotter-gardner-finkel-2010",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Reduced self-concept clarity after a break-up uniquely predicted distress.",
+          "source_excerpt": null
+        },
+        {
+          "source": "light-visser-2013",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Leaving a role in the past year predicted lower self-concept clarity.",
+          "source_excerpt": null
+        },
+        {
+          "source": "lindahl-britton-2019",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "More global changes in sense of self went with more impairment.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-013",
+      "type": "limitation",
+      "statement": "Nothing tests how not-self talk lands with someone freshly grieving a person or role central to who they were. Grief has no set timetable, support that doesn't fit the grieving person feels unhelpful, and the early texts show close disciples grieving.",
+      "scope": "Bereavement research and the early texts, applied by analogy; no study of not-self and grief.",
+      "epistemic_status": "theoretical",
+      "limitations": [
+        "An inference by analogy, not a tested finding."
+      ],
+      "evidence": [
+        {
+          "source": "wortman-silver-1989",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Expecting a set recovery is not supported, and mistaken expectations lead others to respond unhelpfully.",
+          "source_excerpt": null
+        },
+        {
+          "source": "tognela-2025",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Helpful support involves aligning with what the grieving person needs.",
+          "source_excerpt": "aligning with the needs of the recipient"
+        },
+        {
+          "source": "ati-sn-47-13",
+          "stance": "supports",
+          "source_locator": "SN 47.13",
+          "evidence_summary": "Ananda is shaken by Sariputta's death.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-014",
+      "type": "finding",
+      "statement": "A separate, nearby finding from psychology: across 92 long-term samples, people on average grew more emotionally stable, conscientious and socially confident, especially from 20 to 40, and some traits kept changing in middle and old age.",
+      "scope": "Average change across groups in longitudinal studies; not what any one person will do.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "A parallel, not a test of the not-self teaching."
+      ],
+      "evidence": [
+        {
+          "source": "roberts-walton-viechtbauer-2006",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Mean-level increases in social dominance, conscientiousness and emotional stability, especially in young adulthood.",
+          "source_excerpt": "especially in young adulthood (age 20 to 40)"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-017",
+      "type": "finding",
+      "statement": "A 7-item questionnaire of \"nonattachment to self\" (such as not getting too caught up in thoughts about yourself) is linked to more well-being, less depression and less rumination, and overlaps strongly with general nonattachment.",
+      "scope": "Mostly female first-year university students, measured once.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Links, not causes; a new scale not yet tested over time or in clinical groups."
+      ],
+      "evidence": [
+        {
+          "source": "whitehead-2018",
+          "stance": "supports",
+          "source_locator": "Results",
+          "evidence_summary": "Reports correlations with well-being (r = .67), depression (r = -.51), rumination (r = -.34) and general nonattachment (r = .71).",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-020",
+      "type": "limitation",
+      "statement": "Psychology has no direct test of the Buddhist teaching. The studies near it are parallels: personality change, a new one-time questionnaire, and meditators' reports. That less focus on the self always helps is not settled.",
+      "scope": "What was found in the searched literature.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "An absence claim, based on what was searched."
+      ],
+      "evidence": [
+        {
+          "source": "lindahl-britton-2019",
+          "stance": "supports",
+          "source_locator": "Introduction",
+          "evidence_summary": "Therapeutic readings assume less self-related processing improves mental health, yet changes in sense of self are also linked to depersonalisation.",
+          "source_excerpt": null
+        },
+        {
+          "source": "whitehead-2018",
+          "stance": "supports",
+          "source_locator": "Discussion",
+          "evidence_summary": "The nonattachment-to-self scale is new and needs longitudinal study.",
+          "source_excerpt": "Longitudinal studies on NTS are also needed"
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-021",
+      "type": "definition",
+      "statement": "ACT's \"self-as-context\" looks similar but differs in theory: it teaches a stable, lasting observing self, while SN 22.59 says even awareness is not self. Evidence for self-as-context on its own is very limited.",
+      "scope": "One systematic review of small studies, compared with the early text.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Used only to tell the two ideas apart."
+      ],
+      "evidence": [
+        {
+          "source": "godbee-kangas-2020",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "Self-as-context offers a stable, grounded, enduring sense of self; evidence is provisional but very limited.",
+          "source_excerpt": "only provisional but very limited evidence"
+        },
+        {
+          "source": "ati-sn-22-59",
+          "stance": "supports",
+          "source_locator": "SN 22.59",
+          "evidence_summary": "Consciousness too is said to be not self.",
+          "source_excerpt": null
+        }
+      ]
+    },
+    {
+      "fact_check_id": "FC-022",
+      "type": "finding",
+      "statement": "Many people believe in a \"true self\", a hidden core that makes them who they really are, and judge it to be good and moral; this belief appears across cultures.",
+      "scope": "A review of mostly vignette studies, read as abstract.",
+      "epistemic_status": "supported",
+      "limitations": [
+        "Used as a contrast; it does not show that no true self exists."
+      ],
+      "evidence": [
+        {
+          "source": "strohminger-knobe-newman-2017",
+          "stance": "supports",
+          "source_locator": "Abstract",
+          "evidence_summary": "The true self is seen as positive, moral and stable across cultures.",
+          "source_excerpt": "cross-culturally stable"
+        }
+      ]
+    }
+  ],
+  "approval": {
+    "approved_by": "owner",
+    "approved_at": "2026-12-11T10:34:37.848889+00:00"
+  }
+}

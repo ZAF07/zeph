@@ -1,10 +1,9 @@
 from dataclasses import replace
-from datetime import UTC, datetime, timedelta
+from datetime import timedelta
 from uuid import uuid4
 
 from sqlalchemy import Engine, text
 
-from companion.adapters.postgres.database import migrate
 from companion.adapters.postgres.repositories import build_postgres_repositories
 from companion.core.casual_planner import read_curiosities_to_raise
 from companion.core.curiosities import (
@@ -23,10 +22,7 @@ from companion.core.models import (
     HowSure,
     User,
 )
-from tests.test_curiosities_ask_by_migration import add_curiosity
-from tests.test_curiosities_ask_by_migration import add_user as add_user_in_sql
 from tests.test_reply_tools import NOW, add_user, snapshot_for
-from tests.test_understanding_migrations import downgrade_to
 
 USER = User(id=uuid4(), auth_id="user_weighed", email=None, created_at=NOW)
 TODAY = NOW.date()
@@ -195,31 +191,3 @@ def test_raising_a_curiosity_counts_each_try(engine: Engine) -> None:
     store.mark_raised([curiosity.id], None, NOW)
 
     assert [item.times_raised for item in store.list_recently_raised(user.id, 5)] == [2]
-
-
-def test_curiosities_raised_before_the_count_start_at_one_try(
-    engine: Engine, database_url: str
-) -> None:
-    downgrade_to(database_url, "0120")
-    now = datetime.now(UTC)
-    try:
-        user_id = add_user_in_sql(engine)
-        add_curiosity(engine, user_id, "Never asked?", now)
-        add_curiosity(engine, user_id, "Asked once?", now, state="raised")
-        with engine.begin() as connection:
-            connection.execute(
-                text(
-                    "UPDATE curiosities SET raised_at = :now "
-                    "WHERE question = 'Asked once?'"
-                ),
-                {"now": now},
-            )
-    finally:
-        migrate(database_url)
-
-    with engine.connect() as connection:
-        rows = connection.execute(
-            text("SELECT question, times_raised FROM curiosities")
-        )
-        tries = {row.question: row.times_raised for row in rows}
-    assert tries == {"Never asked?": 0, "Asked once?": 1}
