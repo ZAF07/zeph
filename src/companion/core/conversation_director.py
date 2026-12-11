@@ -40,6 +40,7 @@ from companion.core.direction_rules import (
     describe_listed_journey,
     fallback_choice,
     handoff_choice,
+    held_back_record,
     hold_for_commitment,
     marked_due_id,
     name_direction,
@@ -62,6 +63,7 @@ from companion.core.models import (
     Direction,
     DirectionRecord,
     ModelStep,
+    NotNowReason,
     Tier,
     Understanding,
     UserSnapshot,
@@ -379,6 +381,31 @@ class ConversationDirector:
         )
         self._repositories.directions.add(record)
         return record
+
+    def hold_back(
+        self, record: DirectionRecord, not_now_reason: NotNowReason | None
+    ) -> DirectionRecord:
+        """Save a reply's Direction as Casual once its Stage Planner held back.
+
+        See `held_back_record` for what is held and what counts.
+
+        Args:
+            record: The reply's saved Direction record, on a Journey's stage.
+            not_now_reason: The valid reason the planner gave; None when it
+                held back without one.
+
+        Returns:
+            The saved record, now Casual.
+        """
+        earlier = self._repositories.directions.list_for_conversation(
+            record.conversation_id
+        )
+        before = [item for item in earlier if item.id != record.id]
+        changed = held_back_record(
+            record, before[-1] if before else None, not_now_reason
+        )
+        self._repositories.directions.replace(changed)
+        return changed
 
     def _handoff(
         self, current: DirectionRecord | None, conversation_id: UUID

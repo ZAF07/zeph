@@ -99,9 +99,11 @@ from companion.core.stage_planner import (
     EARLIER_PLANS_SHOWN,
     FALLBACK_AIM,
     INVITATION_BRIEF_LINE,
+    HeldBack,
     PlannedStage,
     StagePlannerSettings,
     ask_stage_planner_model,
+    describe_director_reason,
     describe_journey_gap_notes,
     describe_journey_list,
     describe_step_notes,
@@ -109,7 +111,9 @@ from companion.core.stage_planner import (
     format_earlier_stage_plan,
     knowledge_lookup,
     mood_lines,
+    must_move_the_step,
     plan_ask_to_go_on,
+    plan_or_hold_back,
     re_anchor_note,
     read_stage_plan_form,
     record_invitation_reply,
@@ -235,6 +239,7 @@ def describe_shared_base(
     life_area_names: Sequence[str],
     journey_list: str,
     drift: DriftAction = DriftAction.NONE,
+    director_reason: str = "",
 ) -> str:
     """Write the shared base every Stage Planner is given.
 
@@ -247,15 +252,19 @@ def describe_shared_base(
         journey_list: The User's Journeys, at a high level.
         drift: What the reply does about a Drift; only a pull-back is
             written.
+        director_reason: Why the Conversation Director picked this Journey
+            now; "" for none.
 
     Returns:
-        The time, the Understanding, any pull-back note, the User Portrait,
+        The time, the Understanding, the Director's reason, any pull-back
+        note, the User Portrait,
         the Life Threads, the life areas and the Journeys.
     """
     return (
         f"Time where they are: {format_local_time(snapshot.local_now)}\n\n"
         f"The Understanding of their latest message:\n"
         f"{describe_understanding(understanding.form)}\n\n"
+        f"{describe_director_reason(director_reason)}"
         f"{describe_drift_for_planner(drift)}"
         f"Their User Portrait:\n{saved.portrait or 'Not written yet.'}\n\n"
         f"Life Threads in mind:\n"
@@ -648,11 +657,14 @@ class ActStagePlanner:
         journey_id: UUID,
         reminded: Sequence[RemindedThread],
         drift: DriftAction = DriftAction.NONE,
-    ) -> PlannedStage | None:
+        director_reason: str = "",
+    ) -> PlannedStage | HeldBack | None:
         """Plan and save the reply on an Act Journey.
 
         A failed or unreadable call falls back to a plain aim toward the
-        step's goal, with no Moves, Knowledge or Step Check.
+        step's goal, with no Moves, Knowledge or Step Check. A plan must
+        move the step or give a valid "not now" (`plan_or_hold_back`); a
+        held-back plan is not saved.
 
         Args:
             snapshot: The User being answered.
@@ -664,11 +676,13 @@ class ActStagePlanner:
             drift: What the reply does about a Drift: pull them back, or,
                 past the limit, ask whether to go on now or another time
                 (with no model call).
+            director_reason: Why the Conversation Director picked this
+                Journey now, shown to the planner.
 
         Returns:
-            The saved form and the Reply Brief; None when the Journey is
-            gone, ended or has no step left, so the Casual Planner plans
-            the reply.
+            The saved form and the Reply Brief; a HeldBack when the planner
+            held the Journey back; None when the Journey is gone, ended or
+            has no step left. For both, the Casual Planner plans the reply.
         """
         user_id = snapshot.user.id
         journeys = self._repositories.journeys.list_for_user(user_id)
@@ -705,7 +719,13 @@ class ActStagePlanner:
         description = describe_for_act_planner(
             snapshot,
             self._shared_base(
-                snapshot, understanding, saved, reminded, journeys, drift
+                snapshot,
+                understanding,
+                saved,
+                reminded,
+                journeys,
+                drift,
+                director_reason,
             ),
             journey,
             name,
@@ -719,7 +739,14 @@ class ActStagePlanner:
             earlier,
             recent,
         )
-        form = self._ask(snapshot, description, knowledge_entries, moves)
+        form = plan_or_hold_back(
+            lambda text: self._ask(snapshot, text, knowledge_entries, moves),
+            description,
+            journey.id,
+            must_move_the_step(moves, terms),
+        )
+        if isinstance(form, HeldBack):
+            return form
         stage_plan = StagePlan(
             id=uuid4(),
             user_id=user_id,
@@ -967,6 +994,7 @@ class ActStagePlanner:
         reminded: Sequence[RemindedThread],
         journeys: Sequence[Journey],
         drift: DriftAction = DriftAction.NONE,
+        director_reason: str = "",
     ) -> str:
         """Write the shared base for the planner.
 
@@ -977,6 +1005,8 @@ class ActStagePlanner:
             reminded: The Life Threads in mind.
             journeys: Their Journeys.
             drift: What the reply does about a Drift.
+            director_reason: Why the Conversation Director picked the
+                Journey now; "" for none.
 
         Returns:
             The shared base, written out.
@@ -990,6 +1020,7 @@ class ActStagePlanner:
             [details.name for details in list_life_areas(self._repositories)],
             describe_journey_list(journeys, journey_names(journeys, formulations)),
             drift,
+            director_reason,
         )
 
     def _another_time(self, journey: Journey | None) -> str:

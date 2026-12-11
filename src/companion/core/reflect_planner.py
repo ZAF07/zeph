@@ -84,9 +84,11 @@ from companion.core.stage_planner import (
     EARLIER_PLANS_SHOWN,
     FALLBACK_AIM,
     INVITATION_BRIEF_LINE,
+    HeldBack,
     PlannedStage,
     StagePlannerSettings,
     ask_stage_planner_model,
+    describe_director_reason,
     describe_journey_gap_notes,
     describe_journey_list,
     describe_step_notes,
@@ -94,7 +96,9 @@ from companion.core.stage_planner import (
     format_earlier_stage_plan,
     knowledge_lookup,
     mood_lines,
+    must_move_the_step,
     plan_ask_to_go_on,
+    plan_or_hold_back,
     re_anchor_note,
     read_stage_plan_form,
     record_invitation_reply,
@@ -153,6 +157,7 @@ def describe_for_reflect_planner(
     earlier: Sequence[StagePlan],
     recent: RecentMessages,
     drift: DriftAction = DriftAction.NONE,
+    director_reason: str = "",
 ) -> str:
     """Write what the Reflect Stage Planner is given.
 
@@ -177,13 +182,14 @@ def describe_for_reflect_planner(
         recent: The Recent Messages.
         drift: What the reply does about a Drift; only a pull-back is
             shown.
+        director_reason: Why the Conversation Director picked this Journey
+            now; "" for none.
 
     Returns:
-        The time, the Understanding, any pull-back note, the shared base,
-        this Journey's step, goal, Exit criteria, earlier outcomes and Gap
-        notes, the Formulation,
-        what the step reads, the Knowledge, the Moves, the earlier forms and
-        the recent messages.
+        The time, the Understanding, the Director's reason, any pull-back
+        note, the shared base, this Journey's step, goal, Exit criteria,
+        earlier outcomes and Gap notes, the Formulation, what the step reads,
+        the Knowledge, the Moves, the earlier forms and the recent messages.
     """
     step = next_step(journey)
     assert step is not None
@@ -198,6 +204,7 @@ def describe_for_reflect_planner(
         f"Time where they are: {format_local_time(snapshot.local_now)}\n\n"
         f"The Understanding of their latest message:\n"
         f"{describe_understanding(understanding.form)}\n\n"
+        f"{describe_director_reason(director_reason)}"
         f"{describe_drift_for_planner(drift)}"
         f"Their User Portrait:\n{saved.portrait or 'Not written yet.'}\n\n"
         f"Life Threads in mind:\n"
@@ -382,11 +389,14 @@ class ReflectStagePlanner:
         journey_id: UUID,
         reminded: Sequence[RemindedThread],
         drift: DriftAction = DriftAction.NONE,
-    ) -> PlannedStage | None:
+        director_reason: str = "",
+    ) -> PlannedStage | HeldBack | None:
         """Plan and save the reply on a Reflect Journey.
 
         A failed or unreadable call falls back to a plain aim toward the
-        step's goal, with no Moves, Knowledge or Step Check.
+        step's goal, with no Moves, Knowledge or Step Check. A plan must
+        move the step or give a valid "not now" (`plan_or_hold_back`); a
+        held-back plan is not saved.
 
         Args:
             snapshot: The User being answered.
@@ -398,11 +408,14 @@ class ReflectStagePlanner:
             drift: What the reply does about a Drift: pull them back, or,
                 past the limit, ask whether to go on now or another time,
                 with no model call.
+            director_reason: Why the Conversation Director picked this
+                Journey now, shown to the planner.
 
         Returns:
-            The saved form and the Reply Brief; None when the Journey is
-            gone, ended or has no Formulation or step left, so the Casual
-            Planner plans the reply.
+            The saved form and the Reply Brief; a HeldBack when the planner
+            held the Journey back; None when the Journey is gone, ended or
+            has no Formulation or step left. For both, the Casual Planner
+            plans the reply.
         """
         user_id = snapshot.user.id
         journeys = self._repositories.journeys.list_for_user(user_id)
@@ -459,8 +472,16 @@ class ReflectStagePlanner:
             earlier,
             recent,
             drift,
+            director_reason,
         )
-        form = self._ask(snapshot, description, knowledge_entries, moves)
+        form = plan_or_hold_back(
+            lambda text: self._ask(snapshot, text, knowledge_entries, moves),
+            description,
+            journey.id,
+            must_move_the_step(moves, terms),
+        )
+        if isinstance(form, HeldBack):
+            return form
         stage_plan = StagePlan(
             id=uuid4(),
             user_id=user_id,

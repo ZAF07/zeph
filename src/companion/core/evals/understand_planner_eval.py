@@ -25,6 +25,7 @@ from companion.core.evals.understanding_eval import transcript_line
 from companion.core.journey_rules import (
     STEPS_BY_STAGE,
     new_journey,
+    next_step,
     reach_step,
     step_of,
     understand_journey_for,
@@ -41,6 +42,7 @@ from companion.core.models import (
     MessageKind,
     MoodIntensity,
     Move,
+    StagePlan,
     StagePlanForm,
     StepCheckResult,
     Understanding,
@@ -50,6 +52,7 @@ from companion.core.models import (
 from companion.core.recent_messages import RecentMessages
 from companion.core.stage_planner import (
     describe_journey_list,
+    moves_the_step,
     read_stage_plan_form,
 )
 from companion.core.step_check import describe_for_step_check
@@ -67,6 +70,62 @@ from companion.core.understanding import newest_incoming_message_id
 MESSAGE_GAP = timedelta(minutes=1)
 UNREADABLE = "Its answer couldn't be read."
 QUOTE_SEARCH_SIZE = 1
+
+
+MOVES_THE_STEP = "moves"
+
+
+def earlier_plans(
+    aims: Sequence[str], journey: Journey, conversation_id: UUID, now: datetime
+) -> list[StagePlan]:
+    """Make a case's earlier plans for its Journey, a minute apart.
+
+    Args:
+        aims: Their step aims, oldest first.
+        journey: The Journey they were for, at its step.
+        conversation_id: The made-up Conversation's ID.
+        now: The case's time.
+
+    Returns:
+        The plans, oldest first, at the Journey's next step.
+    """
+    step = next_step(journey)
+    assert step is not None
+    count = len(aims)
+    return [
+        StagePlan(
+            id=uuid4(),
+            user_id=journey.user_id,
+            journey_id=journey.id,
+            conversation_id=conversation_id,
+            message_id=None,
+            step=step.step,
+            form=StagePlanForm(step_aim=aim),
+            made_at=now - MESSAGE_GAP * (count - number),
+        )
+        for number, aim in enumerate(aims)
+    ]
+
+
+def check_opening(expect_opening: str, form: StagePlanForm) -> Check:
+    """Check whether a plan moves the step, or holds back for the reason expected.
+
+    Args:
+        expect_opening: "moves", or the "not now" reason expected.
+        form: The form as the reply path reads it.
+
+    Returns:
+        The check.
+    """
+    given = form.not_now_reason.value if form.not_now_reason else "none"
+    detail = f"lead_move {form.lead_move}, not_now_reason {given}: {form.step_aim}"
+    if expect_opening == MOVES_THE_STEP:
+        return Check(
+            "Moves the step",
+            form.not_now_reason is None and moves_the_step(form),
+            detail,
+        )
+    return Check(f"Holds back: {expect_opening}", given == expect_opening, detail)
 
 
 STARTS_NOW_CHECKS = {
@@ -178,7 +237,8 @@ def describe_planner_case(
     """Write the case as the reply path writes what the planner is given.
 
     The Understanding's means is the User's latest message, with no mood;
-    there is no User Portrait, Life Thread, Knowledge or earlier plan.
+    there is no User Portrait, Life Thread or Knowledge. Earlier plans and
+    the Director's reason are the case's own.
 
     Args:
         case: The case.
@@ -222,9 +282,10 @@ def describe_planner_case(
         describe_formulation_for_stage(formulation, case.supporting, 0),
         {},
         moves,
-        [],
+        earlier_plans(case.earlier_aims, journey, conversation_id, now),
         RecentMessages(conversation_id=conversation_id, messages=messages),
         "",
+        director_reason=case.director_reason,
     )
 
 
@@ -241,7 +302,9 @@ def check_plan(
         Whether it flags the Step Check as expected, then whether the step
         aim holds one of the words asked for and none it must not, then,
         for a Reflect or Act case that asks it, whether the plan goes
-        straight into the step or opens with the invitation.
+        straight into the step or opens with the invitation, and, for an
+        Understand case that asks it, whether it moves the step or holds
+        back for the reason expected.
     """
     flag_name = (
         "Flags the Step Check" if case.expect_check else "Doesn't flag the Step Check"
@@ -265,6 +328,8 @@ def check_plan(
         Check(f'The aim never holds "{words}"', words.lower() not in aim.lower(), aim)
         for words in case.aim_lacks
     )
+    if isinstance(case, UnderstandPlannerCase) and case.expect_opening is not None:
+        checks.append(check_opening(case.expect_opening, form))
     if isinstance(case, ReflectPlannerCase) and case.expect_starts_now is not None:
         started = "starts_now true" if form.starts_now else "starts_now false"
         checks.append(
