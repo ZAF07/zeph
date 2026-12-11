@@ -1,6 +1,6 @@
 # 01 — The Understand Stage Planner guides
 
-Status: ready-for-agent
+Status: in-progress
 Type: feature
 Track: A
 Blocked by: —
