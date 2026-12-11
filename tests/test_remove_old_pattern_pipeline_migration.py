@@ -259,6 +259,10 @@ def test_the_new_tables_have_the_detailed_erd_shape(
         "embedding",
         "occurred_at",
         "created_at",
+        "occasion",
+        "occasion_judged",
+        "conversation_id",
+        "same_occasion_as",
     ]
     assert columns("patterns") == [
         "id",
