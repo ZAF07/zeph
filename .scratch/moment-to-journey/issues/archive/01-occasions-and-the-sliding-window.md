@@ -86,4 +86,4 @@ Known limit: "the same moment told twice" is one Occasion only when the Pattern 
 ## Completion
 
 - Completed: 2026-12-11
-- Commit: <to be filled in after merge>
+- Commit: e64322ac (merge into main; feature commits 7ce5f29e…58ee70dd on `worktree-occasions-sliding-window`)
