@@ -1785,6 +1785,38 @@ OBSERVATION_SHAPE = FormShape(
                 ),
             ],
         ),
+        ShapeSection(
+            "An open Lead",
+            "Leave empty for a case about Observations only. With a Lead, the "
+            "real Pattern step runs after the Observation step, shown the "
+            "Lead, and says which Observations are Occasions of it. Code "
+            "makes the Pattern from the Lead once they tell 2 separate "
+            "Occasions.",
+            [
+                text_field(
+                    "lead",
+                    "Lead",
+                    "The moment the made-up User shared that Zeph is looking "
+                    "for one more time of, as situation → response, e.g. "
+                    "\"when she needed support, her daughter and twin weren't "
+                    'there → she is giving up on them".',
+                    required=False,
+                ),
+                ShapeField(
+                    "lead_pattern",
+                    "The Lead's Pattern",
+                    "Whether code should make the Pattern from the Lead at "
+                    "this Conversation's end. Not checked when left as it is.",
+                    FieldKind.CHOICE,
+                    options=[
+                        ChoiceOption("any", "Not checked"),
+                        ChoiceOption("made", "Made"),
+                        ChoiceOption("not_made", "Not made"),
+                    ],
+                    default="any",
+                ),
+            ],
+        ),
     ]
 )
 

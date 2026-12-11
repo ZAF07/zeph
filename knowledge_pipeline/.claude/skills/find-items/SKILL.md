@@ -25,7 +25,7 @@ Aim for a mix of types: what people are like (`construct`), why (`mechanism`), l
    - `ls items/`
    - the 10 seeded slugs: `perfectionism`, `experiential-avoidance`, `people-pleasing`, `rumination`, `self-compassion`, `values-clarification`, `procrastination-as-mood-repair`, `catastrophising`, `dichotomy-of-control`, `decentering`
    - `./kp items` lists every slug with its type, from `items/` and the local database together
-2. **Read the gap list, if `gap-list.md` exists** (written by `./kp gaps`; git-ignored). Each line is a real User's Pattern that the Formulation step found no fitting item for: a name and a description, nothing else. It is the best signal of what to build next.
+2. **Read the gap list, if `gap-list.md` exists** (written by `./kp gaps`; git-ignored). Each line is a real User's Pattern that the Formulation step found no fitting item for: a name and a description, nothing else. It is the best signal of what to build next. Lines marked "(from a Lead)" come first in the file: propose items for those gaps first.
    - Group gaps that one idea would explain (e.g. "Turning shortfalls into verdicts on themselves" and "Asking for a verdict before starting" may share one mechanism).
    - Leave out gaps that aren't problems to explain, with a short reason: routines, plain preferences, facts of someone's life (e.g. "Anchored by routine tasks": a steady habit, not something to understand or change).
    - Check each group against existing items first: if one already fits, say so (it may need better `indicators`, not a new item).

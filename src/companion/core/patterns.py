@@ -1,16 +1,26 @@
 import json
 import logging
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from datetime import date, datetime, timedelta
 from typing import Any
 from uuid import UUID, uuid4
 
+from companion.core.leads import (
+    LeadOutcome,
+    OpenLead,
+    lead_curiosity_after,
+    moment_parts,
+    open_leads,
+)
 from companion.core.life_threads import read_text
 from companion.core.memory_retrieval import format_day
 from companion.core.models import (
     ChatLine,
     ChatRole,
+    Curiosity,
+    CuriosityChanges,
+    CuriosityState,
     EvidenceStance,
     ModelStep,
     Observation,
@@ -42,6 +52,11 @@ FEWEST_OCCASIONS_FOR_ESTABLISHED = 2
 CLOSEST_EARLIER_PER_OBSERVATION = 3
 MOST_EARLIER_OBSERVATIONS = 12
 STANCES = {stance.value for stance in EvidenceStance}
+LEADS_HEADER = (
+    "Their open Leads (a moment they shared; Zeph is looking for one more "
+    "separate time it happened):"
+)
+LEAD_OCCASION_REASONING = "An Occasion of the Lead it was found for."
 STANCE_WORDS = {
     EvidenceStance.SUPPORTS: "supports",
     EvidenceStance.CONTRADICTS: "contradicts",
@@ -61,11 +76,14 @@ class PatternAnswer:
         same_occasions: The new Observations it says tell a moment another
             Observation told, as the model wrote them; each is checked
             before it is used.
+        leads: The Observations it says are Occasions of each open Lead,
+            as the model wrote them; each is checked before it is used.
     """
 
     links: list[Any]
     new_patterns: list[Any]
     same_occasions: list[Any]
+    leads: list[Any]
 
 
 @dataclass(frozen=True)
@@ -270,8 +288,8 @@ def read_pattern_answer(answer: str) -> PatternAnswer | None:
         answer: The model's answer.
 
     Returns:
-        The links, new Patterns and same moments it wrote; None if it
-        can't be read.
+        The links, new Patterns, same moments and Leads' Occasions it
+        wrote; None if it can't be read.
     """
     start, end = answer.find("{"), answer.rfind("}")
     if start == -1 or end < start:
@@ -283,13 +301,16 @@ def read_pattern_answer(answer: str) -> PatternAnswer | None:
     if not isinstance(parsed, dict):
         return None
     links, new_patterns = parsed.get("links", []), parsed.get("new_patterns", [])
-    same_occasions = parsed.get("same_occasions", [])
+    same_occasions, leads = parsed.get("same_occasions", []), parsed.get("leads", [])
     if not all(
-        isinstance(item, list) for item in (links, new_patterns, same_occasions)
+        isinstance(item, list) for item in (links, new_patterns, same_occasions, leads)
     ):
         return None
     return PatternAnswer(
-        links=links, new_patterns=new_patterns, same_occasions=same_occasions
+        links=links,
+        new_patterns=new_patterns,
+        same_occasions=same_occasions,
+        leads=leads,
     )
 
 
@@ -501,6 +522,221 @@ def plan_new_patterns(
     return PatternChanges(new_patterns=patterns, evidence=evidence)
 
 
+def name_from_response(response: str) -> str:
+    """Write a Pattern's name from a Lead's response, when the model gave none.
+
+    Args:
+        response: The response part of the Lead's moment.
+
+    Returns:
+        The response, starting with a capital letter.
+    """
+    return response[:1].upper() + response[1:]
+
+
+def plan_lead_patterns(
+    entries: list[Any],
+    leads_by_number: Mapping[int, OpenLead],
+    shown: ShownObservations,
+    same_occasions: Mapping[UUID, UUID],
+    user_id: UUID,
+    now: datetime,
+) -> list[LeadOutcome]:
+    """Count each open Lead's Occasions and make its Pattern once it has 2.
+
+    A Lead's Observations are the ones found for it before that are still
+    kept, and the shown ones the model names now. Code counts their
+    separate Occasions (`count_occasions`), so a belief, a vague line or a
+    moment told twice never makes the second one. With 2 or more, the
+    Pattern is made from the Lead's own situation → response, whatever
+    links its Observations have to other Patterns.
+
+    Args:
+        entries: The Leads' Occasions, as the model wrote them.
+        leads_by_number: The open Leads it was shown, by number.
+        shown: The Observations it was shown, a Lead's earlier ones
+            included.
+        same_occasions: The new Observations the model said tell a moment
+            again, with the Observation that told it, by ID.
+        user_id: The User whose Leads they are.
+        now: When the Patterns are written.
+
+    Returns:
+        One outcome per open Lead, in their order: its Observations so
+        far, and its Pattern (Emerging, marked as made from a Lead) when
+        they tell at least 2 separate Occasions. The first entry for a
+        Lead wins; an entry for an unknown Lead is skipped.
+    """
+    shown_by_id = {
+        observation.id: observation for observation in shown.by_number.values()
+    }
+    entry_by_lead: dict[int, dict[str, Any]] = {}
+    for entry in entries:
+        if isinstance(entry, dict):
+            entry_by_lead.setdefault(read_number(entry, "lead") or 0, entry)
+    outcomes: list[LeadOutcome] = []
+    for number, lead in leads_by_number.items():
+        entry = entry_by_lead.get(number, {})
+        found = {
+            observation_id: (shown_by_id[observation_id], LEAD_OCCASION_REASONING)
+            for observation_id in lead.occasion_ids
+            if observation_id in shown_by_id
+        }
+        for observation_id, named in read_supporting_observations(entry, shown).items():
+            found.setdefault(observation_id, named)
+        occasions = count_occasions(
+            [
+                occasion_facts(observation, same_occasions.get(observation.id))
+                for observation, _ in found.values()
+            ]
+        )
+        if occasions < FEWEST_OCCASIONS_FOR_A_PATTERN:
+            outcomes.append(LeadOutcome(lead=lead, observations=found))
+            continue
+        situation, response = moment_parts(lead.moment)
+        times = [observation.occurred_at for observation, _ in found.values()]
+        pattern = Pattern(
+            id=uuid4(),
+            user_id=user_id,
+            name=read_text(entry, "name") or name_from_response(response),
+            description=read_text(entry, "description") or lead.moment,
+            situation=situation,
+            response=response,
+            status=PatternStatus.EMERGING,
+            first_observed_at=min(times),
+            last_observed_at=max(times),
+            created_at=now,
+            updated_at=now,
+            from_lead=True,
+        )
+        outcomes.append(LeadOutcome(lead=lead, observations=found, pattern=pattern))
+    return outcomes
+
+
+def lead_pattern_changes(
+    outcomes: Sequence[LeadOutcome], now: datetime
+) -> PatternChanges:
+    """List the Patterns made from Leads, with their supporting evidence.
+
+    Args:
+        outcomes: What the Pattern step found for each open Lead.
+        now: When the evidence links are made.
+
+    Returns:
+        Each Lead's Pattern, with every Observation found for the Lead as
+        supporting evidence.
+    """
+    patterns: list[Pattern] = []
+    evidence: list[PatternEvidence] = []
+    for outcome in outcomes:
+        if outcome.pattern is None:
+            continue
+        patterns.append(outcome.pattern)
+        evidence.extend(
+            PatternEvidence(
+                id=uuid4(),
+                pattern_id=outcome.pattern.id,
+                observation_id=observation.id,
+                stance=EvidenceStance.SUPPORTS,
+                reasoning=reasoning,
+                created_at=now,
+            )
+            for observation, reasoning in outcome.observations.values()
+        )
+    return PatternChanges(new_patterns=patterns, evidence=evidence)
+
+
+def without_patterns_a_lead_made(
+    changes: PatternChanges, from_leads: PatternChanges
+) -> PatternChanges:
+    """Drop the model's new Patterns that only repeat a Lead's Pattern.
+
+    Args:
+        changes: The new Patterns the model wrote, with their evidence.
+        from_leads: The Patterns code made from Leads, with their evidence.
+
+    Returns:
+        The model's Patterns without any that rests only on Observations a
+        Lead's Pattern already rests on, and without its evidence.
+    """
+    lead_observation_ids = {link.observation_id for link in from_leads.evidence}
+    repeated = {
+        pattern.id
+        for pattern in changes.new_patterns
+        if all(
+            link.observation_id in lead_observation_ids
+            for link in changes.evidence
+            if link.pattern_id == pattern.id
+        )
+    }
+    return PatternChanges(
+        new_patterns=[
+            pattern for pattern in changes.new_patterns if pattern.id not in repeated
+        ],
+        evidence=[link for link in changes.evidence if link.pattern_id not in repeated],
+    )
+
+
+def lead_curiosity_changes(outcomes: Sequence[LeadOutcome]) -> CuriosityChanges:
+    """List the Lead Curiosities to bring up to date after the Pattern step.
+
+    Args:
+        outcomes: What the Pattern step found for each open Lead.
+
+    Returns:
+        Each Lead's Curiosity as `lead_curiosity_after` leaves it, when
+        that differs from how it is stored: a waiting one as an update, a
+        raised one as judged.
+    """
+    changed: list[Curiosity] = []
+    for outcome in outcomes:
+        after = lead_curiosity_after(outcome)
+        if after is not None and after != outcome.lead.curiosity:
+            changed.append(after)
+    was_raised = {
+        outcome.lead.curiosity.id
+        for outcome in outcomes
+        if outcome.lead.curiosity is not None
+        and outcome.lead.curiosity.state == CuriosityState.RAISED
+    }
+    return CuriosityChanges(
+        added=[],
+        updated=[item for item in changed if item.id not in was_raised],
+        reactions={},
+        judged=[item for item in changed if item.id in was_raised],
+    )
+
+
+def describe_open_leads(
+    leads_by_number: Mapping[int, OpenLead], observation_numbers: Mapping[UUID, int]
+) -> str:
+    """Write the open Leads, for the Pattern model.
+
+    Args:
+        leads_by_number: The open Leads, by number.
+        observation_numbers: The shown Observations' numbers, by ID.
+
+    Returns:
+        The header and one line per Lead with the Observations found for
+        it before, e.g. "[1] when she needed support, her daughter and
+        twin weren't there → she is giving up on them. Found so far: [3].",
+        after a blank line; "" with no open Lead.
+    """
+    if not leads_by_number:
+        return ""
+    lines: list[str] = []
+    for number, lead in leads_by_number.items():
+        found = [
+            f"[{observation_numbers[observation_id]}]"
+            for observation_id in lead.occasion_ids
+            if observation_id in observation_numbers
+        ]
+        lines.append(
+            f"[{number}] {lead.moment}. Found so far: {', '.join(found) or 'none'}."
+        )
+    return f"\n\n{LEADS_HEADER}\n" + "\n".join(lines)
+
+
 def pattern_embedding_text(pattern: Pattern) -> str:
     """Write the text a Pattern is embedded from, to be found by meaning.
 
@@ -563,6 +799,7 @@ def describe_patterns_to_keep(
     patterns_by_number: dict[int, Pattern],
     evidence: Sequence[PatternEvidence],
     time_zone: str | None,
+    leads_by_number: Mapping[int, OpenLead] | None = None,
 ) -> str:
     """Write what the Pattern model is given.
 
@@ -571,10 +808,11 @@ def describe_patterns_to_keep(
         patterns_by_number: The User's Patterns, by number.
         evidence: The links the shown Observations already have.
         time_zone: The User's IANA time zone, for the days.
+        leads_by_number: The User's open Leads, by number; None for none.
 
     Returns:
         The new Observations, the earlier ones closest in meaning with the
-        links they already have, and the User's Patterns.
+        links they already have, the User's Patterns and their open Leads.
     """
     pattern_numbers = {
         pattern.id: number for number, pattern in patterns_by_number.items()
@@ -612,6 +850,7 @@ def describe_patterns_to_keep(
         + ("\n".join(earlier_lines) or "None.")
         + "\n\nTheir Patterns so far:\n"
         + ("\n".join(pattern_lines) or "None yet.")
+        + describe_open_leads(leads_by_number or {}, observation_numbers)
     )
 
 
@@ -647,34 +886,56 @@ class PatternKeeper:
         self._clock = clock
 
     def keep_from(
-        self, snapshot: UserSnapshot, new_observations: Sequence[Observation]
-    ) -> None:
+        self,
+        snapshot: UserSnapshot,
+        new_observations: Sequence[Observation],
+        conversation_id: UUID | None = None,
+    ) -> list[LeadOutcome]:
         """Update the User's Patterns after an ended Conversation.
 
         Args:
             snapshot: The User whose Conversation it was.
             new_observations: The Observations the Conversation gave; with
                 none, the model isn't called.
+            conversation_id: The ended Conversation, whose open Leads the
+                model is shown; None shows it no Leads (a backfill).
+
+        Returns:
+            What the step found for each open Lead; none when the model
+            wasn't called or gave no readable answer.
 
         Raises:
             Exception: Whatever the chat model or the embedder raises;
                 nothing is saved then.
         """
-        if new_observations:
-            self._link(snapshot, new_observations)
+        outcomes = (
+            self._link(snapshot, new_observations, conversation_id)
+            if new_observations
+            else []
+        )
         self._set_statuses(snapshot)
+        return outcomes
 
     def _link(
-        self, snapshot: UserSnapshot, new_observations: Sequence[Observation]
-    ) -> None:
+        self,
+        snapshot: UserSnapshot,
+        new_observations: Sequence[Observation],
+        conversation_id: UUID | None,
+    ) -> list[LeadOutcome]:
         """Ask the model to link the new Observations, and save what is safe.
 
         An unreadable answer is asked again once; if it is still unreadable
-        nothing changes.
+        nothing changes. A Lead whose Observations tell 2 separate
+        Occasions becomes a Pattern, and its Lead Curiosity is closed as
+        learned; with fewer, its Lead Curiosity keeps what was found.
 
         Args:
             snapshot: The User whose Conversation it was.
             new_observations: The Observations the Conversation gave.
+            conversation_id: The ended Conversation; None for a backfill.
+
+        Returns:
+            What was found for each open Lead.
         """
         user_id = snapshot.user.id
         new_ids = [observation.id for observation in new_observations]
@@ -684,8 +945,17 @@ class PatternKeeper:
             limit_each=CLOSEST_EARLIER_PER_OBSERVATION,
             limit=MOST_EARLIER_OBSERVATIONS,
         )
+        leads_by_number = dict(
+            enumerate(self._open_leads(user_id, conversation_id), start=1)
+        )
+        found_before = self._found_before(
+            leads_by_number.values(),
+            {observation.id for observation in [*new_observations, *earlier]},
+        )
         shown = ShownObservations(
-            by_number=dict(enumerate([*new_observations, *earlier], start=1)),
+            by_number=dict(
+                enumerate([*new_observations, *earlier, *found_before], start=1)
+            ),
             new_ids=frozenset(new_ids),
         )
         patterns = self._repositories.patterns
@@ -696,12 +966,16 @@ class PatternKeeper:
         answer = self._ask(
             snapshot,
             describe_patterns_to_keep(
-                shown, patterns_by_number, evidence, snapshot.user.time_zone
+                shown,
+                patterns_by_number,
+                evidence,
+                snapshot.user.time_zone,
+                leads_by_number,
             ),
         )
         if answer is None:
             logger.warning("The Pattern step gave no readable answer")
-            return
+            return []
         now = self._clock.now()
         links = plan_links(
             answer.links,
@@ -713,27 +987,90 @@ class PatternKeeper:
         same_occasions = plan_same_occasions(answer.same_occasions, shown)
         if same_occasions:
             self._repositories.observations.mark_same_occasions(same_occasions)
-        changes = plan_new_patterns(
-            answer.new_patterns, shown, same_occasions, user_id, now
+        outcomes = plan_lead_patterns(
+            answer.leads, leads_by_number, shown, same_occasions, user_id, now
         )
-        if not links and not changes.new_patterns:
-            return
-        embeddings = (
-            self._embedder.embed_passages(
-                [pattern_embedding_text(pattern) for pattern in changes.new_patterns]
-            )
-            if changes.new_patterns
-            else []
+        from_leads = lead_pattern_changes(outcomes, now)
+        from_model = without_patterns_a_lead_made(
+            plan_new_patterns(answer.new_patterns, shown, same_occasions, user_id, now),
+            from_leads,
         )
-        patterns.save_changes(
-            added=[
-                PatternToSave(pattern=pattern, embedding=embedding)
-                for pattern, embedding in zip(
-                    changes.new_patterns, embeddings, strict=True
+        new_patterns = [*from_leads.new_patterns, *from_model.new_patterns]
+        if links or new_patterns:
+            embeddings = (
+                self._embedder.embed_passages(
+                    [pattern_embedding_text(pattern) for pattern in new_patterns]
                 )
-            ],
-            evidence=[*links, *changes.evidence],
+                if new_patterns
+                else []
+            )
+            patterns.save_changes(
+                added=[
+                    PatternToSave(pattern=pattern, embedding=embedding)
+                    for pattern, embedding in zip(new_patterns, embeddings, strict=True)
+                ],
+                evidence=[*links, *from_leads.evidence, *from_model.evidence],
+            )
+        if from_leads.new_patterns:
+            logger.info(
+                "Made %d Pattern(s) from a Lead for User %s",
+                len(from_leads.new_patterns),
+                user_id,
+            )
+        self._repositories.curiosities.save_changes(lead_curiosity_changes(outcomes))
+        return outcomes
+
+    def _open_leads(
+        self, user_id: UUID, conversation_id: UUID | None
+    ) -> list[OpenLead]:
+        """Find the Leads the model looks for Occasions of.
+
+        Args:
+            user_id: The User whose Conversation ended.
+            conversation_id: The ended Conversation; None for a backfill.
+
+        Returns:
+            The User's open Leads (`open_leads`); none for a backfill.
+        """
+        if conversation_id is None:
+            return []
+        curiosities = self._repositories.curiosities
+        by_id = {
+            curiosity.id: curiosity
+            for curiosity in [
+                *curiosities.list_waiting(user_id),
+                *curiosities.list_raised_in(conversation_id),
+            ]
+        }
+        return open_leads(
+            self._repositories.casual_plans.list_for_conversation(conversation_id),
+            list(by_id.values()),
         )
+
+    def _found_before(
+        self, leads: Iterable[OpenLead], shown_ids: set[UUID]
+    ) -> list[Observation]:
+        """Load the Observations found for the open Leads at earlier ends.
+
+        Args:
+            leads: The open Leads.
+            shown_ids: The Observations the model is shown already.
+
+        Returns:
+            Those still kept and not shown yet, each once, so the model
+            can say a new Observation tells the same moment again.
+        """
+        wanted = dict.fromkeys(
+            observation_id
+            for lead in leads
+            for observation_id in lead.occasion_ids
+            if observation_id not in shown_ids
+        )
+        found = [
+            self._repositories.observations.get(observation_id)
+            for observation_id in wanted
+        ]
+        return [observation for observation in found if observation is not None]
 
     def _set_statuses(self, snapshot: UserSnapshot) -> None:
         """Set each of the User's Patterns' status from its supporting evidence.

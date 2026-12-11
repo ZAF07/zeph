@@ -39,6 +39,7 @@ from companion.core.models import (
     Formulation,
     Journey,
     JourneyStage,
+    Pattern,
     PatternStatus,
     UserSnapshot,
 )
@@ -136,6 +137,10 @@ class DueJourneyFinder:
             if journey.formulation_id is not None
             and journey.formulation_id in formulations
         }
+        waiting_patterns = self._patterns_of_unstarted_journeys(
+            snapshot, journeys, formulations
+        )
+        fade_after = snapshot.settings.get(PATTERN_FADE)
         due_id = due_journey(
             journeys,
             listed,
@@ -145,8 +150,17 @@ class DueJourneyFinder:
                 natural_stop,
                 commitment_first or promised_first,
                 held_journey_id,
-                self._faded_journey_ids(snapshot, journeys, formulations, now),
-                self._promised_journey_ids(snapshot, journeys),
+                faded_journey_ids=frozenset(
+                    journey_id
+                    for journey_id, pattern in waiting_patterns.items()
+                    if shown_status(pattern, now, fade_after) == PatternStatus.FADED
+                ),
+                promised_journey_ids=self._promised_journey_ids(snapshot, journeys),
+                lead_born_journey_ids=frozenset(
+                    journey_id
+                    for journey_id, pattern in waiting_patterns.items()
+                    if pattern.from_lead
+                ),
             ),
             now,
         )
@@ -217,24 +231,22 @@ class DueJourneyFinder:
             if curiosity.formulation_id in journey_by_formulation
         )
 
-    def _faded_journey_ids(
+    def _patterns_of_unstarted_journeys(
         self,
         snapshot: UserSnapshot,
         journeys: Sequence[Journey],
         formulations: Mapping[UUID, Formulation],
-        now: datetime,
-    ) -> frozenset[UUID]:
-        """Find the not-started Journeys whose Formulation's Pattern has Faded.
+    ) -> dict[UUID, Pattern]:
+        """Find the Pattern behind each not-started Journey of a Formulation.
 
         Args:
             snapshot: The User.
             journeys: Their Journeys.
             formulations: Their Formulations, by ID.
-            now: The current time.
 
         Returns:
-            Those Journeys' IDs; the Patterns are read only when a Journey
-            of a Pattern's Formulation waits to start.
+            The Patterns, by Journey ID; the Patterns are read only when a
+            Journey of a Pattern's Formulation waits to start.
         """
         pattern_by_journey = {
             journey.id: formulation.pattern_id
@@ -245,18 +257,16 @@ class DueJourneyFinder:
             and formulation.pattern_id is not None
         }
         if not pattern_by_journey:
-            return frozenset()
-        fade_after = snapshot.settings.get(PATTERN_FADE)
-        faded_patterns = {
-            pattern.id
+            return {}
+        patterns = {
+            pattern.id: pattern
             for pattern in self._repositories.patterns.list_for_user(snapshot.user.id)
-            if shown_status(pattern, now, fade_after) == PatternStatus.FADED
         }
-        return frozenset(
-            journey_id
+        return {
+            journey_id: patterns[pattern_id]
             for journey_id, pattern_id in pattern_by_journey.items()
-            if pattern_id in faded_patterns
-        )
+            if pattern_id in patterns
+        }
 
     def _ready_ids(
         self,

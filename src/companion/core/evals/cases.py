@@ -1580,6 +1580,7 @@ def read_day_summary_case(key: str, content: dict[str, Any]) -> DaySummaryCase:
 
 
 OCCASION_EXPECTATIONS = {"moment": True, "none": False}
+LEAD_PATTERN_EXPECTATIONS = {"made": True, "not_made": False}
 
 
 @dataclass(frozen=True)
@@ -1609,10 +1610,18 @@ class ObservationCase:
     Attributes:
         id: The case's key.
         messages: The Conversation's messages, in order.
+        lead: The moment of a Lead that is open when the Conversation
+            ends, as a situation → response guess; None for no Lead. With
+            one, the Pattern step also runs, shown the Lead.
+        expects_lead_pattern: True when code should make the Pattern from
+            the Lead (its Observations tell 2 separate Occasions), False
+            when it should not; None when it isn't checked.
     """
 
     id: str
     messages: list[ObservationMessage]
+    lead: str | None = None
+    expects_lead_pattern: bool | None = None
 
 
 def read_observation_case(key: str, content: dict[str, Any]) -> ObservationCase:
@@ -1623,7 +1632,8 @@ def read_observation_case(key: str, content: dict[str, Any]) -> ObservationCase:
         content: `messages`, each `{who, text, expect, occasion}`: `who`
             is "person" or "zeph", `expect` an Observation type or "none",
             and the optional `occasion` "moment", "none" or "any" (not
-            checked).
+            checked). Optional `lead` (an open Lead's moment) and
+            `lead_pattern` ("made", "not_made" or "any", not checked).
 
     Returns:
         The case.
@@ -1631,7 +1641,8 @@ def read_observation_case(key: str, content: dict[str, Any]) -> ObservationCase:
     Raises:
         InvalidEvalCaseError: If one of Zeph's lines, or a message that
             gives no Observation, expects an Occasion check, one of Zeph's
-            lines expects an Observation, or no message is the User's.
+            lines expects an Observation, no message is the User's, or the
+            Lead's Pattern is checked with no Lead.
     """
     messages = [
         ObservationMessage(
@@ -1663,11 +1674,25 @@ def read_observation_case(key: str, content: dict[str, Any]) -> ObservationCase:
     )
     if not any(message.from_person for message in messages):
         problems["messages"] = "Add at least one message from the User."
+    lead = (content.get("lead") or "").strip() or None
+    expects_lead_pattern = LEAD_PATTERN_EXPECTATIONS.get(
+        content.get("lead_pattern") or ""
+    )
+    if lead is None and expects_lead_pattern is not None:
+        problems["lead_pattern"] = (
+            "Only a case with an open Lead can check its Pattern; write the "
+            "Lead or choose Not checked."
+        )
     if problems:
         raise InvalidEvalCaseError(
             f"{key} can't be checked: " + "; ".join(problems.values()), problems
         )
-    return ObservationCase(id=key, messages=messages)
+    return ObservationCase(
+        id=key,
+        messages=messages,
+        lead=lead,
+        expects_lead_pattern=expects_lead_pattern,
+    )
 
 
 JOURNEY_JUDGING_STEPS = (*STEPS_BY_STAGE[JourneyStage.REFLECT], JourneyStepName.REVIEW)

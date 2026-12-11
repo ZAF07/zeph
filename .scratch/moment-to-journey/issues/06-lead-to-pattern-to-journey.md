@@ -1,6 +1,6 @@
 # 06 — Lead → Pattern → Journey
 
-Status: ready-for-agent
+Status: in-progress
 Type: feature
 Track: A
 Blocked by: 01, 05

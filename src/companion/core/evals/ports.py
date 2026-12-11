@@ -288,6 +288,24 @@ class EvalCompanion(Protocol):
         """
         ...
 
+    def keep_patterns(self, new_observations: Sequence[Observation]) -> None:
+        """Run the Conversation-end Pattern step alone, on the latest Conversation.
+
+        It runs as it does after the quiet gap, right after the Observation
+        step: shown the made-up User's open Leads, it links the new
+        Observations and code makes a Pattern from a Lead with 2 separate
+        Occasions.
+
+        Args:
+            new_observations: The Observations the Conversation gave, as
+                `keep_observations` returned them.
+
+        Raises:
+            EvalSetupError: If no User is connected or they have no
+                Conversation.
+        """
+        ...
+
     def judge_journeys(self) -> None:
         """Run the Conversation-end Journey judging step alone, on the newest one.
 

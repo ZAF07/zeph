@@ -21,7 +21,7 @@ Every item has all the fields of its type and none of another's; the rules are i
 
 ## Gap list
 
-`./kp gaps` lists each Pattern the Formulation step checked and found no fitting item for (checked, no Formulation, not faded). It writes the Pattern's name and description only, never a User id, quote or anything else, to `gap-list.md` (git-ignored). `find-items` reads it and proposes items that would close those gaps; the owner still picks. Gaps that aren't problems to explain (e.g. a steady routine) are left out with a reason. Batch files are committed, so they name gaps only by theme; the exact gaps go in the agent's reply.
+`./kp gaps` lists each Pattern the Formulation step checked and found no fitting item for (checked, no Formulation, not faded). It writes the Pattern's name and description only, never a User id, quote or anything else, to `gap-list.md` (git-ignored). A gap whose Pattern was made from a Lead (a moment Zeph went after until it found a second Occasion) is listed first and marked "(from a Lead)": close those first. `find-items` reads it and proposes items that would close those gaps; the owner still picks. Gaps that aren't problems to explain (e.g. a steady routine) are left out with a reason. Batch files are committed, so they name gaps only by theme; the exact gaps go in the agent's reply.
 
 ## Measuring
 

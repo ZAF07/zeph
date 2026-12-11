@@ -695,3 +695,16 @@ If you edit one before this deploys, keep your edit and add by hand, copied from
 The Stage Planner prompts don't change (your edited Understand Stage Planner prompt included): a Stage Planner is told about a waiting Lead, and the reason `lead_first`, by a note code adds to what it is given.
 
 The Casual Planner prompt may now be up to 60,000 characters (it was 40,000; with issue 04's and this issue's text the seed is past that).
+
+### 0182: Lead to Pattern (11 Dec 2026)
+
+0182 reloads the Pattern prompt (`pattern_prompt`) only if you never edited it (moment-to-journey issue 06). Checked read-only on 11 Dec 2026: prod is at 0176 and its `pattern_prompt` (hash `7ae31963…`) is still the plain seed text that 0177 replaces. So it reloads by itself, twice, and there is nothing to merge.
+
+If you edit it before this deploys, keep your edit and add by hand, copied from `src/companion/seed/platform_settings.yaml`:
+
+- "and sometimes their open Leads, numbered" in the "You are given" paragraph
+- "Do four things" instead of "Do three things"
+- the whole point "4. Say which Observations are Occasions of each open Lead", just above "Never set a status"
+- the `"leads": [...]` list at the end of the JSON shape
+
+Without these the step still works as before, but a Lead never becomes a Pattern by code: the model is shown the Leads and has no way to answer about them.

@@ -57,13 +57,52 @@ def test_the_gap_list_holds_checked_patterns_with_no_formulation_that_have_not_f
     ]
 
 
+def test_gaps_from_a_lead_come_first_and_are_marked(engine: Engine) -> None:
+    user_id = add_user(engine)
+    add_pattern(engine, user_id, "Always early", "established", checked=True)
+    add_pattern(
+        engine, user_id, "Giving up on them", "emerging", checked=True, from_lead=True
+    )
+
+    gaps = gap_list_from(engine)
+
+    assert [(gap.name, gap.from_lead) for gap in gaps] == [
+        ("Giving up on them", True),
+        ("Always early", False),
+    ]
+    written = gap_file_text(gaps, date(2026, 12, 11))
+    assert "- **Giving up on them** (from a Lead): Giving up on them, described." in (
+        written
+    )
+    assert "- **Always early**: Always early, described." in written
+
+
+def test_the_gap_query_runs_before_patterns_have_the_from_lead_column(
+    engine: Engine,
+) -> None:
+    user_id = add_user(engine)
+    add_pattern(engine, user_id, "Always early", "established", checked=True)
+    with engine.connect() as connection:
+        connection.execute(text("ALTER TABLE patterns DROP COLUMN from_lead"))
+        output = connection.execute(text(GAP_LIST_SQL)).scalar_one()
+        connection.rollback()
+
+    assert read_gaps(json.dumps(output)) == [
+        Gap(name="Always early", description="Always early, described.")
+    ]
+
+
 def test_the_gap_list_is_empty_when_there_are_no_gaps(engine: Engine) -> None:
     assert gap_list_from(engine) == []
 
 
 def test_a_gap_row_with_anything_but_a_name_and_description_is_refused() -> None:
     with pytest.raises(ValueError):
-        read_gaps(json.dumps([{"name": "A", "description": "B", "user_id": "x"}]))
+        read_gaps(
+            json.dumps(
+                [{"name": "A", "description": "B", "from_lead": False, "user_id": "x"}]
+            )
+        )
 
 
 def test_the_gap_file_lists_names_and_descriptions_and_warns_it_is_private() -> None:
@@ -90,7 +129,13 @@ def test_the_gap_file_is_git_ignored() -> None:
 
 
 def test_kp_gaps_reads_production_and_writes_the_gap_file(tmp_path: Path) -> None:
-    rows = [{"name": "Giving until empty", "description": "Gives too much."}]
+    rows = [
+        {
+            "name": "Giving until empty",
+            "description": "Gives too much.",
+            "from_lead": False,
+        }
+    ]
     run = RecordingRun(stdout=json.dumps(rows) + "\n")
     output_file = tmp_path / "gap-list.md"
 

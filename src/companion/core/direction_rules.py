@@ -180,6 +180,9 @@ class DueFacts:
             started yet is never started.
         promised_journey_ids: The Journeys of a waiting Promised Topic
             whose time has come; one not started yet starts first.
+        lead_born_journey_ids: The Journeys whose Pattern code made from a
+            Lead; one not started yet starts before those with more
+            supporting Observations.
     """
 
     supporting: Mapping[UUID, int]
@@ -189,6 +192,7 @@ class DueFacts:
     held_journey_id: UUID | None = None
     faded_journey_ids: frozenset[UUID] = frozenset()
     promised_journey_ids: frozenset[UUID] = frozenset()
+    lead_born_journey_ids: frozenset[UUID] = frozenset()
 
 
 @dataclass(frozen=True)
@@ -415,9 +419,9 @@ def understand_journey_to_start(
 
     Returns:
         The not-started Understand Journey of a Formulation whose Pattern
-        hasn't Faded: a Promised Topic's first, then the one with the most
-        supporting Observations, oldest first on a tie; None when there is
-        none.
+        hasn't Faded: a Promised Topic's first, then one whose Pattern was
+        made from a Lead, then the one with the most supporting
+        Observations, oldest first on a tie; None when there is none.
     """
     waiting = [
         journey
@@ -433,6 +437,7 @@ def understand_journey_to_start(
         waiting,
         key=lambda journey: (
             journey.id not in facts.promised_journey_ids,
+            journey.id not in facts.lead_born_journey_ids,
             -facts.supporting.get(journey.id, 0),
             journey.created_at,
         ),
