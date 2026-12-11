@@ -44,3 +44,7 @@ When a User shares a strong moment, Zeph treats it as a **Lead** and goes after 
 ## Blocked by
 
 - `.scratch/conversation-director/issues/22-stage-planner-not-now-hands-to-casual.md`
+
+## Comments
+
+- 11 Dec 2026 (knowledge-led-replies grill, ADR-0050): the "asked toward within 2 replies" check stays as written. The reply that asks for another Occasion may also offer something first (say what a fitting idea means for their situation), and the question is open, about their life, never an either/or with two prepared answers. See `.scratch/knowledge-led-replies/grill-decisions.md`, Q5 and Q8.
