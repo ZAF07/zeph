@@ -2,7 +2,7 @@
 
 Status: completed
 
-> **11 Dec 2026:** part 2 (a full User's check marked "checked") moves to `.scratch/moment-to-journey/` (grill Q7: `formulations_open_per_user` is removed, so no User is ever "full"). Parts 1 and 3 stay here. Note for part 1: moment-to-journey adds "a Pattern made from a Lead goes first" to the same 3-per-Conversation-end queue, so the starving gets worse unless part 1 gives re-checks a bounded wait.
+> **11 Dec 2026:** part 2 (a full User's check marked "checked") moves to `.scratch/moment-to-journey/` (grill Q7: `formulations_open_per_user` is removed, so no User is ever "full"). Parts 1 and 3 stay here. Note for part 1: moment-to-journey adds "a Pattern made from a Lead goes first" to the same 3-per-Conversation-end queue, so the starving gets worse unless part 1 gives re-checks a bounded wait. **Done 11 Dec 2026** in moment-to-journey issue 01 (migration 0177): the cap is removed.
 
 ## Symptom
 

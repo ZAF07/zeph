@@ -24,8 +24,8 @@ first): only started Journeys are limited now (`journeys_active_at_once`).
 Admin edited them. An edited one is kept and a warning is logged; merge
 the Occasion rules in by hand.
 
-Revision ID: 0176
-Revises: 0175
+Revision ID: 0177
+Revises: 0176
 Create Date: 2026-12-11
 """
 
@@ -37,8 +37,8 @@ from alembic import op
 
 from companion.adapters.postgres.prompt_reload import reload_prompt_unless_edited
 
-revision: str = "0176"
-down_revision: str | None = "0175"
+revision: str = "0177"
+down_revision: str | None = "0176"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
