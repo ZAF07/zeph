@@ -1,6 +1,6 @@
 import json
 import logging
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from datetime import date, datetime, timedelta
 from typing import Any
@@ -541,6 +541,7 @@ def plan_lead_patterns(
     same_occasions: Mapping[UUID, UUID],
     user_id: UUID,
     now: datetime,
+    stored_patterns: Sequence[Pattern] = (),
 ) -> list[LeadOutcome]:
     """Count each open Lead's Occasions and make its Pattern once it has 2.
 
@@ -560,6 +561,13 @@ def plan_lead_patterns(
             again, with the Observation that told it, by ID.
         user_id: The User whose Leads they are.
         now: When the Patterns are written.
+        stored_patterns: The User's Patterns so far. One already made
+            from the same Lead (the same situation and response, e.g. when
+            an earlier Conversation end saved the Pattern and then failed
+            before it closed the Lead) is the Lead's Pattern: no second
+            one is made. Nor is one made for a second open Lead resting on
+            exactly the Observations of a Lead before it: both Leads share
+            the one Pattern.
 
     Returns:
         One outcome per open Lead, in their order: its Observations so
@@ -567,6 +575,12 @@ def plan_lead_patterns(
         they tell at least 2 separate Occasions. The first entry for a
         Lead wins; an entry for an unknown Lead is skipped.
     """
+    made_before = {
+        (pattern.situation, pattern.response): pattern
+        for pattern in stored_patterns
+        if pattern.from_lead
+    }
+    made_now: dict[frozenset[UUID], Pattern] = {}
     shown_by_id = {
         observation.id: observation for observation in shown.by_number.values()
     }
@@ -595,43 +609,56 @@ def plan_lead_patterns(
             continue
         situation, response = moment_parts(lead.moment)
         times = [observation.occurred_at for observation, _ in found.values()]
-        pattern = Pattern(
-            id=uuid4(),
-            user_id=user_id,
-            name=read_text(entry, "name") or name_from_response(response),
-            description=read_text(entry, "description") or lead.moment,
-            situation=situation,
-            response=response,
-            status=PatternStatus.EMERGING,
-            first_observed_at=min(times),
-            last_observed_at=max(times),
-            created_at=now,
-            updated_at=now,
-            from_lead=True,
+        shared = made_now.get(frozenset(found))
+        pattern = (
+            shared
+            or made_before.get((situation, response))
+            or Pattern(
+                id=uuid4(),
+                user_id=user_id,
+                name=read_text(entry, "name") or name_from_response(response),
+                description=read_text(entry, "description") or lead.moment,
+                situation=situation,
+                response=response,
+                status=PatternStatus.EMERGING,
+                first_observed_at=min(times),
+                last_observed_at=max(times),
+                created_at=now,
+                updated_at=now,
+                from_lead=True,
+            )
         )
+        made_now[frozenset(found)] = pattern
         outcomes.append(LeadOutcome(lead=lead, observations=found, pattern=pattern))
     return outcomes
 
 
 def lead_pattern_changes(
-    outcomes: Sequence[LeadOutcome], now: datetime
+    outcomes: Sequence[LeadOutcome],
+    now: datetime,
+    stored_pattern_ids: Collection[UUID] = (),
 ) -> PatternChanges:
     """List the Patterns made from Leads, with their supporting evidence.
 
     Args:
         outcomes: What the Pattern step found for each open Lead.
         now: When the evidence links are made.
+        stored_pattern_ids: The Patterns stored already; a Lead's Pattern
+            among them is not added again, only given its evidence.
 
     Returns:
-        Each Lead's Pattern, with every Observation found for the Lead as
-        supporting evidence.
+        Each Lead's new Pattern, once, and for every Lead's Pattern each
+        Observation found for the Lead as supporting evidence.
     """
     patterns: list[Pattern] = []
     evidence: list[PatternEvidence] = []
+    listed: set[UUID] = set()
     for outcome in outcomes:
-        if outcome.pattern is None:
+        if outcome.pattern is None or outcome.pattern.id in listed:
             continue
-        patterns.append(outcome.pattern)
+        listed.add(outcome.pattern.id)
+        if outcome.pattern.id not in stored_pattern_ids:
+            patterns.append(outcome.pattern)
         evidence.extend(
             PatternEvidence(
                 id=uuid4(),
@@ -901,8 +928,10 @@ class PatternKeeper:
                 model is shown; None shows it no Leads (a backfill).
 
         Returns:
-            What the step found for each open Lead; none when the model
-            wasn't called or gave no readable answer.
+            What the step found for each open Lead. When the model wasn't
+            called or gave no readable answer, each open Lead with only
+            what was found for it before, so code's count of Occasions
+            still decides whether the Lead is kept.
 
         Raises:
             Exception: Whatever the chat model or the embedder raises;
@@ -911,10 +940,35 @@ class PatternKeeper:
         outcomes = (
             self._link(snapshot, new_observations, conversation_id)
             if new_observations
-            else []
+            else self._leads_with_nothing_new(snapshot.user.id, conversation_id)
         )
         self._set_statuses(snapshot)
         return outcomes
+
+    def _leads_with_nothing_new(
+        self, user_id: UUID, conversation_id: UUID | None
+    ) -> list[LeadOutcome]:
+        """Say where the open Leads stand when the model found nothing for them.
+
+        Args:
+            user_id: The User whose Conversation ended.
+            conversation_id: The ended Conversation; None for a backfill.
+
+        Returns:
+            One outcome per open Lead, with the Observations found for it
+            at earlier Conversation ends and no Pattern. Nothing is saved.
+        """
+        leads = self._open_leads(user_id, conversation_id)
+        return [
+            LeadOutcome(
+                lead=lead,
+                observations={
+                    observation.id: (observation, LEAD_OCCASION_REASONING)
+                    for observation in self._found_before([lead], set())
+                },
+            )
+            for lead in leads
+        ]
 
     def _link(
         self,
@@ -975,7 +1029,7 @@ class PatternKeeper:
         )
         if answer is None:
             logger.warning("The Pattern step gave no readable answer")
-            return []
+            return self._leads_with_nothing_new(user_id, conversation_id)
         now = self._clock.now()
         links = plan_links(
             answer.links,
@@ -987,10 +1041,19 @@ class PatternKeeper:
         same_occasions = plan_same_occasions(answer.same_occasions, shown)
         if same_occasions:
             self._repositories.observations.mark_same_occasions(same_occasions)
+        stored_patterns = list(patterns_by_number.values())
         outcomes = plan_lead_patterns(
-            answer.leads, leads_by_number, shown, same_occasions, user_id, now
+            answer.leads,
+            leads_by_number,
+            shown,
+            same_occasions,
+            user_id,
+            now,
+            stored_patterns,
         )
-        from_leads = lead_pattern_changes(outcomes, now)
+        from_leads = lead_pattern_changes(
+            outcomes, now, {pattern.id for pattern in stored_patterns}
+        )
         from_model = without_patterns_a_lead_made(
             plan_new_patterns(answer.new_patterns, shown, same_occasions, user_id, now),
             from_leads,

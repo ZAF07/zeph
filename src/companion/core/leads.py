@@ -731,23 +731,22 @@ def settle_raised_lead(
     Returns:
         Closed once learned, brushed off or asked to drop, or tried in 2
         chats without another Occasion; otherwise waiting for the next
-        chat, with no first day to ask.
+        chat, with no first day to ask. One the model called learned
+        while code counted too few Occasions is never kept as learned.
     """
     closed_as_learned_too_early = (
         found_too_few_occasions and curiosity.outcome == CuriosityOutcome.LEARNED
     )
     if curiosity.state == CuriosityState.CLOSED and not closed_as_learned_too_early:
         return curiosity
+    outcome = None if closed_as_learned_too_early else curiosity.outcome
     if (
         reaction in LEAD_CLOSING_REACTIONS
         or curiosity.times_raised >= LEAD_CHATS_TO_TRY
     ):
-        return replace(curiosity, state=CuriosityState.CLOSED)
+        return replace(curiosity, state=CuriosityState.CLOSED, outcome=outcome)
     return replace(
-        curiosity,
-        state=CuriosityState.WAITING,
-        not_before=None,
-        outcome=None if closed_as_learned_too_early else curiosity.outcome,
+        curiosity, state=CuriosityState.WAITING, not_before=None, outcome=outcome
     )
 
 
@@ -850,8 +849,9 @@ def moment_parts(moment: str) -> tuple[str, str]:
             and twin weren't there → she is giving up on them".
 
     Returns:
-        The situation and the response, split at the first arrow; a moment
-        with no arrow, or nothing on one side, is both.
+        The situation and the response, split at the first "→", or with
+        none at the first "->"; a moment with no arrow, or nothing on one
+        side of it, is both.
     """
     for arrow in MOMENT_ARROWS:
         situation, found, response = moment.partition(arrow)

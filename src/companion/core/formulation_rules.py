@@ -581,12 +581,14 @@ def oldest_check_first(rechecks: Sequence[FormulationWork]) -> list[FormulationW
         rechecks: Knowledge-only re-checks.
 
     Returns:
-        Them, the Pattern looked at longest ago first; the older Pattern
-        first when two were looked at together.
+        Them, Patterns made from a Lead first, then the Pattern looked at
+        longest ago; the older Pattern first when two were looked at
+        together.
     """
     return sorted(
         rechecks,
         key=lambda item: (
+            not item.pattern.from_lead,
             item.pattern.formulation_checked_at or item.pattern.created_at,
             item.pattern.created_at,
         ),

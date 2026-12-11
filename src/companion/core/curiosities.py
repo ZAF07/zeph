@@ -1923,14 +1923,18 @@ def plan_curiosity_from_aim(
         LearningAimSource.THREAD,
     } or (left_out and not promised):
         return None
-    lead = lead and not became_pattern
+    stays_a_lead = lead and not became_pattern
     purpose = None if became_pattern else PURPOSE_OF_CURIOSITY_FROM_AIM.get(aim.purpose)
     new = Curiosity(
         id=uuid4(),
         user_id=context.user_id,
         question=read_text(entry, "ask") or aim.aim,
         why=read_text(entry, "why")
-        or (describe_lead_why(aim.learned_so_far) if lead else describe_aim_why(aim)),
+        or (
+            describe_lead_why(aim.learned_so_far)
+            if stays_a_lead
+            else describe_aim_why(aim)
+        ),
         not_before=None,
         not_after=plan_ask_by(None, None, context.today, context.ask_by_days),
         sensitivity=read_sensitivity(
@@ -1940,11 +1944,13 @@ def plan_curiosity_from_aim(
         created_at=context.now,
         aim=CuriosityAim.LEARNING_AIM,
         source_life_thread_id=aim.thread_id,
-        goal=LEAD_GOAL if lead else "; ".join(aim.still_missing) or aim.aim,
+        goal=LEAD_GOAL if stays_a_lead else "; ".join(aim.still_missing) or aim.aim,
         purpose=purpose,
         life_area=aim.life_area if purpose == CuriosityPurpose.LIFE_MAP else None,
-        moment=(aim.moment or aim.aim) if lead else None,
-        occasion_ids=outcome.occasion_ids if lead and outcome is not None else (),
+        moment=(aim.moment or aim.aim) if stays_a_lead else None,
+        occasion_ids=(
+            outcome.occasion_ids if stays_a_lead and outcome is not None else ()
+        ),
     )
     return keep_promise(new, entry, context.promise_said_at)
 

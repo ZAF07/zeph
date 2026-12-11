@@ -324,7 +324,30 @@ def test_a_lead_with_too_few_occasions_is_still_dropped_after_two_chats() -> Non
         state=CuriosityState.CLOSED, outcome=CuriosityOutcome.LEARNED, times_raised=2
     )
 
-    assert settle_raised_lead(judged_learned, None, True).state == CuriosityState.CLOSED
+    dropped = settle_raised_lead(judged_learned, None, True)
+
+    assert (dropped.state, dropped.outcome) == (CuriosityState.CLOSED, None)
+
+
+def test_a_lead_whose_pattern_was_saved_before_gets_no_second_pattern() -> None:
+    carried = lead_curiosity()
+    new = [moment("in March", CHAT), moment("last week", CHAT)]
+    observations = shown(new, [])
+    leads = {1: OpenLead(MOMENT, carried)}
+    [first] = plan_lead_patterns([named(1, 2)], leads, observations, {}, USER_ID, NOW)
+    assert first.pattern is not None
+
+    [again] = plan_lead_patterns(
+        [named(1, 2)], leads, observations, {}, USER_ID, NOW, [first.pattern]
+    )
+
+    assert again.pattern == first.pattern
+    changes = lead_pattern_changes([again], NOW, {first.pattern.id})
+    assert changes.new_patterns == []
+    assert {link.pattern_id for link in changes.evidence} == {first.pattern.id}
+    after = lead_curiosity_after(again)
+    assert after is not None
+    assert after.state == CuriosityState.CLOSED
 
 
 def test_the_pattern_model_is_shown_each_open_lead_with_what_was_found() -> None:
@@ -368,7 +391,7 @@ def test_the_longest_waiting_recheck_keeps_the_slot_after_the_lead_pattern() -> 
     assert picked == [from_lead, oldest, others[0]]
 
 
-def test_a_lead_pattern_that_has_a_formulation_or_only_a_recheck_is_not_first() -> None:
+def test_a_lead_patterns_recheck_takes_the_recheck_slot_and_its_update_waits() -> None:
     explained = stored_pattern(from_lead=True)
     update = FormulationWork(explained, formulation(explained.id), 1)
     lead_recheck = replace(
@@ -379,7 +402,7 @@ def test_a_lead_pattern_that_has_a_formulation_or_only_a_recheck_is_not_first() 
 
     picked = pick_work([update, lead_recheck, most_evidence, oldest], cap=4)
 
-    assert picked == [oldest, most_evidence, update, lead_recheck]
+    assert picked == [lead_recheck, most_evidence, update, oldest]
 
 
 def test_the_window_starts_promised_then_lead_born_then_most_evidence() -> None:
@@ -416,3 +439,18 @@ def test_the_window_starts_promised_then_lead_born_then_most_evidence() -> None:
         next_to_start(lead_born_journey_ids=lead_ids, faded_journey_ids=lead_ids)
         == most_evidence.id
     )
+
+
+def test_two_leads_resting_on_the_same_observations_share_one_pattern() -> None:
+    new = [moment("in March", CHAT), moment("last week", CHAT)]
+    leads = {1: OpenLead(MOMENT, lead_curiosity()), 2: OpenLead("gave → got nothing")}
+
+    outcomes = plan_lead_patterns(
+        [named(1, 2), named(1, 2, lead=2)], leads, shown(new, []), {}, USER_ID, NOW
+    )
+
+    assert outcomes[0].pattern is not None
+    assert outcomes[1].pattern == outcomes[0].pattern
+    changes = lead_pattern_changes(outcomes, NOW)
+    assert changes.new_patterns == [outcomes[0].pattern]
+    assert len(changes.evidence) == 2

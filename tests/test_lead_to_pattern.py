@@ -405,3 +405,45 @@ def test_a_chat_with_no_lead_shows_the_pattern_model_no_leads(world: World) -> N
     assert LEADS_HEADER not in world.chat_model.pattern_calls[0].history[0].text
     assert patterns(world) == []
     assert leads(world) == []
+
+
+def test_a_learned_lead_is_kept_when_the_chat_gave_no_observations(
+    world: World,
+) -> None:
+    share_the_moment(world, lead="ask")
+    chat(world, "ya it happens a lot", learning_aim=lead_aim(status="learned"))
+
+    world.chat_model.script_observations(observation_answer())
+    end_chat(world)
+
+    assert world.chat_model.pattern_calls == []
+    assert patterns(world) == []
+    [lead] = leads(world)
+    assert (lead["state"], lead["moment"], lead["occasion_ids"]) == (
+        "waiting",
+        MOMENT,
+        [],
+    )
+
+
+def test_an_unreadable_pattern_answer_keeps_the_lead_and_what_it_found_before(
+    world: World,
+) -> None:
+    share_the_moment(world, lead="ask")
+    end_with(
+        world,
+        [let_down(DAUGHTER_QUOTE, "the times she supported her daughter and twin")],
+        pattern_answer([lead_occasions(1)]),
+    )
+    world.clock.advance(timedelta(hours=20))
+    chat(world, BIRTHDAY_STORY, learning_aim=lead_aim(), lead="mid_story")
+
+    world.chat_model.script_observations(
+        observation_answer(let_down(BIRTHDAY_QUOTE, "at her birthday dinner"))
+    )
+    world.chat_model.script_patterns("not json", "still not json")
+    end_chat(world)
+
+    assert patterns(world) == []
+    [lead] = leads(world)
+    assert (lead["state"], len(lead["occasion_ids"])) == ("waiting", 1)
