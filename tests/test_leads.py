@@ -6,7 +6,7 @@ The test User lives in Asia/Singapore (UTC+8). The clock starts on Wed 11 Nov
 
 import logging
 from dataclasses import replace
-from datetime import timedelta
+from datetime import date, timedelta
 from typing import Any
 from uuid import UUID
 
@@ -302,6 +302,7 @@ def test_a_lead_not_found_is_saved_as_a_lead_curiosity_with_its_moment(
     assert (lead["state"], lead["goal"]) == ("waiting", LEAD_GOAL)
     assert (lead["not_before"], lead["times_raised"]) == (None, 0)
     assert lead["promised"] is False
+    assert lead["lead_chat_day"] == date(2026, 11, 11)
 
 
 def test_the_keeping_model_is_told_which_aim_is_a_lead(world: World) -> None:

@@ -398,7 +398,9 @@ class ConversationService:
         """Save a Journey Follow-up to the new Conversation that answers it.
 
         Its step counts as raised in this Conversation by the Follow-up, so
-        the Journey is judged when it ends. Its text gets a Direction record
+        the Journey is judged when it ends. A named-time send's Promised
+        Topic counts as raised in this Conversation, so it is judged when
+        it ends. Its text gets a Direction record
         for its Journey and stage, so the User's reply starts there.
 
         Args:
@@ -416,6 +418,10 @@ class ConversationService:
             if follow_up.message is not None
             else None
         )
+        if follow_up.curiosity_id is not None:
+            self._repositories.curiosities.link_to_conversation(
+                follow_up.curiosity_id, conversation_id
+            )
         if follow_up.journey_step_id is None:
             return
         if message_id is not None:

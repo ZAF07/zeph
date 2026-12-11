@@ -1660,7 +1660,12 @@ class CasualPlanner:
         opening_asked_for = prompt_asks_for_opening(
             snapshot.settings.get(CASUAL_PLANNER_PROMPT)
         )
-        lead = chat_lead(earlier, due.lead, due.promised_topic_takes_the_push)
+        lead = chat_lead(
+            earlier,
+            due.lead,
+            due.promised_topic_takes_the_push,
+            due.lead_opened_by_check_in,
+        )
         patterns = (
             patterns_to_show(
                 self._repositories.patterns.list_for_user(snapshot.user.id)

@@ -708,3 +708,13 @@ If you edit it before this deploys, keep your edit and add by hand, copied from 
 - the `"leads": [...]` list at the end of the JSON shape
 
 Without these the step still works as before, but a Lead never becomes a Pattern by code: the model is shown the Leads and has no way to answer about them.
+
+### 0183: Check-ins and named times (11 Dec 2026)
+
+0183 reloads `curiosity_keeping_prompt` only if you never edited it (moment-to-journey issue 07). Checked read-only on 11 Dec 2026: prod is at 0176 and its copy is still the plain seed text (hash `5b69e224…`) that 0179 replaces, so it loads by itself and there is nothing to merge. If you edit it before this deploys, keep your edit and add by hand, at the end of the Promised Topic part (just after "mark it \"promised\": true again with the new day and time."):
+
+> When they already talked a waiting Promised Topic through in this Conversation, before its time came, close it ({"curiosity": <number>, "close": true}), so Zeph doesn't come back to it at that time as if it never came up.
+
+New, loads by itself: `promised_topic_follow_up_prompt` ("Promised Topic at its named time prompt" on the Journey Follow-up card). It writes the message Zeph sends at the time of day a User named ("tomorrow morning") when no chat raised the topic by then. It uses the Journey Follow-up model and thinking switch.
+
+The Check-in prompt doesn't change: a Check-in opened by a Promised Topic or a Lead is told so by a note code adds to what it is given.

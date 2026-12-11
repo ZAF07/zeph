@@ -62,6 +62,7 @@ from companion.core.message_retention import MessageRetention
 from companion.core.model_call_log import ModelCallLog
 from companion.core.move_outcomes import MoveOutcomeFinder, MoveOutcomeKeeper
 from companion.core.moves import MoveService
+from companion.core.named_time_sends import NamedTimeSends
 from companion.core.needs import NeedService
 from companion.core.observations import ObservationKeeper
 from companion.core.past_day import PastDayTool
@@ -510,6 +511,13 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
         user_data=user_data_service,
         clock=dependencies.clock,
         journey_follow_ups=JourneyFollowUps(
+            repositories=dependencies.repositories,
+            user_snapshots=user_snapshots,
+            chat_model=chat_model,
+            chat_channel=typing_keeper,
+            clock=dependencies.clock,
+        ),
+        named_time_sends=NamedTimeSends(
             repositories=dependencies.repositories,
             user_snapshots=user_snapshots,
             chat_model=chat_model,

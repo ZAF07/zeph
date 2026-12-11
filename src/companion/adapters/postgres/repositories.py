@@ -38,6 +38,7 @@ from companion.adapters.postgres.journeys import (
     PostgresChangePlanRepository,
     PostgresJourneyRepository,
     PostgresReflectionRepository,
+    follow_up_values,
 )
 from companion.adapters.postgres.knowledge_base import PostgresKnowledgeBaseRepository
 from companion.adapters.postgres.recognition_points import (
@@ -61,6 +62,7 @@ from companion.adapters.postgres.tables import (
     formulation_evidence,
     formulations,
     helplines,
+    journey_follow_ups,
     journey_steps,
     journeys,
     life_areas,
@@ -152,6 +154,7 @@ from companion.core.models import (
     HelplineDetails,
     HoldBackReason,
     HowSure,
+    JourneyFollowUp,
     JourneyStatus,
     JourneyStepName,
     JourneyStepStatus,
@@ -3923,6 +3926,8 @@ def _to_curiosity(row: Row[Any]) -> Curiosity:
         promise_put_offs=row.promise_put_offs,
         moment=row.moment,
         occasion_ids=tuple(row.occasion_ids),
+        named_time=row.named_time,
+        lead_chat_day=row.lead_chat_day,
     )
 
 
@@ -4072,6 +4077,7 @@ class PostgresCuriosityRepository:
                         moment=bindparam("new_moment"),
                         purpose=bindparam("new_purpose"),
                         occasion_ids=bindparam("new_occasion_ids"),
+                        named_time=bindparam("new_named_time"),
                     ),
                     [
                         {
@@ -4090,6 +4096,7 @@ class PostgresCuriosityRepository:
                             "new_moment": curiosity.moment,
                             "new_purpose": curiosity.purpose,
                             "new_occasion_ids": list(curiosity.occasion_ids),
+                            "new_named_time": curiosity.named_time,
                         }
                         for curiosity in changes.updated
                     ],
@@ -4127,6 +4134,7 @@ class PostgresCuriosityRepository:
                         moment=bindparam("new_moment"),
                         purpose=bindparam("new_purpose"),
                         occasion_ids=bindparam("new_occasion_ids"),
+                        named_time=bindparam("new_named_time"),
                     ),
                     [
                         {
@@ -4143,6 +4151,7 @@ class PostgresCuriosityRepository:
                             "new_moment": curiosity.moment,
                             "new_purpose": curiosity.purpose,
                             "new_occasion_ids": list(curiosity.occasion_ids),
+                            "new_named_time": curiosity.named_time,
                         }
                         for curiosity in changes.judged
                     ],
@@ -4183,6 +4192,101 @@ class PostgresCuriosityRepository:
             if curiosity.source_memory_item_id in found_items | {None}
             and curiosity.source_life_thread_id in found_threads | {None}
         ]
+
+    def list_named_times_due(self, now: datetime) -> list[Curiosity]:
+        """List every User's Promised Topics whose named time has come today.
+
+        Args:
+            now: The current time.
+
+        Returns:
+            The waiting Promised Topics with a named time that has come
+            on their User's clock today, read in the User's time zone now
+            (UTC without one), the one due longest first.
+        """
+        local_now = func.timezone(func.coalesce(users.c.time_zone, "UTC"), now)
+        with self._database.connect() as connection:
+            rows = connection.execute(
+                select(curiosities)
+                .join(users, users.c.id == curiosities.c.user_id)
+                .where(
+                    curiosities.c.state == CuriosityState.WAITING,
+                    curiosities.c.promised.is_(True),
+                    curiosities.c.named_time.is_(True),
+                    curiosities.c.raise_from <= local_now,
+                    curiosities.c.raise_from >= func.date_trunc("day", local_now),
+                )
+                .order_by(curiosities.c.raise_from, curiosities.c.position)
+            ).all()
+        return [_to_curiosity(row) for row in rows]
+
+    def raise_with_follow_up(
+        self, follow_up: JourneyFollowUp, raised_at: datetime
+    ) -> bool:
+        """Mark a Promised Topic raised and save the Follow-up it was sent as.
+
+        Args:
+            follow_up: The Follow-up, with its Curiosity.
+            raised_at: When it was sent.
+
+        Returns:
+            True if saved; False when the Curiosity is no longer a waiting
+            Promised Topic with a named time, e.g. a reply raised it.
+        """
+        if follow_up.curiosity_id is None:
+            return False
+        with self._database.begin() as connection:
+            raised = connection.execute(
+                update(curiosities)
+                .where(
+                    curiosities.c.id == follow_up.curiosity_id,
+                    curiosities.c.state == CuriosityState.WAITING,
+                    curiosities.c.promised.is_(True),
+                    curiosities.c.named_time.is_(True),
+                )
+                .values(
+                    state=CuriosityState.RAISED,
+                    raised_at=raised_at,
+                    raised_conversation_id=None,
+                    reaction=None,
+                    times_raised=curiosities.c.times_raised + 1,
+                )
+                .returning(curiosities.c.id)
+            ).one_or_none()
+            if raised is None:
+                return False
+            connection.execute(
+                insert(journey_follow_ups).values(**follow_up_values(follow_up))
+            )
+        return True
+
+    def undo_follow_up_raise(self, follow_up_id: UUID, curiosity_id: UUID) -> None:
+        """Take back a named-time send that never arrived.
+
+        Args:
+            follow_up_id: The Follow-up it was saved as; deleted.
+            curiosity_id: Its Promised Topic, which waits again, no longer
+                counted as tried and with no named time.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                delete(journey_follow_ups).where(
+                    journey_follow_ups.c.id == follow_up_id
+                )
+            )
+            connection.execute(
+                update(curiosities)
+                .where(
+                    curiosities.c.id == curiosity_id,
+                    curiosities.c.state == CuriosityState.RAISED,
+                )
+                .values(
+                    state=CuriosityState.WAITING,
+                    raised_at=None,
+                    named_time=False,
+                    times_raised=func.greatest(curiosities.c.times_raised - 1, 0),
+                )
+            )
 
     def list_waiting_for_users(
         self, user_ids: Sequence[UUID]
@@ -5919,6 +6023,7 @@ class PostgresCheckInRepository:
                 learning_aim_casual_plan_id=check_in.learning_aim_casual_plan_id,
                 journey_id=check_in.journey_id,
                 starts_journey=check_in.starts_journey,
+                opener=check_in.opener,
             )
         )
 
@@ -5960,6 +6065,7 @@ class PostgresCheckInRepository:
             learning_aim_casual_plan_id=row.learning_aim_casual_plan_id,
             journey_id=row.journey_id,
             starts_journey=row.starts_journey,
+            opener=row.opener,
         )
 
     def delete_for_user(self, user_id: UUID) -> None:

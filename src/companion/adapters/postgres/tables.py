@@ -673,6 +673,8 @@ curiosities = Table(
     Column("promise_put_offs", Integer, nullable=False, server_default="0"),
     Column("moment", Text),
     Column("occasion_ids", ARRAY(Uuid), nullable=False, server_default="{}"),
+    Column("named_time", Boolean, nullable=False, server_default="false"),
+    Column("lead_chat_day", Date),
     Index("ix_curiosities_user_id_state", "user_id", "state"),
 )
 
@@ -968,6 +970,12 @@ journey_follow_ups = Table(
         ForeignKey("conversations.id", ondelete="SET NULL"),
     ),
     Column("replied_at", DateTime(timezone=True)),
+    Column(
+        "curiosity_id",
+        Uuid,
+        ForeignKey("curiosities.id", ondelete="SET NULL"),
+        index=True,
+    ),
     Index("ix_journey_follow_ups_user_id_decided_at", "user_id", "decided_at"),
 )
 
@@ -1523,6 +1531,7 @@ check_ins = Table(
     ),
     Column("journey_id", Uuid, ForeignKey("journeys.id", ondelete="SET NULL")),
     Column("starts_journey", Boolean, nullable=False, server_default="false"),
+    Column("opener", Text),
 )
 
 feature_switches = Table(

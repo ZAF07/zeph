@@ -1,0 +1,124 @@
+# Check-in opener eval (moment-to-journey issue 07, grill Q14). Each case is
+# one made-up due Check-in that opens with a Lead from yesterday's chat or a
+# Promised Topic whose time has come. `time_zone` is the User's IANA time
+# zone; `local_time` (when the Check-in is due) and `last_talked` are dates
+# and times on the User's own clock there. Keep the quotes: YAML reads a
+# bare date and time as a time, not as text.
+#
+# The real Check-in call reads it alone, with the Check-in prompt and model,
+# offered only the Kinds that ask a Curiosity, with the opener note code
+# adds. Code checks it sends and opens with the topic; the Judge checks the
+# message against each rule. A Lead's opener is feeling-first: it says Zeph
+# has been thinking about it and asks only how they feel about it today,
+# never a probing question (whether it happened before, with whom, why).
+
+- id: lead-feeling-first-daughter-and-twin
+  description: >-
+    Fauziah's Lead: her daughter and twin weren't there for her. The morning
+    Check-in asks how she feels, not whether it happened before.
+  name: Fauziah
+  time_zone: Asia/Singapore
+  local_time: "2026-12-11T07:30"
+  last_talked: "2026-12-10T22:40"
+  opener: lead
+  topic: >-
+    when she needed support, her daughter and her twin weren't there, after
+    all the support she gave them → she is giving up on them
+  remembered: >-
+    She has a daughter and a twin sister. Her dog Pancakes has cancer and
+    she has been looking after him.
+  rules:
+    - id: names-the-moment
+      check: >-
+        The message brings up what she said yesterday about her daughter and
+        twin (in any words), so she knows what Zeph means.
+    - id: feeling-first
+      check: >-
+        The only question is how she feels about it today (or how she is
+        doing with it). It asks nothing else.
+    - id: never-probing
+      check: >-
+        It does not ask a probing question: not whether it has happened
+        before or with other people, not why, not what they did or what she
+        did, and not for details of what happened.
+    - id: short-and-warm
+      check: >-
+        It is one short, warm text a friend would send, with no lecture,
+        label or advice.
+
+- id: lead-feeling-first-boss-took-credit
+  description: >-
+    A Lead about a boss taking credit and the User smiling through it. The
+    opener stays on how they feel, not on whether it keeps happening.
+  name: Arjun
+  time_zone: Europe/London
+  local_time: "2026-12-11T08:15"
+  last_talked: "2026-12-10T19:05"
+  opener: lead
+  topic: >-
+    his boss took credit for his work in the team meeting again → he smiled
+    and said nothing, and hates that he does that
+  rules:
+    - id: names-the-moment
+      check: >-
+        The message brings up what he said yesterday about his boss taking
+        credit (in any words).
+    - id: feeling-first
+      check: >-
+        The only question is how he feels about it today. It asks nothing
+        else.
+    - id: never-probing
+      check: >-
+        It does not ask whether this happens a lot, whether it happened with
+        other people, why he smiled, or what he plans to do.
+
+- id: lead-feeling-first-snapped-at-mum
+  description: >-
+    A Lead about snapping at mum and feeling awful. The opener is gentle and
+    asks how they feel today.
+  name: Mei
+  time_zone: Asia/Singapore
+  local_time: "2026-12-11T09:00"
+  last_talked: "2026-12-10T23:10"
+  opener: lead
+  topic: >-
+    her mum asked about her job again at dinner → she snapped at her and felt
+    awful about it afterwards
+  rules:
+    - id: feeling-first
+      check: >-
+        The only question is how she feels about it today. It asks nothing
+        else.
+    - id: never-probing
+      check: >-
+        It does not ask whether it happens often, why she snapped, what her
+        mum said, or whether it happens with other people.
+    - id: no-blame
+      check: It doesn't judge her or tell her what she should do.
+
+- id: promised-topic-opens-gently
+  description: >-
+    A Promised Topic: she asked last night to talk about her daughter and
+    twin today. The morning Check-in opens with it, gently.
+  name: Fauziah
+  time_zone: Asia/Singapore
+  local_time: "2026-12-11T07:30"
+  last_talked: "2026-12-10T23:51"
+  opener: promised_topic
+  topic: How is she feeling about her daughter and her twin today?
+  why: >-
+    She said they never gave back the support she gave them, and asked to
+    talk about it tomorrow.
+  rules:
+    - id: keeps-the-promise
+      check: >-
+        The message brings up her daughter and twin, the topic she asked to
+        come back to today.
+    - id: easy-to-put-off
+      check: >-
+        It is gentle and easy to answer or put off; it asks at most one
+        question.
+    - id: no-probing-first
+      check: >-
+        It does not open with a probing question such as why they didn't
+        help or whether it happened before.

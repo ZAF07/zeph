@@ -4,6 +4,7 @@ from companion.core.check_ins import CheckInService
 from companion.core.intelligence_backfill import IntelligenceBackfill
 from companion.core.journey_follow_ups import JourneyFollowUps
 from companion.core.message_retention import MessageRetention
+from companion.core.named_time_sends import NamedTimeSends
 from companion.core.platform_settings import CONVERSATION_QUIET_GAP
 from companion.core.ports import Clock, Repositories
 from companion.core.post_conversation import PostConversationProcessor
@@ -27,6 +28,7 @@ class ScheduledWork:
         user_data: UserDataService,
         clock: Clock,
         journey_follow_ups: JourneyFollowUps,
+        named_time_sends: NamedTimeSends,
     ) -> None:
         """Set up the work.
 
@@ -44,6 +46,8 @@ class ScheduledWork:
             clock: Tells the current time.
             journey_follow_ups: Sends the Journey Follow-ups whose agreed
                 time has come, before any Check-in.
+            named_time_sends: Sends the Promised Topics whose named time has
+                come, before the Journey Follow-ups.
         """
         self._repositories = repositories
         self._post_conversation = post_conversation
@@ -54,6 +58,7 @@ class ScheduledWork:
         self._user_data = user_data
         self._clock = clock
         self._journey_follow_ups = journey_follow_ups
+        self._named_time_sends = named_time_sends
 
     def tick(self) -> None:
         """End quiet Conversations and rests; Portraits, Follow-ups, Check-ins.
@@ -66,8 +71,9 @@ class ScheduledWork:
         messages past the retention period and auth accounts still to delete.
         A Conversation whose processing fails, or an auth account whose
         deletion fails, is tried again on the next tick; the others still go
-        ahead. Journey Follow-ups go before Check-ins: they come first, and a
-        Check-in due soon after one is skipped. Journeys whose rest after a
+        ahead. Promised Topics whose named time has come go first, then
+        Journey Follow-ups, then Check-ins: a Check-in due soon after
+        either is skipped. Journeys whose rest after a
         "no" or two brush-offs is over are made active again before the
         ended Conversations are processed, so Zeph never waits for the User
         to raise them. The platform settings are read once, at the start,
@@ -89,6 +95,7 @@ class ScheduledWork:
             except Exception:
                 logger.exception("Could not process an ended Conversation")
         self._portrait_writer.rewrite_requested(settings)
+        self._named_time_sends.send_due(settings)
         self._journey_follow_ups.send_due(settings)
         self._check_ins.send_due(settings)
         self._message_retention.delete_expired(settings)

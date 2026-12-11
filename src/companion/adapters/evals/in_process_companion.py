@@ -35,6 +35,7 @@ from companion.adapters.postgres.knowledge_base_seed import (
 from companion.adapters.postgres.repositories import build_postgres_repositories
 from companion.app import AppDependencies, create_app
 from companion.core.act_planner import act_moves, ask_act_stage_planner_model
+from companion.core.check_ins import ask_check_in_model
 from companion.core.conversation_director import ask_director_model
 from companion.core.curiosities import ask_curiosity_keeping_model
 from companion.core.evals.cases import EvalKnowledgeEntry, EvalWebResult
@@ -874,6 +875,28 @@ class InProcessCompanion:
         """
         snapshot = self._snapshot_in_trace(TraceKind.MESSAGE)
         return ask_step_check_model(
+            self._logged_chat_model(), snapshot, describe(snapshot)
+        )
+
+    def ask_check_in(self, describe: Callable[[UserSnapshot], str]) -> str:
+        """Make the Check-in model call alone, on a described due Check-in.
+
+        It is made as the Check-in service makes it, with the Model Call
+        Log keeping full content, in its own Check-in trace. Nothing is
+        saved or sent.
+
+        Args:
+            describe: Writes what the Check-in model is given, from the
+                made-up User.
+
+        Returns:
+            The model's answer, not yet read.
+
+        Raises:
+            EvalSetupError: If no User is connected.
+        """
+        snapshot = self._snapshot_in_trace(TraceKind.CHECK_IN)
+        return ask_check_in_model(
             self._logged_chat_model(), snapshot, describe(snapshot)
         )
 

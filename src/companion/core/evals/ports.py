@@ -419,6 +419,25 @@ class EvalCompanion(Protocol):
         """
         ...
 
+    def ask_check_in(self, describe: Callable[[UserSnapshot], str]) -> str:
+        """Make the Check-in model call alone, on a described due Check-in.
+
+        It is made as the Check-in service makes it, in its own Check-in
+        trace, with the Eval database's Platform Settings. Nothing is
+        saved or sent.
+
+        Args:
+            describe: Writes what the Check-in model is given, from the
+                made-up User.
+
+        Returns:
+            The model's answer, not yet read.
+
+        Raises:
+            EvalSetupError: If no User is connected.
+        """
+        ...
+
     def ask_curiosity_keeping(
         self, describe: Callable[[UserSnapshot], str]
     ) -> list[Any] | None:

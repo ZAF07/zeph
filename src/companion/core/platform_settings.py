@@ -359,6 +359,7 @@ JOURNEY_JUDGING_PROMPT = Setting("journey_judging_prompt", read_text)
 JOURNEY_FOLLOW_UP_MODEL = Setting("journey_follow_up_model", read_text)
 JOURNEY_FOLLOW_UP_THINKING = Setting("journey_follow_up_thinking", read_on_off)
 JOURNEY_FOLLOW_UP_PROMPT = Setting("journey_follow_up_prompt", read_text)
+PROMISED_TOPIC_FOLLOW_UP_PROMPT = Setting("promised_topic_follow_up_prompt", read_text)
 JOURNEY_FOLLOW_UP_CHECK_IN_WINDOW = Setting(
     "journey_follow_up_check_in_window_hours", read_hours
 )
@@ -1375,6 +1376,17 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
             "Tells the Journey Follow-up call how to write the message Zeph sends "
             "at the exact time a User agreed to come back to a Journey step. It "
             "is given the step, its goal, the time agreed and the possible reason."
+        ),
+    ),
+    EditableSetting(
+        PROMISED_TOPIC_FOLLOW_UP_PROMPT.key,
+        "Promised Topic at its named time prompt",
+        SettingKind.TEXT,
+        hint=(
+            "Tells the Journey Follow-up call how to write the message Zeph sends "
+            'at the time of day a User named to come back to a topic ("tomorrow '
+            'morning"), when no chat raised it by then. It is given the topic, '
+            "why Zeph wonders and the time they named."
         ),
     ),
     EditableSetting(
@@ -2687,11 +2699,13 @@ CORE_SERVICES: tuple[CoreService, ...] = (
             "comes, writes the message Zeph sends, from the step, its goal and "
             "what was agreed. Not a Check-in: it ignores Quiet Hours and Check-in "
             "limits, waits during a Check-in Pause, and mid-Conversation is woven "
-            "into the reply instead."
+            "into the reply instead. Also writes a Promised Topic Zeph sends at "
+            "the time of day the User named, when no chat raised it by then."
         ),
         prompt_key=JOURNEY_FOLLOW_UP_PROMPT.key,
         model_key=JOURNEY_FOLLOW_UP_MODEL.key,
         thinking_key=JOURNEY_FOLLOW_UP_THINKING.key,
+        extra_prompt_keys=(PROMISED_TOPIC_FOLLOW_UP_PROMPT.key,),
     ),
     CoreService(
         name="Move Outcome keeping",

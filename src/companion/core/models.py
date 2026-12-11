@@ -1817,6 +1817,12 @@ class Curiosity:
         occasion_ids: The Observations found so far that tell an Occasion
             of a Lead's moment, as the Pattern step linked them; empty for
             any other Curiosity.
+        named_time: Whether the User named a time of day for a Promised
+            Topic ("tomorrow morning"): if no chat came by then, Zeph sends
+            it at that time.
+        lead_chat_day: The day, as the User's clock read, of the chat a
+            Lead came from: it may open the Check-in the day after; None
+            for any other Curiosity, and for a Lead saved before this.
     """
 
     id: UUID
@@ -1852,6 +1858,8 @@ class Curiosity:
     promise_put_offs: int = 0
     moment: str | None = None
     occasion_ids: tuple[UUID, ...] = ()
+    named_time: bool = False
+    lead_chat_day: date | None = None
 
 
 @dataclass(frozen=True)
@@ -2997,6 +3005,8 @@ class CheckIn:
         starts_journey: Whether its message starts that Journey, not started
             yet when it was sent, so it counts toward the weekly cap until
             a reply's Journey ask counts it instead.
+        opener: What its message opened with: "promised_topic" or "lead";
+            None for neither.
     """
 
     id: UUID
@@ -3015,6 +3025,7 @@ class CheckIn:
     learning_aim_casual_plan_id: UUID | None = None
     journey_id: UUID | None = None
     starts_journey: bool = False
+    opener: str | None = None
 
     @property
     def was_sent(self) -> bool:
@@ -3862,6 +3873,9 @@ class JourneyFollowUp:
             it; None until then.
         replied_at: When the User replied to one sent on its own; None until
             then.
+        curiosity_id: The Promised Topic it was for, sent at the time the
+            User named; None for a Journey step's, and once that Curiosity
+            is gone.
     """
 
     id: UUID
@@ -3873,6 +3887,7 @@ class JourneyFollowUp:
     woven_in: bool = False
     conversation_id: UUID | None = None
     replied_at: datetime | None = None
+    curiosity_id: UUID | None = None
 
 
 @dataclass(frozen=True)
