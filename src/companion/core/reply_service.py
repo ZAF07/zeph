@@ -15,6 +15,7 @@ from companion.core.memory_retrieval import MemoryRetrieval, SavedMemory
 from companion.core.model_call_log import ModelCallLog
 from companion.core.models import (
     Direction,
+    DirectionRecord,
     KnowledgeLookup,
     MessageToAnswer,
     StagePlan,
@@ -30,7 +31,10 @@ from companion.core.reply_brief import ReplyBrief
 from companion.core.reply_gate import ReplyGate, ReplyNeeded, Stopped
 from companion.core.response_composition import ResponseComposer
 from companion.core.stage_planner import (
+    HeldBack,
     PlannedStage,
+    describe_hold_back,
+    held_back_note,
 )
 from companion.core.step_check import StepCheck
 from companion.core.understand_planner import (
@@ -64,7 +68,10 @@ class ReplyService:
     counted a Drift, or, past the limit, asking whether they want to go on
     now or another time), its reply composed and sent, and, when its
     form flagged the step, the Step Check judges the step before the next
-    Message is handled. An Act Tier User's Direct ask is planned by the Act
+    Message is handled. A Stage Planner that holds its Journey back (a
+    valid "not now", or no move even when asked once more) turns the
+    Direction Casual, the Journey held, and the Casual Planner plans the
+    reply. An Act Tier User's Direct ask is planned by the Act
     Stage Planner: what their choice does (a Formulation made at once, its
     Observation, a Journey) is worked out before the reply is written and
     kept once it is sent, with the Direction it leads the next reply to.
@@ -232,6 +239,8 @@ class ReplyService:
                 planned_ask,
             )
             return
+        held_journey_id = direction.held_journey_id
+        held_because = ""
         stage_planner = self._stage_planners().get(direction.direction)
         if stage_planner is not None and direction.journey_id is not None:
             planned_stage = stage_planner.plan(
@@ -244,8 +253,12 @@ class ReplyService:
                 drift=drift_action(
                     direction, snapshot.settings.get(JOURNEY_DRIFT_LIMIT)
                 ),
+                director_reason=direction.reason,
             )
-            if planned_stage is not None:
+            if isinstance(planned_stage, HeldBack):
+                held_because = self._hold_back(direction, planned_stage)
+                held_journey_id = planned_stage.journey_id
+            elif planned_stage is not None:
                 self._reply_on_stage(
                     message,
                     snapshot,
@@ -277,7 +290,8 @@ class ReplyService:
             knowledge_candidates=self._knowledge_retrieval.candidates(
                 snapshot, message.conversation_id, understanding.form.means
             ),
-            held_journey_id=direction.held_journey_id,
+            held_journey_id=held_journey_id,
+            held_because=held_because,
         )
         plan = planned.casual_plan.form
         attempt.raise_if_dropped()
@@ -525,6 +539,26 @@ class ReplyService:
             before_sending=attempt.start_sending,
             reaction=reply.reaction,
         )
+
+    def _hold_back(self, direction: DirectionRecord, held_back: HeldBack) -> str:
+        """Turn the reply Casual after its Stage Planner held its Journey back.
+
+        Args:
+            direction: The reply's Direction record, on the Journey's stage.
+            held_back: What the planner held back, and why.
+
+        Returns:
+            Why it was held back, with the Director's reason, for the Casual
+            Planner's Held Journey note.
+        """
+        self._director.hold_back(direction, held_back.not_now_reason)
+        logger.info(
+            "Stage Planner held Journey %s back (%s); Director's reason: %s",
+            held_back.journey_id,
+            describe_hold_back(held_back.not_now_reason),
+            direction.reason,
+        )
+        return held_back_note(held_back, direction.reason)
 
     def _stage_planners(
         self,

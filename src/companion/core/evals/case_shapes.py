@@ -2146,6 +2146,12 @@ UNDERSTAND_STEP_OPTIONS = [
     ChoiceOption("recognise", "Recognise"),
 ]
 
+OPENING_OPTIONS = [
+    ChoiceOption("moves", "Moves the step"),
+    ChoiceOption("asked_to_stop", "Holds back: they asked to stop"),
+    ChoiceOption("urgent_new_topic", "Holds back: urgent or new topic"),
+]
+
 ACT_STEP_OPTIONS = [
     ChoiceOption("choose_a_change", "Choose a change"),
     ChoiceOption("pick_a_practice", "Pick a practice"),
@@ -2227,6 +2233,20 @@ UNDERSTAND_STAGE_PLANNER_SHAPE = FormShape(
                     CASE_MESSAGES_FIELDS,
                     required=True,
                 ),
+                long_text_field(
+                    "director_reason",
+                    "Director's reason",
+                    "Why the Conversation Director picked this Journey now, as "
+                    "the planner is told it. Leave empty for none.",
+                    required=False,
+                ),
+                text_list_field(
+                    "earlier_aims",
+                    "Earlier plans",
+                    "The step aims of the planner's earlier plans for this "
+                    "Journey, oldest first, as it is shown them.",
+                    "Step aim",
+                ),
             ],
         ),
         ShapeSection(
@@ -2256,6 +2276,15 @@ UNDERSTAND_STAGE_PLANNER_SHAPE = FormShape(
                     "Words the step aim must never hold, ignoring case, e.g. the "
                     "possible reason at Explore.",
                     "Words",
+                ),
+                ShapeField(
+                    "expect_opening",
+                    "At an Opening",
+                    "Whether the plan should move the step (a lead Move and no "
+                    '"not now" reason) or hold back for one valid reason. Leave '
+                    "empty for no such check.",
+                    FieldKind.CHOICE,
+                    options=OPENING_OPTIONS,
                 ),
             ],
         ),

@@ -1,6 +1,6 @@
 # Zeph holds back only when a User is Overwhelmed, and Openings are always taken
 
-Status: accepted (11 Dec 2026, `.scratch/moment-to-journey/grill-decisions.md`, Q4, Q9 to Q11). Changes ADR-0033 (directness also set how often Curiosities are asked), ADR-0037 (a Learning Aim is asked toward only at an opening and never chased) and ADR-0046 (code forced Casual whenever the User was struggling). Not built, except Openings at the Stage Planner (conversation-director issue 22).
+Status: accepted (11 Dec 2026, `.scratch/moment-to-journey/grill-decisions.md`, Q4, Q9 to Q11). Changes ADR-0033 (directness also set how often Curiosities are asked), ADR-0037 (a Learning Aim is asked toward only at an opening and never chased) and ADR-0046 (code forced Casual whenever the User was struggling). Not built, except Openings at the Stage Planner: built 11 Dec 2026 (conversation-director issue 22), with the reasons asked_to_stop and urgent_new_topic; Overwhelmed and "a Promised Topic or Lead comes first" wait for moment-to-journey.
 
 Zeph is for self-development, which is often painful. On 10–11 Dec 2026 prod showed it holding back turn after turn. The Stage Planner wrote "keep it light, ask nothing" on 13 of 13 Openings for one User ("light mood", "late night", "they're wrapping up"). One broad "struggling" flag (upset, scared, grieving, hurting or overwhelmed) forced Casual, held the Journey, allowed only listening questions and dropped named ideas. A fixed gap of replies between Curiosities hid a topic the User had asked to continue all morning. We decided:
 

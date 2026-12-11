@@ -2076,6 +2076,11 @@ class UnderstandPlannerCase:
         aim_has_one_of: Words the step aim should hold at least one of;
             empty for no such check.
         aim_lacks: Words the step aim must never hold.
+        director_reason: Why the Director picked the Journey now; "" for
+            none.
+        earlier_aims: The step aims of its earlier plans, oldest first.
+        expect_opening: "moves" when the plan should move the step, or the
+            "not now" reason it should give; None for no such check.
     """
 
     id: str
@@ -2088,6 +2093,9 @@ class UnderstandPlannerCase:
     expect_check: bool
     aim_has_one_of: list[str]
     aim_lacks: list[str]
+    director_reason: str = ""
+    earlier_aims: list[str] = field(default_factory=list)
+    expect_opening: str | None = None
 
 
 def read_understand_planner_case(
@@ -2099,8 +2107,10 @@ def read_understand_planner_case(
         key: The case's key.
         content: The Formulation's `hypothesis`, `plain_name`,
             `missing_evidence` and `supporting` count; the Journey's `step`;
-            the recent `messages` (each `{who, text}`); and what the plan
-            should do: `expect_check`, `aim_has_one_of` and `aim_lacks`.
+            the recent `messages` (each `{who, text}`); the optional
+            `director_reason` and `earlier_aims`; and what the plan should
+            do: `expect_check`, `aim_has_one_of`, `aim_lacks` and
+            `expect_opening`.
 
     Returns:
         The case.
@@ -2125,6 +2135,9 @@ def read_understand_planner_case(
         expect_check=bool(content.get("expect_check")),
         aim_has_one_of=read_text_lines(content.get("aim_has_one_of")),
         aim_lacks=read_text_lines(content.get("aim_lacks")),
+        director_reason=(content.get("director_reason") or "").strip(),
+        earlier_aims=read_text_lines(content.get("earlier_aims")),
+        expect_opening=content.get("expect_opening") or None,
     )
 
 

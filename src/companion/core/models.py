@@ -3406,6 +3406,18 @@ class DirectAskRecord:
     made_at: datetime
 
 
+class NotNowReason(StrEnum):
+    """The only reasons a Stage Planner may hold a Journey back at an Opening.
+
+    Holding back means the reply goes Casual with the Journey held. A light
+    mood, a short reply, the late hour or earlier plans that held back are
+    never reasons.
+    """
+
+    ASKED_TO_STOP = "asked_to_stop"
+    URGENT_NEW_TOPIC = "urgent_new_topic"
+
+
 @dataclass(frozen=True)
 class StagePlanForm:
     """What a Stage Planner decided for one reply on a Journey's step.
@@ -3427,6 +3439,9 @@ class StagePlanForm:
         point_names_idea: Whether it said its point names an idea.
         knowledge_claims: The claims of the picked knowledge to state, when
             the User asked where an idea comes from; empty otherwise.
+        not_now_reason: Why the reply holds the Journey back and goes
+            Casual; None when it works on the step. Never saved: a held-back
+            plan is not kept.
     """
 
     step_aim: str
@@ -3439,6 +3454,7 @@ class StagePlanForm:
     knowledge_point: str = ""
     point_names_idea: bool = False
     knowledge_claims: tuple[ChosenClaim, ...] = ()
+    not_now_reason: NotNowReason | None = None
 
 
 @dataclass(frozen=True)

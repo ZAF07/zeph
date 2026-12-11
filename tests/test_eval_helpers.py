@@ -181,6 +181,14 @@ def test_the_conversation_director_cases_cover_each_listing_rule() -> None:
         "overdue-journey-not-upset": (Direction.CASUAL, None),
         "overdue-journey-not-mid-story": (Direction.CASUAL, None),
         "overdue-journey-not-leaving": (Direction.CASUAL, None),
+        "prod-complete-answer-is-an-opening": (Direction.UNDERSTAND, 4),
+        "prod-for-sure-man-is-an-opening": (Direction.UNDERSTAND, 4),
+        "prod-one-hundred-percent-is-an-opening": (Direction.UNDERSTAND, 4),
+        "prod-haha-love-that-guy-is-an-opening": (Direction.UNDERSTAND, 4),
+        "prod-he-does-yeah-is-an-opening": (Direction.UNDERSTAND, 4),
+        "calm-morning-hello-is-an-opening": (Direction.UNDERSTAND, 1),
+        "calm-coffee-with-the-dogs-is-an-opening": (Direction.UNDERSTAND, 1),
+        "breakfast-winding-down-is-an-opening": (Direction.UNDERSTAND, 1),
     }
     journeys = [journey for case in cases for journey in case.journeys]
     assert any(journey.overdue for journey in journeys)
@@ -189,6 +197,23 @@ def test_the_conversation_director_cases_cover_each_listing_rule() -> None:
     assert any(journey.status == JourneyStatus.PAUSED for journey in journeys)
     for case in cases:
         assert case.messages[-1].from_person, case.id
+
+
+PROD_OPENING_CALLS = (
+    6972,
+    6983,
+    6996,
+    7026,
+    7063,
+    7097,
+    7143,
+    7146,
+    7153,
+    7161,
+    7167,
+    7171,
+    7177,
+)
 
 
 def test_the_understand_stage_planner_cases_cover_each_step_and_flag() -> None:
@@ -211,7 +236,26 @@ def test_the_understand_stage_planner_cases_cover_each_step_and_flag() -> None:
             JourneyStepName.VALIDATE,
             False,
         ),
+        **{
+            f"prod-opening-{position}-moves-the-step": (
+                JourneyStepName.VALIDATE,
+                False,
+            )
+            for position in PROD_OPENING_CALLS
+        },
+        "opening-calm-morning-hello-moves-the-step": (JourneyStepName.VALIDATE, False),
+        "opening-calm-short-reply-moves-the-step": (JourneyStepName.VALIDATE, False),
+        "opening-topic-winding-down-moves-the-step": (JourneyStepName.VALIDATE, False),
+        "asked-to-stop-holds-back": (JourneyStepName.VALIDATE, False),
+        "urgent-news-holds-back": (JourneyStepName.VALIDATE, False),
     }
+    openings = {
+        case.expect_opening for case in cases if case.expect_opening is not None
+    }
+    assert openings == {"moves", "asked_to_stop", "urgent_new_topic"}
+    assert all(
+        case.director_reason for case in cases if case.expect_opening is not None
+    )
     explore = next(case for case in cases if case.step == JourneyStepName.EXPLORE)
     assert explore.aim_lacks
     for case in cases:

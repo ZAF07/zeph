@@ -1115,6 +1115,14 @@ class DirectionRepository(Protocol):
         """
         ...
 
+    def replace(self, record: DirectionRecord) -> None:
+        """Save a changed Direction record over the one with its ID.
+
+        Args:
+            record: The record as it now stands.
+        """
+        ...
+
 
 class DirectAskRepository(Protocol):
     """Stores the Act Stage Planner's form for each Direct ask reply."""

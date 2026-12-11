@@ -39,6 +39,7 @@ from companion.core.models import (
     JourneyStage,
     JourneyStatus,
     JourneyStepName,
+    NotNowReason,
     Tier,
 )
 
@@ -87,10 +88,11 @@ NATURAL_STOP_NOTE = (
     "Journey's work themselves or answers what Zeph just asked on it."
 )
 HELD_NOTE = (
-    "Held Journey: {item} was under way when they got upset, so Zeph went "
-    "Casual to listen. It is still open. Go back to it at a calm message, "
-    "where it left off, when it is the Due Journey; while they are still "
-    "upset, stay Casual. Going back to it is not a Drift."
+    "Held Journey: {item} was under way when Zeph went Casual for a while "
+    "(they got upset, or something more pressing came up). It is still "
+    "open. Go back to it at a calm message, where it left off, when it is "
+    "the Due Journey; while they are still upset, stay Casual. Going back "
+    "to it is not a Drift."
 )
 NO_FORMULATION_NAMES: Mapping[JourneyStage, str] = {
     JourneyStage.UNDERSTAND: "What they asked help with",
@@ -877,6 +879,52 @@ def turns_held(current: DirectionRecord | None, choice: DirectionChoice) -> int:
     ):
         return current.turns_held + 1
     return 1
+
+
+def held_back_record(
+    record: DirectionRecord,
+    previous: DirectionRecord | None,
+    not_now_reason: NotNowReason | None,
+) -> DirectionRecord:
+    """Turn a reply's stage Direction into Casual once its Stage Planner held back.
+
+    The Journey stays held, so the Director goes back to it at the next
+    Opening, except when they asked to stop. A valid "not now" doesn't count
+    toward the drift limit or the Due Journey's timing (the reply was
+    neither due-and-missed nor worked on); a hold-back without a valid
+    reason still counts as due.
+
+    Args:
+        record: The reply's Direction record, on a Journey's stage.
+        previous: The Conversation's record before it; None for none.
+        not_now_reason: The valid reason the planner gave; None when it held
+            back without one.
+
+    Returns:
+        The record as Casual, its reason naming the hold-back and the
+        Director's reason.
+    """
+    reason = (
+        f"Stage Planner held back ({not_now_reason.value})"
+        if not_now_reason is not None
+        else "Stage Planner held back without a valid reason"
+    )
+    choice = DirectionChoice(
+        Direction.CASUAL, None, f"{reason}. Director: {record.reason}"
+    )
+    return replace(
+        record,
+        direction=choice.direction,
+        journey_id=None,
+        reason=choice.reason,
+        turns_held=turns_held(previous, choice),
+        drift_count=0,
+        drifted=False,
+        due_journey_id=record.due_journey_id if not_now_reason is None else None,
+        held_journey_id=(
+            None if not_now_reason == NotNowReason.ASKED_TO_STOP else record.journey_id
+        ),
+    )
 
 
 def describe_listed_journey(item: ListedJourney) -> str:
