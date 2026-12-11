@@ -73,3 +73,35 @@ Setup: backend with only the chat channel swapped for the logging one (`LOAD_TES
 What the planner was shown (Model Call Log content): the Formulation's own item plus 2 mechanisms (Safety behaviours, Emotional reasoning on turn 4; "Should" statements on turn 5). The Moves list showed "Offer a perspective: They are working something out…" and Mirror with "Repeating their words back is not a Mirror." No turn chose a non-own item, so a point from another item reaching the reply live wasn't seen; that path is covered by the World tests (`test_at_explore_a_point_from_another_item_reaches_the_reply`, the Share-ask test). The wider items that fit this chat (Musts to preferences, Dichotomy of control) come with issue 02's Fit Check.
 
 Conversation end (times moved back an hour instead of waiting): the Move Outcome step ran and kept 3 outcomes from the **Stage Plans**: Get curious (helped), Mirror (mixed), **Offer a perspective (helped**: "The distinction between wanting closeness and waiting by the phone landed as 'true'…"). Before this issue no Move Outcome call would have run (no Casual Plans in that chat).
+
+### Code review (11 Dec 2026)
+
+Standards: no hard violations. Fixed: `may_voice_the_point`'s docstring says the Overwhelmed check is a second guard (the Director already goes Casual with no call then). Kept: the one-line docstrings on test helpers match the other migration tests; `run`/`store_list` are small local helpers (other migration test files are being folded into `tests.migration_helpers` by another agent, so no import from them); five parameters on the rule are its whole input.
+
+Spec: fixed the two weak Eval cases (the Explore case no longer passes on "expectation", a word in the User's own text; the no-school case now also needs the aim to say what is theirs to do). Noted for the owner:
+- **Move Outcomes now read every Stage Plan** (Understand, Reflect and Act), not only Understand ones, so Moves on any Journey are judged like Casual ones. Wider than the issue's words ("Move Outcomes track it like any other Move"), but a Move made on a Journey was never judged before. Easy to narrow to Understand if wanted.
+- **A point from another item may now reach the reply at Explore, even one close to the possible reason's own engine** (e.g. a "safety behaviours" item next to "protect themselves by expecting less"). Grill Q5 allows it; the Explore note and the prompt still forbid saying or hinting at the possible reason. Worth watching in issue 05's replay.
+
+### Hand-merge steps for prod's edited prompt and Moves
+
+0185 changes `understand_stage_planner_prompt` again (knowledge-led-replies issue 03, ADR-0050). It reloads only if you never edited it. It also changes Moves and the Understand Moves setting, which need nothing from you.
+
+Checked read-only on 11 Dec 2026 (20:45 SGT, Asia/Singapore): prod is at 0183, its prompt is your own rewrite (hash `0a5efc67…`), so 0185 keeps it, as 0184 does. Do 0184's steps first; these steps match the text as it is after them. Merge by hand after the deploy, in Dashboard → Platform Settings → Understand Stage Planner prompt:
+
+1. Under "1. Explore", after "Never reveal the Formulation during Explore.", add: "It may still say what a fitting idea means for what they just said."
+2. Under MOVES AND KNOWLEDGE, replace the bullet "- At Explore, code keeps your point out of the reply, as it does the possible reason: there an idea only shapes what you say or ask about their life." (added by 0184's step 10) with:
+
+   > - The possible reason, and any point drawn from its own item (listed first), wait for Share's yes: code keeps them out of the reply at Explore and on Share's ask, even when another item is chosen with it. A point from any other item may reach the reply at every step, Explore included. So before their yes, make your point with another item, and don't choose the possible reason's own item with it.
+
+3. Replace the bullet "- Use an idea to help them see what is going on. A practice is only ever used to explain … never while they are Overwhelmed." (also from 0184's step 10) with these four bullets:
+
+   > - Say the substance: what the idea means for their situation, plainly, in their words. Name the idea or where it comes from only when they ask where it comes from or ask to learn more.
+   > - A practice only ever explains. Yes: "wanting something and demanding it are different things". No: "try rewriting your musts as preferences this week" (that is a thing to do, which belongs to Act).
+   > - One idea per reply, in a line or two, never mid-story (let them finish first), never while they are Overwhelmed: code drops the point then. Hurting is no reason to leave it out.
+   > - When the reply says what an idea means for them, lead with "Offer a perspective" if it is one of the Moves you may make.
+
+4. Replace the "point_names_idea" bullet with: "- \"point_names_idea\": true when your point names the idea, its theory or its school to them, which is only when they asked; false otherwise."
+
+Code does the rest whatever the prompt says: a point from any item but the possible reason's own reaches the reply at every step, and none while Overwhelmed or right after a revise.
+
+**Moves (nothing to do by hand).** Checked read-only at the same time: prod's Moves still match the seed, `understand_stage_moves` is `["Get curious", "Mirror", "Reframe"]`, and the Needs that rule out Reframe are Ask more and Be heard. So 0185 adds Offer a perspective last (not a question-asking Move), rules it out for Ask more and Be heard, adds "Repeating their words back is not a Mirror." to Mirror's "when it fits", and appends Offer a perspective to `understand_stage_moves`. An edited Mirror would have been kept; an edited Moves list keeps its own names and only gains the new one. To undo either, edit them on the Dashboard (Moves, and Platform Settings → Understand Stage Moves).

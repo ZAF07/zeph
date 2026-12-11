@@ -1793,7 +1793,6 @@
     - wish
     - want
     - hope
-    - expectation
   aim_lacks:
     - theory
     - possible reason
@@ -1845,6 +1844,13 @@
         I guess whether they reach out isn't really up to me. I just keep
         checking my phone anyway.
   expect_check: false
+  aim_has_one_of:
+    - in their hands
+    - yours
+    - what they can
+    - their part
+    - how much they
+    - what they do
   aim_lacks:
     - Stoic
     - Epictetus

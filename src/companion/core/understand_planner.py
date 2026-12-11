@@ -410,6 +410,8 @@ def may_voice_the_point(
     An idea applied to their situation may be said at any step (ADR-0050).
     Only a point drawn from the possible reason's own item waits with the
     possible reason itself, even when another item is chosen with it.
+    The Overwhelmed check is a second guard: the Director already goes
+    Casual with no call while they are Overwhelmed.
 
     Args:
         step: The step planned for.
