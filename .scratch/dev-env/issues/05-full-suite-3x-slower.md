@@ -51,5 +51,27 @@ Raised 10 Dec 2026. Do not start step 1 while other agents are running tests: th
 - Sample, one process at load ~20: migration tests 4-8s each (one setup 15s); `test_data_deletion.py` tests 4-5s; most tests well under 1s.
 - Prod is at migration 0176 (read-only select of `alembic_version`). 208 of the 222 tests check a migration prod already ran. Those migrations never run in prod again, and a fresh database still runs every upgrade in the `database_url` fixture. The other 14 (0177, 0179, 0183) are not deployed yet.
 - 75 tests are the same "prompt is reloaded where unedited / an Admin's edit is kept" check repeated per migration. `reload_prompt_unless_edited` itself is tested once in `tests/test_prompt_reload.py`.
-- Proposal (waiting for owner OK): delete the tests of migrations prod already ran, plus the `seed_prompts_before_*` folders only they use; keep one test that goes down to base and back to head; add a rule that a migration's tests are deleted once prod is past it, and that prompt-reload migrations get no per-migration test.
+- Proposal (owner said yes, done below): delete the tests of migrations prod already ran, plus the `seed_prompts_before_*` folders only they use; keep one test that goes down to base and back to head; add a rule that a migration's tests are deleted once prod is past it, and that prompt-reload migrations get no per-migration test.
 - Step 1 (quiet-machine timing, `--durations=0`) still needed, before and after the deletion. Scripts: scratchpad `mig_tests.py` (lists the downgrading tests and their target revision).
+
+11 Dec 2026, later (branch `worktree-prune-migration-tests`, not committed yet):
+
+- Owner agreed: deleted the tests of migrations prod already ran (prod at 0176). With direct `command.downgrade` calls counted too, that was 221 tests (not 208), in 88 files; 36 files left empty were deleted, 265 helpers and constants no longer used were removed, and 45 `seed_prompts_before_*` folders went. About 21,500 lines gone. Collected tests: 3728 (was 3918 on an older main).
+- Kept: the 27 tests for migrations 0177-0183 (not in prod yet), and `seed_prompts_before_0128` (a persona test still reads it).
+- Shared helpers the kept tests use moved to `tests/migration_helpers.py`.
+- Added `tests/test_migrations_round_trip.py`: down to base and back to head, 8.9s. Checked it goes red when a downgrade raises.
+- CLAUDE.md: new "Tests (fewer, better)" rules: no migration tests by default, one at most for a migration that rewrites rows, delete them once prod has run the migration, no column/default/wording tests.
+- Checks: ruff, ruff format and mypy pass. The 59 changed test files plus the new test: 460 passed (`-n 4`, 101s). Full suite not run yet.
+- Still to do: step 1 timing on a quiet machine (before = main, after = this branch), then steps 3-4.
+
+11 Dec 2026, evening, timings:
+
+- **Before** (base f49342d2, full suite, mostly quiet: load 3.7 at start; another agent ran one test file part way): 3992 passed in 948.8s (15m49s). User CPU 1573s.
+- From its JUnit times: deleted migration tests were 265 cases, 1176s of 9137s summed test time (12.9%). `test_eval_runner.py` alone was 1168s (12.8%), tests of 18-69s each.
+- **Cause of slow eval runner tests:** `PostgresEvalEnvironment.start_run` dropped the Eval database's schema and ran every migration (183) at the start of every Eval Run. Profile of `test_case_history_marks_where_the_case_or_settings_changed`: 5 runs, 5 full migrations (~22s) plus app shutdowns. Like the migration tests, this grows with every new migration.
+- **Fix:** `start_run` now keeps a schema already at the newest migration (each case already TRUNCATEs every table first) and rebuilds only when behind. Tests in `tests/adapters/test_eval_environment.py` (red before the fix for the up-to-date case). That test: 47s to 5s at the same load (~16). All 8 eval test files: 277 passed.
+- Next: the "after" full run on a quiet machine.
+- **After** (this branch, migration tests deleted + eval fix; load 3.5 at start but other agents' stacks and test runs came and went, load 15-22 by the end): 3730 passed in 913.8s (15m14s). User CPU 1359s (was 1573s, -14%). Summed test time 8359s (was 9137s). `test_eval_runner.py` 545s (was 1168s).
+- Wall time fell only 4%. The kept tests ran slower than in the before run, which reads as other load, not as this change. A clean before/after needs no other agent working for ~35 min.
+- 10 workers used ~1.5 host cores on average (1359s CPU over 914s): the run mostly waits, likely on the one test Postgres in the Docker VM (7 CPUs, shared with every worktree's stack).
+- Slowest file now: `test_act_steps.py` 653s, tests of 18-58s. Worth profiling next (step 4), the same way as the eval runner.
