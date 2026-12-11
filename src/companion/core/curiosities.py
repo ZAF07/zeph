@@ -157,7 +157,7 @@ TREATMENT_WORDS = {
         "ask by default: ask one in this reply, or say why not"
     ),
     CuriosityTreatment.TEST_THE_WATER: (
-        "test the water: one light opener in a Conversation at most"
+        "test the water: ask lightly, in passing, as something they can let go"
     ),
     CuriosityTreatment.ONLY_IF_IT_FITS: "only if it fits the moment",
     CuriosityTreatment.NEVER: "never: ask none",
@@ -818,12 +818,11 @@ def offered_under(need: Need, due: DueCuriosities) -> DueCuriosities:
         due: The Curiosities whose day has come.
 
     Returns:
-        The same Curiosities; none when the Need never asks one, or tests the
-        water and this Conversation already raised one.
+        The same Curiosities; none when the Need never asks one. A Need that
+        tests the water keeps them all, however many this Conversation
+        already raised: it only sets how lightly one is asked.
     """
     if need.curiosities == CuriosityTreatment.NEVER:
-        return replace(due, offered=())
-    if need.curiosities == CuriosityTreatment.TEST_THE_WATER and due.raised_here:
         return replace(due, offered=())
     return due
 
