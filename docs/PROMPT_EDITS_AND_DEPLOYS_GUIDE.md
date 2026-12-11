@@ -589,3 +589,5 @@ Prod is at 0174 (checked 11 Dec 2026, read-only). The Director, Reflect and Act 
    ```
 
 Without them, the planner never gives a "not now" reason and keeps holding back, so code asks it once more each time and then sends the reply to the Casual Planner, logged "held back without a valid reason". Zeph then still doesn't bring the Journey up, and each such turn costs an extra planner call. Code always shows the planner the Director's reason, whatever the prompt says.
+
+**Done in prod (11 Dec 2026, at the owner's request):** after the deploy, prod was at 0175. The Director, Reflect and Act prompts reloaded (hashes `0b2399d0…`, `082ded95…`, `e2c8bb5e…`, matching the seeds), and the log said "Kept the stored understand_stage_planner_prompt". The 7 changes above were added to it by a guarded SQL update over `ssh zeph-deploy` (only if the stored hash was still `56c06595…`). New stored hash `dd10b8fd…`, `updated_by` the owner. Nothing left to paste.

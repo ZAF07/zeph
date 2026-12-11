@@ -99,6 +99,8 @@ Prod's `understand_stage_planner_prompt` is Admin-edited (its text is not the se
 - Before the `urgent_new_topic` line was made clearer ("… and want to talk about it now … Then Zeph follows them"), a "need to talk this through" message got pushed toward the Journey (call 56). After the change it gave `urgent_new_topic` (call 62). The new Eval case should be watched.
 - Out of scope, as the case note says: the Curiosity pace still doesn't count stage replies.
 
+**Deployed 11 Dec 2026:** prod at 0175. The Director, Reflect and Act prompts reloaded. The owner's edited Understand prompt was kept, then hand-merged at the owner's request by a guarded SQL update (`56c06595…` → `dd10b8fd…`). See the 0175 section of `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`.
+
 ## Completion
 
 - Completed: 2026-12-11
