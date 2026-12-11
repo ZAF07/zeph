@@ -1,6 +1,6 @@
 # 03 — Offer a perspective, and ideas said at any step
 
-Status: in-progress
+Status: completed
 Type: feature
 Track: A
 Blocked by: 01
@@ -30,18 +30,18 @@ Target (owner, Q5):
 
 ## Acceptance criteria
 
-- [ ] At Explore, a point from an item other than the Formulation's own reaches the reply's Brief (World test)
-- [ ] At Explore and on Share's ask, a point from the Formulation's own item, alone or with another, does not (tests)
-- [ ] Rule tests (seam 2): which points are held back, by step, by item and after a revise
-- [ ] Overwhelmed drops the point; Hurting keeps it (tests)
-- [ ] The Move exists after the migration, with the wording above; Mirror has the new line; an Admin's edited Mirror or Moves setting is kept (migration test)
-- [ ] Offer a perspective is offered to the Understand and Casual planners, saved on the plan and gets a Move Outcome at Conversation end (World test)
-- [ ] The planner prompt has the "say the substance" rules and the practice-explains-only examples
-- [ ] Eval cases: a point that explains passes; one that gives a thing to do in Understand fails; one that names the school unasked fails (not run; ask the owner)
-- [ ] Prompt migration uses `reload_prompt_unless_edited`; hand-merge steps for prod's edited Understand Stage Planner prompt, and for prod's Moves, in Comments and the prompt edits guide
-- [ ] CONTEXT.md **Move** and **Knowledge Point** updated; `docs/message-pipeline/README.md` step 4c updated; ADR-0047 status line notes ADR-0050
-- [ ] `/run`: on an Explore Journey with a fake User, send "I shouldn't be setting expectations on them. Gotta let them be who they are."; the reply says what an idea means for them, names no school and reveals no possible reason; evidence in Comments
-- [ ] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src` and the related `uv run pytest` tests pass
+- [x] At Explore, a point from an item other than the Formulation's own reaches the reply's Brief (World test)
+- [x] At Explore and on Share's ask, a point from the Formulation's own item, alone or with another, does not (tests)
+- [x] Rule tests (seam 2): which points are held back, by step, by item and after a revise
+- [x] Overwhelmed drops the point; Hurting keeps it (tests)
+- [x] The Move exists after the migration, with the wording above; Mirror has the new line; an Admin's edited Mirror or Moves setting is kept (migration test)
+- [x] Offer a perspective is offered to the Understand and Casual planners, saved on the plan and gets a Move Outcome at Conversation end (World test)
+- [x] The planner prompt has the "say the substance" rules and the practice-explains-only examples
+- [x] Eval cases: a point that explains passes; one that gives a thing to do in Understand fails; one that names the school unasked fails (not run; ask the owner)
+- [x] Prompt migration uses `reload_prompt_unless_edited`; hand-merge steps for prod's edited Understand Stage Planner prompt, and for prod's Moves, in Comments and the prompt edits guide
+- [x] CONTEXT.md **Move** and **Knowledge Point** updated; `docs/message-pipeline/README.md` step 4c updated; ADR-0047 status line notes ADR-0050
+- [x] `/run`: on an Explore Journey with a fake User, send "I shouldn't be setting expectations on them. Gotta let them be who they are."; the reply says what an idea means for them, names no school and reveals no possible reason; evidence in Comments
+- [x] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src` and the related `uv run pytest` tests pass
 
 ## Blocked by
 
@@ -117,3 +117,9 @@ Same setup and models as above, now with issue 02's Knowledge Fit Check. Texts p
    > But I don't think letting them be who they are means the wish for friends who reach out has to go, or that feeling let down was wrong. Wanting that is pretty fair, especially after the effort you put in. How they show up isn't yours to decide. How much you put in, and who you put it into, still is.
 
    Says what an idea means for them, in their words; **names no school** (no "Stoic", "dichotomy" or "Epictetus" in the reply; they appear only in the Brief's "never say" lines); **reveals no possible reason** ("not being wanted" never said); no question. This is the owner's target shape (Q5) and close to the PRD's target words.
+
+## Completion
+
+- Completed: 2026-12-11
+- Evidence per criterion: Explore point from another item reaches the Brief: `test_at_explore_a_point_from_another_item_reaches_the_reply` (`tests/test_understand_stage_knowledge.py`) and the second /run (Dichotomy of control at Explore). Own item alone or with another held at Explore and on Share's ask: `test_at_explore_a_point_from_the_possible_reasons_own_item_does_not`, `test_on_the_share_ask_only_a_point_from_another_item_reaches_the_reply`. Rule tests by step, item and revise (and Overwhelmed): `tests/test_understand_point_rules.py` (46). Overwhelmed and Hurting: `test_while_overwhelmed_no_point_reaches_the_reply`, `test_while_hurting_the_point_still_reaches_the_reply`. Migration: `tests/test_offer_a_perspective_migration.py` (Move and wording, rule-outs like Reframe, Mirror line, Understand Moves setting, prompt reload; Admin's Mirror, list, Move and prompt kept). Both planners, saved on the plan, Move Outcome: `tests/test_offer_a_perspective.py` and the first /run's Conversation end (Offer a perspective: helped). Prompt rules and practice examples: `understand_stage_planner_prompt` in `src/companion/seed/platform_settings.yaml`. Eval cases: 3 in `src/companion/seed/evals/cases/understand_stage_planner.yaml`, not run (ask the owner). `reload_prompt_unless_edited` in migration 0186; hand-merge steps in Comments and `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md` ("0186"). Docs: CONTEXT.md **Move** and **Knowledge Point**, message-pipeline README 4c and step e, ADR-0047 and ADR-0050 status lines. /run: Comments, both runs. Checks: ruff, ruff format, mypy pass; full suite after the rebase 4075 passed, 1 failed (`test_the_understand_stage_planner_cases_cover_each_step_and_flag`, which lists every Eval case and needed the 3 new ones; fixed, its file passes 44/44).
+- Commit: <to be filled in after merge>
