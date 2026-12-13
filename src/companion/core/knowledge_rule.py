@@ -4,8 +4,8 @@ Plain rules with no I/O. A Stage Plan whose lead or supporting Move explains
 must be built on a knowledge item it was shown. One with none is asked for
 once more. If it still has none, the gap is logged and the web is searched
 once; a usable result is given to the planner for that reply only. With
-nothing usable the reply explains nothing: it asks for context, or only
-acknowledges when it may not ask.
+nothing usable the reply explains nothing: it acknowledges what they said
+and asks for context.
 """
 
 from collections.abc import Callable, Sequence
@@ -47,10 +47,6 @@ NO_EXPLANATION = (
 FALLBACK_ASK_AIM = (
     "Acknowledge what they said, in their own words, then ask one open "
     f"question about their situation, for more context. {NO_EXPLANATION}"
-)
-FALLBACK_ACKNOWLEDGE_AIM = (
-    f"Acknowledge what they said, in their own words, and stay with it. "
-    f"{NO_EXPLANATION}"
 )
 
 
@@ -110,43 +106,26 @@ def first_usable_result(results: Sequence[WebSearchResult]) -> WebSearchResult |
     )
 
 
-def explaining_nothing(
-    form: StagePlanForm, moves: Sequence[Move], may_ask: bool
-) -> StagePlanForm:
+def explaining_nothing(form: StagePlanForm, moves: Sequence[Move]) -> StagePlanForm:
     """Rewrite a plan so its reply explains nothing.
 
     Args:
         form: The plan that explains with no item.
         moves: The Moves it may make.
-        may_ask: Whether the reply may ask a question.
 
     Returns:
         The plan with no explaining Move, no Read and no Step Check, whose
-        aim asks for context, or only acknowledges when it may not ask.
+        aim acknowledges what they said and asks for context.
     """
     explaining = explaining_move_names(moves)
     return replace(
         form,
-        step_aim=FALLBACK_ASK_AIM if may_ask else FALLBACK_ACKNOWLEDGE_AIM,
+        step_aim=FALLBACK_ASK_AIM,
         read="",
         lead_move=None if form.lead_move in explaining else form.lead_move,
         support_move=None if form.support_move in explaining else form.support_move,
         check_step_exit=False,
-        asks_question=may_ask,
-    )
-
-
-def only_acknowledges(form: StagePlanForm) -> bool:
-    """Say whether a plan was rewritten to only acknowledge, asking nothing.
-
-    Args:
-        form: The plan, held to the knowledge rule.
-
-    Returns:
-        True for a plan that explains nothing and may not ask a question.
-    """
-    return (
-        form.knowledge_rule == KnowledgeRuleOutcome.FALLBACK and not form.asks_question
+        asks_question=True,
     )
 
 
@@ -158,7 +137,6 @@ def hold_to_knowledge(
     must_move: bool,
     what_they_mean: str,
     find_web_source: Callable[[str], WebSearchResult | None],
-    may_ask: Callable[[StagePlanForm], bool],
 ) -> StagePlanForm:
     """Hold a plan to the rule that what it explains comes from knowledge.
 
@@ -173,8 +151,6 @@ def hold_to_knowledge(
             topic when the plan names none.
         find_web_source: Logs the gap for a topic, then searches the web
             for it once; None when nothing usable came back.
-        may_ask: Whether a plan that asks a question keeps to the question
-            rule.
 
     Returns:
         The plan to use, with how it met the rule and, when it was built on
@@ -214,8 +190,6 @@ def hold_to_knowledge(
                 )
             if third.knowledge:
                 return replace(third, knowledge_rule=KnowledgeRuleOutcome.RETRIED)
-    asking = explaining_nothing(second, moves, may_ask=True)
-    fallback = (
-        asking if may_ask(asking) else explaining_nothing(second, moves, may_ask=False)
+    return replace(
+        explaining_nothing(second, moves), knowledge_rule=KnowledgeRuleOutcome.FALLBACK
     )
-    return replace(fallback, knowledge_rule=KnowledgeRuleOutcome.FALLBACK)

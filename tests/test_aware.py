@@ -67,6 +67,9 @@ def test_aware_with_one_observation_is_supported_and_summed_up_on_the_same_turn(
     told = world.chat_model.calls[-1].instructions
     assert "they are aware of it" in told
     assert QUOTE in told and "Dashboard" in told
+    assert "Lead with: Conclude." in told
+    summary_plan = rows(world, "SELECT form FROM stage_plans ORDER BY made_at")[-1]
+    assert summary_plan["form"]["lead_move"] == "Conclude"
     assert formulation["recognition_summed_up_at"] == world.clock.now()
 
 

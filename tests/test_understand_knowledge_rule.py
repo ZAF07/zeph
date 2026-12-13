@@ -3,14 +3,12 @@ from typing import Any
 import pytest
 
 from companion.core.knowledge_rule import (
-    FALLBACK_ACKNOWLEDGE_AIM,
     FALLBACK_ASK_AIM,
     NO_ITEM_NOTE,
     WEB_SOURCE_NOTE,
 )
 from companion.core.models import WebSearchResult
 from companion.core.observations import GAP_NOTES_TO_OBSERVE
-from companion.core.understand_planner import ASK_NOTHING_NOTE
 from tests.fakes import FakeWebSearch, stage_plan_answer
 from tests.telegram_helpers import owner_headers
 from tests.test_formulation_sharing import PLEASING_HYPOTHESIS
@@ -175,22 +173,3 @@ def test_an_asking_plan_with_no_item_passes(
     assert form["knowledge_rule"] == "ok"
     assert gap_notes(world) == []
     assert web_search.queries == []
-
-
-def test_right_after_a_question_the_reply_only_acknowledges(
-    world: World, web_search: FakeWebSearch
-) -> None:
-    at_explore_together(world)
-    say(
-        world,
-        "I told them how I felt",
-        stage_plan_answer("Ask what they hoped would change.", asks_question=True),
-    )
-    world.chat_model.script_understand_stage_planner(explains_with_no_item())
-
-    say(world, THEY_SAID, explains_with_no_item())
-
-    told = reply_told(world)
-    assert FALLBACK_ACKNOWLEDGE_AIM in told
-    assert ASK_NOTHING_NOTE in told
-    assert saved_forms(world)[-1]["asks_question"] is False

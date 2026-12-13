@@ -436,6 +436,7 @@ def _to_move(row: Row[Any]) -> Move:
         ),
         asks_a_question=row.asks_a_question,
         explains=row.explains,
+        journeys_only=row.journeys_only,
     )
 
 
@@ -457,6 +458,7 @@ def _move_values(details: MoveDetails) -> dict[str, Any]:
         ),
         "asks_a_question": details.asks_a_question,
         "explains": details.explains,
+        "journeys_only": details.journeys_only,
     }
 
 

@@ -32,6 +32,7 @@ const calm: Move = {
   needed_feature: null,
   asks_a_question: false,
   explains: false,
+  journeys_only: false,
 };
 
 const push: Move = {
@@ -42,6 +43,7 @@ const push: Move = {
   needed_feature: null,
   asks_a_question: false,
   explains: false,
+  journeys_only: false,
 };
 
 const research: Move = {
@@ -52,6 +54,7 @@ const research: Move = {
   needed_feature: "web_search",
   asks_a_question: false,
   explains: false,
+  journeys_only: false,
 };
 
 const webSearch: FeatureSwitch = {
@@ -144,6 +147,7 @@ describe("MovesManager", () => {
       needed_feature: "stickers",
       asks_a_question: false,
       explains: false,
+      journeys_only: false,
     });
     expect(await screen.findByText("Saved Push.")).toBeInTheDocument();
   });
@@ -167,11 +171,12 @@ describe("MovesManager", () => {
     ).not.toBeChecked();
   });
 
-  it("saves a Move with Asks a question and Explains ticked", async () => {
+  it("saves a Move with Asks a question, Explains and Journeys only ticked", async () => {
     apiClient.updateMove.mockResolvedValue({
       ...calm,
       asks_a_question: true,
       explains: true,
+      journeys_only: true,
     });
     const user = userEvent.setup();
     renderWithQueries(<MovesManager />);
@@ -179,6 +184,7 @@ describe("MovesManager", () => {
 
     await user.click(card.getByRole("checkbox", { name: /Asks a question/ }));
     await user.click(card.getByRole("checkbox", { name: /Explains/ }));
+    await user.click(card.getByRole("checkbox", { name: /Journeys only/ }));
     await user.click(card.getByRole("button", { name: "Save" }));
 
     expect(apiClient.updateMove).toHaveBeenCalledWith("move-calm", {
@@ -188,6 +194,7 @@ describe("MovesManager", () => {
       needed_feature: null,
       asks_a_question: true,
       explains: true,
+      journeys_only: true,
     });
     expect(await screen.findByText("Saved Calm.")).toBeInTheDocument();
   });
@@ -211,6 +218,7 @@ describe("MovesManager", () => {
       needed_feature: null,
       asks_a_question: false,
       explains: false,
+      journeys_only: false,
     });
     expect(await screen.findByText("Added Celebrate.")).toBeInTheDocument();
   });

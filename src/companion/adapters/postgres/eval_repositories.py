@@ -598,6 +598,7 @@ def _move_values(move: Move) -> dict[str, Any]:
         ),
         "asks_a_question": move.asks_a_question,
         "explains": move.explains,
+        "journeys_only": move.journeys_only,
     }
 
 
@@ -620,6 +621,7 @@ def _to_move(values: dict[str, Any]) -> Move:
         needed_feature=None if needed_feature is None else Feature(needed_feature),
         asks_a_question=values.get("asks_a_question", False),
         explains=values.get("explains", False),
+        journeys_only=values.get("journeys_only", False),
     )
 
 

@@ -30,7 +30,6 @@ from companion.core.models import (
 
 MOST_WORDS_SHOWN = 12
 MOST_OFFERED_SHOWN = 8
-HELD_BY_QUESTION_RULE = "The last reply on this Journey already asked a question."
 OPEN_STATUSES = (QuestionStatus.ASKED, QuestionStatus.QUEUED, QuestionStatus.HELD)
 FIT_WORDS = {
     WordsFit.FITS: "fits",
@@ -344,14 +343,12 @@ def planned_question(
     user_id: UUID,
     journey_id: UUID,
     state: JourneyStepName,
-    held_by_code: bool,
     now: datetime,
 ) -> JourneyQuestion | None:
     """Work out the Journey question a plan keeps, before its reply is sent.
 
     A question the reply asks is kept queued until the reply was sent. One
-    planned for later is queued with why it waits. One code kept out of
-    the reply is held.
+    planned for later is queued with why it waits.
 
     Args:
         form: The Stage Planner's form.
@@ -359,7 +356,6 @@ def planned_question(
         user_id: The User.
         journey_id: The Journey.
         state: The Journey's state.
-        held_by_code: Whether code told the reply to ask nothing.
         now: The current time.
 
     Returns:
@@ -394,13 +390,6 @@ def planned_question(
     )
     if question.status == QuestionStatus.ASKED:
         return question
-    if form.question_now and held_by_code:
-        return replace(
-            question,
-            status=QuestionStatus.HELD,
-            held_reason=HELD_BY_QUESTION_RULE,
-            updated_at=now,
-        )
     if form.question_now:
         return replace(question, status=QuestionStatus.QUEUED, updated_at=now)
     return replace(

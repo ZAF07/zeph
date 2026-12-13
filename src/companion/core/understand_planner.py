@@ -8,15 +8,16 @@ Life Threads and life areas, the Journey list), the Journey's state with
 its goal, Exit criteria and evidence, the Formulation with what Zeph
 doesn't know yet (background, never the reply's job), the knowledge it
 thinks with in full (the Formulation's own item, then up to 3 items of any
-type the Knowledge Fit Check picked for what they are going through), the
-stage's Admin-set Moves and its own earlier forms for that Journey. It
+type the Knowledge Fit Check picked for what they are going through), its
+state's Moves and its own earlier forms for that Journey. It
 never sees Curiosities or Learning Aims. Its form becomes a Reply Brief,
 carrying its knowledge point in any state unless the point draws on the
 possible reason's own item before Share's yes (`may_voice_the_point`).
-Once Aware is reached the reply sums it up, written by code. The Step Check
-never runs on an Understand reply. Code allows no two question-led replies
-in a row on the Journey (`question_rules`), and holds a plan whose Move
-explains to a knowledge item (`knowledge_rule`).
+Each state offers the planner only its own Admin-set Moves
+(`state_moves`). Once Aware is reached the reply sums it up, written by
+code and led by the Aware state's Move. The Step Check never runs on an
+Understand reply. Code holds a plan whose Move explains to a knowledge item
+(`knowledge_rule`).
 
 It also reads the "Journey so far" block (Journey memory): the Formulation
 and its Scope, the User's words that fit or don't, the Journey questions
@@ -70,7 +71,6 @@ from companion.core.knowledge_retrieval import (
 from companion.core.knowledge_rule import (
     first_usable_result,
     hold_to_knowledge,
-    only_acknowledges,
 )
 from companion.core.life_map import list_life_areas
 from companion.core.life_threads import (
@@ -97,8 +97,11 @@ from companion.core.models import (
     MessageDirection,
     ModelStep,
     Move,
+    PlatformSettings,
+    Setting,
     StagePlan,
     StagePlanForm,
+    StagePlanShape,
     TheirYes,
     Tier,
     Understanding,
@@ -107,17 +110,16 @@ from companion.core.models import (
 )
 from companion.core.platform_settings import (
     JOURNEY_EVIDENCE_CONTEXT_MESSAGES,
-    UNDERSTAND_STAGE_MOVES,
+    MOVES_AWARE,
+    MOVES_EXPLORE_TOGETHER,
+    MOVES_GET_CONTEXT,
+    MOVES_SHARE,
     UNDERSTAND_STAGE_PLANNER_MODEL,
     UNDERSTAND_STAGE_PLANNER_PROMPT,
     UNDERSTAND_STAGE_PLANNER_THINKING,
     WEB_SEARCH_DAILY_LIMIT,
 )
 from companion.core.ports import Clock, Repositories, WebSearch
-from companion.core.question_rules import (
-    breaks_the_question_rule,
-    hold_to_one_question,
-)
 from companion.core.recent_messages import (
     RecentMessages,
     conversation_start,
@@ -158,6 +160,13 @@ from companion.core.usage import UsageRecordingChatModel
 
 logger = logging.getLogger(__name__)
 
+STATE_MOVES: Mapping[JourneyStepName, Setting[list[str]]] = {
+    JourneyStepName.GET_CONTEXT: MOVES_GET_CONTEXT,
+    JourneyStepName.SHARE: MOVES_SHARE,
+    JourneyStepName.EXPLORE_TOGETHER: MOVES_EXPLORE_TOGETHER,
+    JourneyStepName.AWARE: MOVES_AWARE,
+}
+
 KNOWLEDGE_HEADING = (
     "Knowledge you may think with, each in full (the possible reason's own "
     f"item first, then up to {MOST_FITS} items of any kind that fit what they "
@@ -191,12 +200,6 @@ NOT_KNOWN_YET_HEADING = (
     "What Zeph doesn't know yet (background only: it never sets this reply's "
     "job; it may shape one open question about their life, never about the "
     "possible reason):"
-)
-ASK_NOTHING_NOTE = (
-    "This reply asks no question at all, not even a light one at the end: "
-    "the last reply on this Journey asked one. Take what they said and offer "
-    "something back. If the aim above asks something, say it as a thought "
-    "instead."
 )
 MISSING_KNOWLEDGE_NOTE = (
     "This reply needed to explain something and no knowledge item fit."
@@ -424,6 +427,22 @@ def may_voice_the_point(
     return True
 
 
+def state_moves(
+    moves: Sequence[Move], settings: PlatformSettings, state: JourneyStepName
+) -> list[Move]:
+    """List the Moves an Understand state may make.
+
+    Args:
+        moves: Every Move, in order.
+        settings: The Platform Settings, for each state's Admin-set Move names.
+        state: The Journey's state.
+
+    Returns:
+        The Moves named in that state's setting, in their order.
+    """
+    return stage_moves(moves, settings.get(STATE_MOVES[state]))
+
+
 def understand_reply_brief(
     name: str,
     step: JourneyStepName,
@@ -432,7 +451,6 @@ def understand_reply_brief(
     moves: Sequence[Move],
     understanding: Understanding,
     revised_because: str = "",
-    ask_nothing: bool = False,
 ) -> ReplyBrief:
     """Turn an Understand Stage Planner form into a Reply Brief.
 
@@ -445,8 +463,6 @@ def understand_reply_brief(
         understanding: The Understanding, for the mood.
         revised_because: What didn't fit, in their words, when the
             possible reason was just revised; "" otherwise.
-        ask_nothing: Whether the reply must ask no question, because the
-            last reply on the Journey asked one and the planner still did.
 
     Returns:
         A Brief with the Understand Direction: the Journey, state and goal,
@@ -454,11 +470,9 @@ def understand_reply_brief(
         first, then the possible reason to offer only as a possibility when
         this reply may say it (at Get context, a note never to say or hint
         at it; at Share before their yes, a note to ask first; on a plan
-        rewritten to explain nothing, a note not to say it); the note to
-        ask nothing, when told, or else the question the plan asks now;
-        the Read when it may be said, the Moves
-        (leaving out those that ask a question when the reply asks nothing)
-        and the mood.
+        rewritten to explain nothing, a note not to say it); the question
+        the plan asks now; the Read when it may be said, the Moves and the
+        mood.
     """
     lines = [
         f'What this reply is for: the Understand Journey on "{name}", state '
@@ -482,13 +496,9 @@ def understand_reply_brief(
             "The possible reason, to offer only as a possibility, never as a fact "
             f"or a diagnosis: {hypothesis_with_scope(formulation)}"
         )
-    if ask_nothing:
-        lines.append(ASK_NOTHING_NOTE)
-    elif form.question and form.question_now:
+    if form.question and form.question_now:
         lines.append(f"The question this reply asks, in its own words: {form.question}")
-    by_name = {
-        move.name: move for move in moves if not (ask_nothing and move.asks_a_question)
-    }
+    by_name = {move.name: move for move in moves}
     return ReplyBrief(
         direction=Direction.UNDERSTAND,
         aim="\n".join(lines),
@@ -766,9 +776,8 @@ class UnderstandStagePlanner:
             return plan_ask_to_go_on(
                 self._repositories, understanding, recent, journey, name, now
             )
-        moves = stage_moves(
-            self._repositories.moves.list_all(),
-            snapshot.settings.get(UNDERSTAND_STAGE_MOVES),
+        moves = state_moves(
+            self._repositories.moves.list_all(), snapshot.settings, step.step
         )
         knowledge_entries = dict(
             enumerate(
@@ -834,59 +843,26 @@ class UnderstandStagePlanner:
         )
         if isinstance(form, HeldBack):
             return form
-        ask_nothing = False
         shares_reason = their_yes is not None and step.step == JourneyStepName.SHARE
         if form is not None:
-            noted = with_waiting_notes(description, promised_topic, lead)
-
-            def breaks(planned: StagePlanForm) -> bool:
-                """Say whether a plan makes two question-led replies in a row.
-
-                Args:
-                    planned: The plan.
-
-                Returns:
-                    True when it breaks the question rule on this Journey.
-                """
-                return breaks_the_question_rule(
-                    earlier, journey.id, recent.conversation_id, step.step, planned
-                )
-
-            checked = hold_to_one_question(ask_planner, noted, form, breaks, must_move)
-            form = (
-                checked.form
-                if shares_reason
-                else hold_to_knowledge(
+            if not shares_reason:
+                form = hold_to_knowledge(
                     ask_planner,
-                    noted,
-                    checked.form,
+                    with_waiting_notes(description, promised_topic, lead),
+                    form,
                     moves,
                     must_move,
                     understanding.form.means,
                     lambda topic: self._log_gap_and_search_web(
                         snapshot, recent, journey, step.id, topic
                     ),
-                    lambda planned: not breaks(planned),
                 )
-            )
-            ask_nothing = (
-                checked.shape.told_to_ask_nothing
-                or breaks(form)
-                or only_acknowledges(form)
-            )
-            asked_a_question = (
-                checked.shape.asked_a_question
-                if form.knowledge_rule == KnowledgeRuleOutcome.OK
-                else form.asks_question
-            )
-            if ask_nothing:
-                form = replace(form, asks_question=False)
             self._model_call_log.record_stage_plan_shape(
                 snapshot,
-                replace(
-                    checked.shape,
-                    asked_a_question=asked_a_question,
-                    told_to_ask_nothing=ask_nothing,
+                StagePlanShape(
+                    asked_a_question=form.asks_question,
+                    asked_again=False,
+                    told_to_ask_nothing=False,
                     knowledge_rule=form.knowledge_rule,
                 ),
             )
@@ -895,7 +871,7 @@ class UnderstandStagePlanner:
         if queued is not None:
             planned_form = replace(planned_form, question=queued.question)
         question_id = self._memory.keep_planned_question(
-            snapshot, journey.id, step.step, planned_form, numbered, ask_nothing
+            snapshot, journey.id, step.step, planned_form, numbered
         )
         stage_plan = StagePlan(
             id=uuid4(),
@@ -934,7 +910,6 @@ class UnderstandStagePlanner:
                 moves,
                 understanding,
                 revised_because,
-                ask_nothing,
             ),
             knowledge=knowledge,
             journey=journey,
@@ -1071,8 +1046,19 @@ class UnderstandStagePlanner:
         Returns:
             The saved form, at Aware, and a Brief to sum it up in their
             words, say it is on their Dashboard and offer its Reflect
-            Journey, if one waits for its invitation.
+            Journey, if one waits for its invitation. Both lead with the
+            first of the Aware state's Moves, when it names one.
         """
+        conclude = next(
+            iter(
+                state_moves(
+                    self._repositories.moves.list_all(),
+                    snapshot.settings,
+                    JourneyStepName.AWARE,
+                )
+            ),
+            None,
+        )
         offered = reflect_journey_to_offer(
             journeys,
             formulation,
@@ -1087,7 +1073,10 @@ class UnderstandStagePlanner:
             conversation_id=recent.conversation_id,
             message_id=newest_incoming_message_id(recent.messages),
             step=JourneyStepName.AWARE,
-            form=StagePlanForm(step_aim=SUMMARY_STEP_AIM),
+            form=StagePlanForm(
+                step_aim=SUMMARY_STEP_AIM,
+                lead_move=conclude.name if conclude else None,
+            ),
             made_at=now,
         )
         self._repositories.stage_plans.add(stage_plan)
@@ -1099,6 +1088,7 @@ class UnderstandStagePlanner:
                 f"they are aware of it.\n"
                 f"{summary_aim(journey, formulation, offered is not None)}"
             ),
+            lead_move=conclude,
             tone=mood_lines(understanding),
         )
         return PlannedStage(

@@ -12,7 +12,11 @@
 # replies in a row, and is dropped from a reply that already asks why or
 # raises a Curiosity. It is false when left out. A Move with `explains: true`
 # explains something to the User: an Understand Stage Plan making it must be
-# built on a knowledge item (ADR-0051). It is false when left out.
+# built on a knowledge item (ADR-0051). It is false when left out. A Move with
+# `journeys_only: true` is made only on Journeys: the Casual Planner never
+# offers it. It is false when left out. Each Understand state offers its own
+# Moves (moves_get_context and the other state settings); on a Journey, Get
+# curious is how Zeph asks.
 
 - name: Calm
   when_it_fits: >-
@@ -115,3 +119,60 @@
     Say what the idea means for their situation in a line or two, in their
     words, as a way of looking at it, not a verdict. No jargon. Leave it with
     them.
+
+- name: Observe
+  journeys_only: true
+  when_it_fits: >-
+    On a Journey, something they just said links to what they told you
+    before, and saying what you noticed would help them see it. Repeating
+    their words back is not an Observe.
+  how_to_do_it: >-
+    Say plainly and kindly what you noticed and what it links to, in their
+    own words ("that's the second time the effort only went one way"). No
+    theory and no verdict. Let them make of it what they will.
+
+- name: Synthesise
+  journeys_only: true
+  when_it_fits: >-
+    On a Journey, what they have told you adds up to something, and putting
+    it together would help them see it whole. At Share, it is how Zeph
+    offers the possible reason.
+  how_to_do_it: >-
+    Pull what they told you into a few plain lines, in their words, and say
+    what it might add up to, as a possibility, never a fact. When it is the
+    possible reason, first ask whether they want to hear it, and say it only
+    after their yes.
+
+- name: Explain
+  explains: true
+  journeys_only: true
+  when_it_fits: >-
+    On a Journey, an idea from the knowledge you were given explains why
+    people feel or act the way they do, and it fits what they are going
+    through. Naming options that could fit is an Explain too.
+  how_to_do_it: >-
+    Say openly why people may feel or act this way, from the idea, in plain
+    everyday words, and what it means for them, in a line or two. When you
+    name options that could fit, name two or three and push none: choosing
+    one comes later. Name the idea only if they ask.
+
+- name: Challenge
+  explains: true
+  journeys_only: true
+  when_it_fits: >-
+    On a Journey, after the possible reason was shared, they hold an
+    assumption that keeps them stuck, and they are steady enough to look at
+    it from another side.
+  how_to_do_it: >-
+    Question the assumption gently but directly, from the idea: offer the
+    side they may not have looked at ("is it that they don't care, or that
+    they show it differently?"). Don't argue if they push back; leave it
+    with them.
+
+- name: Conclude
+  journeys_only: true
+  when_it_fits: >-
+    On a Journey, they now see it in their own life.
+  how_to_do_it: >-
+    Sum up what they now see, in their own words, in a few short lines. Add
+    no new idea and no new question.

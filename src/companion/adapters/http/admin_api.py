@@ -527,6 +527,7 @@ class MoveResponse(BaseModel):
     needed_feature: Feature | None
     asks_a_question: bool
     explains: bool
+    journeys_only: bool
 
 
 class MovesResponse(BaseModel):
@@ -536,7 +537,7 @@ class MovesResponse(BaseModel):
 
 
 class MoveDetailsRequest(BaseModel):
-    """A Move's text, the Feature it needs, whether it asks and whether it explains."""
+    """A Move's text, its Feature, and whether it asks, explains or is Journey-only."""
 
     name: str
     when_it_fits: str
@@ -544,6 +545,7 @@ class MoveDetailsRequest(BaseModel):
     needed_feature: Feature | None
     asks_a_question: bool = False
     explains: bool = False
+    journeys_only: bool = False
 
     def to_details(self) -> MoveDetails:
         """Turn the request into Move details.
@@ -558,6 +560,7 @@ class MoveDetailsRequest(BaseModel):
             needed_feature=self.needed_feature,
             asks_a_question=self.asks_a_question,
             explains=self.explains,
+            journeys_only=self.journeys_only,
         )
 
 
@@ -969,6 +972,7 @@ def to_move_response(move: Move) -> MoveResponse:
         needed_feature=move.needed_feature,
         asks_a_question=move.asks_a_question,
         explains=move.explains,
+        journeys_only=move.journeys_only,
     )
 
 

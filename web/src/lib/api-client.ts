@@ -666,8 +666,9 @@ export type Need = NeedInput & {
  * A Move's name, when it fits, how to do it, the Feature it can't be made
  * without (`needed_feature` is null for none), whether it asks the User
  * a question, so it's never made twice in a row or with another question,
- * and whether it explains something, so an Understand reply making it must
- * be built on a knowledge item.
+ * whether it explains something, so an Understand reply making it must
+ * be built on a knowledge item, and whether it is made only on Journeys,
+ * so a Casual reply never offers it.
  */
 export type MoveInput = {
   name: string;
@@ -676,6 +677,7 @@ export type MoveInput = {
   needed_feature: Feature | null;
   asks_a_question: boolean;
   explains: boolean;
+  journeys_only: boolean;
 };
 
 /** A Move as Admins manage it: what Zeph does to help in a reply. */

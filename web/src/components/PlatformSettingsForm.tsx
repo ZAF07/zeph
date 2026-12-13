@@ -95,9 +95,18 @@ const invitationLineFields: TextField[] = [
   },
 ];
 
-/** The Moves each Journey stage's Stage Planner may make, one Move name per line. */
+/**
+ * The Moves each Understand state and each other Journey stage's Stage
+ * Planner may make, one Move name per line.
+ */
 const stageMoveFields: TextField[] = [
-  { key: "understand_stage_moves", label: "Moves for the Understand stage" },
+  { key: "moves_get_context", label: "Moves: Understand, Get context" },
+  { key: "moves_share", label: "Moves: Understand, Share" },
+  {
+    key: "moves_explore_together",
+    label: "Moves: Understand, Explore it together",
+  },
+  { key: "moves_aware", label: "Moves: Understand, Aware" },
   { key: "reflect_stage_moves", label: "Moves for the Reflect stage" },
   { key: "act_stage_moves", label: "Moves for the Act stage" },
 ];

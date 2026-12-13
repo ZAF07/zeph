@@ -119,6 +119,7 @@ def test_admin_can_add_edit_and_delete_moves(
             "needed_feature": "web_search",
             "asks_a_question": False,
             "explains": True,
+            "journeys_only": True,
         },
         headers=admin,
     )
@@ -130,7 +131,8 @@ def test_admin_can_add_edit_and_delete_moves(
         edited["needed_feature"],
         edited["asks_a_question"],
         edited["explains"],
-    ) == ("Good news.", "Cheer them on.", "web_search", False, True)
+        edited["journeys_only"],
+    ) == ("Good news.", "Cheer them on.", "web_search", False, True, True)
 
     response = client.delete(f"/api/admin/moves/{added['id']}", headers=admin)
     assert response.status_code == 204

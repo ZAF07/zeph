@@ -228,6 +228,7 @@ class PostgresEvalEnvironment:
                 ),
                 "asks_a_question": move.asks_a_question,
                 "explains": move.explains,
+                "journeys_only": move.journeys_only,
             }
             for move in moves
         ]

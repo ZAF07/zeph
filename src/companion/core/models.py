@@ -1079,6 +1079,8 @@ class MoveDetails:
         explains: Whether making it explains something to the User, so an
             Understand Stage Plan making it must be built on a knowledge
             item.
+        journeys_only: Whether it is made only on Journeys, so the Casual
+            Planner never offers it.
     """
 
     name: str
@@ -1087,6 +1089,7 @@ class MoveDetails:
     needed_feature: "Feature | None"
     asks_a_question: bool = False
     explains: bool = False
+    journeys_only: bool = False
 
 
 @dataclass(frozen=True)
@@ -1106,6 +1109,8 @@ class Move:
         explains: Whether making it explains something to the User, so an
             Understand Stage Plan making it must be built on a knowledge
             item.
+        journeys_only: Whether it is made only on Journeys, so the Casual
+            Planner never offers it.
     """
 
     id: UUID
@@ -1116,6 +1121,7 @@ class Move:
     needed_feature: "Feature | None"
     asks_a_question: bool = False
     explains: bool = False
+    journeys_only: bool = False
 
 
 class MoodIntensity(StrEnum):

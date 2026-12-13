@@ -416,7 +416,8 @@ def check_understand_planner_case(
     companion.connect_user()
     now = companion.now()
     answer, moves = companion.ask_understand_stage_planner(
-        lambda snapshot, moves: describe_planner_case(case, snapshot, moves, now)
+        case.step,
+        lambda snapshot, moves: describe_planner_case(case, snapshot, moves, now),
     )
     form = read_stage_plan_form(answer, {}, moves)
     return result_of(check_plan(case, form), case.messages, answer)

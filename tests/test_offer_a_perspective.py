@@ -26,6 +26,7 @@ from tests.test_understand_stage_planner import planner_sees, say, understand_jo
 __all__ = ["world"]
 
 OFFER = "Offer a perspective"
+EXPLAIN = "Explain"
 EXPECTATIONS = (
     "I shouldn't be setting expectations on them. Gotta let them be who they are."
 )
@@ -35,16 +36,18 @@ WISH = (
 )
 
 
-def test_the_understand_planner_may_offer_a_perspective_and_it_gets_an_outcome(
+def test_on_a_journey_explain_takes_its_place_and_gets_an_outcome(
     world: World,
 ) -> None:
     understand_journey(world)
 
-    say(world, EXPECTATIONS, stage_plan_answer(WISH, lead_move=OFFER, knowledge=[1]))
+    say(world, EXPECTATIONS, stage_plan_answer(WISH, lead_move=EXPLAIN, knowledge=[1]))
 
-    assert f"- {OFFER}: {when_it_fits(OFFER)}" in planner_sees(world)
+    shown = planner_sees(world)
+    assert f"- {EXPLAIN}: {when_it_fits(EXPLAIN)}" in shown
+    assert f"- {OFFER}:" not in shown
     [plan] = rows(world, "SELECT form FROM stage_plans")
-    assert plan["form"]["lead_move"] == OFFER
+    assert plan["form"]["lead_move"] == EXPLAIN
 
     world.chat_model.script_move_outcome_keeping(
         move_outcome_keeping_answer([move_outcome(1)])
@@ -52,10 +55,10 @@ def test_the_understand_planner_may_offer_a_perspective_and_it_gets_an_outcome(
     end_now(world)
 
     keeper_saw = world.chat_model.move_outcome_keeping_calls[-1].history[0].text
-    assert f"[1] {OFFER} (lead)" in keeper_saw
-    assert f"Journey step Get context; lead {OFFER};" in keeper_saw
+    assert f"[1] {EXPLAIN} (lead)" in keeper_saw
+    assert f"Journey step Get context; lead {EXPLAIN};" in keeper_saw
     [outcome] = rows(world, "SELECT move, role FROM move_outcomes")
-    assert (outcome["move"], outcome["role"]) == (OFFER, "lead")
+    assert (outcome["move"], outcome["role"]) == (EXPLAIN, "lead")
 
 
 def test_the_casual_planner_may_offer_a_perspective_and_it_gets_an_outcome(

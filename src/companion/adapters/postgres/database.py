@@ -251,8 +251,8 @@ def seed_moves(engine: Engine, moves_seed_file: Path, needs_seed_file: Path) -> 
         engine: The database engine.
         moves_seed_file: YAML file listing Moves with `name`, `when_it_fits`,
             `how_to_do_it`, an optional `needed_feature`, an optional
-            `asks_a_question` and an optional `explains`, in the order to
-            show them.
+            `asks_a_question`, an optional `explains` and an optional
+            `journeys_only`, in the order to show them.
         needs_seed_file: YAML file listing Needs, each with an optional
             `ruled_out_moves` list of Move names.
     """
@@ -269,6 +269,7 @@ def seed_moves(engine: Engine, moves_seed_file: Path, needs_seed_file: Path) -> 
             "needed_feature": move.get("needed_feature"),
             "asks_a_question": move.get("asks_a_question", False),
             "explains": move.get("explains", False),
+            "journeys_only": move.get("journeys_only", False),
         }
         for sort_order, move in enumerate(moves_seed)
     ]
