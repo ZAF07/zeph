@@ -3,7 +3,7 @@
 Status: ready-for-agent
 Type: task
 Track: either
-Blocked by: 07
+Blocked by: none (owner runs it in parallel with 07's finish, 13 Dec 2026)
 Grill: owner decisions taken during 07's replay (13 Dec 2026), below
 PRD stories: none (found in 07's replay)
 
@@ -28,6 +28,10 @@ What a thrown-away try already did stays:
 - **The Safeguard runs once per Message**, after the wait, on the whole Conversation, not once per text. Owner accepted that a Crisis Reply then waits for the pause (up to `message_wait_cap_seconds`, 15 s on prod).
 - **The Understanding and the rest of the reply path run once per Message, on the whole Conversation.** A try thrown away by a new text leaves no trace: no Direction record counted, no Journey memory or state change, no Stage Plan or Casual Plan kept as if it were a reply.
 - **The wait stays as it is.** Admins can raise the `message_wait_*` settings.
+
+## Overlap with issue 07 (still on its branch when this was filed)
+
+Issue 07 (branch `worktree-journey-manager-07-replay-counts`, merging to main soon) changes the same area: `core/direction_rules.py` (`LeaveReason`, `hold_on_journey_talk`, `drift_taken_back`), `core/conversation_director.py`, `core/understand_planner.py` (takes a Drift back after the Journey check via `directions.replace`), `core/journey_check.py` (`spoke_to_it`), `core/journey_memory.py` and the Director prompt (migrations 0197, 0198). Rebase onto main once 07 is merged, before the full test run; renumber migrations then. Keep 07's rules: when a dropped try's Direction record is removed, the Drift take-back must still find this reply's record.
 
 ## What to build (to plan in detail with `/implement`)
 
