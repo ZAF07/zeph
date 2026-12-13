@@ -876,3 +876,9 @@ What changes for Users after the deploy: an Understand reply that leads with or 
 Checked read-only on 13 Dec 2026 (14:20 SGT, Asia/Singapore): prod is at 0188 and all three stored prompts equal the old seed text, so 0193 reloads them. Nothing to merge by hand. If you edit one of them before deploying, it is kept and named in the log.
 
 **After the deploy:** `docker compose logs backend | grep "Kept the stored"` should name none of these three.
+
+### 0194: Knowledge versions hold examples and look-alike questions (13 Dec 2026)
+
+0194 adds two empty list columns to `knowledge_versions`, `examples` and `look_alike_questions` (journey-manager issue 08, ADR-0051). It writes no rows and changes no prompt. Nothing to do by hand.
+
+What changes after the deploy: approved items may carry the two fields (the pipeline writes them from issue 09; the planner reads them from issue 11). On an Understand Journey the planner now shows the Formulation's item at its **current** published version, also when the version the Formulation pins was retired (before, it showed nothing). A new item version that only adds examples or look-alike questions no longer makes Patterns waiting for knowledge get a Formulation call; one that changes the definition, indicators, applicability or mechanism still does.

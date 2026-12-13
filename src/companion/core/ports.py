@@ -3058,6 +3058,21 @@ class KnowledgeBaseRepository(Protocol):
         """
         ...
 
+    def current_versions_of(self, version_ids: Sequence[UUID]) -> list[KnowledgeEntry]:
+        """Read the published version of each given version's item.
+
+        A version that is still published is its own current version; one
+        that was retired gives the version that replaced it.
+
+        Args:
+            version_ids: Knowledge versions' IDs, published or not.
+
+        Returns:
+            Each item's published version once, in the order asked for;
+            none for an item with no published version or that isn't active.
+        """
+        ...
+
     def published_version_ids(self) -> list[UUID]:
         """List the published versions of active items, without their fields.
 

@@ -1,3 +1,4 @@
+import json
 import shutil
 from datetime import timedelta
 from pathlib import Path
@@ -158,6 +159,36 @@ def test_the_planner_sees_its_own_item_then_the_picks_of_any_type(
     assert "How it works:" in knowledge or "Claims:" in knowledge
     assert MIND_READING not in knowledge
     assert "[4]" not in knowledge
+
+
+def test_the_own_item_is_shown_at_its_current_version_once_the_pinned_one_retires(
+    world: World, tmp_path: Path
+) -> None:
+    at_explore_together(world, tmp_path)
+    pinned = published_version_of(world, "rejection-sensitivity")
+    item_file = tmp_path / "items" / "rejection-sensitivity.json"
+    item = json.loads(item_file.read_text("utf-8"))
+    item["version"]["examples"] = [
+        {
+            "move": "Offer a perspective",
+            "user": "They never ask about me.",
+            "good": "Could it be the quiet reads as not caring?",
+            "bad": "You're too sensitive.",
+            "why": "It offers the idea as a could-it-be.",
+        }
+    ]
+    item_file.write_text(json.dumps(item), "utf-8")
+    load_approved_knowledge(world.engine, tmp_path, world.embedder)
+    current = published_version_of(world, "rejection-sensitivity")
+
+    say(world, EXPECTATIONS, stage_plan_answer("Ask."))
+
+    knowledge = knowledge_shown(planner_sees(world))
+    assert current != pinned
+    assert f"[1] {REJECTION} (construct, knowledge version {current}" in knowledge
+    assert pinned not in knowledge
+    [row] = rows(world, "SELECT knowledge_version_id FROM formulations")
+    assert str(row["knowledge_version_id"]) == pinned
 
 
 def test_the_fit_check_reads_they_mean_the_message_and_their_texts_before(

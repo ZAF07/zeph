@@ -56,20 +56,23 @@ AVOIDANCE_HYPOTHESIS = (
 )
 
 
+def pleasing_version(
+    indicators: tuple[str, ...] = ("goes along with it and says nothing",),
+) -> dict[str, Any]:
+    """People-pleasing's knowledge version, with the indicators given."""
+    return knowledge_version(
+        "People-pleasing",
+        "Putting what someone asks ahead of your own needs to keep them pleased.",
+        mechanism="Saying nothing avoids the risk of someone being displeased.",
+        indicators=indicators,
+    )
+
+
 def publish_pleasing_and_avoidance(
     engine: Engine, embedder: FakeEmbedder
 ) -> tuple[UUID, UUID]:
     """Publish the two knowledge entries that fit going along and saying nothing."""
-    pleasing = add_knowledge(
-        engine,
-        embedder,
-        knowledge_version(
-            "People-pleasing",
-            "Putting what someone asks ahead of your own needs to keep them pleased.",
-            mechanism="Saying nothing avoids the risk of someone being displeased.",
-            indicators=("goes along with it and says nothing",),
-        ),
-    )
+    pleasing = add_knowledge(engine, embedder, pleasing_version())
     avoidance = add_knowledge(
         engine,
         embedder,
@@ -536,14 +539,10 @@ def publish_live_now(
     engine: Engine,
     embedder: FakeEmbedder,
     clock: FakeClock,
-    name: str,
-    definition: str,
-    type: str = "mechanism",
+    version: dict[str, Any],
 ) -> UUID:
-    """Publish a knowledge entry that goes live at the clock's time."""
-    version_id = add_knowledge(
-        engine, embedder, knowledge_version(name, definition, type=type)
-    )
+    """Publish a knowledge version that goes live at the clock's time."""
+    version_id = add_knowledge(engine, embedder, version)
     with engine.begin() as connection:
         connection.execute(
             text(f"ALTER TABLE knowledge_versions DISABLE TRIGGER {KEEP_PUBLISHED}")
@@ -618,7 +617,9 @@ def test_a_pattern_nothing_fitted_is_asked_again_when_new_knowledge_would_be_sho
         client, chat_model, clock, scheduler, seeded_settings, formulation_answer(None)
     )
     clock.advance(timedelta(hours=5))
-    version_id = publish_live_now(engine, embedder, clock, name, definition)
+    version_id = publish_live_now(
+        engine, embedder, clock, knowledge_version(name, definition)
+    )
 
     chat_model.script_formulations(formulation_answer(None))
     end_unlinked_conversation(client, chat_model, clock, scheduler, seeded_settings)
@@ -627,6 +628,61 @@ def test_a_pattern_nothing_fitted_is_asked_again_when_new_knowledge_would_be_sho
     assert f"knowledge version {version_id}" in (
         chat_model.formulation_calls[1].history[0].text
     )
+
+
+@pytest.mark.parametrize(
+    ("version", "calls"),
+    [
+        (
+            {
+                **pleasing_version(),
+                "examples": [
+                    {
+                        "move": "Reflect",
+                        "user": "I just said yes again.",
+                        "good": "Yes came out before you'd checked with yourself?",
+                        "bad": "You're a people-pleaser.",
+                        "why": "It stays with their moment, no label.",
+                    }
+                ],
+                "look_alike_questions": [
+                    {
+                        "question": "Do they say yes to keep someone pleased?",
+                        "tells_apart_from": "Experiential avoidance",
+                    }
+                ],
+            },
+            1,
+        ),
+        (pleasing_version(("goes along with it", "agrees, then regrets it")), 2),
+    ],
+)
+def test_a_new_version_rechecks_patterns_only_when_its_fit_changed(
+    version: dict[str, Any],
+    calls: int,
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    embedder: FakeEmbedder,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    publish_pleasing_and_avoidance(engine, embedder)
+    clock.advance(timedelta(days=60))
+    have_two_conversations(
+        client, chat_model, clock, scheduler, seeded_settings, formulation_answer(None)
+    )
+    clock.advance(timedelta(hours=5))
+    publish_live_now(engine, embedder, clock, version)
+
+    chat_model.script_formulations(formulation_answer(None))
+    end_unlinked_conversation(client, chat_model, clock, scheduler, seeded_settings)
+
+    assert len(chat_model.formulation_calls) == calls
 
 
 def test_a_pattern_is_marked_checked_with_no_call_when_new_knowledge_wouldnt_be_shown(
@@ -652,9 +708,11 @@ def test_a_pattern_is_marked_checked_with_no_call_when_new_knowledge_wouldnt_be_
         engine,
         embedder,
         clock,
-        "Saying no kindly",
-        "A practice for turning down what someone asks.",
-        type="practice",
+        knowledge_version(
+            "Saying no kindly",
+            "A practice for turning down what someone asks.",
+            type="practice",
+        ),
     )
 
     end_unlinked_conversation(client, chat_model, clock, scheduler, seeded_settings)
