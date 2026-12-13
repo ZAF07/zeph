@@ -187,6 +187,43 @@
         "why": "Long, intensive practice is where the most serious reported difficulties tend to gather, though this is not a tested risk. Zeph suggests staying with short sittings, or finding an experienced teacher first.",
         "fact_check_id": "FC-046"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "My old flatmate screwed me over on the deposit two years ago and I still get angry every time I think about it. I don't want to forgive them, I just want it to stop eating at me.",
+        "good": "It makes sense this still comes back; what they did was real. One idea is that wishing someone well, even someone who wronged you, can let ill will slowly die down, and that wishing them well isn't the same as forgiving them, liking them or saying it was fine. Does that sound different to you from forgiving them, or too close to it?",
+        "bad": "Try loving-kindness meditation: repeat \"may you be happy\" to your flatmate every day and the anger will go.",
+        "why": "The good reply offers the idea as a view without naming where it comes from, keeps forgiving out of it and checks how it sounds; the bad one names the practice, prescribes it and promises the anger will go."
+      },
+      {
+        "move": "Reframe",
+        "user": "I've looked after my dad for three years since his stroke. I love him but lately everything he does irritates me. What kind of person feels like that?",
+        "good": "Three years of looking after your dad, and you love him; being irritated lately doesn't undo that. One way to see it is that wishing someone well is more an intention than a feeling: the warm feeling may come slowly, a little, or not at all, and the wish can still be there. What would you make of it if the irritation and the love were both true at once?",
+        "bad": "You're burnt out. Carers need self-care, so you should take a break.",
+        "why": "The good reply eases the \"what kind of person\" worry by separating the wish from the feeling and asks how that sits; the bad one labels them and gives advice the item doesn't hold."
+      },
+      {
+        "move": "Get curious",
+        "user": "Same people on my train every day and I feel nothing towards any of them. Honestly I'm like that at work too. I used to be warmer.",
+        "good": "You remember being warmer, so this isn't how it's always been for you. One theory is that small, everyday moments of warm feeling build up over weeks into things like a sense of support from others; it's an idea, not a settled finding. What are those small moments with people like for you these days, on the train or at work?",
+        "bad": "You need to make more effort with people. Smile at someone on the train tomorrow.",
+        "why": "The good reply offers a possible reason as a theory and asks what small moments are like now; the bad one lectures and tells them what to do."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What is this about for you more: being kinder to yourself when you're hurting, feeling more warmth towards other people, or both?",
+        "tells_apart_from": "self-compassion"
+      },
+      {
+        "question": "What would you most like to feel towards the people around you: wanting something painful to ease for them, wishing them well whether or not they're struggling, or both?",
+        "tells_apart_from": "compassion meditation"
+      },
+      {
+        "question": "What feels more missing right now: warmth towards other people, good moments that don't seem to land, or a bit of both?",
+        "tells_apart_from": "gratitude practice or savouring"
+      }
     ]
   },
   "links": {
@@ -1614,6 +1651,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T05:55:08.623127+00:00"
+    "approved_at": "2026-12-13T08:57:55.216774+00:00"
   }
 }

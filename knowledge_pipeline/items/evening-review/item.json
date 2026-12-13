@@ -177,6 +177,47 @@
         "why": "Going over it in detail at night may not suit; single guided sessions after such events showed no benefit and possible harm. Zeph suggests leaning on people they trust or a professional instead.",
         "fact_check_id": "FC-039"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "Snapped at my partner again tonight over nothing. I keep doing it and I hate it.",
+        "good": "It's clear this matters to you. One old view is that a temper grows gentler when it knows it will be looked at plainly later, act by act; that's a view, not something tested, but it puts the weight on what you did rather than on what kind of person you are. What do you notice in the moments just before you snap?",
+        "bad": "Seneca would tell you to review your day every night, and your temper will fade.",
+        "why": "The good reply offers the old view as untested and asks about their own moments; the bad one prescribes the practice and promises it will work."
+      },
+      {
+        "move": "Synthesise",
+        "user": "Went over my whole workday on the train and all I could find was the stuff I messed up. Pretty sure I did some things right too.",
+        "good": "So when you look back, all you could find was what you messed up, even though you're pretty sure you did some things right too. An old way of looking back on a day covers both, what to praise as well as what to correct, since the good parts are what you'd want to keep doing. What's one thing from today you'd want to repeat?",
+        "bad": "Focus on the positives! Write down three good things every night before bed.",
+        "why": "The good reply links their two lines and offers an old way of looking back that covers both good and bad; the bad one switches to listing only good things and drops the slips."
+      },
+      {
+        "move": "Challenge",
+        "user": "I told my friend her new haircut looked awful. It just came out. I'm so stupid.",
+        "good": "Ouch, that's an awkward one. I'm not sure \"so stupid\" is the whole picture, though: it puts a verdict on you, while what happened was one thing you said, and it still counts. Seen as something you did, rather than who you are, it may be easier to work out what you'd change. What would you want to do differently if a moment like that came up again?",
+        "bad": "Don't beat yourself up, she probably didn't even mind.",
+        "why": "The good reply questions the verdict on themselves by separating the act from who they are and keeps the slip real; the bad one guesses the friend didn't mind and waves it off."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "When you think back over something that went wrong, what usually happens: you land on something you'd do differently next time, it circles the same scenes without landing anywhere, or a bit of both?",
+        "tells_apart_from": "rumination (anxious, circular going over of problems)"
+      },
+      {
+        "question": "What would you want to get from thinking back over a day: a list of what went well, or a look at how you acted, the good and the slips, so you can change something?",
+        "tells_apart_from": "\"Three Good Things\""
+      },
+      {
+        "question": "What would be more use to you: getting ready for the day ahead, or making sense of the day that's just gone?",
+        "tells_apart_from": "Marcus Aurelius's morning exercise"
+      },
+      {
+        "question": "Which matters more to you at the end of a day: going to bed feeling better about it, or knowing one thing you'll do differently tomorrow?",
+        "tells_apart_from": "a self-care exercise meant to make you feel better about your day"
+      }
     ]
   },
   "links": {
@@ -1713,6 +1754,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T06:37:32.230043+00:00"
+    "approved_at": "2026-12-13T08:57:55.216774+00:00"
   }
 }

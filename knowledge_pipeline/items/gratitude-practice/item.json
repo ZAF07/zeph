@@ -188,6 +188,43 @@
         "why": "Its effect on these is small and it is not a substitute for proven help; suggest talking to a professional, with gratitude only as a small extra if they want it.",
         "fact_check_id": "FC-013"
       }
+    ],
+    "examples": [
+      {
+        "move": "Observe",
+        "user": "Total write-off of a day. Train was late, my boss was short with me, nothing good ever happens. Lunch with Sam was nice I guess.",
+        "good": "A late train and a boss who was short with you, that's a lot for one day. I notice lunch with Sam was in there too, almost in passing. On days like this the bad parts can fill the whole picture, and the bits that went fine slip out of view. Does that fit today, or was lunch honestly not much next to the rest?",
+        "bad": "But you had a nice lunch with Sam! You should focus on the good things and be grateful for them.",
+        "why": "The good reply points out the lunch they mentioned and offers the slipped-out-of-view reason as a possibility to check; the bad one tells them to be grateful, which can feel dismissive."
+      },
+      {
+        "move": "Explain",
+        "user": "My old maths teacher basically got me through school. I've thought about messaging her but it'd be awkward, she probably won't even remember me.",
+        "good": "She clearly made a big difference for you. When people think about thanking someone, they tend to expect it to feel more awkward than it does, and to guess the other person will be less pleased than they really are. That might be part of what's holding you back, or it might not. What do you picture happening if she read it?",
+        "bad": "Teachers love hearing from old students. Just send it, she'll be thrilled.",
+        "why": "The good reply offers the misjudged-awkwardness reason as a possibility and asks what they picture; the bad one promises how she'll react and tells them to do it."
+      },
+      {
+        "move": "Reframe",
+        "user": "My neighbour has been driving me to physio every week. I'm grateful but honestly it mostly makes me feel guilty, like I'll never be able to pay it back.",
+        "good": "Getting help every week can bring up both of those at once. Being thankful and feeling you owe someone aren't quite the same: one is about what was given, the other about paying it back, and the owing side tends to grow when it seems the giver expects something in return. What has your neighbour said or shown about what they expect, if anything?",
+        "bad": "You don't owe them anything, they're doing it because they want to. Just focus on being grateful.",
+        "why": "The good reply separates thanks from owing as one way to see it and asks what the neighbour expects; the bad one decides the neighbour's motives and tells them how to feel."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What stands out more when you think of what they did for you: warmth about what you were given, a sense of what you owe them back, or a mix of both?",
+        "tells_apart_from": "indebtedness, an uneasy sense of owing something back"
+      },
+      {
+        "question": "What lifts you more on a low day: thinking about good things you already have, picturing how things could go well ahead, or both about the same?",
+        "tells_apart_from": "looking forward to a hopeful future"
+      },
+      {
+        "question": "What do you find when you look back over this week: things that went fine but got lost in the bad parts, very little that went well at all, or some of each?",
+        "tells_apart_from": "a really hard stretch"
+      }
     ]
   },
   "links": {
@@ -1673,6 +1710,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T06:45:37.053303+00:00"
+    "approved_at": "2026-12-13T08:57:55.216774+00:00"
   }
 }

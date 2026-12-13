@@ -206,6 +206,43 @@
         "why": "Control that is given and then taken away may leave people worse off, as in one care-home study. Zeph suggests steps the person chooses and can keep, not ones others control.",
         "fact_check_id": "FC-036"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "I'll put my hand up for bigger projects once I actually feel confident I can handle them.",
+        "good": "Wanting to feel ready first makes sense. It may work more the other way round, though: belief that you can do something seems to grow mostly out of having done it, more than the doing grows out of the belief. What, if anything, has made you feel more able at work in the past?",
+        "bad": "You've totally got this! Just believe in yourself and go for it.",
+        "why": "The good reply offers the idea that belief grows out of doing as a possibility and asks, without assuming, what has helped before; the bad one is a pep talk that treats belief as coming first."
+      },
+      {
+        "move": "Challenge",
+        "user": "Walked to the shop and back today, first time out in ages. Doesn't count though, anyone could do that.",
+        "good": "You did get out and walk there and back today. I'm not sure \"anyone could do that\" decides whether it counts, though: a step may land more when you see your own part in it, and \"anyone could\" leaves your part out. What would something have to look like for it to count?",
+        "bad": "You're putting your achievements down because your mood is low.",
+        "why": "The good reply questions \"anyone could do that\" by pointing to their own part and asks what would count; the bad one pins it on a low mood they never mentioned."
+      },
+      {
+        "move": "Observe",
+        "user": "The flat is such a mess I don't even know where to start, so I just lie on the sofa.",
+        "good": "I notice the whole flat comes up as one thing in what you said. One idea is that when a problem looks huge, it can leave people feeling helpless and make it harder to think it through, so lying on the sofa can make sense from there. When you picture starting, what do you see?",
+        "bad": "Just break it into small steps. Start with one drawer today and you'll feel much better.",
+        "why": "The good reply offers the idea that a huge-looking problem leaves people helpless and asks what they picture; the bad one tells them what to do and promises it will help."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What are you hoping for most here: to lift your mood a bit, to feel that what you do can change things, or both?",
+        "tells_apart_from": "behavioural activation (planning activities to lift mood)"
+      },
+      {
+        "question": "What holds you back more: fear of what might happen if you try, the sense that trying won't change anything, or both?",
+        "tells_apart_from": "behavioural experiments (testing a feared prediction)"
+      },
+      {
+        "question": "What gets to you more when something you try doesn't work out: what you tell yourself it says about you, the sense that nothing you do changes things anyway, or both?",
+        "tells_apart_from": "programmes that teach people to question pessimistic explanations"
+      }
     ]
   },
   "links": {
@@ -2421,6 +2458,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T07:38:00.088967+00:00"
+    "approved_at": "2026-12-13T08:57:55.216774+00:00"
   }
 }

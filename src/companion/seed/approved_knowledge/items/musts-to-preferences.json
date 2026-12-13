@@ -212,6 +212,43 @@
         "why": "Disputing it may not suit and could add blame. Zeph does not offer the practice, and gently suggests support from a professional.",
         "fact_check_id": "FC-047"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "I have to get this job. I've been panicking about the interview all week.",
+        "good": "That's a lot to carry into one interview. One way of seeing it: when something you want hardens into \"I have to\", the feeling can tip from concern into panic, and concern is the kind that still leaves room to prepare. Sometimes \"have to\" is just plain fact, like when the bills depend on it. What sits behind the \"have to\" for you?",
+        "bad": "You don't HAVE to get this job. Just tell yourself you'd like it instead and the panic will go.",
+        "why": "The good reply offers the shift from wanting to \"have to\" as one way of seeing the panic, leaves room that the need is real, and asks; the bad one tells them what to say and promises the panic will go."
+      },
+      {
+        "move": "Observe",
+        "user": "I should visit my dad every weekend. I've missed two now and I feel awful.",
+        "good": "I notice \"every weekend\" is a firm line, and missing two has left you feeling awful. One view is that some rules are ones we've truly chosen and some get taken on without ever being thought through, and from the inside both can feel like plain fact. Where does \"every weekend\" come from for you?",
+        "bad": "That's just a should statement. You're putting rules on yourself that nobody asked for.",
+        "why": "The good reply leaves room that the rule may be truly theirs and asks where it comes from; the bad one labels it and decides nobody asked for it."
+      },
+      {
+        "move": "Challenge",
+        "user": "I must never touch my savings. Had to use some for a car repair and I'm so angry with myself.",
+        "good": "That's a hard spot, having to break a rule you'd set yourself. I wonder if the \"never\" is part of why you're so angry with yourself: one view is that the stronger you want something, the more easily the want hardens into a rule with no exceptions, so even a choice you had to make feels like breaking it. Looking at it now, what do you make of using it for the car?",
+        "bad": "Savings are there for emergencies, so you did nothing wrong. There's no reason to be angry.",
+        "why": "The good reply offers how a strong want can harden into a \"never\" and asks what they make of the choice; the bad one tells them they have no reason to be angry."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What would you like to change here: how high you're aiming, the feeling that it has to happen, or both?",
+        "tells_apart_from": "\"just lower your standards\""
+      },
+      {
+        "question": "What's weighing on you more: how you're reading the situation, the feeling that it has to go a certain way, or both?",
+        "tells_apart_from": "cognitive reappraisal"
+      },
+      {
+        "question": "What would be the hardest part if this doesn't go the way you want: that it goes against how things should go, what it would say about you as a person, or both?",
+        "tells_apart_from": "unconditional self-acceptance"
+      }
     ]
   },
   "links": {
@@ -2297,6 +2334,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T08:02:09.235796+00:00"
+    "approved_at": "2026-12-13T08:57:55.216774+00:00"
   }
 }

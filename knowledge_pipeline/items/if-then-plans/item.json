@@ -184,6 +184,43 @@
         "why": "In one small study this kind of plan may have hurt highly anxious students more; suggest a plan to set the distraction aside and carry on instead.",
         "fact_check_id": "FC-025"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "I keep meaning to start my thesis chapter but every day just goes by. I really want it done.",
+        "good": "You want it done, and still the days go by. One possibility is that \"start the chapter\" has no clear moment attached to it, so there's never a point in the day that says \"now\", and the time slips past unnoticed. When in the day do you usually picture starting it?",
+        "bad": "Make an if-then plan: \"If it's 9am, then I'll write one line.\" That'll fix it.",
+        "why": "The good reply offers a possible reason the days slip by and asks when they picture starting; the bad one names the idea, tells them to do it and promises it will work."
+      },
+      {
+        "move": "Challenge",
+        "user": "I want to stop eating crisps on the sofa every night but I always end up doing it anyway. Zero willpower.",
+        "good": "That's a harsh thing to say about yourself. I'm not sure \"zero willpower\" is the whole story, though. When the same moment comes round each night, the old habit is ready to go, while doing something else has to be worked out right then and there. Does that match what happens on the sofa in the evenings, or does it feel like something else?",
+        "bad": "Willpower is like a muscle, you need to train it. Just stop buying crisps.",
+        "why": "The good reply questions the \"zero willpower\" verdict and offers a possible reason the habit wins at that moment; the bad one states a claim the item doesn't hold and gives orders."
+      },
+      {
+        "move": "Get curious",
+        "user": "Everyone at work is doing the 10k steps thing so I set it as a goal too. Haven't managed it once.",
+        "good": "Goals can stall for lots of reasons: sometimes a real limit like time gets in the way, and sometimes the goal turns out not to be one we really want for ourselves. Either is worth knowing. How much is the 10k something you want for yourself, and how much is it because everyone at work is doing it?",
+        "bad": "You haven't managed it because you lack discipline. Make a proper plan and stick to it.",
+        "why": "The good reply offers more than one possible reason and asks how much the goal is theirs; the bad one pins it on discipline and tells them what to do."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What's your plan for this right now: a general aim like \"exercise more\", a set moment tied to one action, or nothing planned yet?",
+        "tells_apart_from": "a resolution (\"I'll exercise more\")"
+      },
+      {
+        "question": "What gets in the way more: the moment slipping by or the old habit winning, not having the time, money or access at all, or a mix of both?",
+        "tells_apart_from": "real limits on time or money"
+      },
+      {
+        "question": "What's behind this goal for you: something you really want, something you feel you should do, or a bit of both?",
+        "tells_apart_from": "a goal that isn't really theirs"
+      }
     ]
   },
   "links": {
@@ -1370,6 +1407,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-10T13:28:40.511460+00:00"
+    "approved_at": "2026-12-13T08:57:55.216774+00:00"
   }
 }
