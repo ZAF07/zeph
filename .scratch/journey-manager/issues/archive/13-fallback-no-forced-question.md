@@ -1,6 +1,6 @@
 # 13 — No knowledge found doesn't force a question
 
-Status: in-progress
+Status: completed
 Type: task
 Track: either
 Blocked by: none
