@@ -132,7 +132,6 @@ class JourneyMemoryKeeper:
         state: JourneyStepName,
         form: StagePlanForm,
         numbered: NumberedMemory,
-        held_by_code: bool,
     ) -> UUID | None:
         """Keep the question a plan made, before its reply is sent.
 
@@ -142,7 +141,6 @@ class JourneyMemoryKeeper:
             state: The Journey's state.
             form: The Stage Planner's form.
             numbered: The memory as the planner saw it.
-            held_by_code: Whether code told the reply to ask nothing.
 
         Returns:
             The kept question's ID when this reply asks it, so it can be
@@ -154,13 +152,12 @@ class JourneyMemoryKeeper:
             snapshot.user.id,
             journey_id,
             state,
-            held_by_code,
             self._clock.now(),
         )
         if question is None:
             return None
         self._repositories.journey_memory.save_question(question)
-        return question.id if form.question_now and not held_by_code else None
+        return question.id if form.question_now else None
 
     def record_sent(
         self,

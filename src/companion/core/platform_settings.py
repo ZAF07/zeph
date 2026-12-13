@@ -269,7 +269,12 @@ UNDERSTAND_STAGE_PLANNER_THINKING = Setting(
     "understand_stage_planner_thinking", read_on_off
 )
 UNDERSTAND_STAGE_PLANNER_PROMPT = Setting("understand_stage_planner_prompt", read_text)
-UNDERSTAND_STAGE_MOVES = Setting("understand_stage_moves", read_text_list)
+UNDERSTAND_GET_CONTEXT_MOVES = Setting("understand_get_context_moves", read_text_list)
+UNDERSTAND_SHARE_MOVES = Setting("understand_share_moves", read_text_list)
+UNDERSTAND_EXPLORE_TOGETHER_MOVES = Setting(
+    "understand_explore_together_moves", read_text_list
+)
+UNDERSTAND_AWARE_MOVES = Setting("understand_aware_moves", read_text_list)
 REFLECT_STAGE_PLANNER_MODEL = Setting("reflect_stage_planner_model", read_text)
 REFLECT_STAGE_PLANNER_THINKING = Setting("reflect_stage_planner_thinking", read_on_off)
 REFLECT_STAGE_PLANNER_PROMPT = Setting("reflect_stage_planner_prompt", read_text)
@@ -1677,14 +1682,46 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         ),
     ),
     EditableSetting(
-        UNDERSTAND_STAGE_MOVES.key,
-        "Moves for the Understand stage",
+        UNDERSTAND_GET_CONTEXT_MOVES.key,
+        "Moves for Understand, Get context",
         SettingKind.TEXT_LINES,
         max_length=500,
         hint=(
-            "The Moves the Understand Stage Planner may make, one Move name per "
-            "line, as named on the Moves page. Other Moves are never offered on "
-            "an Understand Journey."
+            "The Moves the Understand Stage Planner may make at Get context, one "
+            "Move name per line, as named on the Moves page. Other Moves are "
+            "never offered in that state."
+        ),
+    ),
+    EditableSetting(
+        UNDERSTAND_SHARE_MOVES.key,
+        "Moves for Understand, Share",
+        SettingKind.TEXT_LINES,
+        max_length=500,
+        hint=(
+            "The Moves the Understand Stage Planner may make at Share, one Move "
+            "name per line, as named on the Moves page. Other Moves are never "
+            "offered in that state."
+        ),
+    ),
+    EditableSetting(
+        UNDERSTAND_EXPLORE_TOGETHER_MOVES.key,
+        "Moves for Understand, Explore it together",
+        SettingKind.TEXT_LINES,
+        max_length=500,
+        hint=(
+            "The Moves the Understand Stage Planner may make at Explore it "
+            "together, one Move name per line, as named on the Moves page. Other "
+            "Moves are never offered in that state."
+        ),
+    ),
+    EditableSetting(
+        UNDERSTAND_AWARE_MOVES.key,
+        "Moves for Understand, Aware",
+        SettingKind.TEXT_LINES,
+        max_length=500,
+        hint=(
+            "The Move the reply that sums up Aware leads with (the first one "
+            "named), one Move name per line, as named on the Moves page."
         ),
     ),
     EditableSetting(

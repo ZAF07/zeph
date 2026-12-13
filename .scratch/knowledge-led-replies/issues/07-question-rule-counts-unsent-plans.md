@@ -1,6 +1,6 @@
 # 07 — The question rule compares with plans whose reply was never sent
 
-Status: ready-for-agent
+Status: wontfix
 Type: bug
 Track: either
 Found by: 05 (replay, 12 Dec 2026)
@@ -38,3 +38,5 @@ The 00:10:39 plan was compared with the 00:10:18 one (no question), not with 00:
 - [ ] `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src` and the related tests pass
 
 ## Comments
+
+- 13 Dec 2026 (journey-manager issue 05): moot. The owner rejected rule lists for Understand (ADR-0051), so issue 05 removed the "no two question-led replies in a row" rule and deleted `core/question_rules.py`. Reflect and Act were never held to it, so there is no code left to fix. Marked `wontfix`.

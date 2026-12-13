@@ -146,9 +146,21 @@ const settings: AdminSettings = {
     3,
     "When a User brushes a Journey off twice, it rests this many days, then Zeph brings it up again itself.",
   ),
-  understand_stage_moves: seeded(
-    ["Get curious", "Mirror", "Reframe"],
-    "The Moves the Understand Stage Planner may make, one Move name per line.",
+  understand_get_context_moves: seeded(
+    ["Get curious", "Observe", "Explain", "Reframe"],
+    "The Moves the Understand Stage Planner may make at Get context.",
+  ),
+  understand_share_moves: seeded(
+    ["Synthesise"],
+    "The Moves the Understand Stage Planner may make at Share.",
+  ),
+  understand_explore_together_moves: seeded(
+    ["Explain", "Reframe", "Challenge"],
+    "The Moves the Understand Stage Planner may make at Explore it together.",
+  ),
+  understand_aware_moves: seeded(
+    ["Conclude"],
+    "The Move the reply that sums up Aware leads with.",
   ),
   reflect_stage_moves: seeded(
     ["Get curious", "Mirror", "Reframe"],
@@ -511,20 +523,28 @@ describe("PlatformSettingsForm", () => {
     expect(startAct).toHaveValue("Want to try something about this?");
   });
 
-  it("shows and saves the Moves for the Understand stage, one per line", async () => {
+  it("shows and saves the Moves for each Understand state, one per line", async () => {
     const user = userEvent.setup();
     renderWithQueries(<PlatformSettingsForm />);
     await expandAllGroups(user);
-    const moves = await screen.findByLabelText(
-      /Moves for the Understand stage/,
+    expect(
+      await screen.findByLabelText(/Moves for Understand, Share/),
+    ).toHaveValue("Synthesise");
+    const moves = screen.getByLabelText(
+      /Moves for Understand, Explore it together/,
     );
-    expect(moves).toHaveValue("Get curious\nMirror\nReframe");
+    expect(moves).toHaveValue("Explain\nReframe\nChallenge");
 
-    await user.type(moves, "{Enter}Ground");
+    await user.type(moves, "{Enter}Observe");
     await user.click(screen.getByRole("button", { name: "Save settings" }));
 
     expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
-      understand_stage_moves: ["Get curious", "Mirror", "Reframe", "Ground"],
+      understand_explore_together_moves: [
+        "Explain",
+        "Reframe",
+        "Challenge",
+        "Observe",
+      ],
     });
   });
 

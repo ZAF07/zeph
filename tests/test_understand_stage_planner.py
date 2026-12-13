@@ -145,6 +145,12 @@ def plan_with_prose_first(step_aim: str) -> str:
     return f"Thinking it through first.\n{stage_plan_answer(step_aim)}"
 
 
+def offered_moves(world: World) -> list[str]:
+    """The Move names the latest Understand Stage Planner call was offered."""
+    section = planner_sees(world).split("Moves you may make:\n")[1].split("\n\n")[0]
+    return [line[2:].split(":")[0] for line in section.splitlines()]
+
+
 def planner_told(world: World) -> str:
     """The instructions the latest Understand Stage Planner call was given."""
     return world.chat_model.understand_stage_planner_calls[-1].instructions
@@ -240,11 +246,23 @@ def test_the_check_moves_each_state_before_planning_and_share_waits_for_the_send
     say(
         world,
         "my manager asked me to cover the weekend again",
-        stage_plan_answer("Ask whether they want to hear Zeph's theory."),
+        stage_plan_answer(
+            "Note the yes comes before he finishes.", lead_move="Observe"
+        ),
+    )
+
+    assert offered_moves(world) == ["Reframe", "Get curious", "Observe", "Explain"]
+
+    say(
+        world,
+        "he always asks on a Friday, when it's too late to say no",
+        stage_plan_answer(
+            "Ask whether they want to hear Zeph's theory.", lead_move="Synthesise"
+        ),
         journey_check_answer("to_share", None, "knows it's about work"),
     )
 
-    assert "state Share" in planner_sees(world)
+    assert offered_moves(world) == ["Synthesise"]
     told = reply_told(world)
     assert ASK_TO_SHARE_NOTE in told
     assert PLEASING_HYPOTHESIS not in told
@@ -259,7 +277,9 @@ def test_the_check_moves_each_state_before_planning_and_share_waits_for_the_send
     say(
         world,
         YES,
-        stage_plan_answer("Share the possible reason as a possibility."),
+        stage_plan_answer(
+            "Share the possible reason as a possibility.", lead_move="Synthesise"
+        ),
         journey_check_answer("shared", YES, "said yes to hearing it"),
     )
 
@@ -271,7 +291,9 @@ def test_the_check_moves_each_state_before_planning_and_share_waits_for_the_send
     say(
         world,
         YES,
-        stage_plan_answer("Share the possible reason as a possibility."),
+        stage_plan_answer(
+            "Share the possible reason as a possibility.", lead_move="Synthesise"
+        ),
         journey_check_answer("shared", YES, "said yes to hearing it"),
     )
 
@@ -289,6 +311,14 @@ def test_the_check_moves_each_state_before_planning_and_share_waits_for_the_send
     say(world, FITS, stage_plan_answer("Explain why the yes comes so fast."))
 
     assert "state Explore it together" in planner_sees(world)
+    assert offered_moves(world) == [
+        "Reframe",
+        "Get curious",
+        "Observe",
+        "Synthesise",
+        "Explain",
+        "Challenge",
+    ]
     assert PLEASING_HYPOTHESIS in reply_told(world)
     assert world.chat_model.step_check_calls == []
 

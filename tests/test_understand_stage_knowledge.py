@@ -281,7 +281,7 @@ def test_at_explore_a_point_from_another_item_reaches_the_reply(
         HIGH_EXPECTATIONS,
         stage_plan_answer(
             "Offer it back.",
-            lead_move="Offer a perspective",
+            lead_move="Explain",
             knowledge=[OTHER],
             knowledge_point=POINT,
         ),
@@ -335,6 +335,7 @@ def test_on_the_share_ask_only_a_point_from_another_item_reaches_the_reply(
         HIGH_EXPECTATIONS,
         stage_plan_answer(
             "Ask whether they want to hear the theory.",
+            lead_move="Synthesise",
             knowledge=knowledge,
             knowledge_point=POINT,
         ),

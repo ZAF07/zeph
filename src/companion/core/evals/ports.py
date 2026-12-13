@@ -21,6 +21,7 @@ from companion.core.evals.models import (
     Variant,
 )
 from companion.core.models import (
+    JourneyStepName,
     KnowledgeLinkKind,
     ModelCall,
     Move,
@@ -339,15 +340,18 @@ class EvalCompanion(Protocol):
         ...
 
     def ask_understand_stage_planner(
-        self, describe: Callable[[UserSnapshot, Sequence[Move]], str]
+        self,
+        state: JourneyStepName,
+        describe: Callable[[UserSnapshot, Sequence[Move]], str],
     ) -> tuple[str, list[Move]]:
         """Make the Understand Stage Planner's model call alone, on a described moment.
 
-        It is made as the reply path makes it, with the Understand stage's
-        Moves, in its own Message trace, with the Eval database's Platform
-        Settings. Nothing is saved.
+        It is made as the reply path makes it, with the state's Moves, in
+        its own Message trace, with the Eval database's Platform Settings.
+        Nothing is saved.
 
         Args:
+            state: The Understand state the moment is in, for its Moves.
             describe: Writes what the planner is given, from the made-up User
                 as the reply path reads them and the Moves it may make.
 

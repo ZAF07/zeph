@@ -62,6 +62,7 @@ const calm: Move = {
   needed_feature: null,
   asks_a_question: false,
   explains: false,
+  journeys_only: false,
 };
 
 const push: Move = {
@@ -72,6 +73,7 @@ const push: Move = {
   needed_feature: null,
   asks_a_question: false,
   explains: false,
+  journeys_only: false,
 };
 
 async function findCard(name: string) {

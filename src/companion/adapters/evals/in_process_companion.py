@@ -52,6 +52,7 @@ from companion.core.knowledge_fit_check import (
 )
 from companion.core.model_call_log import ModelCallLog, start_trace
 from companion.core.models import (
+    JourneyStepName,
     KnowledgeLinkKind,
     Move,
     Observation,
@@ -65,7 +66,6 @@ from companion.core.past_day import PastDayTool
 from companion.core.patterns import PatternKeeper
 from companion.core.platform_settings import (
     CONVERSATION_QUIET_GAP,
-    UNDERSTAND_STAGE_MOVES,
 )
 from companion.core.ports import ChatModel, Embedder, PhotoViewer, Repositories
 from companion.core.post_conversation import DayMemoryWriter
@@ -73,11 +73,11 @@ from companion.core.reflect_planner import (
     ask_reflect_stage_planner_model,
     reflect_moves,
 )
-from companion.core.stage_planner import (
-    stage_moves,
-)
 from companion.core.step_check import ask_step_check_model
-from companion.core.understand_planner import ask_understand_stage_planner_model
+from companion.core.understand_planner import (
+    ask_understand_stage_planner_model,
+    state_moves,
+)
 from companion.core.usage import UsageLimiter, UsageRecordingChatModel
 from companion.core.user_snapshot import UserSnapshotLoader
 
@@ -795,16 +795,19 @@ class InProcessCompanion:
         )
 
     def ask_understand_stage_planner(
-        self, describe: Callable[[UserSnapshot, Sequence[Move]], str]
+        self,
+        state: JourneyStepName,
+        describe: Callable[[UserSnapshot, Sequence[Move]], str],
     ) -> tuple[str, list[Move]]:
         """Make the Understand Stage Planner's model call alone, on a described moment.
 
         It is made as the reply path makes it (the Outlook before the
-        planner's prompt, its model and thinking), with the Understand
-        stage's Moves, the Model Call Log keeping full content, in its own
+        planner's prompt, its model and thinking), with the state's
+        Moves, the Model Call Log keeping full content, in its own
         Message trace. Nothing is saved.
 
         Args:
+            state: The Understand state the moment is in, for its Moves.
             describe: Writes what the planner is given, from the made-up User
                 as the reply path reads them and the Moves it may make.
 
@@ -815,9 +818,8 @@ class InProcessCompanion:
             EvalSetupError: If no User is connected.
         """
         snapshot = self._snapshot_in_trace(TraceKind.MESSAGE)
-        settings = snapshot.settings
-        moves = stage_moves(
-            self._repositories.moves.list_all(), settings.get(UNDERSTAND_STAGE_MOVES)
+        moves = state_moves(
+            self._repositories.moves.list_all(), snapshot.settings, state
         )
         answer = ask_understand_stage_planner_model(
             self._logged_chat_model(), snapshot, describe(snapshot, moves)

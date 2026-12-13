@@ -258,6 +258,18 @@ def allowed_moves(need: Need, moves: Sequence[Move]) -> list[Move]:
     return [move for move in moves if move.id not in need.ruled_out_move_ids]
 
 
+def casual_moves(moves: Sequence[Move]) -> list[Move]:
+    """List the Moves the Casual Planner may ever offer: all but the Journey-only ones.
+
+    Args:
+        moves: Every Move, in order.
+
+    Returns:
+        The Moves not set to Journeys only, in order.
+    """
+    return [move for move in moves if not move.journeys_only]
+
+
 def moves_that_work(moves: Sequence[Move], working: set[Feature]) -> list[Move]:
     """List the Moves the Companion can make for the User right now.
 
@@ -1661,7 +1673,7 @@ class CasualPlanner:
         conversation_id = recent.conversation_id
         needs = self._repositories.needs.list_all()
         earlier = self._repositories.casual_plans.list_for_conversation(conversation_id)
-        all_moves = self._repositories.moves.list_all()
+        all_moves = casual_moves(self._repositories.moves.list_all())
         moves = moves_within_follow_up_cap(
             moves_without_repeat_questions(
                 moves_that_work(all_moves, self._working_features(snapshot)),
