@@ -13,6 +13,7 @@ from companion.core.observations import GAP_NOTES_TO_OBSERVE
 from companion.core.understand_planner import ASK_NOTHING_NOTE
 from tests.fakes import FakeWebSearch, stage_plan_answer
 from tests.telegram_helpers import owner_headers
+from tests.test_formulation_sharing import PLEASING_HYPOTHESIS
 from tests.test_journeys import World, end_now, rows, world
 from tests.test_understand_planner_questions import planner_shapes
 from tests.test_understand_stage_planner import at_validate, reply_told, say
@@ -145,6 +146,7 @@ def test_with_nothing_usable_from_the_web_the_reply_explains_nothing(
     told = reply_told(world)
     assert FALLBACK_ASK_AIM in told
     assert REFRAME_AIM not in told
+    assert PLEASING_HYPOTHESIS not in told
     assert "Reframe" not in told
     [form] = saved_forms(world)
     assert form["knowledge_rule"] == "fallback"

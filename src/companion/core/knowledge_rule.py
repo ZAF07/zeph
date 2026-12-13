@@ -17,7 +17,7 @@ from companion.core.models import (
     StagePlanForm,
     WebSearchResult,
 )
-from companion.core.stage_planner import is_usable_second_plan
+from companion.core.stage_planner import is_usable_when_asked_again
 
 NO_ITEM_NOTE = (
     "Your plan for this reply makes a Move that explains, but chose no "
@@ -54,6 +54,18 @@ FALLBACK_ACKNOWLEDGE_AIM = (
 )
 
 
+def explaining_move_names(moves: Sequence[Move]) -> set[str]:
+    """Name the Moves that explain.
+
+    Args:
+        moves: The Moves a plan may make.
+
+    Returns:
+        The names of those whose "explains" is on.
+    """
+    return {move.name for move in moves if move.explains}
+
+
 def explains_without_knowledge(form: StagePlanForm, moves: Sequence[Move]) -> bool:
     """Say whether a plan explains something with no knowledge item behind it.
 
@@ -65,9 +77,8 @@ def explains_without_knowledge(form: StagePlanForm, moves: Sequence[Move]) -> bo
     Returns:
         True when its lead or supporting Move explains and it chose no item.
     """
-    explaining = {move.name for move in moves if move.explains}
     made = {form.lead_move, form.support_move}
-    return not form.knowledge and bool(explaining & made)
+    return not form.knowledge and bool(explaining_move_names(moves) & made)
 
 
 def topic_to_search(form: StagePlanForm, what_they_mean: str) -> str:
@@ -84,7 +95,7 @@ def topic_to_search(form: StagePlanForm, what_they_mean: str) -> str:
     return form.topic or what_they_mean
 
 
-def first_usable(results: Sequence[WebSearchResult]) -> WebSearchResult | None:
+def first_usable_result(results: Sequence[WebSearchResult]) -> WebSearchResult | None:
     """Pick the web result the planner is given.
 
     Args:
@@ -113,7 +124,7 @@ def explaining_nothing(
         The plan with no explaining Move, no Read and no Step Check, whose
         aim asks for context, or only acknowledges when it may not ask.
     """
-    explaining = {move.name for move in moves if move.explains}
+    explaining = explaining_move_names(moves)
     return replace(
         form,
         step_aim=FALLBACK_ASK_AIM if may_ask else FALLBACK_ACKNOWLEDGE_AIM,
@@ -172,7 +183,8 @@ def hold_to_knowledge(
         answer that can't be used leaves the first in place. If the plan
         still explains with no item, the gap is logged and the web
         searched: with a source the planner is asked a third time, shown
-        it; otherwise, or when that answer can't be used, the plan is
+        it, and a third plan that explains from it is used (one that now
+        chose an item counts as asked again); otherwise the plan is
         rewritten to explain nothing.
     """
     if not explains_without_knowledge(form, moves):
@@ -180,7 +192,7 @@ def hold_to_knowledge(
     retried = ask_planner(f"{description}\n\n{NO_ITEM_NOTE}")
     second = (
         retried
-        if retried is not None and is_usable_second_plan(retried, must_move)
+        if retried is not None and is_usable_when_asked_again(retried, must_move)
         else form
     )
     if not explains_without_knowledge(second, moves):
@@ -193,12 +205,15 @@ def hold_to_knowledge(
                 title=source.title, url=source.url, content=source.content
             )
         )
-        if third is not None and is_usable_second_plan(third, must_move):
-            return replace(
-                third,
-                knowledge_rule=KnowledgeRuleOutcome.WEB,
-                web_source_url=source.url,
-            )
+        if third is not None and is_usable_when_asked_again(third, must_move):
+            if explains_without_knowledge(third, moves):
+                return replace(
+                    third,
+                    knowledge_rule=KnowledgeRuleOutcome.WEB,
+                    web_source_url=source.url,
+                )
+            if third.knowledge:
+                return replace(third, knowledge_rule=KnowledgeRuleOutcome.RETRIED)
     asking = explaining_nothing(second, moves, may_ask=True)
     fallback = (
         asking if may_ask(asking) else explaining_nothing(second, moves, may_ask=False)

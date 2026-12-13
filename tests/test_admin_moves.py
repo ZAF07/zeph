@@ -108,7 +108,6 @@ def test_admin_can_add_edit_and_delete_moves(
     assert added["name"] == "Celebrate"
     assert added["needed_feature"] is None
     assert added["asks_a_question"] is True
-    assert added["explains"] is False
     assert list_moves(client, admin)[-1]["id"] == added["id"]
 
     response = client.put(

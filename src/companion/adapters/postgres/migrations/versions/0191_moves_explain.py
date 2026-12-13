@@ -7,8 +7,8 @@ stays, and a Move an Admin renamed is left off for the Admin to set. An
 Understand Stage Plan making a Move that explains must be built on a
 knowledge item.
 
-Revision ID: 0190
-Revises: 0189
+Revision ID: 0191
+Revises: 0190
 Create Date: 2026-12-13
 """
 
@@ -17,8 +17,8 @@ from collections.abc import Sequence
 import sqlalchemy as sa
 from alembic import op
 
-revision: str = "0190"
-down_revision: str | None = "0189"
+revision: str = "0191"
+down_revision: str | None = "0190"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 

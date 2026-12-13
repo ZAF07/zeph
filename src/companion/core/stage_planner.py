@@ -321,7 +321,7 @@ def plan_or_hold_back(
     return HeldBack(journey_id, None)
 
 
-def is_usable_second_plan(retried: StagePlanForm | None, must_move: bool) -> bool:
+def is_usable_when_asked_again(retried: StagePlanForm | None, must_move: bool) -> bool:
     """Say whether a plan asked for once more, after a code rule, may be used.
 
     Args:

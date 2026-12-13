@@ -59,7 +59,7 @@ from companion.core.knowledge_retrieval import (
     format_knowledge_for_planner,
 )
 from companion.core.knowledge_rule import (
-    first_usable,
+    first_usable_result,
     hold_to_knowledge,
     only_acknowledges,
 )
@@ -84,6 +84,7 @@ from companion.core.models import (
     JourneyStepName,
     JourneyStepStatus,
     KnowledgeEntry,
+    KnowledgeRuleOutcome,
     MessageDirection,
     ModelStep,
     Move,
@@ -177,6 +178,9 @@ ASK_NOTHING_NOTE = (
 )
 MISSING_KNOWLEDGE_NOTE = (
     "This reply needed to explain something and no knowledge item fit."
+)
+EXPLAINS_NOTHING_NOTE = (
+    "Don't say the possible reason Zeph has in mind in this reply, or hint at it."
 )
 JUST_REVISED_NOTE = (
     "Part of the possible reason just didn't fit them, and Zeph reworked it. "
@@ -421,7 +425,8 @@ def understand_reply_brief(
         the aim, right after a revise what didn't fit with a note to name it
         first, then the possible reason to offer only as a possibility when
         this reply may say it (at Get context, a note never to say or hint
-        at it; at Share before their yes, a note to ask first); the note to
+        at it; at Share before their yes, a note to ask first; on a plan
+        rewritten to explain nothing, a note not to say it); the note to
         ask nothing, when told; the Read when it may be said, the Moves
         (leaving out those that ask a question when the reply asks nothing)
         and the mood.
@@ -431,13 +436,16 @@ def understand_reply_brief(
         f"{STEP_NAMES[step]}. The state's goal: {STEP_GOALS[step]}",
         f"This reply's aim: {form.step_aim}",
     ]
-    says_it = says_the_reason(step, form)
+    explains_nothing = form.knowledge_rule == KnowledgeRuleOutcome.FALLBACK
+    says_it = not explains_nothing and says_the_reason(step, form)
     if revised_because:
         lines.append(
             f"{JUST_REVISED_NOTE} Just revised: {what_did_not_fit(revised_because)}"
         )
     if step == JourneyStepName.GET_CONTEXT:
         lines.append(GET_CONTEXT_NOTE)
+    elif explains_nothing:
+        lines.append(EXPLAINS_NOTHING_NOTE)
     elif not says_it:
         lines.append(ASK_TO_SHARE_NOTE)
     else:
@@ -595,8 +603,6 @@ class UnderstandStagePlanner:
             knowledge_retrieval: Finds the items that fit what the User is
                 going through, through the Knowledge Fit Check.
             clock: Tells the current time.
-            model_call_log: Records whether each plan asked a question and
-                whether the planner was asked again.
             journey_checker: Moves the Journey's state before planning.
             model_call_log: Records whether each plan asked a question,
                 whether the planner was asked again and how the plan met the
@@ -803,7 +809,7 @@ class UnderstandStagePlanner:
                 moves,
                 must_move,
                 understanding.form.means,
-                lambda topic: self._web_source_for_gap(
+                lambda topic: self._log_gap_and_search_web(
                     snapshot, recent, journey, step.id, topic
                 ),
                 lambda planned: not breaks(planned),
@@ -813,12 +819,18 @@ class UnderstandStagePlanner:
                 or breaks(form)
                 or only_acknowledges(form)
             )
+            asked_a_question = (
+                checked.shape.asked_a_question
+                if form.knowledge_rule == KnowledgeRuleOutcome.OK
+                else form.asks_question
+            )
             if ask_nothing:
                 form = replace(form, asks_question=False)
             self._model_call_log.record_stage_plan_shape(
                 snapshot,
                 replace(
                     checked.shape,
+                    asked_a_question=asked_a_question,
                     told_to_ask_nothing=ask_nothing,
                     knowledge_rule=form.knowledge_rule,
                 ),
@@ -1050,7 +1062,7 @@ class UnderstandStagePlanner:
                 snapshot, conversation_id, planned.offered_journey, starts_now=False
             )
 
-    def _web_source_for_gap(
+    def _log_gap_and_search_web(
         self,
         snapshot: UserSnapshot,
         recent: RecentMessages,
@@ -1086,7 +1098,7 @@ class UnderstandStagePlanner:
         if not claimed:
             return None
         try:
-            return first_usable(self._web_search.search(topic))
+            return first_usable_result(self._web_search.search(topic))
         except Exception:
             logger.exception("The web search for missing knowledge failed")
             return None

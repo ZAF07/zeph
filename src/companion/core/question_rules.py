@@ -17,7 +17,7 @@ from companion.core.models import (
     StagePlanForm,
     StagePlanShape,
 )
-from companion.core.stage_planner import ASK_TO_GO_ON_AIM, is_usable_second_plan
+from companion.core.stage_planner import ASK_TO_GO_ON_AIM, is_usable_when_asked_again
 
 ONE_QUESTION_NOTE = (
     "Your last reply on this Journey asked a question, and this plan asks "
@@ -152,7 +152,7 @@ def hold_to_one_question(
     retried = ask_planner(f"{description}\n\n{ONE_QUESTION_NOTE}")
     usable = (
         retried
-        if retried is not None and is_usable_second_plan(retried, must_move)
+        if retried is not None and is_usable_when_asked_again(retried, must_move)
         else form
     )
     still_breaks = breaks(usable)

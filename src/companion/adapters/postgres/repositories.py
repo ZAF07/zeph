@@ -6649,7 +6649,7 @@ def _to_check_in_shape(values: dict[str, Any]) -> CheckInShape | None:
     return CheckInShape(kind=values["kind"], brought_up=values["brought_up"])
 
 
-def stage_plan_shape_from_json(values: dict[str, Any]) -> StagePlanShape:
+def _to_stage_plan_shape(values: dict[str, Any]) -> StagePlanShape:
     """Read a Stage Plan's shape as stored on a model call.
 
     Args:
@@ -6709,9 +6709,7 @@ def to_model_call(row: Row[Any]) -> ModelCall:
             else None
         ),
         stage_plan_shape=(
-            stage_plan_shape_from_json(row.stage_plan_shape)
-            if row.stage_plan_shape
-            else None
+            _to_stage_plan_shape(row.stage_plan_shape) if row.stage_plan_shape else None
         ),
     )
 

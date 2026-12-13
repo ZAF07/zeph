@@ -168,7 +168,11 @@ describe("MovesManager", () => {
   });
 
   it("saves a Move with Asks a question and Explains ticked", async () => {
-    apiClient.updateMove.mockResolvedValue({ ...calm, asks_a_question: true });
+    apiClient.updateMove.mockResolvedValue({
+      ...calm,
+      asks_a_question: true,
+      explains: true,
+    });
     const user = userEvent.setup();
     renderWithQueries(<MovesManager />);
     const card = await findCard("Calm");
