@@ -186,7 +186,9 @@ class ReplyService:
         failing step raises, so the caller can send its fallback message; so
         does a try a new text dropped before any of it was sent. A due
         Check-in the Casual Planner chose is offered to the reply as an optional
-        extra. One the brought-up check finds the reply left out, or offered
+        extra. Every step that saves something before the reply is sent notes
+        how to take it back in the try's undo log, so a dropped try leaves
+        no trace. One the brought-up check finds the reply left out, or offered
         to a reply that fails or is dropped before any of it is sent, is
         taken back, so it stays due; once part of a reply that brought it up
         is sent, it counts as sent and is never woven in again.
@@ -211,11 +213,14 @@ class ReplyService:
         gaps_filled = self._gap_matcher.filled_since_last_message(
             snapshot, message.conversation_id
         )
+        undo_log = attempt.undo_log
         understanding = self._understanding.understand(
-            snapshot, recent, saved_memory.portrait, gaps_filled
+            snapshot, recent, saved_memory.portrait, undo_log, gaps_filled
         )
         attempt.raise_if_dropped()
-        direction = self._director.direct(snapshot, understanding, recent, gaps_filled)
+        direction = self._director.direct(
+            snapshot, understanding, recent, undo_log, gaps_filled
+        )
         attempt.raise_if_dropped()
         reminded = self._thread_reminder.remind(
             snapshot, message.conversation_id, understanding.form.means
@@ -259,6 +264,7 @@ class ReplyService:
                 saved_memory,
                 direction.journey_id,
                 reminded,
+                undo_log,
                 drift=drift_action(
                     direction, snapshot.settings.get(JOURNEY_DRIFT_LIMIT)
                 ),
@@ -300,6 +306,7 @@ class ReplyService:
             reminded,
             due,
             move_outcomes,
+            undo_log,
             self._woven_check_ins.kinds_to_offer(snapshot, understanding.form),
             knowledge_candidates=self._knowledge_retrieval.candidates(
                 snapshot, message.conversation_id, understanding.form.means

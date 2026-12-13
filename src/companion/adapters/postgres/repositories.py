@@ -2524,6 +2524,17 @@ class PostgresUnderstandingRepository:
                 )
             )
 
+    def delete(self, understanding_id: UUID) -> None:
+        """Delete one Understanding, which a dropped reply saved.
+
+        Args:
+            understanding_id: Its ID.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                delete(understandings).where(understandings.c.id == understanding_id)
+            )
+
     def list_for_conversation(self, conversation_id: UUID) -> list[Understanding]:
         """List a Conversation's Understandings, oldest first.
 
@@ -2638,6 +2649,17 @@ class PostgresCasualPlanRepository:
                 )
             )
 
+    def delete(self, casual_plan_id: UUID) -> None:
+        """Delete one Casual Plan, which a dropped reply saved.
+
+        Args:
+            casual_plan_id: Its ID.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                delete(casual_plans).where(casual_plans.c.id == casual_plan_id)
+            )
+
     def list_for_conversation(self, conversation_id: UUID) -> list[CasualPlan]:
         """List a Conversation's Casual Plans, oldest first.
 
@@ -2732,6 +2754,15 @@ class PostgresDirectionRepository:
                     held_back=record.held_back,
                 )
             )
+
+    def delete(self, record_id: UUID) -> None:
+        """Delete one Direction record, which a dropped reply saved.
+
+        Args:
+            record_id: Its ID.
+        """
+        with self._database.begin() as connection:
+            connection.execute(delete(directions).where(directions.c.id == record_id))
 
     def list_for_conversation(self, conversation_id: UUID) -> list[DirectionRecord]:
         """List a Conversation's Direction records, oldest first.
@@ -2832,6 +2863,17 @@ class PostgresStagePlanRepository:
                     },
                     made_at=stage_plan.made_at,
                 )
+            )
+
+    def delete(self, stage_plan_id: UUID) -> None:
+        """Delete one Stage Planner's form, which a dropped reply saved.
+
+        Args:
+            stage_plan_id: Its ID.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                delete(stage_plans).where(stage_plans.c.id == stage_plan_id)
             )
 
     def list_for_journey(self, journey_id: UUID, limit: int) -> list[StagePlan]:
@@ -7912,6 +7954,42 @@ class PostgresFormulationRepository:
                         recognition_summed_up_at=(formulation.recognition_summed_up_at),
                         merged_into_id=formulation.merged_into_id,
                         updated_at=formulation.updated_at,
+                    )
+                )
+
+    def delete(self, formulation_id: UUID) -> None:
+        """Delete one Formulation, with its evidence, which a dropped reply made.
+
+        Args:
+            formulation_id: Its ID.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                delete(formulations).where(formulations.c.id == formulation_id)
+            )
+
+    def replace_evidence(
+        self, formulation_id: UUID, links: Sequence[FormulationEvidence]
+    ) -> None:
+        """Put a Formulation's evidence back as it was before a dropped reply.
+
+        Args:
+            formulation_id: The Formulation's ID.
+            links: All its evidence links as they were; any others are removed.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                delete(formulation_evidence).where(
+                    formulation_evidence.c.formulation_id == formulation_id
+                )
+            )
+            if links:
+                connection.execute(
+                    insert(formulation_evidence).values(
+                        [
+                            {**asdict(link), "stance": link.stance.value}
+                            for link in links
+                        ]
                     )
                 )
 

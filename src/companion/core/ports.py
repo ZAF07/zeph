@@ -1104,6 +1104,14 @@ class UnderstandingRepository(Protocol):
         """
         ...
 
+    def delete(self, understanding_id: UUID) -> None:
+        """Delete one Understanding, which a dropped reply saved.
+
+        Args:
+            understanding_id: Its ID.
+        """
+        ...
+
     def list_for_conversation(self, conversation_id: UUID) -> list[Understanding]:
         """List a Conversation's Understandings, oldest first.
 
@@ -1143,6 +1151,14 @@ class DirectionRepository(Protocol):
 
         Args:
             record: The record as it now stands.
+        """
+        ...
+
+    def delete(self, record_id: UUID) -> None:
+        """Delete one Direction record, which a dropped reply saved.
+
+        Args:
+            record_id: Its ID.
         """
         ...
 
@@ -1235,6 +1251,22 @@ class JourneyMemoryRepository(Protocol):
         """
         ...
 
+    def delete_question(self, question_id: UUID) -> None:
+        """Delete one Journey question, which a dropped reply saved.
+
+        Args:
+            question_id: Its ID.
+        """
+        ...
+
+    def delete_words(self, word_ids: Sequence[UUID]) -> None:
+        """Delete matching words, which a dropped reply saved.
+
+        Args:
+            word_ids: Their IDs.
+        """
+        ...
+
     def add_offered(self, offered: Sequence[KnowledgeOffered]) -> None:
         """Save knowledge offered in a sent reply.
 
@@ -1296,6 +1328,14 @@ class StagePlanRepository(Protocol):
         """
         ...
 
+    def delete(self, stage_plan_id: UUID) -> None:
+        """Delete one Stage Planner's form, which a dropped reply saved.
+
+        Args:
+            stage_plan_id: Its ID.
+        """
+        ...
+
     def list_for_journey(self, journey_id: UUID, limit: int) -> list[StagePlan]:
         """List a Journey's latest Stage Planner forms, oldest first.
 
@@ -1328,6 +1368,14 @@ class CasualPlanRepository(Protocol):
 
         Args:
             casual_plan: The Casual Plan to save.
+        """
+        ...
+
+    def delete(self, casual_plan_id: UUID) -> None:
+        """Delete one Casual Plan, which a dropped reply saved.
+
+        Args:
+            casual_plan_id: Its ID.
         """
         ...
 
@@ -1602,6 +1650,14 @@ class JourneyRepository(Protocol):
 
         Args:
             journey: The Journey as it should be stored.
+        """
+        ...
+
+    def delete(self, journey_id: UUID) -> None:
+        """Delete one Journey, with its steps and memory, which a dropped reply made.
+
+        Args:
+            journey_id: Its ID.
         """
         ...
 
@@ -2152,6 +2208,25 @@ class FormulationRepository(Protocol):
             formulation_id: The Formulation's ID.
             scope: Where in the User's life it applies.
             now: The current time.
+        """
+        ...
+
+    def delete(self, formulation_id: UUID) -> None:
+        """Delete one Formulation, with its evidence, which a dropped reply made.
+
+        Args:
+            formulation_id: Its ID.
+        """
+        ...
+
+    def replace_evidence(
+        self, formulation_id: UUID, links: Sequence[FormulationEvidence]
+    ) -> None:
+        """Put a Formulation's evidence back as it was before a dropped reply.
+
+        Args:
+            formulation_id: The Formulation's ID.
+            links: All its evidence links as they were; any others are removed.
         """
         ...
 

@@ -11,12 +11,15 @@ from companion.core.message_wait import message_wait
 from companion.core.model_call_log import start_trace
 from companion.core.models import (
     ChannelPhoto,
+    ConversationMessage,
     IncomingMessage,
     MessageKind,
     MessageToAnswer,
     ModelCallTrace,
     PlatformSettings,
     RepliedToText,
+    RiskType,
+    SavedText,
     TextToScreen,
     TraceKind,
     UserSnapshot,
@@ -37,7 +40,7 @@ from companion.core.ports import (
     UserWorkQueue,
 )
 from companion.core.reply_attempt import ReplyAttempt, ReplyDroppedError
-from companion.core.reply_gate import ReplyGate, ReplyNeeded, Stopped
+from companion.core.reply_gate import ReplyGate, ReplyNeeded
 from companion.core.reply_service import ReplyService
 from companion.core.sticker_adding import StickerAdding
 from companion.core.stickers import sticker_message_text
@@ -193,13 +196,19 @@ class PendingMessage:
         chat_id: The chat to reply in.
         first_text_at: When its first text arrived, which the wait cap
             counts from, start-overs included.
-        conversation_id: The Conversation its latest screened text was saved
-            into; None until a text is screened.
-        texts: Its screened texts as the Companion reads them, in order.
-        album_items: Its Album photos and files, screened together once the
+        conversation_id: The Conversation its latest text was saved into;
+            None until a text is saved.
+        texts: Its saved texts as the Companion reads them, in order.
+        album_items: Its Album photos and files, saved together once the
             User pauses.
         trace: The Model Call Log trace every model call for it goes in,
-            from the first text's Safeguard check to the reply.
+            from its Safeguard check to the reply.
+        not_checked: Its saved texts the Safeguard hasn't passed yet. A try
+            dropped after the Safeguard passed some leaves only the texts
+            that came after for the next try to check.
+        crisis_found: The crisis the Safeguard found in it, kept when a new
+            text drops the try before the Crisis Reply is sent, so the next
+            try sends it without asking again; None if none was found.
         house_rules: What the house rules said to a dropped reply to it;
             None until a reply passes them.
     """
@@ -212,17 +221,26 @@ class PendingMessage:
     trace: ModelCallTrace = field(
         default_factory=lambda: start_trace(TraceKind.MESSAGE)
     )
+    not_checked: list[SavedText] = field(default_factory=list)
+    crisis_found: RiskType | None = None
     house_rules: ReplyNeeded | None = None
 
-    def add_screened(self, conversation_id: UUID, text: str) -> None:
-        """Add a text that passed the Safeguard.
+    def add_saved(self, saved: ConversationMessage, text: TextToScreen) -> None:
+        """Add a saved text, for the Safeguard to check once the User pauses.
 
         Args:
-            conversation_id: The Conversation it was saved into.
-            text: The text as the Companion reads it.
+            saved: The saved message.
+            text: The text as it arrived, with how the Safeguard reads it.
         """
-        self.conversation_id = conversation_id
-        self.texts.append(text)
+        self.conversation_id = saved.conversation_id
+        self.texts.append(text.text)
+        self.not_checked.append(
+            SavedText(
+                message_id=saved.id,
+                safeguard_text=text.safeguard_text,
+                safeguard_replied_to=text.safeguard_replied_to,
+            )
+        )
 
 
 class IncomingMessageHandler:
@@ -230,18 +248,19 @@ class IncomingMessageHandler:
 
     A connected User's texts are gathered into one Message until they pause
     for a wait that follows how their latest text reads, never past a cap
-    from the Message's first text, then answered
-    together with one reply. Each text is saved and checked by the Safeguard
-    as it arrives, so a crisis is never held back by the wait or by a reply
-    being written. The work runs on the User work queue, never on the
-    caller's thread: a sender's messages are handled one at a time, in
-    order, on one line, and a User's replies are written one at a time on
-    another. A text that arrives while a reply is being written, before any
-    of it is sent, drops that reply, and the Message is answered again with
-    every text once the User pauses; once part of a reply is sent, a new
-    text starts the next Message. The texts waiting to be answered, and the
-    reply being written, are only read and changed under one guard, since
-    texts are checked while a reply is written. From the first text until
+    from the Message's first text, then answered together with one reply.
+    Each text is saved as it arrives; once the User pauses, the Safeguard
+    checks the Message once, before anything else, and a crisis gets the
+    Crisis Reply and nothing more. The work runs on the User work queue,
+    never on the caller's thread: a sender's messages are handled one at a
+    time, in order, on one line, and a User's replies are written one at a
+    time on another. A text that arrives while a reply is being written,
+    before any of it is sent, drops that reply, and the Message is answered
+    again with every text once the User pauses; once part of a reply is
+    sent, a new text starts the next Message. The texts waiting to be
+    answered, and the reply being written, are only read and changed under
+    one guard, since texts are saved while a reply is written. From the
+    first text until
     something is sent back, typing is shown again every
     `typing_repeat_seconds`, so the chat never looks dead.
     """
@@ -268,7 +287,8 @@ class IncomingMessageHandler:
             telegram_connections: Handles `/start <token>` messages.
             repositories: Where Users, Telegram Connections and settings are
                 stored.
-            reply_gate: Saves each text and checks it for crisis.
+            reply_gate: Saves each text, checks each Message for crisis and
+                applies the house rules.
             reply_service: Answers connected Users' Messages.
             chat_channel: Sends replies that need no Conversation.
             typing_keeper: Keeps typing shown while a Message is answered.
@@ -354,9 +374,9 @@ class IncomingMessageHandler:
         can't read gets the unsupported reply, unless it has a caption, which
         is answered instead. Anything else joins their Message: a photo is
         described first, so the Safeguard and the reply read what it shows;
-        an Album's photos are described and checked together once the User
-        pauses. If saving or checking a text fails, the User gets a short
-        fallback reply instead of silence.
+        an Album's photos are described and saved together once the User
+        pauses. If saving a text fails, the User gets a short fallback reply
+        instead of silence.
 
         Args:
             user_id: The User who sent it.
@@ -392,7 +412,7 @@ class IncomingMessageHandler:
                 ),
             )
             return
-        self._screen_text(user_id, message)
+        self._save_text(user_id, message)
 
     def _hold_album_item(self, user_id: UUID, message: IncomingMessage) -> None:
         """Add an Album's photo or file to the User's Message and restart the wait.
@@ -421,17 +441,14 @@ class IncomingMessageHandler:
             album_caption_text(album_items),
         )
 
-    def _screen_text(self, user_id: UUID, message: IncomingMessage) -> None:
-        """Save a text and check it for crisis now, then restart the wait.
+    def _save_text(self, user_id: UUID, message: IncomingMessage) -> None:
+        """Save a text into the User's Message, then restart the wait.
 
         A reply being written to the Message, none of it sent yet, starts
         over with this text in it. From when the text arrives until it is
-        checked, the wait ending doesn't answer the Message, so a slow check
-        or a busy queue never splits it.
-        A crisis gets the Crisis Reply straight away and drops the rest of
-        the User's Message, so it isn't answered normally, and a reply being
-        written to it. A check that fails gets the fallback reply
-        and drops the rest of the Message too.
+        saved, the wait ending doesn't answer the Message, so a slow photo
+        description or a busy queue never splits it. A text that fails to
+        be saved gets the fallback reply and drops the rest of the Message.
 
         Args:
             user_id: The User who sent it.
@@ -449,20 +466,17 @@ class IncomingMessageHandler:
             text = self._read_replied_to_photo(
                 snapshot, self._text_to_screen(snapshot, message)
             )
-            result = self._reply_gate.screen(text, snapshot)
+            saved = self._reply_gate.save(text, snapshot)
         except Exception:
-            logger.exception("Could not check a text from a User")
+            logger.exception("Could not save a text from a User")
             self._drop_pending_message(user_id)
             self._chat_channel.send_text(
                 message.chat_id, reply_failed_message(settings)
             )
             return
-        if isinstance(result, Stopped):
-            self._drop_pending_message(user_id)
-            return
         with self._pending_messages_guard:
             pending = self._pending_message(user_id, message.chat_id)
-            pending.add_screened(result.conversation_id, text.text)
+            pending.add_saved(saved, text)
         self._restart_wait(
             user_id, pending.first_text_at, settings, message.kind, message.text
         )
@@ -639,7 +653,9 @@ class IncomingMessageHandler:
 
         The platform settings and the User are read once, when the reply
         starts, and that snapshot is used for the whole reply. If a new text
-        drops the reply before any of it is sent, nothing more is sent: the
+        drops the reply before any of it is sent, nothing more is sent and
+        everything it saved is taken back, here on the User's line of
+        replies, so the next try, which waits behind it, never sees it: the
         new text restarts the wait, and the Message is answered again then.
         If the reply fails the User gets a short fallback reply instead of
         silence, unless a new text dropped it meanwhile, since it is then
@@ -667,6 +683,7 @@ class IncomingMessageHandler:
             failed = True
         was_dropped = self._end_reply(user_id, pending, attempt)
         if was_dropped:
+            attempt.undo_log.take_back()
             return
         if failed:
             self._chat_channel.send_text(
@@ -683,10 +700,11 @@ class IncomingMessageHandler:
     ) -> None:
         """Try once to answer the User's Message.
 
-        Any Albums are described and checked for crisis first, each once,
-        even if the try is dropped; a crisis gets the Crisis Reply and drops
-        the rest of the Message, so it isn't answered normally. An Album with
-        no photos and no caption gets the unsupported reply.
+        Any Albums are described and saved first, each once, even if the try
+        is dropped. An Album with no photos and no caption gets the
+        unsupported reply. Then the Safeguard checks the texts it hasn't
+        passed yet, once, in the light of the whole Conversation; a crisis
+        gets the Crisis Reply and the Message isn't answered normally.
 
         Args:
             user_id: The User who paused.
@@ -699,26 +717,28 @@ class IncomingMessageHandler:
                 the reply was sent.
         """
         snapshot = self._user_snapshots.load(user_id, settings, pending.trace)
-        with self._pending_messages_guard:
-            album_items = list(pending.album_items)
-        for items in group_albums(album_items):
-            album_text = self._album_text_to_screen(snapshot, pending.chat_id, items)
-            if album_text is None:
-                self._remove_album_items(pending, items)
-                continue
-            album_text = self._read_replied_to_photo(snapshot, album_text)
-            result = self._reply_gate.screen(album_text, snapshot)
-            self._remove_album_items(pending, items)
-            if isinstance(result, Stopped):
-                self._drop_pending_message(user_id)
-                return
-            with self._pending_messages_guard:
-                pending.add_screened(result.conversation_id, album_text.text)
+        self._save_albums(snapshot, pending)
         with self._pending_messages_guard:
             conversation_id = pending.conversation_id
-            text = "\n".join(pending.texts)
+            not_checked = list(pending.not_checked)
+            crisis_found = pending.crisis_found
         if conversation_id is None:
             return
+        if crisis_found is None and not_checked:
+            risk_type = self._reply_gate.assess(conversation_id, snapshot, not_checked)
+            with self._pending_messages_guard:
+                if risk_type == RiskType.NONE:
+                    del pending.not_checked[: len(not_checked)]
+                else:
+                    pending.crisis_found = crisis_found = risk_type
+        if crisis_found is not None:
+            attempt.start_sending()
+            self._reply_gate.answer_crisis(
+                conversation_id, pending.chat_id, snapshot, crisis_found
+            )
+            return
+        with self._pending_messages_guard:
+            text = "\n".join(pending.texts)
         self._reply_service.handle(
             MessageToAnswer(
                 user_id=user_id,
@@ -730,10 +750,30 @@ class IncomingMessageHandler:
             attempt,
         )
 
+    def _save_albums(self, snapshot: UserSnapshot, pending: PendingMessage) -> None:
+        """Describe and save each Album of the Message as one text.
+
+        Args:
+            snapshot: The User who sent them.
+            pending: Their Message.
+        """
+        with self._pending_messages_guard:
+            album_items = list(pending.album_items)
+        for items in group_albums(album_items):
+            album_text = self._album_text_to_screen(snapshot, pending.chat_id, items)
+            if album_text is None:
+                self._remove_album_items(pending, items)
+                continue
+            album_text = self._read_replied_to_photo(snapshot, album_text)
+            saved = self._reply_gate.save(album_text, snapshot)
+            self._remove_album_items(pending, items)
+            with self._pending_messages_guard:
+                pending.add_saved(saved, album_text)
+
     def _remove_album_items(
         self, pending: PendingMessage, items: Sequence[IncomingMessage]
     ) -> None:
-        """Take an Album's items out of a Message once they are screened.
+        """Take an Album's items out of a Message once they are saved.
 
         Args:
             pending: The Message.

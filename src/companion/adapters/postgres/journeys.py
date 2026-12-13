@@ -359,6 +359,15 @@ class PostgresJourneyRepository:
         with self._database.begin() as connection:
             save_journey(connection, journey)
 
+    def delete(self, journey_id: UUID) -> None:
+        """Delete one Journey, with its steps and memory, which a dropped reply made.
+
+        Args:
+            journey_id: Its ID.
+        """
+        with self._database.begin() as connection:
+            connection.execute(delete(journeys).where(journeys.c.id == journey_id))
+
     def set_due_conversations(self, counts: Mapping[UUID, int]) -> None:
         """Save how many Conversations each Journey was due in, and nothing else.
 

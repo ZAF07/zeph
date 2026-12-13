@@ -86,6 +86,7 @@ from companion.core.understanding import (
     describe_understanding,
     newest_incoming_message_id,
 )
+from companion.core.undo_log import UndoLog
 from companion.core.usage import UsageRecordingChatModel
 
 logger = logging.getLogger(__name__)
@@ -270,6 +271,7 @@ class ConversationDirector:
         snapshot: UserSnapshot,
         understanding: Understanding,
         recent: RecentMessages,
+        undo_log: UndoLog,
         gaps_filled: str = "",
     ) -> DirectionRecord:
         """Pick and save the Direction for the reply to the newest Message.
@@ -302,6 +304,9 @@ class ConversationDirector:
             snapshot: The User being answered.
             understanding: The Understanding of their latest message.
             recent: The Recent Messages, ending with the Message.
+            undo_log: Takes the record back if the reply is dropped, so a
+                dropped reply's Drift, turns held or natural stop never
+                counts.
             gaps_filled: The Journey gaps their words filled since their
                 last message, written out; "" for none.
 
@@ -425,6 +430,7 @@ class ConversationDirector:
             ),
         )
         self._repositories.directions.add(record)
+        undo_log.add(lambda: self._repositories.directions.delete(record.id))
         return record
 
     def hold_back(

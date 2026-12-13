@@ -64,3 +64,16 @@ The owner's reply to the 4-text burst at 19:29 SGT on 11 Dec 2026 ("What do you 
 | 19:30:20 | settings_claim_check |
 
 The target is one of each: safeguard, understanding, conversation_director, planner, reply (plus the checks after it).
+
+### Plan and owner's choice (13 Dec 2026)
+
+Owner picked the **undo log** (over holding writes, or letting big Journey check changes make the try final). A DB transaction per try was ruled out: it would hold row locks for 20–40 s.
+
+- **Safeguard once per Message.** Each text is only saved as it arrives (`ReplyGate.save`). After the wait, the try asks the Safeguard once about the texts it hasn't passed yet (`PendingMessage.not_checked`), with the rest of the Conversation as context (`Safeguard.assess(conversation_id, snapshot, texts)`; "Latest message to classify" now holds all of them). A crisis is kept on the Message (`crisis_found`) so a try dropped before the Crisis Reply goes out doesn't ask again; the Crisis Reply settles the try (`start_sending`), then `ReplyGate.answer_crisis` sends it (unless one just went out), records the Safeguard Event and cancels Delete My Data. No prompt change, so no migration.
+- **Undo log.** `ReplyAttempt.undo_log` (`core/undo_log.py`). Every step that saves before sending notes how to take it back, next to the save: Understanding, Direction record, Stage Plans (`save_stage_plan`), Casual Plan, Journey memory (answers, words, knowledge landed, scope, planned questions), Journey check state changes (Share, Aware with any Reflect Journeys made, Rejected), Formulation revised in place or into a new one (`FormulationReviser._put_back_*`) and its memory move, Reflect's skipped Links. When a new text dropped the try, `IncomingMessageHandler._answer_message` takes it all back, newest first, on the User's line of replies, so the next try (queued behind it) never sees it.
+- Not taken back: model calls and their Model Call Log rows, the Woven-in Check-in (already taken back as before), Gap notes and web searches for missing knowledge (true whatever the reply), Albums saved, the Message's count toward the Daily Message Limit (once per Message, as before).
+- New repository methods: `delete` on understandings, directions, stage_plans, casual_plans, journeys, formulations; `journey_memory.delete_question`, `delete_words`; `formulations.replace_evidence`.
+
+### Status (13 Dec 2026)
+
+Built on main, before issue 07 merged. Tests: `tests/test_one_message_one_run.py` (Drift counted once over 3 tries; Aware + memory updates taken back; Revised in place and into a new Formulation taken back; all four go red with the take-back switched off), Safeguard tests in `tests/test_messages.py`. Next: wider test run, rebase onto main after 07 merges (check 07's Drift take-back still finds this reply's record), `/run`, review, docs.

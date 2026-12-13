@@ -188,20 +188,23 @@ class StageJourneyMaker:
         self._repositories = repositories
         self._clock = clock
 
-    def make(self, snapshot: UserSnapshot) -> None:
+    def make(self, snapshot: UserSnapshot) -> list[Journey]:
         """Make and save the Reflect and Act Journeys due for a User, if any.
 
         Args:
             snapshot: The User.
+
+        Returns:
+            The Journeys made.
         """
         if not snapshot.tier.includes(Tier.REFLECT):
-            return
+            return []
         repositories = self._repositories
         user_id = snapshot.user.id
         store = repositories.formulations
         counts_by_id = count_evidence_by_formulation(store.list_assessed(user_id))
         formulations = store.list_for_user(user_id)
-        for journey in journeys_to_make(
+        made = journeys_to_make(
             user_id,
             snapshot.tier,
             repositories.journeys.list_for_user(user_id),
@@ -214,8 +217,10 @@ class StageJourneyMaker:
             ),
             self._clock.now(),
             repositories.journeys.list_declined(user_id),
-        ):
+        )
+        for journey in made:
             repositories.journeys.save(journey)
+        return made
 
 
 def closeness(first: Sequence[float], second: Sequence[float]) -> float:

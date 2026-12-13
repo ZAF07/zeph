@@ -8,7 +8,7 @@ from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any
 from uuid import UUID
 
-from sqlalchemy import select, update
+from sqlalchemy import delete, select, update
 from sqlalchemy.dialects.postgresql import insert
 
 from companion.adapters.postgres.journeys import context_from_json, context_to_json
@@ -202,6 +202,32 @@ class PostgresJourneyMemoryRepository:
                         }
                         for item in words
                     ]
+                )
+            )
+
+    def delete_question(self, question_id: UUID) -> None:
+        """Delete one Journey question, which a dropped reply saved.
+
+        Args:
+            question_id: Its ID.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                delete(journey_questions).where(journey_questions.c.id == question_id)
+            )
+
+    def delete_words(self, word_ids: Sequence[UUID]) -> None:
+        """Delete matching words, which a dropped reply saved.
+
+        Args:
+            word_ids: Their IDs.
+        """
+        if not word_ids:
+            return
+        with self._database.begin() as connection:
+            connection.execute(
+                delete(journey_matching_words).where(
+                    journey_matching_words.c.id.in_(list(word_ids))
                 )
             )
 

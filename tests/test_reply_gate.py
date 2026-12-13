@@ -5,9 +5,7 @@ from companion.core.models import (
     MessageToAnswer,
     ModelCallTrace,
     PlatformSettings,
-    RepliedToText,
     RiskType,
-    TextToScreen,
     Tier,
     TraceKind,
     User,
@@ -16,7 +14,6 @@ from companion.core.models import (
 from companion.core.reply_gate import (
     ReplyGate,
     ReplyNeeded,
-    Screened,
     Stopped,
     StopReason,
 )
@@ -42,24 +39,6 @@ class FakeConversations:
         self.calls = calls
         self.sent: list[str] = []
 
-    def record_incoming(
-        self, user_id: UUID, chat_id: int, text: str, *details: object
-    ) -> UUID:
-        """Note that the message was saved.
-
-        Args:
-            user_id: The User who sent it.
-            chat_id: The chat it came from.
-            text: The message.
-            *details: The platform settings, its kind, photos and sticker,
-                which are ignored.
-
-        Returns:
-            The Conversation's ID.
-        """
-        self.calls.append("record_incoming")
-        return CONVERSATION_ID
-
     def deliver_at_once(self, conversation_id: UUID, chat_id: int, text: str) -> None:
         """Note the reply that was sent.
 
@@ -73,39 +52,15 @@ class FakeConversations:
 
 
 class FakeSafeguard:
-    """Sees the risk it was told to see."""
+    """Writes a set Crisis Reply, noting each call in a shared log."""
 
-    def __init__(self, calls: list[str], risk_type: RiskType) -> None:
-        """Remember what risk to report.
+    def __init__(self, calls: list[str]) -> None:
+        """Start with the shared log.
 
         Args:
             calls: The shared log of calls made, in order.
-            risk_type: The risk every message is seen to have.
         """
         self.calls = calls
-        self.risk_type = risk_type
-
-    def assess(
-        self,
-        conversation_id: UUID,
-        snapshot: UserSnapshot,
-        newest_text: str | None = None,
-        newest_replied_to: RepliedToText | None = None,
-    ) -> RiskType:
-        """Report the set risk.
-
-        Args:
-            conversation_id: The Conversation.
-            snapshot: The User.
-            newest_text: The message as the Safeguard reads it, if different.
-            newest_replied_to: What it replies to as the Safeguard reads it,
-                if different.
-
-        Returns:
-            The set risk.
-        """
-        self.calls.append("assess")
-        return self.risk_type
 
     def crisis_reply_just_sent(
         self, conversation_id: UUID, settings: PlatformSettings
@@ -215,14 +170,12 @@ class FakeUsageLimiter:
 
 
 def build_gate(
-    risk_type: RiskType = RiskType.NONE,
     data_deletion_answer: DataDeletionAnswer = DataDeletionAnswer.NOTHING_ASKED,
     within_limit: bool = True,
 ) -> tuple[ReplyGate, UserSnapshot, list[str], list[str]]:
     """Build a ReplyGate from fakes.
 
     Args:
-        risk_type: The risk the Safeguard sees.
         data_deletion_answer: What the Message does to a Delete My Data.
         within_limit: Whether the Message is within the Daily Message Limit.
 
@@ -233,7 +186,7 @@ def build_gate(
     conversations = FakeConversations(calls)
     gate = ReplyGate(
         conversations=conversations,
-        safeguard=FakeSafeguard(calls, risk_type),
+        safeguard=FakeSafeguard(calls),
         data_deletion=FakeDataDeletion(calls, data_deletion_answer),
         usage_limiter=FakeUsageLimiter(calls, within_limit),
     )
@@ -256,29 +209,11 @@ def build_gate(
     return gate, snapshot, calls, conversations.sent
 
 
-def screen_text(
-    risk_type: RiskType = RiskType.NONE,
-) -> tuple[Stopped | Screened, list[str], list[str]]:
-    """Run one text through a ReplyGate built from fakes.
-
-    Args:
-        risk_type: The risk the Safeguard sees.
-
-    Returns:
-        The gate's result, the calls made in order, and the replies sent.
-    """
-    gate, snapshot, calls, sent = build_gate(risk_type=risk_type)
-    result = gate.screen(
-        TextToScreen(user_id=snapshot.user.id, chat_id=CHAT_ID, text="hi"), snapshot
-    )
-    return result, calls, sent
-
-
 def check_message(
     data_deletion_answer: DataDeletionAnswer = DataDeletionAnswer.NOTHING_ASKED,
     within_limit: bool = True,
 ) -> tuple[Stopped | ReplyNeeded, list[str], list[str]]:
-    """Run one screened Message through a ReplyGate built from fakes.
+    """Run one checked Message through a ReplyGate built from fakes.
 
     Args:
         data_deletion_answer: What the Message does to a Delete My Data.
@@ -302,26 +237,15 @@ def check_message(
     return result, calls, sent
 
 
-def test_a_crisis_text_sends_the_crisis_reply_and_cancels_deletion() -> None:
-    result, calls, sent = screen_text(risk_type=RiskType.SUICIDE_OR_SELF_HARM)
+def test_a_crisis_sends_the_crisis_reply_and_cancels_deletion() -> None:
+    gate, snapshot, calls, sent = build_gate()
 
-    assert result == Stopped(StopReason.CRISIS)
+    gate.answer_crisis(
+        CONVERSATION_ID, CHAT_ID, snapshot, RiskType.SUICIDE_OR_SELF_HARM
+    )
+
     assert sent == [CRISIS_REPLY]
-    assert calls == [
-        "record_incoming",
-        "assess",
-        "respond_to_crisis",
-        "deliver_at_once",
-        "cancel",
-    ]
-
-
-def test_a_normal_text_is_saved_and_checked_but_not_counted() -> None:
-    result, calls, sent = screen_text()
-
-    assert result == Screened(CONVERSATION_ID)
-    assert sent == []
-    assert calls == ["record_incoming", "assess"]
+    assert calls == ["respond_to_crisis", "deliver_at_once", "cancel"]
 
 
 def test_a_confirmed_deletion_stops_the_reply() -> None:

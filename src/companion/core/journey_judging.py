@@ -97,6 +97,7 @@ from companion.core.timing import day_span, local_now
 from companion.core.transcripts import to_transcript_lines
 from companion.core.understand_states import aware, rejected
 from companion.core.understanding import is_whole_number
+from companion.core.undo_log import UndoLog
 from companion.core.usage import UsageRecordingChatModel
 
 logger = logging.getLogger(__name__)
@@ -1171,6 +1172,8 @@ class JourneyJudge:
         """Rewrite a Formulation revised in Explore it together.
 
         A failure is logged, not raised, so the other Journeys still move.
+        Nothing at Conversation end is ever dropped, so what it saves is
+        never taken back.
 
         Args:
             snapshot: The User.
@@ -1184,6 +1187,7 @@ class JourneyJudge:
                 follow_up.formulation,
                 judgement.outcome or "",
                 judgement.outcome_context,
+                UndoLog(),
             )
         except Exception:
             logger.exception("Could not finish a revise at Conversation end")

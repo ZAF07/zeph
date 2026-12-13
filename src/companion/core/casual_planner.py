@@ -122,6 +122,7 @@ from companion.core.understanding import (
     read_form_text,
     read_text_list,
 )
+from companion.core.undo_log import UndoLog
 from companion.core.usage import UsageRecordingChatModel
 from companion.core.web_search import web_search_limit_used_up
 from companion.core.woven_check_ins import WovenCheckIn
@@ -1612,6 +1613,7 @@ class CasualPlanner:
         reminded: Sequence[RemindedThread],
         due: DueCuriosities,
         move_outcomes: Sequence[MoveOutcome],
+        undo_log: UndoLog,
         check_in_kinds: Sequence[CheckInKind] = (),
         knowledge_candidates: Sequence[KnowledgeEntry] = (),
         held_journey_id: UUID | None = None,
@@ -1655,6 +1657,7 @@ class CasualPlanner:
             due: The Curiosities it may bring up.
             move_outcomes: The User's past Move Outcomes closest to the
                 Message, closest first.
+            undo_log: Takes the Casual Plan back if the reply is dropped.
             check_in_kinds: The Check-in Kinds it may weave in, when code
                 allows a due Check-in; empty when none is.
             knowledge_candidates: The published knowledge entries that match
@@ -1816,6 +1819,7 @@ class CasualPlanner:
             is_fallback=settled.is_fallback,
         )
         self._repositories.casual_plans.add(casual_plan)
+        undo_log.add(lambda: self._repositories.casual_plans.delete(casual_plan.id))
         shape = describe_casual_plan_shape(
             need,
             picked,
