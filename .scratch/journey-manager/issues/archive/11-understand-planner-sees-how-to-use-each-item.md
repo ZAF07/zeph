@@ -70,4 +70,4 @@ Zeph's reply:
 - Docs: `docs/message-pipeline/README.md` (How to use each item), `CONTEXT.md` (Knowledge Version), ADR-0051 status line, `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md` (0196 hand-merge steps).
 - Checks: ruff, ruff format and mypy pass; full backend suite 3789 passed (14m56s) after the rebase onto issue 09. No Dashboard changes.
 - For the owner: the planner leaned on one example's wording in the first run (see Comments); issue 07's replay should watch for this.
-- Commit: <merge commit, filled in after the merge>
+- Commit: 9dcc631b (merge into main; branch commits 3e8b4ac3, b73a7a2c, c086fd7f, 2e7fa195)
