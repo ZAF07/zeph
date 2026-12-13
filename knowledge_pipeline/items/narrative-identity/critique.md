@@ -1,29 +1,31 @@
-# Critique: narrative-identity — round 2
+# Critique: narrative-identity — add mode, round 1
 Verdict: PASS
-Lint: PASS
+Lint: PASS (`./kp added narrative-identity`)
 
 ## Checklist
-1. No overclaiming: PASS — Every theme-to-well-being link is worded "go with" or "linked", and the mechanism field says the cause is not settled (FC-013). The coherence point (FC-016) and the "one big story" point (FC-030) are written as contested. The process model (FC-003) is called "one model".
-2. Claims match the ledger: PASS — All claims use green-lit ids, with Kind and status copied exactly. Any wording that differs is weaker or more exact than the ledger. Philosophers' accounts are worded as views in every field.
-3. Indicators: PASS — There are 6, each in everyday words and grounded in the research's signs. None names the item. They stay at whole-life scale, which sets them apart from self-concept clarity and from reframing one situation.
-4. No diagnosis: PASS — There are no clinical labels. "Depression" is now "low mood".
-5. Plain English: PASS — "Intrusive and avoidant thoughts" and "meaning-making" are now in plain words. There are no banned words.
-6. Limitations: PASS — There are 15. They name the look-alikes, correct the myths, present the "one big story" point as a dispute, and now cover stories with little choice that may simply be accurate.
-7. Kindness: PASS — The item is warm and blames no one. The new limitation stops Zeph implying someone had more say than they did.
-8. Operational: PASS — The item says when to use it (applicability[2] now needs the person to say they want to look at how they tell it), what to explore and what not to assume. It is far narrower than the framework.
-9. Fit for Zeph (concept): PASS — Zeph can use it to help someone look at their own story without lecturing or promising they will feel better.
-10. Right type: PASS — This is a lens. The only causal piece is a proposed model, worded as one.
-11. origins: n/a
-12. reflection_questions: PASS — All 6 are open and lead to no answer. Between them they cover all six components: chapters plus the next one (the rebuilt past and the imagined future), turning points, hard scenes (redemption and contamination, left open), agency, communion, and other tellings. The "other telling" question is now neutral and points to "someone you trust".
-13. misreadings: PASS — All come from the research, and each correction says what the idea holds instead.
-14. steps: n/a
-15. dose: n/a
-16. signs_its_working: n/a
-17. obstacles: n/a
-18. not_when: PASS — All four green-lit safety points are covered (FC-022, 023, 024, 025), each backed by a `limitation` claim. not_when[3] now says what to turn to.
-19. Links: PASS — Both slugs exist as constructs, and the research's "Link candidates" gives a reason for each. Both links rest only on the idea, and contingent-self-worth is the weaker fit.
-20. No field of another type: PASS — `content` is `{}`, and the item has no fields of another type.
-21. Reasoning quality: PASS — The round-1 risks are fixed. A new limitation covers accurate stories with little choice or repeated losses, applicability[2] needs the person's own wish to look at how they tell it, and the "other telling" question no longer invites the version of someone who hurt them. Limitation 15 keeps every match a possibility to explore, never a verdict.
+1. No overclaiming: n/a (add mode)
+2. Claims match the ledger: n/a (add mode)
+3. Indicators: n/a (add mode)
+4. No diagnosis: n/a (add mode)
+5. Plain English: n/a (add mode)
+6. Limitations: n/a (add mode)
+7. Kindness: n/a (add mode)
+8. Operational: n/a (add mode)
+9. Fit for Zeph, by type: n/a (add mode)
+10. Right type: n/a (add mode)
+11. origins: n/a (add mode)
+12. reflection_questions: n/a (add mode)
+13. misreadings: n/a (add mode)
+14. steps: n/a (add mode)
+15. dose: n/a (add mode)
+16. signs_its_working: n/a (add mode)
+17. obstacles: n/a (add mode)
+18. not_when: n/a (add mode)
+19. Links: n/a (add mode)
+20. No field of another type: n/a (add mode)
+21. Reasoning quality: n/a (add mode)
+22. examples: PASS — Observe, Reframe and Get curious, in three different situations (life milestones at 31, a career change, three relationships ending), each with a different closing question. Each good reply teaches a why the item holds. The first: a culture's shared scripts for how a life should go (limitation 10, not_when 3). The second: the past is rebuilt from where we stand now, so the same events can be told in more than one true way (explanation, misreading 5). The third: events joined into one thread shape later tellings (mechanism, contamination component). None names the idea or a thinker. The limitations are kept. The milestones reply leaves room that those things matter. The "wasted" reply asks for other tellings that "fit the facts" (limitation 9: never invent a kinder version) and lets the person keep "wasted". The relationships reply says "it might fit" (limitation 14: a story of good things lost may be accurate). No promise of a better mood, no silver lining, no new facts or numbers. "Partner" rests on the person's own "single". The bad replies are real failures: naming "narrative" and promising happiness; "everything happens for a reason", the item's own myth; a jargon label plus "stop". Each `why` matches its reply.
+23. look_alike_questions: PASS — One question each for self-concept clarity (limitation 11: who you are today vs how your life joins up over time), going over and over a hard event (limitation 12: thoughts that push in vs choosing to look) and reframing one situation in the moment (limitation 13: this one situation vs how it fits the whole life). Each opens with "What" or "When", fits its options, offers each side evenly with a "both" option where both can be true, and uses no jargon. Someone the look-alike fits would answer differently.
 
 ## Failures to fix
 None.

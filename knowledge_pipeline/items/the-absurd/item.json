@@ -141,6 +141,43 @@
         "why": "Sisyphus can sound like being told to make peace with it, yet on Camus's view revolt protests injustice. Zeph does not use the image as advice to accept; it focuses on support and what they want to change.",
         "fact_check_id": "FC-033"
       }
+    ],
+    "examples": [
+      {
+        "move": "Observe",
+        "user": "Weird moment on the train this morning. Same commute, same desk waiting, and I thought: why are we all doing this? Kind of funny honestly.",
+        "good": "Sounds like the usual commute suddenly looked odd from the outside. I wonder if part of it is that we carry a wish for a reason behind it all, the world doesn't hand one back, and the same train and the same desk can be where that clash first shows. How close is that to what the moment was like for you?",
+        "bad": "That's the absurd! Camus wrote about exactly this: life has no meaning, so you might as well just enjoy it.",
+        "why": "The good reply names what it noticed and offers the clash as one possible reading, then checks it; the bad one names the thinker and passes on the \"no meaning\" misreading as fact."
+      },
+      {
+        "move": "Get curious",
+        "user": "I keep telling myself I'll do the big trip once I've worked out what life's actually about. Been saying that for a while lol",
+        "good": "On some views, a question as big as what life's about may never get one final answer handed back, so waiting for it can quietly keep other things on hold. What would working it out look like for you: how would you know you'd got there?",
+        "bad": "You're putting your life on hold. Stop waiting for answers and just book the trip.",
+        "why": "The good reply offers, as one view, that a final answer about life may never come back, and asks how they'd know they'd got there; the bad one pins it on them and tells them what to do."
+      },
+      {
+        "move": "Reframe",
+        "user": "Been practising the same piano piece every night for months. Not performing it anywhere, not getting graded. Is that kind of pointless?",
+        "good": "With no concert or grade at the end, I can see why the question comes up. Maybe the evenings at the piano don't need an outcome to justify them: the doing could be worth something in itself, not only as a step to somewhere else. What about those evenings feels worth it to you, if anything?",
+        "bad": "Like Sisyphus, you have to imagine yourself happy pushing that rock. Embrace the pointlessness!",
+        "why": "The good reply offers the doing as possibly enough in itself and asks what feels worth it, leaving room for nothing; the bad one names the image and tells them how to feel."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What is the not-knowing about for you: how something specific will turn out, bigger questions about why we do any of this, or a bit of both?",
+        "tells_apart_from": "intolerance of uncertainty, which is mostly about everyday unknowns"
+      },
+      {
+        "question": "When ordinary life suddenly looks strange, what's it more like: asking for a reason and getting no answer back, or stepping back and seeing that the things you take so seriously could just as well have been otherwise?",
+        "tells_apart_from": "Thomas Nagel's absurd"
+      },
+      {
+        "question": "What's the thing you keep doing over and over like for you: something you chose and could drop, something you feel stuck with, or a bit of both?",
+        "tells_apart_from": "\"a Sisyphean task\": a hard, repetitive situation like caring for someone or a job they dislike"
+      }
     ]
   },
   "links": {
@@ -783,6 +820,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T04:33:08.693695+00:00"
+    "approved_at": "2026-12-13T08:49:16.788194+00:00"
   }
 }

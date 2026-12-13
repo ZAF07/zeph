@@ -1,30 +1,34 @@
-# Critique: three-kinds-of-friendship — round 2
-Verdict: PASS
-Lint: PASS
+# Critique: three-kinds-of-friendship — round 2 (add mode: examples, look_alike_questions)
+Verdict: REVISE
+Lint: PASS (`./kp added three-kinds-of-friendship`)
+
+## Round 1 fixes
+All three done: example 2 is now the mismatch why (FC-007) with a friend who only calls for favours, keeping room that she cares (limitation 2); example 1 adds "if anything"; look-alike question 3 now asks making sense of a friendship vs finding people to feel close to, so indicator 6 no longer points to the look-alike.
 
 ## Checklist
-1. No overclaiming: PASS — Nothing says research confirms Aristotle (FC-015, limitations[0]). The studies are called "nearby". FC-008 is written as a live debate. FC-033 and FC-034 are worded "may not suit" / "may sound like" and kept `theoretical`. The family point is now hedged ("may fit family ties less well").
-2. Claims match the ledger: PASS — All 19 ids are green-lit. Each type and status matches the ledger (FC-008 contested; FC-033 and FC-034 theoretical). FC-003 now opens with "On Aristotle's view"; its meaning is unchanged and it is 219 characters. Every excerpt and quote matches the ledger word for word, including the Aristotle (Ross, Rackham) and Kraut lines.
-3. Indicators: PASS — There are 7, in everyday words, and each comes from the research's raw signs. None names the item or uses jargon. They point to one changing friendship, which sets the item apart from general loneliness and from communal/exchange scorekeeping.
-4. No diagnosis: PASS — There are no clinical labels, and FC-036 says never diagnose the friend.
-5. Plain English: PASS — "philia", "communal versus exchange" and "goodwill" are explained where they appear. No banned words appear ("individuals" shows up only inside a quoted source excerpt).
-6. Limitations: PASS — There are 8. Look-alikes are named, and the myths FC-016 to FC-020 are corrected or limited.
-7. Kindness: PASS — The item says having use or pleasure friends doesn't make anyone lesser, and a fading friendship doesn't show either person lacks good character. The "must blame himself" line is absent.
-8. Operational: PASS — `applicability`, `explanation` (what to explore), `limitations` and `not_when` tell Zeph when to use the item and what not to assume. The item is much narrower than the virtue-ethics framework.
-9. Fit for Zeph (concept): PASS — The six questions let Zeph help someone reflect on one friendship without lecturing.
-10. Right type: PASS — `concept` is right. The account of endings is offered as a lens, not a causal claim to test against what the person says.
-11. origins: n/a — concept.
-12. reflection_questions: PASS — All six are open (What/How/When), lead nowhere and can be asked as written. Each `about` names a different part, and together they cover the concept. Every `about` that rests on Aristotle is now attributed to him.
-13. misreadings: PASS — Only the two attested beliefs (FC-017, FC-019) are worded as things people say. The other five open with "It can sound like…". Each correction says what the idea says instead and names whose view it is.
-14. steps: n/a — concept.
-15. dose: n/a — concept.
-16. signs_its_working: n/a — concept.
-17. obstacles: n/a — concept.
-18. not_when: PASS — All five Green-Light safety points are covered (FC-033, FC-034, FC-036, FC-037, FC-009), each on a green-lit `limitation`. Each situation is visible in a chat and each `why` says what Zeph does instead. The loneliness and harmful-friend entries say "may not suit". There is no Masi number and no grief entry (FC-038 DO NOT USE). The family `why` is now hedged to match FC-009.
-19. Links: PASS — `pairs_with: []` is deliberate. The research's "Link support" section drops every candidate with reasons, the fact-check confirms `[]`, and limitations[7] tells Zeph why.
-20. No field of another type: PASS — There are no fields from another type, and `content` is `{}`. No spin-off appears ("another self" and "loving rather than being loved" are absent).
-
-Views-as-views (owner's rule, 2026-12-06): PASS. Every field that rests on Aristotle or a scholar now says whose view it is: definition, explanation, mechanism, components, the `about` lines, limitations[3], misreadings, not_when and the FC-003 statement.
+1. No overclaiming: n/a (add mode)
+2. Claims match the ledger: n/a (add mode)
+3. Indicators: n/a (add mode)
+4. No diagnosis: n/a (add mode)
+5. Plain English: n/a (add mode)
+6. Limitations: n/a (add mode)
+7. Kindness: n/a (add mode)
+8. Operational: n/a (add mode)
+9. Fit for Zeph, by type: n/a (add mode)
+10. Right type: n/a (add mode)
+11. origins: n/a (add mode)
+12. reflection_questions: n/a (add mode)
+13. misreadings: n/a (add mode)
+14. steps: n/a (add mode)
+15. dose: n/a (add mode)
+16. signs_its_working: n/a (add mode)
+17. obstacles: n/a (add mode)
+18. not_when: n/a (add mode)
+19. Links: n/a (add mode)
+20. No field of another type: n/a (add mode)
+21. Reasoning quality: n/a (add mode)
+22. examples: FAIL — Moves (Explain, Get curious, Synthesise) and situations (old job, a friend who calls for favours, a friend who moved abroad) now differ, and each teaches a different why: the shared thing going (FC-004), two people seeing the friendship differently (FC-007), distance pausing but contact mattering (FC-006, FC-013). "She" comes from the person's own line. No reply names Aristotle or the kinds, none calls a friendship fake or pins a motive, no new facts; bad replies are real failures and each `why` matches its pair. One new problem: examples 2 and 3 end on the same question (failure 1).
+23. look_alike_questions: PASS — each comes from a limitation (6, 7, 7), asks about the person's own life, offers every side evenly with an opener that fits, and splits the two: fairness of giving vs what drew you together; life moving on vs a fight or broken trust; making sense of a friendship vs finding people to feel close to.
 
 ## Failures to fix
-None. All four round 1 failures are fixed.
+1. examples[1] and examples[2]: the closing questions are near copies: "When you do hear from her, what's it like apart from the favour?" and "When you do talk now, what's it like?". The planner will learn one closing line. → Change one, e.g. example 3: "What still feels the same between you when you do talk?"

@@ -151,6 +151,43 @@
         "why": "More retelling is not the move here; research treats these conclusions people draw about themselves from what happened as unhealthy. Turn to what is happening for them today, or one small thing within reach this week, and suggest a professional if low mood lasts.",
         "fact_check_id": "FC-025"
       }
+    ],
+    "examples": [
+      {
+        "move": "Observe",
+        "user": "I'm 31, still renting, single. Everyone I went to uni with has a house and kids. I'm so behind.",
+        "good": "I notice \"behind\" measures your life against one set route: a house, a partner, kids. That route is a script a culture shares about how a life should go, and a life that goes another way doesn't have to be a worse story, even if those things matter to you too. If you set that route aside for a moment, how would you tell where your life is right now?",
+        "bad": "You're telling yourself a story of failure. Rewrite your narrative and you'll feel a lot happier.",
+        "why": "The good reply points to the shared script behind \"behind\", leaves room that those things matter, and asks for their own telling; the bad one names the idea and promises a better mood the item says it can't."
+      },
+      {
+        "move": "Reframe",
+        "user": "Quit nursing after 10 years to retrain as a coder. Feels like I wasted a decade.",
+        "good": "It makes sense to look back like that at a change this big. The past we tell is partly rebuilt from where we stand now, so the same ten years can be told in more than one true way. Is \"wasted\" the only telling that fits what happened in those years, or is there another one that fits the facts too?",
+        "bad": "Nothing is ever wasted! Everything happens for a reason, and those years made you who you are.",
+        "why": "The good reply offers other true tellings of the same years as a possibility and lets them judge; the bad one pushes a silver lining the item calls a myth."
+      },
+      {
+        "move": "Get curious",
+        "user": "Every time things go well with someone, it falls apart. Three relationships now. That's just my life.",
+        "good": "When a few endings get joined into one thread, that thread can start to read like the plot of a whole life, so each new ending seems to prove it. It might fit, and it might not be the only thread there. Looking at those three one at a time, what stands out to you about how each one ended?",
+        "bad": "That's a classic contamination story. Your past doesn't define you, so stop telling it that way.",
+        "why": "The good reply offers how joined endings become one plot as a possibility and asks about each ending; the bad one labels it with jargon and tells them to stop."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What feels harder to pin down right now: who you are today, how the parts of your life join up over time, or a bit of both?",
+        "tells_apart_from": "self-concept clarity"
+      },
+      {
+        "question": "When this comes back to you, what is it more like: thoughts that push in when you'd rather not have them, or something you choose to look at to see how it fits your life?",
+        "tells_apart_from": "going over and over a hard event"
+      },
+      {
+        "question": "What would help more right now: seeing this one situation in a different light, working out how it fits with the rest of your life, or a bit of both?",
+        "tells_apart_from": "reframing one situation in the moment"
+      }
     ]
   },
   "links": {
@@ -1417,6 +1454,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-11T10:34:37.848889+00:00"
+    "approved_at": "2026-12-13T08:49:16.788194+00:00"
   }
 }
