@@ -37,3 +37,5 @@ Setup: worktree stack; chat channel logging instead of sending (scratch compose 
 - The reply (13:15:55, two texts): "\"Before I even thought about it\" — that's the phrase that stands out. … The yes is already out of your mouth before you're even in the room to vote on it." / "On the why, I'll be straight with you: I don't have a good answer yet. …" No explanation, no question.
 
 Seen in passing, not this issue's job: the two Casual replies explained freely ("saying no costs you something immediately…") with Knowledge off, because the knowledge rule covers Understand plans only.
+
+Merged into main locally on 13 Dec 2026: merge commit 8e432197. Full suite before merging: 3805 passed.
