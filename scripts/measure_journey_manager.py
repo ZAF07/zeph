@@ -14,6 +14,7 @@ Any other failure prints the error and the rest still run.
 """
 
 import argparse
+import re
 import subprocess
 import sys
 from datetime import date, timedelta
@@ -24,7 +25,7 @@ from knowledge_pipeline.scripts.prod_select import Run, run_prod_select
 
 MEASURES_DIR = Path(__file__).parent / "journey_manager_measures"
 DEFAULT_DAYS_BACK = 7
-MISSING_TABLE_ERROR = "does not exist"
+MISSING_TABLE_ERROR = re.compile(r'relation "[^"]+" does not exist')
 
 
 def main(arguments: list[str], run: Run = subprocess.run) -> int:
@@ -51,7 +52,7 @@ def main(arguments: list[str], run: Run = subprocess.run) -> int:
         try:
             result = run_prod_select(query.sql, run=run, since=parsed.since)
         except RuntimeError as error:
-            if MISSING_TABLE_ERROR in str(error):
+            if MISSING_TABLE_ERROR.search(str(error)):
                 result = f"n/a: prod doesn't keep this yet ({error})\n"
             else:
                 failed = True

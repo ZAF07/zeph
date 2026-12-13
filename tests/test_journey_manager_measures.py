@@ -17,7 +17,7 @@ QUERIES = measuring_queries(MEASURES_DIR)
 def test_there_is_one_select_per_measure() -> None:
     assert [query.title.split(",")[0].split(":")[0] for query in QUERIES] == [
         "Understand replies that only asked",
-        "Understand plans by how they met the knowledge rule",
+        "Understand replies by how they met the knowledge rule",
         "Journey questions asked twice on the same Journey",
         "Understand Journeys ending Aware",
         "Understand turns per state",
@@ -50,7 +50,7 @@ def test_a_table_prod_lacks_says_na_and_another_failure_is_reported(
         if "journey_questions" in options["input"]:
             error = 'relation "journey_questions" does not exist'
         elif "journey_knowledge_offered" in options["input"]:
-            error = "connection reset"
+            error = "column offered.landed does not exist"
         else:
             error = ""
         return subprocess.CompletedProcess(
@@ -63,4 +63,7 @@ def test_a_table_prod_lacks_says_na_and_another_failure_is_reported(
     assert len(sent) == len(QUERIES)
     printed = capsys.readouterr().out
     assert "n/a: prod doesn't keep this yet" in printed
-    assert "Failed: The production select failed: connection reset" in printed
+    assert (
+        "Failed: The production select failed: column offered.landed does not exist"
+        in printed
+    )
