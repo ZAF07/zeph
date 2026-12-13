@@ -1,7 +1,7 @@
 import json
 import logging
 from collections.abc import Collection, Mapping, Sequence
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import datetime
 from typing import Any
 from uuid import UUID, uuid4
@@ -82,6 +82,11 @@ REVISE_SECTION = (
     "said in:"
 )
 NOT_ASSESSED_REASONING = "The Formulation step gave no assessment of it."
+SCOPE_NOT_WRITTEN = "not written yet"
+OPEN_ELSEWHERE_HEADING = (
+    "Their open Formulations of other Patterns, numbered (add to one with the "
+    "same theme and scope instead of writing a new one):"
+)
 STATUS_WORDS = {
     FormulationStatus.HYPOTHESISED: "hypothesised, not shared yet",
     FormulationStatus.EXPLORING: "shared, being explored",
@@ -99,10 +104,14 @@ class FormulationAnswer:
             wrote it; None when it says no knowledge entry fits.
         competing: The strong competing explanations, as the model wrote
             them; each is checked before it is used.
+        adds_to: The number of the open Formulation of another Pattern it
+            says has the same theme and scope, to add to instead of making
+            a new one; None when it names none.
     """
 
     formulation: dict[str, Any] | None
     competing: list[Any]
+    adds_to: int | None = None
 
 
 @dataclass(frozen=True)
@@ -114,6 +123,7 @@ class Proposal:
         names_unshown_knowledge: Whether it named an entry it wasn't shown.
         hypothesis: Why the Pattern might happen; None if not given.
         plain_name: Its short name in the User's terms; None if not given.
+        scope: Where in the User's life it applies; None if not given.
         reasoning: How the evidence and knowledge lead there; None if not
             given.
         missing_evidence: What isn't known yet.
@@ -126,6 +136,7 @@ class Proposal:
     names_unshown_knowledge: bool
     hypothesis: str | None
     plain_name: str | None
+    scope: str | None
     reasoning: str | None
     missing_evidence: tuple[str, ...]
     exploration_questions: tuple[str, ...]
@@ -193,6 +204,9 @@ class FormulationCall:
         formulations: All of the User's Formulations.
         counts_by_id: Their evidence, added up, by Formulation ID.
         limits: The Admin-set limits.
+        open_elsewhere_by_number: The User's open Formulations of other
+            Patterns (or of no Pattern) shown, by number. A first
+            Formulation may be added to one of these instead.
     """
 
     work: FormulationWork
@@ -202,6 +216,7 @@ class FormulationCall:
     formulations: Sequence[Formulation]
     counts_by_id: Mapping[UUID, EvidenceCounts]
     limits: FormulationLimits
+    open_elsewhere_by_number: Mapping[int, Formulation] = field(default_factory=dict)
 
 
 def read_formulation_answer(answer: str) -> FormulationAnswer | None:
@@ -213,8 +228,8 @@ def read_formulation_answer(answer: str) -> FormulationAnswer | None:
         answer: The model's answer.
 
     Returns:
-        The Formulation and the competing explanations it wrote; None if
-        it can't be read.
+        The Formulation, the competing explanations and the Formulation to
+        add to it wrote; None if it can't be read.
     """
     start, end = answer.find("{"), answer.rfind("}")
     if start == -1 or end < start:
@@ -230,7 +245,11 @@ def read_formulation_answer(answer: str) -> FormulationAnswer | None:
         return None
     if not isinstance(competing, list):
         return None
-    return FormulationAnswer(formulation=formulation, competing=competing)
+    return FormulationAnswer(
+        formulation=formulation,
+        competing=competing,
+        adds_to=read_number(parsed, "adds_to"),
+    )
 
 
 def read_text_list(entry: dict[str, Any], key: str) -> tuple[str, ...]:
@@ -304,6 +323,7 @@ def read_proposal(
         names_unshown_knowledge=named is not None and knowledge is None,
         hypothesis=read_text(entry, "hypothesis"),
         plain_name=read_text(entry, "plain_name"),
+        scope=read_text(entry, "scope"),
         reasoning=read_text(entry, "reasoning"),
         missing_evidence=read_text_list(entry, "missing_evidence"),
         exploration_questions=read_text_list(entry, "exploration_questions"),
@@ -429,6 +449,7 @@ def plan_new_formulation(
         created_at=now,
         updated_at=now,
         plain_name=proposal.plain_name or plain_name_from(proposal.hypothesis),
+        scope=proposal.scope or "",
     )
 
 
@@ -440,8 +461,8 @@ def plan_update(
 ) -> tuple[Formulation, list[FormulationEvidence]]:
     """Turn the model's update of a Formulation into changes safe to save.
 
-    The knowledge link, hypothesis, plain name and reasoning stay as they
-    were where the model gave none. Only Observations not assessed before get an
+    The knowledge link, hypothesis, plain name, scope and reasoning stay as
+    they were where the model gave none. Only Observations not assessed before get an
     evidence link; one the model was shown and didn't assess is stored as
     unclear, so the same call isn't made again at every Conversation end.
 
@@ -469,6 +490,7 @@ def plan_update(
         ),
         hypothesis=proposal.hypothesis or formulation.hypothesis,
         plain_name=proposal.plain_name or formulation.plain_name,
+        scope=proposal.scope or formulation.scope,
         reasoning=proposal.reasoning or formulation.reasoning,
         missing_evidence=proposal.missing_evidence,
         exploration_questions=proposal.exploration_questions,
@@ -572,6 +594,40 @@ def plan_new_formulations(
     )
 
 
+def plan_addition(
+    added_to: Formulation, proposal: Proposal, call: FormulationCall, now: datetime
+) -> FormulationChanges:
+    """Add a first Formulation the model wrote to an open one with the same theme.
+
+    Nothing new is made. The open one keeps its knowledge entry; its
+    wording, scope, missing evidence and questions change only where the
+    model wrote them, and each shown Observation becomes its evidence,
+    unclear where not assessed. A link it already has for an Observation
+    is kept as it was.
+
+    Args:
+        added_to: The open Formulation of another Pattern the model named.
+        proposal: What the model wrote, as read from its answer.
+        call: What the model was shown.
+        now: When the changes are made.
+
+    Returns:
+        The open Formulation to write again and its new evidence links.
+    """
+    shown_ids = [shown.observation.id for shown in call.observations_by_number.values()]
+    updated, links = plan_update(
+        added_to, replace(proposal, knowledge=None), shown_ids, now
+    )
+    updated = replace(
+        updated,
+        missing_evidence=proposal.missing_evidence or added_to.missing_evidence,
+        exploration_questions=(
+            proposal.exploration_questions or added_to.exploration_questions
+        ),
+    )
+    return FormulationChanges(updated=(updated,), evidence=tuple(links))
+
+
 def plan_changes(
     answer: FormulationAnswer, call: FormulationCall, now: datetime
 ) -> FormulationChanges:
@@ -579,7 +635,9 @@ def plan_changes(
 
     When the model says no knowledge entry fits, or the Formulation it
     wrote names an entry it wasn't shown, no Formulation is started or
-    rewritten. In an update the new Observations are then stored as
+    rewritten. A first Formulation the model says adds to an open one of
+    another Pattern it was shown is added to that one instead
+    (`plan_addition`). In an update the new Observations are then stored as
     unclear, so the same call isn't made again at every Conversation end.
     Otherwise the Formulation is updated, or started with any strong
     competing explanations, within the limits.
@@ -597,6 +655,9 @@ def plan_changes(
     stored = call.work.formulation
     if stored is None and accepted is None:
         return FormulationChanges()
+    added_to = call.open_elsewhere_by_number.get(answer.adds_to or 0)
+    if stored is None and accepted is not None and added_to is not None:
+        return plan_addition(added_to, accepted, call, now)
     competing = [
         read_proposal(entry, call.knowledge_by_number, call.observations_by_number)
         for entry in answer.competing
@@ -669,8 +730,8 @@ def describe_formulation(
         knowledge_by_number: The knowledge entries shown, by number.
 
     Returns:
-        Its status, linked entry, hypothesis, reasoning, missing evidence
-        and exploration questions.
+        Its status, linked entry, hypothesis, scope, reasoning, missing
+        evidence and exploration questions.
     """
     linked = [
         f"[{number}]"
@@ -682,6 +743,7 @@ def describe_formulation(
         f"Status: {STATUS_WORDS[formulation.status]}.\n"
         f"Linked knowledge entry: {link}.\n"
         f"Hypothesis: {formulation.hypothesis}\n"
+        f"Scope: {formulation.scope or SCOPE_NOT_WRITTEN}\n"
         f"Reasoning: {formulation.reasoning}\n"
         f"Missing evidence:\n{describe_lines(formulation.missing_evidence)}\n"
         f"Exploration questions:\n{describe_lines(formulation.exploration_questions)}"
@@ -713,6 +775,25 @@ def describe_other_formulations(
             status += "; they said it isn't them"
         lines.append(f"({status}) {formulation.hypothesis}")
     return describe_lines(lines)
+
+
+def describe_open_elsewhere(call: FormulationCall) -> str:
+    """Write the User's open Formulations of other Patterns, numbered.
+
+    Args:
+        call: What the call is shown.
+
+    Returns:
+        One line per Formulation: its number, plain name, hypothesis and
+        scope; "None." with none.
+    """
+    lines = [
+        f"[{number}] "
+        f"{formulation.plain_name or plain_name_from(formulation.hypothesis)}: "
+        f"{formulation.hypothesis} Scope: {formulation.scope or SCOPE_NOT_WRITTEN}"
+        for number, formulation in call.open_elsewhere_by_number.items()
+    ]
+    return "\n".join(lines) or "None."
 
 
 def describe_observations(
@@ -839,7 +920,8 @@ def describe_formulation_call(
 
     Returns:
         The Pattern, its Observations, the Formulation so far (or that
-        there is none), the Pattern's other Formulations, the knowledge
+        there is none), the Pattern's other Formulations, the User's open
+        Formulations of other Patterns, numbered, the knowledge
         entries that may be linked, the frameworks they come from, each
         once, the personal evidence and any Gap notes.
     """
@@ -863,6 +945,7 @@ def describe_formulation_call(
         f"{so_far}\n\n"
         f"Other Formulations of this Pattern:\n"
         f"{describe_other_formulations(work, call.formulations)}\n\n"
+        f"{OPEN_ELSEWHERE_HEADING}\n{describe_open_elsewhere(call)}\n\n"
         f"Knowledge entries you may link (only these):\n{knowledge or 'None.'}\n\n"
         f"The frameworks these entries come from:\n"
         f"{describe_frameworks(list(call.knowledge_by_number.values()))}\n\n"
@@ -1233,6 +1316,17 @@ class FormulationKeeper:
             formulations=formulations,
             counts_by_id=count_evidence_by_formulation(assessed),
             limits=limits_from(snapshot.settings),
+            open_elsewhere_by_number=dict(
+                enumerate(
+                    [
+                        formulation
+                        for formulation in formulations
+                        if is_open(formulation)
+                        and formulation.pattern_id != work.pattern.id
+                    ],
+                    start=1,
+                )
+            ),
         )
         return call, describe_formulation_call(
             call,

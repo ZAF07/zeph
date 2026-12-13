@@ -331,7 +331,7 @@ A question Zeph means to ask, or asked, on one Journey: asked and answered, or q
 _Avoid_: Curiosity, Exploration question
 
 **Scope**:
-Where a Formulation applies in the User's life ("this group of friends, not Kris"). Two Formulations with the same theme and scope are one. *(Agreed 13 Dec 2026, ADR-0051, not built.)*
+Where a Formulation applies in the User's life ("this group of friends, not Kris"). Two Formulations with the same theme and scope are one. *(Agreed 13 Dec 2026, ADR-0051. Built 13 Dec 2026, journey-manager issue 02: the Formulation call and the one made at once write it, every model shown a Formulation sees it, and the Formulation call is shown all of the User's open Formulations and may add to a matching one instead of making a new one. A Formulation **merged** into another by the owner-run merge is Set aside for good.)*
 _Avoid_: Context, area
 
 **Inconclusive**:

@@ -1518,6 +1518,10 @@ class Formulation:
             was recognised; None if not yet.
         revised_because: What didn't fit when it was last revised (or made
             from a revision), in the User's own words; "" if never.
+        scope: Where in the User's life it applies, e.g. "this group of
+            friends, not Kris"; "" when not written.
+        merged_into_id: The Formulation it was merged into, with the same
+            theme and scope, which Sets it aside for good; None otherwise.
     """
 
     id: UUID
@@ -1543,6 +1547,8 @@ class Formulation:
     set_aside_revised_at: datetime | None = None
     recognition_summed_up_at: datetime | None = None
     revised_because: str = ""
+    scope: str = ""
+    merged_into_id: UUID | None = None
 
 
 class FormulationReaction(StrEnum):

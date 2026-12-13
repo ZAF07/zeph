@@ -788,3 +788,15 @@ Checked read-only on 11 Dec 2026 (20:45 SGT, Asia/Singapore): prod is at 0183, i
 Code does the rest whatever the prompt says: a point from any item but the possible reason's own reaches the reply at every step, and none while Overwhelmed or right after a revise.
 
 **Moves (nothing to do by hand).** Checked read-only at the same time: prod's Moves still match the seed, `understand_stage_moves` is `["Get curious", "Mirror", "Reframe"]`, and the Needs that rule out Reframe are Ask more and Be heard. So 0186 adds Offer a perspective last (not a question-asking Move), rules it out for Ask more and Be heard, adds "Repeating their words back is not a Mirror." to Mirror's "when it fits", and appends Offer a perspective to `understand_stage_moves`. An edited Mirror would have been kept; an edited Moves list keeps its own names and only gains the new one. To undo either, edit them on the Dashboard (Moves, and Platform Settings → Understand Stage Moves).
+
+### 0189: one Formulation per theme and scope (13 Dec 2026)
+
+0189 changes `formulation_prompt` (shown the User's open Formulations of other Patterns, may add to one, writes a scope) and `formulation_at_once_prompt` (writes a scope) (journey-manager issue 02, ADR-0051). Each reloads only if you never edited it.
+
+Checked read-only on 13 Dec 2026 (12:30 SGT, Asia/Singapore): prod is at 0188 and both prompts still match their seed (hashes `96644dd5…` and `dbff8d96…`), so 0189 reloads both. Nothing to merge by hand.
+
+**After the deploy, merge today's duplicates once, on the server:**
+
+1. Dry run, which changes nothing: `docker compose exec backend python -m companion.merge_formulations --all --production`. It prints, per User, each group, the one kept, the ones merged into it and the Journeys that would end. Each User is one model call.
+2. Read the friend's part before going on: every Journey listed there ends for them.
+3. Apply: the same command with `--apply`. For one User only, use `--user <id>` in place of `--all`.

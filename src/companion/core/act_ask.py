@@ -27,6 +27,7 @@ from companion.core.change_plan_rules import new_change_plan
 from companion.core.formulation_rules import (
     EvidenceCounts,
     counts_for,
+    hypothesis_with_scope,
     is_held_back,
     is_open,
     mark_shared,
@@ -378,7 +379,7 @@ def describe_act_ask(
             THEORIES_HEADER
             + "\n"
             + "\n".join(
-                f"[{number}] {formulation.hypothesis}"
+                f"[{number}] {hypothesis_with_scope(formulation)}"
                 for number, formulation in theories.items()
             )
         )
@@ -551,6 +552,7 @@ def plan_formulation_at_once(
         updated_at=now,
         shared_at=now,
         plain_name=read_text(entry, "plain_name") or plain_name_from(hypothesis),
+        scope=read_text(entry, "scope") or "",
     )
 
 
@@ -654,7 +656,7 @@ def format_made_at_once(
             else ""
         )
         return SHARE_MADE_AT_ONCE.format(
-            hypothesis=formulation.hypothesis, knowledge=rests_on
+            hypothesis=hypothesis_with_scope(formulation), knowledge=rests_on
         )
     return NONE_FITS
 
@@ -863,7 +865,9 @@ class DirectAsk:
         elif act_ask.understand == ActAskUnderstand.ANOTHER_TIME:
             made = self._keep_for_another_time(snapshot, act_ask, context, journey)
         sections = [
-            SHARE_THEORY.format(hypothesis=theory.hypothesis) if theory else "",
+            SHARE_THEORY.format(hypothesis=hypothesis_with_scope(theory))
+            if theory
+            else "",
             made.reply_section,
             PRACTICES_NOW if act_ask.practices_now else "",
         ]
