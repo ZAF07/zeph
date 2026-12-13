@@ -33,7 +33,7 @@ The owner runs this in Claude Code in `knowledge_pipeline/`, one batch at a time
 - The worktree database was migrated once (the app's `migrate`) so `./kp approve` could publish locally; before that the writers' `./kp added` fell back to "no database".
 - From batch 4 on, the owner gave standing approval ("assume I approve all batches unless there really is something for me to look at", 13 Dec). Batches 4–8 are approved by that, with anything worth the owner's eye listed below.
 
-### Batch 1 — 11 constructs (owner approved; commit 67901680)
+### Batch 1 — 11 constructs (owner approved; commit 3ba54b38)
 
 anxious-attachment, contingent-self-worth, fear-of-failure, harmonious-and-obsessive-passion, impostor-phenomenon, intolerance-of-uncertainty, loneliness, need-for-autonomy, people-pleasing, perfectionism, self-concept-clarity.
 
@@ -46,7 +46,7 @@ Sent back by the critic (round 1 → all PASS by round 2; perfectionism passed r
 - Look-alike questions offering one side only (impostor: "mixed or hard going" added; neuroticism question made even).
 - Owner's notes: none.
 
-### Batch 2 — 2 constructs, 9 mechanisms (owner approved; commit acdcf661)
+### Batch 2 — 2 constructs, 9 mechanisms (owner approved; commit 4d8983ad)
 
 self-silencing, shame-and-guilt, all-or-nothing-thinking, bad-faith, catastrophising, emotional-reasoning, emotional-suppression, experiential-avoidance, giving-to-avoid-conflict, keeping-score, labelling.
 
@@ -57,7 +57,7 @@ Sent back (round 1: 10 of 11; all PASS in round 2):
 - Repeated "weight of choosing" / "apart from the feeling" lines across examples.
 - Owner's notes: none.
 
-### Batch 3 — 10 mechanisms (owner approved; commit fb601c40)
+### Batch 3 — 10 mechanisms (owner approved; commit 8e086de1)
 
 learned-helplessness, loneliness-loop, personalisation, procrastination-as-mood-repair, rumination, safety-behaviours, scarcity-mindset, self-knowledge-blind-spots, social-comparison, trying-to-control-the-uncontrollable.
 
@@ -68,7 +68,7 @@ Sent back (round 1: all 10; round 2: 5 PASS; round 3: the rest):
 - personalisation: "cancelled again" shrunk to one evening; a culture question that sent Zeph into the person's past (limitation 1).
 - Owner's notes: none. Flagged to the owner and kept: "common"/"often" in three replies that the critic judged the items hold.
 
-### Batch 4 — 12 concepts (standing approval; commit ada33538)
+### Batch 4 — 12 concepts (standing approval; commit a7ae8dda)
 
 akrasia, amor-fati, amour-propre, assent, authenticity, beginners-mind, communal-and-exchange, equanimity, eudaimonia, golden-mean, i-thou, ideal-self.
 
@@ -79,7 +79,7 @@ Sent back (round 1: 11 of 12; akrasia passed; all PASS by round 2, eudaimonia ro
 - Same kind of situation twice (eudaimonia: two weekend-with-friends scenes → one about comparison and approval).
 - Nothing needed the owner's eye.
 
-### Batch 5 — 12 concepts (standing approval; commit 9f00ab21)
+### Batch 5 — 12 concepts (standing approval; commit 2e32a5b5)
 
 impermanence, kinds-of-desire, know-thyself, narrative-identity, non-attachment, not-self, second-arrow, servility-and-self-respect, solitude-and-loneliness, the-absurd, three-kinds-of-friendship, unconditional-self-acceptance.
 
@@ -90,7 +90,7 @@ Sent back (round 1: 9 of 12; narrative-identity, know-thyself, second-arrow pass
 - unconditional-self-acceptance: misquoted the person; two examples taught the same half of the reason.
 - Nothing needed the owner's eye.
 
-### Batch 6 — 9 practices (standing approval; commit 9857353f)
+### Batch 6 — 9 practices (standing approval; commit 69947586)
 
 affect-labelling, assertive-communication, behavioural-activation, behavioural-experiments, best-possible-self, body-scan, breathing-space, closeness-conversation, cognitive-reappraisal.
 
@@ -101,7 +101,7 @@ Sent back (round 1: all 9; all PASS in round 2):
 - behavioural-activation keeps 2 look-alikes (the others are about the method, not the person's life).
 - Nothing needed the owner's eye.
 
-### Batch 7 — 9 practices (standing approval; commit 364ae3e8)
+### Batch 7 — 9 practices (standing approval; commit 7c170ac4)
 
 decentering, evening-review, examining-impressions, gratitude-practice, if-then-plans, loving-kindness, mastery-experiences, musts-to-preferences, negative-visualisation.
 
@@ -110,4 +110,16 @@ Sent back (round 1: 8 of 9; gratitude-practice passed; all PASS by round 2, even
 - examining-impressions treated a real money worry as all imagined (limitation 5 / not_when) and borrowed the thought record's evidence-weighing move.
 - negative-visualisation now checks how raw a past loss still feels before using the idea (applicability); no example near a recent or expected loss.
 - musts-to-preferences named the "must" as the cause of panic, which the item forbids.
+- Nothing needed the owner's eye.
+
+### Batch 8 — 9 practices (standing approval; commit 81eca54b)
+
+reaching-out, reflected-best-self, savouring, shades-of-grey, signature-strengths, tuning-your-feed, urge-surfing, values-clarification, view-from-above.
+
+Sent back (round 1: all 9; all PASS in round 2):
+- Replies crediting "one study" or stating "tends to feel energising" (signature-strengths) → hedged, no attribution.
+- reaching-out promised a "pleasant surprise" without allowing a falling-out (the research covers only ties that faded; limitation 3, not_when 1).
+- values-clarification treated making their mum proud as not one of their own values (limitation 3: values need not be individual).
+- urge-surfing: a second bad reply repeated the first's addiction label; no good reply treats an urge as a sign of a condition.
+- savouring: a look-alike question assumed the person keeps good things low-key.
 - Nothing needed the owner's eye.

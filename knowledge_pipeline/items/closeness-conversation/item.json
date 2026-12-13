@@ -197,7 +197,7 @@
       {
         "move": "Explain",
         "user": "Me and Sam only ever talk about bills and whose turn it is to cook. I miss when we actually talked.",
-        "good": "Missing that makes sense. Researchers think closeness grows when sharing goes both ways: each person opens up a bit and hears the other do the same. When you two actually talked, what was the back-and-forth like?",
+        "good": "Missing that makes sense. One way to see it: closeness may grow when sharing goes both ways: each person opens up a bit and hears the other do the same. When you two actually talked, what was the back-and-forth like?",
         "bad": "Do the 36 questions with Sam. They're proven to make couples fall in love again.",
         "why": "The good reply explains why two-way sharing may build closeness and asks about their own past talks; the bad one names an exercise, pushes it and repeats the falling-in-love myth."
       },
@@ -1591,6 +1591,6 @@
   },
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-13T08:55:54.080863+00:00"
+    "approved_at": "2026-12-13T09:05:46.811931+00:00"
   }
 }

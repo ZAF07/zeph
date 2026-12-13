@@ -201,7 +201,7 @@
       {
         "move": "Explain",
         "user": "I froze during my presentation on Monday and I keep replaying it like I'm standing up there again.",
-        "good": "That sounds like a hard moment to keep going back to. In studies, going back over an upsetting memory as if watching from outside led to less re-lived upset than replaying it through your own eyes, so replaying it from up there, again and again, might be making it feel worse rather than better. Does that fit how it feels for you?",
+        "good": "That sounds like a hard moment to keep going back to. One possible link: going back over an upsetting memory as if watching from outside may bring less re-lived upset than replaying it through your own eyes, so replaying it from up there, again and again, might be making it feel worse rather than better. Does that fit how it feels for you?",
         "bad": "You need to stop dwelling on it and think positively. It probably wasn't as bad as you think.",
         "why": "The good reply explains why reliving it from the inside may make it feel worse and checks it; the bad one tells them to think positively and guesses at a fact."
       },
@@ -1926,7 +1926,7 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-13T08:55:54.080863+00:00"
+    "approved_at": "2026-12-13T09:05:46.811931+00:00"
   },
   "links": {
     "targets": [
