@@ -34,6 +34,7 @@ def approved_without_new_fields(tmp_path: Path) -> tuple[Path, Path]:
 
 
 def refuse_network(*_: Any, **__: Any) -> None:
+    """Stands in for `urlopen`, failing the test if anything reaches the network."""
     raise AssertionError("the add mode must not call Crossref")
 
 

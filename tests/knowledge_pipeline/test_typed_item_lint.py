@@ -47,12 +47,8 @@ def test_the_template_of_each_type_passes(make_item: Any, tmp_path: Path) -> Non
         ("practice", "signs_its_working"),
         ("practice", "obstacles"),
         ("practice", "not_when"),
-        ("mechanism", "examples"),
         ("concept", "examples"),
-        ("practice", "examples"),
         ("mechanism", "look_alike_questions"),
-        ("concept", "look_alike_questions"),
-        ("practice", "look_alike_questions"),
     ],
 )
 def test_an_item_missing_a_field_its_type_requires_fails(

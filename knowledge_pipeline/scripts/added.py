@@ -1,7 +1,7 @@
 import argparse
 import json
 import sys
-from collections.abc import Mapping
+from collections.abc import Collection, Mapping
 from pathlib import Path
 from typing import Any
 
@@ -62,18 +62,33 @@ def changes_beyond_added_fields(
     Returns:
         One problem per changed top-level key or version field.
     """
-    problems: list[str] = []
-    for key in sorted((set(draft) | set(approved)) - {APPROVAL_KEY, "version"}):
-        if draft.get(key) != approved.get(key):
-            problems.append(f"{key} changed; this mode adds only {ADDED_FIELDS}.")
-    draft_version = draft.get("version", {})
-    approved_version = approved.get("version", {})
-    for key in sorted((set(draft_version) | set(approved_version)) - set(ADDED_FIELDS)):
-        if draft_version.get(key) != approved_version.get(key):
-            problems.append(
-                f"version.{key} changed; this mode adds only {ADDED_FIELDS}."
-            )
-    return problems
+    return changed_keys(draft, approved, "", {APPROVAL_KEY, "version"}) + changed_keys(
+        draft.get("version", {}), approved.get("version", {}), "version.", ADDED_FIELDS
+    )
+
+
+def changed_keys(
+    draft: dict[str, Any],
+    approved: dict[str, Any],
+    prefix: str,
+    allowed_to_change: Collection[str],
+) -> list[str]:
+    """List the keys of one block whose values differ, leaving some out.
+
+    Args:
+        draft: The block in the draft.
+        approved: The same block in the approved file.
+        prefix: How to name the block's keys in a problem, e.g. "version.".
+        allowed_to_change: The keys that may differ.
+
+    Returns:
+        One problem per changed key, in key order.
+    """
+    return [
+        f"{prefix}{key} changed; this mode adds only {', '.join(ADDED_FIELDS)}."
+        for key in sorted((set(draft) | set(approved)) - set(allowed_to_change))
+        if draft.get(key) != approved.get(key)
+    ]
 
 
 def added_fields_for_review(item: dict[str, Any]) -> str:
@@ -95,8 +110,9 @@ def added_fields_for_review(item: dict[str, Any]) -> str:
         "|---|---|---|---|---|",
     ]
     for example in version.get("examples", []):
-        cells = [example.get(part, "") for part in ("move", "user", "good", "bad")]
-        cells.append(example.get("why", ""))
+        cells = [
+            example.get(part, "") for part in ("move", "user", "good", "bad", "why")
+        ]
         lines.append("| " + " | ".join(cells) + " |")
     lines += ["", "| Look-alike question | Tells apart from |", "|---|---|"]
     for asked in version.get("look_alike_questions", []):
