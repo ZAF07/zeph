@@ -35,13 +35,13 @@ from tests.fakes import (
 from tests.telegram_helpers import send_to_webhook, telegram_text_update
 from tests.test_conversation_director import directions, director_sees
 from tests.test_curiosities import end_current_conversation
-from tests.test_due_journey import (
+from tests.test_formulation_sharing import the_user_id
+from tests.test_journey_manager import (
     PULL_BACK_NAME,
     journey_line,
     number_of,
     two_unstarted_journeys,
 )
-from tests.test_formulation_sharing import the_user_id
 from tests.test_journeys import World, rows
 from tests.test_journeys import world as world_in_utc
 from tests.test_understand_stage_planner import (

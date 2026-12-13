@@ -44,6 +44,7 @@ from companion.core.formulation_rules import (
 )
 from companion.core.journey_check import JourneyChecker
 from companion.core.journey_evidence import WITH_CONTEXT, evidence_context_for
+from companion.core.journey_manager import JourneyManager
 from companion.core.journey_memory import JourneyMemoryKeeper
 from companion.core.journey_memory_rules import describe_journey_so_far
 from companion.core.journey_rules import (
@@ -58,9 +59,7 @@ from companion.core.journey_rules import (
     start_step,
 )
 from companion.core.journeys import (
-    JourneySteering,
     formulations_by_id,
-    journey_cap_reached,
     journey_names,
 )
 from companion.core.knowledge_fit_check import MOST_FITS
@@ -649,7 +648,7 @@ class UnderstandStagePlanner:
         self._model_call_log = model_call_log
         self._clock = clock
         self._knowledge_retrieval = knowledge_retrieval
-        self._steering = JourneySteering(repositories, clock)
+        self._journey_manager = JourneyManager(repositories, clock)
         self._memory = JourneyMemoryKeeper(repositories, clock)
 
     def plan(
@@ -1079,7 +1078,7 @@ class UnderstandStagePlanner:
             formulation,
             snapshot.tier,
             limits_from(snapshot.settings).active_at_once,
-            journey_cap_reached(self._repositories, snapshot, now),
+            self._journey_manager.cap_reached(snapshot, now),
         )
         stage_plan = StagePlan(
             id=uuid4(),
@@ -1189,7 +1188,7 @@ class UnderstandStagePlanner:
             [replace(planned.summed_up, recognition_summed_up_at=now, updated_at=now)]
         )
         if planned.offered_journey is not None:
-            self._steering.record_invitation(
+            self._journey_manager.record_invitation(
                 snapshot, conversation_id, planned.offered_journey, starts_now=False
             )
 

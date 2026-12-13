@@ -1926,7 +1926,6 @@ class DirectorCaseJourney:
         stage: Its stage.
         step: Its next step.
         status: Active, or paused by brush-offs.
-        ready: Whether its Formulation is ready to share.
         invited: Whether its stage invitation is waiting or asked.
         due: Whether it is the Due Journey, to start or carry on at the
             next Opening.
@@ -1938,7 +1937,6 @@ class DirectorCaseJourney:
     stage: JourneyStage
     step: JourneyStepName
     status: JourneyStatus
-    ready: bool
     invited: bool
     due: bool = False
     overdue: bool = False
@@ -2029,10 +2027,10 @@ def to_director_case_journey(entry: dict[str, Any]) -> DirectorCaseJourney:
     """Read one listed Journey of a Conversation Director case.
 
     Args:
-        entry: `{name, stage, step, status, ready, invited, due, overdue}`.
+        entry: `{name, stage, step, status, invited, due, overdue}`.
 
     Returns:
-        The Journey; active, not ready, not invited, not due and not
+        The Journey; active, not invited, not due and not
         overdue unless it says so; only a Due Journey can be overdue.
     """
     return DirectorCaseJourney(
@@ -2040,7 +2038,6 @@ def to_director_case_journey(entry: dict[str, Any]) -> DirectorCaseJourney:
         stage=JourneyStage(entry["stage"]),
         step=JourneyStepName(entry["step"]),
         status=JourneyStatus(entry.get("status") or JourneyStatus.ACTIVE),
-        ready=bool(entry.get("ready")),
         invited=bool(entry.get("invited")),
         due=bool(entry.get("due")),
         overdue=bool(entry.get("due")) and bool(entry.get("overdue")),

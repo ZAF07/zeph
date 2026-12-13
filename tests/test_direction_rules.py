@@ -107,7 +107,6 @@ def listed(*stages: JourneyStage) -> list[ListedJourney]:
             stage=stage,
             step=JourneyStepName.MEANING,
             status=JourneyStatus.ACTIVE,
-            ready=False,
             awaits_invitation=False,
         )
         for number, stage in enumerate(stages, start=1)
@@ -197,13 +196,13 @@ def test_over_the_cap_an_unstarted_journey_is_listed_only_if_current_or_due() ->
     ) == [current.id, due.id, carrying_on.id]
 
 
-def test_listed_journeys_are_numbered_with_name_stage_step_and_flags() -> None:
+def test_listed_journeys_are_numbered_with_name_stage_and_flags() -> None:
     journey = understand()
     reached = reach_step(journey, journey.steps[0].id, NOW, None)
 
     [item] = journeys_to_list(
         [reached],
-        ListingFacts({journey.id: "Saying yes first"}, ready_ids={journey.id}),
+        ListingFacts({journey.id: "Saying yes first"}),
         Tier.UNDERSTAND,
         NOW,
         False,
@@ -213,9 +212,8 @@ def test_listed_journeys_are_numbered_with_name_stage_step_and_flags() -> None:
     assert item.number == 1
     assert item.name == "Saying yes first"
     assert item.step == JourneyStepName.SHARE
-    assert item.ready
     assert describe_listed_journey(item) == (
-        "[1] Saying yes first: Understand, step Share, active, ready to share."
+        "[1] Saying yes first: Understand, active."
     )
 
 

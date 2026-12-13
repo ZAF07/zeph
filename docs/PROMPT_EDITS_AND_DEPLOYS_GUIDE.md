@@ -864,3 +864,15 @@ What changes for Users after the deploy: an Understand reply that leads with or 
 4. Under ANSWER FORMAT, add this line after `"asks_question"`: `"question": null | {"text": "<the question>", "when": "now" | "later", "why": "<what it is for, and why it waits>", "queued": <a queued question's number, or null>},`
 
 **After the deploy:** check `docker compose logs backend | grep "Kept the stored"` names only `understand_stage_planner_prompt`, and that a Journey check call's input in the Model Call Log holds "Journey so far".
+
+### 0193: the Journey Manager owns Journeys; Casual stays Casual (13 Dec 2026)
+
+0193 reloads three prompts (journey-manager issue 06, ADR-0051) and adds a mark on each Direction record for a reply whose Stage Planner held its Journey back:
+
+- `conversation_director_prompt`: the Director picks Casual or a Journey (`"direction": "journey"` and its number) and is told nothing about where a Journey is (no step, no "ready to share"). An answer naming the stage still works, so an edited prompt keeps working.
+- `casual_planner_prompt`: a held Journey is shown by name only; a Casual reply does no Journey work and never tests whether a possible reason fits.
+- `journey_judging_prompt`: the new Understand state names; Understand is judged only from their messages on Casual turns; Share is never reached at Conversation end; the Recognition points are gone.
+
+Checked read-only on 13 Dec 2026 (14:20 SGT, Asia/Singapore): prod is at 0188 and all three stored prompts equal the old seed text, so 0193 reloads them. Nothing to merge by hand. If you edit one of them before deploying, it is kept and named in the log.
+
+**After the deploy:** `docker compose logs backend | grep "Kept the stored"` should name none of these three.

@@ -242,9 +242,7 @@ def test_an_opening_picks_the_due_reflect_journey_and_opens_with_the_invitation(
     shown = ask_invitation(world, "haha yeah")
 
     director_saw = world.chat_model.director_calls[-1].history[0].text
-    assert (
-        f"step Meaning, active, {AWAITS_INVITATION_NOTE}, {DUE_NOTE}." in director_saw
-    )
+    assert f"Reflect, active, {AWAITS_INVITATION_NOTE}, {DUE_NOTE}." in director_saw
     turn = world.chat_model.call_order[-4:]
     assert "casual_planner" not in turn
     assert "Not started yet: this reply opens with its stage invitation." in shown

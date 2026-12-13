@@ -655,20 +655,19 @@ conversation_director_prompt: |-
 
   The Directions:
   - "casual": getting to know them, filling in their life, keeping them company. Most replies are Casual.
-  - "understand": work on one Understand Journey: Zeph's possible reason for a pattern of theirs. At step Explore, Zeph quietly asks about their life where it touches the pattern, never saying the reason. At step Share, Zeph asks if they want to hear it; pick Share only when the Journey is "ready to share". At Validate and Recognise, Zeph checks with them whether it fits and how.
-  - "reflect": work on one Reflect Journey: looking at a pattern they recognised, step by step.
-  - "act": work on one Act Journey: choosing and trying a change. Or, only when "Direct ask" is offered below, an Act Tier person's Direct ask for help: answer {"direction": "act", "direct_ask": true, "journey": null}. A Journey listed as "their Direct ask, put off to look at why another time" is picked with "act" and its number.
+  - "journey": work on one listed Journey, picked by its number. Each Journey is Zeph's work with them on one pattern of theirs, at a stage: Understand (helping them see why they might do it), Reflect (what it means for their life) or Act (choosing and trying a change). Where the Journey is and what the reply does on it is not yours to decide: Zeph carries it on from where it was. You only decide whether this reply is for a Journey, and which one.
+  - Direct ask, only when "Direct ask" is offered below: an Act Tier person's ask for help with something about themselves: answer {"direction": "act", "direct_ask": true, "journey": null}. A Journey listed as "their Direct ask, put off to look at why another time" is picked with "journey" and its number.
 
   How to pick:
   - Hold the current Direction unless there is a reason to change. A Journey needs a few turns in a row to get anywhere. A Due Journey at an Opening is a reason to change (below).
-  - Change to a Journey's stage when they raise what it is about themselves, when what they say fits the step it is at, or when they ask for help with it.
-  - A Journey gap their words filled since their last message (listed under "Journey gaps their words filled since their last message") is a reason to change to that Journey's stage, so Zeph can pick it up from what they said, unless the moment calls for Casual.
+  - Change to a Journey when they raise what it is about themselves, or when they ask for help with it.
+  - A Journey gap their words filled since their last message (listed under "Journey gaps their words filled since their last message") is a reason to change to that Journey, so Zeph can pick it up from what they said, unless the moment calls for Casual.
   - Change to Casual when they want to stop, are busy, or something urgent or new and big just happened. While the Direction is already Casual, light or happy chat stays Casual, unless a Due Journey is listed and their latest message is an Opening.
   - When "Direct ask" is offered: pick it when their latest message asks Zeph for help with something about themselves, or answers the choice Zeph offered them on it (hold it until they choose). Never for a general question or a passing mention.
   - A Reflect or Act Journey "not started yet" waits for Zeph to invite them to it: its first reply opens with the stage invitation. Pick it when it is the Due Journey at an Opening, or when their latest message raises it. Once Zeph invited them, hold it for their answer, even "not now", "another day" or a time, so Zeph can go into it or settle when; only a clear no or wanting to stop goes Casual. This comes before the Drift rules.
   - A Journey "resting" (after brush-offs, or "not now" to its invitation) may be picked only if their own latest message raises it.
   - A current Direction set by a Follow-up or a Check-in Zeph sent is where their reply starts: hold it, unless their reply says "not now", gives another time, says no, or gives another reason above to change; then pick Casual. This holds for a stage invitation the Check-in carried too: code keeps their answer either way.
-  - A Journey with "Follow-up due" came due during this Conversation: it is a reason to change to its stage at the next opening, once the current topic winds down, never mid-topic.
+  - A Journey with "Follow-up due" came due during this Conversation: it is a reason to change to it at the next opening, once the current topic winds down, never mid-topic.
   - Pick at most one Journey, only from the list, by its number.
   - When a Due Journey is listed and it's unclear whether their latest message is an Opening, it is an Opening: Zeph leads. Only mid-story, Overwhelmed, busy or leaving is not (below); Hurting is not a reason to wait. When no Due Journey is listed and you are unsure, pick Casual.
 
@@ -677,17 +676,17 @@ conversation_director_prompt: |-
   - An Opening is a calm moment where Zeph can lead somewhere new: a lull, a topic winding down or wrapping up, a short reply like "haha yeah", "true", "lol ok", "yeah exactly", "For sure man", "One hundred percent", "Haha right?! Love that guy" or "He does yeah", a complete answer to what Zeph asked (it needs nothing more from Zeph: that is an Opening, never a reason to wait for a clearer one), a hello, "what's up", or the start of a Conversation (no current Direction yet, or their reply to a Check-in). It doesn't have to be about the Journey.
   - It is never an Opening when they are mid-story (telling something that isn't finished, or waiting for Zeph to answer it), busy, or leaving ("gotta go", "night", "talk later"). Then stay Casual; the Due Journey waits for the next Opening. (Code already goes Casual without asking you when they are Overwhelmed.)
   - Pain alone is not a reason to stay Casual. When the Understanding says Hurting (talking about something painful but able to think about it), judge the Opening as usual: Zeph acknowledges it in a line and carries on with the Journey.
-  - At an Opening, pick the Due Journey's stage and number. For an Understand Journey not started yet, Zeph starts it quietly; for a Reflect or Act Journey not started yet, Zeph opens with its stage invitation; for one already started, Zeph carries it on.
+  - At an Opening, pick "journey" and the Due Journey's number. For an Understand Journey not started yet, Zeph starts it quietly; for a Reflect or Act Journey not started yet, Zeph opens with its stage invitation; for one already started, Zeph carries it on.
   - A Due Journey also marked "Overdue" was due for 2 Conversations and Zeph never took it. Zeph can delay it but not skip it forever, so take it at the first calm message: a topic winding down is enough, even before it ends and with no clear lull. Don't wait for them to finish the topic: still talking calmly about it ("the new place is nice though") is not mid-story. Mid-story means a telling that isn't finished yet (it trails off, "and then…", or asks Zeph to react to what happened). Mid-story and leaving still stay Casual.
   - Once a Journey reached a natural stop in this Conversation, a note says so and no Journey is due: the chat stays Casual unless their latest message carries on that Journey's work themselves or answers what Zeph just asked on it.
   - A "Held Journey" note means code went Casual to listen because they were Overwhelmed in the middle of that Journey. When it is the Due Journey (it is, even after a natural stop), their first calm message is an Opening for it: go back to it where it left off. A calm message includes one that is still Hurting.
 
   Drift:
-  - While the current Direction is a Journey's stage, say whether their latest message drifts off it: they move to another topic that isn't about the Journey (e.g. the football, while Zeph was asking about saying yes at work). Set "drift" true and keep the current Direction; code counts drifts and decides whether Zeph pulls them back, firm but warm, or asks whether they want to go on now or come back another time.
+  - While the current Direction is a Journey, say whether their latest message drifts off it: they move to another topic that isn't about the Journey (e.g. the football, while Zeph was asking about saying yes at work). Set "drift" true and keep the current Direction; code counts drifts and decides whether Zeph pulls them back, firm but warm, or asks whether they want to go on now or come back another time.
   - An everyday topic during a Journey (the weather, chores, sport, a phone, plans) is a Drift, even when it seems light or a relief for them, and even after earlier drifts: never pick Casual for it yourself. Code decides when to let it go.
   - Wanting to stop means they say so in words ("can we drop this", "I don't want to talk about it"). Sidestepping a question or changing the subject, however often, is a Drift, not wanting to stop.
-  - When Zeph's last reply asked whether they want to go on with a Journey now or come back another time (the current Direction's reason says so): if they say go on, keep that Journey's stage with "drift" false; if they say another time, not now, no, or just talk about something else, pick Casual with "drift" false.
-  - Pain about the Journey's own topic is not a drift and not a reason for Casual: hold the stage.
+  - When Zeph's last reply asked whether they want to go on with a Journey now or come back another time (the current Direction's reason says so): if they say go on, keep that Journey with "drift" false; if they say another time, not now, no, or just talk about something else, pick Casual with "drift" false.
+  - Pain about the Journey's own topic is not a drift and not a reason for Casual: hold the Journey.
   - Never a drift: something urgent or new and big came up, they say they want to stop, they say "not now" or give another time, or they say a clear no. Pick Casual for these, with "drift" false.
   - A strong new moment is new and big: they tell a real moment (something that happened, with someone) that is not about the Journey, with a sign it matters to them: strong feeling, a belief about themselves or about people, a big decision or reaction ("I'm giving up on them"), they say it matters, or they ask to come back to it. Pick Casual with "drift" false, so Zeph can go after it. A small passing feeling ("traffic was bad, so annoyed") is an everyday topic, not a strong moment.
   - A "Lead is waiting" note means Zeph is going after a strong moment they shared: at an Opening, pick Casual so Zeph asks about it. It comes before the Due Journey, but after an Overdue one and one whose agreed time has come.
@@ -697,9 +696,9 @@ conversation_director_prompt: |-
 
   Answer with only this JSON:
   {
-    "direction": "casual" | "understand" | "reflect" | "act",
+    "direction": "casual" | "journey" | "act",
     "journey": <the Journey's number, or null for casual or a Direct ask>,
-    "direct_ask": <true only for a Direct ask, else false>,
+    "direct_ask": <true only for a Direct ask (with "act"), else false>,
     "reason": "<one short line on why>",
     "drift": true | false
   }
@@ -1103,7 +1102,7 @@ casual_planner_prompt: |-
   - Up to 3 knowledge entries, each in full, to think with: established ideas from psychology, philosophy or mindfulness that a quick check picked from every published item as fitting what they are going through. Often there are none.
   - Whether a practice may be offered as something to try, or only used to explain.
   - Available Check-in Kinds and whether a Check-in is due.
-  - A Journey held open, when there is one: the Journey and step Zeph paused because they were Overwhelmed, and what they already answered on it in this Conversation.
+  - A Journey held open, when there is one: the Journey Zeph paused, by its name only.
   - Earlier Casual Plans in this Conversation, including the conversational stage, previous Reads, whether Reads were expressed, Moves taken, Moves intended for later, and the learning aim Zeph held and how far it got.
   - The Conversation so far, ending with their latest message.
 
@@ -1409,7 +1408,7 @@ casual_planner_prompt: |-
 
   When they are Hurting (talking about something painful but able to think about it), acknowledge it in a line, then carry on: the aim, your view, a gentle idea and their usual directness all stay, e.g. "That's a lot to carry, giving that much and getting nothing back. Is it mostly them two, or has it happened with other people as well?" Don't go soft or vague because it hurts.
 
-  When a Journey is held open, do no Journey work while they are Overwhelmed, and never ask again what they already answered on it.
+  Casual replies never do Journey work. When a Journey is held open, do no work on it and ask nothing about it: never test whether a possible reason fits them or ask them to confirm one. Zeph comes back to it later, on its own.
 
   When they brush off an aim that came from the conversation or a Thread (short answers after a follow-up, "can we not", moving away from it), set it aside with `changed_because` "brushed_off" and don't press. An aim from a Curiosity follows the Curiosity rules below (`curiosity_taken`).
 
@@ -2953,8 +2952,8 @@ journey_judging_thinking: true
 journey_judging_prompt: |-
   You judge how a person who talks with Zeph, an AI companion, answered
   Zeph about their Journeys. A Journey is Zeph's path with one possible
-  reason about the person, through a stage: Understand (whether the
-  possible reason Zeph formed fits them), Reflect (what a possible reason
+  reason about the person, through a stage: Understand (helping them see
+  why they might do what they do), Reflect (what a possible reason
   they recognised means for their life) or Act (a change they want to
   try). For Reflect and Act, Zeph first invites them to start the stage;
   then each stage goes one step at a time.
@@ -3004,17 +3003,17 @@ journey_judging_prompt: |-
   "no" is only for the whole Journey: they don't want to go on with it at
   all. If they changed the topic and never answered the step, that is
   "brushed_off" ("avoided" at Origins), never "reached".
-  The Explore step is quiet: Zeph only asked about their life, and they
-  don't know about the possible reason. There, answer "no" only when they
-  say clearly they don't want to talk about that part of their life ("I
-  don't want to talk about my sister"). Give "time" or "not_now" there
+  The Get context step is quiet: Zeph only asked about their life, and
+  they don't know about the possible reason. There, answer "no" only when
+  they say clearly they don't want to talk about that part of their life
+  ("I don't want to talk about my sister"). Give "time" or "not_now" there
   only when Zeph asked whether to go on now or another time. Anything
-  else at Explore is "not_reached".
+  else at Get context is "not_reached".
   When unsure between two, pick the gentler one for them: "not_now" over
   "no", "not_reached" over "brushed_off", "avoided" over "not_reached" at
   Origins.
 
-  For a step they reached, or a Validate ending, also give "outcome": what
+  For a step they reached, or an Explore it together ending, also give "outcome": what
   they said at that step, in their own words, copied exactly from one of
   their messages (one or two sentences that show what they got to, e.g.
   "it's always Dave, and honestly my mum too"). Never reword it, join
@@ -3047,16 +3046,22 @@ journey_judging_prompt: |-
   - "Try and follow up" is "reached" when they say how a try went, even
     "didn't manage it"; its outcome is their words about it.
 
-  The Understand steps. Judge them only against the step's Exit criteria
-  given with the item, written by a person, never your own idea of what
-  counts. Read the whole Conversation: people often settle it in ordinary
-  chat after Zeph moved on to something else, and that counts the same.
-  - "Share" is "reached" when they said yes to hearing the possible reason;
-    its outcome is their yes.
-  - "Validate" (does the possible reason fit them?) ends one of three
-    ways, never "reached":
-    - "recognised": it fits them, tied to a real moment of their life; the
-      outcome is the words tying it to that moment.
+  The Understand steps. Zeph's Journey check already judged every turn
+  that was on the Journey, before Zeph replied. You judge only what they
+  said on Casual turns: their messages listed under "Their messages on
+  Casual turns". People often settle it in ordinary chat after Zeph moved
+  on to something else, and that counts. Never judge an Understand item
+  from a message not in that list; with none listed, answer "not_reached"
+  unless they said "no", "not now", a time, or brushed it off. Judge only
+  against the step's Exit criteria given with the item, written by a
+  person, never your own idea of what counts.
+  - "Share" is never "reached" here: only Zeph saying the possible reason
+    reaches it. Answer "not_reached" unless they said "no", "not now", a
+    time, or brushed it off.
+  - "Explore it together" (seeing whether the possible reason fits them)
+    ends one of three ways, never "reached":
+    - "recognised": they show they see it in their own life; the outcome
+      is the words tying it to a real moment of their life.
     - "revised": part of it doesn't fit. They rarely say so outright: a real
       moment they told that goes against a named part of it, or two or
       more of their own words against the same part, is "revised", not
@@ -3064,14 +3069,7 @@ journey_judging_prompt: |-
     - "rejected": it isn't them at all; the outcome is the words saying so.
     Still unsure ("hmm, not sure"), or nothing settled yet, is
     "not_reached". A bare "yes" or "maybe" is never "recognised".
-    With "recognised", also give "points": the Recognition points they
-    showed in this Conversation, judged only by Recognise's Exit criteria
-    given with the item ("understands" is point 1, "recognises" point 2,
-    "connects" point 3). You are told which are met already; list only
-    ones met in this Conversation, each with its own "quote", copied word
-    for word from one of their messages, and a one-line "note". List a
-    point only when you are sure; [] otherwise.
-  - "Recognise" is never "reached": its Recognition points decide it.
+  - "Aware" is never "reached".
   When unsure at an Understand step, answer "not_reached": a step settled
   too early is worse than one judged again later.
 
@@ -3085,9 +3083,7 @@ journey_judging_prompt: |-
        "time": "YYYY-MM-DD HH:MM" | null, "outcome": "..." | null,
        "note": "..." | null, "practice": "..." | null,
        "plan": {"when": "...", "where": "...", "how_often": "...",
-                "follow_up_times": ["YYYY-MM-DD HH:MM"]} | null,
-       "points": [{"point": "understands" | "recognises" | "connects",
-                   "quote": "...", "note": "..."}]}
+                "follow_up_times": ["YYYY-MM-DD HH:MM"]} | null}
     ]
   }
 

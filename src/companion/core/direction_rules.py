@@ -11,7 +11,7 @@ the Journey kept open while code goes Casual because they are upset.
 """
 
 import json
-from collections.abc import Collection, Mapping, Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
 from datetime import date, datetime
 from enum import StrEnum
@@ -19,7 +19,6 @@ from typing import Any
 from uuid import UUID, uuid4
 
 from companion.core.journey_rules import (
-    STEP_NAMES,
     awaits_invitation,
     is_direct_ask_journey,
     is_out_of_reach,
@@ -102,6 +101,7 @@ NO_FORMULATION_NAMES: Mapping[JourneyStage, str] = {
     JourneyStage.ACT: "A change they want to make",
 }
 DIRECT_ASK_JOURNEY_DIRECTIONS = frozenset({Direction.UNDERSTAND, Direction.ACT})
+JOURNEY_ANSWER = "journey"
 STAGE_DIRECTIONS: Mapping[JourneyStage, Direction] = {
     JourneyStage.UNDERSTAND: Direction.UNDERSTAND,
     JourneyStage.REFLECT: Direction.REFLECT,
@@ -115,11 +115,9 @@ class ListingFacts:
 
     Attributes:
         names: Each Journey's short plain name, by Journey ID.
-        ready_ids: The Journeys whose Formulation is ready to share.
     """
 
     names: Mapping[UUID, str]
-    ready_ids: Collection[UUID] = frozenset()
 
 
 @dataclass(frozen=True)
@@ -133,7 +131,6 @@ class ListedJourney:
         stage: Its stage.
         step: Its next step.
         status: Active or paused (by brush-offs).
-        ready: Whether its Formulation is ready to share.
         awaits_invitation: Whether it is a Reflect or Act Journey not
             started yet, waiting for its stage invitation, which its Stage
             Planner asks.
@@ -154,7 +151,6 @@ class ListedJourney:
     stage: JourneyStage
     step: JourneyStepName
     status: JourneyStatus
-    ready: bool
     awaits_invitation: bool
     follow_up_due: bool = False
     direct_ask: bool = False
@@ -301,7 +297,7 @@ def journeys_to_list(
 
     Args:
         journeys: The User's Journeys.
-        facts: Their names, and which are ready to share.
+        facts: Their names.
         tier: The User's Tier.
         now: The current time.
         cap_reached: Whether Zeph used up its Journey asks for the week.
@@ -325,7 +321,6 @@ def journeys_to_list(
             stage=journey.stage,
             step=step.step,
             status=journey.status,
-            ready=journey.id in facts.ready_ids,
             awaits_invitation=awaits_invitation(journey),
             follow_up_due=step.scheduled_at is not None and step.scheduled_at <= now,
             direct_ask=is_direct_ask_journey(journey),
@@ -909,8 +904,12 @@ def read_director_choice(
 ) -> DirectionChoice | None:
     """Read and check the Director's answer.
 
+    The Director picks Casual or a Journey; the Journey's stage is code's
+    to know. An answer that names the stage instead of "journey" (the
+    prompt before the Journey Manager, ADR-0051) still reads.
+
     Args:
-        answer: The model's answer, e.g. {"direction": "reflect",
+        answer: The model's answer, e.g. {"direction": "journey",
             "journey": 1, "reason": "..."}, or {"direction": "act",
             "direct_ask": true, "journey": null, "reason": "..."}.
         listed: The Journeys it was shown.
@@ -920,9 +919,10 @@ def read_director_choice(
     Returns:
         The choice, with "drift" true only when the answer says so; None
         when it can't be read, names no known Direction, picks a Direct ask
-        it wasn't offered, or picks a stage with a Journey it wasn't shown
-        or of another stage. The Understand Journey of a Direct ask picked
-        is a Direct ask on that Journey.
+        it wasn't offered, picks a Journey it wasn't shown, or names a
+        stage other than the Journey's. A Direct ask answered with
+        "journey" reads as one answered with "act". The Understand Journey of a Direct
+        ask put off is a Direct ask on that Journey.
     """
     parsed = read_object(answer)
     if parsed is None:
@@ -930,13 +930,17 @@ def read_director_choice(
     raw_reason = parsed.get("reason")
     reason = raw_reason.strip() if isinstance(raw_reason, str) else ""
     raw_direction = parsed.get("direction")
+    drift = parsed.get("drift") is True
+    number = parsed.get("journey")
+    if raw_direction == JOURNEY_ANSWER and parsed.get("direct_ask") is not True:
+        return journey_choice(number, listed, reason, drift)
+    if raw_direction == JOURNEY_ANSWER:
+        raw_direction = Direction.ACT.value
     if raw_direction not in {direction.value for direction in Direction}:
         return None
     direction = Direction(raw_direction)
-    drift = parsed.get("drift") is True
     if direction == Direction.CASUAL:
         return DirectionChoice(Direction.CASUAL, None, reason, drift)
-    number = parsed.get("journey")
     if parsed.get("direct_ask") is True:
         if not may_direct_ask or direction != Direction.ACT:
             return None
@@ -950,18 +954,42 @@ def read_director_choice(
             reason,
             direct_ask=True,
         )
+    picked = journey_choice(number, listed, reason, drift)
+    if picked is None:
+        return None
+    if picked.direct_ask:
+        return picked if direction in DIRECT_ASK_JOURNEY_DIRECTIONS else None
+    return picked if picked.direction == direction else None
+
+
+def journey_choice(
+    number: object, listed: Sequence[ListedJourney], reason: str, drift: bool
+) -> DirectionChoice | None:
+    """Make the choice of one listed Journey, on its stage.
+
+    Args:
+        number: The Journey's number, as the Director gave it.
+        listed: The Journeys it was shown.
+        reason: Its one-line reason.
+        drift: Whether it said the latest message drifted.
+
+    Returns:
+        The Journey's stage Direction; for the Understand Journey of a
+        Direct ask put off, a Direct ask on it. None when the number isn't
+        a listed Journey's.
+    """
     if isinstance(number, bool) or not isinstance(number, int):
         return None
     picked = next((item for item in listed if item.number == number), None)
     if picked is None:
         return None
-    if picked.direct_ask and direction in DIRECT_ASK_JOURNEY_DIRECTIONS:
+    if picked.direct_ask:
         return DirectionChoice(
             Direction.ACT, picked.journey_id, reason, direct_ask=True
         )
-    if STAGE_DIRECTIONS[picked.stage] != direction:
-        return None
-    return DirectionChoice(direction, picked.journey_id, reason, drift)
+    return DirectionChoice(
+        STAGE_DIRECTIONS[picked.stage], picked.journey_id, reason, drift
+    )
 
 
 def turns_held(current: DirectionRecord | None, choice: DirectionChoice) -> int:
@@ -1006,8 +1034,8 @@ def held_back_record(
             back without one.
 
     Returns:
-        The record as Casual, its reason naming the hold-back and the
-        Director's reason.
+        The record as Casual, marked held back, its reason naming the
+        hold-back and the Director's reason.
     """
     reason = (
         f"Stage Planner held back ({not_now_reason.value})"
@@ -1029,6 +1057,7 @@ def held_back_record(
         held_journey_id=(
             None if not_now_reason == NotNowReason.ASKED_TO_STOP else record.journey_id
         ),
+        held_back=True,
     )
 
 
@@ -1039,13 +1068,13 @@ def describe_listed_journey(item: ListedJourney) -> str:
         item: The listed Journey.
 
     Returns:
-        E.g. "[1] Saying yes before checking: Reflect, step Meaning,
-        active, not started yet: ...", never the step's goal or details.
+        E.g. "[1] Saying yes before checking: Reflect, active, not started
+        yet: ...", never its step: the Journey Manager keeps where a
+        Journey is.
     """
     notes = [
         note
         for note, applies in (
-            ("ready to share", item.ready),
             (AWAITS_INVITATION_NOTE, item.awaits_invitation),
             (
                 "Follow-up due at the time they agreed (switch to it at the "
@@ -1067,8 +1096,8 @@ def describe_listed_journey(item: ListedJourney) -> str:
         else item.status.value
     )
     return (
-        f"[{item.number}] {item.name}: {item.stage.value.capitalize()}, step "
-        f"{STEP_NAMES[item.step]}, {', '.join([status, *notes])}."
+        f"[{item.number}] {item.name}: {item.stage.value.capitalize()}, "
+        f"{', '.join([status, *notes])}."
     )
 
 

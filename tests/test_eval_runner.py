@@ -3465,11 +3465,8 @@ def test_a_conversation_director_case_runs_the_call_alone_on_the_real_input(
         "Current Direction: Reflect on Saying yes before checking, held 2 turns"
         in shown
     )
-    assert "[1] Saying yes before checking: Reflect, step Origins, active." in shown
-    assert (
-        "[2] Going quiet in arguments: Understand, step Share, active, "
-        "ready to share." in shown
-    )
+    assert "[1] Saying yes before checking: Reflect, active." in shown
+    assert "[2] Going quiet in arguments: Understand, active." in shown
     assert "Latest message:" in shown
     assert "Person: probably. my dad had a temper" in shown
 

@@ -1,6 +1,6 @@
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
-from uuid import UUID, uuid4
+from uuid import uuid4
 
 from companion.core.direction_rules import (
     KEPT_DRIFTING_REASON,
@@ -16,28 +16,16 @@ from companion.core.direction_rules import (
     ongoing_journey_id,
     pick_held_journey_id,
 )
-from companion.core.held_journeys import (
-    AnsweredAsk,
-    answered_on_journey,
-    describe_held_journey_for_casual_planner,
-)
 from companion.core.journey_rules import new_journey, schedule_step, start_step
 from companion.core.models import (
-    ConversationMessage,
     Direction,
     JourneyStage,
-    JourneyStepName,
-    MessageDirection,
-    MessageKind,
-    StagePlan,
-    StagePlanForm,
     Tier,
 )
 from tests.test_direction_rules import listed, record
 
 NOW = datetime(2026, 12, 10, 12, 0, tzinfo=UTC)
 USER_ID = uuid4()
-CONVERSATION_ID = uuid4()
 
 
 def casual(reason: str = OVERWHELMED_REASON) -> DirectionChoice:
@@ -190,95 +178,3 @@ def test_the_director_is_told_the_held_journey_was_paused_because_they_were_upse
     assert "upset" in note
     assert describe_held_journey_for_director(uuid4(), items) == ""
     assert describe_held_journey_for_director(None, items) == ""
-
-
-def message(text: str, incoming: bool) -> ConversationMessage:
-    """A saved text in the Conversation."""
-    return ConversationMessage(
-        id=uuid4(),
-        conversation_id=CONVERSATION_ID,
-        direction=MessageDirection.INCOMING if incoming else MessageDirection.OUTGOING,
-        kind=MessageKind.TEXT,
-        content=text,
-        sent_at=NOW,
-    )
-
-
-def plan(journey_id: UUID, message_id: UUID, aim: str) -> StagePlan:
-    """An Explore it together Stage Plan made for a User message."""
-    return StagePlan(
-        id=uuid4(),
-        user_id=USER_ID,
-        journey_id=journey_id,
-        conversation_id=CONVERSATION_ID,
-        message_id=message_id,
-        step=JourneyStepName.EXPLORE_TOGETHER,
-        form=StagePlanForm(step_aim=aim),
-        made_at=NOW,
-    )
-
-
-def test_each_ask_on_the_journey_is_paired_with_what_they_answered() -> None:
-    journey_id = uuid4()
-    first = message("they never check in after", True)
-    heard = message("always you starting it, huh", False)
-    asked = message("what would you want them to give you?", False)
-    answer = message("just to feel like I matter to them", True)
-    more = message("you know?", True)
-    second_asked = message("that makes sense", False)
-    upset = message("so fucked yo", True)
-    messages = [first, heard, asked, answer, more, second_asked, upset]
-    plans = [
-        plan(journey_id, first.id, "Ask what they want the catch-ups to give them."),
-        plan(uuid4(), answer.id, "Another Journey's ask."),
-        plan(journey_id, more.id, "Check the point fits."),
-    ]
-
-    answered = answered_on_journey(journey_id, plans, messages)
-
-    assert answered == [
-        AnsweredAsk(
-            "Ask what they want the catch-ups to give them.",
-            "just to feel like I matter to them / you know?",
-        ),
-        AnsweredAsk("Check the point fits.", "so fucked yo"),
-    ]
-
-
-def test_long_asks_and_answers_are_cut_short() -> None:
-    journey_id = uuid4()
-    first = message("they never check in", True)
-    asked = message("what do you want?", False)
-    answer = message("a" * 500, True)
-
-    [answered] = answered_on_journey(
-        journey_id, [plan(journey_id, first.id, "b" * 500)], [first, asked, answer]
-    )
-
-    assert answered == AnsweredAsk("b" * 160, "a" * 200)
-
-
-def test_the_casual_planner_note_names_the_open_step_and_what_they_answered() -> None:
-    note = describe_held_journey_for_casual_planner(
-        "Friends who pull back",
-        JourneyStage.UNDERSTAND,
-        JourneyStepName.EXPLORE_TOGETHER,
-        [AnsweredAsk("Ask what they want from friends.", "to feel I matter")],
-    )
-
-    assert "Friends who pull back" in note
-    assert "Understand" in note
-    assert "Explore it together" in note
-    assert '- Ask what they want from friends. They said: "to feel I matter"' in note
-    assert "don't ask again" in note.lower()
-
-
-def test_the_casual_planner_note_without_answers_says_so() -> None:
-    note = describe_held_journey_for_casual_planner(
-        "Friends who pull back",
-        JourneyStage.UNDERSTAND,
-        JourneyStepName.EXPLORE_TOGETHER,
-        [],
-    )
-
-    assert "None in this Conversation." in note

@@ -225,7 +225,6 @@ def test_the_conversation_director_cases_cover_each_listing_rule() -> None:
     }
     journeys = [journey for case in cases for journey in case.journeys]
     assert any(journey.overdue for journey in journeys)
-    assert any(journey.ready for journey in journeys)
     assert any(journey.invited for journey in journeys)
     assert any(journey.status == JourneyStatus.PAUSED for journey in journeys)
     for case in cases:

@@ -1,3 +1,8 @@
+"""The Journey Manager: the Due Journey, and Casual turns that leave Journeys alone.
+
+ADR-0046, ADR-0051. Times are UTC, the test User's own time zone.
+"""
+
 from datetime import timedelta
 from uuid import UUID
 
@@ -38,6 +43,8 @@ from tests.test_journeys import World, world
 from tests.test_understand_stage_planner import (
     FITS,
     at_explore_together,
+    latest_turn,
+    planner_sees,
     reply_told,
     step_status,
     stored_journey,
@@ -260,3 +267,51 @@ def test_a_started_journey_is_carried_on_at_the_first_opening_of_a_conversation(
     chat(world, "sure, go on", director_answer("reflect", 1, "Holding it."))
 
     assert RE_ANCHOR_NOTE not in reply_told(world)
+
+
+def journey_asks(world: World) -> int:
+    """How many Journey asks are kept, in every Conversation."""
+    with world.engine.connect() as connection:
+        return connection.execute(
+            text("SELECT count(*) FROM journey_asks")
+        ).scalar_one()
+
+
+def test_casual_turns_leave_the_journey_alone_and_going_on_plans_from_its_state(
+    world: World,
+) -> None:
+    _, journey_id = at_explore_together(world)
+
+    chat(world, "Morning, I'm sick", director_answer("casual", None, "Just care."))
+
+    assert "journey_check" not in latest_turn(world)
+    assert "understand_stage_planner" not in latest_turn(world)
+    casual_input = world.chat_model.casual_planner_calls[-1].history[0].text
+    assert PLEASING_HYPOTHESIS not in casual_input
+    assert "Explore it together" not in casual_input
+    assert journey_asks(world) == 0
+    assert step_status(
+        stored_journey(world, journey_id), JourneyStepName.EXPLORE_TOGETHER
+    ) == (JourneyStepStatus.PENDING)
+
+    chat(
+        world,
+        "Nah I'm good to go on",
+        director_answer("journey", 1, "They want to go on."),
+        stage_plan_answer("Carry on from where it was."),
+    )
+
+    turn = latest_turn(world)
+    assert turn.index("journey_check") < turn.index("understand_stage_planner")
+    assert "Understand, state Explore it together." in planner_sees(world)
+    on_journey = directions(world)[-1]
+    assert (on_journey["direction"], on_journey["journey_id"]) == (
+        "understand",
+        journey_id,
+    )
+    assert journey_asks(world) == 1
+
+    chat(world, "anyway, soup time", director_answer("casual", None, "Moved on."))
+
+    assert "understand_stage_planner" not in latest_turn(world)
+    assert journey_asks(world) == 1

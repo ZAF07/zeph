@@ -11,7 +11,7 @@ Conversation on that Journey (`ConversationService`).
 
 from collections.abc import Sequence
 
-from companion.core.due_journeys import DueJourney
+from companion.core.journey_manager import DueJourney
 from companion.core.journey_rules import STEP_NAMES, is_started, next_step
 from companion.core.models import (
     CheckInKind,

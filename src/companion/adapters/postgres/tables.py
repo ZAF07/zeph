@@ -389,6 +389,7 @@ directions = Table(
         ForeignKey("journeys.id", ondelete="SET NULL"),
         index=True,
     ),
+    Column("held_back", Boolean, nullable=False, server_default="false"),
 )
 
 direct_asks = Table(
