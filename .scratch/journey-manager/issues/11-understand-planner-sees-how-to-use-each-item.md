@@ -44,3 +44,12 @@ Zeph's reply:
 > What were you hoping they'd do when you hit send? And honestly — what were you expecting?
 
 **Worth your eye:** the plan's point is close to the wording of Rejection sensitivity's first example ("When part of you is already braced for a no, a silence like that can land as proof, so the hurt comes fast. It might mean that, or it might mean something else. What did you expect her to say before you sent it?"). The reply rephrased it in Zeph's own voice, but the planner leaned on the example's words, which is the copying risk Q11 named. Issue 07's replay is the place to see how often it happens; if it does, the examples could be made more varied (09/10) or the prompt line made firmer. The planner also called the User "he" with no reason to; that's the model, not this change.
+
+**Re-check after the rebase onto issue 09 (08:28–08:36 UTC, 16:28–16:36 SGT).** Rebuilt the worktree backend on the rebased branch. The six calibration items on main are exactly the ones the run above used (each item's example Moves match the published v2 rows), so the run above already used the merged data. After the review fix (the look-alike line holds only when Get curious is one of the state's Moves), the final prompt text was loaded into the worktree database and two more messages sent:
+
+- Run Tester, same Journey: "honestly I was hoping someone would say congrats. I guess I always expect them to not care. it is the same with my family tbh". The Journey check moved it to Aware, so code wrote the summary and no planner was called (as designed).
+- Run Tester B, a new Journey on the same item, not yet shared: "my friends group chat went quiet again. I posted about my new job and nobody even reacted. they obviously think I am boring". The Journey check moved it to Share; the planner was offered only Synthesise and planned the permission ask, with no look-alike question (it may not ask one at Share). Its input showed [1] Rejection sensitivity and [2] Mind-reading with examples and look-alike questions, and [3] The loneliness loop and [4] Emotional reasoning without them. The reply input had none of the new fields. Zeph:
+
+> That stings. You finally have something good to tell them and it just... lands in silence. Ugh.
+>
+> And "they obviously think I'm boring" — that's a pretty big jump from no reactions on one message, no? I've noticed a thing or two about how this plays out with that group chat for you. Want to hear what I think?
