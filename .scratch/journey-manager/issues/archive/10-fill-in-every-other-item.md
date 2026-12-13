@@ -150,3 +150,21 @@ Sent back (round 1: all 9; all PASS in round 2):
 **Caveat (local only):** the worktree backend loads the dev-only knowledge seed (`LOAD_KNOWLEDGE_SEED=true`), which stores two DOIs the pipeline already holds in a different letter case, so `./kp approve` here reports "2 duplicate source DOIs". Production never loads that seed; this issue doesn't touch it.
 
 **Production** gets all 83 items on its next deploy: each becomes one new published version with its fit unchanged.
+
+## Completion
+
+- Completed: 2026-12-13
+- Commit: cd81b29e (merge into main: "Merge journey-manager issue 10: every other knowledge item gains examples and look-alike questions")
+- Branch commits (`worktree-journey-manager-10-fill-items`):
+  - 3ba54b38 Issue 10: batch 1 approved (11 constructs gain examples and look-alike questions); batch plan
+  - 4d8983ad Issue 10: batch 2 approved (2 constructs, 9 mechanisms gain examples and look-alike questions)
+  - 8e086de1 Issue 10: batch 3 approved (10 mechanisms gain examples and look-alike questions)
+  - a7ae8dda Issue 10: batch 4 approved (12 concepts gain examples and look-alike questions, owner's standing approval); batches 1-3 noted in the issue
+  - 2e32a5b5 Issue 10: batch 5 approved (12 concepts gain examples and look-alike questions, owner's standing approval)
+  - 69947586 Issue 10: batch 6 approved (9 practices gain examples and look-alike questions, owner's standing approval)
+  - 7c170ac4 Issue 10: batch 7 approved (9 practices gain examples and look-alike questions, owner's standing approval)
+  - 81eca54b Issue 10: batch 8 approved (last 9 practices gain examples and look-alike questions, owner's standing approval); all 89 items now hold both fields; batches 4-7 noted in the issue
+  - b0271ba6 Issue 10: review fixes (no research credits in three good replies, per item-craft; batch 8 notes and post-rebase hashes in the issue)
+  - 93c3d3f9 Issue 10: completed and archived with evidence; CONTEXT.md and ADR-0051 record every item holding examples and look-alike questions
+- Full suite after the rebase (one run): 3789 passed, exit 0.
+- Production gets all 83 items on its next deploy (the backend loads approved knowledge on start); each becomes one new published version, its fit unchanged.
