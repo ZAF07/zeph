@@ -5,7 +5,7 @@ from tests.fakes import director_answer, stage_plan_answer, understanding_answer
 from tests.telegram_helpers import send_to_webhook, telegram_text_update
 from tests.test_conversation_director import directions, director_sees
 from tests.test_journeys import World, world
-from tests.test_understand_stage_planner import at_validate, say
+from tests.test_understand_stage_planner import at_explore_together, say
 
 __all__ = ["world"]
 
@@ -31,7 +31,7 @@ def casual_planner_sees(world: World) -> str:
 def test_being_upset_mid_validate_holds_the_journey_and_a_calm_message_goes_back(
     world: World,
 ) -> None:
-    _, journey_id = at_validate(world)
+    _, journey_id = at_explore_together(world)
     say(world, "they never check in after meetups", stage_plan_answer(ASK))
     say(world, ANSWER, stage_plan_answer("Check the point fits them."))
     director_calls = len(world.chat_model.director_calls)
@@ -47,8 +47,9 @@ def test_being_upset_mid_validate_holds_the_journey_and_a_calm_message_goes_back
     assert held["drift_count"] == 0
     planner_input = casual_planner_sees(world)
     assert "A Journey is held open" in planner_input
-    assert "step Validate" in planner_input
-    assert f'- {ASK} They said: "{ANSWER}"' in planner_input
+    assert "ask nothing about it" in planner_input
+    assert "Explore it together" not in planner_input
+    assert ASK not in planner_input
 
     upset(world, "I just can't with them")
 
@@ -74,7 +75,7 @@ def test_being_upset_mid_validate_holds_the_journey_and_a_calm_message_goes_back
 
 
 def test_a_calm_casual_reply_keeps_the_journey_held_and_due(world: World) -> None:
-    _, journey_id = at_validate(world)
+    _, journey_id = at_explore_together(world)
     say(world, "they never check in after meetups", stage_plan_answer(ASK))
     upset(world, "So fucked yo")
 

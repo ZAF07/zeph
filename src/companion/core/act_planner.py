@@ -38,8 +38,12 @@ from companion.core.direction_rules import (
     describe_drift_for_planner,
     journey_name,
 )
-from companion.core.formulation_rules import count_evidence_by_formulation
+from companion.core.formulation_rules import (
+    count_evidence_by_formulation,
+    hypothesis_with_scope,
+)
 from companion.core.journey_evidence import WITH_CONTEXT
+from companion.core.journey_manager import JourneyManager
 from companion.core.journey_rules import (
     EXIT_CRITERIA_SETTINGS,
     STEP_GOALS,
@@ -52,9 +56,7 @@ from companion.core.journey_rules import (
     step_terms_of,
 )
 from companion.core.journeys import (
-    JourneySteering,
     formulations_by_id,
-    journey_cap_reached,
     journey_names,
 )
 from companion.core.json_answer import read_json_object
@@ -117,12 +119,14 @@ from companion.core.stage_planner import (
     re_anchor_note,
     read_stage_plan_form,
     record_invitation_reply,
+    save_stage_plan,
     stage_moves,
 )
 from companion.core.understanding import (
     describe_understanding,
     newest_incoming_message_id,
 )
+from companion.core.undo_log import UndoLog
 from companion.core.usage import UsageRecordingChatModel
 
 logger = logging.getLogger(__name__)
@@ -315,7 +319,7 @@ def describe_for_act_planner(
     earlier_lines = "\n".join(format_earlier_stage_plan(plan) for plan in earlier)
     notes_part = f"{step_notes}\n" if step_notes else ""
     reason = (
-        f"The possible reason it is about: {formulation.hypothesis}"
+        f"The possible reason it is about: {hypothesis_with_scope(formulation)}"
         if formulation is not None
         else "The possible reason it is about: none; they asked for practices."
     )
@@ -420,7 +424,9 @@ def act_reply_brief(
         f"This reply's aim: {form.step_aim}",
     ]
     if formulation is not None:
-        lines.append(f"The possible reason they recognised: {formulation.hypothesis}")
+        lines.append(
+            f"The possible reason they recognised: {hypothesis_with_scope(formulation)}"
+        )
     if re_anchor is not None:
         lines.append(re_anchor)
     if inviting:
@@ -646,7 +652,7 @@ class ActStagePlanner:
         self._clock = clock
         self._direct_ask = direct_ask
         self._step_reader = ActStepReader(repositories, embedder)
-        self._steering = JourneySteering(repositories, clock)
+        self._journey_manager = JourneyManager(repositories, clock)
 
     def plan(
         self,
@@ -656,6 +662,7 @@ class ActStagePlanner:
         saved: SavedMemory,
         journey_id: UUID,
         reminded: Sequence[RemindedThread],
+        undo_log: UndoLog,
         drift: DriftAction = DriftAction.NONE,
         director_reason: str = "",
         promised_topic: str = "",
@@ -675,6 +682,7 @@ class ActStagePlanner:
             saved: The User's saved memory, read for this reply.
             journey_id: The Act Journey the Director picked.
             reminded: The Life Threads in mind.
+            undo_log: Takes back what the plan saves if the reply is dropped.
             drift: What the reply does about a Drift: pull them back, or,
                 past the limit, ask whether to go on now or another time
                 (with no model call).
@@ -705,14 +713,21 @@ class ActStagePlanner:
             journey,
             snapshot.tier,
             now,
-            journey_cap_reached(self._repositories, snapshot, now),
+            self._journey_manager.cap_reached(snapshot, now),
             snapshot.user.check_ins.is_paused_at(now),
         )
         names = journey_names(journeys, formulations)
         name = journey_name(JourneyStage.ACT, names.get(journey.id))
         if drift == DriftAction.ASK_TO_GO_ON:
             return plan_ask_to_go_on(
-                self._repositories, understanding, recent, journey, name, now, terms
+                self._repositories,
+                understanding,
+                recent,
+                journey,
+                name,
+                now,
+                undo_log,
+                terms,
             )
         moves = act_moves(snapshot, self._repositories.moves.list_all())
         practices = self._step_reader.practices_for(
@@ -766,7 +781,7 @@ class ActStagePlanner:
             form=form or StagePlanForm(step_aim=FALLBACK_AIM),
             made_at=now,
         )
-        self._repositories.stage_plans.add(stage_plan)
+        save_stage_plan(self._repositories, stage_plan, undo_log)
         return PlannedStage(
             stage_plan=stage_plan,
             brief=act_reply_brief(
@@ -800,7 +815,9 @@ class ActStagePlanner:
             conversation_id: The Conversation it was sent in.
             planned: What the planner planned for the reply.
         """
-        if record_invitation_reply(self._steering, snapshot, conversation_id, planned):
+        if record_invitation_reply(
+            self._journey_manager, snapshot, conversation_id, planned
+        ):
             return
         self._record_step(
             snapshot, conversation_id, planned.step_terms, planned.stage_plan.step
@@ -856,7 +873,7 @@ class ActStagePlanner:
                 journey,
                 snapshot.tier,
                 now,
-                journey_cap_reached(self._repositories, snapshot, now),
+                self._journey_manager.cap_reached(snapshot, now),
                 snapshot.user.check_ins.is_paused_at(now),
             )
             if journey is not None
@@ -988,7 +1005,7 @@ class ActStagePlanner:
         """
         if terms is None or terms.step.step != step:
             return
-        self._steering.record_taken(
+        self._journey_manager.record_taken(
             snapshot,
             conversation_id,
             terms,

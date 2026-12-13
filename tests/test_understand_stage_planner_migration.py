@@ -1,5 +1,3 @@
-from typing import Any
-
 from sqlalchemy import text
 
 from tests.fakes import stage_plan_answer
@@ -7,21 +5,6 @@ from tests.test_journeys import World, rows, world
 from tests.test_understand_stage_planner import say, understand_journey
 
 __all__ = ["world"]
-
-
-def test_the_new_settings_load_with_their_starting_values(
-    seeded_settings: dict[str, Any],
-) -> None:
-    assert seeded_settings["understand_stage_moves"] == [
-        "Get curious",
-        "Mirror",
-        "Reframe",
-        "Offer a perspective",
-    ]
-    assert '"check_step_exit"' in seeded_settings["understand_stage_planner_prompt"]
-    assert '"result"' in seeded_settings["step_check_prompt"]
-    assert seeded_settings["understand_stage_planner_model"]
-    assert seeded_settings["step_check_model"]
 
 
 def test_a_deleted_journey_takes_its_stage_plans_with_it(world: World) -> None:

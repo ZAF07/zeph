@@ -15,6 +15,7 @@ from companion.core.direction_rules import (
 )
 from companion.core.gap_notes import describe_gap_notes_for
 from companion.core.journey_evidence import WITH_CONTEXT, describe_evidence
+from companion.core.journey_manager import JourneyManager
 from companion.core.journey_rules import (
     STEP_NAMES,
     OfferedStep,
@@ -22,8 +23,8 @@ from companion.core.journey_rules import (
     is_started,
     next_step,
 )
-from companion.core.journeys import JourneySteering, step_notes
-from companion.core.json_answer import read_json_object
+from companion.core.journeys import step_notes
+from companion.core.json_answer import read_json_object, read_text
 from companion.core.models import (
     ChatLine,
     ChatRole,
@@ -41,6 +42,7 @@ from companion.core.models import (
     Setting,
     StagePlan,
     StagePlanForm,
+    TheirYes,
     Understanding,
     UserSnapshot,
 )
@@ -58,6 +60,7 @@ from companion.core.understanding import (
     is_whole_number,
     newest_incoming_message_id,
 )
+from companion.core.undo_log import UndoLog
 from companion.core.usage import UsageRecordingChatModel
 
 EARLIER_PLANS_SHOWN = 10
@@ -320,6 +323,24 @@ def plan_or_hold_back(
     return HeldBack(journey_id, None)
 
 
+def is_usable_when_asked_again(retried: StagePlanForm | None, must_move: bool) -> bool:
+    """Say whether a plan asked for once more, after a code rule, may be used.
+
+    Args:
+        retried: The second plan; None when the call failed or can't be read.
+        must_move: Whether code holds the plan to moving the step.
+
+    Returns:
+        False when there is none, it holds the Journey back, or it doesn't
+        move the step when it must.
+    """
+    return (
+        retried is not None
+        and retried.not_now_reason is None
+        and (not must_move or moves_the_step(retried))
+    )
+
+
 def read_not_now_reason(value: object) -> NotNowReason | None:
     """Read a Stage Planner's "not now" reason, keeping only a valid one.
 
@@ -396,6 +417,11 @@ class PlannedStage:
         step_terms: The terms its step may be taken on (an agreed time
             come or to come, or only if they raise it); None when the
             planner keeps no such terms.
+        their_yes: At Understand's Share, their yes to hearing the
+            possible reason, which the reply says; Share is reached once it
+            was sent. None otherwise.
+        left_inconclusive: Whether the reply says an Understand Journey is
+            left Inconclusive, so no state is kept as raised once sent.
     """
 
     stage_plan: StagePlan
@@ -405,6 +431,8 @@ class PlannedStage:
     summed_up: Formulation | None = None
     offered_journey: Journey | None = None
     step_terms: OfferedStep | None = None
+    their_yes: TheirYes | None = None
+    left_inconclusive: bool = False
 
 
 def re_anchor_note(
@@ -499,6 +527,7 @@ def format_earlier_stage_plan(stage_plan: StagePlan) -> str:
     point = f" Knowledge point: {form.knowledge_point}" if form.knowledge_point else ""
     check = "yes" if form.check_step_exit else "no"
     asked = ", asked a question" if form.asks_question else ""
+    asked += ", shared the possible reason" if form.shares_reason else ""
     return (
         f"- {STEP_NAMES[stage_plan.step]}: {form.step_aim}{read}{point} "
         f"(check: {check}{asked})."
@@ -538,8 +567,10 @@ def read_stage_plan_form(
 
     Returns:
         The form, with unknown Knowledge numbers, Moves and "not now"
-        reasons dropped, and the knowledge point and claims only when it
-        picked Knowledge; None when it can't be read or has no step aim.
+        reasons dropped, the knowledge point and claims only when it
+        picked Knowledge, and any Journey question it plans ("question":
+        {"text", "when": "now" or "later", "why", "queued"}); None when it
+        can't be read or has no step aim.
     """
     parsed = read_json_object(answer)
     if parsed is None:
@@ -548,6 +579,7 @@ def read_stage_plan_form(
     if not isinstance(step_aim, str) or not step_aim.strip():
         return None
     read = parsed.get("read")
+    topic = parsed.get("topic")
     numbers = parsed.get("knowledge")
     knowledge = tuple(
         dict.fromkeys(
@@ -557,6 +589,9 @@ def read_stage_plan_form(
         )
     )
     lookup = read_knowledge_lookup(parsed, dict(knowledge_entries))
+    question = parsed.get("question")
+    asked = question if isinstance(question, dict) else {}
+    queued = asked.get("queued")
     return StagePlanForm(
         step_aim=step_aim.strip(),
         read=read.strip() if isinstance(read, str) else "",
@@ -570,6 +605,12 @@ def read_stage_plan_form(
         knowledge_claims=lookup.claims if lookup else (),
         not_now_reason=read_not_now_reason(parsed.get("not_now_reason")),
         asks_question=parsed.get("asks_question") is True,
+        interprets=parsed.get("interprets") is True,
+        topic=topic.strip() if isinstance(topic, str) else "",
+        question=read_text(asked.get("text")) or "",
+        question_now=asked.get("when") == "now",
+        question_why=read_text(asked.get("why")) or "",
+        queued_question=queued if is_whole_number(queued) else None,
     )
 
 
@@ -641,6 +682,20 @@ def ask_to_go_on_brief(
     )
 
 
+def save_stage_plan(
+    repositories: Repositories, stage_plan: StagePlan, undo_log: UndoLog
+) -> None:
+    """Save a Stage Planner's form, to be taken back if its reply is dropped.
+
+    Args:
+        repositories: Where Stage Planner forms are stored.
+        stage_plan: The form to save.
+        undo_log: Takes the form back if the reply is dropped.
+    """
+    repositories.stage_plans.add(stage_plan)
+    undo_log.add(lambda: repositories.stage_plans.delete(stage_plan.id))
+
+
 def plan_ask_to_go_on(
     repositories: Repositories,
     understanding: Understanding,
@@ -648,6 +703,7 @@ def plan_ask_to_go_on(
     journey: Journey,
     name: str,
     now: datetime,
+    undo_log: UndoLog,
     step_terms: OfferedStep | None = None,
 ) -> PlannedStage | None:
     """Plan the reply that asks whether to go on, with no model call.
@@ -661,6 +717,7 @@ def plan_ask_to_go_on(
         journey: The Journey they drifted off.
         name: Its plain name.
         now: The current time.
+        undo_log: Takes the form back if the reply is dropped.
         step_terms: The terms its step may be taken on, for a Reflect
             Journey; None otherwise.
 
@@ -681,7 +738,7 @@ def plan_ask_to_go_on(
         form=StagePlanForm(step_aim=ASK_TO_GO_ON_AIM),
         made_at=now,
     )
-    repositories.stage_plans.add(stage_plan)
+    save_stage_plan(repositories, stage_plan, undo_log)
     return PlannedStage(
         stage_plan=stage_plan,
         brief=ask_to_go_on_brief(journey, name, understanding),
@@ -747,7 +804,7 @@ def describe_step_notes(
 
 
 def record_invitation_reply(
-    steering: JourneySteering,
+    journey_manager: JourneyManager,
     snapshot: UserSnapshot,
     conversation_id: UUID,
     planned: PlannedStage,
@@ -755,7 +812,7 @@ def record_invitation_reply(
     """Keep a sent reply on a Journey waiting for its stage invitation.
 
     Args:
-        steering: Keeps the invitation ask, and starts the step on a yes.
+        journey_manager: Keeps the invitation ask, and starts the step on a yes.
         snapshot: The User the reply went to.
         conversation_id: The Conversation it was sent in.
         planned: What the Reflect or Act Stage Planner planned.
@@ -768,7 +825,7 @@ def record_invitation_reply(
     """
     if not awaits_invitation(planned.journey):
         return False
-    steering.record_invitation(
+    journey_manager.record_invitation(
         snapshot, conversation_id, planned.journey, planned.stage_plan.form.starts_now
     )
     return True

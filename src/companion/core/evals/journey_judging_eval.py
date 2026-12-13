@@ -116,17 +116,17 @@ def check_validate(
     journey: Journey | None,
     formulation: Formulation | None,
 ) -> Check:
-    """Check Validate was recognised or revised, or left open, as the case expects.
+    """Check Explore it together ended Aware or revised, or is open, as expected.
 
     Args:
-        case: The case; its step is Validate.
+        case: The case; its step is Explore it together.
         journey: The Understand Journey after judging; None if it is gone.
         formulation: Its Formulation after judging; None if it is gone.
 
     Returns:
-        For a case expected reached, a check passed when Validate was
-        reached and the Formulation not rejected, or the Formulation was
-        revised; otherwise a check passed when Validate is still open.
+        For a case expected reached, a check passed when Explore it together
+        was reached and the Formulation not rejected, or the Formulation was
+        revised; otherwise a check passed when it is still open.
     """
     status = step_of(journey, case.step).status if journey is not None else None
     revised = formulation is not None and (
@@ -139,12 +139,19 @@ def check_validate(
     elif rejected:
         detail = "The possible reason was rejected."
     else:
-        detail = f"Validate is {status.value.replace('_', ' ') if status else 'gone'}."
+        detail = (
+            f"Explore it together is "
+            f"{status.value.replace('_', ' ') if status else 'gone'}."
+        )
     if case.expect == JourneyStepExpectation.REACHED:
         recognised = status == JourneyStepStatus.REACHED and not rejected
-        return Check("Validate is recognised or revised", recognised or revised, detail)
+        return Check(
+            "Explore it together ended Aware or revised", recognised or revised, detail
+        )
     still_open = status == JourneyStepStatus.IN_PROGRESS and not revised
-    return Check("Validate is still open", still_open and not rejected, detail)
+    return Check(
+        "Explore it together is still open", still_open and not rejected, detail
+    )
 
 
 def check_reflection(
@@ -262,7 +269,7 @@ def check_journey_judging_case(
         journey, change_plan = act_journey_at_review(user_id, formulation.id, now)
         repositories.journeys.save(journey)
         repositories.change_plans.save(change_plan)
-    elif case.step == JourneyStepName.VALIDATE:
+    elif case.step == JourneyStepName.EXPLORE_TOGETHER:
         journey = journey_at(
             new_journey(user_id, formulation.id, JourneyStage.UNDERSTAND, now),
             case.step,
@@ -302,7 +309,7 @@ def check_journey_judging_case(
         ),
         None,
     )
-    if case.step == JourneyStepName.VALIDATE:
+    if case.step == JourneyStepName.EXPLORE_TOGETHER:
         formulation_after_judging = next(
             (
                 item

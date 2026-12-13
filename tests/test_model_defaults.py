@@ -14,6 +14,8 @@ from companion.core.platform_settings import (
     FORMULATION_AT_ONCE_THINKING,
     FORMULATION_THINKING,
     GAP_MATCH_THINKING,
+    JOURNEY_CHECK_MODEL,
+    JOURNEY_CHECK_THINKING,
     JOURNEY_FOLLOW_UP_THINKING,
     JOURNEY_JUDGING_THINKING,
     KNOWLEDGE_FIT_CHECK_THINKING,
@@ -44,6 +46,9 @@ CLAUDE_MODELS = [
     "anthropic/claude-fable-5.2",
 ]
 
+SONNET = "anthropic/claude-sonnet-5.5"
+STARTS_ON_SONNET = {JOURNEY_CHECK_MODEL.key}
+
 THINKING_CALLS: list[Setting[bool]] = [
     UNDERSTANDING_THINKING,
     CASUAL_PLANNER_THINKING,
@@ -51,6 +56,7 @@ THINKING_CALLS: list[Setting[bool]] = [
     REFLECT_STAGE_PLANNER_THINKING,
     ACT_STAGE_PLANNER_THINKING,
     STEP_CHECK_THINKING,
+    JOURNEY_CHECK_THINKING,
     SAFEGUARD_THINKING,
     MEMORY_PROCESSING_THINKING,
     LIFE_MAP_THINKING,
@@ -96,10 +102,11 @@ def test_every_model_to_pick_has_a_price(seeded_settings: dict[str, Any]) -> Non
 @pytest.mark.parametrize(
     "service", CORE_SERVICES, ids=lambda service: service.model_key
 )
-def test_every_call_starts_on_the_current_model(
+def test_every_call_starts_on_the_current_model_but_the_journey_check(
     service: Any, seeded_settings: dict[str, Any]
 ) -> None:
-    assert seeded_settings[service.model_key] == CURRENT_MODEL
+    expected = SONNET if service.model_key in STARTS_ON_SONNET else CURRENT_MODEL
+    assert seeded_settings[service.model_key] == expected
 
 
 @pytest.mark.parametrize("setting", THINKING_CALLS, ids=lambda setting: setting.key)

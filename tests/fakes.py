@@ -581,6 +581,7 @@ def director_answer(
     reason: str = "Chatting.",
     drift: bool = False,
     direct_ask: bool = False,
+    leave_reason: str | None = None,
 ) -> str:
     """Write a Conversation Director answer.
 
@@ -591,6 +592,8 @@ def director_answer(
         reason: The one-line reason.
         drift: Whether the latest message drifted from the current stage.
         direct_ask: Whether it picks an Act Tier User's Direct ask.
+        leave_reason: For Casual while on a Journey, the reason to leave it,
+            e.g. "asked_to_stop"; None for none.
 
     Returns:
         The answer as JSON.
@@ -602,6 +605,7 @@ def director_answer(
             "direct_ask": direct_ask,
             "reason": reason,
             "drift": drift,
+            "leave_reason": leave_reason,
         }
     )
 
@@ -637,6 +641,9 @@ def stage_plan_answer(
     knowledge_claims: Sequence[str] = (),
     not_now_reason: str | None = None,
     asks_question: bool = False,
+    topic: str | None = None,
+    question: Mapping[str, object] | None = None,
+    interprets: bool = False,
 ) -> str:
     """Write a Stage Planner answer.
 
@@ -656,14 +663,23 @@ def stage_plan_answer(
         not_now_reason: Why the reply holds the Journey back, e.g.
             "asked_to_stop"; None to work on the step.
         asks_question: Whether the reply asks the User a question.
+        topic: What knowledge the reply would need, in a few words; None
+            for none.
+        question: The Journey question it plans: {"text", "when", "why",
+            "queued"}; None for none.
+        interprets: Whether the reply gives a reading of why or what it
+            means.
 
     Returns:
         The answer as JSON.
     """
     return json.dumps(
         {
+            "question": dict(question) if question is not None else None,
+            "interprets": interprets,
             "step_aim": step_aim,
             "read": read,
+            "topic": topic,
             "lead_move": lead_move,
             "support_move": None,
             "knowledge": list(knowledge),
@@ -702,6 +718,35 @@ def direct_ask_plan_answer(
             "knowledge": list(knowledge),
             "check_step_exit": False,
             "act_ask": dict(act_ask) if act_ask is not None else None,
+        }
+    )
+
+
+def journey_check_answer(
+    state_change: str = "none",
+    quote: str | None = None,
+    note: str | None = None,
+    memory_updates: Mapping[str, object] | None = None,
+) -> str:
+    """Write a Journey check answer.
+
+    Args:
+        state_change: "none", "to_share", "shared", "aware", "revised",
+            "rejected" or "inconclusive".
+        quote: The User's words it rests on; None for none.
+        note: One line on what the quote shows; None for none.
+        memory_updates: What changes in the Journey's memory: {"answered",
+            "words", "knowledge", "scope"}; None for nothing.
+
+    Returns:
+        The answer as JSON.
+    """
+    return json.dumps(
+        {
+            "state_change": state_change,
+            "quote": quote,
+            "note": note,
+            "memory_updates": dict(memory_updates or {}),
         }
     )
 
@@ -932,6 +977,7 @@ class ScriptedChatModel:
         act_stage_planner_prompt: str = "",
         step_check_prompt: str = "",
         knowledge_fit_check_prompt: str = "",
+        journey_check_prompt: str = "",
     ) -> None:
         """Start with no replies scripted, no calls and no delay.
 
@@ -976,6 +1022,8 @@ class ScriptedChatModel:
             act_stage_planner_prompt: The prompt that ends an Act Stage
                 Planner call.
             step_check_prompt: The instructions that mark a Step Check call.
+            journey_check_prompt: The instructions that mark a Journey check
+                call. Unscripted, it says nothing changes.
             knowledge_fit_check_prompt: The instructions that mark a
                 Knowledge Fit Check call. Unscripted, it keeps every entry it
                 is shown, up to 3.
@@ -990,6 +1038,7 @@ class ScriptedChatModel:
         self._reflect_stage_planner_answers: list[str | Exception] = []
         self._act_stage_planner_answers: list[str | Exception] = []
         self._step_check_answers: list[str | Exception] = []
+        self._journey_check_answers: list[str | Exception] = []
         self._knowledge_fit_check_answers: list[str | Exception] = []
         self._sticker_keeping_answers: list[str | Exception] = []
         self._thread_keeping_answers: list[str | Exception] = []
@@ -1029,6 +1078,7 @@ class ScriptedChatModel:
         self.reflect_stage_planner_prompt = reflect_stage_planner_prompt
         self.act_stage_planner_prompt = act_stage_planner_prompt
         self.step_check_prompt = step_check_prompt
+        self.journey_check_prompt = journey_check_prompt
         self.knowledge_fit_check_prompt = knowledge_fit_check_prompt
         self.calls: list[ChatModelCall] = []
         self.safeguard_calls: list[ChatModelCall] = []
@@ -1040,6 +1090,7 @@ class ScriptedChatModel:
         self.reflect_stage_planner_calls: list[ChatModelCall] = []
         self.act_stage_planner_calls: list[ChatModelCall] = []
         self.step_check_calls: list[ChatModelCall] = []
+        self.journey_check_calls: list[ChatModelCall] = []
         self.knowledge_fit_check_calls: list[ChatModelCall] = []
         self.sticker_keeping_calls: list[ChatModelCall] = []
         self.thread_keeping_calls: list[ChatModelCall] = []
@@ -1158,6 +1209,15 @@ class ScriptedChatModel:
                 exception is raised instead of returned.
         """
         self._step_check_answers.extend(answers)
+
+    def script_journey_check(self, *answers: str | Exception) -> None:
+        """Queue Journey check answers, one per call.
+
+        Args:
+            answers: The answers, e.g. from `journey_check_answer()`; an
+                exception is raised instead of returned.
+        """
+        self._journey_check_answers.extend(answers)
 
     def script_knowledge_fit_check(self, *answers: str | Exception) -> None:
         """Queue Knowledge Fit Check answers, one per call.
@@ -1522,6 +1582,14 @@ class ScriptedChatModel:
                 self._act_stage_planner_answers.pop(0)
                 if self._act_stage_planner_answers
                 else stage_plan_answer()
+            )
+        elif self.journey_check_prompt and instructions == self.journey_check_prompt:
+            self.journey_check_calls.append(call)
+            self.call_order.append("journey_check")
+            answer = (
+                self._journey_check_answers.pop(0)
+                if self._journey_check_answers
+                else journey_check_answer()
             )
         elif self.step_check_prompt and instructions == self.step_check_prompt:
             self.step_check_calls.append(call)

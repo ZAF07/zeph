@@ -1698,7 +1698,7 @@ def read_observation_case(key: str, content: dict[str, Any]) -> ObservationCase:
 
 JOURNEY_JUDGING_STEPS = (
     *STEPS_BY_STAGE[JourneyStage.REFLECT],
-    JourneyStepName.VALIDATE,
+    JourneyStepName.EXPLORE_TOGETHER,
     JourneyStepName.REVIEW,
 )
 
@@ -1755,10 +1755,11 @@ def read_journey_judging_case(key: str, content: dict[str, Any]) -> JourneyJudgi
 
     Args:
         key: The case's key.
-        content: `hypothesis`, `step` (a Reflect step, `validate`, or
-            `review` for an Act Review), `messages` (each `{who, text}`),
-            then for a Reflect step or Validate `expect` ("reached" or
-            "not_reached"; at Validate reached is recognised or revised) and,
+        content: `hypothesis`, `step` (a Reflect step, `explore_together`,
+            or `review` for an Act Review), `messages` (each `{who, text}`),
+            then for a Reflect step or Explore it together `expect`
+            ("reached" or "not_reached"; at Explore it together reached is
+            recognised or revised) and,
             for "What I see
             now" reached, optionally `reflection_has`; for a Review,
             `review` (part_of_life, needs_adjusting, not_working or
@@ -1768,7 +1769,8 @@ def read_journey_judging_case(key: str, content: dict[str, Any]) -> JourneyJudgi
         The case. A Review is expected reached only for part_of_life.
 
     Raises:
-        InvalidEvalCaseError: If the step isn't a Reflect step, Validate or
+        InvalidEvalCaseError: If the step isn't a Reflect step, Explore it
+            together or
             a Review,
             no message is the User's, `reflection_has` is given for anything
             but "What I see now" reached, or a Review has no `review`.
@@ -1776,7 +1778,7 @@ def read_journey_judging_case(key: str, content: dict[str, Any]) -> JourneyJudgi
     problems: dict[str, str] = {}
     step_value = str(content.get("step"))
     if step_value not in {step.value for step in JOURNEY_JUDGING_STEPS}:
-        problems["step"] = "Choose a Reflect step, validate, or review."
+        problems["step"] = "Choose a Reflect step, explore_together, or review."
     review_value = content.get("review")
     review = (
         ReviewResult(review_value)
@@ -1924,7 +1926,6 @@ class DirectorCaseJourney:
         stage: Its stage.
         step: Its next step.
         status: Active, or paused by brush-offs.
-        ready: Whether its Formulation is ready to share.
         invited: Whether its stage invitation is waiting or asked.
         due: Whether it is the Due Journey, to start or carry on at the
             next Opening.
@@ -1936,7 +1937,6 @@ class DirectorCaseJourney:
     stage: JourneyStage
     step: JourneyStepName
     status: JourneyStatus
-    ready: bool
     invited: bool
     due: bool = False
     overdue: bool = False
@@ -2027,10 +2027,10 @@ def to_director_case_journey(entry: dict[str, Any]) -> DirectorCaseJourney:
     """Read one listed Journey of a Conversation Director case.
 
     Args:
-        entry: `{name, stage, step, status, ready, invited, due, overdue}`.
+        entry: `{name, stage, step, status, invited, due, overdue}`.
 
     Returns:
-        The Journey; active, not ready, not invited, not due and not
+        The Journey; active, not invited, not due and not
         overdue unless it says so; only a Due Journey can be overdue.
     """
     return DirectorCaseJourney(
@@ -2038,7 +2038,6 @@ def to_director_case_journey(entry: dict[str, Any]) -> DirectorCaseJourney:
         stage=JourneyStage(entry["stage"]),
         step=JourneyStepName(entry["step"]),
         status=JourneyStatus(entry.get("status") or JourneyStatus.ACTIVE),
-        ready=bool(entry.get("ready")),
         invited=bool(entry.get("invited")),
         due=bool(entry.get("due")),
         overdue=bool(entry.get("due")) and bool(entry.get("overdue")),
@@ -2418,22 +2417,24 @@ def read_step_check_case(key: str, content: dict[str, Any]) -> StepCheckCase:
 
     Args:
         key: The case's key.
-        content: The Formulation's `hypothesis`, the `step` judged (share,
-            validate or a Reflect step), the Conversation's `messages` (each
+        content: The Formulation's `hypothesis`, the `step` judged (a
+            Reflect or Act step), the Conversation's `messages` (each
             `{who, text}`) and the `expect`ed result.
 
     Returns:
         The case.
 
     Raises:
-        InvalidEvalCaseError: If the result isn't one the step allows, or the
-            User said nothing.
+        InvalidEvalCaseError: If the step isn't one the Step Check judges,
+            the result isn't one the step allows, or the User said nothing.
     """
     problems: dict[str, str] = {}
     step = JourneyStepName(content["step"])
     expect = StepCheckResult(content["expect"])
-    allowed = RESULTS_BY_STEP[step]
-    if expect not in allowed:
+    allowed = RESULTS_BY_STEP.get(step, frozenset())
+    if not allowed:
+        problems["step"] = "Choose a Reflect or Act step."
+    elif expect not in allowed:
         problems["expect"] = (
             f"{step.value.capitalize()} is judged "
             + ", ".join(sorted(result.value for result in allowed))

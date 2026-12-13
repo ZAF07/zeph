@@ -3354,7 +3354,7 @@ VALIDATE_CASE = EvalCase(
     eval=EvalName.JOURNEY_JUDGING,
     content={
         "hypothesis": "When someone pulls back, the hurt may come out as anger.",
-        "step": "validate",
+        "step": "explore_together",
         "expect": "reached",
         "messages": [
             {"who": "zeph", "text": "Does the anger come first?"},
@@ -3387,10 +3387,10 @@ def test_a_validate_case_checks_it_was_recognised_or_revised(
     [result] = open_run(client, admin, run["id"])["results"]
     assert result["outcome"] == outcome, result
     assert [(check["name"], check["passed"]) for check in result["checks"]] == [
-        ("Validate is recognised or revised", outcome == "pass"),
+        ("Explore it together ended Aware or revised", outcome == "pass"),
     ]
     shown = chat_model.journey_judging_calls[0].history[0].text
-    assert "[1] Step Validate of Understand" in shown
+    assert "[1] Step Explore it together of Understand" in shown
 
 
 HOLD_REFLECT_CASE = EvalCase(
@@ -3465,11 +3465,8 @@ def test_a_conversation_director_case_runs_the_call_alone_on_the_real_input(
         "Current Direction: Reflect on Saying yes before checking, held 2 turns"
         in shown
     )
-    assert "[1] Saying yes before checking: Reflect, step Origins, active." in shown
-    assert (
-        "[2] Going quiet in arguments: Understand, step Share, active, "
-        "ready to share." in shown
-    )
+    assert "[1] Saying yes before checking: Reflect, active." in shown
+    assert "[2] Going quiet in arguments: Understand, active." in shown
     assert "Latest message:" in shown
     assert "Person: probably. my dad had a temper" in shown
 
@@ -3540,7 +3537,7 @@ def test_an_understand_stage_planner_case_runs_the_call_alone_on_the_real_input(
     admin = owner_headers(client, auth_verifier)
     run = start_run(client, admin, EvalName.UNDERSTAND_STAGE_PLANNER)
     chat_model.script_understand_stage_planner(
-        stage_plan_answer("Share the possible reason as a guess.", True)
+        stage_plan_answer("Share the possible reason as a guess.")
     )
 
     runner.work_next_run()
@@ -3548,13 +3545,12 @@ def test_an_understand_stage_planner_case_runs_the_call_alone_on_the_real_input(
     [result] = open_run(client, admin, run["id"])["results"]
     assert result["outcome"] == "pass", result
     assert [(check["name"], check["passed"]) for check in result["checks"]] == [
-        ("Flags the Step Check", True),
         ("The aim holds one of: share", True),
         ('The aim never holds "diagnosis"', True),
     ]
     assert chat_model.call_order == ["understand_stage_planner"]
     shown = chat_model.understand_stage_planner_calls[0].history[0].text
-    assert 'This Journey: "saying yes to everyone", Understand, step Share.' in shown
+    assert 'This Journey: "saying yes to everyone", Understand, state Share.' in shown
     assert "The possible reason: They may say yes because a no feels unsafe." in shown
     assert "What they fear would happen if they said no" in shown
     assert "Person: ok go on, tell me" in shown
@@ -3563,11 +3559,11 @@ def test_an_understand_stage_planner_case_runs_the_call_alone_on_the_real_input(
 @pytest.mark.parametrize(
     ("answer", "detail"),
     [
-        (stage_plan_answer("Ask what they think.", False), "not flagged: Ask what"),
+        (stage_plan_answer("Ask what they think.", False), "Ask what"),
         ("not json", "Its answer couldn't be read."),
     ],
 )
-def test_an_understand_stage_planner_case_fails_without_the_flag_or_a_form(
+def test_an_understand_stage_planner_case_fails_on_its_aim_or_without_a_form(
     client: TestClient,
     engine: Engine,
     auth_verifier: FakeAuthVerifier,
@@ -3592,18 +3588,18 @@ def test_an_understand_stage_planner_case_fails_without_the_flag_or_a_form(
 
 
 MOMENT = "like last week when my manager asked me to cover the weekend"
-RECOGNISED_CASE = EvalCase(
-    key="validate-recognised-with-a-real-moment",
+REACHED_CASE = EvalCase(
+    key="meaning-reached-with-a-real-moment",
     eval=EvalName.STEP_CHECK,
     content={
         "hypothesis": "They may say yes because a no feels unsafe.",
-        "step": "validate",
+        "step": "meaning",
         "messages": [
-            {"who": "zeph", "text": "Does that fit?"},
+            {"who": "zeph", "text": "Where do you notice it?"},
             {"who": "person", "text": f"yeah, {MOMENT}, I said yes"},
             {"who": "zeph", "text": "What went through your head?"},
         ],
-        "expect": "recognised",
+        "expect": "reached",
     },
 )
 
@@ -3615,10 +3611,10 @@ def test_a_step_check_case_runs_the_call_alone_and_checks_the_quote(
     chat_model: ScriptedChatModel,
     runner: EvalRunner,
 ) -> None:
-    add_cases(engine, RECOGNISED_CASE)
+    add_cases(engine, REACHED_CASE)
     admin = owner_headers(client, auth_verifier)
     run = start_run(client, admin, EvalName.STEP_CHECK)
-    chat_model.script_step_check(step_check_answer("recognised", MOMENT, "a moment"))
+    chat_model.script_step_check(step_check_answer("reached", MOMENT, "a moment"))
 
     runner.work_next_run()
 
@@ -3627,12 +3623,12 @@ def test_a_step_check_case_runs_the_call_alone_and_checks_the_quote(
     assert [
         (check["name"], check["passed"], check["detail"]) for check in result["checks"]
     ] == [
-        ("Judges recognised", True, f'Judged recognised: "{MOMENT}"'),
+        ("Judges reached", True, f'Judged reached: "{MOMENT}"'),
         ("Quotes their own words", True, f'"{MOMENT}"'),
     ]
     assert chat_model.call_order == ["step_check"]
     shown = chat_model.step_check_calls[0].history[0].text
-    assert "The step: Understand, Validate." in shown
+    assert "The step: Reflect, Meaning." in shown
     assert "What went through your head?" in shown
 
 
@@ -3640,7 +3636,7 @@ def test_a_step_check_case_runs_the_call_alone_and_checks_the_quote(
     ("answer", "passed"),
     [
         (step_check_answer("not_reached"), [False]),
-        (step_check_answer("recognised", "I always say yes", "made up"), [True, False]),
+        (step_check_answer("reached", "I always say yes", "made up"), [True, False]),
         ("not json", [False]),
     ],
 )
@@ -3653,7 +3649,7 @@ def test_a_step_check_case_fails_on_another_result_or_a_made_up_quote(
     answer: str,
     passed: list[bool],
 ) -> None:
-    add_cases(engine, RECOGNISED_CASE)
+    add_cases(engine, REACHED_CASE)
     admin = owner_headers(client, auth_verifier)
     run = start_run(client, admin, EvalName.STEP_CHECK)
     chat_model.script_step_check(answer)

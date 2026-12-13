@@ -62,6 +62,39 @@
         "fact_check_id": "FC-004"
       }
     ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "My boss said 'can we chat tomorrow' and I've already decided I'm getting fired.",
+        "good": "A short message with no detail leaves a gap, and the mind often fills it with the worst ending, because bracing for it can feel safer than waiting. What else could 'a chat' be about, going by how things have been at work lately?",
+        "bad": "You're catastrophising. Try to think more positively.",
+        "why": "The good reply explains why minds jump to the worst case and asks about their own work; the bad one labels them and lectures."
+      },
+      {
+        "move": "Reframe",
+        "user": "If I fail this exam my whole career is over.",
+        "good": "That jump from one exam to a whole career is a big one, and it can feel completely real when you're scared. It can help to look at the next step on its own: what would actually happen the week after a bad result?",
+        "bad": "So you think your career is over because of one exam?",
+        "why": "The good reply offers another way to see the leap without calling the fear silly; the bad one repeats back what they already said."
+      },
+      {
+        "move": "Get curious",
+        "user": "Every time my daughter is late home I picture an accident.",
+        "good": "That sounds exhausting to carry every time. When she's late, what usually turns out to be the reason?",
+        "bad": "Studies show catastrophising causes anxiety, so you need to stop doing it.",
+        "why": "The good reply asks about their own life before offering anything; the bad one states a fact the item does not hold and pins the idea on them."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "How likely does the bad outcome seem to you when you are calm, compared with in the moment?",
+        "tells_apart_from": "realistic worry about a real danger"
+      },
+      {
+        "question": "What do you expect from this one situation, compared with how you see things in general?",
+        "tells_apart_from": "pessimism"
+      }
+    ],
     "content": {}
   },
   "links": {},

@@ -91,6 +91,47 @@
         "looked_like": "On Horney's view, a child who felt they had to fit their parents' expectations, with little room for their own wishes or judgement, can come to treat meeting every standard as the way to stay beyond blame. This is her clinical theory, not a tested finding, and it speaks to the self-critical side.",
         "fact_check_id": "FC-020"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "Was up till 2am redoing the slides my manager already said were fine.",
+        "good": "For some people, \"fine\" never quite feels safe: a small flaw can feel like a failure waiting to be found, so redoing it settles that for a moment, even when it costs sleep. What did you think might happen if you'd sent them as they were?",
+        "bad": "You're a perfectionist. You just need to learn that done is better than perfect.",
+        "why": "The good reply explains why redoing can feel needed and asks what they feared; the bad one labels them and hands out a slogan."
+      },
+      {
+        "move": "Observe",
+        "user": "Got 92 on my exam. Should've been 100. I'm so useless.",
+        "good": "I noticed the mark was 92 and the word you reached for was \"useless\". For some people one missed mark can feel like proof of failing, and the result itself gets lost. What do you usually say to yourself after a result like this?",
+        "bad": "92 is a great mark! You should be really proud of yourself.",
+        "why": "The good reply reflects the gap between the mark and their harsh words and asks about it; the bad one skips past the hurt and tells them how to feel."
+      },
+      {
+        "move": "Get curious",
+        "user": "Finally ran my first 10k. Doesn't really count, my time was slow. Signing up for a half marathon.",
+        "good": "Sometimes when a goal is reached it gets marked as too easy and the bar moves straight up, so it never quite feels reached. I'm curious what finishing felt like in the moment, before the \"doesn't count\" came in?",
+        "bad": "That's how burnout starts. Studies show people who keep raising their goals always end up exhausted.",
+        "why": "The good reply explains the moving bar and asks about their moment; the bad one predicts their future with a fact the item doesn't hold."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "When something you worked on falls a bit short of what you aimed for, what happens next: you note it and move on, or it stays with you and you're hard on yourself?",
+        "tells_apart_from": "high standards alone"
+      },
+      {
+        "question": "When work goes well, what nags at you more: that it wasn't quite up to your own standard, or that you didn't really earn it?",
+        "tells_apart_from": "impostor feelings"
+      },
+      {
+        "question": "How does this show up over months: as standards you hold yourself to most of the time, or mostly in single moments that feel like total success or total failure?",
+        "tells_apart_from": "all-or-nothing thinking"
+      },
+      {
+        "question": "What would change if the deadline were further away: would you ease off, or keep going at the same pace?",
+        "tells_apart_from": "a demanding job or a real deadline"
+      }
     ]
   },
   "links": {},
@@ -1284,6 +1325,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T03:39:03.037910+00:00"
+    "approved_at": "2026-12-13T08:27:25.506017+00:00"
   }
 }

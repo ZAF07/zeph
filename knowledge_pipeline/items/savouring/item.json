@@ -186,6 +186,43 @@
         "why": "Its benefit is modest and still debated, and it has hardly been tested in treatment; suggest talking to a professional, with savouring as a small extra if they want it.",
         "fact_check_id": "FC-017"
       }
+    ],
+    "examples": [
+      {
+        "move": "Observe",
+        "user": "Got the promotion today. Anyway, the bigger problem is my landlord...",
+        "good": "Wait, you got the promotion today! Happy to get to your landlord, but I notice the news got one line before we moved on. Good news seems to lift people partly through how much they stay with it, so moving on fast can cut that short. What was it like when you first heard?",
+        "bad": "You're dampening your positive emotions. You need to savour your wins more.",
+        "why": "The good reply points out what it noticed, gives one reason staying with good news matters and leaves room for the landlord; the bad one labels them and lectures."
+      },
+      {
+        "move": "Explain",
+        "user": "We've lived in this flat 5 years and I used to love it. Now I don't even notice it.",
+        "good": "That shift can happen without anything being wrong: when something good is there every day, people can get used to it until it stops feeling special. So it may be less about the flat changing and more about getting used to it. What did you used to love about it?",
+        "bad": "Sounds like you should write down three things you're grateful for about your home every morning.",
+        "why": "The good reply explains getting used to good things as a possible reason and asks about details; the bad one jumps to a task from a different practice."
+      },
+      {
+        "move": "Get curious",
+        "user": "Things with my partner are going really well. Honestly it's too good to be true, I keep waiting for it to fall apart.",
+        "good": "I'm glad things are going well with your partner. Some people brace like that because enjoying something can feel like tempting fate, or like they haven't earned it, and the bracing can cut the good part short. Is there something in the relationship itself that worries you, or does it feel more like bracing whenever things go well?",
+        "bad": "Stop overthinking it. You should just enjoy it while it lasts!",
+        "why": "The good reply offers reasons people brace and asks whether the worry is real or a habit; the bad one waves the worry away and gives an order."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What would you like to do with good moments: simply notice them as they come and go, or make more of them and help them last?",
+        "tells_apart_from": "mindfulness"
+      },
+      {
+        "question": "What do you make of how you handle good news: is it a way you're happy with, maybe from your family, culture or faith, or one you'd like to change?",
+        "tells_apart_from": "toning down joy as a cultural, family or faith value"
+      },
+      {
+        "question": "What would help more right now: making more of the good things that are really there, or finding a brighter way to see the problems?",
+        "tells_apart_from": "positive thinking"
+      }
     ]
   },
   "links": {
@@ -1683,6 +1720,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T07:22:27.078721+00:00"
+    "approved_at": "2026-12-13T09:01:47.398115+00:00"
   }
 }

@@ -1,3 +1,4 @@
+import json
 import shutil
 from datetime import timedelta
 from pathlib import Path
@@ -9,7 +10,7 @@ from companion.adapters.postgres.approved_knowledge import load_approved_knowled
 from companion.adapters.postgres.repositories import build_postgres_repositories
 from companion.core.journey_rules import reach_step, step_of, understand_journey_for
 from companion.core.models import JourneyStepName
-from companion.core.understand_planner import ASK_TO_SHARE_NOTE, EXPLORE_NOTE
+from companion.core.understand_planner import ASK_TO_SHARE_NOTE, GET_CONTEXT_NOTE
 from companion.main import APPROVED_KNOWLEDGE_DIR
 from tests.fakes import stage_plan_answer, understanding_answer
 from tests.knowledge_base_helpers import fit_check_picks, published_names
@@ -96,7 +97,7 @@ def friends_journey(
     journey = understand_journey_for(formulation, now)
     assert journey is not None
     for name, quote in zip(
-        (JourneyStepName.EXPLORE, JourneyStepName.SHARE), quotes, strict=False
+        (JourneyStepName.GET_CONTEXT, JourneyStepName.SHARE), quotes, strict=False
     ):
         journey = reach_step(journey, step_of(journey, name).id, now, quote)
     repositories.journeys.save(journey)
@@ -108,7 +109,9 @@ def knowledge_shown(shown: str) -> str:
     return shown.split("Knowledge you may think with")[1].split("Moves you may make")[0]
 
 
-def at_validate(world: World, tmp_path: Path, extra: tuple[str, ...] = ()) -> None:
+def at_explore_together(
+    world: World, tmp_path: Path, extra: tuple[str, ...] = ()
+) -> None:
     """The example's Journey at Validate: two quotes on its reached steps."""
     friends_journey(world, tmp_path, (NOT_REAL_FRIENDS, UNINTERESTED), extra)
 
@@ -121,7 +124,7 @@ def fit_check_sees(world: World) -> str:
 def test_the_fit_check_reads_a_card_for_every_published_item(
     world: World, tmp_path: Path
 ) -> None:
-    at_validate(world, tmp_path, ("musts-to-preferences",))
+    at_explore_together(world, tmp_path, ("musts-to-preferences",))
     world.chat_model.script_knowledge_fit_check(fit_check_picks(world.engine))
 
     say(world, EXPECTATIONS, stage_plan_answer("Ask what a friend would do."))
@@ -139,7 +142,7 @@ def test_the_fit_check_reads_a_card_for_every_published_item(
 def test_the_planner_sees_its_own_item_then_the_picks_of_any_type(
     world: World, tmp_path: Path
 ) -> None:
-    at_validate(world, tmp_path, ("musts-to-preferences",))
+    at_explore_together(world, tmp_path, ("musts-to-preferences",))
     world.chat_model.script_knowledge_fit_check(
         fit_check_picks(world.engine, MUSTS, FRIENDSHIP)
     )
@@ -147,7 +150,7 @@ def test_the_planner_sees_its_own_item_then_the_picks_of_any_type(
     say(world, EXPECTATIONS, stage_plan_answer("Offer a way to see it."))
 
     shown = planner_sees(world)
-    assert "step Validate" in shown
+    assert "state Explore it together" in shown
     knowledge = knowledge_shown(shown)
     assert "up to 3 items of any kind that fit what they are going through" in shown
     assert f"[1] {REJECTION} (construct, knowledge version " in knowledge
@@ -158,10 +161,119 @@ def test_the_planner_sees_its_own_item_then_the_picks_of_any_type(
     assert "[4]" not in knowledge
 
 
+def test_the_own_item_is_shown_at_its_current_version_once_the_pinned_one_retires(
+    world: World, tmp_path: Path
+) -> None:
+    at_explore_together(world, tmp_path)
+    pinned = published_version_of(world, "rejection-sensitivity")
+    item_file = tmp_path / "items" / "rejection-sensitivity.json"
+    item = json.loads(item_file.read_text("utf-8"))
+    item["version"]["examples"] = [
+        {
+            "move": "Offer a perspective",
+            "user": "They never ask about me.",
+            "good": "Could it be the quiet reads as not caring?",
+            "bad": "You're too sensitive.",
+            "why": "It offers the idea as a could-it-be.",
+        }
+    ]
+    item_file.write_text(json.dumps(item), "utf-8")
+    load_approved_knowledge(world.engine, tmp_path, world.embedder)
+    current = published_version_of(world, "rejection-sensitivity")
+
+    say(world, EXPECTATIONS, stage_plan_answer("Ask."))
+
+    knowledge = knowledge_shown(planner_sees(world))
+    assert current != pinned
+    assert f"[1] {REJECTION} (construct, knowledge version {current}" in knowledge
+    assert pinned not in knowledge
+    [row] = rows(world, "SELECT knowledge_version_id FROM formulations")
+    assert str(row["knowledge_version_id"]) == pinned
+
+
+EXAMPLE = {
+    "move": "Explain",
+    "user": "They never ask about me.",
+    "good": "A quiet friend can read as a friend who doesn't care.",
+    "bad": "You're too sensitive.",
+    "why": "It teaches the why and never labels them.",
+}
+LOOK_ALIKE = {
+    "question": "Does it sting with everyone, or only with this group?",
+    "tells_apart_from": "A friendship that really is one-sided",
+}
+
+
+def rewrite_item(tmp_path: Path, slug: str, **fields: object) -> None:
+    """Change fields of a copied item's version; None removes the field."""
+    item_file = tmp_path / "items" / f"{slug}.json"
+    item = json.loads(item_file.read_text("utf-8"))
+    for field, value in fields.items():
+        if value is None:
+            item["version"].pop(field, None)
+        else:
+            item["version"][field] = value
+    item_file.write_text(json.dumps(item), "utf-8")
+
+
+def test_the_planner_sees_how_to_use_each_item_and_the_reply_does_not(
+    world: World, tmp_path: Path
+) -> None:
+    at_explore_together(world, tmp_path, ("musts-to-preferences",))
+    rewrite_item(
+        tmp_path,
+        "rejection-sensitivity",
+        examples=[EXAMPLE],
+        look_alike_questions=[LOOK_ALIKE],
+    )
+    rewrite_item(
+        tmp_path, "musts-to-preferences", examples=None, look_alike_questions=None
+    )
+    load_approved_knowledge(world.engine, tmp_path, world.embedder)
+    world.chat_model.script_knowledge_fit_check(fit_check_picks(world.engine, MUSTS))
+
+    say(
+        world,
+        EXPECTATIONS,
+        stage_plan_answer(
+            "Offer a way to see it.",
+            lead_move="Explain",
+            knowledge=[2],
+            knowledge_point=POINT,
+        ),
+    )
+
+    own, other = knowledge_shown(planner_sees(world)).split(f"\n\n[2] {MUSTS}")
+    [item] = rows(
+        world,
+        "SELECT v.explanation, v.indicators, v.components FROM knowledge_versions v "
+        f"WHERE v.id = '{published_version_of(world, 'rejection-sensitivity')}'",
+    )
+    assert f"More about it: {item['explanation']}" in own
+    assert f"Everyday signs:\n- {item['indicators'][0]}" in own
+    first_part = item["components"][0]
+    assert f"Its parts:\n- {first_part['name']}: {first_part['description']}" in own
+    assert (
+        f'- {EXAMPLE["move"]}. They say: "{EXAMPLE["user"]}" '
+        f'Good: "{EXAMPLE["good"]}" Bad: "{EXAMPLE["bad"]}" Why: {EXAMPLE["why"]}'
+    ) in own
+    assert (
+        f"- {LOOK_ALIKE['question']} (tells it apart from "
+        f"{LOOK_ALIKE['tells_apart_from']})"
+    ) in own
+    assert "Everyday signs:" in other
+    assert "Examples" not in other
+    assert "Look-alike questions" not in other
+    told = reply_told(world)
+    assert POINT in told
+    assert EXAMPLE["good"] not in told
+    assert LOOK_ALIKE["question"] not in told
+
+
 def test_the_fit_check_reads_they_mean_the_message_and_their_texts_before(
     world: World, tmp_path: Path
 ) -> None:
-    at_validate(world, tmp_path)
+    at_explore_together(world, tmp_path)
     say(world, EXPECTATIONS, stage_plan_answer("Ask."))
 
     say(world, LET_THEM_BE, stage_plan_answer("Ask."))
@@ -175,7 +287,7 @@ def test_the_fit_check_reads_they_mean_the_message_and_their_texts_before(
 def test_when_the_fit_check_picks_none_or_fails_only_the_own_item_is_shown(
     world: World, tmp_path: Path
 ) -> None:
-    at_validate(world, tmp_path)
+    at_explore_together(world, tmp_path)
     world.chat_model.script_knowledge_fit_check(
         '{"fits": []}', RuntimeError("model down")
     )
@@ -193,7 +305,7 @@ def test_when_the_fit_check_picks_none_or_fails_only_the_own_item_is_shown(
 def test_from_share_on_the_reply_gets_the_point_and_never_say_lines_only(
     world: World, tmp_path: Path
 ) -> None:
-    at_validate(world, tmp_path)
+    at_explore_together(world, tmp_path)
 
     say(
         world,
@@ -248,19 +360,19 @@ def test_at_explore_a_point_from_another_item_reaches_the_reply(
         HIGH_EXPECTATIONS,
         stage_plan_answer(
             "Offer it back.",
-            lead_move="Offer a perspective",
+            lead_move="Explain",
             knowledge=[OTHER],
             knowledge_point=POINT,
         ),
     )
 
     shown = planner_sees(world)
-    assert "step Explore" in shown
+    assert "state Get context" in shown
     assert f"[{OTHER}] {SHOULD} (mechanism" in knowledge_shown(shown)
     told = reply_told(world)
     assert POINT in told
     assert f"- {limitation_of(world, 'should-statements')}" in told
-    assert EXPLORE_NOTE in told
+    assert GET_CONTEXT_NOTE in told
 
 
 @pytest.mark.parametrize("with_another", [False, True])
@@ -279,7 +391,7 @@ def test_at_explore_a_point_from_the_possible_reasons_own_item_does_not(
         ),
     )
 
-    assert "step Explore" in planner_sees(world)
+    assert "state Get context" in planner_sees(world)
     told = reply_told(world)
     assert POINT not in told
     assert "Knowledge passages" not in told
@@ -302,6 +414,7 @@ def test_on_the_share_ask_only_a_point_from_another_item_reaches_the_reply(
         HIGH_EXPECTATIONS,
         stage_plan_answer(
             "Ask whether they want to hear the theory.",
+            lead_move="Synthesise",
             knowledge=knowledge,
             knowledge_point=POINT,
         ),

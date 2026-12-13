@@ -214,7 +214,7 @@ def test_a_due_follow_up_is_listed_as_a_reason_to_switch() -> None:
     assert due_item.follow_up_due
     assert not later_item.follow_up_due
     assert describe_listed_journey(due_item) == (
-        "[1] Saying yes: Reflect, step Meaning, active, Follow-up due at the time "
+        "[1] Saying yes: Reflect, active, Follow-up due at the time "
         "they agreed (switch to it at the next opening)."
     )
 

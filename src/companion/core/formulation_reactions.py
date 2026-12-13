@@ -12,6 +12,7 @@ from companion.core.formulation_rules import (
     apply_reaction,
     count_evidence_by_formulation,
     counts_for,
+    hypothesis_with_scope,
     limits_from,
     plan_statuses,
 )
@@ -100,7 +101,7 @@ def describe_formulations_brought_up(
     if not brought_up:
         return ""
     lines = "\n".join(
-        f"[{number}] {formulation.hypothesis}"
+        f"[{number}] {hypothesis_with_scope(formulation)}"
         + (
             MADE_AT_ONCE_NOTE
             if started_at is not None

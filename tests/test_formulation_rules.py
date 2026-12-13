@@ -246,8 +246,8 @@ def test_evidence_is_counted_by_stance_with_the_newest_of_each() -> None:
         ),
         (
             formulation(status=EXPLORING, shared_at=NOW, recognised_at=NOW),
-            counts(supporting=2),
-            EXPLORING,
+            counts(supporting=1),
+            SUPPORTED,
         ),
         (formulation(recognised_at=None), counts(supporting=9), HYPOTHESISED),
         (
@@ -640,8 +640,8 @@ def test_rechecks_checked_together_go_older_pattern_first() -> None:
 
 def test_only_knowledge_published_since_the_check_makes_a_recheck_due() -> None:
     checked_at = NOW - timedelta(days=2)
-    before = replace(knowledge_entry("Avoidance"), published_at=checked_at)
-    after = replace(knowledge_entry("Rumination"), published_at=NOW)
+    before = replace(knowledge_entry("Avoidance"), fit_changed_at=checked_at)
+    after = replace(knowledge_entry("Rumination"), fit_changed_at=NOW)
     never = knowledge_entry("Old seed")
 
     assert shows_newer_knowledge([before, after], checked_at)

@@ -1,28 +1,31 @@
-# Critique: experiential-avoidance — round 2
+# Critique: experiential-avoidance — add mode, round 2
 Verdict: PASS
-Lint: PASS (first run hit a Crossref 429 rate limit; the retry passed)
+Lint: PASS (`./kp added experiential-avoidance`)
 
 ## Checklist
-1. No overclaiming: PASS — `mechanism` now says the diary link is "come with", not "bring". The over-time link is "each tend to be followed by the other, which may form a loop". The founders' loop is worded as their account, the rebound is "somewhat", and FC-028 is written as contested.
-2. Claims match the ledger: PASS — FC-006 again says "avoidance of anxiety". Every id is green-lit, and each kind and status copies the ledger.
-3. Indicators: PASS — there are 8, all everyday things people say or do. Each is grounded in FC-001, FC-003, FC-005 or the founders' grief example. None names the item. Together they set it apart from emotional suppression and avoidant attachment.
-4. No diagnosis: PASS — no clinical labels and no "symptoms".
-5. Plain English: PASS — look-alikes and terms are explained, and no banned words are used.
-6. Limitations: PASS — six limitations. Look-alikes are named, and myths FC-023, FC-024 and FC-025 are corrected.
-7. Kindness: PASS — it starts from "sensible self-protection" and blames no one.
-8. Operational: PASS — the triggers are clear. It tells Zeph not to treat rest or distraction as a problem, not to say avoidance is why someone is anxious or low, and not to raise early hardship first. It is narrower than the framework.
-9. Fit for Zeph (mechanism): PASS — it supports one gentle "maybe pushing it away brings relief now but keeps it around".
-10. Right type: PASS — it is a causal account of why the pattern keeps going.
-11. origins: PASS — the FC-013 entry is now "Hard early experiences": "painful, hard experiences that left them feeling small or unsafe". It names no actor and no act, and does not hint at abuse. It stays within FC-013 (recalled hard early experiences, avoidant handling of feelings), is worded as a possibility, and keeps the hedge on adults looking back. The FC-016 entry passes. With two routes and no philosophy route, it matches the fact-check, and the limitations say so.
-12. reflection_questions: n/a
-13. misreadings: n/a
-14. steps: n/a
-15. dose: n/a
-16. signs_its_working: n/a
-17. obstacles: n/a
-18. not_when: n/a
-19. Links: PASS — a mechanism has `"links": {}`, and the research says "none (mechanism)".
-20. No field of another type: PASS — `content` is `{}`. No spin-off appears (no second-arrow lens, no willingness practice). Views are worded as views in every field.
+1. No overclaiming: n/a (add mode)
+2. Claims match the ledger: n/a (add mode)
+3. Indicators: n/a (add mode)
+4. No diagnosis: n/a (add mode)
+5. Plain English: n/a (add mode)
+6. Limitations: n/a (add mode)
+7. Kindness: n/a (add mode)
+8. Operational: n/a (add mode)
+9. Fit for Zeph, by type: n/a (add mode)
+10. Right type: n/a (add mode)
+11. origins: n/a (add mode)
+12. reflection_questions: n/a (add mode)
+13. misreadings: n/a (add mode)
+14. steps: n/a (add mode)
+15. dose: n/a (add mode)
+16. signs_its_working: n/a (add mode)
+17. obstacles: n/a (add mode)
+18. not_when: n/a (add mode)
+19. Links: n/a (add mode)
+20. No field of another type: n/a (add mode)
+21. Reasoning quality: n/a (add mode)
+22. examples: PASS — Explain, Reframe, Get curious in three situations (promotion, grief after a dad's death, leaving a party). The Reframe reply no longer reassures them they won't fall apart; it respects keeping busy, offers grief that never quite lands (from the explanation) as one reading, and asks what they picture if they stopped. The Get curious reply now teaches life narrowing around not feeling things, so the three teach different parts. Each leaves room that stepping back was fine (limitation 1); none says avoidance causes anxiety (limitation 5). Bad replies are real failures.
+23. look_alike_questions: PASS — unchanged, re-read in full: emotional suppression, avoidant attachment, procrastination as mood repair (limitation 4) and healthy rest (limitation 1) are open, plain and even.
 
 ## Failures to fix
 None.

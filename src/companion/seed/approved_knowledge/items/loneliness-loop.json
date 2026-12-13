@@ -74,6 +74,47 @@
         "looked_like": "As a teenager they may have felt left out year after year; in one study, teens like this later tended to see a friendly invite as luck and a snub as proof about themselves.",
         "fact_check_id": "FC-023"
       }
+    ],
+    "examples": [
+      {
+        "move": "Get curious",
+        "user": "Been feeling cut off from everyone for months. My mate took all day to reply, guess they don't want me around either.",
+        "good": "When someone has felt cut off for a while, it's common to brace for rejection, so a slow reply can land as one more sign of not being wanted. It might be that, or it might be something else. What did their reply actually say when it came?",
+        "bad": "They were probably just busy. You're reading too much into it.",
+        "why": "The good reply explains why a slow reply can sting, leaves both readings open and asks what happened; the bad one tells them their reading is wrong."
+      },
+      {
+        "move": "Observe",
+        "user": "Haven't really felt part of things at work since I started. Team lunch was nice and they asked me to come again, but they were only being polite. Last week no one waited for me, that's the real picture.",
+        "good": "I notice the warm lunch got put down to politeness, while the week no one waited counted as the real picture. When someone hasn't felt part of things for a while, a cold moment can feel more true than a warm one, because it fits what they've come to brace for. Last week may well have stung for a real reason; what makes the lunch feel like the less real of the two?",
+        "bad": "That's the loneliness loop: you discount the good and focus on the bad.",
+        "why": "The good reply reflects how the two moments were weighed and asks about it; the bad one names the idea and pins it on them."
+      },
+      {
+        "move": "Synthesise",
+        "user": "I want to be closer to my sister but whenever she invites me over I find a reason not to go. Then I feel even more alone.",
+        "good": "Putting it together: you want to be closer to your sister, you find reasons not to go, and afterwards you feel more alone. For some people, staying back feels safer than going and being let down, even while they want the closeness, and the cost is fewer chances to feel close. How does that fit with what goes on for you when one of her invites comes in?",
+        "bad": "Just go next time. The cure for loneliness is spending more time with people.",
+        "why": "The good reply links their three points with a possible why and checks it; the bad one gives orders and states a cure the item calls a myth."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "How has this lonely feeling gone over time: does it come and pass once you reach out, or has it stayed, with reaching out feeling harder?",
+        "tells_apart_from": "loneliness itself"
+      },
+      {
+        "question": "When did expecting people to turn you away start: mostly since you've felt cut off lately, or across most of your relationships for as long as you can remember?",
+        "tells_apart_from": "rejection sensitivity"
+      },
+      {
+        "question": "What weighs on you most in these moments: feeling cut off from people, worry about how they're judging you, or a low mood that colours everything?",
+        "tells_apart_from": "worry about being judged and low mood"
+      },
+      {
+        "question": "How does time on your own feel to you: mostly fine and even welcome, or more like something is missing?",
+        "tells_apart_from": "being alone"
+      }
     ]
   },
   "links": {},
@@ -1110,6 +1151,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-10T13:28:40.511460+00:00"
+    "approved_at": "2026-12-13T08:39:16.265770+00:00"
   }
 }

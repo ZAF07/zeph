@@ -38,7 +38,7 @@ from tests.fakes import (
     understanding_answer,
 )
 from tests.test_conversation_director import directions, director_sees
-from tests.test_due_journey import (
+from tests.test_journey_manager import (
     PULL_BACK_NAME,
     journey_line,
     number_of,
@@ -58,7 +58,7 @@ from tests.test_promised_topics import (
     world_in_utc,
 )
 from tests.test_understand_stage_planner import (
-    at_validate,
+    at_explore_together,
     latest_turn,
     planner_sees,
     say,
@@ -430,11 +430,16 @@ def test_a_carried_lead_called_learned_waits_until_code_counts_two_occasions(
 def test_a_strong_moment_during_a_stage_reply_goes_casual_and_sets_the_lead(
     world: World,
 ) -> None:
-    at_validate(world)
+    at_explore_together(world)
     say(world, "about that thing with Dave", stage_plan_answer("Ask about Dave."))
     assert directions(world)[-1]["direction"] == "understand"
     world.chat_model.script_director(
-        director_answer("casual", None, "A strong new moment: not about the Journey.")
+        director_answer(
+            "casual",
+            None,
+            "A strong new moment: not about the Journey.",
+            leave_reason="strong_new_moment",
+        )
     )
 
     share_the_moment(world)
@@ -453,7 +458,7 @@ def test_a_strong_moment_during_a_stage_reply_goes_casual_and_sets_the_lead(
 
 
 def test_a_stage_planner_may_hold_its_journey_back_for_a_lead(world: World) -> None:
-    _, journey_id = at_validate(world)
+    _, journey_id = at_explore_together(world)
     say(world, "about that thing with Dave", stage_plan_answer("Ask about Dave."))
     assert "A Lead is waiting" not in planner_sees(world)
     store_lead(world)
@@ -477,7 +482,7 @@ def test_a_stage_planner_may_hold_its_journey_back_for_a_lead(world: World) -> N
 
 
 def test_lead_first_with_no_lead_waiting_counts_as_no_reason(world: World) -> None:
-    at_validate(world)
+    at_explore_together(world)
     say(world, "about that thing with Dave", stage_plan_answer("Ask about Dave."))
     world.chat_model.script_understand_stage_planner(
         stage_plan_answer("Hold this.", lead_move=None, not_now_reason="lead_first")

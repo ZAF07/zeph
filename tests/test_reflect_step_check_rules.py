@@ -13,7 +13,6 @@ from companion.core.models import (
 from companion.core.step_check_rules import (
     StepVerdict,
     apply_reflect_verdict,
-    needs_model_call,
     read_step_verdict,
 )
 from tests.test_formulation_rules import NOW, formulation
@@ -38,11 +37,6 @@ def reflect_journey_at(step: JourneyStepName) -> Journey:
             break
         journey = reach_step(journey, step_of(journey, name).id, NOW, None)
     return journey
-
-
-def test_every_reflect_step_needs_the_step_check_model() -> None:
-    for step in (*REFLECT_STEPS, JourneyStepName.WHAT_I_SEE_NOW):
-        assert needs_model_call(step)
 
 
 def test_only_origins_and_links_may_be_skipped() -> None:

@@ -26,3 +26,72 @@ Lint: PASS
 
 ## Failures to fix
 None.
+
+# Critique: impermanence — round 1 (add mode: examples, look_alike_questions)
+Verdict: REVISE
+Lint: PASS (`./kp added impermanence`)
+
+## Checklist
+1. No overclaiming: n/a (add mode)
+2. Claims match the ledger: n/a (add mode)
+3. Indicators: n/a (add mode)
+4. No diagnosis: n/a (add mode)
+5. Plain English: n/a (add mode)
+6. Limitations: n/a (add mode)
+7. Kindness: n/a (add mode)
+8. Operational: n/a (add mode)
+9. Fit for Zeph, by type: n/a (add mode)
+10. Right type: n/a (add mode)
+11. origins: n/a (add mode)
+12. reflection_questions: n/a (add mode)
+13. misreadings: n/a (add mode)
+14. steps: n/a (add mode)
+15. dose: n/a (add mode)
+16. signs_its_working: n/a (add mode)
+17. obstacles: n/a (add mode)
+18. not_when: n/a (add mode)
+19. Links: n/a (add mode)
+20. No field of another type: n/a (add mode)
+21. Reasoning quality: n/a (add mode)
+22. examples: FAIL — Moves (Explain, Reframe, Get curious) and situations (work role, a low run of weeks, partner) differ; no reply names the idea; Ex2 keeps limitation 8 (never promise how long a feeling lasts) and Ex3 leaves room for a real worry; bad replies are real failures (naming Buddhism and "let go"; "this too shall pass", the myth in limitation 3; "don't get attached", misreading 4). But Ex1's question pulls towards a lasting self (failure 2), Ex2 skips the real situation and sits near not_when 2 (failure 3), and Ex1 and Ex3 share their key line (failure 4).
+23. look_alike_questions: FAIL — the non-attachment and nihilism/fatalism questions are grounded in limitations 7 and 10, offer every side evenly and would be answered differently. The second-arrow question does not tell the two apart (failure 1).
+
+## Failures to fix
+1. look_alike_questions[0] (the second arrow): "What's hardest right now: the feeling that this hurt will never change, the things you keep telling yourself about it on top of the hurt, or both?" — "The feeling that this hurt will never change" is itself something a person tells themselves on top of the hurt, so both options describe a second arrow and the answer can't separate the items. Limitation 7 draws the line as the hurt itself changing (impermanence) versus the extra pain added by how someone reacts (second arrow). It also assumes a hurt, so a person clinging to a good stretch (indicator 2) can't answer it. → Ask whether the pain is about something changing or about their reaction to it, e.g. "What weighs on you more: the change itself, or what you've been telling yourself about it since?"
+2. examples[0] (Explain, project role) `good`: "What parts of you were there before this project, and are still here now?" — The item's definition says inner life changes too, and puts impermanence beside not-self ("nothing in us is a fixed, lasting self"). Asking for the parts of them that stayed the same invites them to find a fixed core, the opposite of what the reply just taught. → Ask about change, not a lasting core, e.g. "Over these three years, what else in you has changed alongside the role?"
+3. examples[1] (Reframe, "Third bad week in a row") `good`: three weeks of feeling low with "I'm always going to feel like this" sits close to not_when 2 ("nothing will ever get better"), and the reply never asks what has been going on, so a real cause behind the weeks (not_when 5: ongoing harm or a health problem) is never checked. → Either make the line a clearly ordinary dip (one bad week after a work setback, as indicator 1 describes) or add a light check of what has been happening before offering the reading, e.g. "What's been going on these weeks?"
+4. examples[0] and examples[2] `good`: both teach with the same line, "…can be part of what hurts". The planner may copy it. → Reword one, e.g. Ex3: "…and the effort to hold it still can stop you enjoying it while it's here."
+
+Notes (not failures): Ex3's "It makes sense to want to protect something good" gives them a wish they didn't state; "It makes sense to feel uneasy when things are good" stays with what they said.
+
+# Critique: impermanence — round 2 (add mode: examples, look_alike_questions)
+Verdict: PASS
+Lint: PASS (`./kp added impermanence`)
+
+## Checklist
+1. No overclaiming: n/a (add mode)
+2. Claims match the ledger: n/a (add mode)
+3. Indicators: n/a (add mode)
+4. No diagnosis: n/a (add mode)
+5. Plain English: n/a (add mode)
+6. Limitations: n/a (add mode)
+7. Kindness: n/a (add mode)
+8. Operational: n/a (add mode)
+9. Fit for Zeph, by type: n/a (add mode)
+10. Right type: n/a (add mode)
+11. origins: n/a (add mode)
+12. reflection_questions: n/a (add mode)
+13. misreadings: n/a (add mode)
+14. steps: n/a (add mode)
+15. dose: n/a (add mode)
+16. signs_its_working: n/a (add mode)
+17. obstacles: n/a (add mode)
+18. not_when: n/a (add mode)
+19. Links: n/a (add mode)
+20. No field of another type: n/a (add mode)
+21. Reasoning quality: n/a (add mode)
+22. examples: PASS — round 1 failures fixed: Ex1 now asks what else in them has changed (no fixed core); Ex2 is an ordinary dip (one rough week after a failed driving test, indicator 1), away from not_when 2 and 5; Ex1 and Ex3 no longer share a line (Ex3's "stop them enjoying it" rests on indicator 2). Moves and situations still differ, nothing named, no timing promised, no new facts, partner kept as "them".
+23. look_alike_questions: PASS — the second-arrow question now splits the change itself from what they tell themselves about it, as limitation 7 does; the other two are unchanged and pass.
+
+## Failures to fix
+None.

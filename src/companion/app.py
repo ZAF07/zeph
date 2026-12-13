@@ -48,8 +48,10 @@ from companion.core.helplines import HelplineService
 from companion.core.home import HomeService
 from companion.core.incoming_messages import IncomingMessageHandler
 from companion.core.intelligence_backfill import IntelligenceBackfill
+from companion.core.journey_check import JourneyCheck
 from companion.core.journey_follow_ups import JourneyFollowUps
 from companion.core.journey_judging import JourneyJudge
+from companion.core.journey_manager import JourneyManager
 from companion.core.journeys import StageJourneyMaker
 from companion.core.knowledge_cards import KnowledgeCards
 from companion.core.knowledge_fit_check import KnowledgeFitCheck
@@ -91,7 +93,6 @@ from companion.core.ports import (
 from companion.core.post_conversation import PostConversationProcessor
 from companion.core.reactions import ReactionKeeper
 from companion.core.recent_messages import RecentMessagesReader
-from companion.core.recognition import Recognition
 from companion.core.reflect_planner import ReflectStagePlanner
 from companion.core.reply_gate import ReplyGate
 from companion.core.reply_service import ReplyService
@@ -286,17 +287,10 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
         repositories=dependencies.repositories,
         clock=dependencies.clock,
     )
-    recognition = Recognition(
-        repositories=dependencies.repositories,
-        clock=dependencies.clock,
-        journey_maker=journey_maker,
-    )
     step_check = StepCheck(
         repositories=dependencies.repositories,
         chat_model=chat_model,
         clock=dependencies.clock,
-        formulation_keeper=formulation_keeper,
-        recognition=recognition,
         embedder=dependencies.embedder,
     )
     curiosity_raiser = CuriosityRaiser(
@@ -334,6 +328,9 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             chat_model=chat_model,
             clock=dependencies.clock,
             curiosity_raiser=curiosity_raiser,
+            journey_manager=JourneyManager(
+                dependencies.repositories, dependencies.clock
+            ),
         ),
         gap_matcher=GapMatcher(
             repositories=dependencies.repositories,
@@ -347,6 +344,14 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             knowledge_retrieval=knowledge_retrieval,
             clock=dependencies.clock,
             model_call_log=model_call_log,
+            journey_checker=JourneyCheck(
+                repositories=dependencies.repositories,
+                chat_model=chat_model,
+                clock=dependencies.clock,
+                formulation_keeper=formulation_keeper,
+                journey_maker=journey_maker,
+            ),
+            web_search=dependencies.web_search,
         ),
         reflect_planner=ReflectStagePlanner(
             repositories=dependencies.repositories,
@@ -485,10 +490,8 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             embedder=dependencies.embedder,
             clock=dependencies.clock,
             formulation_keeper=formulation_keeper,
-            recognition=recognition,
         ),
         journey_maker=journey_maker,
-        step_check=step_check,
         move_outcome_keeper=MoveOutcomeKeeper(
             repositories=dependencies.repositories,
             chat_model=chat_model,

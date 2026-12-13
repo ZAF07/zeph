@@ -768,6 +768,23 @@ class TextToScreen:
 
 
 @dataclass(frozen=True)
+class SavedText:
+    """One saved text of a Message, as the Safeguard reads it.
+
+    Attributes:
+        message_id: The saved message's ID.
+        safeguard_text: The text as the Safeguard reads it when that differs
+            from the saved one; None when it is the same.
+        safeguard_replied_to: What it replies to as the Safeguard reads it
+            when that differs from the saved one; None when it is the same.
+    """
+
+    message_id: UUID
+    safeguard_text: str | None = None
+    safeguard_replied_to: RepliedToText | None = None
+
+
+@dataclass(frozen=True)
 class MessageToAnswer:
     """A connected User's Message whose texts all passed the Safeguard.
 
@@ -1076,6 +1093,11 @@ class MoveDetails:
         needed_feature: The Feature it can't be made without; None for none.
         asks_a_question: Whether making it asks the User a question, so it is
             never made in two replies in a row or with another question.
+        explains: Whether making it explains something to the User, so an
+            Understand Stage Plan making it must be built on a knowledge
+            item.
+        journeys_only: Whether it is made only on Journeys, so the Casual
+            Planner never offers it.
     """
 
     name: str
@@ -1083,6 +1105,8 @@ class MoveDetails:
     how_to_do_it: str
     needed_feature: "Feature | None"
     asks_a_question: bool = False
+    explains: bool = False
+    journeys_only: bool = False
 
 
 @dataclass(frozen=True)
@@ -1099,6 +1123,11 @@ class Move:
             Search for Research; None for none.
         asks_a_question: Whether making it asks the User a question, so it is
             never made in two replies in a row or with another question.
+        explains: Whether making it explains something to the User, so an
+            Understand Stage Plan making it must be built on a knowledge
+            item.
+        journeys_only: Whether it is made only on Journeys, so the Casual
+            Planner never offers it.
     """
 
     id: UUID
@@ -1108,6 +1137,8 @@ class Move:
     sort_order: int
     needed_feature: "Feature | None"
     asks_a_question: bool = False
+    explains: bool = False
+    journeys_only: bool = False
 
 
 class MoodIntensity(StrEnum):
@@ -1518,6 +1549,10 @@ class Formulation:
             was recognised; None if not yet.
         revised_because: What didn't fit when it was last revised (or made
             from a revision), in the User's own words; "" if never.
+        scope: Where in the User's life it applies, e.g. "this group of
+            friends, not Kris"; "" when not written.
+        merged_into_id: The Formulation it was merged into, with the same
+            theme and scope, which Sets it aside for good; None otherwise.
     """
 
     id: UUID
@@ -1543,6 +1578,8 @@ class Formulation:
     set_aside_revised_at: datetime | None = None
     recognition_summed_up_at: datetime | None = None
     revised_because: str = ""
+    scope: str = ""
+    merged_into_id: UUID | None = None
 
 
 class FormulationReaction(StrEnum):
@@ -2650,6 +2687,52 @@ class KnowledgeOrigin:
 
 
 @dataclass(frozen=True)
+class KnowledgeComponent:
+    """One part of a knowledge item.
+
+    Attributes:
+        name: The part's name, e.g. "Magnifying".
+        description: What it is, e.g. "Making the threat bigger than it is.".
+    """
+
+    name: str
+    description: str
+
+
+@dataclass(frozen=True)
+class KnowledgeExample:
+    """A worked example of using a knowledge item in a reply.
+
+    Attributes:
+        move: The Move the reply makes, e.g. "Reframe".
+        user: What the User said.
+        good: A reply that uses the item well.
+        bad: A reply that uses it badly.
+        why: Why the good one works and the bad one doesn't.
+    """
+
+    move: str
+    user: str
+    good: str
+    bad: str
+    why: str
+
+
+@dataclass(frozen=True)
+class LookAlikeQuestion:
+    """A question that tells a knowledge item apart from one that looks like it.
+
+    Attributes:
+        question: What to find out, e.g. "Do they say yes to keep someone
+            pleased?".
+        tells_apart_from: The look-alike it separates the item from.
+    """
+
+    question: str
+    tells_apart_from: str
+
+
+@dataclass(frozen=True)
 class ReflectionQuestion:
     """An open question a concept gives a person to reflect with.
 
@@ -2733,6 +2816,11 @@ class KnowledgeNotWhen:
     why: str
 
 
+KNOWLEDGE_FIT_FIELDS = ("definition", "indicators", "applicability", "mechanism")
+"""The fields of a knowledge version that say whom it fits; a new version
+that changes none of them gives Patterns nothing new to be checked against."""
+
+
 @dataclass(frozen=True)
 class KnowledgeEntry:
     """A published knowledge version, as replies draw on it.
@@ -2753,6 +2841,9 @@ class KnowledgeEntry:
         limitations: When it doesn't fit, or what it is confused with.
         applicability: When it fits a person: the moments Zeph would bring
             it in.
+        indicators: Its everyday signs: what a person says or does when it
+            fits them.
+        components: Its parts.
         claims: Its statements: definitions, then mechanisms, findings and
             limitations.
         sources: The sources its claims rest on, e.g. "Self-Compassion
@@ -2771,7 +2862,15 @@ class KnowledgeEntry:
         signs_its_working: Signs a practice is working.
         obstacles: What commonly gets in the way of a practice.
         not_when: When a concept or practice isn't right for someone.
+        examples: Worked examples of using it in a reply; any type.
+        look_alike_questions: Questions that tell it apart from items that
+            look like it; any type.
         published_at: When it went live; None if not known.
+        fit_changed_at: When its fit (`KNOWLEDGE_FIT_FIELDS`) last changed:
+            when it went live, or, while each version back has the same fit
+            as the one before it, when the earliest of those went live. So
+            a version that only added examples keeps the time of the one
+            before it. None if not known.
     """
 
     version_id: UUID
@@ -2785,6 +2884,8 @@ class KnowledgeEntry:
     mechanism: str | None
     limitations: tuple[str, ...] = ()
     applicability: tuple[str, ...] = ()
+    indicators: tuple[str, ...] = ()
+    components: tuple[KnowledgeComponent, ...] = ()
     claims: tuple[KnowledgeClaim, ...] = ()
     sources: tuple[str, ...] = ()
     framework_description: str = ""
@@ -2798,7 +2899,10 @@ class KnowledgeEntry:
     signs_its_working: tuple[str, ...] = ()
     obstacles: tuple[PracticeObstacle, ...] = ()
     not_when: tuple[KnowledgeNotWhen, ...] = ()
+    examples: tuple[KnowledgeExample, ...] = ()
+    look_alike_questions: tuple[LookAlikeQuestion, ...] = ()
     published_at: datetime | None = None
+    fit_changed_at: datetime | None = None
 
 
 @dataclass(frozen=True)
@@ -3260,10 +3364,10 @@ class JourneyStatus(StrEnum):
 class JourneyStepName(StrEnum):
     """A step of a Journey, fixed in code; each belongs to one stage."""
 
-    EXPLORE = "explore"
+    GET_CONTEXT = "get_context"
     SHARE = "share"
-    VALIDATE = "validate"
-    RECOGNISE = "recognise"
+    EXPLORE_TOGETHER = "explore_together"
+    AWARE = "aware"
     MEANING = "meaning"
     ORIGINS = "origins"
     COSTS_AND_GAINS = "costs_and_gains"
@@ -3336,12 +3440,16 @@ class GapKind(StrEnum):
 
     An Understand Journey's gaps are its Formulation's missing evidence and
     exploration questions; a Reflect or Act Journey's gap is its current
-    step's goal.
+    step's goal. Missing knowledge is a different thing kept in the same
+    shape: an Understand reply needed to explain something and no knowledge
+    item fit (ADR-0051). It is for the knowledge pipeline and is never shown
+    to a model as the User's words filling a gap.
     """
 
     MISSING_EVIDENCE = "missing_evidence"
     EXPLORATION_QUESTION = "exploration_question"
     STEP_GOAL = "step_goal"
+    MISSING_KNOWLEDGE = "missing_knowledge"
 
 
 @dataclass(frozen=True)
@@ -3470,6 +3578,10 @@ class Journey:
         due_conversations: How many ended Conversations it was the Due
             Journey in without being started or carried on, since it was
             last worked on or rested; at 2 it is overdue.
+        inconclusive_at: When an Understand Journey was left Inconclusive
+            (explored, still unsure, the talk stopped moving); None
+            otherwise. It rests, and is active again only once new words
+            supporting its Formulation are kept after that.
     """
 
     id: UUID
@@ -3486,6 +3598,143 @@ class Journey:
     observation_id: UUID | None = None
     paused_at: datetime | None = None
     due_conversations: int = 0
+    inconclusive_at: datetime | None = None
+
+
+class QuestionStatus(StrEnum):
+    """Where a Journey question is.
+
+    Queued: planned, not sent yet (to ask later, or its reply never went
+    out). Asked: the reply asking it was sent. Answered: the User answered
+    it, in their own words. Held: code kept it out of a reply.
+    """
+
+    QUEUED = "queued"
+    ASKED = "asked"
+    ANSWERED = "answered"
+    HELD = "held"
+
+
+@dataclass(frozen=True)
+class JourneyQuestion:
+    """A question Zeph has for the User on one Journey (Journey memory).
+
+    User Memory: it moves only with its Journey, never as a Curiosity, and
+    goes with Delete My Data and Account Deletion.
+
+    Attributes:
+        id: Our ID for it.
+        user_id: The User it is for.
+        journey_id: The Journey it belongs to.
+        question: The question, as planned.
+        why: Why Zeph wants to know.
+        state: The Journey's state when it was planned.
+        status: Queued, asked, answered or held.
+        created_at: When it was planned.
+        updated_at: When it last changed.
+        held_reason: Why it waits (queued for later; "held" only on questions
+            kept before journey-manager issue 05); ""
+            for none.
+        asked_at: When the reply asking it was sent; None until then.
+        answer: The User's answer, word for word; None until answered.
+        answer_context: The exchange around the answer and a note on what
+            it shows; None until answered.
+    """
+
+    id: UUID
+    user_id: UUID
+    journey_id: UUID
+    question: str
+    why: str
+    state: JourneyStepName
+    status: QuestionStatus
+    created_at: datetime
+    updated_at: datetime
+    held_reason: str = ""
+    asked_at: datetime | None = None
+    answer: str | None = None
+    answer_context: EvidenceContext | None = None
+
+
+class WordsFit(StrEnum):
+    """What the User's kept words say about a Formulation."""
+
+    FITS = "fits"
+    DOES_NOT_FIT = "does_not_fit"
+    UNCLEAR = "unclear"
+
+
+@dataclass(frozen=True)
+class MatchingWords:
+    """The User's words about a Journey's Formulation (Journey memory).
+
+    Attributes:
+        id: Our ID for it.
+        user_id: The User who said them.
+        journey_id: The Journey they were kept on.
+        quote: Their words, word for word.
+        context: The exchange around the quote and a note on what it shows.
+        fit: Whether they fit the Formulation, don't, or it is unclear.
+        part: The part of the Formulation they speak to; "" for none given.
+        kept_at: When they were kept.
+    """
+
+    id: UUID
+    user_id: UUID
+    journey_id: UUID
+    quote: str
+    context: EvidenceContext
+    fit: WordsFit
+    part: str
+    kept_at: datetime
+
+
+class HowItLanded(StrEnum):
+    """How knowledge Zeph offered on a Journey landed with the User."""
+
+    LANDED = "landed"
+    DID_NOT_LAND = "did_not_land"
+    NO_REACTION = "no_reaction"
+
+
+@dataclass(frozen=True)
+class KnowledgeOffered:
+    """Knowledge Zeph offered in a sent reply on a Journey (Journey memory).
+
+    Attributes:
+        id: Our ID for it.
+        user_id: The User it was offered to.
+        journey_id: The Journey it was offered on.
+        knowledge_version_id: The knowledge version the point was built on.
+        name: The item's name, as it was then.
+        said: The point the reply was told to make with it.
+        landed: How it landed; no reaction until the Journey check says.
+        offered_at: When the reply was sent.
+    """
+
+    id: UUID
+    user_id: UUID
+    journey_id: UUID
+    knowledge_version_id: UUID
+    name: str
+    said: str
+    landed: HowItLanded
+    offered_at: datetime
+
+
+@dataclass(frozen=True)
+class JourneyMemory:
+    """What Zeph remembers of one Journey, beyond its state.
+
+    Attributes:
+        questions: Its Journey questions, oldest first.
+        words: The User's words about its Formulation, oldest first.
+        offered: The knowledge offered on it, oldest first.
+    """
+
+    questions: tuple[JourneyQuestion, ...] = ()
+    words: tuple[MatchingWords, ...] = ()
+    offered: tuple[KnowledgeOffered, ...] = ()
 
 
 class Direction(StrEnum):
@@ -3541,6 +3790,10 @@ class DirectionRecord:
             under way when code went Casual because they were upset
             (Overwhelmed, or the Safeguard set off), kept until the Director
             goes back to it or it can't be picked; None for none.
+        held_back: Whether this Casual reply was on a Journey's stage until
+            its Stage Planner held the Journey back; that planner (for an
+            Understand Journey, after the Journey check) already read the
+            Message, so Conversation-end judging doesn't judge it again.
     """
 
     id: UUID
@@ -3558,6 +3811,7 @@ class DirectionRecord:
     direct_ask: bool = False
     due_journey_id: UUID | None = None
     held_journey_id: UUID | None = None
+    held_back: bool = False
 
 
 @dataclass(frozen=True)
@@ -3611,6 +3865,37 @@ class NotNowReason(StrEnum):
     LEAD_FIRST = "lead_first"
 
 
+class LeaveReason(StrEnum):
+    """The only reasons the Director may go Casual while on a Journey (grill Q16).
+
+    A reply to Zeph's Journey talk (asking what Zeph meant, answering,
+    adding to the same story) is none of these, so it stays on the Journey.
+    """
+
+    ASKED_TO_STOP = "asked_to_stop"
+    NOT_NOW = "not_now"
+    SAID_NO = "said_no"
+    LEAVING = "leaving"
+    URGENT_NEW_TOPIC = "urgent_new_topic"
+    STRONG_NEW_MOMENT = "strong_new_moment"
+    LEAD_WAITING = "lead_waiting"
+
+
+class KnowledgeRuleOutcome(StrEnum):
+    """How an Understand Stage Plan met the knowledge rule (ADR-0051).
+
+    A plan whose Move explains must be built on a knowledge item. `OK`: the
+    first plan held to it. `RETRIED`: the planner was asked once more and
+    that plan held to it. `WEB`: still no item, so the plan was built on one
+    web source. `FALLBACK`: nothing usable, so the reply explains nothing.
+    """
+
+    OK = "ok"
+    RETRIED = "retried"
+    WEB = "web"
+    FALLBACK = "fallback"
+
+
 @dataclass(frozen=True)
 class StagePlanForm:
     """What a Stage Planner decided for one reply on a Journey's step.
@@ -3637,6 +3922,28 @@ class StagePlanForm:
             plan is not kept.
         asks_question: Whether the reply asks the User a question; False
             on a plan saved before this was kept.
+        shares_reason: Whether, at Understand's Share, the reply says the
+            possible reason after their yes (set by code from the Journey
+            check, never by the planner).
+        topic: What knowledge the reply would need, in a few words, when it
+            explains and no item fits; "" for none.
+        interprets: Whether the reply gives a reading of why they do or
+            feel something, or what it means ("sounds like", "might be"),
+            whatever its Move; such a reading explains, so it needs a
+            knowledge item (ADR-0051).
+        knowledge_rule: How the plan met the knowledge rule on an Understand
+            Journey; None when the rule wasn't applied.
+        web_source_url: The address of the web source the plan was built
+            on, when no knowledge item fit; None for none.
+        question: The Journey question it plans, in words; "" for none.
+        question_now: Whether this reply asks the question; False when it
+            is queued for a later reply.
+        question_why: Why Zeph wants to know, and for a queued one why it
+            waits; "" for none.
+        queued_question: The number of the queued Journey question, as
+            listed, that this reply asks; None for a new one. Never saved.
+        question_id: The Journey question kept for it (set by code); None
+            for none.
     """
 
     step_aim: str
@@ -3651,6 +3958,29 @@ class StagePlanForm:
     knowledge_claims: tuple[ChosenClaim, ...] = ()
     not_now_reason: NotNowReason | None = None
     asks_question: bool = False
+    shares_reason: bool = False
+    topic: str = ""
+    interprets: bool = False
+    knowledge_rule: "KnowledgeRuleOutcome | None" = None
+    web_source_url: str | None = None
+    question: str = ""
+    question_now: bool = False
+    question_why: str = ""
+    queued_question: int | None = None
+    question_id: UUID | None = None
+
+
+@dataclass(frozen=True)
+class TheirYes:
+    """The User's yes to hearing the possible reason, found in their messages.
+
+    Attributes:
+        quote: Their yes, word for word.
+        context: The exchange around it and the note.
+    """
+
+    quote: str
+    context: EvidenceContext
 
 
 @dataclass(frozen=True)
@@ -3964,6 +4294,7 @@ class ModelStep(StrEnum):
     REFLECT_STAGE_PLANNER = "reflect_stage_planner"
     ACT_STAGE_PLANNER = "act_stage_planner"
     STEP_CHECK = "step_check"
+    JOURNEY_CHECK = "journey_check"
     KNOWLEDGE_FIT_CHECK = "knowledge_fit_check"
     REPLY = "reply"
     PHOTO = "photo"
@@ -4183,14 +4514,19 @@ class StagePlanShape:
         asked_a_question: Whether the planner's plan asked the User a
             question.
         asked_again: Whether the planner was asked once more because its
-            plan made two question-led replies in a row on the Journey.
+            plan made two question-led replies in a row on the Journey; that
+            rule was removed in journey-manager issue 05, so newer calls are
+            always False.
         told_to_ask_nothing: Whether it still asked, so the Reply Brief told
-            the reply to ask nothing.
+            the reply to ask nothing; always False since that issue.
+        knowledge_rule: How the plan met the knowledge rule; None on a call
+            logged before the rule.
     """
 
     asked_a_question: bool
     asked_again: bool
     told_to_ask_nothing: bool
+    knowledge_rule: "KnowledgeRuleOutcome | None" = None
 
 
 @dataclass(frozen=True)

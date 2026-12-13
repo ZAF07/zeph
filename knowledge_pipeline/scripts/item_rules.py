@@ -41,6 +41,14 @@ OPEN_QUESTION_STARTS = ("what", "how", "where", "when", "which", "who")
 LINK_KINDS = {"pairs_with": "concept", "targets": "practice"}
 LINKED_TO_TYPES = ("construct", "mechanism")
 ORIGINS_AIMED_FOR = 2
+UNDERSTAND_MOVES = (
+    "Explain",
+    "Reframe",
+    "Challenge",
+    "Observe",
+    "Synthesise",
+    "Get curious",
+)
 LITTLE_IS_KNOWN = "Little is known about how this develops"
 
 
@@ -114,6 +122,20 @@ TYPED_FIELDS = {
         named=(),
         described=("situation", "why"),
         rests_on="limitation",
+    ),
+    "examples": TypedField(
+        types=ITEM_TYPES,
+        named=("move", "user", "bad"),
+        described=("good", "why"),
+        min_entries=3,
+        max_entries=3,
+    ),
+    "look_alike_questions": TypedField(
+        types=ITEM_TYPES,
+        named=("question", "tells_apart_from"),
+        described=(),
+        min_entries=2,
+        max_entries=4,
     ),
 }
 
@@ -280,8 +302,49 @@ def typed_fields_problems(
                 f"version.reflection_questions[{index}].question",
                 text_of(asked, "question"),
             )
+    for index, asked in enumerate(version.get("look_alike_questions") or []):
+        if isinstance(asked, dict):
+            problems += open_question_problems(
+                f"version.look_alike_questions[{index}].question",
+                text_of(asked, "question"),
+            )
+    problems += example_move_problems(version)
     problems += signs_its_working_problems(version, item_type)
     problems += few_origins_problems(version, item_type)
+    return problems
+
+
+def example_move_problems(version: dict[str, Any]) -> list[str]:
+    """Check each example is on its own Understand Move.
+
+    The examples show the Understand Stage Planner how to use the item, so
+    each is on a Move that stage plans (`UNDERSTAND_MOVES`), and no two on
+    the same one.
+
+    Args:
+        version: The version block.
+
+    Returns:
+        The broken rules; none for a missing Move, reported elsewhere.
+    """
+    examples = version.get("examples")
+    if not isinstance(examples, list):
+        return []
+    problems: list[str] = []
+    moves = [
+        text_of(example, "move") for example in examples if isinstance(example, dict)
+    ]
+    for index, move in enumerate(moves):
+        if move and move not in UNDERSTAND_MOVES:
+            problems.append(
+                f"version.examples[{index}].move is '{move}', not one of "
+                f"{', '.join(UNDERSTAND_MOVES)}."
+            )
+    named_moves = [move for move in moves if move]
+    if len(set(named_moves)) < len(named_moves):
+        problems.append(
+            "version.examples: each example needs its own Move; two share one."
+        )
     return problems
 
 
@@ -391,7 +454,7 @@ def open_question_problems(name: str, question: str) -> list[str]:
     problems: list[str] = []
     if not question.endswith("?"):
         problems.append(f"{name} must end with a question mark.")
-    first_word = question.split()[0].lower().strip(",")
+    first_word = re.split(r"['’]", question.split()[0].lower().strip(","))[0]
     if first_word not in OPEN_QUESTION_STARTS:
         problems.append(
             f"{name} starts with '{first_word}'; an open question starts with "

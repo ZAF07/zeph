@@ -30,19 +30,19 @@ from companion.core.models import (
     Tier,
 )
 from companion.core.platform_settings import (
+    EXIT_CRITERIA_AWARE,
     EXIT_CRITERIA_CHOOSE_A_CHANGE,
     EXIT_CRITERIA_COSTS_AND_GAINS,
-    EXIT_CRITERIA_EXPLORE,
+    EXIT_CRITERIA_EXPLORE_TOGETHER,
+    EXIT_CRITERIA_GET_CONTEXT,
     EXIT_CRITERIA_LINKS,
     EXIT_CRITERIA_MEANING,
     EXIT_CRITERIA_ORIGINS,
     EXIT_CRITERIA_PICK_A_PRACTICE,
     EXIT_CRITERIA_PLAN,
-    EXIT_CRITERIA_RECOGNISE,
     EXIT_CRITERIA_REVIEW,
     EXIT_CRITERIA_SHARE,
     EXIT_CRITERIA_TRY_AND_FOLLOW_UP,
-    EXIT_CRITERIA_VALIDATE,
     EXIT_CRITERIA_WHAT_I_SEE_NOW,
     JOURNEY_ASKS_PER_WEEK,
     JOURNEY_PAUSE_AFTER_NO,
@@ -53,10 +53,10 @@ from companion.core.platform_settings import (
 
 STEPS_BY_STAGE: Mapping[JourneyStage, tuple[JourneyStepName, ...]] = {
     JourneyStage.UNDERSTAND: (
-        JourneyStepName.EXPLORE,
+        JourneyStepName.GET_CONTEXT,
         JourneyStepName.SHARE,
-        JourneyStepName.VALIDATE,
-        JourneyStepName.RECOGNISE,
+        JourneyStepName.EXPLORE_TOGETHER,
+        JourneyStepName.AWARE,
     ),
     JourneyStage.REFLECT: (
         JourneyStepName.MEANING,
@@ -74,22 +74,21 @@ STEPS_BY_STAGE: Mapping[JourneyStage, tuple[JourneyStepName, ...]] = {
     ),
 }
 STEP_GOALS: Mapping[JourneyStepName, str] = {
-    JourneyStepName.EXPLORE: (
-        "Enough evidence from their own life, for and against, to share this "
-        "possible reason as a plausible idea."
+    JourneyStepName.GET_CONTEXT: (
+        "Learn their situation and its scope, and already give them "
+        "perspectives and ideas from knowledge, without saying the possible "
+        "reason."
     ),
     JourneyStepName.SHARE: (
-        "They have heard this possible reason, offered as a possibility, "
-        "after saying they want to."
+        "Ask whether they want to hear Zeph's theory, then say it as a "
+        "possibility after their yes."
     ),
-    JourneyStepName.VALIDATE: (
-        "Whether this possible reason explains their experiences: recognised, "
-        "revised or rejected."
+    JourneyStepName.EXPLORE_TOGETHER: (
+        "Help them see it in their own life: explain why, reframe, challenge "
+        "and name options that could fit, from knowledge."
     ),
-    JourneyStepName.RECOGNISE: (
-        "They understand it, recognise it in their own experiences and can "
-        "connect it to specific behaviours, thoughts or emotions, in their "
-        "own words."
+    JourneyStepName.AWARE: (
+        "Sum up what they now see about themselves, and offer Reflect."
     ),
     JourneyStepName.MEANING: (
         "Where this pattern shows up in their life: the people, places and "
@@ -106,10 +105,10 @@ STEP_GOALS: Mapping[JourneyStepName, str] = {
     JourneyStepName.REVIEW: "Whether it is working: keep, adjust or swap.",
 }
 STEP_NAMES: Mapping[JourneyStepName, str] = {
-    JourneyStepName.EXPLORE: "Explore",
+    JourneyStepName.GET_CONTEXT: "Get context",
     JourneyStepName.SHARE: "Share",
-    JourneyStepName.VALIDATE: "Validate",
-    JourneyStepName.RECOGNISE: "Recognise",
+    JourneyStepName.EXPLORE_TOGETHER: "Explore it together",
+    JourneyStepName.AWARE: "Aware",
     JourneyStepName.MEANING: "Meaning",
     JourneyStepName.ORIGINS: "Origins",
     JourneyStepName.COSTS_AND_GAINS: "Costs and gains",
@@ -122,10 +121,10 @@ STEP_NAMES: Mapping[JourneyStepName, str] = {
     JourneyStepName.REVIEW: "Review",
 }
 EXIT_CRITERIA_SETTINGS: Mapping[JourneyStepName, Setting[str]] = {
-    JourneyStepName.EXPLORE: EXIT_CRITERIA_EXPLORE,
+    JourneyStepName.GET_CONTEXT: EXIT_CRITERIA_GET_CONTEXT,
     JourneyStepName.SHARE: EXIT_CRITERIA_SHARE,
-    JourneyStepName.VALIDATE: EXIT_CRITERIA_VALIDATE,
-    JourneyStepName.RECOGNISE: EXIT_CRITERIA_RECOGNISE,
+    JourneyStepName.EXPLORE_TOGETHER: EXIT_CRITERIA_EXPLORE_TOGETHER,
+    JourneyStepName.AWARE: EXIT_CRITERIA_AWARE,
     JourneyStepName.MEANING: EXIT_CRITERIA_MEANING,
     JourneyStepName.ORIGINS: EXIT_CRITERIA_ORIGINS,
     JourneyStepName.COSTS_AND_GAINS: EXIT_CRITERIA_COSTS_AND_GAINS,
@@ -144,7 +143,7 @@ STAGE_TIERS: Mapping[JourneyStage, Tier] = {
 }
 OFFERED_STEPS = frozenset(
     {
-        JourneyStepName.EXPLORE,
+        JourneyStepName.GET_CONTEXT,
         *STEPS_BY_STAGE[JourneyStage.REFLECT],
         *STEPS_BY_STAGE[JourneyStage.ACT],
     }
@@ -298,10 +297,10 @@ def understand_journey(
 ) -> Journey:
     """Make the Understand Journey of an Act Tier User who chose another time.
 
-    It has no Formulation yet, so only Explore is open, in progress at once
-    with a goal naming what they asked help with: the time they pick is
-    judged and kept, and its Follow-up starts it then. Share, Validate and
-    Recognise are skipped, so reaching Explore ends it.
+    It has no Formulation yet, so only Get context is open, in progress at
+    once with a goal naming what they asked help with: the time they pick is
+    judged and kept, and its Follow-up starts it then. Share, Explore it
+    together and Aware are skipped, so reaching Get context ends it.
 
     Args:
         user_id: The User.
@@ -310,21 +309,21 @@ def understand_journey(
         now: When they chose.
 
     Returns:
-        An active Journey with no Formulation, Explore in progress and the
-        other steps skipped.
+        An active Journey with no Formulation, Get context in progress and
+        the other steps skipped.
     """
     journey = replace(
         new_journey(user_id, None, JourneyStage.UNDERSTAND, now),
         observation_id=observation_id,
     )
-    explore = step_of(journey, JourneyStepName.EXPLORE)
+    get_context = step_of(journey, JourneyStepName.GET_CONTEXT)
     goal = (
         f"Whether they want to start looking at why, now or at a day and time "
         f"they pick, about what they asked help with: {about}"
     )
     return with_step(
-        skip_open_steps_but(journey, explore.id, now),
-        explore.id,
+        skip_open_steps_but(journey, get_context.id, now),
+        get_context.id,
         now,
         lambda found: replace(found, goal=goal, status=JourneyStepStatus.IN_PROGRESS),
     )
@@ -333,9 +332,9 @@ def understand_journey(
 def understand_journey_for(formulation: Formulation, now: datetime) -> Journey | None:
     """Make a Formulation's Understand Journey at the step its status matches.
 
-    Hypothesised starts at Explore. Exploring or Supported and relevant was
-    already shared, so Explore and Share are reached and it starts at
-    Validate. Every step is pending: the Understand Stage Planner takes
+    Hypothesised starts at Get context. Exploring or Supported and relevant
+    was already shared, so Get context and Share are reached and it starts
+    at Explore it together. Every step is pending: the Journey check moves
     them.
 
     Args:
@@ -352,7 +351,7 @@ def understand_journey_for(formulation: Formulation, now: datetime) -> Journey |
     )
     if formulation.status not in SHARED_STATUSES:
         return journey
-    for name in (JourneyStepName.EXPLORE, JourneyStepName.SHARE):
+    for name in (JourneyStepName.GET_CONTEXT, JourneyStepName.SHARE):
         journey = reach_step(journey, step_of(journey, name).id, now, None)
     return journey
 
@@ -412,6 +411,18 @@ def is_formulation_understand_journey(journey: Journey) -> bool:
     return (
         journey.stage == JourneyStage.UNDERSTAND and journey.formulation_id is not None
     )
+
+
+def plain_name_of(formulation: Formulation) -> str:
+    """Name a Formulation in plain words.
+
+    Args:
+        formulation: The Formulation.
+
+    Returns:
+        Its plain name, or one taken from its hypothesis when it has none.
+    """
+    return formulation.plain_name or plain_name_from(formulation.hypothesis)
 
 
 def plain_name_from(hypothesis: str) -> str:
@@ -1020,6 +1031,18 @@ def is_paused_by_no(journey: Journey) -> bool:
     )
 
 
+def is_inconclusive(journey: Journey) -> bool:
+    """Say whether an Understand Journey was left Inconclusive and still rests.
+
+    Args:
+        journey: The Journey.
+
+    Returns:
+        True from when it was left until new matching words wake it.
+    """
+    return journey.inconclusive_at is not None
+
+
 def is_resting_after_brush_offs(journey: Journey) -> bool:
     """Say whether two brush-offs rest a Journey.
 
@@ -1039,7 +1062,7 @@ def apply_user_raised(journey: Journey, now: datetime) -> Journey:
     """Record that the User raised a Journey's topic themselves.
 
     Their brush-offs are forgiven and a rest after brush-offs ends; a rest
-    after a "no" stays.
+    after a "no" stays, and so does an Inconclusive Journey's.
 
     Args:
         journey: The Journey.
@@ -1049,7 +1072,7 @@ def apply_user_raised(journey: Journey, now: datetime) -> Journey:
         The Journey with no brush-offs, active again if brush-offs rested
         it.
     """
-    if is_paused_by_no(journey):
+    if is_paused_by_no(journey) or is_inconclusive(journey):
         return journey
     return replace(
         journey,
@@ -1130,13 +1153,14 @@ def is_out_of_reach(journey: Journey, tier: Tier) -> bool:
         tier: The User's Tier.
 
     Returns:
-        True for a Journey ended, resting after a "no", above the Tier or
-        with no step left, and for the Understand Journey of a Direct ask
-        when the User isn't on the Act Tier.
+        True for a Journey ended, resting after a "no", left Inconclusive,
+        above the Tier or with no step left, and for the Understand Journey
+        of a Direct ask when the User isn't on the Act Tier.
     """
     return (
         journey.status == JourneyStatus.ENDED
         or is_paused_by_no(journey)
+        or is_inconclusive(journey)
         or is_paused_by_tier(journey, tier)
         or next_step(journey) is None
         or (is_direct_ask_journey(journey) and not tier.includes(Tier.ACT))

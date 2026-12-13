@@ -187,7 +187,44 @@
         "fact_check_id": "FC-012"
       }
     ],
-    "content": {}
+    "content": {},
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "She read my message yesterday and never replied. She obviously hates me now.",
+        "good": "That's an unsettling thing to sit with. What you saw was a read message and no reply; \"she obviously hates me now\" arrived right behind it and felt just as certain, but it's a reading of what happened rather than part of it. It might be right or not, and that's yours to judge. Once that first certainty settles a little, what would you want to do?",
+        "bad": "You're mind-reading. She's probably just busy.",
+        "why": "The good reply separates what happened from the verdict added, leaves the verdict to them and asks what they'd choose to do; the bad one labels them and guesses the answer."
+      },
+      {
+        "move": "Get curious",
+        "user": "My boss said my report was 'not quite there' in front of everyone. I nearly quit on the spot.",
+        "good": "In front of everyone, that's a hard moment. On one old view, the first flash when something like that happens is something nobody chooses; what's still open is what you make of it after it hits. Between hearing \"not quite there\" and nearly quitting, what did you take it to mean?",
+        "bad": "You shouldn't let comments like that get to you. It's just feedback.",
+        "why": "The good reply treats the first reaction as unchosen and asks what meaning they took from the comment; the bad one tells them not to feel it and dismisses the comment."
+      },
+      {
+        "move": "Observe",
+        "user": "Got a parking fine. Now I'll be short this month, then I'll miss rent, then I'll lose the flat.",
+        "good": "I notice how quickly it went from a parking fine to losing the flat. A first reading doesn't always stay put: left alone, it can start painting pictures of everything that might follow. The fine is real, and being short this month might be too. Of that chain, which parts are in your hands right now, and which aren't yet?",
+        "bad": "Losing your flat over a parking fine? That's a bit dramatic, you're catastrophising.",
+        "why": "The good reply points out how fast the chain ran, keeps the money problem real and asks what is in their hands; the bad one mocks them and labels the thinking."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What would suit you better with this thought: deciding whether to go along with it, or just letting it sit there without deciding?",
+        "tells_apart_from": "mindful decentering"
+      },
+      {
+        "question": "What would handling this well look like for you: not feeling it or showing it, or still feeling it and choosing what to make of it?",
+        "tells_apart_from": "suppressing feelings or aiming to feel nothing"
+      },
+      {
+        "question": "What feels more useful here: weighing the evidence for and against this thought, or asking whether it's about something in your hands at all?",
+        "tells_apart_from": "a CBT thought record"
+      }
+    ]
   },
   "links": {
     "targets": [
@@ -1373,6 +1410,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T06:45:26.594819+00:00"
+    "approved_at": "2026-12-13T08:57:55.216774+00:00"
   }
 }

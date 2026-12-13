@@ -335,6 +335,7 @@ def chat_model(seeded_settings: dict[str, Any]) -> ScriptedChatModel:
         reflect_stage_planner_prompt=seeded_settings["reflect_stage_planner_prompt"],
         act_stage_planner_prompt=seeded_settings["act_stage_planner_prompt"],
         step_check_prompt=seeded_settings["step_check_prompt"],
+        journey_check_prompt=seeded_settings["journey_check_prompt"],
         knowledge_fit_check_prompt=seeded_settings["knowledge_fit_check_prompt"],
     )
 

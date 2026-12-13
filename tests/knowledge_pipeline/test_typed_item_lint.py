@@ -9,6 +9,7 @@ from knowledge_pipeline.scripts.approve import approve_item, links_not_approved
 from knowledge_pipeline.scripts.item_rules import item_problems, link_problems
 from knowledge_pipeline.scripts.items import folder_links, link_gaps
 from knowledge_pipeline.scripts.lint import known_item_types, lint_item
+from knowledge_pipeline.scripts.paths import ITEMS_DIR
 from tests.knowledge_pipeline.helpers import (
     EXAMPLE_TYPES,
     concept_item,
@@ -46,6 +47,8 @@ def test_the_template_of_each_type_passes(make_item: Any, tmp_path: Path) -> Non
         ("practice", "signs_its_working"),
         ("practice", "obstacles"),
         ("practice", "not_when"),
+        ("concept", "examples"),
+        ("mechanism", "look_alike_questions"),
     ],
 )
 def test_an_item_missing_a_field_its_type_requires_fails(
@@ -547,3 +550,116 @@ def test_link_gaps_name_each_construct_and_mechanism_missing_a_concept_or_practi
         "perfectionism (construct): no concept or practice",
         "rumination (mechanism): no practice",
     ]
+
+
+def an_example_without_why(item: dict[str, Any]) -> None:
+    del item["version"]["examples"][0]["why"]
+
+
+def an_example_with_an_empty_bad_reply(item: dict[str, Any]) -> None:
+    item["version"]["examples"][1]["bad"] = " "
+
+
+def an_example_whose_user_line_is_not_text(item: dict[str, Any]) -> None:
+    item["version"]["examples"][2]["user"] = 42
+
+
+def an_example_with_an_extra_key(item: dict[str, Any]) -> None:
+    item["version"]["examples"][0]["situation"] = "At work, after a meeting."
+
+
+def an_example_on_a_move_outside_understand(item: dict[str, Any]) -> None:
+    item["version"]["examples"][0]["move"] = "Guide"
+
+
+def two_examples_on_the_same_move(item: dict[str, Any]) -> None:
+    item["version"]["examples"][1]["move"] = item["version"]["examples"][0]["move"]
+
+
+def two_examples(item: dict[str, Any]) -> None:
+    del item["version"]["examples"][2]
+
+
+def a_look_alike_without_what_it_tells_apart(item: dict[str, Any]) -> None:
+    del item["version"]["look_alike_questions"][0]["tells_apart_from"]
+
+
+def a_closed_look_alike_question(item: dict[str, Any]) -> None:
+    item["version"]["look_alike_questions"][1]["question"] = "Do you worry a lot?"
+
+
+def one_look_alike(item: dict[str, Any]) -> None:
+    del item["version"]["look_alike_questions"][1:]
+
+
+@pytest.mark.parametrize(
+    ("item_type", "breaks_it", "expected"),
+    [
+        ("mechanism", an_example_without_why, "examples[0].why needs at least 6"),
+        ("concept", an_example_with_an_empty_bad_reply, "examples[1].bad is required"),
+        ("practice", an_example_whose_user_line_is_not_text, "examples[2].user is"),
+        (
+            "mechanism",
+            an_example_with_an_extra_key,
+            "examples[0].situation is not a part of this field.",
+        ),
+        ("mechanism", an_example_on_a_move_outside_understand, "is 'Guide', not one"),
+        ("concept", two_examples_on_the_same_move, "each example needs its own Move"),
+        ("practice", two_examples, "examples needs at least 3 entries; it has 2."),
+        (
+            "mechanism",
+            a_look_alike_without_what_it_tells_apart,
+            "look_alike_questions[0].tells_apart_from is required.",
+        ),
+        (
+            "concept",
+            a_closed_look_alike_question,
+            "look_alike_questions[1].question starts with 'do'",
+        ),
+        (
+            "practice",
+            one_look_alike,
+            "look_alike_questions needs at least 2 entries; it has 1.",
+        ),
+    ],
+)
+def test_an_example_or_look_alike_question_the_app_cannot_use_fails(
+    item_type: str, breaks_it: Any, expected: str
+) -> None:
+    item = ITEMS[item_type]()
+    breaks_it(item)
+
+    problems = item_problems(item)
+
+    assert any(expected in problem for problem in problems), problems
+
+
+CALIBRATION_ITEMS = (
+    "avoidant-attachment",
+    "rejection-sensitivity",
+    "should-statements",
+    "mind-reading",
+    "dichotomy-of-control",
+    "self-compassion",
+)
+
+
+@pytest.mark.parametrize("slug", CALIBRATION_ITEMS)
+def test_the_calibration_items_pass_lint(slug: str) -> None:
+    item_types = known_item_types(ITEMS_DIR, {})
+
+    problems, _ = lint_item(ITEMS_DIR / slug, None, item_types)
+
+    assert problems == []
+
+
+def test_a_question_may_open_with_a_contraction_of_an_open_word() -> None:
+    item = example_item()
+    item["version"]["look_alike_questions"][0]["question"] = (
+        "What’s on your mind more: the worst case, or the most likely one?"
+    )
+    item["version"]["look_alike_questions"][1]["question"] = (
+        "How's it different from how you see things in general?"
+    )
+
+    assert item_problems(item) == []

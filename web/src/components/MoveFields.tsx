@@ -10,8 +10,8 @@ import type { FeatureSwitch, MoveInput } from "@/lib/api-client";
 
 /**
  * A Move's fields inside its card or the add box: name, "when it fits",
- * "how to do it", then field rows for the Feature it needs and whether it
- * asks a question.
+ * "how to do it", then field rows for the Feature it needs, whether it
+ * asks a question, whether it explains and whether it is for Journeys only.
  *
  * @param props - `value` is the Move as edited; `features` are the
  *   Features it can need; `onChange` gets the edited Move.
@@ -89,6 +89,30 @@ export function MoveFields({
             checked={value.asks_a_question}
             onChange={(asksAQuestion) =>
               onChange({ ...value, asks_a_question: asksAQuestion })
+            }
+          />
+        </FieldRow>
+        <FieldRow
+          title="Explains"
+          caption="An Understand reply that makes it must be built on a knowledge item."
+          htmlFor={`${fieldId}-explains`}
+        >
+          <CardCheckbox
+            id={`${fieldId}-explains`}
+            checked={value.explains}
+            onChange={(explains) => onChange({ ...value, explains })}
+          />
+        </FieldRow>
+        <FieldRow
+          title="Journeys only"
+          caption="Made only on Journeys, from each state’s Moves in Platform Settings. Never offered on a Casual reply."
+          htmlFor={`${fieldId}-journeys-only`}
+        >
+          <CardCheckbox
+            id={`${fieldId}-journeys-only`}
+            checked={value.journeys_only}
+            onChange={(journeysOnly) =>
+              onChange({ ...value, journeys_only: journeysOnly })
             }
           />
         </FieldRow>

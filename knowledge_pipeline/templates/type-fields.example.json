@@ -35,6 +35,39 @@
           "why": "Telling them to accept what is not theirs to control can sound like telling them to put up with it; help them look at what they can do first.",
           "fact_check_id": "FC-003"
         }
+      ],
+      "examples": [
+        {
+          "move": "Reframe",
+          "user": "I prepared for weeks and still didn't get the job. What was the point?",
+          "good": "The weeks of work were yours, and so was how you showed up on the day; who else applied and what they wanted was never in your hands. How do you feel about the part that was yours?",
+          "bad": "The Stoics say you should only care about what you control, so let it go.",
+          "why": "The good reply teaches the idea through their own story and asks about it; the bad one names the school and tells them what to feel."
+        },
+        {
+          "move": "Explain",
+          "user": "I keep checking whether my friend has read my message.",
+          "good": "Checking can feel like doing something, even though whether and when they reply isn't up to you. What part of this, if any, is still yours to decide?",
+          "bad": "You need to accept the dichotomy of control.",
+          "why": "The good reply explains the split plainly and asks; the bad one names the idea unasked and gives an order."
+        },
+        {
+          "move": "Challenge",
+          "user": "If my team loses the pitch it's on me.",
+          "good": "You've put a lot into it, and some of how it goes is yours. Some of it, like what the client already has in mind, isn't. Which parts would you really hold yourself to?",
+          "bad": "It's not on you at all, so stop worrying.",
+          "why": "The good reply gently questions the 'all on me' view without brushing off their part; the bad one dismisses what they feel."
+        }
+      ],
+      "look_alike_questions": [
+        {
+          "question": "What happens to your effort once you decide something isn't yours to control?",
+          "tells_apart_from": "giving up or not caring"
+        },
+        {
+          "question": "How do you tell, in this situation, what is up to you and what is not?",
+          "tells_apart_from": "trying to control the uncontrollable"
+        }
       ]
     },
     "links": {
@@ -90,6 +123,39 @@
           "situation": "Paying attention to the body brings up panic or memories of trauma.",
           "why": "Close attention to the body can make this worse; stop, and suggest they talk to a professional before trying again.",
           "fact_check_id": "FC-003"
+        }
+      ],
+      "examples": [
+        {
+          "move": "Explain",
+          "user": "I can't switch off at night; my head is full of the day.",
+          "good": "When the mind is busy, moving attention slowly through the body can give it one simple thing to rest on instead of the day's list. What does your body feel like when you finally lie down?",
+          "bad": "Try a body scan tonight for 10 minutes.",
+          "why": "The good reply explains how the practice is thought to help and asks about them; the bad one jumps to 'try this', which belongs to Act, not Understand."
+        },
+        {
+          "move": "Observe",
+          "user": "My shoulders are always up by my ears at work.",
+          "good": "It sounds like your body notices the pressure before you do. When do you tend to catch it, if at all?",
+          "bad": "That's a sign of stress, and stress damages your health.",
+          "why": "The good reply points to what they noticed and asks; the bad one states a health fact the item does not hold."
+        },
+        {
+          "move": "Get curious",
+          "user": "Meditation never works for me.",
+          "good": "That's worth knowing about you. What happened the times you tried it?",
+          "bad": "You probably weren't doing it right.",
+          "why": "The good reply asks about their own experience first; the bad one blames them."
+        }
+      ],
+      "look_alike_questions": [
+        {
+          "question": "What do you notice when you pay attention to your body, compared with when you try to relax it?",
+          "tells_apart_from": "relaxation exercises"
+        },
+        {
+          "question": "How do you feel when your attention reaches a part that is tense or sore?",
+          "tells_apart_from": "distracting yourself from discomfort"
         }
       ]
     },

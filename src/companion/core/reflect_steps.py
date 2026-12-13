@@ -21,7 +21,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
 from uuid import UUID
 
-from companion.core.formulation_rules import is_recognised
+from companion.core.formulation_rules import hypothesis_with_scope, is_recognised
 from companion.core.journey_evidence import WITH_CONTEXT, describe_evidence
 from companion.core.journey_rules import STEP_NAMES, formulation_of
 from companion.core.knowledge_retrieval import KnowledgeField, format_knowledge_fields
@@ -242,7 +242,7 @@ def describe_memory(step: JourneyStepName, memory: StepMemory, outcomes: str) ->
             parts.append(
                 "Their other possible reasons they recognised:\n"
                 + "\n".join(
-                    f"- {formulation.hypothesis}\n{text}"
+                    f"- {hypothesis_with_scope(formulation)}\n{text}"
                     for formulation, text in memory.other_formulations
                 )
             )

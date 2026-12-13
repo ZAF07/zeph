@@ -104,6 +104,43 @@
         "looked_like": "On one philosopher's account, stepping into a new course or job means acting more capable than you yet feel while you grow into it (\"fake it till you make it\"), and people who keep noticing their own act, for example because something makes them self-conscious, are more likely to feel like frauds.",
         "fact_check_id": "FC-031"
       }
+    ],
+    "examples": [
+      {
+        "move": "Reframe",
+        "user": "Got promoted today. Everyone keeps congratulating me and I just feel sick. They've made a mistake.",
+        "good": "For some people a win doesn't land as proof of what they can do; it feels borrowed, so praise brings worry about being found out instead of pride. I wonder if some of the sick feeling is that, or if it's something else. What do you think the promotion was really down to?",
+        "bad": "Classic impostor syndrome. About 70% of people get it, so you're totally normal.",
+        "why": "The good reply offers a reading and checks it; the bad one labels them and gives a figure the item says has no study behind it."
+      },
+      {
+        "move": "Challenge",
+        "user": "Got picked to captain the football team. Coach only did it because he felt sorry for me, honestly.",
+        "good": "When a win gets put down to someone's kindness, it never gets to count as something you earned, so the doubt is still waiting when the next game comes. That might not be the whole story here. What do you think the coach was weighing up when he picked a captain?",
+        "bad": "Feeling like a fraud just shows you're good. Real fakes never worry about it.",
+        "why": "The good reply explains how discounting keeps the doubt alive and asks; the bad one passes on a myth as reassurance."
+      },
+      {
+        "move": "Synthesise",
+        "user": "Got a first on my essay but only because I spent three weekends on it. Already panicking about the next one.",
+        "good": "There might be a loop here: lots of effort, a good mark, then the mark gets put down to the effort rather than to you, so the next essay brings the same panic. That's only one reading. When the mark came back, what did you tell yourself about why it went well?",
+        "bad": "You need to stop overworking. It's a sign of low self-esteem.",
+        "why": "The good reply links their steps into one possible loop and checks it; the bad one lectures and labels them."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "How do you feel about yourself away from work or study, say with friends or at home: mostly okay, or low about yourself there too?",
+        "tells_apart_from": "low self-esteem"
+      },
+      {
+        "question": "What worries you more after a piece of work: that it fell short of your own standards, or that people will find out you didn't really earn your place?",
+        "tells_apart_from": "perfectionism"
+      },
+      {
+        "question": "What's your track record with this kind of work so far: mostly going well, mixed or hard going, or still mostly new to you?",
+        "tells_apart_from": "feeling unsure in a new role, or about a skill someone really lacks"
+      }
     ]
   },
   "links": {},
@@ -1103,6 +1140,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T03:06:33.187555+00:00"
+    "approved_at": "2026-12-13T08:27:25.506017+00:00"
   }
 }

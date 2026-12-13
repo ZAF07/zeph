@@ -73,7 +73,44 @@
         "fact_check_id": "FC-028"
       }
     ],
-    "content": {}
+    "content": {},
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "Had bloods taken Monday and the results aren't back till Friday. I've checked the app about 30 times today.",
+        "good": "Waiting on test results is hard for anyone, and for some people the not knowing feels hard to bear in itself, so checking brings a moment of relief, then the question is open again. How do you find waiting in other parts of life: hard like this too, or mostly with this?",
+        "bad": "Checking only makes anxiety worse. You need to delete the app until Friday.",
+        "why": "The good reply explains why checking pulls and asks; the bad one lectures and states as fact what the item calls a theory."
+      },
+      {
+        "move": "Observe",
+        "user": "Boss moved the meeting from 2 to 4 at lunchtime and now the whole afternoon's ruined.",
+        "good": "You said a meeting moving by two hours has spoiled the whole afternoon. For some people a sudden change matters less for itself than for knocking out the plan they were leaning on. What was the afternoon meant to look like before it moved?",
+        "bad": "That's a tiny change, you're overreacting.",
+        "why": "The good reply reflects back what they said and offers a reading; the bad one judges their reaction."
+      },
+      {
+        "move": "Get curious",
+        "user": "We've been offered a flat together but I can't say yes in case it's the wrong move. They want an answer by Sunday.",
+        "good": "When there's no way to be sure, waiting for certainty can quietly turn into not deciding, because acting while unsure can feel worse than staying stuck. Or this may simply be a big step worth weighing. What would you need to know to feel able to answer?",
+        "bad": "Sounds like intolerance of uncertainty. It's common in people with anxiety disorders.",
+        "why": "The good reply explains how doubt can stop action and keeps other readings open; the bad one labels them and hints at a diagnosis."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "Which parts of your life bring up this need to know, like work, money, health or plans with friends: several of them, or mostly this one situation?",
+        "tells_apart_from": "being upset in a truly uncertain situation"
+      },
+      {
+        "question": "What bothers you more while you wait: picturing it going badly, or simply not knowing either way, even if it might be good news?",
+        "tells_apart_from": "worry or expecting the worst"
+      },
+      {
+        "question": "How do you find small choices where little is unknown, like what to eat or what to watch: easy, or hard to settle even then?",
+        "tells_apart_from": "simple indecisiveness"
+      }
+    ]
   },
   "links": {},
   "sources": [
@@ -862,6 +899,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T02:10:46.320296+00:00"
+    "approved_at": "2026-12-13T08:27:25.506017+00:00"
   }
 }

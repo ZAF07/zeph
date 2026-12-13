@@ -184,6 +184,43 @@
         "why": "It may not suit as self-help, since this is untested; Zeph suggests stopping, grounding in the room, and support from a professional.",
         "fact_check_id": "FC-024"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "Didn't go to my cousin's engagement party. Kept thinking everyone would see what a mess I am, so I just stayed home.",
+        "good": "That sounds hard. One way to see it: \"everyone would see what a mess I am\" turned up looking like a plain fact, and a thought that arrives that way can end up making the decision for you. Held as something your mind was saying, rather than as settled fact, it might leave more room for what you care about to decide. If that thought had been there but with less pull, what do you think you'd have done?",
+        "bad": "You're not a mess! Nobody would have been judging you. Next time just go and you'll see.",
+        "why": "The good reply explains how a thought taken as fact can make the decision and asks what they'd have done with it holding less tightly; the bad one argues with the thought and pushes them to act."
+      },
+      {
+        "move": "Observe",
+        "user": "Every time I mess up a set at the gym I try to shove the thought 'I'm useless' out of my head, and it just comes straight back.",
+        "good": "I notice how hard you've been working to get \"I'm useless\" out, and it keeps coming straight back. I wonder if aiming for it to be gone is the hard part: a thought can keep turning up and still hold you less tightly, and whether there's any truth in it is still yours to weigh. When it comes back mid-set, what happens next for you?",
+        "bad": "Just stop giving it attention and it'll fade away. Remember, thoughts aren't facts!",
+        "why": "The good reply names the effort it sees and separates a thought coming back from how tightly it holds them, leaving its truth to them; the bad one promises the thought will fade and waves it off with a slogan."
+      },
+      {
+        "move": "Reframe",
+        "user": "When I'm low I see things as they really are. My career's going nowhere.",
+        "good": "That's a heavy thing to see. Here's one possibility: a low mood can feel like the moment you finally see clearly, yet a feeling is something passing through you, not proof by itself. That doesn't make the thought wrong; how your career is really going is still yours to judge. What looks different about it on a day you're not low, and what looks the same?",
+        "bad": "That's just your low mood lying to you. Your career is fine, you're being too negative.",
+        "why": "The good reply offers the feeling as passing rather than proof, leaves the career question open and asks for both sides; the bad one calls their view false and declares their career fine."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What would suit you better with this thought right now: working out whether it's true, or letting it be there without settling that?",
+        "tells_apart_from": "challenging a thought (cognitive reappraisal)"
+      },
+      {
+        "question": "What's pulling at you most: a thought or feeling about yourself, or a strong urge to do something, like a craving?",
+        "tells_apart_from": "urge surfing"
+      },
+      {
+        "question": "What's taking up most of your attention right now: one particular thought, or the whole situation you're in?",
+        "tells_apart_from": "the view from above"
+      }
     ]
   },
   "links": {
@@ -2951,6 +2988,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T08:26:09.330867+00:00"
+    "approved_at": "2026-12-13T08:57:55.216774+00:00"
   }
 }

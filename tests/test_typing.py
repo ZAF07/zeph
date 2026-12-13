@@ -71,21 +71,19 @@ def test_a_slow_reply_shows_typing_again_at_each_interval_until_the_first_part(
     assert_no_typing_after_the_last_message(chat_channel, timer)
 
 
-def test_typing_shows_again_while_a_text_is_slow_to_check_and_while_waiting(
+def test_typing_shows_again_while_waiting_for_the_user_to_pause(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
-    chat_model: ScriptedChatModel,
     timer: FakeTimer,
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
     chat_channel.events.clear()
-    chat_model.before_next_safeguard = timer.end_typing_waits
 
     post_to_webhook(client, telegram_text_update("hey"))
     timer.end_typing_waits()
 
-    assert chat_channel.events == ["typing", "typing", "typing"]
+    assert chat_channel.events == ["typing", "typing"]
 
 
 def test_the_interval_is_the_admins_typing_repeat_setting(
@@ -124,6 +122,7 @@ def test_typing_stops_when_the_crisis_reply_is_sent(
     chat_model.before_next_safeguard = timer.end_typing_waits
 
     post_to_webhook(client, telegram_text_update("i don't want to be here anymore"))
+    timer.end_message_waits()
 
     assert chat_channel.events[:2] == ["typing", "typing"]
     assert chat_channel.events[2].startswith("text: I'm an AI.")
@@ -229,7 +228,7 @@ def test_one_failed_typing_call_does_not_end_the_typing_repeats(
     assert_no_typing_after_the_last_message(chat_channel, timer)
 
 
-def test_typing_stops_when_a_text_fails_to_be_checked(
+def test_typing_stops_when_a_message_fails_to_be_checked(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -243,6 +242,7 @@ def test_typing_stops_when_a_text_fails_to_be_checked(
     chat_model.before_next_safeguard = timer.end_typing_waits
 
     post_to_webhook(client, telegram_text_update("hey"))
+    timer.end_message_waits()
 
     assert chat_channel.events[:2] == ["typing", "typing"]
     assert chat_channel.events[2:] in [

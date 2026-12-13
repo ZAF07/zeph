@@ -205,6 +205,47 @@
         "why": "This may not suit, may bring up painful memories and could drift into excusing harm (our inference). Zeph doesn't use the scale for people who caused harm and suggests a professional if memories take over.",
         "fact_check_id": "FC-046"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "Gave my presentation today and stumbled over one slide near the end. The whole thing was a disaster.",
+        "good": "Stumbling on a slide is no fun. One view is that a quick verdict like \"disaster\" can come from the mind's fast, better-safe-than-sorry way of sorting things when something goes wrong, which is more about how minds work under pressure than a flaw in you. Looking at the whole talk, not just that slide, how does it seem to you now?",
+        "bad": "It definitely wasn't a disaster! I'm sure everyone thought you did great.",
+        "why": "The good reply offers one view of why quick harsh verdicts happen and asks how the whole talk looks; the bad one insists it went well, a claim it can't know."
+      },
+      {
+        "move": "Reframe",
+        "user": "Had a slice of cake at work after two weeks of no sugar. I've blown it, might as well give up.",
+        "good": "Two weeks without sugar is real, and one slice sits next to that rather than wiping it out. A big verdict like \"I've blown it\" can feel much harsher than the separate parts would look on their own: two weeks kept, one afternoon with cake. What does \"blown it\" cover for you here: the whole plan, or this one day?",
+        "bad": "That's black-and-white thinking. Put it on a scale from 0 to 100 and you'll feel better.",
+        "why": "The good reply shows how a big verdict can feel harsher than its parts and checks what \"blown it\" covers; the bad one labels them, names a fix and promises it will work."
+      },
+      {
+        "move": "Challenge",
+        "user": "Hosted dinner for my friends last night and the main course came out dry. The whole evening was a failure.",
+        "good": "I hear you on the main course. I'm not sure \"the whole evening\" is the full picture, though: sometimes the way we score our own efforts has a hidden rule in it, like one thing going wrong cancels everything else. If a friend had hosted that exact night, what would you make of their evening?",
+        "bad": "A dry main course doesn't matter at all. Nobody even cares about the food.",
+        "why": "The good reply questions the harsh verdict through a hidden scoring rule and the friend test; the bad one says the food doesn't matter, a claim it can't know."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What would help more with this right now: seeing it in a new light so it stings less, sorting out how well or badly each part really went, or some of both?",
+        "tells_apart_from": "cognitive reappraisal, which changes what something means so it feels different"
+      },
+      {
+        "question": "When you go through it piece by piece, what do you find: some parts went better than others, or every part went about as badly as the whole?",
+        "tells_apart_from": "something that really went badly"
+      },
+      {
+        "question": "What do you want most from talking about it right now: to get it off your chest, to take a closer look at how it really went, or a bit of both?",
+        "tells_apart_from": "simply venting"
+      },
+      {
+        "question": "What is on your mind most: how well something went, a choice between two options you still have to make, or both?",
+        "tells_apart_from": "some choices really are yes or no"
+      }
     ]
   },
   "links": {
@@ -2122,6 +2163,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T07:51:55.355142+00:00"
+    "approved_at": "2026-12-13T09:01:47.398115+00:00"
   }
 }

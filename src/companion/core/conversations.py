@@ -92,7 +92,7 @@ class ConversationService:
         sticker: ChannelSticker | None = None,
         replied_to: RepliedToText | None = None,
         chat_message_id: int | None = None,
-    ) -> UUID:
+    ) -> ConversationMessage:
         """Save a User's message and show that the Companion is typing.
 
         The message joins the User's open Conversation, or starts a new one if
@@ -115,25 +115,24 @@ class ConversationService:
             chat_message_id: The chat channel's ID for it, if known.
 
         Returns:
-            The ID of the Conversation the message was added to.
+            The saved message, with the Conversation it was added to.
         """
         saved = False
         while not saved:
             conversation_id = self._open_conversation_id(user_id, settings)
-            saved = self._repositories.conversations.add_message_if_open(
-                ConversationMessage(
-                    id=uuid4(),
-                    conversation_id=conversation_id,
-                    direction=MessageDirection.INCOMING,
-                    kind=kind,
-                    content=text,
-                    sent_at=self._clock.now(),
-                    photos=photos,
-                    sticker=sticker,
-                    replied_to=replied_to,
-                    chat_message_id=chat_message_id,
-                )
+            message = ConversationMessage(
+                id=uuid4(),
+                conversation_id=conversation_id,
+                direction=MessageDirection.INCOMING,
+                kind=kind,
+                content=text,
+                sent_at=self._clock.now(),
+                photos=photos,
+                sticker=sticker,
+                replied_to=replied_to,
+                chat_message_id=chat_message_id,
             )
+            saved = self._repositories.conversations.add_message_if_open(message)
         now = self._clock.now()
         self._repositories.check_ins.claim_reply(
             user_id,
@@ -143,7 +142,7 @@ class ConversationService:
             woven_in_only=True,
         )
         self._chat_channel.show_typing(chat_id)
-        return conversation_id
+        return message
 
     def deliver_reply(
         self,

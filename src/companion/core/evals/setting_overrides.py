@@ -511,6 +511,8 @@ class SettingOverrideService:
             how_to_do_it=value["how_to_do_it"],
             needed_feature=live.needed_feature,
             asks_a_question=live.asks_a_question,
+            explains=live.explains,
+            journeys_only=live.journeys_only,
         )
 
     def choices(self) -> OverrideChoices:

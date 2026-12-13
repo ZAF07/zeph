@@ -181,6 +181,43 @@
         "why": "Urge surfing may not suit them; offer another way of coping, such as seeing the thought as just a thought, without pushing them to keep watching.",
         "fact_check_id": "FC-032"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "Every night in bed I tell myself no phone, and twenty minutes later I'm still scrolling. I clearly just want it more than I want sleep.",
+        "good": "It makes sense to read it that way. One other way to see the pull: a craving can be a learned reaction to things that have gone with it before, like a place or a mood, rather than proof of what you really want. What's usually going on for you just before you reach for the phone?",
+        "bad": "Sounds like you're addicted to your phone. Put it in another room and you'll sleep better.",
+        "why": "The good reply offers the craving as a learned reaction rather than proof of wanting, then asks what sets it off; the bad one treats the urge as a sign of addiction and jumps to advice."
+      },
+      {
+        "move": "Reframe",
+        "user": "Trying to cut down on cigarettes. When the craving hits at work it feels like it'll just keep getting worse until I have one.",
+        "good": "That's a hard thing to sit through in the middle of work. Some people see it another way: a craving that isn't acted on may rise and then fall, rather than build without end, though I can't say how it goes for you. Has a craving ever had to wait before, and if so, what did it do?",
+        "bad": "Just hold on, cravings only last a few minutes and then they're gone for good.",
+        "why": "The good reply offers rise-and-fall as one way to see it and checks their own experience; the bad one states a time span the item doesn't hold and promises the craving will go."
+      },
+      {
+        "move": "Challenge",
+        "user": "Trying to stop the late-night biscuits. Fought the craving for an hour last night, then ate half the packet. I'm so weak.",
+        "good": "An hour of holding out doesn't sound weak to me. I'm not sure the craving is the thing to judge yourself on: the pull may be just as strong either way, and what can shift is what you do when it comes, not how loud it is. Fighting it works for some people and wears others out; what was that hour like for you?",
+        "bad": "If it beat you after an hour, the craving's just stronger than your willpower right now. Best not to keep biscuits in the house.",
+        "why": "The good reply questions the harsh verdict and moves the measure from the urge's strength to what they do; the bad one agrees the craving's strength decides it, which backs up the 'weak' verdict."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What would you like to do about this: change it, leave it as it is, or are you not sure yet?",
+        "tells_apart_from": "simply wanting a snack or a drink"
+      },
+      {
+        "question": "What do you usually do with your attention when a craving comes: stay on the craving itself, turn to something else, push it out of your head, or a mix?",
+        "tells_apart_from": "thought suppression and distraction"
+      },
+      {
+        "question": "What would getting through a craving look like to you: the craving calming down, not acting on it even if it stays just as strong, or something else?",
+        "tells_apart_from": "relaxation"
+      }
     ]
   },
   "links": {
@@ -1600,6 +1637,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T07:23:51.408102+00:00"
+    "approved_at": "2026-12-13T09:01:47.398115+00:00"
   }
 }

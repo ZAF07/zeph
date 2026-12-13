@@ -486,6 +486,69 @@ def format_knowledge_for_planner(number: int, entry: KnowledgeEntry, tier: Tier)
     return "\n".join(lines)
 
 
+def describe_how_to_use(entry: KnowledgeEntry) -> list[str]:
+    """Write what shows how to use an entry: more about it, signs, parts, examples.
+
+    Each field the entry doesn't have is left out.
+
+    Args:
+        entry: The published knowledge version.
+
+    Returns:
+        "More about it", "Everyday signs", "Its parts", "Examples" and
+        "Look-alike questions" lines.
+    """
+    lines = [f"More about it: {entry.explanation}"] if entry.explanation else []
+    if entry.indicators:
+        lines.append("Everyday signs:")
+        lines.extend(f"- {indicator}" for indicator in entry.indicators)
+    if entry.components:
+        lines.append("Its parts:")
+        lines.extend(
+            f"- {component.name}: {component.description}"
+            for component in entry.components
+        )
+    if entry.examples:
+        lines.append(
+            "Examples (the shape of a Move with this idea, not words to copy):"
+        )
+        lines.extend(
+            f'- {example.move}. They say: "{example.user}" Good: "{example.good}" '
+            f'Bad: "{example.bad}" Why: {example.why}'
+            for example in entry.examples
+        )
+    if entry.look_alike_questions:
+        lines.append("Look-alike questions:")
+        lines.extend(
+            f"- {question.question} (tells it apart from {question.tells_apart_from})"
+            for question in entry.look_alike_questions
+        )
+    return lines
+
+
+def format_knowledge_for_understand_planner(
+    number: int, entry: KnowledgeEntry, tier: Tier
+) -> str:
+    """Write one knowledge entry as the Understand Stage Planner thinks with it.
+
+    It is the entry as every Planner sees it (`format_knowledge_for_planner`),
+    then what shows how to use it (`describe_how_to_use`). Only the
+    Understand Stage Planner sees these; the reply never does (ADR-0047).
+
+    Args:
+        number: The number the Planner chooses it by.
+        entry: The published knowledge version.
+        tier: The User's Tier.
+
+    Returns:
+        The entry's lines, then its "More about it", "Everyday signs", "Its
+        parts", "Examples" and "Look-alike questions" lines.
+    """
+    return "\n".join(
+        [format_knowledge_for_planner(number, entry, tier), *describe_how_to_use(entry)]
+    )
+
+
 def never_say_lines(entries: Sequence[KnowledgeEntry]) -> list[str]:
     """List the lines a reply must never break: limitations and `not_when`.
 

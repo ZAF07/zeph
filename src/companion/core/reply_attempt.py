@@ -2,6 +2,7 @@ import threading
 from collections.abc import Callable
 
 from companion.core.reply_gate import ReplyNeeded, Stopped
+from companion.core.undo_log import UndoLog
 
 
 class ReplyDroppedError(Exception):
@@ -21,6 +22,8 @@ class ReplyAttempt:
             them; None until then. Kept from a dropped try, so the Message
             passes the house rules, and counts toward the Daily Message
             Limit, only once.
+        undo_log: What the try saved before sending, taken back if a new
+            text drops it.
     """
 
     def __init__(
@@ -38,6 +41,7 @@ class ReplyAttempt:
                 same Message; None if none passed them.
         """
         self.house_rules = house_rules
+        self.undo_log = UndoLog()
         self._on_sending = on_sending
         self._lock = threading.Lock()
         self._dropped = False

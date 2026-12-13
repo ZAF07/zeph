@@ -1,12 +1,15 @@
+from collections.abc import Sequence
 from dataclasses import dataclass
 from enum import StrEnum
 from uuid import UUID
 
 from companion.core.conversations import ConversationService
 from companion.core.models import (
+    ConversationMessage,
     MessageToAnswer,
     PlatformSettings,
     RiskType,
+    SavedText,
     TextToScreen,
     UserSnapshot,
 )
@@ -22,7 +25,6 @@ from companion.core.user_data import ChatDataDeletion, DataDeletionAnswer
 class StopReason(StrEnum):
     """Why a Message gets no composed reply."""
 
-    CRISIS = "crisis"
     DATA_DELETED = "data_deleted"
     OVER_LIMIT = "over_limit"
 
@@ -36,17 +38,6 @@ class Stopped:
     """
 
     reason: StopReason
-
-
-@dataclass(frozen=True)
-class Screened:
-    """The text was saved and passed the Safeguard.
-
-    Attributes:
-        conversation_id: The Conversation the text was saved into.
-    """
-
-    conversation_id: UUID
 
 
 @dataclass(frozen=True)
@@ -83,9 +74,9 @@ def data_deletion_note(answer: DataDeletionAnswer, settings: PlatformSettings) -
 class ReplyGate:
     """Saves a User's texts and applies the house rules before any reply.
 
-    Each text is saved and checked by the Safeguard as it arrives. Once the
-    User pauses, their Message goes through a pending Delete My Data, then
-    the Daily Message Limit.
+    Each text is saved as it arrives. Once the User pauses, their Message is
+    checked by the Safeguard, then goes through a pending Delete My Data,
+    then the Daily Message Limit.
     """
 
     def __init__(
@@ -99,7 +90,8 @@ class ReplyGate:
 
         Args:
             conversations: Saves messages and sends replies.
-            safeguard: Checks each text for crisis and writes the Crisis Reply.
+            safeguard: Checks each Message for crisis and writes the Crisis
+                Reply.
             data_deletion: Settles a Delete My Data the User asked for in chat.
             usage_limiter: Keeps each User within the Daily Message Limit.
         """
@@ -108,23 +100,17 @@ class ReplyGate:
         self._data_deletion = data_deletion
         self._usage_limiter = usage_limiter
 
-    def screen(self, text: TextToScreen, snapshot: UserSnapshot) -> Stopped | Screened:
-        """Save one text of a Message and check it for crisis.
-
-        On a crisis the Crisis Reply is sent at once, unless one already went
-        out in the same run of texts, then any pending Delete My Data is
-        cancelled. Every crisis records a Safeguard Event. A crisis never
-        counts toward the Daily Message Limit.
+    def save(self, text: TextToScreen, snapshot: UserSnapshot) -> ConversationMessage:
+        """Save one text of a Message as it arrives.
 
         Args:
             text: The text, as it arrived.
             snapshot: The User who sent it.
 
         Returns:
-            `Stopped` for a crisis, or `Screened` with the Conversation it
-            was saved into.
+            The saved message, with the Conversation it was saved into.
         """
-        conversation_id = self._conversations.record_incoming(
+        return self._conversations.record_incoming(
             text.user_id,
             text.chat_id,
             text.text,
@@ -135,21 +121,49 @@ class ReplyGate:
             text.replied_to,
             text.chat_message_id,
         )
-        risk_type = self._safeguard.assess(
-            conversation_id, snapshot, text.safeguard_text, text.safeguard_replied_to
-        )
-        if risk_type == RiskType.NONE:
-            return Screened(conversation_id)
+
+    def assess(
+        self, conversation_id: UUID, snapshot: UserSnapshot, texts: Sequence[SavedText]
+    ) -> RiskType:
+        """Check a Message's texts for crisis, in the light of the Conversation.
+
+        Args:
+            conversation_id: The Conversation the texts were saved into.
+            snapshot: The User who sent them.
+            texts: The texts the Safeguard hasn't checked yet.
+
+        Returns:
+            The risk type, or `RiskType.NONE` if it is not a crisis.
+        """
+        return self._safeguard.assess(conversation_id, snapshot, texts)
+
+    def answer_crisis(
+        self,
+        conversation_id: UUID,
+        chat_id: int,
+        snapshot: UserSnapshot,
+        risk_type: RiskType,
+    ) -> None:
+        """Answer a Message the Safeguard found a crisis in.
+
+        The Crisis Reply is sent at once, unless one already went out in the
+        same run of texts, then any pending Delete My Data is cancelled.
+        Every crisis records a Safeguard Event. A crisis never counts toward
+        the Daily Message Limit.
+
+        Args:
+            conversation_id: The Conversation the Message was saved into.
+            chat_id: The chat to reply in.
+            snapshot: The User who sent it.
+            risk_type: The crisis found.
+        """
         crisis_reply_sent_this_run = self._safeguard.crisis_reply_just_sent(
             conversation_id, snapshot.settings
         )
         crisis_reply = self._safeguard.respond_to_crisis(snapshot, risk_type)
         if not crisis_reply_sent_this_run:
-            self._conversations.deliver_at_once(
-                conversation_id, text.chat_id, crisis_reply
-            )
+            self._conversations.deliver_at_once(conversation_id, chat_id, crisis_reply)
         self._data_deletion.cancel(snapshot)
-        return Stopped(StopReason.CRISIS)
 
     def check(
         self, message: MessageToAnswer, snapshot: UserSnapshot
@@ -162,7 +176,7 @@ class ReplyGate:
         Limit Reply is sent.
 
         Args:
-            message: The Message, all of whose texts passed the Safeguard.
+            message: The Message, which passed the Safeguard.
             snapshot: The User who sent it, as read when the reply started.
 
         Returns:

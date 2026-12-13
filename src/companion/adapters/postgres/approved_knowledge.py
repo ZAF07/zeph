@@ -43,6 +43,8 @@ TYPED_FIELDS = (
     "signs_its_working",
     "obstacles",
     "not_when",
+    "examples",
+    "look_alike_questions",
 )
 LINKING_TYPE = {
     KnowledgeLinkKind.PAIRS_WITH: KnowledgeType.CONCEPT,

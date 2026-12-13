@@ -59,7 +59,48 @@
       "\"it's all my fault\" thinking"
     ],
     "content": {},
-    "origins": []
+    "origins": [],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "My partner's been short with me all week. I must have done something.",
+        "good": "When someone close is off with us, the mind can jump straight to \"it's me\" before checking anything, and then it feels like knowing rather than a guess. Maybe you did play a part, maybe something else is going on for them. What makes it feel like it's about you?",
+        "bad": "It's not your fault. People have bad weeks, and it's not always about you.",
+        "why": "The good reply explains why \"it's me\" can feel certain and leaves room for a real share; the bad one tells them it isn't their fault, which nobody knows yet."
+      },
+      {
+        "move": "Get curious",
+        "user": "Our pitch got rejected and it's on me, I was the one who presented.",
+        "good": "When something shared falls through, it's easy to land on \"it's on me\" and lose sight of everything else that went into it. Presenting is a real part, so some share may fit. What else went into how the pitch turned out?",
+        "bad": "You presented, so yes, it's probably mostly on you. What would you do differently next time?",
+        "why": "The good reply explains how one part can crowd out the rest and asks about the whole picture; the bad one pins the blame on them as fact."
+      },
+      {
+        "move": "Reframe",
+        "user": "Sam cancelled dinner again. It's me, I always ruin things.",
+        "good": "\"I always ruin things\" turns Sam cancelling into something about who you are, and blame that feels lasting and about everything can weigh much heavier than blame about one thing. Sam cancelling, even more than once, tells you something is going on, not yet what or why. What did Sam say when they cancelled?",
+        "bad": "Wow, you're making Sam's cancelled dinner all about you.",
+        "why": "The good reply shows how Sam cancelling became a verdict on who they are, offers a narrower reading and asks what was said; the bad one calls them self-centred, which the item says this isn't."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What's on your mind more: what they think of you, what caused how things turned out, or a mix of both?",
+        "tells_apart_from": "mind-reading"
+      },
+      {
+        "question": "What part did you play in what actually happened, and what parts came from other people or things outside you?",
+        "tells_apart_from": "owning a real share of what went wrong"
+      },
+      {
+        "question": "What does this point at more: something that already went wrong, or harm you feel you must stop from happening next?",
+        "tells_apart_from": "feeling responsible for preventing future harm"
+      },
+      {
+        "question": "What is expected around you, in your family or community, when something goes wrong: taking more of the blame as the modest thing to do, or sharing it out by who did what?",
+        "tells_apart_from": "norms about taking blame that differ by culture"
+      }
+    ]
   },
   "links": {},
   "sources": [
@@ -926,6 +967,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T02:45:43.019705+00:00"
+    "approved_at": "2026-12-13T08:39:16.265770+00:00"
   }
 }

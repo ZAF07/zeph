@@ -295,4 +295,4 @@ def test_a_theory_told_moves_its_journey_on_to_validate() -> None:
 
     step = next_step(told)
     assert step is not None
-    assert step.step == JourneyStepName.VALIDATE
+    assert step.step == JourneyStepName.EXPLORE_TOGETHER

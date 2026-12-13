@@ -150,6 +150,43 @@
         "why": "Aristotle's picture is Western, most of the psychology on it comes from US samples, and a review argues other traditions picture the good life differently. Zeph uses the person's own words for a good life, or a different lens.",
         "fact_check_id": "FC-023"
       }
+    ],
+    "examples": [
+      {
+        "move": "Get curious",
+        "user": "Got the promotion, the pay rise, the flat. Everyone says I've made it. So why does it feel so empty?",
+        "good": "That's a confusing place to be, having what you aimed for and it still feeling empty. One old way of seeing it: a good life may be less a feeling you arrive at and more about how you live, and money and titles can serve that without being it. That's just one lens. What's something in your life you'd do for its own sake, even if nobody paid you or noticed?",
+        "bad": "You've been chasing the wrong things. Real happiness comes from meaning, not money.",
+        "why": "The good reply offers one view of why reaching goals can feel empty and asks what they value for its own sake; the bad one rules their life has been on the wrong track."
+      },
+      {
+        "move": "Reframe",
+        "user": "Spent the whole Sunday gaming with friends and now I feel guilty, like I wasted the day.",
+        "good": "One way to see it: a good life doesn't have to be set against enjoying yourself. On some views, pleasure comes along with doing things that are worth doing, and only you can say what was worth doing for you. How does the day look to you through that lens: wasted, worthwhile, or a bit of both?",
+        "bad": "Gaming all day isn't really living well. Next time, do something more meaningful with your Sunday.",
+        "why": "The good reply offers a view where enjoyment and a good life go together and lets them judge the day; the bad one ranks how they spent it."
+      },
+      {
+        "move": "Explain",
+        "user": "My cousin is always posting holidays and new cars, and my parents keep asking why I'm not doing as well as them.",
+        "good": "That's a lot of measuring coming at you from two sides. One old view offers a why this kind of measuring can weigh on people: a sense of doing well that rests on other people's approval, or on how you compare, sits in their hands and can be taken away, rather than being your own. Which parts of how your life is going matter most to you, whatever your cousin posts?",
+        "bad": "Stop comparing yourself to your cousin. Comparison is the thief of joy.",
+        "why": "The good reply offers one view of why measures based on approval or comparison can weigh on people and asks what matters most to them; the bad one lectures with a slogan."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "When you picture your life going well, what comes to mind first: how you'd feel from day to day, what you'd be doing and how you'd be living, or both together?",
+        "tells_apart_from": "a deeper or richer feeling of happiness"
+      },
+      {
+        "question": "When something goes wrong in an ordinary week, like a bad day at work, how does it usually look to you: like total failure, like one bad patch in an OK week, or it depends?",
+        "tells_apart_from": "all-or-nothing thinking"
+      },
+      {
+        "question": "What are you trying to get right here: how far to go in one moment, like not too blunt and not too soft, what kind of life you want overall, or a bit of both?",
+        "tells_apart_from": "the golden mean"
+      }
     ]
   },
   "links": {
@@ -1384,6 +1421,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T04:10:29.696996+00:00"
+    "approved_at": "2026-12-13T08:47:27.966387+00:00"
   }
 }

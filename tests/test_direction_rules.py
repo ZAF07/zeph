@@ -3,9 +3,12 @@ from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
+import pytest
+
 from companion.core.direction_rules import (
     FAILED_CASUAL_REASON,
     FAILED_KEEP_REASON,
+    KEPT_ON_JOURNEY_REASON,
     NO_JOURNEY_REASON,
     OVERWHELMED_REASON,
     SAFEGUARD_REASON,
@@ -15,6 +18,7 @@ from companion.core.direction_rules import (
     describe_listed_journey,
     fallback_choice,
     handoff_choice,
+    hold_on_journey_talk,
     journeys_to_list,
     read_director_choice,
     skip_reason,
@@ -107,7 +111,6 @@ def listed(*stages: JourneyStage) -> list[ListedJourney]:
             stage=stage,
             step=JourneyStepName.MEANING,
             status=JourneyStatus.ACTIVE,
-            ready=False,
             awaits_invitation=False,
         )
         for number, stage in enumerate(stages, start=1)
@@ -197,13 +200,13 @@ def test_over_the_cap_an_unstarted_journey_is_listed_only_if_current_or_due() ->
     ) == [current.id, due.id, carrying_on.id]
 
 
-def test_listed_journeys_are_numbered_with_name_stage_step_and_flags() -> None:
+def test_listed_journeys_are_numbered_with_name_stage_and_flags() -> None:
     journey = understand()
     reached = reach_step(journey, journey.steps[0].id, NOW, None)
 
     [item] = journeys_to_list(
         [reached],
-        ListingFacts({journey.id: "Saying yes first"}, ready_ids={journey.id}),
+        ListingFacts({journey.id: "Saying yes first"}),
         Tier.UNDERSTAND,
         NOW,
         False,
@@ -213,9 +216,8 @@ def test_listed_journeys_are_numbered_with_name_stage_step_and_flags() -> None:
     assert item.number == 1
     assert item.name == "Saying yes first"
     assert item.step == JourneyStepName.SHARE
-    assert item.ready
     assert describe_listed_journey(item) == (
-        "[1] Saying yes first: Understand, step Share, active, ready to share."
+        "[1] Saying yes first: Understand, active."
     )
 
 
@@ -369,3 +371,49 @@ def test_the_choice_leads_only_the_very_next_reply() -> None:
     later = replace(current, message_id=uuid4())
     assert handoff_choice(later, chosen) is None
     assert handoff_choice(replace(current, direct_ask=False), chosen) is None
+
+
+@pytest.mark.parametrize(
+    ("leave_reason", "natural_stop", "still_listed", "kept"),
+    [
+        (None, False, True, True),
+        ("declined", False, True, True),
+        ("leaving", False, True, False),
+        (None, True, True, False),
+        (None, False, False, False),
+    ],
+    ids=[
+        "no reason: kept",
+        "a reason not on the list: kept",
+        "leaving: casual",
+        "after a natural stop: casual",
+        "journey no longer listed: casual",
+    ],
+)
+def test_going_casual_while_on_a_journey_needs_a_reason(
+    leave_reason: str | None, natural_stop: bool, still_listed: bool, kept: bool
+) -> None:
+    journeys = listed(JourneyStage.UNDERSTAND)
+    current = record(Direction.UNDERSTAND, journeys[0].journey_id)
+    answer = json.dumps(
+        {
+            "direction": "casual",
+            "journey": None,
+            "reason": "Mid-topic.",
+            "drift": False,
+            "leave_reason": leave_reason,
+        }
+    )
+    picked = read_director_choice(answer, journeys)
+    assert picked is not None
+
+    choice = hold_on_journey_talk(
+        picked, current, journeys if still_listed else [], natural_stop
+    )
+
+    if kept:
+        assert choice == DirectionChoice(
+            Direction.UNDERSTAND, journeys[0].journey_id, KEPT_ON_JOURNEY_REASON
+        )
+    else:
+        assert choice == picked

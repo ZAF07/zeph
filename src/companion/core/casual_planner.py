@@ -122,6 +122,7 @@ from companion.core.understanding import (
     read_form_text,
     read_text_list,
 )
+from companion.core.undo_log import UndoLog
 from companion.core.usage import UsageRecordingChatModel
 from companion.core.web_search import web_search_limit_used_up
 from companion.core.woven_check_ins import WovenCheckIn
@@ -256,6 +257,18 @@ def allowed_moves(need: Need, moves: Sequence[Move]) -> list[Move]:
         The allowed Moves, in order.
     """
     return [move for move in moves if move.id not in need.ruled_out_move_ids]
+
+
+def casual_moves(moves: Sequence[Move]) -> list[Move]:
+    """List the Moves the Casual Planner may ever offer: all but the Journey-only ones.
+
+    Args:
+        moves: Every Move, in order.
+
+    Returns:
+        The Moves not set to Journeys only, in order.
+    """
+    return [move for move in moves if not move.journeys_only]
 
 
 def moves_that_work(moves: Sequence[Move], working: set[Feature]) -> list[Move]:
@@ -480,8 +493,8 @@ def describe_message_for_casual_planner(
             carried; None unless this is the Conversation's first Casual Plan.
         life_areas: Every life area's wording, for a Learning Aim's area
             and each due Curiosity's target; empty to leave them out.
-        held_journey: The Held Journey note: the Journey and step held open
-            while they are upset and what they answered on it; "" for none.
+        held_journey: The Held Journey note: the Journey held open, named
+            only, which the reply does no work on; "" for none.
         lead: Where the chat's Lead stands
             (`describe_lead_for_casual_planner`); "" for none.
         patterns: The Patterns Zeph already knows, which a new Lead is
@@ -1600,6 +1613,7 @@ class CasualPlanner:
         reminded: Sequence[RemindedThread],
         due: DueCuriosities,
         move_outcomes: Sequence[MoveOutcome],
+        undo_log: UndoLog,
         check_in_kinds: Sequence[CheckInKind] = (),
         knowledge_candidates: Sequence[KnowledgeEntry] = (),
         held_journey_id: UUID | None = None,
@@ -1643,13 +1657,14 @@ class CasualPlanner:
             due: The Curiosities it may bring up.
             move_outcomes: The User's past Move Outcomes closest to the
                 Message, closest first.
+            undo_log: Takes the Casual Plan back if the reply is dropped.
             check_in_kinds: The Check-in Kinds it may weave in, when code
                 allows a due Check-in; empty when none is.
             knowledge_candidates: The published knowledge entries that match
                 the Message, best first, for it to choose from.
             held_journey_id: The Journey the reply's Direction holds while
                 they are upset, or that its Stage Planner just held back; it
-                is told which step is open and what they answered on it.
+                is told only the Journey's name, never its state or asks.
                 None for none.
             held_because: Why its Stage Planner held it back this turn,
                 with the Director's reason; "" otherwise.
@@ -1661,7 +1676,7 @@ class CasualPlanner:
         conversation_id = recent.conversation_id
         needs = self._repositories.needs.list_all()
         earlier = self._repositories.casual_plans.list_for_conversation(conversation_id)
-        all_moves = self._repositories.moves.list_all()
+        all_moves = casual_moves(self._repositories.moves.list_all())
         moves = moves_within_follow_up_cap(
             moves_without_repeat_questions(
                 moves_that_work(all_moves, self._working_features(snapshot)),
@@ -1716,7 +1731,6 @@ class CasualPlanner:
                 self._repositories,
                 snapshot.user.id,
                 held_journey_id,
-                recent,
                 held_because,
             ),
             lead=describe_lead_for_casual_planner(lead, overwhelmed),
@@ -1805,6 +1819,7 @@ class CasualPlanner:
             is_fallback=settled.is_fallback,
         )
         self._repositories.casual_plans.add(casual_plan)
+        undo_log.add(lambda: self._repositories.casual_plans.delete(casual_plan.id))
         shape = describe_casual_plan_shape(
             need,
             picked,

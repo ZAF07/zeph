@@ -31,7 +31,13 @@ STARTER_MOVES = [
     "Research",
     "Get curious",
     "Offer a perspective",
+    "Observe",
+    "Synthesise",
+    "Explain",
+    "Challenge",
+    "Conclude",
 ]
+CASUAL_MOVES = STARTER_MOVES[:10]
 
 
 def seeded_moves() -> dict[str, dict[str, Any]]:
@@ -131,8 +137,8 @@ def test_a_fresh_install_has_the_starter_moves_and_rule_outs_in_order(
         "Plan steps",
         "Push",
     }
-    assert rule_outs["Get it done"] == set(STARTER_MOVES)
-    assert rule_outs["Ask more"] == set(STARTER_MOVES)
+    assert rule_outs["Get it done"] == set(CASUAL_MOVES)
+    assert rule_outs["Ask more"] == set(CASUAL_MOVES)
     assert "Advice" not in rule_outs
     assert "Accountability" not in rule_outs
 
@@ -161,14 +167,15 @@ def test_the_casual_planner_is_shown_the_moves_and_which_each_need_allows(
 
     asked = chat_model.casual_planner_calls[-1].history[0].text
     for name, move in seeded_moves().items():
-        assert f"- {name}: {move['when_it_fits'].strip()}" in asked
+        shown = f"- {name}: {move['when_it_fits'].strip()}" in asked
+        assert shown is not move.get("journeys_only", False)
     allowed = asked.split("Moves each Need allows:")[1]
     assert "- Be heard: Calm, Ground, Mirror, Get curious\n" in allowed
     assert (
         "- Think it through: Calm, Ground, Reframe, Mirror, Plan steps, Push, "
         "Get curious, Offer a perspective\n"
     ) in allowed
-    assert f"- Advice: {', '.join(STARTER_MOVES)}\n" in allowed
+    assert f"- Advice: {', '.join(CASUAL_MOVES)}\n" in allowed
     assert "- Get it done: none\n" in allowed
     assert "- Ask more: none\n" in allowed
     assert "- Just chatting: Suggest, Research, Get curious\n" in allowed

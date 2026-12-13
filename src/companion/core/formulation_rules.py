@@ -20,7 +20,6 @@ from companion.core.platform_settings import (
 )
 
 FEWEST_SUPPORTING_TO_SHARE = 2
-FEWEST_SUPPORTING_FOR_SUPPORTED = 3
 FEWEST_BRUSH_OFFS_TO_HOLD_BACK = 2
 
 
@@ -202,6 +201,21 @@ def is_open(formulation: Formulation) -> bool:
     return formulation.status != FormulationStatus.SET_ASIDE
 
 
+def hypothesis_with_scope(formulation: Formulation) -> str:
+    """Write a Formulation's hypothesis with its Scope, as a model reads it.
+
+    Args:
+        formulation: The Formulation.
+
+    Returns:
+        Its hypothesis, then where in their life it applies when a Scope
+        is written.
+    """
+    if not formulation.scope:
+        return formulation.hypothesis
+    return f"{formulation.hypothesis} (Where in their life: {formulation.scope})"
+
+
 def formulation_status(
     formulation: Formulation, counts: EvidenceCounts
 ) -> FormulationStatus:
@@ -212,15 +226,16 @@ def formulation_status(
         counts: Its evidence, added up.
 
     Returns:
-        Set aside when the User rejected it, for good; when it was Set aside
+        Set aside when the User rejected it or it was merged into another,
+        for good; when it was Set aside
         as revised and no supporting Observation is newer than that; or
         when its contradicting Observations outnumber its supporting ones.
         A Formulation set aside otherwise reopens as Hypothesised. Else
-        Supported and relevant when the User met all three Recognition
-        points and at least 3 Observations support it, Exploring when it was shared, and
+        Supported and relevant once the User became aware of it (no
+        Observation floor, ADR-0051), Exploring when it was shared, and
         Hypothesised otherwise.
     """
-    if formulation.rejected_at is not None:
+    if formulation.rejected_at is not None or formulation.merged_into_id is not None:
         return FormulationStatus.SET_ASIDE
     if formulation.set_aside_revised_at is not None and (
         counts.newest_supporting_at is None
@@ -231,10 +246,7 @@ def formulation_status(
         return FormulationStatus.SET_ASIDE
     if formulation.status == FormulationStatus.SET_ASIDE:
         return FormulationStatus.HYPOTHESISED
-    if (
-        formulation.recognised_at is not None
-        and counts.supporting >= FEWEST_SUPPORTING_FOR_SUPPORTED
-    ):
+    if formulation.recognised_at is not None:
         return FormulationStatus.SUPPORTED_AND_RELEVANT
     if formulation.shared_at is not None:
         return FormulationStatus.EXPLORING
@@ -517,7 +529,8 @@ def list_work(
 ) -> list[FormulationWork]:
     """List every Formulation call a User's evidence asks for.
 
-    A Formulation the User didn't reject is updated when its Pattern has
+    A Formulation the User didn't reject, and not merged into another, is
+    updated when its Pattern has
     Observations it hasn't assessed. A Pattern with no such Formulation,
     and not Faded, is looked at for a first one when it has never been
     looked at, when it got Observations since, or when knowledge was
@@ -548,7 +561,9 @@ def list_work(
         to_update = [
             formulation
             for formulation in formulations
-            if formulation.pattern_id == pattern.id and formulation.rejected_at is None
+            if formulation.pattern_id == pattern.id
+            and formulation.rejected_at is None
+            and formulation.merged_into_id is None
         ]
         for formulation in to_update:
             seen = assessed_by_formulation.get(formulation.id, set())
@@ -600,15 +615,19 @@ def shows_newer_knowledge(
 ) -> bool:
     """Say whether a Pattern's knowledge search shows something new to it.
 
+    A version that only added examples or look-alike questions shows
+    nothing new: only a change to an item's fit (its definition,
+    indicators, applicability or mechanism) counts.
+
     Args:
         entries: The knowledge entries its Formulation call would be shown.
         checked_at: When the Pattern was last looked at for a Formulation.
 
     Returns:
-        True when one of them went live after that.
+        True when one of them went live, or had its fit changed, after that.
     """
     return any(
-        entry.published_at is not None and entry.published_at > checked_at
+        entry.fit_changed_at is not None and entry.fit_changed_at > checked_at
         for entry in entries
     )
 

@@ -227,6 +227,8 @@ class PostgresEvalEnvironment:
                     None if move.needed_feature is None else move.needed_feature.value
                 ),
                 "asks_a_question": move.asks_a_question,
+                "explains": move.explains,
+                "journeys_only": move.journeys_only,
             }
             for move in moves
         ]

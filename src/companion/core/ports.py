@@ -41,12 +41,16 @@ from companion.core.models import (
     GapNote,
     Helpline,
     HelplineDetails,
+    HowItLanded,
     Journey,
     JourneyAsk,
     JourneyFollowUp,
+    JourneyMemory,
+    JourneyQuestion,
     JourneyStage,
     KnowledgeEntry,
     KnowledgeLinkKind,
+    KnowledgeOffered,
     KnowledgeType,
     LibrarySticker,
     LifeArea,
@@ -54,6 +58,7 @@ from companion.core.models import (
     LifeMapArea,
     LifeThread,
     LifeThreadToSave,
+    MatchingWords,
     MemoryCategory,
     MemoryCategoryDetails,
     MemoryCategoryOverview,
@@ -1099,6 +1104,14 @@ class UnderstandingRepository(Protocol):
         """
         ...
 
+    def delete(self, understanding_id: UUID) -> None:
+        """Delete one Understanding, which a dropped reply saved.
+
+        Args:
+            understanding_id: Its ID.
+        """
+        ...
+
     def list_for_conversation(self, conversation_id: UUID) -> list[Understanding]:
         """List a Conversation's Understandings, oldest first.
 
@@ -1138,6 +1151,14 @@ class DirectionRepository(Protocol):
 
         Args:
             record: The record as it now stands.
+        """
+        ...
+
+    def delete(self, record_id: UUID) -> None:
+        """Delete one Direction record, which a dropped reply saved.
+
+        Args:
+            record_id: Its ID.
         """
         ...
 
@@ -1199,6 +1220,80 @@ class GapNoteRepository(Protocol):
         ...
 
 
+class JourneyMemoryRepository(Protocol):
+    """Stores each Journey's memory: questions, matching words, knowledge offered."""
+
+    def read(self, journey_id: UUID) -> JourneyMemory:
+        """Read a Journey's memory.
+
+        Args:
+            journey_id: The Journey's ID.
+
+        Returns:
+            Its questions, matching words and knowledge offered, each
+            oldest first.
+        """
+        ...
+
+    def save_question(self, question: JourneyQuestion) -> None:
+        """Save a Journey question, new or changed.
+
+        Args:
+            question: The question as it should be stored.
+        """
+        ...
+
+    def add_words(self, words: Sequence[MatchingWords]) -> None:
+        """Save matching words.
+
+        Args:
+            words: The words to save.
+        """
+        ...
+
+    def delete_question(self, question_id: UUID) -> None:
+        """Delete one Journey question, which a dropped reply saved.
+
+        Args:
+            question_id: Its ID.
+        """
+        ...
+
+    def delete_words(self, word_ids: Sequence[UUID]) -> None:
+        """Delete matching words, which a dropped reply saved.
+
+        Args:
+            word_ids: Their IDs.
+        """
+        ...
+
+    def add_offered(self, offered: Sequence[KnowledgeOffered]) -> None:
+        """Save knowledge offered in a sent reply.
+
+        Args:
+            offered: The knowledge offered.
+        """
+        ...
+
+    def set_landed(self, offered_id: UUID, landed: HowItLanded) -> None:
+        """Keep how a piece of knowledge offered landed.
+
+        Args:
+            offered_id: The knowledge offered.
+            landed: How it landed.
+        """
+        ...
+
+    def move(self, from_journey_id: UUID, to_journey_id: UUID) -> None:
+        """Move one Journey's memory to another Journey.
+
+        Args:
+            from_journey_id: The Journey it was kept on.
+            to_journey_id: The Journey that carries it on.
+        """
+        ...
+
+
 class RecognitionPointRepository(Protocol):
     """Stores the Recognition points Users met, each with its context."""
 
@@ -1230,6 +1325,14 @@ class StagePlanRepository(Protocol):
 
         Args:
             stage_plan: The form to save.
+        """
+        ...
+
+    def delete(self, stage_plan_id: UUID) -> None:
+        """Delete one Stage Planner's form, which a dropped reply saved.
+
+        Args:
+            stage_plan_id: Its ID.
         """
         ...
 
@@ -1265,6 +1368,14 @@ class CasualPlanRepository(Protocol):
 
         Args:
             casual_plan: The Casual Plan to save.
+        """
+        ...
+
+    def delete(self, casual_plan_id: UUID) -> None:
+        """Delete one Casual Plan, which a dropped reply saved.
+
+        Args:
+            casual_plan_id: Its ID.
         """
         ...
 
@@ -1539,6 +1650,14 @@ class JourneyRepository(Protocol):
 
         Args:
             journey: The Journey as it should be stored.
+        """
+        ...
+
+    def delete(self, journey_id: UUID) -> None:
+        """Delete one Journey, with its steps and memory, which a dropped reply made.
+
+        Args:
+            journey_id: Its ID.
         """
         ...
 
@@ -2045,6 +2164,17 @@ class FormulationRepository(Protocol):
         """
         ...
 
+    def list_evidence(self, user_id: UUID) -> list[FormulationEvidence]:
+        """List every evidence link of a User's Formulations, with its reasoning.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            Their links, oldest first.
+        """
+        ...
+
     def save_changes(self, changes: FormulationChanges) -> None:
         """Save what one Formulation call changed, all of it or none.
 
@@ -2068,6 +2198,35 @@ class FormulationRepository(Protocol):
 
         Args:
             changed: The Formulations, with their new status and reactions.
+        """
+        ...
+
+    def set_scope(self, formulation_id: UUID, scope: str, now: datetime) -> None:
+        """Store a Formulation's sharper Scope.
+
+        Args:
+            formulation_id: The Formulation's ID.
+            scope: Where in the User's life it applies.
+            now: The current time.
+        """
+        ...
+
+    def delete(self, formulation_id: UUID) -> None:
+        """Delete one Formulation, with its evidence, which a dropped reply made.
+
+        Args:
+            formulation_id: Its ID.
+        """
+        ...
+
+    def replace_evidence(
+        self, formulation_id: UUID, links: Sequence[FormulationEvidence]
+    ) -> None:
+        """Put a Formulation's evidence back as it was before a dropped reply.
+
+        Args:
+            formulation_id: The Formulation's ID.
+            links: All its evidence links as they were; any others are removed.
         """
         ...
 
@@ -2974,6 +3133,21 @@ class KnowledgeBaseRepository(Protocol):
         """
         ...
 
+    def current_versions_of(self, version_ids: Sequence[UUID]) -> list[KnowledgeEntry]:
+        """Read the published version of each given version's item.
+
+        A version that is still published is its own current version; one
+        that was retired gives the version that replaced it.
+
+        Args:
+            version_ids: Knowledge versions' IDs, published or not.
+
+        Returns:
+            Each item's published version once, in the order asked for;
+            none for an item with no published version or that isn't active.
+        """
+        ...
+
     def published_version_ids(self) -> list[UUID]:
         """List the published versions of active items, without their fields.
 
@@ -3752,6 +3926,7 @@ class Repositories:
     directions: DirectionRepository
     direct_asks: DirectAskRepository
     gap_notes: GapNoteRepository
+    journey_memory: JourneyMemoryRepository
     recognition_points: RecognitionPointRepository
     stage_plans: StagePlanRepository
     user_memory: UserMemoryRepository

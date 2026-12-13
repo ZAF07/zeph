@@ -21,14 +21,14 @@ from companion.core.models import (
 from companion.core.timing import users_today
 from tests.fakes import casual_planner_answer, director_answer, stage_plan_answer
 from tests.test_conversation_director import directions, director_sees
-from tests.test_due_journey import (
+from tests.test_formulation_sharing import the_user_id
+from tests.test_journey_manager import (
     PULL_BACK_HYPOTHESIS,
     PULL_BACK_NAME,
     chat,
     journey_line,
     unstarted_understand_journey,
 )
-from tests.test_formulation_sharing import the_user_id
 from tests.test_journeys import World, end_now, world
 from tests.test_recent_messages import change_settings
 from tests.test_understand_stage_planner import step_status, stored_journey
@@ -121,9 +121,9 @@ def test_the_due_count_goes_up_per_conversation_and_it_is_overdue_at_two(
     assert OVERDUE_NOTE in line
     last = directions(world)[-1]
     assert (last["direction"], last["journey_id"]) == ("understand", journey_id)
-    assert step_status(stored_journey(world, journey_id), JourneyStepName.EXPLORE) == (
-        JourneyStepStatus.IN_PROGRESS
-    )
+    assert step_status(
+        stored_journey(world, journey_id), JourneyStepName.GET_CONTEXT
+    ) == (JourneyStepStatus.IN_PROGRESS)
 
     end_now(world)
     assert due_count(world, journey_id) == 0
@@ -145,9 +145,9 @@ def test_an_overdue_journey_still_stays_casual_for_an_upset_message(
 
     assert OVERDUE_NOTE in journey_line(director_sees(world), PULL_BACK_NAME)
     assert directions(world)[-1]["direction"] == "casual"
-    assert step_status(stored_journey(world, journey_id), JourneyStepName.EXPLORE) == (
-        JourneyStepStatus.PENDING
-    )
+    assert step_status(
+        stored_journey(world, journey_id), JourneyStepName.GET_CONTEXT
+    ) == (JourneyStepStatus.PENDING)
     end_now(world)
     assert due_count(world, journey_id) == 3
 
@@ -173,9 +173,9 @@ def test_a_commitment_follow_up_due_today_goes_first_then_the_journey_starts(
         None,
         COMMITMENT_FIRST_REASON,
     )
-    assert step_status(stored_journey(world, journey_id), JourneyStepName.EXPLORE) == (
-        JourneyStepStatus.PENDING
-    )
+    assert step_status(
+        stored_journey(world, journey_id), JourneyStepName.GET_CONTEXT
+    ) == (JourneyStepStatus.PENDING)
     assert curiosity_state(world, curiosity_id) == "raised"
 
     chat(
@@ -192,9 +192,9 @@ def test_a_commitment_follow_up_due_today_goes_first_then_the_journey_starts(
         journey_id,
         journey_id,
     )
-    assert step_status(stored_journey(world, journey_id), JourneyStepName.EXPLORE) == (
-        JourneyStepStatus.IN_PROGRESS
-    )
+    assert step_status(
+        stored_journey(world, journey_id), JourneyStepName.GET_CONTEXT
+    ) == (JourneyStepStatus.IN_PROGRESS)
 
 
 def test_a_commitment_follow_up_due_tomorrow_does_not_hold_the_journey_back(

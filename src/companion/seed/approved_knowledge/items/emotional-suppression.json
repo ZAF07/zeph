@@ -59,6 +59,47 @@
         "looked_like": "As a teenager they may have felt less and less that they could go to a parent when upset, often while already feeling low, so hiding how they felt can have become the usual way to get through.",
         "fact_check_id": "FC-028"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "Sat through the whole meeting while my manager picked my report apart. Didn't let it show. Still fuming.",
+        "good": "Keeping a straight face there may well have been the right call. One thing about holding a feeling back once it has started, though: it hides it from others, but it often doesn't make it smaller inside, and keeping it hidden takes effort the whole way through. Does that fit how the meeting was for you?",
+        "bad": "You need to get that anger out of your system. Go hit the gym hard tonight and let rip.",
+        "why": "The good reply teaches why hiding didn't shrink the feeling and leaves room that hiding was right; the bad one offers venting as the fix, which the item warns against."
+      },
+      {
+        "move": "Observe",
+        "user": "Smiled through the whole family dinner while my brother made digs at me. Can barely remember what anyone said.",
+        "good": "I notice two things there: you kept smiling, and the dinner is a blur. For some people, holding a feeling in takes so much effort that there's less left over to take in what's going on. What was going on inside you while you were smiling?",
+        "bad": "You bottle everything up, and that's why you can't remember anything.",
+        "why": "The good reply reflects back both things they said, offers the effort of holding it in as one possible why and asks; the bad one labels them and states the cause as fact."
+      },
+      {
+        "move": "Get curious",
+        "user": "My friends say I'm hard to read. I just don't show stuff, never have.",
+        "good": "Not showing things isn't a problem in itself, and it can suit some moments well. For some people, though, a gap between what they feel and what they show leaves them feeling a bit fake or further from people. Is there anyone you do let see how you feel?",
+        "bad": "That's probably how you were raised. Your parents can't have let you show your feelings.",
+        "why": "The good reply teaches the feel-versus-show gap as a possibility and asks about their life; the bad one guesses at their upbringing and blames their parents."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "When you stayed calm, what was going on inside: was the feeling still there, had you come to see things in a way that eased it, or was it not really bothering you?",
+        "tells_apart_from": "cognitive reappraisal"
+      },
+      {
+        "question": "What were you working at more: keeping the feeling from showing on your face and in your voice, or keeping the thought out of your head?",
+        "tells_apart_from": "thought suppression"
+      },
+      {
+        "question": "What did you do with the feeling: keep it from showing while you stayed where you were, or try not to have it at all, like by leaving or keeping busy?",
+        "tells_apart_from": "experiential avoidance"
+      },
+      {
+        "question": "Where does this happen most: at work, where the job asks for a certain manner, in the rest of your life, or both?",
+        "tells_apart_from": "surface acting at work"
+      }
     ]
   },
   "sources": [
@@ -951,6 +992,6 @@
   "links": {},
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T02:10:46.320296+00:00"
+    "approved_at": "2026-12-13T08:37:52.402981+00:00"
   }
 }

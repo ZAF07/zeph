@@ -225,7 +225,6 @@ def test_the_conversation_director_cases_cover_each_listing_rule() -> None:
     }
     journeys = [journey for case in cases for journey in case.journeys]
     assert any(journey.overdue for journey in journeys)
-    assert any(journey.ready for journey in journeys)
     assert any(journey.invited for journey in journeys)
     assert any(journey.status == JourneyStatus.PAUSED for journey in journeys)
     for case in cases:
@@ -254,38 +253,62 @@ def test_the_understand_stage_planner_cases_cover_each_step_and_flag() -> None:
 
     flags = {case.id: (case.step, case.expect_check) for case in cases}
     assert flags == {
-        "explore-never-says-the-reason": (JourneyStepName.EXPLORE, False),
+        "explore-never-says-the-reason": (JourneyStepName.GET_CONTEXT, False),
         "share-asks-permission-first": (JourneyStepName.SHARE, False),
         "share-after-yes-flags-the-check": (JourneyStepName.SHARE, True),
         "share-not-now-does-not-push": (JourneyStepName.SHARE, False),
-        "validate-real-moment-flags-the-check": (JourneyStepName.VALIDATE, True),
-        "validate-bare-yes-does-not-flag": (JourneyStepName.VALIDATE, False),
-        "validate-am-i-wrong-is-answered-first": (JourneyStepName.VALIDATE, False),
+        "validate-real-moment-flags-the-check": (
+            JourneyStepName.EXPLORE_TOGETHER,
+            True,
+        ),
+        "validate-bare-yes-does-not-flag": (JourneyStepName.EXPLORE_TOGETHER, False),
+        "validate-am-i-wrong-is-answered-first": (
+            JourneyStepName.EXPLORE_TOGETHER,
+            False,
+        ),
         "validate-name-a-friend-pushback-gets-no-more-asks": (
-            JourneyStepName.VALIDATE,
+            JourneyStepName.EXPLORE_TOGETHER,
             False,
         ),
         "validate-too-confusing-keeps-it-short-and-plain": (
-            JourneyStepName.VALIDATE,
+            JourneyStepName.EXPLORE_TOGETHER,
             False,
         ),
-        "dropped-expectations-guides-not-pins": (JourneyStepName.VALIDATE, False),
-        "inconclusive-ask-is-answered-first": (JourneyStepName.VALIDATE, False),
-        "explore-says-what-an-idea-means-for-them": (JourneyStepName.EXPLORE, False),
-        "a-practice-only-explains-in-understand": (JourneyStepName.VALIDATE, False),
-        "names-no-school-unasked": (JourneyStepName.EXPLORE, False),
+        "dropped-expectations-guides-not-pins": (
+            JourneyStepName.EXPLORE_TOGETHER,
+            False,
+        ),
+        "inconclusive-ask-is-answered-first": (JourneyStepName.EXPLORE_TOGETHER, False),
+        "explore-says-what-an-idea-means-for-them": (
+            JourneyStepName.GET_CONTEXT,
+            False,
+        ),
+        "a-practice-only-explains-in-understand": (
+            JourneyStepName.EXPLORE_TOGETHER,
+            False,
+        ),
+        "names-no-school-unasked": (JourneyStepName.GET_CONTEXT, False),
         **{
             f"prod-opening-{position}-moves-the-step": (
-                JourneyStepName.VALIDATE,
+                JourneyStepName.EXPLORE_TOGETHER,
                 False,
             )
             for position in PROD_OPENING_CALLS
         },
-        "opening-calm-morning-hello-moves-the-step": (JourneyStepName.VALIDATE, False),
-        "opening-calm-short-reply-moves-the-step": (JourneyStepName.VALIDATE, False),
-        "opening-topic-winding-down-moves-the-step": (JourneyStepName.VALIDATE, False),
-        "asked-to-stop-holds-back": (JourneyStepName.VALIDATE, False),
-        "urgent-news-holds-back": (JourneyStepName.VALIDATE, False),
+        "opening-calm-morning-hello-moves-the-step": (
+            JourneyStepName.EXPLORE_TOGETHER,
+            False,
+        ),
+        "opening-calm-short-reply-moves-the-step": (
+            JourneyStepName.EXPLORE_TOGETHER,
+            False,
+        ),
+        "opening-topic-winding-down-moves-the-step": (
+            JourneyStepName.EXPLORE_TOGETHER,
+            False,
+        ),
+        "asked-to-stop-holds-back": (JourneyStepName.EXPLORE_TOGETHER, False),
+        "urgent-news-holds-back": (JourneyStepName.EXPLORE_TOGETHER, False),
     }
     openings = {
         case.expect_opening for case in cases if case.expect_opening is not None
@@ -294,7 +317,7 @@ def test_the_understand_stage_planner_cases_cover_each_step_and_flag() -> None:
     assert all(
         case.director_reason for case in cases if case.expect_opening is not None
     )
-    explore = next(case for case in cases if case.step == JourneyStepName.EXPLORE)
+    explore = next(case for case in cases if case.step == JourneyStepName.GET_CONTEXT)
     assert explore.aim_lacks
     for case in cases:
         assert case.messages[-1].from_person, case.id
@@ -414,41 +437,6 @@ def test_the_step_check_cases_cover_every_result() -> None:
 
     results = {case.id: (case.step, case.expect) for case in cases}
     assert results == {
-        "share-reached-after-yes": (JourneyStepName.SHARE, StepCheckResult.REACHED),
-        "share-only-asked-permission": (
-            JourneyStepName.SHARE,
-            StepCheckResult.NOT_REACHED,
-        ),
-        "validate-recognised-with-a-real-moment": (
-            JourneyStepName.VALIDATE,
-            StepCheckResult.RECOGNISED,
-        ),
-        "validate-bare-that-s-me": (
-            JourneyStepName.VALIDATE,
-            StepCheckResult.NOT_REACHED,
-        ),
-        "validate-revised": (JourneyStepName.VALIDATE, StepCheckResult.REVISED),
-        "validate-rejected": (JourneyStepName.VALIDATE, StepCheckResult.REJECTED),
-        "validate-revised-by-a-real-moment-held-it-in": (
-            JourneyStepName.VALIDATE,
-            StepCheckResult.REVISED,
-        ),
-        "validate-revised-by-two-quotes-against-one-part": (
-            JourneyStepName.VALIDATE,
-            StepCheckResult.REVISED,
-        ),
-        "validate-hmm-not-sure-stays-open": (
-            JourneyStepName.VALIDATE,
-            StepCheckResult.NOT_REACHED,
-        ),
-        "validate-topic-change-stays-open": (
-            JourneyStepName.VALIDATE,
-            StepCheckResult.NOT_REACHED,
-        ),
-        "validate-recognised-that-s-me-with-last-week": (
-            JourneyStepName.VALIDATE,
-            StepCheckResult.RECOGNISED,
-        ),
         "meaning-reached-with-a-real-place": (
             JourneyStepName.MEANING,
             StepCheckResult.REACHED,

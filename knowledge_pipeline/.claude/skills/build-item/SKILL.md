@@ -66,6 +66,23 @@ Report the output as it is. Re-approving unchanged items changes nothing.
 
 `./kp load <slug>` (a hidden draft in the local database) is only for trying an item out before approval. It never reaches production.
 
+## Add to an existing item (examples and look-alike questions)
+
+Use this when the owner asks to add examples and look-alike questions to items that are **approved already** (their file is in `../src/companion/seed/approved_knowledge/items/`). No research, sources or fact-checks: the claims and sources stay as they are, so nothing calls Crossref.
+
+| # | Stage | Runs | Writes | Gate |
+|---|---|---|---|---|
+| A1 | Write | `item-writer`, told **add mode** | the two fields in `item.json` | — |
+| A2 | Critique | `item-critic`, told **add mode** (checks 22 and 23 only) | `critique.md` | loops to A1 (max 3 rounds) |
+| A3 | Check | you | — | **HARD**: `./kp added <slug> ...` exits 0 |
+| A4 | Owner review | the owner | edits `item.json` | **OWNER APPROVES** |
+| A5 | Approve and commit | you | local database + app seed data, git | as stages 7 and 8 |
+
+- Run up to 4 items at a time through A1–A3.
+- **A3:** `./kp added` lints without Crossref and fails if anything but `version.examples` and `version.look_alike_questions` differs from the approved file, down to whitespace or the order of a list. A changed definition, indicator, applicability or mechanism would make every User's Patterns be checked again.
+- **A4: show the owner only the new fields**, as `./kp added` prints them: one table per item with each example's Move, User line, good and bad reply side by side and the why, then its look-alike questions. Don't show the rest of the item.
+- **A5:** `./kp approve <slug> ...` as in stage 7. The approved file changes, so the loader publishes a new version and retires the old one.
+
 ## Rules
 
 - **Local database only.** `kp` refuses anything else. Never try to get around it. Never point it at production.

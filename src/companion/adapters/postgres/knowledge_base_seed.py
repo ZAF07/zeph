@@ -54,7 +54,8 @@ def version_row(
     Args:
         entry: The version: `name`, `definition`, `explanation` and
             optionally `mechanism`, `indicators`, `limitations`, `aliases`,
-            `components`, `applicability` and, for a practice, `steps` and
+            `components`, `applicability`, `examples`,
+            `look_alike_questions` and, for a practice, `steps` and
             `not_when`.
         embedding: The embedding of its search text.
         status: Whether it goes in as a draft or published.
@@ -75,6 +76,8 @@ def version_row(
         "aliases": entry.get("aliases", []),
         "steps": entry.get("steps") or None,
         "not_when": entry.get("not_when") or None,
+        "examples": entry.get("examples") or None,
+        "look_alike_questions": entry.get("look_alike_questions") or None,
         "content": {},
         "search_text": search_text(entry),
         "embedding": embedding,

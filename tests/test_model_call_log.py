@@ -384,7 +384,6 @@ def test_texts_sent_in_a_row_make_one_trace_for_their_message(
     [trace] = list_traces(client, admin)
     assert trace["steps"] == [
         "safeguard",
-        "safeguard",
         "understanding",
         "casual_planner",
         "reply",

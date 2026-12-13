@@ -6,11 +6,14 @@ off), which is a Journey ask on a Reflect or Act Journey still not started,
 and each step taken (reached, not reached, brushed off, a time, no).
 For Act steps it also gives the practice chosen, the plan agreed, how a try
 went and the Review's result, judged by meaning. At an Understand Journey's
-Validate it gives recognised, revised or rejected and the Recognition points
-met, judged against the Admin-written Exit criteria from the whole
-Conversation, Casual turns included (ADR-0050). Code then applies it with
-the Journey, Change Plan and Validate rules, the same rules the Step Check
-uses. With no Journey raised it makes no call.
+Explore it together it gives recognised (Aware), revised or rejected,
+judged against the Admin-written Exit criteria only from the User's
+messages on Casual turns: the Journey check already judged every Journey
+turn before it was planned, so no turn is judged twice (ADR-0051). Code
+then applies it with the Journey, Change Plan and Understand state rules,
+the same rules the Journey check uses. Share is never reached here: only
+the reply that says the possible reason reaches it. With no Journey raised
+it makes no call.
 """
 
 import json
@@ -31,7 +34,7 @@ from companion.core.change_plan_rules import (
     with_try,
 )
 from companion.core.formulation_revision import FormulationReviser
-from companion.core.formulation_rules import mark_shared
+from companion.core.formulation_rules import hypothesis_with_scope
 from companion.core.formulations import FormulationKeeper
 from companion.core.gap_notes import describe_gap_notes_for
 from companion.core.journey_evidence import WITH_CONTEXT, evidence_context_for
@@ -45,6 +48,7 @@ from companion.core.journey_rules import (
     awaits_invitation,
     finish_change,
     formulation_of,
+    is_inconclusive,
     keep_next_try,
     limits_from,
     next_step,
@@ -55,7 +59,6 @@ from companion.core.journey_rules import (
     rest_until,
     schedule_step,
     skip_step,
-    step_of,
 )
 from companion.core.json_answer import read_text
 from companion.core.memory_retrieval import format_local_time
@@ -64,6 +67,8 @@ from companion.core.models import (
     ChatLine,
     ChatRole,
     ConversationMessage,
+    Direction,
+    DirectionRecord,
     EvidenceContext,
     Formulation,
     Journey,
@@ -76,7 +81,6 @@ from companion.core.models import (
     MessageDirection,
     ModelStep,
     PlatformSettings,
-    RecognitionPointMet,
     Reflection,
     ReviewResult,
     UserSnapshot,
@@ -89,24 +93,22 @@ from companion.core.platform_settings import (
     thinking_to_use,
 )
 from companion.core.ports import Clock, Embedder, Repositories
-from companion.core.recognition import Recognition
-from companion.core.recognition_rules import describe_points
 from companion.core.timing import day_span, local_now
 from companion.core.transcripts import to_transcript_lines
+from companion.core.understand_states import aware, rejected
 from companion.core.understanding import is_whole_number
+from companion.core.undo_log import UndoLog
 from companion.core.usage import UsageRecordingChatModel
-from companion.core.validate_rules import (
-    PointVerdict,
-    checked_points,
-    read_points,
-    rejected,
-    validate_recognised,
-)
 
 logger = logging.getLogger(__name__)
 
 TIME_FORMAT = "%Y-%m-%d %H:%M"
 
+CASUAL_TURNS_HEADING = (
+    "Their messages on Casual turns, the only ones an Understand item is "
+    "judged from (Zeph's Journey check already judged every other turn):"
+)
+NO_CASUAL_TURNS = "None: every message of theirs was on a Journey turn, already judged."
 GAP_NOTES_TO_JUDGE = (
     "Gap notes: their words in casual chat in this Conversation that filled a "
     f"gap in one of these Journeys, {WITH_CONTEXT}"
@@ -133,19 +135,18 @@ class JourneyAnswer(StrEnum):
     REJECTED = "rejected"
 
 
-VALIDATE_ENDINGS = frozenset(
+EXPLORE_TOGETHER_ENDINGS = frozenset(
     {JourneyAnswer.RECOGNISED, JourneyAnswer.REVISED, JourneyAnswer.REJECTED}
 )
 NO_TIME_OR_BRUSH_OFF = frozenset(
     {JourneyAnswer.NO, JourneyAnswer.TIME, JourneyAnswer.BRUSHED_OFF}
 )
 UNDERSTAND_ANSWERS_APPLIED: Mapping[JourneyStepName, frozenset[JourneyAnswer]] = {
-    JourneyStepName.EXPLORE: frozenset({JourneyAnswer.NO, JourneyAnswer.TIME}),
-    JourneyStepName.SHARE: NO_TIME_OR_BRUSH_OFF | {JourneyAnswer.REACHED},
-    JourneyStepName.VALIDATE: NO_TIME_OR_BRUSH_OFF | VALIDATE_ENDINGS,
-    JourneyStepName.RECOGNISE: NO_TIME_OR_BRUSH_OFF,
+    JourneyStepName.GET_CONTEXT: frozenset({JourneyAnswer.NO, JourneyAnswer.TIME}),
+    JourneyStepName.SHARE: NO_TIME_OR_BRUSH_OFF,
+    JourneyStepName.EXPLORE_TOGETHER: NO_TIME_OR_BRUSH_OFF | EXPLORE_TOGETHER_ENDINGS,
+    JourneyStepName.AWARE: NO_TIME_OR_BRUSH_OFF,
 }
-EXIT_CRITERIA_SHOWN = frozenset({JourneyStepName.SHARE, JourneyStepName.VALIDATE})
 REVIEW_ANSWERS: Mapping[JourneyAnswer, ReviewResult] = {
     JourneyAnswer.PART_OF_LIFE: ReviewResult.PART_OF_LIFE,
     JourneyAnswer.NEEDS_ADJUSTING: ReviewResult.NEEDS_ADJUSTING,
@@ -189,8 +190,6 @@ class JourneyItem:
         change_plan: The Act Journey's Change Plan; None for none.
         practices: The practices Pick a practice could offer; none for
             other steps.
-        points: The Recognition points kept for the Formulation, at an
-            Understand Journey's Validate; none for other steps.
     """
 
     journey: Journey
@@ -199,7 +198,6 @@ class JourneyItem:
     is_invitation: bool = False
     change_plan: ChangePlan | None = None
     practices: tuple[KnowledgeEntry, ...] = ()
-    points: tuple[RecognitionPointMet, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -217,8 +215,6 @@ class Judgement:
         note: One line on what the outcome shows; None for none given.
         outcome_context: The exchange around the outcome and the note, kept
             once the outcome is found in their messages; None until then.
-        points: The Recognition points it judged met, read only at Validate
-            recognised, not yet checked against their messages.
     """
 
     answer: JourneyAnswer
@@ -228,7 +224,6 @@ class Judgement:
     plan: AgreedPlan | None = None
     note: str | None = None
     outcome_context: EvidenceContext | None = None
-    points: tuple[PointVerdict, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -241,12 +236,11 @@ class AppliedJudgement:
             reached; None otherwise.
         change_plan: The Change Plan as it should be stored, when an Act
             step changed it; None otherwise.
-        formulation: The Formulation whose status changed, when Validate
-            was rejected; None otherwise.
+        formulation: The Formulation whose status changed, when Explore it
+            together ended recognised (Aware) or rejected; None otherwise.
         needs_revision: Whether the Formulation is to be rewritten, when
-            Validate was revised; the Journey is left as it is until then.
-        keeps_points: Whether the Recognition points judged are kept, when
-            Validate was recognised on their words.
+            Explore it together was revised; the Journey is left as it is
+            until then.
     """
 
     journey: Journey | None
@@ -254,7 +248,6 @@ class AppliedJudgement:
     change_plan: ChangePlan | None = None
     formulation: Formulation | None = None
     needs_revision: bool = False
-    keeps_points: bool = False
 
 
 def list_items_raised(
@@ -282,7 +275,7 @@ def list_items_raised(
     by_step: dict[UUID, Journey] = {
         step.id: journey
         for journey in journeys
-        if journey.status != JourneyStatus.ENDED
+        if journey.status != JourneyStatus.ENDED and not is_inconclusive(journey)
         for step in journey.steps
     }
     steps = {step.id: step for journey in journeys for step in journey.steps}
@@ -312,9 +305,9 @@ def settled_before_judging(journey: Journey, step: JourneyStep) -> bool:
 
     Returns:
         True for a step reached or skipped, and for an Understand step that
-        is no longer its Journey's next step, e.g. Validate after a revise
-        mid-Conversation sent the Journey back to Explore; such a step is
-        never judged or applied twice.
+        is no longer its Journey's next step, e.g. one the Journey check
+        moved past mid-Conversation; such a step is never judged or applied
+        twice.
     """
     if step.status in (JourneyStepStatus.REACHED, JourneyStepStatus.SKIPPED):
         return True
@@ -340,11 +333,11 @@ def describe_item(
         E.g. "[1] Stage invitation: start Reflect, on the possible reason:
         ..." or "[2] Step Meaning of Reflect, on the possible reason: ...
         Goal: ...", with any time still to come they agreed for the step
-        and how to move it, and at Share and Validate the step's Exit
-        criteria (at Validate with the Recognition points).
+        and how to move it, and at Explore it together its Exit criteria
+        and Aware's.
     """
     about = (
-        f", on the possible reason: {item.formulation.hypothesis}"
+        f", on the possible reason: {hypothesis_with_scope(item.formulation)}"
         if item.formulation
         else ""
     )
@@ -371,29 +364,27 @@ def describe_item(
 
 
 def describe_understand_extras(item: JourneyItem, settings: PlatformSettings) -> str:
-    """Write what the judging call needs to judge Share or Validate.
+    """Write what the judging call needs to judge Explore it together.
 
     Args:
         item: The item.
         settings: The platform settings, for the Exit criteria.
 
     Returns:
-        At an Understand Journey's Share or Validate, the step's
-        Admin-written Exit criteria; at Validate also Recognise's Exit
-        criteria (what counts for each Recognition point) and the points
-        met and missing. "" for any other step.
+        At an Understand Journey's Explore it together, its Admin-written
+        Exit criteria and Aware's (what counts as recognised). "" for any
+        other step.
     """
     step = item.step.step
-    if item.journey.stage != JourneyStage.UNDERSTAND or step not in EXIT_CRITERIA_SHOWN:
+    if (
+        item.journey.stage != JourneyStage.UNDERSTAND
+        or step != JourneyStepName.EXPLORE_TOGETHER
+    ):
         return ""
-    criteria = f"\n  Its Exit criteria:\n{settings.get(EXIT_CRITERIA_SETTINGS[step])}"
-    if step != JourneyStepName.VALIDATE or item.formulation is None:
-        return criteria
     return (
-        f"{criteria}\n  What counts for each Recognition point (Recognise's Exit "
-        f"criteria):\n"
-        f"{settings.get(EXIT_CRITERIA_SETTINGS[JourneyStepName.RECOGNISE])}\n"
-        f"{describe_points(item.points, item.formulation)}"
+        f"\n  Its Exit criteria:\n{settings.get(EXIT_CRITERIA_SETTINGS[step])}"
+        f"\n  What counts as recognised (Aware's Exit criteria):\n"
+        f"{settings.get(EXIT_CRITERIA_SETTINGS[JourneyStepName.AWARE])}"
     )
 
 
@@ -437,6 +428,7 @@ def describe_items_to_judge(
     snapshot: UserSnapshot,
     now: datetime,
     gap_notes: str = "",
+    casual_turns: Sequence[ConversationMessage] = (),
 ) -> str:
     """Write what the judging call is given.
 
@@ -447,9 +439,11 @@ def describe_items_to_judge(
         now: The current time.
         gap_notes: The Gap notes kept in the Conversation on the items'
             Journeys, written out; "" for none.
+        casual_turns: The User's messages on Casual turns, oldest first.
 
     Returns:
-        The time where they are, the items, any Gap notes, then the
+        The time where they are, the items, any Gap notes, their messages
+        on Casual turns when an Understand item is judged, then the
         Conversation.
     """
     time_zone = snapshot.user.time_zone
@@ -458,12 +452,82 @@ def describe_items_to_judge(
         for number, item in items.items()
     )
     gaps_section = f"{gap_notes}\n\n" if gap_notes else ""
+    casual_section = (
+        f"{CASUAL_TURNS_HEADING}\n"
+        f"{to_transcript_lines(list(casual_turns), time_zone) or NO_CASUAL_TURNS}\n\n"
+        if any(item.journey.stage == JourneyStage.UNDERSTAND for item in items.values())
+        else ""
+    )
     return (
         f"Time where they are: {format_local_time(local_now(time_zone, now))}\n\n"
         f"Journey items Zeph raised:\n{item_lines}\n\n"
         f"{gaps_section}"
+        f"{casual_section}"
         f"The Conversation:\n{to_transcript_lines(messages, time_zone)}"
     )
+
+
+def casual_turn_messages(
+    messages: Sequence[ConversationMessage], records: Sequence[DirectionRecord]
+) -> list[ConversationMessage]:
+    """Pick the User's messages on Casual turns of a Conversation.
+
+    A turn is the User's texts answered by one reply; its Direction record
+    names its newest text. A turn on a Journey's stage, or one whose Stage
+    Planner held its Journey back, was read by that Journey's planner (an
+    Understand one by the Journey check first), so it isn't a Casual turn.
+    Texts no reply answered are Casual: no Journey check read them.
+
+    Args:
+        messages: The Conversation's messages, oldest first.
+        records: Its Direction records.
+
+    Returns:
+        Their messages on Casual turns, oldest first.
+    """
+    by_message = {record.message_id: record for record in records}
+    casual: list[ConversationMessage] = []
+    waiting: list[ConversationMessage] = []
+    for message in messages:
+        if message.direction != MessageDirection.INCOMING:
+            continue
+        waiting.append(message)
+        record = by_message.get(message.id)
+        if record is None:
+            continue
+        if record.direction == Direction.CASUAL and not record.held_back:
+            casual.extend(waiting)
+        waiting = []
+    return [*casual, *waiting]
+
+
+def from_a_casual_turn(
+    item: JourneyItem,
+    judgement: Judgement,
+    casual_turns: Sequence[ConversationMessage],
+) -> Judgement:
+    """Keep an Understand ending only when its words are from a Casual turn.
+
+    Args:
+        item: The item judged.
+        judgement: How it was judged, its outcome found in their messages.
+        casual_turns: The User's messages on Casual turns.
+
+    Returns:
+        For an Explore it together ending (recognised, revised, rejected)
+        whose outcome no Casual-turn message holds, the judgement with no
+        outcome, so it isn't applied: the Journey check judged that turn.
+        Otherwise the judgement as it was.
+    """
+    outcome = judgement.outcome
+    if (
+        item.journey.stage != JourneyStage.UNDERSTAND
+        or judgement.answer not in EXPLORE_TOGETHER_ENDINGS
+        or outcome is None
+        or any(outcome in message.content for message in casual_turns)
+    ):
+        return judgement
+    return replace(judgement, outcome=None, outcome_context=None)
 
 
 def read_time(value: object, time_zone: str | None) -> datetime | None:
@@ -498,9 +562,8 @@ def read_judgements(
     Returns:
         A judgement per item it judged, by number: the first entry for an
         item counts, an unknown number or answer is skipped, and "time"
-        without a readable time reads as "not_now". The Recognition points
-        are read only with "recognised". None when the answer has no JSON
-        object with a "journeys" list.
+        without a readable time reads as "not_now". None when the answer
+        has no JSON object with a "journeys" list.
     """
     start, end = answer.find("{"), answer.rfind("}")
     if start == -1 or end < start:
@@ -537,11 +600,6 @@ def read_judgements(
             practice=read_text(entry.get("practice")),
             plan=read_plan(entry.get("plan"), time_zone),
             note=read_text(entry.get("note")),
-            points=(
-                read_points(entry.get("points"))
-                if answer_given == JourneyAnswer.RECOGNISED
-                else ()
-            ),
         )
     return judgements
 
@@ -676,35 +734,33 @@ def apply_to_step(
     return AppliedJudgement(journey=journey)
 
 
-def apply_validate_ending(
+def apply_explore_together_ending(
     journey: Journey,
     formulation: Formulation,
     judgement: Judgement,
     now: datetime,
 ) -> AppliedJudgement:
-    """Apply recognised, revised or rejected at Validate, as the Step Check does.
+    """Apply recognised, revised or rejected at Explore it together, as the check does.
 
     Args:
-        journey: The Understand Journey at Validate.
+        journey: The Understand Journey at Explore it together.
         formulation: Its Formulation.
-        judgement: The ending, its outcome their words found in their
+        judgement: The revise, its outcome their words found in their
             messages.
         now: The current time.
 
     Returns:
-        Recognised: Validate reached on their words, so Recognise is next,
-        its Recognition points to be kept.
-        Rejected: Validate reached on their words, the Journey ended and
+        Recognised: Aware, as the Journey check applies it: the Journey
+        ends and the Formulation is Supported and relevant. Rejected:
+        Explore it together reached on their words, the Journey ended and
         the Formulation Set aside for good. Revised: the Journey as it is,
         marked to be rewritten. Anything else: the Journey as it is.
     """
     quote = judgement.outcome or ""
     context = judgement.outcome_context
     if judgement.answer == JourneyAnswer.RECOGNISED:
-        return AppliedJudgement(
-            journey=validate_recognised(journey, quote, context, now),
-            keeps_points=True,
-        )
+        done, recognised = aware(journey, formulation, quote, context, now)
+        return AppliedJudgement(journey=done, formulation=recognised)
     if judgement.answer == JourneyAnswer.REJECTED:
         ended, set_aside = rejected(journey, formulation, quote, context, now)
         return AppliedJudgement(journey=ended, formulation=set_aside)
@@ -855,14 +911,15 @@ def understand_answer_applied(
 ) -> bool:
     """Say whether a judgement on an Understand step is applied.
 
-    Explore is quiet: the User doesn't know about the Journey, so brushing
-    it off means nothing and code reaches it once the Formulation is ready
-    to share. Only a clear "I don't want to talk about this" (a "no"), or a
-    time agreed after a drift ask to go on now or later, counts. Share is
-    reached as any step is. Validate ends recognised, revised or rejected,
-    as the Step Check's verdict does, and only on the User's own words.
-    Recognise is reached only by its Recognition points, never by a
-    "reached". Anywhere but Explore a time, "no" or a brush-off applies.
+    Get context is quiet: the User doesn't know about the Journey, so
+    brushing it off means nothing and the Journey check moves it. Only a
+    clear "I don't want to talk about this" (a "no"), or a time agreed after
+    a drift ask to go on now or later, counts. Share is never reached here:
+    only the reply that says the possible reason reaches it. Explore it
+    together ends recognised (Aware), revised or rejected, as the Journey
+    check's verdict does, and only on the User's own words. Aware is never
+    reached by a "reached". Anywhere but Get context a time, "no" or a
+    brush-off applies.
 
     Args:
         step: The Understand step judged.
@@ -870,14 +927,17 @@ def understand_answer_applied(
             word for word in their messages; None when it wasn't judged.
 
     Returns:
-        True when the answer is one the step takes, and for a Validate
+        True when the answer is one the step takes, and for an Explore it together
         ending only with their words kept as its outcome.
     """
     if judgement is None:
         return False
     if judgement.answer not in UNDERSTAND_ANSWERS_APPLIED.get(step, frozenset()):
         return False
-    return judgement.answer not in VALIDATE_ENDINGS or judgement.outcome is not None
+    return (
+        judgement.answer not in EXPLORE_TOGETHER_ENDINGS
+        or judgement.outcome is not None
+    )
 
 
 def judged_by_step_check(item: JourneyItem, last_said_at: datetime) -> bool:
@@ -907,30 +967,6 @@ def judged_by_step_check(item: JourneyItem, last_said_at: datetime) -> bool:
             and change_plan.updated_at >= last_said_at
         )
     return False
-
-
-def shared_by_step(
-    item: JourneyItem, journey: Journey | None, now: datetime
-) -> Formulation | None:
-    """Mark a Formulation shared when its Understand Journey's Share was reached.
-
-    Args:
-        item: The step item judged.
-        journey: Its Journey once the judgement is applied; None if deleted.
-        now: The current time.
-
-    Returns:
-        The Formulation shared and Exploring; None for any other step, or
-        one already shared.
-    """
-    if journey is None or item.formulation is None:
-        return None
-    if item.step.step != JourneyStepName.SHARE:
-        return None
-    share = step_of(journey, JourneyStepName.SHARE)
-    if share.status != JourneyStepStatus.REACHED:
-        return None
-    return mark_shared(item.formulation, now)
 
 
 def keep_outcome_in_their_words(
@@ -978,24 +1014,25 @@ def apply_to_understand_step(
 
     Returns:
         The Journey as it is for an answer the step doesn't take (see
-        `understand_answer_applied`); a Validate ending applied as the Step
-        Check applies it; anything else applied as for any step.
+        `understand_answer_applied`); an Explore it together ending applied
+        as the Journey check applies it; anything else applied as for any
+        step.
     """
     if judgement is None or not understand_answer_applied(item.step.step, judgement):
         return AppliedJudgement(journey=journey)
-    if judgement.answer in VALIDATE_ENDINGS and item.formulation is not None:
-        return apply_validate_ending(journey, item.formulation, judgement, now)
+    if judgement.answer in EXPLORE_TOGETHER_ENDINGS and item.formulation is not None:
+        return apply_explore_together_ending(journey, item.formulation, judgement, now)
     return apply_to_step(journey, item.step, judgement, now, limits)
 
 
 @dataclass(frozen=True)
-class ValidateFollowUp:
-    """What is left to do for a Validate ending once the Journeys are saved.
+class ReviseFollowUp:
+    """What is left to do for a revise once the Journeys are saved.
 
     Attributes:
         journey: The Understand Journey, as saved.
         formulation: Its Formulation.
-        judgement: The ending, its outcome their words found in their
+        judgement: The revise, its outcome their words found in their
             messages.
     """
 
@@ -1014,7 +1051,6 @@ class JourneyJudge:
         embedder: Embedder,
         clock: Clock,
         formulation_keeper: FormulationKeeper,
-        recognition: Recognition,
     ) -> None:
         """Set up the judge.
 
@@ -1025,23 +1061,21 @@ class JourneyJudge:
             embedder: Finds the practices Pick a practice could offer, by
                 meaning.
             clock: Tells the current time.
-            formulation_keeper: Rewrites a Formulation revised at Validate.
-            recognition: Keeps the Recognition points met at Validate
-                recognised and recognises a Formulation.
+            formulation_keeper: Rewrites a Formulation revised in Explore it
+                together.
         """
         self._repositories = repositories
         self._chat_model = chat_model
         self._clock = clock
         self._act_steps = ActStepReader(repositories, embedder)
         self._reviser = FormulationReviser(repositories, formulation_keeper, clock)
-        self._recognition = recognition
 
     def judge(
         self,
         snapshot: UserSnapshot,
         conversation_id: UUID,
         messages: list[ConversationMessage],
-    ) -> frozenset[UUID]:
+    ) -> None:
         """Judge and apply the Journey items raised in an ended Conversation.
 
         No call is made when none was raised. An unreadable answer is asked
@@ -1050,26 +1084,21 @@ class JourneyJudge:
         when it is the User's words, word for word from their messages, and
         is kept with the exchange around it and the note on what it shows.
         The Gap notes kept in the Conversation on the Journeys judged are
-        shown as evidence; they never make a step judged on their own. A
-        Validate ending is applied only on their words; recognised keeps
-        the Recognition points met in their words too, and revised rewrites
-        the Formulation once the Journeys are saved.
+        shown as evidence; they never make a step judged on their own. An
+        Explore it together ending is applied only on their words on a
+        Casual turn (`from_a_casual_turn`); revised rewrites the
+        Formulation once the Journeys are saved.
 
         Args:
             snapshot: The User whose Conversation it was.
             conversation_id: The ended Conversation.
             messages: Its messages, oldest first.
-
-        Returns:
-            The Journeys whose Validate was recognised here: their Recognition
-            points were judged over the whole Conversation, so the final sweep
-            leaves them alone.
         """
         repositories = self._repositories
         user_id = snapshot.user.id
         asked = repositories.journeys.list_asked_in(conversation_id)
         if not asked:
-            return frozenset()
+            return
         items = list_items_raised(
             repositories.journeys.list_for_user(user_id),
             {
@@ -1079,7 +1108,7 @@ class JourneyJudge:
             [ask.journey_step_id for ask in asked],
         )
         if not items:
-            return frozenset()
+            return
         now = self._clock.now()
         last_said_at = max(
             (
@@ -1089,16 +1118,13 @@ class JourneyJudge:
             ),
             default=now,
         )
-        detailed = [
-            self._with_points(self._with_act_details(snapshot, item))
-            for item in items.values()
-        ]
+        detailed = [self._with_act_details(snapshot, item) for item in items.values()]
         left = [
             item for item in detailed if not judged_by_step_check(item, last_said_at)
         ]
         items = dict(enumerate(left, start=1))
         if not items:
-            return frozenset()
+            return
         judged_journey_ids = {item.journey.id for item in items.values()}
         gap_notes = describe_gap_notes_for(
             repositories,
@@ -1112,9 +1138,14 @@ class JourneyJudge:
                 if note.journey_id in judged_journey_ids
             ],
         )
+        casual_turns = casual_turn_messages(
+            messages, repositories.directions.list_for_conversation(conversation_id)
+        )
         judgements = self._ask(
             snapshot,
-            describe_items_to_judge(items, messages, snapshot, now, gap_notes),
+            describe_items_to_judge(
+                items, messages, snapshot, now, gap_notes, casual_turns
+            ),
             items,
         )
         if judgements is None:
@@ -1125,80 +1156,41 @@ class JourneyJudge:
             snapshot,
             items,
             {
-                number: keep_outcome_in_their_words(judgement, messages, context_size)
+                number: from_a_casual_turn(
+                    items[number],
+                    keep_outcome_in_their_words(judgement, messages, context_size),
+                    casual_turns,
+                )
                 for number, judgement in judgements.items()
             },
             now,
         )
         for follow_up in follow_ups:
-            self._finish_validate(
-                snapshot, conversation_id, messages, context_size, follow_up
-            )
-        return frozenset(
-            follow_up.journey.id
-            for follow_up in follow_ups
-            if follow_up.judgement.answer == JourneyAnswer.RECOGNISED
-        )
+            self._finish_revise(snapshot, follow_up)
 
-    def _with_points(self, item: JourneyItem) -> JourneyItem:
-        """Add the Recognition points kept to an Understand Journey's Validate.
-
-        Args:
-            item: The item.
-
-        Returns:
-            The item with its Formulation's Recognition points at Validate;
-            as it was for anything else.
-        """
-        if (
-            item.journey.stage != JourneyStage.UNDERSTAND
-            or item.step.step != JourneyStepName.VALIDATE
-            or item.formulation is None
-        ):
-            return item
-        points = self._repositories.recognition_points.list_for_formulation(
-            item.formulation.id
-        )
-        return replace(item, points=tuple(points))
-
-    def _finish_validate(
-        self,
-        snapshot: UserSnapshot,
-        conversation_id: UUID,
-        messages: Sequence[ConversationMessage],
-        context_size: int,
-        follow_up: ValidateFollowUp,
-    ) -> None:
-        """Rewrite a revised Formulation, or keep the points of a recognised one.
+    def _finish_revise(self, snapshot: UserSnapshot, follow_up: ReviseFollowUp) -> None:
+        """Rewrite a Formulation revised in Explore it together.
 
         A failure is logged, not raised, so the other Journeys still move.
+        Nothing at Conversation end is ever dropped, so what it saves is
+        never taken back.
 
         Args:
             snapshot: The User.
-            conversation_id: The ended Conversation.
-            messages: Its messages, oldest first.
-            context_size: The most messages kept around each quote.
-            follow_up: The Validate ending applied.
+            follow_up: The revise applied.
         """
         judgement = follow_up.judgement
         try:
-            if judgement.answer == JourneyAnswer.REVISED:
-                self._reviser.revise(
-                    snapshot,
-                    follow_up.journey,
-                    follow_up.formulation,
-                    judgement.outcome or "",
-                    judgement.outcome_context,
-                )
-            elif judgement.points:
-                self._recognition.keep_points(
-                    snapshot,
-                    follow_up.formulation,
-                    conversation_id,
-                    checked_points(judgement.points, messages, context_size),
-                )
+            self._reviser.revise(
+                snapshot,
+                follow_up.journey,
+                follow_up.formulation,
+                judgement.outcome or "",
+                judgement.outcome_context,
+                UndoLog(),
+            )
         except Exception:
-            logger.exception("Could not finish a Validate ending at Conversation end")
+            logger.exception("Could not finish a revise at Conversation end")
 
     def _with_act_details(
         self, snapshot: UserSnapshot, item: JourneyItem
@@ -1227,12 +1219,12 @@ class JourneyJudge:
         items: Mapping[int, JourneyItem],
         judgements: Mapping[int, Judgement],
         now: datetime,
-    ) -> list[ValidateFollowUp]:
+    ) -> list[ReviseFollowUp]:
         """Apply each judgement, a Journey's items in order, and save the result.
 
         Everything is saved in one transaction, so a Journey ended by "What
         I see now" is never saved without its Reflection, nor an Act step
-        moved on without its Change Plan, nor a rejected Validate without
+        moved on without its Change Plan, nor a rejected Explore it together without
         its Formulation Set aside.
 
         Args:
@@ -1242,7 +1234,7 @@ class JourneyJudge:
             now: The current time.
 
         Returns:
-            Each Validate ending recognised or revised, left to finish once the
+            Each Explore it together revise, left to finish once the
             Journeys are saved.
         """
         limits = limits_from(snapshot.settings)
@@ -1251,7 +1243,7 @@ class JourneyJudge:
         reflections: list[Reflection] = []
         change_plans: dict[UUID, ChangePlan] = {}
         formulations_changed: list[Formulation] = []
-        follow_ups: list[ValidateFollowUp] = []
+        follow_ups: list[ReviseFollowUp] = []
         for number, item in items.items():
             journey_id = item.journey.id
             journey = current.get(journey_id, item.journey)
@@ -1279,19 +1271,16 @@ class JourneyJudge:
                 applied = apply_to_understand_step(
                     item, journey, judgement, now, limits
                 )
-                shared = shared_by_step(item, applied.journey, now)
-                if shared is not None:
-                    formulations_changed.append(shared)
                 if applied.formulation is not None:
                     formulations_changed.append(applied.formulation)
                 if (
                     judgement is not None
                     and item.formulation is not None
                     and applied.journey is not None
-                    and (applied.needs_revision or applied.keeps_points)
+                    and applied.needs_revision
                 ):
                     follow_ups.append(
-                        ValidateFollowUp(applied.journey, item.formulation, judgement)
+                        ReviseFollowUp(applied.journey, item.formulation, judgement)
                     )
             else:
                 applied = apply_to_step(journey, item.step, judgement, now, limits)

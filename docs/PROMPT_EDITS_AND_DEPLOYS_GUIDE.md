@@ -788,3 +788,186 @@ Checked read-only on 11 Dec 2026 (20:45 SGT, Asia/Singapore): prod is at 0183, i
 Code does the rest whatever the prompt says: a point from any item but the possible reason's own reaches the reply at every step, and none while Overwhelmed or right after a revise.
 
 **Moves (nothing to do by hand).** Checked read-only at the same time: prod's Moves still match the seed, `understand_stage_moves` is `["Get curious", "Mirror", "Reframe"]`, and the Needs that rule out Reframe are Ask more and Be heard. So 0186 adds Offer a perspective last (not a question-asking Move), rules it out for Ask more and Be heard, adds "Repeating their words back is not a Mirror." to Mirror's "when it fits", and appends Offer a perspective to `understand_stage_moves`. An edited Mirror would have been kept; an edited Moves list keeps its own names and only gains the new one. To undo either, edit them on the Dashboard (Moves, and Platform Settings → Understand Stage Moves).
+
+### 0189: one Formulation per theme and scope (13 Dec 2026)
+
+0189 changes `formulation_prompt` (shown the User's open Formulations of other Patterns, may add to one, writes a scope) and `formulation_at_once_prompt` (writes a scope) (journey-manager issue 02, ADR-0051). Each reloads only if you never edited it.
+
+Checked read-only on 13 Dec 2026 (12:30 SGT, Asia/Singapore): prod is at 0188 and both prompts still match their seed (hashes `96644dd5…` and `dbff8d96…`), so 0189 reloads both. Nothing to merge by hand.
+
+**After the deploy, merge today's duplicates once, on the server:**
+
+1. Dry run, which changes nothing: `docker compose exec backend python -m companion.merge_formulations --all --production`. It prints, per User, each group, the one kept, the ones merged into it and the Journeys that would end. Each User is one model call.
+2. Read the friend's part before going on: every Journey listed there ends for them.
+3. Apply: the same command with `--apply`. For one User only, use `--user <id>` in place of `--all`.
+
+### 0190: Understand states, moved by the Journey check (13 Dec 2026)
+
+0190 (journey-manager issue 01, ADR-0051) renames the Understand steps to states (Explore → Get context, Share → Share, Validate → Explore it together, Recognise → Aware) in live Journeys, and adds the Journey check: a new call before the Understand Stage Planner that moves the state. Code no longer runs the Step Check on Understand and ignores the planner's `check_step_exit` there.
+
+**Nothing to do by hand for these:**
+- `journey_check_prompt`, `journey_check_model` (Sonnet) and `journey_check_thinking` are new, so they load from the seed.
+- `exit_criteria_get_context`, `exit_criteria_explore_together` and `exit_criteria_aware` are new, so they load from the seed. Tune them in Platform Settings → Exit criteria: Understand.
+- `exit_criteria_share`: checked read-only on 13 Dec 2026 (12:50 SGT, Asia/Singapore), prod's stored text still equals the old seed, so 0190 reloads it.
+- The old `exit_criteria_explore`, `exit_criteria_validate` and `exit_criteria_recognise` rows stay in the database but nothing reads them, and they no longer show in Platform Settings.
+
+**Hand-merge `understand_stage_planner_prompt`.** Checked read-only at the same time: prod is at 0188 (0189 is issue 02's) and its stored prompt is your own rewrite (md5 `397a699c…`), so 0190 keeps it. The planner still works without these steps (code moves the state and ignores the flag), but the prompt would talk about steps and a flag that no longer exist. After the deploy, in Dashboard → Platform Settings → Understand Stage Planner prompt:
+
+1. Rename the heading JOURNEY STEPS to JOURNEY STATES, and add this line under it: "A Journey check before you moves the state; you plan from the state you are given. Never decide the state yourself."
+2. Rename "1. Explore" to "1. Get context". Replace its "Purpose" and first four paragraphs (from "Gather evidence from the user's life…" to "…without revealing or implying the Formulation itself.") with: "Learn their situation and its scope (which people, which part of their life), as a friend would, and already give them perspectives and ideas from knowledge." Delete "Code decides when Explore is complete. Always leave \"check_step_exit\" false." Change "Never reveal the Formulation during Explore." to "Never reveal the Formulation during Get context."
+3. Under "2. Share", replace "Set \"check_step_exit\" true when the planned reply shares the Formulation." with "You are told when this reply may say it: only after their yes."
+4. Replace the whole "3. Validate" section with:
+
+   > 3. Explore it together
+   >
+   > Help them see it in their own life: explain why people feel or act this way, reframe, challenge an assumption, name options that could fit, from knowledge. Don't keep testing whether it fits. If contradictory evidence appears, acknowledge it instead of defending the explanation.
+
+5. Replace the whole "4. Recognise" section with: "4. Aware\n\nThey see it. Code writes the reply that sums it up; you are not asked."
+6. Delete the whole RECOGNITION POINTS section. Under WHAT ZEPH DOESN'T KNOW YET, change "The gaps in the evidence and the Recognition points not yet shown." to "The gaps in the evidence."
+7. Under PLANNING THE NEXT REPLY, in step 2 delete "recognition points, "; delete step 9 ("Read the current step's goal and exit criteria. Never mark a step complete yourself. \"check_step_exit\" requests…"). Replace step 10 ("If you are told \"Just revised\"…") with: "10. If you are told \"Just revised\", part of the possible reason just didn't fit them and it was rewritten; the Journey stays in Explore it together. In this reply only, start by saying plainly in one or two short lines which part didn't fit, in their own words (e.g. \"ok so it's not about feeling unwanted, it's that the effort only goes one way\"), then carry on from the reworked possible reason as a possibility. Don't ask for another example in this reply."
+8. Change "At Validate and Recognise:" to "At Explore it together:".
+9. In THE JOB OF EVERY REPLY, rule 3, change "outside the Share step" to "before Share". Under READ, change "Leave \"read\" empty during Explore." to "Leave \"read\" empty during Get context." Under MOVES AND KNOWLEDGE, change "at Explore and on Share's ask" to "at Get context and on Share's ask" and "at every step, Explore included" to "in every state, Get context included".
+10. Under AVAILABLE CONTEXT, replace "this Journey's step with its goal, exit criteria and evidence so far, recognition points met at Validate and Recognise," with "this Journey's state with its goal, exit criteria and evidence so far,".
+11. Under ANSWER FORMAT, delete the line `"check_step_exit": true | false,`.
+
+Code does the rest whatever the prompt says: the planner is shown "state Get context / Share / Explore it together", never Recognition points, and its `check_step_exit` is saved false.
+
+**After the deploy:** check `docker compose logs backend | grep "Kept the stored"` names only `understand_stage_planner_prompt`, and that the Model Call Log shows a "Journey check" call before each Understand Stage Planner call.
+
+### 0191: Moves that explain (13 Dec 2026)
+
+0191 adds each Move's "Explains" setting and turns it on for Reframe, Offer a perspective and Push, matched by name (journey-manager issue 04, ADR-0051). It writes nothing else on a Move, so your own wording stays. No prompt changes: the planner's prompt lines for this come with issue 05.
+
+Checked read-only on 13 Dec 2026 (13:40 SGT, Asia/Singapore): prod is at 0188 and has all three Moves under those names, so nothing to do by hand. If you rename one of them before deploying, tick "Explains" on it yourself on the Moves page.
+
+What changes for Users after the deploy: an Understand reply that leads with or supports with one of those Moves and names no knowledge item is planned again (one more planner call). Still none: one web search (Tavily), counted in the User's daily Web Search Limit, and one more planner call. With Web Search off, the limit used up or no result, the reply explains nothing and says so if they asked.
+
+### 0192: Journey memory, and Inconclusive (13 Dec 2026)
+
+0192 (journey-manager issue 03, ADR-0051) adds Journey memory (Journey questions, matching words, knowledge offered) and the Inconclusive end. It changes two prompts.
+
+**Nothing to do by hand for `journey_check_prompt`** if you haven't edited it since 0190: 0192 reloads it. If the log says it was kept, copy the new seed text over yours and redo your edit.
+
+**Hand-merge `understand_stage_planner_prompt`** (prod's is your own rewrite, so 0192 keeps it). Without these steps the planner still sees the "Journey so far" block in its input, but it isn't told what the block is and never writes a question, so no Journey question is kept. After the deploy, in Dashboard → Platform Settings → Understand Stage Planner prompt:
+
+1. Under PLANNING THE NEXT REPLY, add:
+
+   > "Journey so far" is what Zeph remembers of this Journey; trust it over guessing from the earlier plans or the messages. It lists the possible reason and where in their life it applies, their words that fit it or don't (with the part each speaks to), the questions asked and answered, asked and not answered yet, and queued, and the knowledge offered with how it landed.
+   > - Never ask a question listed as answered again, in any wording: build on their answer instead. Don't repeat one that is asked and not answered yet.
+   > - Don't go back over a part their words already say fits. A part that doesn't fit, or is unclear, is worth exploring.
+   > - Don't offer again knowledge that didn't land; try another angle or another item. Build on what landed.
+   > - Keep to the scope: don't make it sound like all of them when it is about one group or part of their life.
+   > - The question, in "question": when the reply asks them something, write it in "text" with "when": "now" and, in "why", what Zeph needs it for. A question worth asking but not in this reply goes in with "when": "later" and, in "why", what it is for and why it waits; code keeps it queued. To ask a queued question now, give its number in "queued" (e.g. 2 for [Q2]). No question at all: null. Code marks a question asked only once the reply was sent.
+
+2. Where it says to use the earlier plans so you don't ask again what was already answered, change it to: "Use them to see whether the last reply asked."
+3. Under AVAILABLE CONTEXT, add "the \"Journey so far\" block," after the possible reason.
+4. Under ANSWER FORMAT, add this line after `"asks_question"`: `"question": null | {"text": "<the question>", "when": "now" | "later", "why": "<what it is for, and why it waits>", "queued": <a queued question's number, or null>},`
+
+**After the deploy:** check `docker compose logs backend | grep "Kept the stored"` names only `understand_stage_planner_prompt`, and that a Journey check call's input in the Model Call Log holds "Journey so far".
+
+### 0193: the Journey Manager owns Journeys; Casual stays Casual (13 Dec 2026)
+
+0193 reloads three prompts (journey-manager issue 06, ADR-0051) and adds a mark on each Direction record for a reply whose Stage Planner held its Journey back:
+
+- `conversation_director_prompt`: the Director picks Casual or a Journey (`"direction": "journey"` and its number) and is told nothing about where a Journey is (no step, no "ready to share"). An answer naming the stage still works, so an edited prompt keeps working.
+- `casual_planner_prompt`: a held Journey is shown by name only; a Casual reply does no Journey work and never tests whether a possible reason fits.
+- `journey_judging_prompt`: the new Understand state names; Understand is judged only from their messages on Casual turns; Share is never reached at Conversation end; the Recognition points are gone.
+
+Checked read-only on 13 Dec 2026 (14:20 SGT, Asia/Singapore): prod is at 0188 and all three stored prompts equal the old seed text, so 0193 reloads them. Nothing to merge by hand. If you edit one of them before deploying, it is kept and named in the log.
+
+**After the deploy:** `docker compose logs backend | grep "Kept the stored"` should name none of these three.
+
+### 0194: Knowledge versions hold examples and look-alike questions (13 Dec 2026)
+
+0194 adds two empty list columns to `knowledge_versions`, `examples` and `look_alike_questions` (journey-manager issue 08, ADR-0051). It writes no rows and changes no prompt. Nothing to do by hand.
+
+What changes after the deploy: approved items may carry the two fields (the pipeline writes them from issue 09; the planner reads them from issue 11). On an Understand Journey the planner now shows the Formulation's item at its **current** published version, also when the version the Formulation pins was retired (before, it showed nothing). A new item version that only adds examples or look-alike questions no longer makes Patterns waiting for knowledge get a Formulation call; one that changes the definition, indicators, applicability or mechanism still does.
+
+### 0195: Moves for each Understand state (13 Dec 2026)
+
+0195 (journey-manager issue 05, ADR-0051) gives each Understand state its own Moves and drops the "no two questions in a row" rule for Understand.
+
+What it does by itself:
+
+- Adds five Moves, last on the Moves page: **Observe, Synthesise, Explain, Challenge, Conclude**. Explain and Challenge have "Explains" ticked. All five have the new **"Journeys only"** tick, so a Casual reply never offers them. A Move you already have under one of those names (any case) is left as you wrote it and gets no tick: tick "Journeys only" on it yourself if Casual shouldn't use it, and "Explains" on an Explain or Challenge.
+- Four new settings in Platform Settings, one per state: **Moves for Understand, Get context** (Get curious, Observe, Explain, Reframe), **Share** (Synthesise), **Explore it together** (Explain, Reframe, Challenge, Observe, Synthesise, Get curious) and **Aware** (Conclude). On a Journey, Get curious is how Zeph asks. The reply that sums up Aware leads with the first Move under Aware. The old "Moves for the Understand stage" setting is no longer read; its row stays, unused (prod's, checked read-only on 13 Dec 2026, is still the seed list, so no edit of yours is lost).
+- The planner is no longer sent back for asking a question right after a reply that asked one.
+
+**Hand-merge `understand_stage_planner_prompt`** (prod's is your own rewrite, so 0195 keeps it). Do it after the 0190 and 0192 steps above. Without it, the planner is still offered only its state's Moves (code does that), but it isn't told what the new Moves are for, still reads "never in two replies in a row", and never names a "topic". In Dashboard → Platform Settings → Understand Stage Planner prompt:
+
+1. At the end of PURPOSE, add:
+
+   > Go with the flow. Each reply starts from what they just said and picks the Move that fits it from the state's Moves, the way a friend who knows this field well would. There is no script and no rule that every reply must ask or must give. Most replies give them something back: an observation, an explanation, a reframe. A question is for what is genuinely missing.
+   >
+   > The target shape:
+   > - They say: "I feel like I'm never good enough." Zeph: "What makes you feel that way?" (Get curious: Zeph knows nothing about it yet.)
+   > - They say: "I always compare myself to others." Zeph: "I wonder if the problem isn't your performance, but the way you measure your worth. If someone else's success becomes your benchmark, even your own achievements might never feel sufficient." (Explain, from an item. No second question.)
+   > - Then, once Zeph knows enough of the scope, it asks before sharing the possible reason.
+   >
+   > Another, about a group of friends who never reach out first. They say: "They listened, nothing changed." Good: a Reframe from the dichotomy of control: "Telling them was yours to do, and you did it. What they do with it is theirs." Bad: "Does it feel more like they don't care, or that they forget?" (an either/or built to test the theory). Bad: "Is it like that with your other friends too?" when they already said it is only this group.
+
+2. Under JOURNEY STEPS, put each state's Moves after its name: "1. Get context (Get curious, Observe, Explain, Reframe)", "2. Share (Synthesise)", "3. Explore it together (Explain, Reframe, Challenge, Observe, Synthesise, Get curious)". Under Share, add: "A perspective from another item may come first, in the same Synthesise."
+3. Add a new section after JOURNEY STEPS:
+
+   > THE MOVES
+   >
+   > - Get curious is how Zeph asks: one open question about what is genuinely missing, like the scope (which group, which people, since when) or whether it is different with other people. Any answer fits it. Never ask what "Journey so far", the User Portrait or their Life Threads already say.
+   > - Observe: say what you noticed, linking what they just said to what they said before, in their words.
+   > - Synthesise: pull what they told you together into what it might add up to. At Share it carries the possible reason, after their yes.
+   > - Explain: teach the "why" openly: why people may feel or act this way, from the item, and what it means for them. Name the idea or where it comes from only when they ask. Naming options that could fit (lower their expectations, talk to them, step back) is an Explain too: name two or three and push none. Choosing and trying one comes later, not on this Journey.
+   > - Reframe: offer a different, honest angle on a belief or story that holds them back, from the item.
+   > - Challenge (only once the possible reason was shared): question an assumption gently but directly, from the item.
+
+4. Under PLANNING THE NEXT REPLY, change step 6 to: "6. Ask at most one question." (delete "and never in two replies in a row on this Journey: code checks it…" to the end of that step). In the 0192 line "Use them to see whether the last reply asked.", delete that sentence.
+5. Under MOVES AND KNOWLEDGE, replace the line "When the reply says what an idea means for them, lead with \"Offer a perspective\" if it is one of the Moves you may make." with:
+
+   > - What Zeph explains comes from these items, never from your own reasoning. Explain, Reframe and Challenge explain, and so does naming options: a plan that leads or supports with one must choose, by number in "knowledge", the item it is built on. Code sends a plan that explains with no item back to you.
+   > - When no item shown fits but the reply should explain something, keep the Move, leave "knowledge" [] and name in "topic", in a few words, what the explanation is about; code may then give you one source to think with, for this reply only. Otherwise plan a reply that explains nothing, with Get curious or Observe. Never make up an explanation. If they asked for one and there is none, the reply says plainly it doesn't have a good answer to that yet.
+
+6. Under AVAILABLE CONTEXT, change "available Moves" to "the state's Moves you may make".
+7. Under ANSWER FORMAT, add this line after `"knowledge_claims"`: `"topic": "<what an explanation with no item is about, in a few words, or null>",`
+
+Checked read-only on 13 Dec 2026 (SGT, Asia/Singapore): prod is at 0188, its Understand Stage Planner prompt is your own rewrite, and it has no Moves named Observe, Synthesise, Explain, Challenge or Conclude, so all five are added.
+
+**After the deploy:** check `docker compose logs backend | grep "Kept the stored"` names only `understand_stage_planner_prompt`; the Moves page lists the five new Moves with "Journeys only" ticked; and an Understand Stage Planner call's input in the Model Call Log lists only its state's Moves under "Moves you may make".
+
+### 0196: the Understand Stage Planner sees how to use each item (13 Dec 2026)
+
+0196 (journey-manager issue 11, ADR-0051) changes no rows. Code now shows the Understand Stage Planner, for each item, "More about it" (the explanation), "Everyday signs" (indicators), "Its parts" (components) and, once an item has them, its worked examples and look-alike questions. Casual, Reflect and Act are unchanged, and the reply still gets only the planner's point and the "never say" lines.
+
+**Hand-merge `understand_stage_planner_prompt`** (prod's is your own rewrite, so 0196 keeps it). Do it after the 0195 steps above. Without it, the planner still sees the new fields but isn't told what they are for. In Dashboard → Platform Settings → Understand Stage Planner prompt, under MOVES AND KNOWLEDGE:
+
+1. Where it says what each item shows (what it is, when it fits, how it works…), add at the end: "more about it, its everyday signs and its parts, and, when it has them, worked examples and look-alike questions."
+2. After the line "Choose an item only when its \"When it fits\" matches what they are going through…", add:
+
+   > - Check their words against an item's everyday signs: what they actually said or did, not what you guess.
+   > - When two ideas could fit what they said, don't run with one. When Get curious is one of the Moves you may make, first ask one of the item's look-alike questions, in their own words about their life and naming neither idea, and let their answer decide. Otherwise build on neither until it is clear.
+   > - An item's examples show the shape of a Move with that idea: what a good reply does, and how a bad one fails. They are not words to copy, and their situations are not theirs: build the reply from what they just said.
+
+**After the deploy:** `docker compose logs backend | grep "Kept the stored"` names `understand_stage_planner_prompt`; an Understand Stage Planner call's input in the Model Call Log shows "More about it:", "Everyday signs:" and "Its parts:" under each item.
+
+### 0197: an Observe that interprets needs a knowledge item (13 Dec 2026)
+
+0197 (journey-manager issue 07, grill Q15, ADR-0051) rewrites Observe's "how to do it" where it still reads as 0195 added it, and reloads the Understand Stage Planner prompt where no Admin edited it. The planner's answer now has `"interprets"`: true when the reply gives any reading of why they do or feel something, or of what it means. Code treats such a plan like one that explains: with no item it is sent back, then a gap note and web search, then the fallback. Observe stays the plain link ("you said X before, and now Y"). Found in the replay of your 11 Dec chat: Observe replies said "That sounds more like a rule you landed on than something you actually feel" with no item behind them.
+
+**Hand-merge `understand_stage_planner_prompt`** (prod's is your own rewrite, so 0197 keeps it). Do it after the 0195 and 0196 steps above. Without it, the planner never sets `interprets`, so an interpreting Observe still goes out with no item. In Dashboard → Platform Settings → Understand Stage Planner prompt:
+
+1. Under THE MOVES, change the Observe line to: "Observe: say what you noticed, linking what they just said to what they said before, in their words. Only the link ("you said X before, and now Y"): no reading of why or of what it means."
+2. Under MOVES AND KNOWLEDGE, in the line "What Zeph explains comes from these items…", replace its last sentence ("Code sends a plan that explains with no item back to you.") with:
+
+   > So does any reading of why they do or feel something, or of what it means ("sounds more like a rule you landed on than something you feel", "it looks like you stopped waiting on them", "might be how you protect it", a guess at what they feel underneath), whatever the Move, Observe included: set "interprets" true and choose its item. Code sends a plan that explains or interprets with no item back to you.
+
+3. In the line "When no item shown fits but the reply should explain something…", change "Otherwise plan a reply that explains nothing, with Get curious or Observe." to "Otherwise plan a reply that explains nothing and reads nothing into their words, with Get curious or an Observe that only links ("interprets" false)."
+4. Under ANSWER FORMAT, add after `"asks_question": true | false,`: `"interprets": true | false,` and, after the line explaining "asks_question", add: `"interprets": true when the reply gives any reading of why they do or feel something, or of what it means, in any Move; false when it only asks, acknowledges or links their words.`
+
+If you edited the Observe Move on the Moves page after 0195, 0197 keeps your wording: add the same rule to its "How to do it" yourself ("Only the link: no reading of why, of what it means or of what they feel underneath. A reading explains, so it needs a knowledge item.").
+
+**After the deploy:** `docker compose logs backend | grep "Kept the stored"` names `understand_stage_planner_prompt`; the Moves page shows Observe's new "How to do it"; an Understand Stage Plan in the Model Call Log has `"interprets"` in its answer.
+
+### 0198: a reply to Zeph's Journey talk stays on the Journey (13 Dec 2026)
+
+0198 (journey-manager issue 07, grill Q16, ADR-0051) reloads `conversation_director_prompt` where you never edited it. While on a Journey, the Director now names a `leave_reason` when it goes Casual (stop, not now, a no, leaving, something urgent, a strong new moment, a waiting Lead); code keeps the Journey when it names none, so "What do you mean?" after a Journey reply is answered on the Journey. The prompt also says Openings are only for starting or coming back to a Journey.
+
+Prod's Director prompt is the plain seed (checked read-only today for 0193), so 0193 and then 0198 reload it. Nothing to merge by hand. If you edit it before deploying, it is kept: then add the "Staying on a Journey" lines and the `"leave_reason"` answer field from the seed yourself, or every Casual pick while on a Journey is kept on the Journey.
+
+**After the deploy:** `docker compose logs backend | grep "Kept the stored"` doesn't name `conversation_director_prompt`; a Director call's answer in the Model Call Log has `"leave_reason"`.

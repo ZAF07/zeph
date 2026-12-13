@@ -24,7 +24,9 @@ from tests.test_check_in_now import check_in_now
 from tests.test_check_in_sending import send_answer
 from tests.test_conversation import set_platform_setting
 from tests.test_conversation_director import directions, director_sees
-from tests.test_due_journey import (
+from tests.test_formulation_sharing import PLEASING_HYPOTHESIS
+from tests.test_journey_follow_ups import onboard
+from tests.test_journey_manager import (
     PULL_BACK_HYPOTHESIS,
     PULL_BACK_NAME,
     YES_NAME,
@@ -32,8 +34,6 @@ from tests.test_due_journey import (
     number_of,
     two_unstarted_journeys,
 )
-from tests.test_formulation_sharing import PLEASING_HYPOTHESIS
-from tests.test_journey_follow_ups import onboard
 from tests.test_journeys import (
     MEANING_AIM,
     World,
@@ -142,7 +142,7 @@ def test_a_due_understand_journey_gets_an_explore_check_in_and_the_reply_starts_
     )
     assert (reply["direction"], reply["journey_id"]) == ("understand", due_id)
     assert "set by the Check-in Zeph sent on this Due Journey" in director_sees(world)
-    assert step_status(stored_journey(world, due_id), JourneyStepName.EXPLORE) == (
+    assert step_status(stored_journey(world, due_id), JourneyStepName.GET_CONTEXT) == (
         JourneyStepStatus.IN_PROGRESS
     )
     [ask] = journey_asks(world)
@@ -185,7 +185,9 @@ def test_a_no_to_the_check_in_goes_casual_and_is_judged_at_the_end(
     world.clock.advance(timedelta(hours=1))
 
     world.chat_model.script_director(
-        director_answer("casual", None, "They said no to the invitation.")
+        director_answer(
+            "casual", None, "They said no to the invitation.", leave_reason="said_no"
+        )
     )
     world.chat_model.script("fair enough!")
     send_to_webhook(

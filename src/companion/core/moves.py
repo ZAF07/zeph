@@ -195,6 +195,8 @@ class MoveService:
             how_to_do_it=details.how_to_do_it.strip(),
             needed_feature=details.needed_feature,
             asks_a_question=details.asks_a_question,
+            explains=details.explains,
+            journeys_only=details.journeys_only,
         )
         if not checked.name or not checked.when_it_fits or not checked.how_to_do_it:
             raise InvalidMoveError(

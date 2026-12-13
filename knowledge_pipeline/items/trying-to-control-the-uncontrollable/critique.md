@@ -1,28 +1,31 @@
-# Critique: trying-to-control-the-uncontrollable — round 1
+# Critique: trying-to-control-the-uncontrollable — add mode, round 2
 Verdict: PASS
-Lint: PASS
+Lint: PASS (`./kp added trying-to-control-the-uncontrollable`)
 
 ## Checklist
-1. No overclaiming: PASS — every Stoic causal line is hedged ("Epictetus thought", "On the Stoic view"). FC-011 is given as "One psychology theory describes". The mechanism ends with "Psychology has linked these neighbouring patterns to distress, but no study has shown that this habit causes it" (FC-015). limitations[3] says the psychology tests neighbours, gives the contested FC-006 both ways ("some studies find it does, others find little difference between people"), and calls the letting-go link "only slightly higher well-being, mostly in studies from one lab" (FC-008). Nothing says "causes". Small note: the short-term gain line ("keep hope alive and feel like doing something") is not hedged, but it is a fair reading of FC-011 (people first try harder, and repeated thinking goes on while the goal stays open). Not a failure.
-2. Claims match the ledger: PASS — all 22 claims (FC-001/002/003/004/006/008/011/012/013/014/015/016/018/019/021/022/023/024/025/026/027) match their ledger statements and are no stronger. Kind and status are copied (FC-006 contested, FC-011 and FC-018 theoretical, FC-001 well_established, Myths FC-021/022/024 as `limitation` + `supported`). Each claim cites only sources its ledger entry lists, each with `supports`. No DO NOT USE id (FC-010/017/020) appears. FC-005/007/009 are green-lit but unused, which is fine.
-3. Indicators: PASS — six everyday signs, each a thing a person says or does, with no jargon and no item name. Each is grounded: checking (FC-003 sailors), others' reactions (FC-003 lute player), trying to change a partner (FC-001), going over someone else's decision (FC-011, FC-027), pushing at a closed goal (FC-008/011), blaming others (FC-001). Together they set the item apart from its look-alikes: a decision already made and a closed goal rule out intolerance of uncertainty; every target is an outside thing (a partner, a boss, a result), not their own feelings, which rules out experiential avoidance; "more nervous about how others will react than about doing their own part well" points away from perfectionism; every sign is pushing on, which is the opposite of learned helplessness. Note: indicator 1 (checking for a result) is the one closest to intolerance of uncertainty. Its clause "they have already done all they can about" keeps it on this side, and the set as a whole tells the two apart.
-4. No diagnosis: PASS — no labels, no "symptoms". Depression appears only as a research group ("groups at risk of depression"), and Zeph is told to hold back with "someone who seems low", which is not a label.
-5. Plain English: PASS — no banned words (grep found none). Each look-alike is explained when it is named (intolerance of uncertainty, experiential avoidance, perfectionism, learned helplessness, illusion of control). The lute player becomes "a performer" in the explanation. Minor polish, not failures: "Acceptance and Commitment Therapy (ACT)" in limitations[2] could add "a modern talking therapy", and FC-003's "a wind no one runs" would read more clearly as "a wind no one controls".
-6. Limitations: PASS — ten of them. Look-alikes are named in limitations[8]. All three Myths are corrected (FC-024 in [4], FC-022 in [5], FC-021 in [6]), and so is the research's fourth myth, "more control always means less stress" (FC-013, in [7]). The "Little is known about how this develops" limitation is present ([0]).
-7. Kindness: PASS — the explanation opens with "it can feel like caring, or like the only responsible thing to do", says "This is never about caring less", and limitations[9] says their worry may be a fitting response. No blame of the person or their carers.
-8. Operational: PASS — applicability gives three clear triggers (others' choices or chance, pushing at what won't move, worry about others' reactions). The explanation gives three things to explore (which parts are theirs, what they hope for from the part that isn't, what pushing there costs). The limitations say what not to assume: don't call something out of their hands when it isn't ([1]), don't talk about controlling feelings ([2]), don't push letting go ([4]), don't guess at origins ([0]), and a match is only a possibility ([9]). It is narrower than the Stoicism framework and does not repeat it.
-9. Fit for Zeph, by type: PASS — Zeph can offer one gentle "maybe part of what's wearing you out is that this sits with your boss, not with you", backed by the lute-player example, and check it against what the person says.
-10. Right type: PASS — it reads as a "why" (distress from pouring hope and effort into what isn't yours to decide, plus a theory of how it keeps going), not as the lens. The advice "judge yourself only on what's yours to control" is absent. The closest line, limitations[5]'s "what changes is staking their peace on how things turn out", is the FC-022 myth correction, not advice. The split from the `dichotomy-of-control` concept holds.
-11. origins: PASS — one entry, resting on FC-018, a green-lit `finding` (Thin/theoretical) that is about how this develops. `looked_like` is worded "On the Stoic view" and "can leave", stays within FC-018 (upbringing, stories, the crowd's praise; money, popularity, fame; goes on in adult life), adds no reason the claim lacks, and blames no one ("ordinary upbringing", not parents). It is a broad scene rather than "my house", but the ledger bars anything carer-specific and FC-019 says the view applies to nearly everyone, so "I grew up hearing that money and being liked are what count" is the right level. The FC-019 pairing is met: limitations[0] gives FC-019's three caveats (no test, pieced together from later reports, can't explain one person versus another). Fewer than 2 is justified: the fact-check cleared no psychology route (FC-016; FC-017 and FC-020 are DO NOT USE), and both angles were searched. limitations[0] opens with "Little is known about how this develops", tells Zeph to offer the route only as one way of seeing it, never to guess another origin (naming controlling upbringing, anxious parents and trauma), and never to imply carers taught them wrong. The 1890 wording is paraphrased: no "suck in error with our nurse's milk", "torment ourselves" or "manager of the winds" anywhere in the item. The short quotes in source excerpts (Ench. 1, 5, 8; Disc. 2.13) are among the phrases the fact-check allows.
-12. reflection_questions: n/a
-13. misreadings: n/a
-14. steps: n/a
-15. dose: n/a
-16. signs_its_working: n/a
-17. obstacles: n/a
-18. not_when: n/a
-19. Links: PASS — `"links": {}`, correct for a mechanism.
-20. No field of another type: PASS — `version` holds only the base fields plus `origins`. `content` is `{}`. No concept or practice material is hidden in another field.
+1. No overclaiming: n/a (add mode)
+2. Claims match the ledger: n/a (add mode)
+3. Indicators: n/a (add mode)
+4. No diagnosis: n/a (add mode)
+5. Plain English: n/a (add mode)
+6. Limitations: n/a (add mode)
+7. Kindness: n/a (add mode)
+8. Operational: n/a (add mode)
+9. Fit for Zeph, by type: n/a (add mode)
+10. Right type: n/a (add mode)
+11. origins: n/a (add mode)
+12. reflection_questions: n/a (add mode)
+13. misreadings: n/a (add mode)
+14. steps: n/a (add mode)
+15. dose: n/a (add mode)
+16. signs_its_working: n/a (add mode)
+17. obstacles: n/a (add mode)
+18. not_when: n/a (add mode)
+19. Links: n/a (add mode)
+20. No field of another type: n/a (add mode)
+21. Reasoning quality: n/a (add mode)
+22. examples: PASS — re-read in full. Three Moves (Explain, Reframe, Observe) in three situations (waiting on an interview, a partner and the dishes, a wedding toast), with different closing questions. "Control" isn't used in any good reply, and "he" comes from the person's own line. Explain teaches the item's mechanism (checking keeps hope alive and feels like doing something) and checks what is still theirs (limitation 2). Reframe now reflects only what they said ("A hundred times is a lot of asking"). It keeps asking and what they do next as theirs, offers "his choice ... might be why each time stings like a loss" as a possibility, and asks what is theirs to do next. So it no longer leans toward acceptance or treats their part as done (limitations 2, 8, 10). Observe is the item's Epictetus performer case in everyday words. No new facts. The bad replies (pushing letting go, predicting him and pushing acceptance, "nervousness is a choice") are real failures the limitations name.
+23. look_alike_questions: PASS — all four come from limitation 9, which names each look-alike. Each is open, plain, about their own life and even, and each answer points to a different idea. Intolerance of uncertainty is now direct (not knowing vs not up to you). Perfectionism now reads as two clear options plus both, with no assumed high bar. Learned helplessness is now worded as the person would feel it from the inside ("nothing you do seems to make a difference").
 
 ## Failures to fix
 None.

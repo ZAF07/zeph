@@ -7,7 +7,7 @@ from companion.core.due_journey_check_ins import (
     describe_due_journey_for_check_in,
     what_the_message_does,
 )
-from companion.core.due_journeys import DueJourney
+from companion.core.journey_manager import DueJourney
 from companion.core.models import CheckInKind, JourneyStage
 from tests.test_check_in_decision import facts
 from tests.test_due_journey_rules import journey

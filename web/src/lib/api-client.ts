@@ -444,10 +444,10 @@ export type JourneyStage = "understand" | "reflect" | "act";
 
 /** A fixed step of a Journey. */
 export type JourneyStepName =
-  | "explore"
+  | "get_context"
   | "share"
-  | "validate"
-  | "recognise"
+  | "explore_together"
+  | "aware"
   | "meaning"
   | "origins"
   | "costs_and_gains"
@@ -664,8 +664,11 @@ export type Need = NeedInput & {
 
 /**
  * A Move's name, when it fits, how to do it, the Feature it can't be made
- * without (`needed_feature` is null for none) and whether it asks the User
- * a question, so it's never made twice in a row or with another question.
+ * without (`needed_feature` is null for none), whether it asks the User
+ * a question, so it's never made twice in a row or with another question,
+ * whether it explains something, so an Understand reply making it must
+ * be built on a knowledge item, and whether it is made only on Journeys,
+ * so a Casual reply never offers it.
  */
 export type MoveInput = {
   name: string;
@@ -673,6 +676,8 @@ export type MoveInput = {
   how_to_do_it: string;
   needed_feature: Feature | null;
   asks_a_question: boolean;
+  explains: boolean;
+  journeys_only: boolean;
 };
 
 /** A Move as Admins manage it: what Zeph does to help in a reply. */
@@ -787,6 +792,7 @@ export type ModelStep =
   | "understand_stage_planner"
   | "reflect_stage_planner"
   | "act_stage_planner"
+  | "journey_check"
   | "step_check"
   | "reply"
   | "photo"
@@ -939,14 +945,23 @@ export type CuriosityKeepingShape = {
 
 /**
  * Whether an Understand Stage Plan asked a question, whether its planner was
- * asked again for asking twice in a row, and whether the reply was then told
- * to ask nothing.
+ * asked again for asking twice in a row, whether the reply was then told
+ * to ask nothing, and how the plan met the knowledge rule (null on a call
+ * logged before the rule).
  */
 export type StagePlanShape = {
   asked_a_question: boolean;
   asked_again: boolean;
   told_to_ask_nothing: boolean;
+  knowledge_rule: KnowledgeRuleOutcome | null;
 };
+
+/**
+ * How an Understand Stage Plan met the rule that what it explains comes
+ * from a knowledge item: at once, after being asked again, from one web
+ * source, or by explaining nothing.
+ */
+export type KnowledgeRuleOutcome = "ok" | "retried" | "web" | "fallback";
 
 /** One model call in a trace; `content` is null unless it was kept. */
 export type ModelCall = {

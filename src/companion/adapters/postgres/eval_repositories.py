@@ -597,6 +597,8 @@ def _move_values(move: Move) -> dict[str, Any]:
             None if move.needed_feature is None else move.needed_feature.value
         ),
         "asks_a_question": move.asks_a_question,
+        "explains": move.explains,
+        "journeys_only": move.journeys_only,
     }
 
 
@@ -618,6 +620,8 @@ def _to_move(values: dict[str, Any]) -> Move:
         sort_order=values["sort_order"],
         needed_feature=None if needed_feature is None else Feature(needed_feature),
         asks_a_question=values.get("asks_a_question", False),
+        explains=values.get("explains", False),
+        journeys_only=values.get("journeys_only", False),
     )
 
 

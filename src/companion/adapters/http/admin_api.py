@@ -45,6 +45,7 @@ from companion.core.models import (
     HelplineDetails,
     HoldBackReason,
     JourneyStatus,
+    KnowledgeRuleOutcome,
     LearningAimPurpose,
     LearningAimShape,
     LearningAimSource,
@@ -525,6 +526,8 @@ class MoveResponse(BaseModel):
     how_to_do_it: str
     needed_feature: Feature | None
     asks_a_question: bool
+    explains: bool
+    journeys_only: bool
 
 
 class MovesResponse(BaseModel):
@@ -534,13 +537,15 @@ class MovesResponse(BaseModel):
 
 
 class MoveDetailsRequest(BaseModel):
-    """A Move's text, the Feature it needs and whether it asks a question."""
+    """A Move's text, its Feature, and whether it asks, explains or is Journey-only."""
 
     name: str
     when_it_fits: str
     how_to_do_it: str
     needed_feature: Feature | None
     asks_a_question: bool = False
+    explains: bool = False
+    journeys_only: bool = False
 
     def to_details(self) -> MoveDetails:
         """Turn the request into Move details.
@@ -554,6 +559,8 @@ class MoveDetailsRequest(BaseModel):
             how_to_do_it=self.how_to_do_it,
             needed_feature=self.needed_feature,
             asks_a_question=self.asks_a_question,
+            explains=self.explains,
+            journeys_only=self.journeys_only,
         )
 
 
@@ -709,6 +716,7 @@ class StagePlanShapeResponse(BaseModel):
     asked_a_question: bool
     asked_again: bool
     told_to_ask_nothing: bool
+    knowledge_rule: KnowledgeRuleOutcome | None
 
 
 class ModelCallResponse(BaseModel):
@@ -963,6 +971,8 @@ def to_move_response(move: Move) -> MoveResponse:
         how_to_do_it=move.how_to_do_it,
         needed_feature=move.needed_feature,
         asks_a_question=move.asks_a_question,
+        explains=move.explains,
+        journeys_only=move.journeys_only,
     )
 
 
@@ -1255,6 +1265,7 @@ def to_model_call_response(call: ModelCall) -> ModelCallResponse:
                 asked_a_question=call.stage_plan_shape.asked_a_question,
                 asked_again=call.stage_plan_shape.asked_again,
                 told_to_ask_nothing=call.stage_plan_shape.told_to_ask_nothing,
+                knowledge_rule=call.stage_plan_shape.knowledge_rule,
             )
             if call.stage_plan_shape
             else None

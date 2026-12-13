@@ -1,5 +1,6 @@
 import logging
 import re
+from collections.abc import Sequence
 from dataclasses import replace
 from datetime import timedelta
 from uuid import UUID, uuid4
@@ -14,10 +15,10 @@ from companion.core.models import (
     MessageDirection,
     ModelStep,
     PlatformSettings,
-    RepliedToText,
     RiskType,
     SafeguardEvent,
     SafeguardEventOverview,
+    SavedText,
     UserSnapshot,
 )
 from companion.core.platform_settings import (
@@ -85,27 +86,50 @@ def speaker_name(line: ChatLine) -> str:
     return "Person" if line.role == ChatRole.USER else "Companion"
 
 
-def to_transcript(history: list[ChatLine]) -> str:
+def to_transcript(earlier: list[ChatLine], latest: list[ChatLine]) -> str:
     """Write a Conversation as one transcript for the Safeguard to classify.
 
     Given as separate chat turns, the model tends to answer the person like a
     companion instead of naming a label, most of all right after a Companion
-    reply. One transcript ending in the message to classify keeps it a
+    reply. One transcript ending in the Message to classify keeps it a
     classifier.
 
     Args:
-        history: The Conversation so far, oldest first; the last line is the
-            message to classify.
+        earlier: The Conversation before the Message, oldest first.
+        latest: The Message's texts, oldest first.
 
     Returns:
         The transcript.
     """
-    *earlier, latest = history
-    latest_part = f"Latest message to classify:\n{speaker_name(latest)}: {latest.text}"
+    latest_lines = "\n".join(f"{speaker_name(line)}: {line.text}" for line in latest)
+    latest_part = f"Latest message to classify:\n{latest_lines}"
     if not earlier:
         return latest_part
     earlier_lines = "\n".join(f"{speaker_name(line)}: {line.text}" for line in earlier)
     return f"Earlier in the conversation:\n{earlier_lines}\n\n{latest_part}"
+
+
+def as_the_safeguard_reads(
+    message: ConversationMessage, texts: Sequence[SavedText]
+) -> ConversationMessage:
+    """Give a saved message as the Safeguard reads it.
+
+    Args:
+        message: A message of the Conversation.
+        texts: The Message's texts, with how the Safeguard reads each.
+
+    Returns:
+        The message, with its Safeguard text and Replied-to Text when one of
+        the texts gives them; unchanged otherwise.
+    """
+    text = next((text for text in texts if text.message_id == message.id), None)
+    if text is None:
+        return message
+    if text.safeguard_text is not None:
+        message = replace(message, content=text.safeguard_text)
+    if text.safeguard_replied_to is not None:
+        message = replace(message, replied_to=text.safeguard_replied_to)
+    return message
 
 
 def is_crisis_reply(text: str, crisis_reply_wording: str) -> bool:
@@ -213,43 +237,49 @@ class Safeguard:
         self,
         conversation_id: UUID,
         snapshot: UserSnapshot,
-        newest_text: str | None = None,
-        newest_replied_to: RepliedToText | None = None,
+        texts: Sequence[SavedText],
     ) -> RiskType:
-        """Classify the risk in the Conversation's newest message.
+        """Classify the risk in a Message, once the User paused.
 
-        The model sees the whole Conversation as one transcript, so a message
-        that is only worrying in context is still caught. Uses the Safeguard
-        prompt and model from platform settings. An earlier Crisis Reply is
-        shown as an automatic safety message, so it isn't read as proof of a
-        crisis. An answer with no label is asked again once; if it still has
-        none, it counts as a crisis.
+        The model sees the whole Conversation as one transcript, ending in
+        the Message's texts, so a text that is only worrying in context is
+        still caught. Uses the Safeguard prompt and model from platform
+        settings. An earlier Crisis Reply is shown as an automatic safety
+        message, so it isn't read as proof of a crisis. An answer with no
+        label is asked again once; if it still has none, it counts as a
+        crisis.
 
         Args:
-            conversation_id: The Conversation the message was added to.
-            snapshot: The User who sent it.
-            newest_text: The newest message as the Safeguard reads it, when
-                that differs from the saved one, e.g. a photo's description
-                with Photo Viewing off; None to read the saved one.
-            newest_replied_to: What the newest message replies to as the
-                Safeguard reads it, when that differs from the saved one,
-                e.g. a replied-to photo's description with Photo Viewing
-                off; None to read the saved one.
+            conversation_id: The Conversation the texts were saved into.
+            snapshot: The User who sent them.
+            texts: The Message's texts to classify, each with how the
+                Safeguard reads it, e.g. a photo's description with Photo
+                Viewing off.
 
         Returns:
             The risk type, or `RiskType.NONE` if it is not a crisis.
         """
         settings = snapshot.settings
-        messages = self._repositories.conversations.list_messages(conversation_id)
-        if newest_text is not None:
-            messages[-1] = replace(messages[-1], content=newest_text)
-        if newest_replied_to is not None:
-            messages[-1] = replace(messages[-1], replied_to=newest_replied_to)
-        history = hide_crisis_replies(
-            to_chat_history(messages, snapshot.user.time_zone),
-            settings.get(CRISIS_REPLY),
+        message_ids = {text.message_id for text in texts}
+        messages = [
+            as_the_safeguard_reads(message, texts)
+            for message in self._repositories.conversations.list_messages(
+                conversation_id
+            )
+        ]
+        crisis_reply_wording = settings.get(CRISIS_REPLY)
+        time_zone = snapshot.user.time_zone
+        earlier = hide_crisis_replies(
+            to_chat_history(
+                [message for message in messages if message.id not in message_ids],
+                time_zone,
+            ),
+            crisis_reply_wording,
         )
-        transcript = [ChatLine(role=ChatRole.USER, text=to_transcript(history))]
+        latest = to_chat_history(
+            [message for message in messages if message.id in message_ids], time_zone
+        )
+        transcript = [ChatLine(role=ChatRole.USER, text=to_transcript(earlier, latest))]
         for _ in range(2):
             answer = self._chat_model.generate(
                 snapshot=snapshot,

@@ -61,6 +61,8 @@ const calm: Move = {
   how_to_do_it: "Slow things down.",
   needed_feature: null,
   asks_a_question: false,
+  explains: false,
+  journeys_only: false,
 };
 
 const push: Move = {
@@ -70,6 +72,8 @@ const push: Move = {
   how_to_do_it: "Name the gap kindly.",
   needed_feature: null,
   asks_a_question: false,
+  explains: false,
+  journeys_only: false,
 };
 
 async function findCard(name: string) {

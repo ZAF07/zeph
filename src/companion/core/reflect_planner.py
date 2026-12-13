@@ -21,7 +21,9 @@ from datetime import datetime
 from uuid import UUID, uuid4
 
 from companion.core.direction_rules import DriftAction, describe_drift_for_planner
+from companion.core.formulation_rules import hypothesis_with_scope
 from companion.core.journey_evidence import WITH_CONTEXT
+from companion.core.journey_manager import JourneyManager
 from companion.core.journey_rules import (
     EXIT_CRITERIA_SETTINGS,
     STEP_GOALS,
@@ -32,9 +34,7 @@ from companion.core.journey_rules import (
     step_terms_of,
 )
 from companion.core.journeys import (
-    JourneySteering,
     formulations_by_id,
-    journey_cap_reached,
     journey_names,
 )
 from companion.core.knowledge_retrieval import format_knowledge_for_planner
@@ -102,12 +102,14 @@ from companion.core.stage_planner import (
     re_anchor_note,
     read_stage_plan_form,
     record_invitation_reply,
+    save_stage_plan,
     stage_moves,
 )
 from companion.core.understanding import (
     describe_understanding,
     newest_incoming_message_id,
 )
+from companion.core.undo_log import UndoLog
 from companion.core.usage import UsageRecordingChatModel
 
 logger = logging.getLogger(__name__)
@@ -134,7 +136,7 @@ def describe_recognised_formulation(formulation: Formulation) -> str:
         The possible reason and how the evidence leads there.
     """
     return (
-        f"The possible reason they recognised: {formulation.hypothesis}\n"
+        f"The possible reason they recognised: {hypothesis_with_scope(formulation)}\n"
         f"How the evidence leads there: {formulation.reasoning}"
     )
 
@@ -265,7 +267,7 @@ def reflect_reply_brief(
         f'What this reply is for: the Reflect Journey on "{name}", step '
         f"{STEP_NAMES[step]}. The step's goal: {STEP_GOALS[step]}",
         f"This reply's aim: {form.step_aim}",
-        f"The possible reason they recognised: {formulation.hypothesis}",
+        f"The possible reason they recognised: {hypothesis_with_scope(formulation)}",
     ]
     if step in STEP_GUIDANCE:
         lines.append(STEP_GUIDANCE[step])
@@ -378,7 +380,7 @@ class ReflectStagePlanner:
         self._clock = clock
         self._step_reader = ReflectStepReader(repositories, embedder)
         self._knowledge_search = StageKnowledgeSearch(repositories, embedder)
-        self._steering = JourneySteering(repositories, clock)
+        self._journey_manager = JourneyManager(repositories, clock)
 
     def plan(
         self,
@@ -388,6 +390,7 @@ class ReflectStagePlanner:
         saved: SavedMemory,
         journey_id: UUID,
         reminded: Sequence[RemindedThread],
+        undo_log: UndoLog,
         drift: DriftAction = DriftAction.NONE,
         director_reason: str = "",
         promised_topic: str = "",
@@ -407,6 +410,7 @@ class ReflectStagePlanner:
             saved: The User's saved memory, read for this reply.
             journey_id: The Reflect Journey the Director picked.
             reminded: The Life Threads in mind.
+            undo_log: Takes back what the plan saves if the reply is dropped.
             drift: What the reply does about a Drift: pull them back, or,
                 past the limit, ask whether to go on now or another time,
                 with no model call.
@@ -431,7 +435,7 @@ class ReflectStagePlanner:
             return None
         journey, formulation = opened
         now = self._clock.now()
-        journey = self._skip_links_when_alone(journey, formulations, now)
+        journey = self._skip_links_when_alone(journey, formulations, now, undo_log)
         step = next_step(journey)
         if step is None:
             return None
@@ -439,14 +443,21 @@ class ReflectStagePlanner:
             journey,
             snapshot.tier,
             now,
-            journey_cap_reached(self._repositories, snapshot, now),
+            self._journey_manager.cap_reached(snapshot, now),
             snapshot.user.check_ins.is_paused_at(now),
         )
         names = journey_names(journeys, formulations)
         name = names.get(journey.id, formulation.plain_name)
         if drift == DriftAction.ASK_TO_GO_ON:
             return plan_ask_to_go_on(
-                self._repositories, understanding, recent, journey, name, now, terms
+                self._repositories,
+                understanding,
+                recent,
+                journey,
+                name,
+                now,
+                undo_log,
+                terms,
             )
         moves = reflect_moves(snapshot, self._repositories.moves.list_all())
         knowledge_entries = dict(
@@ -501,7 +512,7 @@ class ReflectStagePlanner:
             form=form or StagePlanForm(step_aim=FALLBACK_AIM),
             made_at=now,
         )
-        self._repositories.stage_plans.add(stage_plan)
+        save_stage_plan(self._repositories, stage_plan, undo_log)
         knowledge = knowledge_lookup(stage_plan.form, knowledge_entries)
         return PlannedStage(
             stage_plan=stage_plan,
@@ -541,12 +552,14 @@ class ReflectStagePlanner:
             conversation_id: The Conversation it was sent in.
             planned: What the planner planned for the reply.
         """
-        if record_invitation_reply(self._steering, snapshot, conversation_id, planned):
+        if record_invitation_reply(
+            self._journey_manager, snapshot, conversation_id, planned
+        ):
             return
         terms = planned.step_terms
         if terms is None or terms.step.step != planned.stage_plan.step:
             return
-        self._steering.record_taken(
+        self._journey_manager.record_taken(
             snapshot,
             conversation_id,
             terms,
@@ -558,6 +571,7 @@ class ReflectStagePlanner:
         journey: Journey,
         formulations: Mapping[UUID, Formulation],
         now: datetime,
+        undo_log: UndoLog,
     ) -> Journey:
         """Skip Links, and save it, when it is next and nothing can be linked.
 
@@ -565,6 +579,7 @@ class ReflectStagePlanner:
             journey: The Reflect Journey.
             formulations: The User's Formulations, by ID.
             now: The current time.
+            undo_log: Puts the Journey back if the reply is dropped.
 
         Returns:
             The Journey as it now stands.
@@ -574,6 +589,7 @@ class ReflectStagePlanner:
         )
         if changed != journey:
             self._repositories.journeys.save(changed)
+            undo_log.add(lambda: self._repositories.journeys.save(journey))
         return changed
 
     def _concepts_to_think_with(

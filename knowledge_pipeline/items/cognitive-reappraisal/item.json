@@ -189,6 +189,47 @@
         "why": "A reframing exercise is not the right response; safety comes first, so Zeph follows its safety path instead.",
         "fact_check_id": "FC-040"
       }
+    ],
+    "examples": [
+      {
+        "move": "Challenge",
+        "user": "Texted Priya three hours ago and nothing. She's obviously angry with me.",
+        "good": "A first reading like \"she's obviously angry with me\" can land fast, and how you feel tends to follow it. She may be angry, or there may be another reason for the silence. What makes it feel obvious, and what, if anything, points another way?",
+        "bad": "She's probably just busy! Always look on the bright side.",
+        "why": "The good reply explains that the feeling follows the first reading and asks for evidence both ways; the bad one pushes a bright side and states a fact it can't know."
+      },
+      {
+        "move": "Explain",
+        "user": "I froze during my presentation on Monday and I keep replaying it like I'm standing up there again.",
+        "good": "That sounds like a hard moment to keep going back to. One possible link: going back over an upsetting memory as if watching from outside may bring less re-lived upset than replaying it through your own eyes, so replaying it from up there, again and again, might be making it feel worse rather than better. Does that fit how it feels for you?",
+        "bad": "You need to stop dwelling on it and think positively. It probably wasn't as bad as you think.",
+        "why": "The good reply explains why reliving it from the inside may make it feel worse and checks it; the bad one tells them to think positively and guesses at a fact."
+      },
+      {
+        "move": "Get curious",
+        "user": "I said something stupid at my cousin's wedding and now everyone will remember it forever.",
+        "good": "Saying something you wish you hadn't, in front of family, is no fun. Up close, \"forever\" is how it looks; in experiments, picturing how a hard moment will look far in the future eased the upset, partly by bringing into view that it will pass. Some people may well remember it. What has happened since, with the people who were there?",
+        "bad": "You're catastrophising. Nobody will remember it, so there's nothing to worry about.",
+        "why": "The good reply explains why a far-off view may ease it, leaves room that some may remember, and asks what has actually happened since; the bad one labels them and states a fact it can't know."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What do you tend to do with a feeling like this when it comes up: keep it from showing, think again about what the situation means, or a mix of both?",
+        "tells_apart_from": "suppression"
+      },
+      {
+        "question": "What helps more when something upsets you: turning your mind to something else, thinking through what it means, or a bit of both?",
+        "tells_apart_from": "distraction"
+      },
+      {
+        "question": "What happens when you go back over it: does it start to look a little different, go round the same way each time, or some of each?",
+        "tells_apart_from": "rumination"
+      },
+      {
+        "question": "What would changing how you think about this mean to you: finding a bright side, checking whether the worst reading is really true, or a mix?",
+        "tells_apart_from": "forcing yourself to think positively"
+      }
     ]
   },
   "sources": [
@@ -1885,7 +1926,7 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T06:02:41.958494+00:00"
+    "approved_at": "2026-12-13T09:05:46.811931+00:00"
   },
   "links": {
     "targets": [

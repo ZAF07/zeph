@@ -247,6 +247,8 @@ moves = Table(
     Column("sort_order", Integer, nullable=False),
     Column("needed_feature", Text, nullable=True),
     Column("asks_a_question", Boolean, nullable=False, server_default="false"),
+    Column("explains", Boolean, nullable=False, server_default="false"),
+    Column("journeys_only", Boolean, nullable=False, server_default="false"),
     Index("moves_name_ignoring_case", text("lower(name)"), unique=True),
 )
 
@@ -388,6 +390,7 @@ directions = Table(
         ForeignKey("journeys.id", ondelete="SET NULL"),
         index=True,
     ),
+    Column("held_back", Boolean, nullable=False, server_default="false"),
 )
 
 direct_asks = Table(
@@ -831,6 +834,16 @@ formulations = Table(
     Column("revised_because", Text, nullable=False, server_default=""),
     Column("set_aside_revised_at", DateTime(timezone=True)),
     Column("recognition_summed_up_at", DateTime(timezone=True)),
+    Column("scope", Text, nullable=False, server_default=""),
+    Column(
+        "merged_into_id",
+        Uuid,
+        ForeignKey(
+            "formulations.id",
+            name="fk_formulations_merged_into_id",
+            ondelete="SET NULL",
+        ),
+    ),
     Column("created_at", DateTime(timezone=True), nullable=False),
     Column("updated_at", DateTime(timezone=True), nullable=False),
     CheckConstraint(
@@ -868,6 +881,7 @@ journeys = Table(
     Column("no_count", Integer, nullable=False, server_default="0"),
     Column("brush_offs", Integer, nullable=False, server_default="0"),
     Column("due_conversations", Integer, nullable=False, server_default="0"),
+    Column("inconclusive_at", DateTime(timezone=True)),
     Column("created_at", DateTime(timezone=True), nullable=False),
     Column("updated_at", DateTime(timezone=True), nullable=False),
     Column(
@@ -1300,6 +1314,8 @@ knowledge_versions = Table(
     Column("signs_its_working", ARRAY(Text)),
     Column("obstacles", JSONB(none_as_null=True)),
     Column("not_when", JSONB(none_as_null=True)),
+    Column("examples", JSONB(none_as_null=True)),
+    Column("look_alike_questions", JSONB(none_as_null=True)),
     UniqueConstraint("knowledge_item_id", "version"),
 )
 
@@ -1797,6 +1813,101 @@ gap_notes = Table(
     Column("quote", Text, nullable=False),
     Column("context", JSONB, nullable=False),
     Column("made_at", DateTime(timezone=True), nullable=False),
+)
+
+journey_questions = Table(
+    "journey_questions",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("position", BigInteger, Identity(), nullable=False, unique=True),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "journey_id",
+        Uuid,
+        ForeignKey("journeys.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column("question", Text, nullable=False),
+    Column("why", Text, nullable=False),
+    Column("state", Text, nullable=False),
+    Column("status", Text, nullable=False),
+    Column("held_reason", Text, nullable=False, server_default=""),
+    Column("asked_at", DateTime(timezone=True)),
+    Column("answer", Text),
+    Column("answer_context", JSONB(none_as_null=True)),
+    Column("created_at", DateTime(timezone=True), nullable=False),
+    Column("updated_at", DateTime(timezone=True), nullable=False),
+    CheckConstraint(
+        "status IN ('queued', 'asked', 'answered', 'held')",
+        name="ck_journey_questions_status",
+    ),
+)
+
+journey_matching_words = Table(
+    "journey_matching_words",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("position", BigInteger, Identity(), nullable=False, unique=True),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "journey_id",
+        Uuid,
+        ForeignKey("journeys.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column("quote", Text, nullable=False),
+    Column("context", JSONB, nullable=False),
+    Column("fit", Text, nullable=False),
+    Column("part", Text, nullable=False, server_default=""),
+    Column("kept_at", DateTime(timezone=True), nullable=False),
+    CheckConstraint(
+        "fit IN ('fits', 'does_not_fit', 'unclear')",
+        name="ck_journey_matching_words_fit",
+    ),
+)
+
+journey_knowledge_offered = Table(
+    "journey_knowledge_offered",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("position", BigInteger, Identity(), nullable=False, unique=True),
+    Column(
+        "user_id",
+        Uuid,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column(
+        "journey_id",
+        Uuid,
+        ForeignKey("journeys.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    Column("knowledge_version_id", Uuid, nullable=False),
+    Column("name", Text, nullable=False),
+    Column("said", Text, nullable=False),
+    Column("landed", Text, nullable=False),
+    Column("offered_at", DateTime(timezone=True), nullable=False),
+    CheckConstraint(
+        "landed IN ('landed', 'did_not_land', 'no_reaction')",
+        name="ck_journey_knowledge_offered_landed",
+    ),
 )
 
 recognition_points = Table(

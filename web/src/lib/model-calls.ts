@@ -7,6 +7,7 @@ import type {
   LearningAimStatus,
   ModelStep,
   CasualPlanShape,
+  KnowledgeRuleOutcome,
   OpeningCall,
   StagePlanShape,
   TraceKind,
@@ -23,6 +24,7 @@ export const modelSteps: { id: ModelStep; label: string }[] = [
   { id: "understand_stage_planner", label: "Understand Stage Planner" },
   { id: "reflect_stage_planner", label: "Reflect Stage Planner" },
   { id: "act_stage_planner", label: "Act Stage Planner" },
+  { id: "journey_check", label: "Journey check" },
   { id: "step_check", label: "Step Check" },
   { id: "photo", label: "Photo" },
   { id: "reply", label: "Reply" },
@@ -363,13 +365,21 @@ export function casualPlanShapeFacts(
   ];
 }
 
+const KNOWLEDGE_RULE_NAMES: Record<KnowledgeRuleOutcome, string> = {
+  ok: "Kept",
+  retried: "Kept after asking again",
+  web: "Web source",
+  fallback: "Explained nothing",
+};
+
 /**
  * Lists the facts of an Understand Stage Plan's question, as labels and
  * values.
  *
  * @param shape - The plan's shape.
  * @returns E.g. "Asked a question: Yes", "Asked again: Yes", "Told to ask
- *   nothing: No".
+ *   nothing: No", and "Knowledge rule: Web source" when the rule was
+ *   applied.
  */
 export function stagePlanShapeFacts(
   shape: StagePlanShape,
@@ -381,5 +391,13 @@ export function stagePlanShapeFacts(
       label: "Told to ask nothing",
       value: shape.told_to_ask_nothing ? "Yes" : "No",
     },
+    ...(shape.knowledge_rule
+      ? [
+          {
+            label: "Knowledge rule",
+            value: KNOWLEDGE_RULE_NAMES[shape.knowledge_rule],
+          },
+        ]
+      : []),
   ];
 }

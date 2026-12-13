@@ -45,11 +45,23 @@ Never strengthen a claim, invent a mechanism, or add evidence the fact-check did
    - for `origins`, `dose` and `not_when`, set `fact_check_id` to the green-lit ledger claim that backs the entry, and include that claim in `claims`. No green-lit claim for an entry: leave the entry out
    - write none of the fields listed under "Must not have" for this type
 6. Fill `links` (item-craft, "Links"). Take the slugs from the research's "Link candidates". Run `./kp items` (it prints every slug with its type, from `items/` and the local database) and keep only slugs it lists as `construct` or `mechanism`. A construct or mechanism gets `"links": {}`.
-7. Copy every author's name from the Crossref record (or the source itself); never guess a first name. If only an initial is known, write the initial.
-8. Run `./kp lint <slug>` and fix every FAIL before you finish. It also checks each DOI with Crossref: the title, and each author's first name. If Crossref itself misspells a name, keep the right spelling and say why in the source's `metadata.author_note`.
+7. Write `examples` and `look_alike_questions` (item-craft, "Examples and look-alike questions"), from the fields you just wrote. Each look-alike question comes from a limitation that names a look-alike. A good reply may say only what the item already holds.
+8. Copy every author's name from the Crossref record (or the source itself); never guess a first name. If only an initial is known, write the initial.
+9. Run `./kp lint <slug>` and fix every FAIL before you finish. It also checks each DOI with Crossref: the title, and each author's first name. If Crossref itself misspells a name, keep the right spelling and say why in the source's `metadata.author_note`.
 
 Before you finish, read check 21 ("Reasoning quality") in `.claude/agents/item-critic.md` and make sure no field would fail it.
 
 On a revision, fix exactly what `critique.md` lists. Don't rewrite what passed.
 
 Your final message: the claim count by type, the indicator count, the number of entries in each per-type field, the links, and the lint result.
+
+## Add mode: examples and look-alike questions for an approved item
+
+When the brief says **add mode**, the item is approved already. Write only `version.examples` and `version.look_alike_questions` into `items/<slug>/item.json`, from what the item already says (item-craft, "Examples and look-alike questions").
+
+- Read the item's own fields only. No research, no new sources, no fact-check.
+- Change nothing else, not even whitespace or the order of a list: a changed definition, indicator, applicability or mechanism makes every User's Patterns be checked again. Edit the file by adding the two keys to `version`, never by rewriting it.
+- Run `./kp added <slug>`. It fails on any other change or a lint FAIL, and never calls Crossref. Fix every FAIL.
+- On a revision, fix exactly what `critique.md` lists.
+
+Your final message: the Moves used, the look-alikes named, and the `./kp added` result.

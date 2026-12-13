@@ -319,11 +319,13 @@ describe("stagePlanShapeFacts", () => {
         asked_a_question: true,
         asked_again: true,
         told_to_ask_nothing: false,
+        knowledge_rule: "web",
       }),
     ).toEqual([
       { label: "Asked a question", value: "Yes" },
       { label: "Asked again", value: "Yes" },
       { label: "Told to ask nothing", value: "No" },
+      { label: "Knowledge rule", value: "Web source" },
     ]);
   });
 });

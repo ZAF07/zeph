@@ -4,10 +4,10 @@ When a Formulation becomes Supported and relevant for a User whose Tier
 includes Reflect, code makes its Reflect Journey, every step pending; after
 a Reflection, an Act Tier User gets an Act Journey the same way. Each waits
 for its stage invitation, which its Stage Planner asks at an Opening once
-it is the Due Journey. Each Journey step is planned by its Stage Planner;
-the step a reply takes is kept for the weekly cap and moves to in progress.
+it is the Due Journey. Each Journey step is planned by its Stage Planner.
 The Casual Planner never sees Journeys: Zeph leads them through the Due
-Journey (ADR-0046). The rules are in `journey_rules`.
+Journey (ADR-0046). The Journey Manager (`journey_manager`) keeps the
+steps replies take and the weekly cap. The rules are in `journey_rules`.
 """
 
 import logging
@@ -16,35 +16,22 @@ from collections.abc import Collection, Mapping, Sequence
 from datetime import datetime
 from uuid import UUID
 
-from companion.core.direction_rules import next_due_count
 from companion.core.formulation_rules import (
     count_evidence_by_formulation,
     is_held_back,
 )
-from companion.core.journey_follow_up_rules import new_follow_up
 from companion.core.journey_rules import (
-    WEEK,
     OfferedStep,
-    accept_invitation,
-    apply_user_raised,
-    ask_for,
     formulation_of,
-    is_woven_follow_up,
-    limits_from,
+    is_inconclusive,
     new_journey,
-    next_step,
     plain_name_from,
-    raiser_for,
-    start_step,
-    weekly_cap_reached,
-    zeph_asks_this_week,
 )
 from companion.core.memory_retrieval import format_local_time
 from companion.core.models import (
     Formulation,
     FormulationStatus,
     Journey,
-    JourneyAskRaiser,
     JourneyStage,
     JourneyStepName,
     JourneyStepStatus,
@@ -53,6 +40,7 @@ from companion.core.models import (
 )
 from companion.core.ports import Clock, Repositories
 from companion.core.timing import local_now
+from companion.core.understand_states import woken_by_new_words
 
 logger = logging.getLogger(__name__)
 
@@ -200,20 +188,23 @@ class StageJourneyMaker:
         self._repositories = repositories
         self._clock = clock
 
-    def make(self, snapshot: UserSnapshot) -> None:
+    def make(self, snapshot: UserSnapshot) -> list[Journey]:
         """Make and save the Reflect and Act Journeys due for a User, if any.
 
         Args:
             snapshot: The User.
+
+        Returns:
+            The Journeys made.
         """
         if not snapshot.tier.includes(Tier.REFLECT):
-            return
+            return []
         repositories = self._repositories
         user_id = snapshot.user.id
         store = repositories.formulations
         counts_by_id = count_evidence_by_formulation(store.list_assessed(user_id))
         formulations = store.list_for_user(user_id)
-        for journey in journeys_to_make(
+        made = journeys_to_make(
             user_id,
             snapshot.tier,
             repositories.journeys.list_for_user(user_id),
@@ -226,8 +217,10 @@ class StageJourneyMaker:
             ),
             self._clock.now(),
             repositories.journeys.list_declined(user_id),
-        ):
+        )
+        for journey in made:
             repositories.journeys.save(journey)
+        return made
 
 
 def closeness(first: Sequence[float], second: Sequence[float]) -> float:
@@ -306,156 +299,42 @@ def formulations_by_id(
     }
 
 
-def count_due_conversations(
-    repositories: Repositories, user_id: UUID, conversation_id: UUID
+def wake_inconclusive_journeys(
+    repositories: Repositories, user_id: UUID, now: datetime
 ) -> None:
-    """Keep each Journey's due count once a Conversation has ended.
+    """Make a User's Inconclusive Journeys active again on new matching words.
 
-    A Journey due in the Conversation and not worked on counts one more; one
-    worked on or resting goes back to 0 (`next_due_count`). Only changed
-    counts are saved.
-
-    Args:
-        repositories: Where Journeys and Direction records are stored.
-        user_id: The User whose Conversation it was.
-        conversation_id: The ended Conversation.
-    """
-    records = repositories.directions.list_for_conversation(conversation_id)
-    changed = {
-        journey.id: count
-        for journey in repositories.journeys.list_for_user(user_id)
-        if (count := next_due_count(journey, records)) != journey.due_conversations
-    }
-    repositories.journeys.set_due_conversations(changed)
-
-
-def journey_cap_reached(
-    repositories: Repositories, snapshot: UserSnapshot, now: datetime
-) -> bool:
-    """Say whether Zeph has used up its Journey asks for the week.
-
-    Journeys Zeph started in chat count through their Journey asks; a Due
-    Journey Check-in that starts one counts once it is sent, and through
-    its Journey ask once a reply answers it.
+    It runs at Conversation end, once the Formulations' evidence is up to
+    date: an Inconclusive Journey is active again when the User said
+    something supporting its Formulation after it was left
+    (`woken_by_new_words`).
 
     Args:
-        repositories: Where Journey asks and Check-ins are stored.
-        snapshot: The User.
+        repositories: Where Journeys and Formulations are stored.
+        user_id: The User whose Conversation ended.
         now: The current time.
-
-    Returns:
-        True at or over the Admin-set weekly cap.
     """
-    since = now - WEEK
-    started_in_chat = zeph_asks_this_week(
-        repositories.journeys.list_asks_since(snapshot.user.id, since), now
+    resting = [
+        journey
+        for journey in repositories.journeys.list_for_user(user_id)
+        if is_inconclusive(journey) and journey.formulation_id is not None
+    ]
+    if not resting:
+        return
+    counts_by_id = count_evidence_by_formulation(
+        repositories.formulations.list_assessed(user_id)
     )
-    started_by_check_in = repositories.check_ins.count_unanswered_journey_starts_since(
-        snapshot.user.id, since
-    )
-    return weekly_cap_reached(
-        started_in_chat + started_by_check_in,
-        limits_from(snapshot.settings).asks_per_week,
-    )
-
-
-class JourneySteering:
-    """Keeps the Journey step a Stage Planner's reply took."""
-
-    def __init__(self, repositories: Repositories, clock: Clock) -> None:
-        """Set up the steering.
-
-        Args:
-            repositories: Where Journeys, their asks, Follow-ups and Formulations
-                are stored.
-            clock: Tells the current time.
-        """
-        self._repositories = repositories
-        self._clock = clock
-
-    def record_invitation(
-        self,
-        snapshot: UserSnapshot,
-        conversation_id: UUID,
-        journey: Journey,
-        starts_now: bool,
-    ) -> None:
-        """Keep a reply on a Journey waiting for its stage invitation.
-
-        The invitation is kept as a Journey ask on its first step, raised by
-        Zeph and starting the Journey, so it counts toward the weekly cap and
-        Journey judging judges the User's answer at Conversation end. When
-        their latest message already said yes to starting now, the Journey
-        starts: its first step moves to in progress.
-
-        Args:
-            snapshot: The User the reply went to.
-            conversation_id: The Conversation it was sent in.
-            journey: The Reflect or Act Journey, not started yet.
-            starts_now: Whether the reply went straight into the first step.
-        """
-        step = next_step(journey)
-        if step is None:
-            return
-        now = self._clock.now()
-        self._repositories.journeys.record_ask(
-            snapshot.user.id,
-            ask_for(journey, step, conversation_id, now, JourneyAskRaiser.ZEPH),
+    for journey in resting:
+        counts = (
+            counts_by_id.get(journey.formulation_id)
+            if journey.formulation_id is not None
+            else None
         )
-        if starts_now:
-            self._repositories.journeys.save(accept_invitation(journey, now, None))
-
-    def record_taken(
-        self,
-        snapshot: UserSnapshot,
-        conversation_id: UUID,
-        offered: OfferedStep,
-        raised_by_user: bool,
-    ) -> None:
-        """Keep the step a reply took: the ask, the step in progress, a pause lifted.
-
-        A step Zeph brought up because its agreed time had come is also kept
-        as a Follow-up woven into the reply, so it isn't sent on its own and
-        Check-ins don't ask it again. Both are saved only if the step's time
-        is still the one read: if the scheduled job sent it meanwhile, that
-        Follow-up stands and nothing more is saved.
-
-        Args:
-            snapshot: The User the reply went to.
-            conversation_id: The Conversation it was sent in.
-            offered: The step taken, on the terms it was taken.
-            raised_by_user: Whether the User's own latest message raised it.
-        """
-        now = self._clock.now()
-        self._repositories.journeys.record_ask(
-            snapshot.user.id,
-            ask_for(
-                offered.journey,
-                offered.step,
-                conversation_id,
-                now,
-                raiser_for(offered, raised_by_user),
-            ),
+        woken = woken_by_new_words(
+            journey, counts.newest_supporting_at if counts else None, now
         )
-        journey = start_step(offered.journey, offered.step.id, now)
-        if raised_by_user:
-            journey = apply_user_raised(journey, now)
-        store = self._repositories.journeys
-        if not is_woven_follow_up(offered, raised_by_user):
-            store.save(journey)
-            return
-        follow_up = new_follow_up(
-            offered.journey,
-            offered.step,
-            formulation_of(
-                offered.journey,
-                formulations_by_id(self._repositories, snapshot.user.id),
-            ),
-            now,
-            conversation_id=conversation_id,
-        )
-        if offered.step.scheduled_at is not None:
-            store.add_follow_up(follow_up, journey, offered.step.scheduled_at)
+        if woken is not None:
+            repositories.journeys.save(woken)
 
 
 def journey_names(

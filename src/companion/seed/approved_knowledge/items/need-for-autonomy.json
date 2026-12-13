@@ -99,7 +99,48 @@
         "fact_check_id": "FC-023"
       }
     ],
-    "content": {}
+    "content": {},
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "Every day is just stuff I have to do. Work, the kids' school runs, my mum's appointments. Nothing is mine.",
+        "good": "That's a lot of real duties to carry. When almost everything feels like \"I have to\" rather than \"I want to\", it can wear down your drive, because so little of it feels chosen. Is there anything in your week that still feels like your own choice?",
+        "bad": "You clearly have a really high need for autonomy.",
+        "why": "The good reply explains how a life of \"have to\" can drain drive and asks about it; the bad one tells them they have a high need, which the item says not to do."
+      },
+      {
+        "move": "Observe",
+        "user": "My manager told me to redo the slides his way and I just didn't. Honestly I might have changed them if he'd asked.",
+        "good": "I noticed you dug in when you were told, yet you might have made the change if you'd been asked. For some people, being told takes away the sense that it's their choice. What was it about being told?",
+        "bad": "Ignoring your manager is going to get you in trouble. Just redo the slides.",
+        "why": "The good reply reflects back the gap between being told and being asked and checks it; the bad one lectures them."
+      },
+      {
+        "move": "Challenge",
+        "user": "My partner picks where we live, what we eat, who we see. I've started saying no to everything just to have some say.",
+        "good": "Them deciding where you live, what you eat and who you see is a lot to live with. Saying no can feel like taking some freedom back, yet some people find pushing back doesn't leave them feeling any freer. How has it been for you since you started saying no?",
+        "bad": "That sounds really controlling. You should leave them.",
+        "why": "The good reply takes the partner's control seriously and checks how pushing back has felt; the bad one assumes they need to leave the relationship."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "When someone close to you offers help or advice, what's it like to take it: fine when it's your call, or uneasy however it's offered?",
+        "tells_apart_from": "avoidant attachment or plain independence"
+      },
+      {
+        "question": "What happens to the \"have to\" feeling away from this job or this person: does it ease off, or show up in other parts of life too?",
+        "tells_apart_from": "a controlling situation"
+      },
+      {
+        "question": "When you feel you have to do something, what's mostly behind it: someone else pushing you, or needing to prove you're good enough?",
+        "tells_apart_from": "contingent self-worth or perfectionism"
+      },
+      {
+        "question": "How long has it felt like this: mostly around this one moment, or for a long stretch of your life?",
+        "tells_apart_from": "one flash of pushback"
+      }
+    ]
   },
   "links": {},
   "sources": [
@@ -1352,6 +1393,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-11T10:34:37.848889+00:00"
+    "approved_at": "2026-12-13T08:27:25.506017+00:00"
   }
 }

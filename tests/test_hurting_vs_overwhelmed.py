@@ -9,7 +9,7 @@ from tests.telegram_helpers import send_to_webhook, telegram_text_update
 from tests.test_conversation_director import directions, director_sees
 from tests.test_journeys import World, rows
 from tests.test_understand_stage_planner import (
-    at_validate,
+    at_explore_together,
     latest_turn,
     planner_sees,
     reply_told,
@@ -45,7 +45,7 @@ def overwhelmed(world: World, message: str) -> None:
 def test_hurting_mid_journey_keeps_the_stage_and_the_planner_moves_the_step(
     world: World,
 ) -> None:
-    _, journey_id = at_validate(world)
+    _, journey_id = at_explore_together(world)
     say(world, "they never check in after meetups", stage_plan_answer(ASK))
     director_calls = len(world.chat_model.director_calls)
 
@@ -70,7 +70,7 @@ def test_hurting_mid_journey_keeps_the_stage_and_the_planner_moves_the_step(
 def test_hurting_then_overwhelmed_holds_at_once_and_a_calm_message_goes_back(
     world: World,
 ) -> None:
-    _, journey_id = at_validate(world)
+    _, journey_id = at_explore_together(world)
     feeling(world, "hurting")
     say(world, HURTING_MESSAGE, stage_plan_answer(ACKNOWLEDGE_AND_ASK))
     director_calls = len(world.chat_model.director_calls)
@@ -98,7 +98,7 @@ def test_hurting_then_overwhelmed_holds_at_once_and_a_calm_message_goes_back(
 def test_overwhelmed_as_a_reason_while_only_hurting_is_no_valid_reason(
     world: World,
 ) -> None:
-    _, journey_id = at_validate(world)
+    _, journey_id = at_explore_together(world)
     say(world, "they never check in after meetups", stage_plan_answer(ASK))
     not_now = stage_plan_answer(
         "Be with them.", lead_move=None, not_now_reason="overwhelmed"

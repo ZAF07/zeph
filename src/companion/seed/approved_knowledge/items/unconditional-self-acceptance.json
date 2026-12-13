@@ -141,7 +141,44 @@
         "fact_check_id": "FC-017"
       }
     ],
-    "content": {}
+    "content": {},
+    "examples": [
+      {
+        "move": "Reframe",
+        "user": "Gave a presentation today and totally blanked halfway through. I'm such an idiot.",
+        "good": "One way to look at it: there's what happened, a talk that went badly in the middle, and there's the jump to \"I'm an idiot\", which turns one act into a verdict on all of you. One talk is one thing you did; on this view there's no fair way to add up everything about a person into one score like \"idiot\". What would you say about the talk itself, if it didn't have to say anything about you?",
+        "bad": "You're not an idiot! You're smart and capable, and everyone blanks sometimes.",
+        "why": "The good reply offers splitting the act from the whole person as one view and asks what they'd say about the talk alone; the bad one argues for their worth, which the item says may land badly."
+      },
+      {
+        "move": "Observe",
+        "user": "Posted a photo I was proud of and it got like 4 likes. Feel like such a loser now.",
+        "good": "I notice it was a photo you were proud of, and then four likes and you feel like a loser. For some people, how they see themselves rises and falls with how others respond, so a quiet response can feel like a verdict on them, not just on a post. How much of that feeling is about the photo, and how much about you?",
+        "bad": "Your self-worth shouldn't depend on likes. Social media isn't real life.",
+        "why": "The good reply points out the jump from a post to themselves, offers a possible why, and asks how much of the feeling is about the photo and how much about them; the bad one lectures them on what their worth should rest on."
+      },
+      {
+        "move": "Challenge",
+        "user": "I'll feel okay about myself once I finally pass my driving test. Failed it twice now.",
+        "good": "I wonder if that \"once\" means the test has to prove something about you, not just about your driving. When feeling okay waits on a result, it can end up needing proof again with the next goal. Caring about passing still makes sense. What would passing tell you about yourself?",
+        "bad": "Failing twice doesn't mean anything. Loads of people fail several times, so just stop worrying about it.",
+        "why": "The good reply questions what the pass has to prove while keeping caring about it allowed; the bad one adds a fact the item doesn't hold and tells them to stop worrying."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What would help more right now: feeling better about yourself as a person, being able to look at what went wrong without it saying anything about you as a person, or a bit of both?",
+        "tells_apart_from": "self-esteem"
+      },
+      {
+        "question": "When something goes wrong, what's harder for you: being gentle with yourself about it, not turning it into a judgement of who you are, or both?",
+        "tells_apart_from": "the self-compassion practice"
+      },
+      {
+        "question": "What's this more about for you: how you're judging yourself, how other people are treating you, or both?",
+        "tells_apart_from": "being treated unfairly"
+      }
+    ]
   },
   "links": {
     "pairs_with": [
@@ -1441,6 +1478,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T05:13:58.628520+00:00"
+    "approved_at": "2026-12-13T08:49:16.788194+00:00"
   }
 }

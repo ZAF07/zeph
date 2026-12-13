@@ -34,6 +34,7 @@ from sqlalchemy.exc import IntegrityError
 
 from companion.adapters.postgres.direct_asks import PostgresDirectAskRepository
 from companion.adapters.postgres.gap_notes import PostgresGapNoteRepository
+from companion.adapters.postgres.journey_memory import PostgresJourneyMemoryRepository
 from companion.adapters.postgres.journeys import (
     PostgresChangePlanRepository,
     PostgresJourneyRepository,
@@ -159,6 +160,7 @@ from companion.core.models import (
     JourneyStepName,
     JourneyStepStatus,
     KnowledgeLookup,
+    KnowledgeRuleOutcome,
     LeadChoice,
     LearningAim,
     LearningAimPurpose,
@@ -433,6 +435,8 @@ def _to_move(row: Row[Any]) -> Move:
             None if row.needed_feature is None else Feature(row.needed_feature)
         ),
         asks_a_question=row.asks_a_question,
+        explains=row.explains,
+        journeys_only=row.journeys_only,
     )
 
 
@@ -453,6 +457,8 @@ def _move_values(details: MoveDetails) -> dict[str, Any]:
             None if details.needed_feature is None else details.needed_feature.value
         ),
         "asks_a_question": details.asks_a_question,
+        "explains": details.explains,
+        "journeys_only": details.journeys_only,
     }
 
 
@@ -2518,6 +2524,17 @@ class PostgresUnderstandingRepository:
                 )
             )
 
+    def delete(self, understanding_id: UUID) -> None:
+        """Delete one Understanding, which a dropped reply saved.
+
+        Args:
+            understanding_id: Its ID.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                delete(understandings).where(understandings.c.id == understanding_id)
+            )
+
     def list_for_conversation(self, conversation_id: UUID) -> list[Understanding]:
         """List a Conversation's Understandings, oldest first.
 
@@ -2632,6 +2649,17 @@ class PostgresCasualPlanRepository:
                 )
             )
 
+    def delete(self, casual_plan_id: UUID) -> None:
+        """Delete one Casual Plan, which a dropped reply saved.
+
+        Args:
+            casual_plan_id: Its ID.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                delete(casual_plans).where(casual_plans.c.id == casual_plan_id)
+            )
+
     def list_for_conversation(self, conversation_id: UUID) -> list[CasualPlan]:
         """List a Conversation's Casual Plans, oldest first.
 
@@ -2700,6 +2728,7 @@ class PostgresDirectionRepository:
                     direct_ask=record.direct_ask,
                     due_journey_id=record.due_journey_id,
                     held_journey_id=record.held_journey_id,
+                    held_back=record.held_back,
                 )
             )
 
@@ -2722,8 +2751,18 @@ class PostgresDirectionRepository:
                     drifted=record.drifted,
                     due_journey_id=record.due_journey_id,
                     held_journey_id=record.held_journey_id,
+                    held_back=record.held_back,
                 )
             )
+
+    def delete(self, record_id: UUID) -> None:
+        """Delete one Direction record, which a dropped reply saved.
+
+        Args:
+            record_id: Its ID.
+        """
+        with self._database.begin() as connection:
+            connection.execute(delete(directions).where(directions.c.id == record_id))
 
     def list_for_conversation(self, conversation_id: UUID) -> list[DirectionRecord]:
         """List a Conversation's Direction records, oldest first.
@@ -2757,6 +2796,7 @@ class PostgresDirectionRepository:
                 direct_ask=row.direct_ask,
                 due_journey_id=row.due_journey_id,
                 held_journey_id=row.held_journey_id,
+                held_back=row.held_back,
             )
             for row in rows
         ]
@@ -2797,7 +2837,20 @@ class PostgresStagePlanRepository:
                         "support_move": form.support_move,
                         "check_step_exit": form.check_step_exit,
                         "starts_now": form.starts_now,
+                        "shares_reason": form.shares_reason,
                         "asks_question": form.asks_question,
+                        "topic": form.topic,
+                        "interprets": form.interprets,
+                        "knowledge_rule": (
+                            form.knowledge_rule.value if form.knowledge_rule else None
+                        ),
+                        "web_source_url": form.web_source_url,
+                        "question": form.question,
+                        "question_now": form.question_now,
+                        "question_why": form.question_why,
+                        "question_id": (
+                            str(form.question_id) if form.question_id else None
+                        ),
                         "knowledge_point": form.knowledge_point,
                         "point_names_idea": form.point_names_idea,
                         "knowledge_claims": [
@@ -2810,6 +2863,17 @@ class PostgresStagePlanRepository:
                     },
                     made_at=stage_plan.made_at,
                 )
+            )
+
+    def delete(self, stage_plan_id: UUID) -> None:
+        """Delete one Stage Planner's form, which a dropped reply saved.
+
+        Args:
+            stage_plan_id: Its ID.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                delete(stage_plans).where(stage_plans.c.id == stage_plan_id)
             )
 
     def list_for_journey(self, journey_id: UUID, limit: int) -> list[StagePlan]:
@@ -2874,7 +2938,22 @@ def _to_stage_plan(row: Row[Any]) -> StagePlan:
             support_move=form.get("support_move"),
             check_step_exit=bool(form.get("check_step_exit", False)),
             starts_now=bool(form.get("starts_now", False)),
+            shares_reason=bool(form.get("shares_reason", False)),
             asks_question=form.get("asks_question") is True,
+            topic=form.get("topic") or "",
+            interprets=form.get("interprets") is True,
+            knowledge_rule=(
+                KnowledgeRuleOutcome(form["knowledge_rule"])
+                if form.get("knowledge_rule")
+                else None
+            ),
+            web_source_url=form.get("web_source_url"),
+            question=form.get("question") or "",
+            question_now=form.get("question_now") is True,
+            question_why=form.get("question_why") or "",
+            question_id=(
+                UUID(form["question_id"]) if form.get("question_id") else None
+            ),
             knowledge_point=form.get("knowledge_point") or "",
             point_names_idea=form.get("point_names_idea") is True,
             knowledge_claims=tuple(
@@ -6632,6 +6711,24 @@ def _to_check_in_shape(values: dict[str, Any]) -> CheckInShape | None:
     return CheckInShape(kind=values["kind"], brought_up=values["brought_up"])
 
 
+def _to_stage_plan_shape(values: dict[str, Any]) -> StagePlanShape:
+    """Read a Stage Plan's shape as stored on a model call.
+
+    Args:
+        values: The stored shape.
+
+    Returns:
+        The shape; one saved before the knowledge rule has no outcome.
+    """
+    outcome = values.get("knowledge_rule")
+    return StagePlanShape(
+        asked_a_question=values["asked_a_question"],
+        asked_again=values["asked_again"],
+        told_to_ask_nothing=values["told_to_ask_nothing"],
+        knowledge_rule=KnowledgeRuleOutcome(outcome) if outcome else None,
+    )
+
+
 def to_model_call(row: Row[Any]) -> ModelCall:
     """Turn a `model_calls` row into a model call.
 
@@ -6674,7 +6771,7 @@ def to_model_call(row: Row[Any]) -> ModelCall:
             else None
         ),
         stage_plan_shape=(
-            StagePlanShape(**row.stage_plan_shape) if row.stage_plan_shape else None
+            _to_stage_plan_shape(row.stage_plan_shape) if row.stage_plan_shape else None
         ),
     )
 
@@ -7137,6 +7234,8 @@ def _to_formulation(row: Row[Any]) -> Formulation:
         set_aside_revised_at=row.set_aside_revised_at,
         recognition_summed_up_at=row.recognition_summed_up_at,
         revised_because=row.revised_because,
+        scope=row.scope,
+        merged_into_id=row.merged_into_id,
     )
 
 
@@ -7695,6 +7794,35 @@ class PostgresFormulationRepository:
             for row in rows
         ]
 
+    def list_evidence(self, user_id: UUID) -> list[FormulationEvidence]:
+        """List every evidence link of a User's Formulations, with its reasoning.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            Their links, oldest first.
+        """
+        statement = (
+            select(formulation_evidence)
+            .select_from(formulation_evidence.join(formulations))
+            .where(formulations.c.user_id == user_id)
+            .order_by(formulation_evidence.c.created_at, formulation_evidence.c.id)
+        )
+        with self._database.connect() as connection:
+            rows = connection.execute(statement).all()
+        return [
+            FormulationEvidence(
+                id=row.id,
+                formulation_id=row.formulation_id,
+                observation_id=row.observation_id,
+                stance=EvidenceStance(row.stance),
+                reasoning=row.reasoning,
+                created_at=row.created_at,
+            )
+            for row in rows
+        ]
+
     def save_changes(self, changes: FormulationChanges) -> None:
         """Save what one Formulation call changed, all of it or none.
 
@@ -7748,6 +7876,7 @@ class PostgresFormulationRepository:
                         missing_evidence=list(formulation.missing_evidence),
                         exploration_questions=list(formulation.exploration_questions),
                         plain_name=formulation.plain_name,
+                        scope=formulation.scope,
                         revised_at=formulation.revised_at,
                         revised_because=formulation.revised_because,
                         updated_at=formulation.updated_at,
@@ -7823,9 +7952,61 @@ class PostgresFormulationRepository:
                         revised_because=formulation.revised_because,
                         set_aside_revised_at=formulation.set_aside_revised_at,
                         recognition_summed_up_at=(formulation.recognition_summed_up_at),
+                        merged_into_id=formulation.merged_into_id,
                         updated_at=formulation.updated_at,
                     )
                 )
+
+    def delete(self, formulation_id: UUID) -> None:
+        """Delete one Formulation, with its evidence, which a dropped reply made.
+
+        Args:
+            formulation_id: Its ID.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                delete(formulations).where(formulations.c.id == formulation_id)
+            )
+
+    def replace_evidence(
+        self, formulation_id: UUID, links: Sequence[FormulationEvidence]
+    ) -> None:
+        """Put a Formulation's evidence back as it was before a dropped reply.
+
+        Args:
+            formulation_id: The Formulation's ID.
+            links: All its evidence links as they were; any others are removed.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                delete(formulation_evidence).where(
+                    formulation_evidence.c.formulation_id == formulation_id
+                )
+            )
+            if links:
+                connection.execute(
+                    insert(formulation_evidence).values(
+                        [
+                            {**asdict(link), "stance": link.stance.value}
+                            for link in links
+                        ]
+                    )
+                )
+
+    def set_scope(self, formulation_id: UUID, scope: str, now: datetime) -> None:
+        """Store a Formulation's sharper Scope.
+
+        Args:
+            formulation_id: The Formulation's ID.
+            scope: Where in the User's life it applies.
+            now: The current time.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                update(formulations)
+                .where(formulations.c.id == formulation_id)
+                .values(scope=scope, updated_at=now)
+            )
 
     def delete_for_user(self, user_id: UUID) -> None:
         """Delete every one of a User's Formulations, with their evidence.
@@ -7987,6 +8168,7 @@ def _build_repositories(
         directions=PostgresDirectionRepository(database),
         direct_asks=PostgresDirectAskRepository(database),
         gap_notes=PostgresGapNoteRepository(database),
+        journey_memory=PostgresJourneyMemoryRepository(database),
         recognition_points=PostgresRecognitionPointRepository(database),
         stage_plans=PostgresStagePlanRepository(database),
         user_memory=PostgresUserMemoryRepository(database),

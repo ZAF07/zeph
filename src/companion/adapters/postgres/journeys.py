@@ -140,6 +140,7 @@ def journey_from_row(row: Any, steps: list[JourneyStep]) -> Journey:
         brush_offs=row.brush_offs,
         observation_id=row.observation_id,
         due_conversations=row.due_conversations,
+        inconclusive_at=row.inconclusive_at,
     )
 
 
@@ -225,6 +226,7 @@ def save_journey(connection: Connection, journey: Journey) -> None:
         "no_count": journey.no_count,
         "brush_offs": journey.brush_offs,
         "due_conversations": journey.due_conversations,
+        "inconclusive_at": journey.inconclusive_at,
         "observation_id": journey.observation_id,
         "created_at": journey.created_at,
         "updated_at": journey.updated_at,
@@ -356,6 +358,15 @@ class PostgresJourneyRepository:
         """
         with self._database.begin() as connection:
             save_journey(connection, journey)
+
+    def delete(self, journey_id: UUID) -> None:
+        """Delete one Journey, with its steps and memory, which a dropped reply made.
+
+        Args:
+            journey_id: Its ID.
+        """
+        with self._database.begin() as connection:
+            connection.execute(delete(journeys).where(journeys.c.id == journey_id))
 
     def set_due_conversations(self, counts: Mapping[UUID, int]) -> None:
         """Save how many Conversations each Journey was due in, and nothing else.

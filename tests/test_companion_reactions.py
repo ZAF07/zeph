@@ -348,7 +348,7 @@ def test_a_reaction_is_saved_as_a_reaction_row_not_as_the_companions_words(
     service = ConversationService(repositories, FakeChatChannel(), FakeClock(NOW))
     conversation_id = service.record_incoming(
         user.id, TELEGRAM_CHAT_ID, "ok cool 👍", settings, chat_message_id=90
-    )
+    ).conversation_id
 
     service.deliver_reply(
         user.id,

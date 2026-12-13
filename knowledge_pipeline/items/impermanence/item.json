@@ -151,6 +151,43 @@
         "why": "On the texts' view, change is paired with effort, not with waiting out harm. Help them look at what they can do now, and at their safety.",
         "fact_check_id": "FC-035"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "Got moved off the project I've led for three years. If I'm not running it, I don't know who I am.",
+        "good": "That's a big shift, and it makes sense it's shaking you. One way of seeing it is that a role is one of the things that shift and end in time, and holding it as who we are can be part of what hurts when it goes. I wonder if some of the sting is that. Over these three years, what else in you has changed alongside the role?",
+        "bad": "Nothing lasts forever. Buddhism teaches that clinging causes suffering, so you need to let go of the role.",
+        "why": "The good reply offers holding the role as who they are as a possible why and asks what else in them has changed; the bad one names the teaching and tells them to let go."
+      },
+      {
+        "move": "Reframe",
+        "user": "Rough week since I failed my driving test. I'm always going to feel like this.",
+        "good": "A rough week after a failed test is hard, and I won't pretend to know when it lifts. One way to look at it: from inside a low patch it can feel fixed, like this is just how things are, but moods, the heavy ones too, come and go, and this one may already be shifting in small ways. Since the test, how has the feeling moved, if at all?",
+        "bad": "This too shall pass! Bad times always end soon, so just hang in there and wait it out.",
+        "why": "The good reply offers change as a way to see the mood, promises no timing and asks what they have seen; the bad one promises it will end soon and tells them to wait."
+      },
+      {
+        "move": "Get curious",
+        "user": "Things with my partner are honestly great right now, which scares me. Something's going to go wrong.",
+        "good": "It makes sense to feel uneasy when things are good. For some people, part of them tries to keep a good stretch exactly as it is, and the effort to hold it still can stop them enjoying it while it's here. And if something real is worrying you, that matters too. I'm curious, what happens in you when that fear shows up in a good moment with them?",
+        "bad": "Don't get too attached. Nothing lasts, so enjoy it while it lasts and don't expect it to stay.",
+        "why": "The good reply offers the effort to hold it still as a possible why and asks what happens in them; the bad one tells them not to get attached, a wrong reading of the idea."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What weighs on you more: the change itself, what you've been telling yourself about it since, or both?",
+        "tells_apart_from": "the second arrow"
+      },
+      {
+        "question": "What's pulling at you more: that something you have is changing or ending, how much you need one outcome to happen, or a mix?",
+        "tells_apart_from": "non-attachment"
+      },
+      {
+        "question": "When you think about things not staying the same, what happens to your wish to try: it grows, it shrinks, or it's mixed?",
+        "tells_apart_from": "nihilism or fatalism (\"nothing lasts, so why try\")"
+      }
     ]
   },
   "links": {
@@ -1149,6 +1186,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T04:10:32.684709+00:00"
+    "approved_at": "2026-12-13T08:49:16.788194+00:00"
   }
 }

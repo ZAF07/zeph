@@ -50,20 +50,15 @@ from companion.core.direction_rules import (
     hold_for_commitment,
     hold_for_lead,
     hold_for_promised_topic,
+    hold_on_journey_talk,
     marked_due_id,
     name_direction,
-    ongoing_journey_id,
     pick_held_journey_id,
-    reached_natural_stop,
     read_director_choice,
     skip_reason,
     turns_held,
 )
-from companion.core.due_journeys import DueJourneyFinder
-from companion.core.journeys import (
-    formulations_by_id,
-    journey_names,
-)
+from companion.core.journey_manager import JourneyManager, WhatGoesFirst
 from companion.core.leads import describe_lead_for_director
 from companion.core.memory_retrieval import format_local_time
 from companion.core.models import (
@@ -87,11 +82,11 @@ from companion.core.platform_settings import (
 from companion.core.ports import Clock, Repositories
 from companion.core.promised_topics import describe_promised_topic_for_director
 from companion.core.recent_messages import RecentMessages, describe_recent_messages
-from companion.core.recognition_rules import summary_due_journey
 from companion.core.understanding import (
     describe_understanding,
     newest_incoming_message_id,
 )
+from companion.core.undo_log import UndoLog
 from companion.core.usage import UsageRecordingChatModel
 
 logger = logging.getLogger(__name__)
@@ -251,28 +246,32 @@ class ConversationDirector:
         chat_model: UsageRecordingChatModel,
         clock: Clock,
         curiosity_raiser: CuriosityRaiser,
+        journey_manager: JourneyManager,
     ) -> None:
         """Set up the Director.
 
         Args:
-            repositories: Where Journeys, Formulations, Curiosities, Safeguard
-                Events and Direction records are stored.
+            repositories: Where Direct asks, Safeguard Events and Direction
+                records are stored.
             chat_model: Picks the Direction and records the tokens used.
             clock: Tells the current time.
             curiosity_raiser: Lists the Curiosities the Casual reply may ask
                 now, so a commitment follow-up to ask by today goes first.
+            journey_manager: Lists the Journeys it may pick, the current
+                and Due Journey marked, and the one owed its summary.
         """
         self._repositories = repositories
         self._chat_model = chat_model
         self._clock = clock
         self._curiosity_raiser = curiosity_raiser
-        self._due_journeys = DueJourneyFinder(repositories)
+        self._journey_manager = journey_manager
 
     def direct(
         self,
         snapshot: UserSnapshot,
         understanding: Understanding,
         recent: RecentMessages,
+        undo_log: UndoLog,
         gaps_filled: str = "",
     ) -> DirectionRecord:
         """Pick and save the Direction for the reply to the newest Message.
@@ -297,12 +296,17 @@ class ConversationDirector:
         due, so the Conversation-end step can count it. Going Casual
         because they are upset holds the Journey under way (see
         `held_journey_id`): at the next calm message it counts as current
-        and is due, even after a natural stop.
+        and is due, even after a natural stop. While on a Journey, a Casual
+        pick that names no reason to leave it keeps the Journey
+        (`hold_on_journey_talk`).
 
         Args:
             snapshot: The User being answered.
             understanding: The Understanding of their latest message.
             recent: The Recent Messages, ending with the Message.
+            undo_log: Takes the record back if the reply is dropped, so a
+                dropped reply's Drift, turns held or natural stop never
+                counts.
             gaps_filled: The Journey gaps their words filled since their
                 last message, written out; "" for none.
 
@@ -321,20 +325,19 @@ class ConversationDirector:
             if overwhelmed or safeguard_set_off
             else self._handoff(current, conversation_id)
         )
-        journeys = self._repositories.journeys.list_for_user(snapshot.user.id)
-        formulations = (
-            formulations_by_id(self._repositories, snapshot.user.id) if journeys else {}
+        journeys = self._journey_manager.for_conversation(
+            snapshot, earlier, upset=overwhelmed or safeguard_set_off
         )
-        names = journey_names(journeys, formulations)
-        owed_summary = (
-            None
-            if overwhelmed or safeguard_set_off
-            else summary_due_journey(journeys, formulations)
-        )
+        names = journeys.names
+        owed_summary = journeys.owed_summary
         drift_limit = snapshot.settings.get(JOURNEY_DRIFT_LIMIT)
-        natural_stop = reached_natural_stop(journeys, earlier, drift_limit)
+        natural_stop = journeys.natural_stop
         may_list_journeys = not (
-            overwhelmed or safeguard_set_off or not journeys or owed_summary or handoff
+            overwhelmed
+            or safeguard_set_off
+            or not journeys.journeys
+            or owed_summary
+            or handoff
         )
         casual_would_ask = (
             self._curiosity_raiser.due(snapshot, conversation_id, overwhelmed=False)
@@ -351,18 +354,16 @@ class ConversationDirector:
             else None
         )
         listed = (
-            self._due_journeys.list_marked(
+            self._journey_manager.list_for_director(
                 snapshot,
                 journeys,
-                formulations,
-                names,
+                current,
+                WhatGoesFirst(
+                    commitment=commitment_first,
+                    promised_topic=promised is not None,
+                    lead=bool(lead_note),
+                ),
                 now,
-                ongoing_journey_id(current),
-                natural_stop,
-                commitment_first,
-                current.held_journey_id if current is not None else None,
-                promised is not None,
-                bool(lead_note),
             )
             if may_list_journeys
             else []
@@ -396,9 +397,10 @@ class ConversationDirector:
                 if asked is not None
                 else fallback_choice(current, listed, may_direct_ask)
             )
+            kept = hold_on_journey_talk(picked, current, listed, natural_stop)
             choice = hold_for_lead(
                 hold_for_promised_topic(
-                    hold_for_commitment(picked, current, commitment_first),
+                    hold_for_commitment(kept, current, commitment_first),
                     current,
                     promised is not None,
                 ),
@@ -428,6 +430,7 @@ class ConversationDirector:
             ),
         )
         self._repositories.directions.add(record)
+        undo_log.add(lambda: self._repositories.directions.delete(record.id))
         return record
 
     def hold_back(

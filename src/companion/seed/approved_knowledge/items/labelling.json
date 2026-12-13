@@ -63,7 +63,48 @@
       "global labelling"
     ],
     "origins": [],
-    "content": {}
+    "content": {},
+    "examples": [
+      {
+        "move": "Observe",
+        "user": "Sent the report to the wrong client. I'm such an idiot.",
+        "good": "I notice a jump from what happened, sending it to the wrong client, to a word about who you are. That jump can happen so fast it's easy to miss, and sometimes it's just a turn of phrase. How much do you mean the 'idiot' part?",
+        "bad": "You're labelling yourself. That's a thinking error, and it's linked to depression.",
+        "why": "The good reply points out the jump and checks how much they mean it; the bad one names the idea and links their words to depression."
+      },
+      {
+        "move": "Explain",
+        "user": "Forgot my best mate's birthday. I'm a terrible friend.",
+        "good": "Calling yourself a terrible friend can feel like plain honesty. But it turns one forgotten day into a verdict on who you are, and who you are can feel fixed, so a verdict like that may leave less room to see what you'd do differently next time. What would it sound like to describe just what happened?",
+        "bad": "That's not true, you're a great friend. Tell yourself that instead.",
+        "why": "The good reply explains why a verdict on the self leaves less room to change; the bad one swaps in a positive label, which the item says is no fix."
+      },
+      {
+        "move": "Challenge",
+        "user": "My flatmate didn't wash up after her party. She's just a selfish person.",
+        "good": "If this is part of a pattern, your read on her might be fair. Sometimes, though, one act gets taken as the whole person when the situation could explain it. Apart from the washing up, what have you seen from her, either way?",
+        "bad": "You're being harsh. She's probably just busy.",
+        "why": "The good reply allows the judgement may be fair, offers the one-act-as-whole-person reading and asks for more; the bad one dismisses the concern."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What's the word in your head about it: something about how it went, like 'that failed', something about who you are, like 'I'm a failure', or a bit of both?",
+        "tells_apart_from": "all-or-nothing thinking"
+      },
+      {
+        "question": "What's louder for you right now: a rule about how you're meant to be, a name for the kind of person you are, or both?",
+        "tells_apart_from": "should-statements"
+      },
+      {
+        "question": "What is it more like for you: a word you call yourself, a heavy feeling about yourself, or both at once?",
+        "tells_apart_from": "shame"
+      },
+      {
+        "question": "How much do you mean it when you call yourself that: just a turn of phrase, something you half believe, or something you fully believe?",
+        "tells_apart_from": "a throwaway line"
+      }
+    ]
   },
   "links": {},
   "sources": [
@@ -923,6 +964,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-10T13:28:40.511460+00:00"
+    "approved_at": "2026-12-13T08:37:52.402981+00:00"
   }
 }

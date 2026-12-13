@@ -16,7 +16,6 @@ from knowledge_pipeline.scripts.gaps import gap_file_text
 from tests.knowledge_pipeline.helpers import EMBEDDING
 from tests.knowledge_pipeline.test_gaps import gap_list_from
 from tests.test_conversation_director import director_sees
-from tests.test_due_journey import journey_line, unstarted_understand_journey
 from tests.test_formulation_sharing import the_user_id
 from tests.test_formulations import (
     formulation_answer,
@@ -25,6 +24,7 @@ from tests.test_formulations import (
     stored_formulations,
     stored_understand_journeys,
 )
+from tests.test_journey_manager import journey_line, unstarted_understand_journey
 from tests.test_journeys import World, rows
 from tests.test_leads import (
     MOMENT,
@@ -188,7 +188,7 @@ def test_fauziahs_two_occasions_in_one_chat_become_a_pattern_and_a_waiting_journ
     assert formulation["pattern_name"] == "Gives, gets nothing back"
     [journey] = stored_understand_journeys(world.engine)
     assert journey["plain_name"] == LEAD_PLAIN_NAME
-    assert journey["steps"][0] == "explore:pending"
+    assert journey["steps"][0] == "get_context:pending"
     assert leads(world) == []
 
 

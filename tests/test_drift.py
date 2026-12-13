@@ -15,6 +15,7 @@ from companion.core.stage_planner import (
 from tests.fakes import (
     FakeChatChannel,
     director_answer,
+    journey_check_answer,
     stage_plan_answer,
     understanding_answer,
 )
@@ -164,6 +165,22 @@ def test_the_understand_stage_planner_is_told_to_pull_them_back(
     assert PULL_BACK_NOTE in planner_sees(world)
     assert records(world)[-1] == ("understand", 1, True)
 
+    on_topic = "I used to tease them about never texting first"
+    say(
+        world,
+        on_topic,
+        stage_plan_answer(),
+        check=journey_check_answer(
+            memory_updates={
+                "words": [{"quote": on_topic, "fit": "fits", "part": "the reaction"}]
+            }
+        ),
+        director=director_answer("understand", 1, DRIFTED, drift=True),
+    )
+
+    assert PULL_BACK_NOTE not in planner_sees(world)
+    assert records(world)[-1] == ("understand", 1, False)
+
 
 def test_overwhelmed_mid_journey_goes_casual_with_no_pull_back_or_drift(
     world: World,
@@ -191,7 +208,7 @@ def test_overwhelmed_mid_journey_goes_casual_with_no_pull_back_or_drift(
     assert journey(world, journey_id) == {"status": "active", "brush_offs": 0}
 
 
-def test_the_ask_on_an_understand_explore_step_is_kept_and_judged(
+def test_the_ask_on_an_understand_get_context_step_is_kept_and_judged(
     world: World,
 ) -> None:
     understand_journey(world)
@@ -213,7 +230,7 @@ def test_the_ask_on_an_understand_explore_step_is_kept_and_judged(
 
     assert len(world.chat_model.understand_stage_planner_calls) == planner_calls
     assert ASK_TO_GO_ON_AIM in world.chat_model.calls[-1].instructions
-    assert asks(world) == [{"step": "explore", "raised_by": "zeph"}]
+    assert asks(world) == [{"step": "get_context", "raised_by": "zeph"}]
     assert records(world)[-1] == ("understand", 3, True)
 
 
