@@ -1,6 +1,6 @@
 # 11 — The Understand Stage Planner sees how to use each item
 
-Status: ready-for-agent
+Status: completed
 Type: feature
 Track: A
 Blocked by: 05, 08
@@ -19,9 +19,9 @@ PRD stories: 61, 62, 63, 64
 
 ## Acceptance criteria
 
-- [ ] The planner is shown an item's indicators, components, explanation, examples and look-alike questions; an item without examples shows none and still works (World test)
-- [ ] The Casual Planner's input is unchanged (extend its existing test)
-- [ ] `/run`: with the calibration items (09) loaded, send a friends-chat message on a Journey; the Model Call Log shows the new fields, and paste Zeph's reply under Comments for the owner
+- [x] The planner is shown an item's indicators, components, explanation, examples and look-alike questions; an item without examples shows none and still works (World test)
+- [x] The Casual Planner's input is unchanged (extend its existing test)
+- [x] `/run`: with the calibration items (09) loaded, send a friends-chat message on a Journey; the Model Call Log shows the new fields, and paste Zeph's reply under Comments for the owner
 
 ## Comments
 
@@ -53,3 +53,21 @@ Zeph's reply:
 > That stings. You finally have something good to tell them and it just... lands in silence. Ugh.
 >
 > And "they obviously think I'm boring" — that's a pretty big jump from no reactions on one message, no? I've noticed a thing or two about how this plays out with that group chat for you. Want to hear what I think?
+
+### Decisions
+
+- **A separate Understand formatter, not a flag.** `format_knowledge_for_understand_planner` is the shared `format_knowledge_for_planner` entry plus `describe_how_to_use`; only `core/understand_planner.py` calls it, so Casual, Reflect and Act can't pick the fields up by accident. The new fields aren't added to the Tier field gate (`KnowledgeField`): they are about how the planner uses an item, not what a Tier may get, and every Tier may know anything (ADR-0050).
+- **The look-alike line holds only when Get curious is offered** (review): Share offers only Synthesise and Aware only Conclude, so at those states the planner builds on neither idea until it is clear.
+- `KnowledgeEntry` gains `indicators` and `components` (`KnowledgeComponent`), read in the one shared query, so every reader has them; only the Understand Stage Planner shows them.
+
+## Completion
+
+- Completed: 2026-12-13
+- Evidence per criterion:
+  - Planner shows the fields, an item without examples shows none and still works: `test_the_planner_sees_how_to_use_each_item_and_the_reply_does_not` (`tests/test_understand_stage_knowledge.py`; red before the change, green after; also checks the reply input has none of them); live 08:11 and 08:35 planner calls, where items with no examples showed none and the plan came back fine.
+  - Casual input unchanged: `test_a_seeded_idea_is_offered_and_the_chosen_entry_reaches_the_reply` (`tests/test_knowledge_base.py`) extended; it goes red when the Casual Planner is switched to the Understand formatter (checked, then reverted).
+  - `/run`: Comments above, with Zeph's replies for the owner, on the calibration items now on main.
+- Docs: `docs/message-pipeline/README.md` (How to use each item), `CONTEXT.md` (Knowledge Version), ADR-0051 status line, `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md` (0196 hand-merge steps).
+- Checks: ruff, ruff format and mypy pass; full backend suite 3789 passed (14m56s) after the rebase onto issue 09. No Dashboard changes.
+- For the owner: the planner leaned on one example's wording in the first run (see Comments); issue 07's replay should watch for this.
+- Commit: <merge commit, filled in after the merge>
