@@ -581,6 +581,7 @@ def director_answer(
     reason: str = "Chatting.",
     drift: bool = False,
     direct_ask: bool = False,
+    leave_reason: str | None = None,
 ) -> str:
     """Write a Conversation Director answer.
 
@@ -591,6 +592,8 @@ def director_answer(
         reason: The one-line reason.
         drift: Whether the latest message drifted from the current stage.
         direct_ask: Whether it picks an Act Tier User's Direct ask.
+        leave_reason: For Casual while on a Journey, the reason to leave it,
+            e.g. "asked_to_stop"; None for none.
 
     Returns:
         The answer as JSON.
@@ -602,6 +605,7 @@ def director_answer(
             "direct_ask": direct_ask,
             "reason": reason,
             "drift": drift,
+            "leave_reason": leave_reason,
         }
     )
 

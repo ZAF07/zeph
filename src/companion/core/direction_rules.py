@@ -6,8 +6,9 @@ what happens when it fails, how long a Direction has been held, how a Drift
 is counted and when it pulls the User back or asks whether to go on
 (PRD "Drift"), the Direction a sent Journey Follow-up sets, the one Due
 Journey Zeph should start or carry on at the next Opening, when it is
-overdue, when a commitment follow-up goes before it, and the Held Journey:
-the Journey kept open while code goes Casual because they are upset.
+overdue, when a commitment follow-up goes before it, the Held Journey:
+the Journey kept open while code goes Casual because they are upset, and
+when a reply to Zeph's Journey talk stays on its Journey.
 """
 
 import json
@@ -102,6 +103,20 @@ NO_FORMULATION_NAMES: Mapping[JourneyStage, str] = {
 }
 DIRECT_ASK_JOURNEY_DIRECTIONS = frozenset({Direction.UNDERSTAND, Direction.ACT})
 JOURNEY_ANSWER = "journey"
+LEAVE_REASONS = frozenset(
+    {
+        "asked_to_stop",
+        "not_now",
+        "said_no",
+        "urgent_new_topic",
+        "strong_new_moment",
+        "lead_waiting",
+    }
+)
+KEPT_ON_JOURNEY_REASON = (
+    "Their message carries on the Journey's talk and no reason to leave it "
+    "was named: the Journey is kept."
+)
 STAGE_DIRECTIONS: Mapping[JourneyStage, Direction] = {
     JourneyStage.UNDERSTAND: Direction.UNDERSTAND,
     JourneyStage.REFLECT: Direction.REFLECT,
@@ -203,6 +218,8 @@ class DirectionChoice:
         drift: Whether the Director said the latest message drifted from the
             current Journey's stage.
         direct_ask: Whether it answers an Act Tier User's Direct ask.
+        leave_reason: For Casual, the reason the Director named for leaving
+            the Journey under way, one of `LEAVE_REASONS`; None for none.
     """
 
     direction: Direction
@@ -210,6 +227,7 @@ class DirectionChoice:
     reason: str
     drift: bool = False
     direct_ask: bool = False
+    leave_reason: str | None = None
 
 
 @dataclass(frozen=True)
@@ -710,6 +728,47 @@ def reached_natural_stop(
     )
 
 
+def hold_on_journey_talk(
+    choice: DirectionChoice,
+    current: DirectionRecord | None,
+    listed: Sequence[ListedJourney],
+    natural_stop: bool,
+) -> DirectionChoice:
+    """Keep the Journey under way when the Director goes Casual with no reason to leave.
+
+    While the current Direction is a Journey, their message replies to or
+    carries on Zeph's Journey talk unless the Director names a reason to
+    leave it (`LEAVE_REASONS`): asking what Zeph meant or adding to the
+    same story is never a reason to go Casual (grill Q16, ADR-0051).
+
+    Args:
+        choice: The Direction the Director picked.
+        current: The Conversation's latest Direction record; None for none.
+        listed: The Journeys the Director may pick.
+        natural_stop: Whether a Journey reached a natural stop in this
+            Conversation, after which the chat may go Casual.
+
+    Returns:
+        The current Journey's Direction when the choice is Casual with no
+        reason to leave, the current Direction is a Journey still listed
+        and no natural stop was reached; the choice otherwise. A Direct
+        ask is never changed.
+    """
+    if (
+        choice.direction != Direction.CASUAL
+        or choice.leave_reason is not None
+        or natural_stop
+        or current is None
+        or current.direct_ask
+        or current.journey_id is None
+        or current.journey_id not in {item.journey_id for item in listed}
+    ):
+        return choice
+    return DirectionChoice(
+        current.direction, current.journey_id, KEPT_ON_JOURNEY_REASON, choice.drift
+    )
+
+
 def ongoing_journey_id(current: DirectionRecord | None) -> UUID | None:
     """Find the Journey under way: the current Direction's, or the one it holds.
 
@@ -917,7 +976,8 @@ def read_director_choice(
             Tier User's.
 
     Returns:
-        The choice, with "drift" true only when the answer says so; None
+        The choice, with "drift" true only when the answer says so and, for
+        Casual, the reason to leave a Journey when it is a known one; None
         when it can't be read, names no known Direction, picks a Direct ask
         it wasn't offered, picks a Journey it wasn't shown, or names a
         stage other than the Journey's. A Direct ask answered with
@@ -940,7 +1000,14 @@ def read_director_choice(
         return None
     direction = Direction(raw_direction)
     if direction == Direction.CASUAL:
-        return DirectionChoice(Direction.CASUAL, None, reason, drift)
+        leave_reason = parsed.get("leave_reason")
+        return DirectionChoice(
+            Direction.CASUAL,
+            None,
+            reason,
+            drift,
+            leave_reason=leave_reason if leave_reason in LEAVE_REASONS else None,
+        )
     if parsed.get("direct_ask") is True:
         if not may_direct_ask or direction != Direction.ACT:
             return None

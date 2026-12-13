@@ -434,7 +434,12 @@ def test_a_strong_moment_during_a_stage_reply_goes_casual_and_sets_the_lead(
     say(world, "about that thing with Dave", stage_plan_answer("Ask about Dave."))
     assert directions(world)[-1]["direction"] == "understand"
     world.chat_model.script_director(
-        director_answer("casual", None, "A strong new moment: not about the Journey.")
+        director_answer(
+            "casual",
+            None,
+            "A strong new moment: not about the Journey.",
+            leave_reason="strong_new_moment",
+        )
     )
 
     share_the_moment(world)

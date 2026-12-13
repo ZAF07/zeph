@@ -166,7 +166,7 @@ Get context ──(enough scope to say it)──▶ Share ──(yes, and heard 
 - It owns the current Journey (one per Conversation), the Due Journey pick (moved from today's code), starting, inviting, rests, Inconclusive and the weekly cap.
 - **Before planning,** it runs the **Journey check**: one model call (Sonnet, its own prompt, model and Model Call Log step). It is shown the state, its Exit criteria, the Journey memory, the Formulation and the recent messages. It answers `{state_change, memory_updates}`. Code applies it. A quote is kept only when it is word for word in the User's messages, as today.
 - **After the reply is sent,** it records what was sent: questions move from queued to asked, knowledge offered is logged, and Share is marked shared.
-- The **Director** still picks Casual, Journey or safety. The Journey Manager tells it which Journey is current.
+- The **Director** still picks Casual, Journey or safety. The Journey Manager tells it which Journey is current. While a Journey is current, a reply to its talk stays on it: the Director goes Casual only for a named reason (`leave_reason`: stop, not now, a no, something urgent, a strong new moment, a waiting Lead), else code keeps the Journey (grill Q16).
 
 **Understand Stage Planner** (changed):
 

@@ -22,3 +22,63 @@ PRD stories: 32, 59
 - [ ] Script tested as `tests/test_moment_to_journey_measures.py` is
 - [ ] Baseline pasted under Comments
 - [ ] Replay written to `.scratch/journey-manager/replay/REPLAY.md` for the owner
+
+## Comments
+
+### Baseline (13 Dec 2026, ~16:45 SGT, Asia/Singapore)
+
+`uv run python -m scripts.measure_journey_manager --since 2026-11-29`, read-only over `ssh zeph-deploy`. Prod is at migration 0188, so none of this release is live: these are the two weeks before release. Weeks start Monday in each User's time zone (all three Users are on UTC+8: Asia/Singapore or Asia/Kuala_Lumpur). Stage Plans only exist from the week of 7 Dec, so the week of 30 Nov has no rows.
+
+**Understand replies that only asked / built on knowledge** (plans that got a reply):
+
+| User | Time zone | Week from | Only asked | Built on knowledge | Understand replies |
+|---|---|---|---|---|---|
+| Drey | Asia/Kuala_Lumpur | 2026-12-07 | 1 | 0 | 7 |
+| Fauziah | Asia/Singapore | 2026-12-07 | 14 | 0 | 21 |
+| zaf | Asia/Singapore | 2026-12-07 | 35 | 2 | 53 |
+
+**Knowledge rule (ok / retried / web / fallback):** n/a for every User (plans before release don't have it). Understand replies: Drey 7, Fauziah 21, zaf 53 (re-run after the review fixes, which count replies, not every plan).
+
+**Journey questions asked twice:** n/a (prod has no `journey_questions` table yet).
+
+**Understand Journey ends:**
+
+| User | Time zone | Week from | Aware | Revised | Rejected | Inconclusive | Paused |
+|---|---|---|---|---|---|---|---|
+| zaf | Asia/Singapore | 2026-12-07 | 0 | 1 | 0 | n/a | 0 |
+
+**Understand turns per state** (old names: Validate became Explore it together):
+
+| User | Time zone | Week from | State | Turns | Journeys |
+|---|---|---|---|---|---|
+| Drey | Asia/Kuala_Lumpur | 2026-12-07 | explore | 7 | 1 |
+| Fauziah | Asia/Singapore | 2026-12-07 | share | 2 | 1 |
+| Fauziah | Asia/Singapore | 2026-12-07 | validate | 19 | 1 |
+| zaf | Asia/Singapore | 2026-12-07 | share | 3 | 1 |
+| zaf | Asia/Singapore | 2026-12-07 | validate | 50 | 1 |
+
+**Knowledge offered that landed:** n/a (prod has no `journey_knowledge_offered` table yet).
+
+Read: before release, 50 of 81 Understand replies only asked and 2 were built on knowledge; Validate (now Explore it together) held 69 of 74 turns past Get context, on 2 Journeys.
+
+### Replay, first run, stopped early: the Observe loophole (13 Dec 2026, 16:45–17:08 SGT)
+
+Owner approved the spend (both chats, prod's models: Sonnet for the Journey check, the Understand planner and the reply; about $5). Kit in `.scratch/journey-manager/replay/` (seeded look-alike User "Sam", Asia/Singapore, Journey at Explore it together with empty Journey memory, as the release migrations leave a live Journey; Zeph's 17:31 question in an open Conversation).
+
+Stopped after turn 12 of 23 ($2.48 spent, about $0.21 per reply). Of the 11 replies with a plan: 3 built on an item (Explain 16:50, Reframe 16:54, Reframe 17:03), 1 on a web source (Explain 17:05), 2 Get curious, 1 Synthesise, and **4 Observe with no item**, two of which read into their words with no knowledge behind them:
+
+- 16:58 "That sounds more like a rule you landed on than something you actually feel."
+- 16:59 "It looks like you stopped waiting on them, which might be how you keep these friendships going…"
+
+That is explaining from the model's own reasoning (ADR-0051). Another session raised it; the owner confirmed it here: **do it in issue 07** (grill Q15). Built (commit 2ab963ed): the plan's `interprets` flag; `explains_without_knowledge` counts an interpreting plan as explaining in any Move; the fallback turns it off; Observe's how-to and the planner prompt say so (migration 0197, reloaded unless edited; hand-merge steps in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`). Test: `test_an_explaining_plan_with_no_item_is_asked_again_and_the_second_is_used[Observe that interprets]`, red without the change and green with it. The replay is run again from the start on a fresh User (`journey-manager-2`).
+
+Also seen in run 1, turn 1: Zeph asked the 17:31 question again ("Short version is plenty…"). The seeded Journey memory didn't hold it, as it won't for a Journey live at release: questions asked before release aren't in memory.
+
+### Replay, second run, stopped early: the Observe fix held; Journey talk leaked to Casual (13 Dec 2026, 17:14–17:27 SGT)
+
+Fresh User `journey-manager-2`, same kit, after the Observe fix. The owner stopped it after about 9 turns ($1.43) to save spend, since a final shorter run follows. What it showed:
+
+- **The Observe fix held:** Observe plans had `interprets` false and only linked; the reading came as Reframes built on items (17:18 "Three kinds of friendship", 17:22 "Dichotomy of control"), which fit the moment, stayed true to the items and didn't name them. Every Understand plan met the rule `ok`.
+- **A new leak, through the Director:** at 17:20:15 "What do you mean? / And yes of course / He's ALWAYS been like that / The few times he actually reaches out was during Covid", a reply to Zeph's Journey reply, went Casual ("mid-topic and waiting on Zeph, not an Opening… the Due Journey waits"). The Casual plan (Offer a perspective) did use an item ("Three kinds of friendship", correcting the other session's "no item"), but the reply added a reading the item doesn't give: "the part that seems to sting isn't really the shallow chat. It's the 'ALWAYS'… That's just my read." Casual has no knowledge rule.
+
+Another session raised it; the owner confirmed here: **fix the Director in issue 07** (grill Q16), then a final half-length replay once issue 10 merged. Built: the Director names `leave_reason` when it goes Casual while on a Journey; `hold_on_journey_talk` keeps the Journey when it names none (not after a natural stop, on a Direct ask, or when the Journey isn't listed); prompt lines (Openings are only for starting a Journey); migration 0198 reloads the Director prompt (prod's is the seed). Test: `tests/test_journey_manager.py::test_casual_turns_leave_the_journey_alone_and_going_on_plans_from_its_state` now sends "What do you mean?" with a Casual pick and no reason (kept on the Journey, planner called) and "can we stop this for now" with `asked_to_stop` (Casual). Red with the rule switched off, green with it. Six existing tests that went Casual mid-Journey now name their reason (`said_no`, `strong_new_moment`, `not_now`).

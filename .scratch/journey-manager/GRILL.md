@@ -185,6 +185,13 @@ The replay of the owner's 11 Dec chat (first run, 16:46–17:08 SGT) showed Obse
 - **Observe stays the plain link:** "you said X before, and now Y", "that's the second time the effort only went one way".
 - **How (decided by Claude):** the planner's form says `interprets` (true / false), and `explains_without_knowledge` counts an interpreting plan as explaining. It's a plan field, not a Move setting, so a reading slipped into Get curious is caught too. The fallback turns `interprets` off. Observe's "how to do it" and the planner prompt say so (migration 0197, reloaded unless edited; prod's prompt is Admin-edited, so hand-merge steps are in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`).
 
+### Q16. Replies to Journey talk going Casual — decided (owner, 13 Dec 2026, during issue 07's replay)
+
+The second replay run (17:20 SGT) sent "What do you mean? / And yes of course / He's ALWAYS been like that / The few times he actually reaches out was during Covid", a reply to Zeph's Journey reply, to Casual: the Director read it as "mid-topic and waiting on Zeph, not an Opening… the Due Journey waits". The Casual plan used an item ("Three kinds of friendship"), but the reply added its own reading ("the part that seems to sting isn't really the shallow chat. It's the 'ALWAYS'… That's just my read"), and Casual has no knowledge rule.
+
+- **Decided (owner):** fix the Director; the knowledge rule for Casual stays out of scope. While a Journey is current, a message that replies to or carries on Zeph's Journey talk (asks what Zeph meant, answers, adds to the same story) is Journey, never Casual. Casual is for a real change of topic, small talk or care (Q8: "Morning, I'm sick today" goes Casual; "Nah I'm good to go on" goes Journey).
+- **How (decided by Claude):** the Director's answer names `leave_reason` when it goes Casual while on a Journey, one of: asked to stop, not now, said no, urgent new topic, strong new moment, Lead waiting (the reasons its prompt already allowed). `hold_on_journey_talk` keeps the current Journey when a Casual pick names none, except after a natural stop, on a Direct ask, or when the Journey is no longer listed. The prompt says Openings are only for starting a Journey (migration 0198; prod's Director prompt is the seed, so it reloads).
+
 ## Next (part 2)
 
 ADR-0051, `CONTEXT.md`, the PRD and the issues README updated; issues 08–11 written; 07's Blocked by updated.

@@ -11,6 +11,7 @@ from sqlalchemy import text
 from companion.adapters.postgres.repositories import build_postgres_repositories
 from companion.core.direction_rules import (
     DUE_NOTE,
+    KEPT_ON_JOURNEY_REASON,
     NATURAL_STOP_NOTE,
     OVERWHELMED_REASON,
 )
@@ -311,7 +312,28 @@ def test_casual_turns_leave_the_journey_alone_and_going_on_plans_from_its_state(
     )
     assert journey_asks(world) == 1
 
-    chat(world, "anyway, soup time", director_answer("casual", None, "Moved on."))
+    chat(
+        world,
+        "What do you mean?",
+        director_answer("casual", None, "Mid-topic, waiting on Zeph."),
+        stage_plan_answer("Say plainly what Zeph meant."),
+    )
+
+    assert "understand_stage_planner" in latest_turn(world)
+    kept = directions(world)[-1]
+    assert (kept["direction"], kept["journey_id"], kept["reason"]) == (
+        "understand",
+        journey_id,
+        KEPT_ON_JOURNEY_REASON,
+    )
+
+    chat(
+        world,
+        "can we stop this for now",
+        director_answer(
+            "casual", None, "They want to stop.", leave_reason="asked_to_stop"
+        ),
+    )
 
     assert "understand_stage_planner" not in latest_turn(world)
-    assert journey_asks(world) == 1
+    assert directions(world)[-1]["direction"] == "casual"

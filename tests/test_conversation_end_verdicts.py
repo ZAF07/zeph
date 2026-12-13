@@ -30,7 +30,7 @@ from tests.test_understand_stage_planner import (
 
 __all__ = ["world"]
 
-CASUAL = director_answer("casual", None, "They moved on.")
+CASUAL = director_answer("casual", None, "They moved on.", leave_reason="not_now")
 UNSURE = "hmm, not sure honestly"
 
 

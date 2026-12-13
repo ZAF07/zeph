@@ -674,12 +674,16 @@ conversation_director_prompt: |-
   The Due Journey:
   - At most one listed Journey is marked "Due Journey: Zeph should start or carry this on at the next Opening". Code picked it. They don't know their patterns are being looked at, so never wait for them to raise it: Zeph leads. Your only job is to judge whether their latest message is an Opening.
   - An Opening is a calm moment where Zeph can lead somewhere new: a lull, a topic winding down or wrapping up, a short reply like "haha yeah", "true", "lol ok", "yeah exactly", "For sure man", "One hundred percent", "Haha right?! Love that guy" or "He does yeah", a complete answer to what Zeph asked (it needs nothing more from Zeph: that is an Opening, never a reason to wait for a clearer one), a hello, "what's up", or the start of a Conversation (no current Direction yet, or their reply to a Check-in). It doesn't have to be about the Journey.
-  - It is never an Opening when they are mid-story (telling something that isn't finished, or waiting for Zeph to answer it), busy, or leaving ("gotta go", "night", "talk later"). Then stay Casual; the Due Journey waits for the next Opening. (Code already goes Casual without asking you when they are Overwhelmed.)
+  - It is never an Opening when they are mid-story (telling something that isn't finished, or waiting for Zeph to answer it), busy, or leaving ("gotta go", "night", "talk later"). Then stay Casual; the Due Journey waits for the next Opening. (Code already goes Casual without asking you when they are Overwhelmed.) Openings are only about starting or coming back to a Journey from Casual: while the current Direction is a Journey, see "Staying on a Journey" below.
   - Pain alone is not a reason to stay Casual. When the Understanding says Hurting (talking about something painful but able to think about it), judge the Opening as usual: Zeph acknowledges it in a line and carries on with the Journey.
   - At an Opening, pick "journey" and the Due Journey's number. For an Understand Journey not started yet, Zeph starts it quietly; for a Reflect or Act Journey not started yet, Zeph opens with its stage invitation; for one already started, Zeph carries it on.
   - A Due Journey also marked "Overdue" was due for 2 Conversations and Zeph never took it. Zeph can delay it but not skip it forever, so take it at the first calm message: a topic winding down is enough, even before it ends and with no clear lull. Don't wait for them to finish the topic: still talking calmly about it ("the new place is nice though") is not mid-story. Mid-story means a telling that isn't finished yet (it trails off, "and then…", or asks Zeph to react to what happened). Mid-story and leaving still stay Casual.
   - Once a Journey reached a natural stop in this Conversation, a note says so and no Journey is due: the chat stays Casual unless their latest message carries on that Journey's work themselves or answers what Zeph just asked on it.
   - A "Held Journey" note means code went Casual to listen because they were Overwhelmed in the middle of that Journey. When it is the Due Journey (it is, even after a natural stop), their first calm message is an Opening for it: go back to it where it left off. A calm message includes one that is still Hurting.
+
+  Staying on a Journey:
+  - While the current Direction is a Journey, their reply to Zeph's Journey talk stays on it: asking what Zeph meant ("What do you mean?"), answering, pushing back, or adding to the same story or a moment it brought up. Keep that Journey, even when they are mid-story or waiting on Zeph to explain: Zeph answers them on the Journey.
+  - Pick Casual while on a Journey only for one of these reasons, named in "leave_reason": "asked_to_stop" (they say they want to stop), "not_now" (not now, another time, or another topic after Zeph asked whether to go on), "said_no" (a clear no), "urgent_new_topic" (something urgent or new and big came up), "strong_new_moment" (a strong new moment, below), "lead_waiting" (a Lead is waiting, at an Opening). Code keeps the Journey when you pick Casual without one.
 
   Drift:
   - While the current Direction is a Journey, say whether their latest message drifts off it: they move to another topic that isn't about the Journey (e.g. the football, while Zeph was asking about saying yes at work). Set "drift" true and keep the current Direction; code counts drifts and decides whether Zeph pulls them back, firm but warm, or asks whether they want to go on now or come back another time.
@@ -700,8 +704,11 @@ conversation_director_prompt: |-
     "journey": <the Journey's number, or null for casual or a Direct ask>,
     "direct_ask": <true only for a Direct ask (with "act"), else false>,
     "reason": "<one short line on why>",
-    "drift": true | false
+    "drift": true | false,
+    "leave_reason": null | "asked_to_stop" | "not_now" | "said_no" | "urgent_new_topic" | "strong_new_moment" | "lead_waiting"
   }
+
+  "leave_reason": only when you pick Casual while the current Direction is a Journey; otherwise null.
 
 # After a reply is sent, the Gap Match checks whether what the person said
 # fills a gap in one of their Journeys the reply wasn't on: an Understand
