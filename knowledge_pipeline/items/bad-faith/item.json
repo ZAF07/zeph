@@ -80,6 +80,47 @@
         "looked_like": "Small moments of going along, letting a role, a rule or other people settle things, can repeat in thought and action until that feels like the natural way to be. One philosopher argues such a habit gains its own weight, so it can change, but often only slowly.",
         "fact_check_id": "FC-026"
       }
+    ],
+    "examples": [
+      {
+        "move": "Get curious",
+        "user": "I have to stay at this job. I mean, I could go freelance or take the offer from my old team, but I just have to stay.",
+        "good": "Before anything else, what's holding you there? Money, people relying on you, or other things can be real limits, and they count. A thought to take or leave: for some people, 'I have to' also lifts the weight of choosing and being answerable for it. Which parts of staying feel truly fixed to you, and which feel more open?",
+        "bad": "You do have a choice, you just listed two. 'I have to' is an excuse so you don't have to decide.",
+        "why": "The good reply asks about the real limits first, then offers the weight of choosing as a possible why and lets them sort it; the bad one calls it an excuse and skips what may really hold them."
+      },
+      {
+        "move": "Explain",
+        "user": "I'm just not an organised person, that's who I am. Honestly I'd love to stop missing bills though.",
+        "good": "Is anything making this genuinely harder for you, like health or how much is on your plate? That counts. One way of seeing it: calling a habit 'who I am' can make it feel settled, as if there's nothing left to decide. Have there been times you've kept on top of bills, and if so, what was different then?",
+        "bad": "Saying 'that's who I am' is a cop-out. Nobody is born disorganised, you're choosing this.",
+        "why": "The good reply checks for real limits, then offers how a fixed label can make a habit feel settled, as a possibility, and asks about their own life; the bad one blames them and says they chose it."
+      },
+      {
+        "move": "Observe",
+        "user": "A good son has to move back home and take over the shop. Dad's always said so. I'd rather keep my life here but that's not how it works.",
+        "good": "I notice 'a good son has to' is doing the deciding there, while you've also said you'd rather keep your life where you are. What's going on at home that makes this feel needed? Family duties can be very real, and some people take them on fully as their own. For others, letting a role make the call means not having to stand behind the decision themselves. Which of those feels closer for you?",
+        "bad": "You're living for your dad's expectations instead of being authentic. You need to live your own life.",
+        "why": "The good reply notices the role doing the deciding, asks about the real situation at home and leaves room that the duty may be truly theirs; the bad one calls them inauthentic and tells them what a good life is."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What's weighing on you more here: whether any of this means anything, or a choice in front of you and what to do about it?",
+        "tells_apart_from": "the absurd (Camus)"
+      },
+      {
+        "question": "When you think about changing this, what comes up more: a sense that nothing you do makes any difference, the weight of making the choice, or a mix?",
+        "tells_apart_from": "learned helplessness"
+      },
+      {
+        "question": "What's on your mind more here: facts that might point to something you'd rather not believe, or a choice that might be yours to make?",
+        "tells_apart_from": "self-deception in psychology"
+      },
+      {
+        "question": "When you follow this role or custom, what is it like for you: something you value and would pick again, something that decides for you, or a mix?",
+        "tells_apart_from": "going along with a role or custom"
+      }
     ]
   },
   "links": {},
@@ -834,6 +875,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T02:10:46.320296+00:00"
+    "approved_at": "2026-12-13T08:37:52.402981+00:00"
   }
 }

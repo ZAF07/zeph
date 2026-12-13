@@ -66,7 +66,48 @@
         "fact_check_id": "FC-016"
       }
     ],
-    "content": {}
+    "content": {},
+    "examples": [
+      {
+        "move": "Challenge",
+        "user": "Gave my presentation today. Stumbled on one slide, so the whole thing was a disaster.",
+        "good": "A clear 'it went well' or 'it was a disaster' can feel more solid than a messy middle, but most results are partly good. Apart from that one slide, how did the rest of it go?",
+        "bad": "You're catastrophising. I'm sure it went fine.",
+        "why": "The good reply teaches why two boxes feel solid and asks about the rest; the bad one mislabels them and says it went fine without knowing."
+      },
+      {
+        "move": "Reframe",
+        "user": "Had a doughnut at lunch, so I've blown my diet. Might as well get a takeaway tonight.",
+        "good": "It can feel as if one slip moves the whole day into the 'failed' box, and once it's there the rest of the plan stops seeming worth it. If lunch were one part of the day rather than the verdict on it, how would tonight look?",
+        "bad": "One doughnut won't hurt. Thinking like this is why diets fail and people put the weight back on.",
+        "why": "The good reply shows how one slip can tip the whole plan into 'failed' and offers another way to see it; the bad one claims this thinking causes weight regain, which the item does not hold."
+      },
+      {
+        "move": "Get curious",
+        "user": "My friend didn't turn up to my gig. I thought she was a good friend but I guess not.",
+        "good": "When someone lets us down, it can feel like they have to move from the 'good' box to the 'bad' one, with nothing in between. Her not coming may really matter, too. How does this one time sit next to the rest of what you know of her?",
+        "bad": "That's black-and-white thinking. Nobody is all good or all bad.",
+        "why": "The good reply explains the pull to move her into one box, leaves room that the let-down matters, and asks about the rest; the bad one names the idea and lectures."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "When this happens, what's the thought more like: that this one thing was a total failure, that it will keep happening again and again, or a bit of both?",
+        "tells_apart_from": "overgeneralization"
+      },
+      {
+        "question": "What's on your mind more: how badly this one went, what might go wrong next because of it, or both about the same?",
+        "tells_apart_from": "catastrophising"
+      },
+      {
+        "question": "When something you do falls short, what takes the hit: how you see that one result, how you see yourself as a person, or both?",
+        "tells_apart_from": "perfectionism"
+      },
+      {
+        "question": "Which is this more like: a choice where you have to pick one side, like taking a job or not, or a result or a person you're judging, where there could be degrees?",
+        "tells_apart_from": "a choice that really is two-way"
+      }
+    ]
   },
   "links": {},
   "sources": [
@@ -632,6 +673,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T02:13:22.398196+00:00"
+    "approved_at": "2026-12-13T08:37:52.402981+00:00"
   }
 }

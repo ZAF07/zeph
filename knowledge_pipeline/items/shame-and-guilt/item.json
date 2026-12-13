@@ -66,7 +66,44 @@
         "fact_check_id": "FC-030"
       }
     ],
-    "content": {}
+    "content": {},
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "I sent the wrong file to a client today. I'm such an idiot. I can't face my manager tomorrow.",
+        "good": "When a mistake lands as 'I'm an idiot' rather than 'I sent the wrong file', it can feel like the problem is you, and then the pull is to hide rather than fix it. Does the mix-up itself feel like something that could still be sorted, or not really?",
+        "bad": "That's shame talking. Shame is toxic and guilt is the healthy one, so try to feel guilty instead.",
+        "why": "The good reply teaches why blaming the whole self pulls toward hiding and checks whether the harm feels fixable; the bad one names the feeling and repeats the guilt-good, shame-bad myth."
+      },
+      {
+        "move": "Reframe",
+        "user": "My dad got ill while I was away on a work trip. I feel so guilty, I should have been there.",
+        "good": "Guilt usually pushes us to put something right. When it's about something we couldn't control, there may be nothing to repair, so it can have nowhere to go. As you see it now, how much of what happened was in your hands?",
+        "bad": "Guilt is a healthy feeling, it shows you care. Let it push you to be there more next time.",
+        "why": "The good reply offers why guilt with nothing to repair can linger and asks how much was in their control; the bad one praises the guilt as healthy when it may not be."
+      },
+      {
+        "move": "Get curious",
+        "user": "Got really drunk at a party and said something nasty to a friend. I can't tell anyone about this, I just want to hide.",
+        "good": "Wanting to hide often comes when something feels like proof about who you are, not just about one night. When you think about it now, what's louder: 'I said a nasty thing', 'I'm a nasty person', or something else?",
+        "bad": "You were drunk, it doesn't count. Everyone says stupid things at parties.",
+        "why": "The good reply explains why hiding goes with blaming who you are and asks which it is for them; the bad one waves away what is weighing on them."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "How does it sit with you now: a cringe about how you came across, a bad feeling about who you are, or regret about something you did and want to put right?",
+        "tells_apart_from": "embarrassment"
+      },
+      {
+        "question": "Where does the blame land for you: on you and what you did, on what someone else did to you, or a mix?",
+        "tells_apart_from": "humiliation"
+      },
+      {
+        "question": "When did this feeling start: after this one thing happened, or is it how you've felt about yourself for a long time, whatever happens?",
+        "tells_apart_from": "low self-esteem"
+      }
+    ]
   },
   "links": {},
   "sources": [
@@ -871,6 +908,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T02:34:58.852109+00:00"
+    "approved_at": "2026-12-13T08:37:52.402981+00:00"
   }
 }
