@@ -15,7 +15,7 @@
 # built on a knowledge item (ADR-0051). It is false when left out. A Move with
 # `journeys_only: true` is made only on Journeys: the Casual Planner never
 # offers it. It is false when left out. Each Understand state offers its own
-# Moves (moves_get_context and the other state settings); on a Journey, Get
+# Moves (understand_get_context_moves and the other state settings); on a Journey, Get
 # curious is how Zeph asks.
 
 - name: Calm

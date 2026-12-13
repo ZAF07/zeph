@@ -269,10 +269,12 @@ UNDERSTAND_STAGE_PLANNER_THINKING = Setting(
     "understand_stage_planner_thinking", read_on_off
 )
 UNDERSTAND_STAGE_PLANNER_PROMPT = Setting("understand_stage_planner_prompt", read_text)
-MOVES_GET_CONTEXT = Setting("moves_get_context", read_text_list)
-MOVES_SHARE = Setting("moves_share", read_text_list)
-MOVES_EXPLORE_TOGETHER = Setting("moves_explore_together", read_text_list)
-MOVES_AWARE = Setting("moves_aware", read_text_list)
+UNDERSTAND_GET_CONTEXT_MOVES = Setting("understand_get_context_moves", read_text_list)
+UNDERSTAND_SHARE_MOVES = Setting("understand_share_moves", read_text_list)
+UNDERSTAND_EXPLORE_TOGETHER_MOVES = Setting(
+    "understand_explore_together_moves", read_text_list
+)
+UNDERSTAND_AWARE_MOVES = Setting("understand_aware_moves", read_text_list)
 REFLECT_STAGE_PLANNER_MODEL = Setting("reflect_stage_planner_model", read_text)
 REFLECT_STAGE_PLANNER_THINKING = Setting("reflect_stage_planner_thinking", read_on_off)
 REFLECT_STAGE_PLANNER_PROMPT = Setting("reflect_stage_planner_prompt", read_text)
@@ -1680,8 +1682,8 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         ),
     ),
     EditableSetting(
-        MOVES_GET_CONTEXT.key,
-        "Moves: Understand, Get context",
+        UNDERSTAND_GET_CONTEXT_MOVES.key,
+        "Moves for Understand, Get context",
         SettingKind.TEXT_LINES,
         max_length=500,
         hint=(
@@ -1691,8 +1693,8 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         ),
     ),
     EditableSetting(
-        MOVES_SHARE.key,
-        "Moves: Understand, Share",
+        UNDERSTAND_SHARE_MOVES.key,
+        "Moves for Understand, Share",
         SettingKind.TEXT_LINES,
         max_length=500,
         hint=(
@@ -1702,8 +1704,8 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         ),
     ),
     EditableSetting(
-        MOVES_EXPLORE_TOGETHER.key,
-        "Moves: Understand, Explore it together",
+        UNDERSTAND_EXPLORE_TOGETHER_MOVES.key,
+        "Moves for Understand, Explore it together",
         SettingKind.TEXT_LINES,
         max_length=500,
         hint=(
@@ -1713,8 +1715,8 @@ EDITABLE_SETTINGS: tuple[EditableSetting, ...] = (
         ),
     ),
     EditableSetting(
-        MOVES_AWARE.key,
-        "Moves: Understand, Aware",
+        UNDERSTAND_AWARE_MOVES.key,
+        "Moves for Understand, Aware",
         SettingKind.TEXT_LINES,
         max_length=500,
         hint=(

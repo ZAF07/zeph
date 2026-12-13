@@ -146,19 +146,19 @@ const settings: AdminSettings = {
     3,
     "When a User brushes a Journey off twice, it rests this many days, then Zeph brings it up again itself.",
   ),
-  moves_get_context: seeded(
+  understand_get_context_moves: seeded(
     ["Get curious", "Observe", "Explain", "Reframe"],
     "The Moves the Understand Stage Planner may make at Get context.",
   ),
-  moves_share: seeded(
+  understand_share_moves: seeded(
     ["Synthesise"],
     "The Moves the Understand Stage Planner may make at Share.",
   ),
-  moves_explore_together: seeded(
+  understand_explore_together_moves: seeded(
     ["Explain", "Reframe", "Challenge"],
     "The Moves the Understand Stage Planner may make at Explore it together.",
   ),
-  moves_aware: seeded(
+  understand_aware_moves: seeded(
     ["Conclude"],
     "The Move the reply that sums up Aware leads with.",
   ),
@@ -528,10 +528,10 @@ describe("PlatformSettingsForm", () => {
     renderWithQueries(<PlatformSettingsForm />);
     await expandAllGroups(user);
     expect(
-      await screen.findByLabelText(/Moves: Understand, Share/),
+      await screen.findByLabelText(/Moves for Understand, Share/),
     ).toHaveValue("Synthesise");
     const moves = screen.getByLabelText(
-      /Moves: Understand, Explore it together/,
+      /Moves for Understand, Explore it together/,
     );
     expect(moves).toHaveValue("Explain\nReframe\nChallenge");
 
@@ -539,7 +539,12 @@ describe("PlatformSettingsForm", () => {
     await user.click(screen.getByRole("button", { name: "Save settings" }));
 
     expect(apiClient.updateAdminSettings).toHaveBeenCalledWith({
-      moves_explore_together: ["Explain", "Reframe", "Challenge", "Observe"],
+      understand_explore_together_moves: [
+        "Explain",
+        "Reframe",
+        "Challenge",
+        "Observe",
+      ],
     });
   });
 

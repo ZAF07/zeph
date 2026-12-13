@@ -100,13 +100,16 @@ const invitationLineFields: TextField[] = [
  * Planner may make, one Move name per line.
  */
 const stageMoveFields: TextField[] = [
-  { key: "moves_get_context", label: "Moves: Understand, Get context" },
-  { key: "moves_share", label: "Moves: Understand, Share" },
   {
-    key: "moves_explore_together",
-    label: "Moves: Understand, Explore it together",
+    key: "understand_get_context_moves",
+    label: "Moves for Understand, Get context",
   },
-  { key: "moves_aware", label: "Moves: Understand, Aware" },
+  { key: "understand_share_moves", label: "Moves for Understand, Share" },
+  {
+    key: "understand_explore_together_moves",
+    label: "Moves for Understand, Explore it together",
+  },
+  { key: "understand_aware_moves", label: "Moves for Understand, Aware" },
   { key: "reflect_stage_moves", label: "Moves for the Reflect stage" },
   { key: "act_stage_moves", label: "Moves for the Act stage" },
 ];

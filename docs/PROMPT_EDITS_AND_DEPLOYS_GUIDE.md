@@ -889,8 +889,8 @@ What changes after the deploy: approved items may carry the two fields (the pipe
 
 What it does by itself:
 
-- Adds five Moves, last on the Moves page: **Observe, Synthesise, Explain, Challenge, Conclude**. Explain and Challenge have "Explains" ticked. All five have the new **"Journeys only"** tick, so a Casual reply never offers them. A Move you already have under one of those names (any case) is left as you wrote it and gets no tick: tick "Journeys only" on it yourself if Casual shouldn't use it.
-- Four new settings in Platform Settings, one per state: **Moves: Understand, Get context** (Get curious, Observe, Explain, Reframe), **Share** (Synthesise), **Explore it together** (Explain, Reframe, Challenge, Observe, Synthesise, Get curious) and **Aware** (Conclude). On a Journey, Get curious is how Zeph asks. The reply that sums up Aware leads with the first Move under Aware. The old "Moves for the Understand stage" setting is no longer read; its row stays, unused.
+- Adds five Moves, last on the Moves page: **Observe, Synthesise, Explain, Challenge, Conclude**. Explain and Challenge have "Explains" ticked. All five have the new **"Journeys only"** tick, so a Casual reply never offers them. A Move you already have under one of those names (any case) is left as you wrote it and gets no tick: tick "Journeys only" on it yourself if Casual shouldn't use it, and "Explains" on an Explain or Challenge.
+- Four new settings in Platform Settings, one per state: **Moves for Understand, Get context** (Get curious, Observe, Explain, Reframe), **Share** (Synthesise), **Explore it together** (Explain, Reframe, Challenge, Observe, Synthesise, Get curious) and **Aware** (Conclude). On a Journey, Get curious is how Zeph asks. The reply that sums up Aware leads with the first Move under Aware. The old "Moves for the Understand stage" setting is no longer read; its row stays, unused (prod's, checked read-only on 13 Dec 2026, is still the seed list, so no edit of yours is lost).
 - The planner is no longer sent back for asking a question right after a reply that asked one.
 
 **Hand-merge `understand_stage_planner_prompt`** (prod's is your own rewrite, so 0195 keeps it). Do it after the 0190 and 0192 steps above. Without it, the planner is still offered only its state's Moves (code does that), but it isn't told what the new Moves are for, still reads "never in two replies in a row", and never names a "topic". In Dashboard → Platform Settings → Understand Stage Planner prompt:
@@ -906,7 +906,7 @@ What it does by itself:
    >
    > Another, about a group of friends who never reach out first. They say: "They listened, nothing changed." Good: a Reframe from the dichotomy of control: "Telling them was yours to do, and you did it. What they do with it is theirs." Bad: "Does it feel more like they don't care, or that they forget?" (an either/or built to test the theory). Bad: "Is it like that with your other friends too?" when they already said it is only this group.
 
-2. Under JOURNEY STEPS, put each state's Moves after its name: "1. Get context (Get curious, Observe, Explain, Reframe)", "2. Share (Synthesise)", "3. Explore it together (Explain, Reframe, Challenge, Observe, Synthesise, Get curious)". Under Share, add: "A perspective may come first."
+2. Under JOURNEY STEPS, put each state's Moves after its name: "1. Get context (Get curious, Observe, Explain, Reframe)", "2. Share (Synthesise)", "3. Explore it together (Explain, Reframe, Challenge, Observe, Synthesise, Get curious)". Under Share, add: "A perspective from another item may come first, in the same Synthesise."
 3. Add a new section after JOURNEY STEPS:
 
    > THE MOVES

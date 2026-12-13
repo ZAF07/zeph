@@ -3597,7 +3597,8 @@ class JourneyQuestion:
         status: Queued, asked, answered or held.
         created_at: When it was planned.
         updated_at: When it last changed.
-        held_reason: Why it waits (queued for later, or held by code); ""
+        held_reason: Why it waits (queued for later; "held" only on questions
+            kept before journey-manager issue 05); ""
             for none.
         asked_at: When the reply asking it was sent; None until then.
         answer: The User's answer, word for word; None until answered.
@@ -4457,9 +4458,11 @@ class StagePlanShape:
         asked_a_question: Whether the planner's plan asked the User a
             question.
         asked_again: Whether the planner was asked once more because its
-            plan made two question-led replies in a row on the Journey.
+            plan made two question-led replies in a row on the Journey; that
+            rule was removed in journey-manager issue 05, so newer calls are
+            always False.
         told_to_ask_nothing: Whether it still asked, so the Reply Brief told
-            the reply to ask nothing.
+            the reply to ask nothing; always False since that issue.
         knowledge_rule: How the plan met the knowledge rule; None on a call
             logged before the rule.
     """

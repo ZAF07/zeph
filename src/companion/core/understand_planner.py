@@ -110,10 +110,10 @@ from companion.core.models import (
 )
 from companion.core.platform_settings import (
     JOURNEY_EVIDENCE_CONTEXT_MESSAGES,
-    MOVES_AWARE,
-    MOVES_EXPLORE_TOGETHER,
-    MOVES_GET_CONTEXT,
-    MOVES_SHARE,
+    UNDERSTAND_AWARE_MOVES,
+    UNDERSTAND_EXPLORE_TOGETHER_MOVES,
+    UNDERSTAND_GET_CONTEXT_MOVES,
+    UNDERSTAND_SHARE_MOVES,
     UNDERSTAND_STAGE_PLANNER_MODEL,
     UNDERSTAND_STAGE_PLANNER_PROMPT,
     UNDERSTAND_STAGE_PLANNER_THINKING,
@@ -161,10 +161,10 @@ from companion.core.usage import UsageRecordingChatModel
 logger = logging.getLogger(__name__)
 
 STATE_MOVES: Mapping[JourneyStepName, Setting[list[str]]] = {
-    JourneyStepName.GET_CONTEXT: MOVES_GET_CONTEXT,
-    JourneyStepName.SHARE: MOVES_SHARE,
-    JourneyStepName.EXPLORE_TOGETHER: MOVES_EXPLORE_TOGETHER,
-    JourneyStepName.AWARE: MOVES_AWARE,
+    JourneyStepName.GET_CONTEXT: UNDERSTAND_GET_CONTEXT_MOVES,
+    JourneyStepName.SHARE: UNDERSTAND_SHARE_MOVES,
+    JourneyStepName.EXPLORE_TOGETHER: UNDERSTAND_EXPLORE_TOGETHER_MOVES,
+    JourneyStepName.AWARE: UNDERSTAND_AWARE_MOVES,
 }
 
 KNOWLEDGE_HEADING = (
@@ -1049,7 +1049,7 @@ class UnderstandStagePlanner:
             Journey, if one waits for its invitation. Both lead with the
             first of the Aware state's Moves, when it names one.
         """
-        conclude = next(
+        aware_lead_move = next(
             iter(
                 state_moves(
                     self._repositories.moves.list_all(),
@@ -1075,7 +1075,7 @@ class UnderstandStagePlanner:
             step=JourneyStepName.AWARE,
             form=StagePlanForm(
                 step_aim=SUMMARY_STEP_AIM,
-                lead_move=conclude.name if conclude else None,
+                lead_move=aware_lead_move.name if aware_lead_move else None,
             ),
             made_at=now,
         )
@@ -1088,7 +1088,7 @@ class UnderstandStagePlanner:
                 f"they are aware of it.\n"
                 f"{summary_aim(journey, formulation, offered is not None)}"
             ),
-            lead_move=conclude,
+            lead_move=aware_lead_move,
             tone=mood_lines(understanding),
         )
         return PlannedStage(

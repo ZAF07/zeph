@@ -346,9 +346,9 @@ class EvalCompanion(Protocol):
     ) -> tuple[str, list[Move]]:
         """Make the Understand Stage Planner's model call alone, on a described moment.
 
-        It is made as the reply path makes it, with the
-        state's Moves, in its own Message trace, with the Eval database's Platform
-        Settings. Nothing is saved.
+        It is made as the reply path makes it, with the state's Moves, in
+        its own Message trace, with the Eval database's Platform Settings.
+        Nothing is saved.
 
         Args:
             state: The Understand state the moment is in, for its Moves.

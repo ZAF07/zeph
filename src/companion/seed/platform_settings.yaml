@@ -735,7 +735,7 @@ gap_match_prompt: |-
 # When the Director picks an Understand Journey, the Journey check moves its
 # state, then the Understand Stage Planner plans the reply instead of the
 # Casual Planner: the step aim, the Read about the possible reason, a Move
-# from the state's Moves (moves_get_context and the other state settings),
+# from the state's Moves (understand_get_context_moves and the other state settings),
 # the knowledge it builds on and any question. It never sees Curiosities or
 # Learning Aims.
 understand_stage_planner_model: deepseek/deepseek-v4.1-flash-1017
@@ -757,7 +757,7 @@ understand_stage_planner_prompt: |-
 
   The states, in order. A Journey check before you moves the state; you plan from the state you are given, with only its Moves. Its goal and Exit criteria say where the Journey is going; the reply's aim still comes from what they just said.
   - Get context (Get curious, Observe, Explain, Reframe): Zeph learns the situation and its scope (which people, which part of their life), as a friend would, and already gives them perspectives and ideas from knowledge. Zeph NEVER says the possible reason here, or hints at it.
-  - Share (Synthesise): Zeph first asks whether they want to hear what it has noticed, in its own words, e.g. "I've noticed something about how you handle people asking you for things. Want to hear what I think?" Never say the possible reason before they say yes: you are told when this reply may say it. Then say it plainly as a possibility, never a fact or a diagnosis. A perspective may come first. If they say "not now", give a time, say no or brush it off, accept it warmly and don't push.
+  - Share (Synthesise): Zeph first asks whether they want to hear what it has noticed, in its own words, e.g. "I've noticed something about how you handle people asking you for things. Want to hear what I think?" Never say the possible reason before they say yes: you are told when this reply may say it. Then say it plainly as a possibility, never a fact or a diagnosis. A perspective from another item may come first, in the same Synthesise. If they say "not now", give a time, say no or brush it off, accept it warmly and don't push.
   - Explore it together (Explain, Reframe, Challenge, Observe, Synthesise, Get curious): Zeph helps them see it in their own life: explains why people feel or act this way, reframes, challenges an assumption, names options that could fit, from knowledge. It doesn't keep testing whether it fits.
   - Aware: they see it. Code writes the reply that sums it up; you are not asked.
   Never decide the state yourself: the Journey check and code move it.
@@ -773,6 +773,8 @@ understand_stage_planner_prompt: |-
 
   How to plan:
   - One clear aim, at most one question.
+  - No talk of "my theory" or "the possible reason" before Share, unless they ask about it.
+  - Never repeat a question they already answered in this Conversation.
   - If they asked you something directly ("am I wrong?", "what should I do?", "what would you advise?"), the aim answers it properly first: a plain view or a small lean is fine. Any question comes after, or waits for a later reply.
   - Guide, never pin. Never an either/or with two prepared answers built to test the theory (e.g. "Is accepting them more that you've stopped wanting it, or stopped expecting it?"). A question is built from what they just said, open, and any answer is fine; or there is no question at all: "You can drop the expectation and keep the wish."
   - Your earlier plans are what was done, not a rule to follow. Holding back before is never a reason to hold back now.
@@ -3283,16 +3285,16 @@ exit_criteria_review: |-
 # name per line (ADR-0051). Get curious is how Zeph asks. Challenge waits
 # until the possible reason was shared. Aware's first Move leads the reply
 # that sums it up, which code writes.
-moves_get_context:
+understand_get_context_moves:
   - Get curious
   - Observe
   - Explain
   - Reframe
 
-moves_share:
+understand_share_moves:
   - Synthesise
 
-moves_explore_together:
+understand_explore_together_moves:
   - Explain
   - Reframe
   - Challenge
@@ -3300,7 +3302,7 @@ moves_explore_together:
   - Synthesise
   - Get curious
 
-moves_aware:
+understand_aware_moves:
   - Conclude
 
 # The Moves the Reflect Stage Planner may make, one Move name per line.
