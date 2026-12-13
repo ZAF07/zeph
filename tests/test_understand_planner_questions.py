@@ -5,14 +5,14 @@ from sqlalchemy import text
 from companion.adapters.postgres.repositories import build_postgres_repositories
 from companion.core.question_rules import ONE_QUESTION_NOTE
 from companion.core.understand_planner import ASK_NOTHING_NOTE, NOT_KNOWN_YET_HEADING
-from tests.fakes import stage_plan_answer, step_check_answer
+from tests.fakes import journey_check_answer, stage_plan_answer
 from tests.telegram_helpers import owner_headers
 from tests.test_formulation_sharing import MISSING_EVIDENCE
 from tests.test_journeys import World, rows, world
 from tests.test_model_call_log import list_traces, open_trace
 from tests.test_understand_stage_planner import (
     YES,
-    at_validate,
+    at_explore_together,
     planner_sees,
     reply_told,
     say,
@@ -49,15 +49,13 @@ def saved_asks(world: World) -> list[bool]:
 def test_the_planner_sees_what_zeph_doesnt_know_yet_and_no_ready_questions(
     world: World,
 ) -> None:
-    at_validate(world)
+    at_explore_together(world)
 
     say(world, "I guess I'll accept them as they are", stage_plan_answer())
 
     shown = planner_sees(world)
     not_known = shown.split(NOT_KNOWN_YET_HEADING)[1].split("\n\n")[0]
     assert f"- {MISSING_EVIDENCE}" in not_known
-    assert "- Recognition point not yet shown: Understands it" in not_known
-    assert "Recognition points met already" in shown
     assert "What Zeph could ask" not in shown
     assert "Still missing" not in shown
 
@@ -65,7 +63,7 @@ def test_the_planner_sees_what_zeph_doesnt_know_yet_and_no_ready_questions(
 def test_two_plans_in_a_row_that_ask_ask_the_planner_again_then_ask_nothing(
     world: World,
 ) -> None:
-    at_validate(world)
+    at_explore_together(world)
     say(
         world,
         "I shouldn't be setting expectations on them",
@@ -100,7 +98,7 @@ def test_two_plans_in_a_row_that_ask_ask_the_planner_again_then_ask_nothing(
 
 
 def test_a_second_answer_that_asks_nothing_is_used(world: World) -> None:
-    at_validate(world)
+    at_explore_together(world)
     say(
         world,
         "I shouldn't be setting expectations on them",
@@ -128,7 +126,7 @@ def test_a_second_answer_that_asks_nothing_is_used(world: World) -> None:
 
 
 def test_a_reply_that_offers_in_between_lets_the_next_one_ask(world: World) -> None:
-    at_validate(world)
+    at_explore_together(world)
     say(
         world,
         "I shouldn't expect it",
@@ -150,6 +148,7 @@ def test_shares_permission_ask_never_blocks_the_sharing_reply(world: World) -> N
         stage_plan_answer(
             "Ask whether they want to hear Zeph's theory.", asks_question=True
         ),
+        journey_check_answer("to_share"),
     )
 
     say(
@@ -157,10 +156,9 @@ def test_shares_permission_ask_never_blocks_the_sharing_reply(world: World) -> N
         YES,
         stage_plan_answer(
             "Share it and ask where it rings true, and where it doesn't.",
-            True,
             asks_question=True,
         ),
-        step_check_answer("reached", YES, "said yes to hearing it"),
+        journey_check_answer("shared", YES, "said yes to hearing it"),
     )
 
     assert len(world.chat_model.understand_stage_planner_calls) == 2
@@ -169,7 +167,7 @@ def test_shares_permission_ask_never_blocks_the_sharing_reply(world: World) -> N
 
 
 def test_the_admin_trace_shows_asked_a_question_and_asked_again(world: World) -> None:
-    at_validate(world)
+    at_explore_together(world)
     say(
         world,
         "I shouldn't expect it",
@@ -201,7 +199,7 @@ def test_the_admin_trace_shows_asked_a_question_and_asked_again(world: World) ->
 def test_a_plan_saved_before_asks_question_was_kept_reads_as_not_asking(
     world: World,
 ) -> None:
-    _, journey_id = at_validate(world)
+    _, journey_id = at_explore_together(world)
     say(
         world,
         "I shouldn't expect it",

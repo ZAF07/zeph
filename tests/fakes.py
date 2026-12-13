@@ -706,6 +706,23 @@ def direct_ask_plan_answer(
     )
 
 
+def journey_check_answer(
+    state_change: str = "none", quote: str | None = None, note: str | None = None
+) -> str:
+    """Write a Journey check answer.
+
+    Args:
+        state_change: "none", "to_share", "shared", "aware", "revised" or
+            "rejected".
+        quote: The User's words it rests on; None for none.
+        note: One line on what the quote shows; None for none.
+
+    Returns:
+        The answer as JSON.
+    """
+    return json.dumps({"state_change": state_change, "quote": quote, "note": note})
+
+
 def step_check_answer(
     result: str = "not_reached",
     quote: str | None = None,
@@ -932,6 +949,7 @@ class ScriptedChatModel:
         act_stage_planner_prompt: str = "",
         step_check_prompt: str = "",
         knowledge_fit_check_prompt: str = "",
+        journey_check_prompt: str = "",
     ) -> None:
         """Start with no replies scripted, no calls and no delay.
 
@@ -976,6 +994,8 @@ class ScriptedChatModel:
             act_stage_planner_prompt: The prompt that ends an Act Stage
                 Planner call.
             step_check_prompt: The instructions that mark a Step Check call.
+            journey_check_prompt: The instructions that mark a Journey check
+                call. Unscripted, it says nothing changes.
             knowledge_fit_check_prompt: The instructions that mark a
                 Knowledge Fit Check call. Unscripted, it keeps every entry it
                 is shown, up to 3.
@@ -990,6 +1010,7 @@ class ScriptedChatModel:
         self._reflect_stage_planner_answers: list[str | Exception] = []
         self._act_stage_planner_answers: list[str | Exception] = []
         self._step_check_answers: list[str | Exception] = []
+        self._journey_check_answers: list[str | Exception] = []
         self._knowledge_fit_check_answers: list[str | Exception] = []
         self._sticker_keeping_answers: list[str | Exception] = []
         self._thread_keeping_answers: list[str | Exception] = []
@@ -1029,6 +1050,7 @@ class ScriptedChatModel:
         self.reflect_stage_planner_prompt = reflect_stage_planner_prompt
         self.act_stage_planner_prompt = act_stage_planner_prompt
         self.step_check_prompt = step_check_prompt
+        self.journey_check_prompt = journey_check_prompt
         self.knowledge_fit_check_prompt = knowledge_fit_check_prompt
         self.calls: list[ChatModelCall] = []
         self.safeguard_calls: list[ChatModelCall] = []
@@ -1040,6 +1062,7 @@ class ScriptedChatModel:
         self.reflect_stage_planner_calls: list[ChatModelCall] = []
         self.act_stage_planner_calls: list[ChatModelCall] = []
         self.step_check_calls: list[ChatModelCall] = []
+        self.journey_check_calls: list[ChatModelCall] = []
         self.knowledge_fit_check_calls: list[ChatModelCall] = []
         self.sticker_keeping_calls: list[ChatModelCall] = []
         self.thread_keeping_calls: list[ChatModelCall] = []
@@ -1158,6 +1181,15 @@ class ScriptedChatModel:
                 exception is raised instead of returned.
         """
         self._step_check_answers.extend(answers)
+
+    def script_journey_check(self, *answers: str | Exception) -> None:
+        """Queue Journey check answers, one per call.
+
+        Args:
+            answers: The answers, e.g. from `journey_check_answer()`; an
+                exception is raised instead of returned.
+        """
+        self._journey_check_answers.extend(answers)
 
     def script_knowledge_fit_check(self, *answers: str | Exception) -> None:
         """Queue Knowledge Fit Check answers, one per call.
@@ -1522,6 +1554,14 @@ class ScriptedChatModel:
                 self._act_stage_planner_answers.pop(0)
                 if self._act_stage_planner_answers
                 else stage_plan_answer()
+            )
+        elif self.journey_check_prompt and instructions == self.journey_check_prompt:
+            self.journey_check_calls.append(call)
+            self.call_order.append("journey_check")
+            answer = (
+                self._journey_check_answers.pop(0)
+                if self._journey_check_answers
+                else journey_check_answer()
             )
         elif self.step_check_prompt and instructions == self.step_check_prompt:
             self.step_check_calls.append(call)

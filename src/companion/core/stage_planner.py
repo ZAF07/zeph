@@ -41,6 +41,7 @@ from companion.core.models import (
     Setting,
     StagePlan,
     StagePlanForm,
+    TheirYes,
     Understanding,
     UserSnapshot,
 )
@@ -396,6 +397,9 @@ class PlannedStage:
         step_terms: The terms its step may be taken on (an agreed time
             come or to come, or only if they raise it); None when the
             planner keeps no such terms.
+        their_yes: At Understand's Share, their yes to hearing the
+            possible reason, which the reply says; Share is reached once it
+            was sent. None otherwise.
     """
 
     stage_plan: StagePlan
@@ -405,6 +409,7 @@ class PlannedStage:
     summed_up: Formulation | None = None
     offered_journey: Journey | None = None
     step_terms: OfferedStep | None = None
+    their_yes: TheirYes | None = None
 
 
 def re_anchor_note(
@@ -499,6 +504,7 @@ def format_earlier_stage_plan(stage_plan: StagePlan) -> str:
     point = f" Knowledge point: {form.knowledge_point}" if form.knowledge_point else ""
     check = "yes" if form.check_step_exit else "no"
     asked = ", asked a question" if form.asks_question else ""
+    asked += ", shared the possible reason" if form.shares_reason else ""
     return (
         f"- {STEP_NAMES[stage_plan.step]}: {form.step_aim}{read}{point} "
         f"(check: {check}{asked})."

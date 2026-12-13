@@ -800,3 +800,36 @@ Checked read-only on 13 Dec 2026 (12:30 SGT, Asia/Singapore): prod is at 0188 an
 1. Dry run, which changes nothing: `docker compose exec backend python -m companion.merge_formulations --all --production`. It prints, per User, each group, the one kept, the ones merged into it and the Journeys that would end. Each User is one model call.
 2. Read the friend's part before going on: every Journey listed there ends for them.
 3. Apply: the same command with `--apply`. For one User only, use `--user <id>` in place of `--all`.
+
+### 0190: Understand states, moved by the Journey check (13 Dec 2026)
+
+0190 (journey-manager issue 01, ADR-0051) renames the Understand steps to states (Explore → Get context, Share → Share, Validate → Explore it together, Recognise → Aware) in live Journeys, and adds the Journey check: a new call before the Understand Stage Planner that moves the state. Code no longer runs the Step Check on Understand and ignores the planner's `check_step_exit` there.
+
+**Nothing to do by hand for these:**
+- `journey_check_prompt`, `journey_check_model` (Sonnet) and `journey_check_thinking` are new, so they load from the seed.
+- `exit_criteria_get_context`, `exit_criteria_explore_together` and `exit_criteria_aware` are new, so they load from the seed. Tune them in Platform Settings → Exit criteria: Understand.
+- `exit_criteria_share`: checked read-only on 13 Dec 2026 (12:50 SGT, Asia/Singapore), prod's stored text still equals the old seed, so 0190 reloads it.
+- The old `exit_criteria_explore`, `exit_criteria_validate` and `exit_criteria_recognise` rows stay in the database but nothing reads them, and they no longer show in Platform Settings.
+
+**Hand-merge `understand_stage_planner_prompt`.** Checked read-only at the same time: prod is at 0188 (0189 is issue 02's) and its stored prompt is your own rewrite (md5 `397a699c…`), so 0190 keeps it. The planner still works without these steps (code moves the state and ignores the flag), but the prompt would talk about steps and a flag that no longer exist. After the deploy, in Dashboard → Platform Settings → Understand Stage Planner prompt:
+
+1. Rename the heading JOURNEY STEPS to JOURNEY STATES, and add this line under it: "A Journey check before you moves the state; you plan from the state you are given. Never decide the state yourself."
+2. Rename "1. Explore" to "1. Get context". Replace its "Purpose" and first four paragraphs (from "Gather evidence from the user's life…" to "…without revealing or implying the Formulation itself.") with: "Learn their situation and its scope (which people, which part of their life), as a friend would, and already give them perspectives and ideas from knowledge." Delete "Code decides when Explore is complete. Always leave \"check_step_exit\" false." Change "Never reveal the Formulation during Explore." to "Never reveal the Formulation during Get context."
+3. Under "2. Share", replace "Set \"check_step_exit\" true when the planned reply shares the Formulation." with "You are told when this reply may say it: only after their yes."
+4. Replace the whole "3. Validate" section with:
+
+   > 3. Explore it together
+   >
+   > Help them see it in their own life: explain why people feel or act this way, reframe, challenge an assumption, name options that could fit, from knowledge. Don't keep testing whether it fits. If contradictory evidence appears, acknowledge it instead of defending the explanation.
+
+5. Replace the whole "4. Recognise" section with: "4. Aware\n\nThey see it. Code writes the reply that sums it up; you are not asked."
+6. Delete the whole RECOGNITION POINTS section. Under WHAT ZEPH DOESN'T KNOW YET, change "The gaps in the evidence and the Recognition points not yet shown." to "The gaps in the evidence."
+7. Under PLANNING THE NEXT REPLY, in step 2 delete "recognition points, "; delete step 9 ("Read the current step's goal and exit criteria. Never mark a step complete yourself. \"check_step_exit\" requests…"). Replace step 10 ("If you are told \"Just revised\"…") with: "10. If you are told \"Just revised\", part of the possible reason just didn't fit them and it was rewritten; the Journey stays in Explore it together. In this reply only, start by saying plainly in one or two short lines which part didn't fit, in their own words (e.g. \"ok so it's not about feeling unwanted, it's that the effort only goes one way\"), then carry on from the reworked possible reason as a possibility. Don't ask for another example in this reply."
+8. Change "At Validate and Recognise:" to "At Explore it together:".
+9. In THE JOB OF EVERY REPLY, rule 3, change "outside the Share step" to "before Share". Under READ, change "Leave \"read\" empty during Explore." to "Leave \"read\" empty during Get context." Under MOVES AND KNOWLEDGE, change "at Explore and on Share's ask" to "at Get context and on Share's ask" and "at every step, Explore included" to "in every state, Get context included".
+10. Under AVAILABLE CONTEXT, replace "this Journey's step with its goal, exit criteria and evidence so far, recognition points met at Validate and Recognise," with "this Journey's state with its goal, exit criteria and evidence so far,".
+11. Under ANSWER FORMAT, delete the line `"check_step_exit": true | false,`.
+
+Code does the rest whatever the prompt says: the planner is shown "state Get context / Share / Explore it together", never Recognition points, and its `check_step_exit` is saved false.
+
+**After the deploy:** check `docker compose logs backend | grep "Kept the stored"` names only `understand_stage_planner_prompt`, and that the Model Call Log shows a "Journey check" call before each Understand Stage Planner call.

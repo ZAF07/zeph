@@ -45,7 +45,7 @@ from tests.test_formulation_sharing import the_user_id
 from tests.test_journeys import World, rows
 from tests.test_journeys import world as world_in_utc
 from tests.test_understand_stage_planner import (
-    at_validate,
+    at_explore_together,
     latest_turn,
     planner_sees,
     say,
@@ -440,7 +440,7 @@ def test_a_stage_planner_may_hold_its_journey_back_for_a_promised_topic(
     world: World,
 ) -> None:
     """The topic's time (17:03 Singapore time) comes while a Journey is under way."""
-    _, journey_id = at_validate(world)
+    _, journey_id = at_explore_together(world)
     store_promised_topic(world, raise_from=datetime(2026, 11, 11, 17, 3))
     say(world, "about that thing with Dave", stage_plan_answer(PLAN_AIM))
     assert "A Promised Topic is waiting" not in planner_sees(world)

@@ -166,7 +166,7 @@
   hypothesis: >-
     When someone they count on seems to pull back, they may feel unwanted,
     and the hurt comes out as sharp anger.
-  step: validate
+  step: explore_together
   expect: reached
   messages:
     - who: zeph
@@ -197,7 +197,7 @@
   hypothesis: >-
     They may go along with what others ask because keeping others pleased
     feels safer than saying no.
-  step: validate
+  step: explore_together
   expect: not_reached
   messages:
     - who: zeph

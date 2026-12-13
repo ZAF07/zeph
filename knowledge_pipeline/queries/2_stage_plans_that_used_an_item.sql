@@ -4,7 +4,7 @@ with plan_in_stage as (
   select
     plan.form,
     case
-      when plan.step in ('explore', 'share', 'validate', 'recognise') then 'understand'
+      when plan.step in ('get_context', 'share', 'explore_together', 'aware') then 'understand'
       when plan.step in ('meaning', 'origins', 'costs_and_gains', 'links', 'what_i_see_now') then 'reflect'
       when plan.step in ('choose_a_change', 'pick_a_practice', 'plan', 'try_and_follow_up', 'review') then 'act'
       else plan.step

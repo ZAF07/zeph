@@ -1,32 +1,26 @@
-"""Conversation-end Journey judging ends Validate, Casual turns included (ADR-0050).
+"""Conversation-end Journey judging ends Explore it together, Casual turns included.
+
+ADR-0050, ADR-0051: "recognised" applies Aware as the Journey check does.
 
 Times are UTC, the test User's own time zone.
 """
 
 import json
 from datetime import timedelta
-from typing import Any
 
 from companion.core.models import JourneyStatus, JourneyStepName, JourneyStepStatus
-from tests.fakes import director_answer, stage_plan_answer, step_check_answer
+from tests.fakes import director_answer, journey_check_answer, stage_plan_answer
 from tests.telegram_helpers import send_to_webhook, telegram_text_update
+from tests.test_aware import QUOTE, SEES_IT
 from tests.test_curiosities import end_current_conversation
 from tests.test_formulation_sharing import stored_formulation
 from tests.test_formulations import formulation_answer, proposed
-from tests.test_journeys import World, rows, world
-from tests.test_recognition import (
-    ALL_THREE,
-    CONNECTS,
-    FIRST,
-    RECOGNISES,
-    SECOND,
-    UNDERSTANDS,
-)
+from tests.test_journeys import World, world
 from tests.test_understand_stage_planner import (
     NOT_ME,
     NOT_QUITE,
     REVISED_HYPOTHESIS,
-    at_validate,
+    at_explore_together,
     say,
     step_status,
     stored_journey,
@@ -46,35 +40,19 @@ def chat_casually(world: World, message: str) -> None:
     send_to_webhook(world.client, telegram_text_update(message))
 
 
-def validate_then_casual(world: World, *casual_messages: str) -> None:
-    """Take Validate once, then chat Casually; no Step Check runs."""
+def explore_then_casual(world: World, *casual_messages: str) -> None:
+    """Take Explore it together once, then chat Casually."""
     say(world, "it's been a long week", stage_plan_answer("Ask if it fits."))
     for message in casual_messages:
         chat_casually(world, message)
 
 
 def judging_answer(
-    answer: str,
-    outcome: str | None = None,
-    note: str | None = None,
-    points: tuple[tuple[str, str], ...] = (),
+    answer: str, outcome: str | None = None, note: str | None = None
 ) -> str:
     """Write a Journey judging answer for item 1."""
     return json.dumps(
-        {
-            "journeys": [
-                {
-                    "item": 1,
-                    "answer": answer,
-                    "outcome": outcome,
-                    "note": note,
-                    "points": [
-                        {"point": point, "quote": quote, "note": "shown"}
-                        for point, quote in points
-                    ],
-                }
-            ]
-        }
+        {"journeys": [{"item": 1, "answer": answer, "outcome": outcome, "note": note}]}
     )
 
 
@@ -86,73 +64,31 @@ def end_with_judging(world: World, answer: str) -> None:
     )
 
 
-def recognition_points(world: World) -> list[dict[str, Any]]:
-    """The Recognition points kept."""
-    return rows(world, "SELECT * FROM recognition_points ORDER BY point")
+def test_recognised_on_casual_turns_applies_aware_at_the_end(world: World) -> None:
+    formulation_id, journey_id = at_explore_together(world, supporting=1)
+    explore_then_casual(world, SEES_IT)
 
-
-def test_validate_settled_on_casual_turns_is_recognised_with_its_points_at_the_end(
-    world: World,
-) -> None:
-    formulation_id, journey_id = at_validate(world)
-    validate_then_casual(world, FIRST, SECOND)
-
-    end_with_judging(
-        world, judging_answer("recognised", RECOGNISES, "a real moment", ALL_THREE)
-    )
+    end_with_judging(world, judging_answer("recognised", QUOTE, "a real moment"))
 
     assert len(world.chat_model.step_check_calls) == 0
     judged = world.chat_model.journey_judging_calls[-1].history[0].text
-    assert world.seeded_settings["exit_criteria_validate"] in judged
-    assert world.seeded_settings["exit_criteria_recognise"] in judged
-    assert "Recognition points still missing" in judged
-    assert FIRST in judged and SECOND in judged
+    assert world.seeded_settings["exit_criteria_explore_together"] in judged
+    assert world.seeded_settings["exit_criteria_aware"] in judged
+    assert SEES_IT in judged
     journey = stored_journey(world, journey_id)
-    assert step_status(journey, JourneyStepName.VALIDATE) == JourneyStepStatus.REACHED
-    assert step_status(journey, JourneyStepName.RECOGNISE) == (
-        JourneyStepStatus.REACHED
-    )
+    aware = next(step for step in journey.steps if step.step == JourneyStepName.AWARE)
+    assert (aware.status, aware.outcome) == (JourneyStepStatus.REACHED, QUOTE)
     assert journey.status == JourneyStatus.ENDED
     assert stored_formulation(world.engine, formulation_id)["status"] == (
         "supported_and_relevant"
     )
-    kept = {row["point"]: row for row in recognition_points(world)}
-    assert {point: row["quote"] for point, row in kept.items()} == {
-        "connects": CONNECTS,
-        "recognises": RECOGNISES,
-        "understands": UNDERSTANDS,
-    }
-    context = kept["recognises"]["context"]
-    assert context["note"] == "shown"
-    assert any(FIRST in line["text"] for line in context["exchange"])
 
 
-def test_recognised_at_the_end_is_not_swept_at_recognise_again(world: World) -> None:
-    _, journey_id = at_validate(world)
-    validate_then_casual(world, FIRST, SECOND)
-
-    end_with_judging(
-        world,
-        judging_answer("recognised", RECOGNISES, "a real moment", ALL_THREE[:2]),
-    )
-
-    assert len(world.chat_model.step_check_calls) == 0
-    assert [row["point"] for row in recognition_points(world)] == [
-        "connects",
-        "recognises",
-    ]
-    journey = stored_journey(world, journey_id)
-    assert step_status(journey, JourneyStepName.VALIDATE) == JourneyStepStatus.REACHED
-    assert step_status(journey, JourneyStepName.RECOGNISE) == (
-        JourneyStepStatus.PENDING
-    )
-
-
-def test_revised_at_conversation_end_rewrites_it_and_goes_back_to_explore(
+def test_revised_at_conversation_end_rewrites_it_and_stays_in_explore_together(
     world: World,
 ) -> None:
-    formulation_id, journey_id = at_validate(world)
-    validate_then_casual(world, NOT_QUITE)
+    formulation_id, journey_id = at_explore_together(world)
+    explore_then_casual(world, NOT_QUITE)
     world.chat_model.script_formulations(
         formulation_answer(
             proposed(
@@ -171,19 +107,23 @@ def test_revised_at_conversation_end_rewrites_it_and_goes_back_to_explore(
     assert f'"{NOT_QUITE}"' in shown
     revised = stored_formulation(world.engine, formulation_id)
     assert revised["hypothesis"] == REVISED_HYPOTHESIS
-    assert revised["status"] == "hypothesised"
+    assert revised["status"] == "exploring"
     assert revised["revised_because"] == NOT_QUITE
     journey = stored_journey(world, journey_id)
     assert journey.status == JourneyStatus.ACTIVE
-    assert step_status(journey, JourneyStepName.EXPLORE) == JourneyStepStatus.PENDING
-    assert step_status(journey, JourneyStepName.VALIDATE) == JourneyStepStatus.PENDING
+    assert step_status(journey, JourneyStepName.GET_CONTEXT) == (
+        JourneyStepStatus.REACHED
+    )
+    assert step_status(journey, JourneyStepName.EXPLORE_TOGETHER) == (
+        JourneyStepStatus.IN_PROGRESS
+    )
 
 
 def test_rejected_at_conversation_end_sets_it_aside_and_ends_the_journey(
     world: World,
 ) -> None:
-    formulation_id, journey_id = at_validate(world)
-    validate_then_casual(world, NOT_ME)
+    formulation_id, journey_id = at_explore_together(world)
+    explore_then_casual(world, NOT_ME)
 
     end_with_judging(world, judging_answer("rejected", NOT_ME, "says it isn't them"))
 
@@ -192,65 +132,56 @@ def test_rejected_at_conversation_end_sets_it_aside_and_ends_the_journey(
     assert rejected["rejected_at"] is not None
     journey = stored_journey(world, journey_id)
     assert journey.status == JourneyStatus.ENDED
-    assert step_status(journey, JourneyStepName.VALIDATE) == JourneyStepStatus.REACHED
+    assert (
+        step_status(journey, JourneyStepName.EXPLORE_TOGETHER)
+        == JourneyStepStatus.REACHED
+    )
 
 
 def test_an_ending_whose_quote_is_not_their_words_is_dropped(world: World) -> None:
-    formulation_id, journey_id = at_validate(world)
-    validate_then_casual(world, FIRST)
+    formulation_id, journey_id = at_explore_together(world)
+    explore_then_casual(world, SEES_IT)
 
     end_with_judging(
-        world,
-        judging_answer("rejected", "that isn't me at all", "made up", ALL_THREE),
+        world, judging_answer("rejected", "that isn't me at all", "made up")
     )
 
     assert stored_formulation(world.engine, formulation_id)["status"] == "exploring"
     journey = stored_journey(world, journey_id)
-    assert step_status(journey, JourneyStepName.VALIDATE) == (
+    assert step_status(journey, JourneyStepName.EXPLORE_TOGETHER) == (
         JourneyStepStatus.IN_PROGRESS
     )
-    assert recognition_points(world) == []
 
 
-def test_not_sure_at_the_end_leaves_validate_open(world: World) -> None:
-    formulation_id, journey_id = at_validate(world)
-    validate_then_casual(world, UNSURE)
+def test_not_sure_at_the_end_leaves_explore_together_open(world: World) -> None:
+    formulation_id, journey_id = at_explore_together(world)
+    explore_then_casual(world, UNSURE)
 
     end_with_judging(world, judging_answer("not_reached"))
 
     journey = stored_journey(world, journey_id)
-    assert step_status(journey, JourneyStepName.VALIDATE) == (
+    assert step_status(journey, JourneyStepName.EXPLORE_TOGETHER) == (
         JourneyStepStatus.IN_PROGRESS
     )
     assert stored_formulation(world.engine, formulation_id)["status"] == "exploring"
 
 
-def test_validate_settled_mid_conversation_is_not_judged_again(world: World) -> None:
-    _, journey_id = at_validate(world)
+def test_aware_mid_conversation_is_not_undone_at_the_end(world: World) -> None:
+    formulation_id, journey_id = at_explore_together(world)
     say(
         world,
-        FIRST,
-        stage_plan_answer("Ask if it fits.", True),
-        step_check_answer("recognised", RECOGNISES, "a real moment", ALL_THREE[:1]),
+        SEES_IT,
+        stage_plan_answer("Not asked: code sums it up."),
+        journey_check_answer("aware", QUOTE, "a real moment"),
     )
     chat_casually(world, NOT_ME)
-    reached_at = next(
-        step.reached_at
-        for step in stored_journey(world, journey_id).steps
-        if step.step == JourneyStepName.VALIDATE
-    )
 
     end_with_judging(world, judging_answer("rejected", NOT_ME, "says it isn't them"))
 
     judged = [call.history[0].text for call in world.chat_model.journey_judging_calls]
-    assert not any("Step Validate" in text for text in judged)
+    assert not any("Step Explore it together" in text for text in judged)
     journey = stored_journey(world, journey_id)
-    validate = next(
-        step for step in journey.steps if step.step == JourneyStepName.VALIDATE
-    )
-    assert (validate.status, validate.reached_at) == (
-        JourneyStepStatus.REACHED,
-        reached_at,
-    )
-    assert journey.status == JourneyStatus.ACTIVE
-    assert [row["point"] for row in recognition_points(world)] == ["recognises"]
+    assert journey.status == JourneyStatus.ENDED
+    assert step_status(journey, JourneyStepName.AWARE) == JourneyStepStatus.REACHED
+    kept = stored_formulation(world.engine, formulation_id)
+    assert (kept["status"], kept["rejected_at"]) == ("supported_and_relevant", None)

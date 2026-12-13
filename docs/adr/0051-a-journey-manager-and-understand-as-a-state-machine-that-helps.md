@@ -1,6 +1,6 @@
 # A Journey Manager, and Understand as a state machine that helps rather than tests
 
-Status: accepted (the owner, 13 Dec 2026, `.scratch/journey-manager/GRILL.md`, Q1 to Q9). Not built yet. Changes ADR-0045 (Understand steps, Step Check, Recognition points), ADR-0047 and ADR-0050 (naming ideas, optional knowledge), ADR-0044 (who owns Journeys) and ADR-0046 (how Zeph comes back to a Journey). Reflect and Act get their own state machines in a later grill.
+Status: accepted (the owner, 13 Dec 2026, `.scratch/journey-manager/GRILL.md`, Q1 to Q9). Built in part: the Understand states and the Journey check (journey-manager issue 01, 13 Dec 2026); the rest is in issues 02 to 07. Changes ADR-0045 (Understand steps, Step Check, Recognition points), ADR-0047 and ADR-0050 (naming ideas, optional knowledge), ADR-0044 (who owns Journeys) and ADR-0046 (how Zeph comes back to a Journey). Reflect and Act get their own state machines in a later grill.
 
 On 11–12 Dec 2026 the owner's Understand Journey looped for about 30 replies at Validate. 33 of 33 Understand plans asked a question and 2 of 33 used knowledge. The Step Check (run only on 2 flagged replies) and Conversation-end judging disagreed. The one clear "it fits" was lost. The owner had 21 open Formulations, about 9 on one theme. ADR-0050 had already said "guide, never pin", but it kept step goals that ask for proof (gather, test, collect three quoted points), and the goals won. Code knew only the step name. The model re-guessed what had been asked and what was settled on every turn.
 

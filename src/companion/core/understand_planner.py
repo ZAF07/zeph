@@ -1,19 +1,21 @@
-"""The Understand Stage Planner: plans a reply on one Understand Journey (ADR-0044).
+"""The Understand Stage Planner: plans a reply on one Understand Journey (ADR-0051).
 
-When the Conversation Director picks an Understand Journey, this planner
-plans the reply instead of the Casual Planner. It is shown the shared base
-(User Portrait, Life Threads and life areas, the Journey list), the
-Journey's step with its goal, Exit criteria and evidence, the Formulation
-with what Zeph doesn't know yet (background, never the reply's job), the
-knowledge it thinks with in full (the Formulation's own item, then up to 3
-items of any type the Knowledge Fit Check picked for what they are going
-through), the stage's Admin-set
-Moves and its own earlier forms for that Journey. It never sees Curiosities
-or Learning Aims. Its form becomes a Reply Brief, carrying its knowledge
-point at any step unless the point draws on the possible reason's own item
-before Share's yes (`may_voice_the_point`), and it may flag the
-step to be judged by the Step Check once the reply is sent. Code allows no
-two question-led replies in a row on the Journey (`question_rules`).
+When the Conversation Director picks an Understand Journey, the Journey
+check runs first and moves its state (Get context, Share, Explore it
+together, Aware); this planner then plans the reply from the new state,
+instead of the Casual Planner. It is shown the shared base (User Portrait,
+Life Threads and life areas, the Journey list), the Journey's state with
+its goal, Exit criteria and evidence, the Formulation with what Zeph
+doesn't know yet (background, never the reply's job), the knowledge it
+thinks with in full (the Formulation's own item, then up to 3 items of any
+type the Knowledge Fit Check picked for what they are going through), the
+stage's Admin-set Moves and its own earlier forms for that Journey. It
+never sees Curiosities or Learning Aims. Its form becomes a Reply Brief,
+carrying its knowledge point in any state unless the point draws on the
+possible reason's own item before Share's yes (`may_voice_the_point`).
+Once Aware is reached the reply sums it up, written by code. The Step Check
+never runs on an Understand reply. Code allows no two question-led replies
+in a row on the Journey (`question_rules`).
 """
 
 import logging
@@ -30,8 +32,8 @@ from companion.core.formulation_rules import (
     count_evidence_by_formulation,
     counts_for,
     hypothesis_with_scope,
-    ready_to_share,
 )
+from companion.core.journey_check import JourneyChecker
 from companion.core.journey_evidence import WITH_CONTEXT
 from companion.core.journey_rules import (
     EXIT_CRITERIA_SETTINGS,
@@ -77,6 +79,7 @@ from companion.core.models import (
     Move,
     StagePlan,
     StagePlanForm,
+    TheirYes,
     Tier,
     Understanding,
     UserSnapshot,
@@ -96,13 +99,6 @@ from companion.core.recent_messages import (
     RecentMessages,
     conversation_start,
     describe_recent_messages,
-)
-from companion.core.recognition_rules import (
-    describe_points_met,
-    points_counted,
-    points_not_yet_shown,
-    summary_aim,
-    summary_due_journey,
 )
 from companion.core.reply_brief import ReplyBrief
 from companion.core.stage_planner import (
@@ -125,7 +121,11 @@ from companion.core.stage_planner import (
     stage_moves,
     with_waiting_notes,
 )
-from companion.core.step_check_rules import explore_reached_if_ready
+from companion.core.understand_states import (
+    shared,
+    summary_aim,
+    summary_due_journey,
+)
 from companion.core.understanding import (
     describe_understanding,
     newest_incoming_message_id,
@@ -139,11 +139,10 @@ KNOWLEDGE_HEADING = (
     f"item first, then up to {MOST_FITS} items of any kind that fit what they "
     "are going through):"
 )
-POINT_STEPS = frozenset({JourneyStepName.VALIDATE, JourneyStepName.RECOGNISE})
 SUMMARY_STEP_AIM = (
     "Sum up what they recognised, in their words, and say it's on their Dashboard."
 )
-EXPLORE_NOTE = (
+GET_CONTEXT_NOTE = (
     "Don't say the possible reason Zeph has in mind, or hint at it. An idea "
     "about what they just said, as the aim puts it, is fine."
 )
@@ -164,10 +163,10 @@ ASK_NOTHING_NOTE = (
     "instead."
 )
 JUST_REVISED_NOTE = (
-    "Part of the possible reason just didn't fit them. Start this reply by "
-    "saying plainly, in one or two short lines, which part didn't fit, in their "
-    "own words, even if Zeph touched on it before. Don't say, hint at or offer "
-    "a new possible reason or theory, and don't ask for another example."
+    "Part of the possible reason just didn't fit them, and Zeph reworked it. "
+    "Start this reply by saying plainly, in one or two short lines, which part "
+    "didn't fit, in their own words. Then carry on from the reworked possible "
+    "reason below, as a possibility; don't go back to asking for examples."
 )
 
 
@@ -181,26 +180,6 @@ def what_did_not_fit(revised_because: str) -> str:
         Their words, quoted, after a short lead-in.
     """
     return f'what didn\'t fit, in their words: "{revised_because}"'
-
-
-def without_step_check_if_revised(
-    form: StagePlanForm, revised_because: str
-) -> StagePlanForm:
-    """Drop the Step Check flag from the reply right after a revise.
-
-    That reply only names what didn't fit, so no step can be done in it.
-
-    Args:
-        form: The Stage Planner's form.
-        revised_because: What didn't fit, when just revised; "" otherwise.
-
-    Returns:
-        The form with "check step exit" off right after a revise; the form
-        as it is otherwise.
-    """
-    if not revised_because:
-        return form
-    return replace(form, check_step_exit=False)
 
 
 def just_revised(
@@ -224,16 +203,13 @@ def just_revised(
     started_at = conversation_start(recent)
     if started_at is None or revised_at < started_at:
         return ""
-    if earlier and earlier[-1].made_at > revised_at:
+    if earlier and earlier[-1].made_at >= revised_at:
         return ""
     return formulation.revised_because
 
 
 def describe_formulation_for_stage(
-    formulation: Formulation,
-    supporting: int,
-    contradicting: int,
-    points_missing: Sequence[str] = (),
+    formulation: Formulation, supporting: int, contradicting: int
 ) -> str:
     """Write the Formulation as the Understand Stage Planner reads it.
 
@@ -244,18 +220,12 @@ def describe_formulation_for_stage(
         formulation: The Formulation.
         supporting: How many Observations support it.
         contradicting: How many go against it.
-        points_missing: The Recognition points not yet shown, at Validate
-            and Recognise; empty otherwise.
 
     Returns:
         The possible reason, its reasoning, its evidence counts, then what
-        Zeph doesn't know yet: the gaps in the evidence and the Recognition
-        points not yet shown, as background.
+        Zeph doesn't know yet (the gaps in the evidence), as background.
     """
-    not_known = "\n".join(
-        [f"- {line}" for line in formulation.missing_evidence]
-        + [f"- Recognition point not yet shown: {point}" for point in points_missing]
-    )
+    not_known = "\n".join(f"- {line}" for line in formulation.missing_evidence)
     return (
         f"The possible reason: {hypothesis_with_scope(formulation)}\n"
         f"How the evidence leads there: {formulation.reasoning}\n"
@@ -280,7 +250,6 @@ def describe_for_understand_planner(
     moves: Sequence[Move],
     earlier: Sequence[StagePlan],
     recent: RecentMessages,
-    points_section: str,
     drift: DriftAction = DriftAction.NONE,
     revised_because: str = "",
     director_reason: str = "",
@@ -302,8 +271,6 @@ def describe_for_understand_planner(
         moves: The Moves it may make.
         earlier: Its earlier forms for this Journey, oldest first.
         recent: The Recent Messages.
-        points_section: The Recognition points met, at Validate and
-            Recognise; "" otherwise.
         drift: What the reply does about a Drift; only a pull-back is
             shown.
         revised_because: What didn't fit, in their words, when the
@@ -313,10 +280,9 @@ def describe_for_understand_planner(
 
     Returns:
         The time, the Understanding, the Director's reason, any pull-back
-        note, any "Just revised" line, the shared base,
-        this Journey's step, goal, Exit criteria and evidence, the
-        Recognition points, the Formulation, the Knowledge, the Moves, the
-        earlier forms and the recent messages.
+        note, any "Just revised" line, the shared base, this Journey's
+        state, its goal, Exit criteria and evidence, the Formulation, the
+        Knowledge, the Moves, the earlier forms and the recent messages.
     """
     step = next_step(journey)
     assert step is not None
@@ -327,7 +293,6 @@ def describe_for_understand_planner(
     )
     move_lines = "\n".join(f"- {move.name}: {move.when_it_fits}" for move in moves)
     earlier_lines = "\n".join(format_earlier_stage_plan(plan) for plan in earlier)
-    points_block = f"{points_section}\n\n" if points_section else ""
     revised_line = (
         f"Just revised: {what_did_not_fit(revised_because)}\n\n"
         if revised_because
@@ -345,12 +310,11 @@ def describe_for_understand_planner(
         f"{describe_reminded_threads(reminded, snapshot.user.time_zone)}\n\n"
         f"Life areas: {', '.join(life_area_names)}\n\n"
         f"Their Journeys:\n{journey_list}\n\n"
-        f'This Journey: "{name}", Understand, step {STEP_NAMES[step.step]}.\n'
-        f"The step's goal: {STEP_GOALS[step.step]}\n"
-        f"The step's Exit criteria:\n{criteria}\n\n"
-        f"What they said at earlier steps, in their own words, {WITH_CONTEXT}:\n"
+        f'This Journey: "{name}", Understand, state {STEP_NAMES[step.step]}.\n'
+        f"The state's goal: {STEP_GOALS[step.step]}\n"
+        f"The state's Exit criteria:\n{criteria}\n\n"
+        f"What they said at earlier states, in their own words, {WITH_CONTEXT}:\n"
         f"{describe_steps_so_far(journey)}\n\n"
-        f"{points_block}"
         f"{formulation_section}\n\n"
         f"{KNOWLEDGE_HEADING}\n{knowledge_lines or 'None.'}\n\n"
         f"Moves you may make:\n{move_lines or 'None.'}\n\n"
@@ -364,45 +328,26 @@ def says_the_reason(step: JourneyStepName, form: StagePlanForm) -> bool:
     """Say whether a reply may say the possible reason, by code's rule.
 
     Share opens by asking permission: the reason reaches the reply only on
-    the Share reply the planner flags for the Step Check, the one that
-    shares it after their yes. From Validate on it may always be said.
+    the Share reply after their yes (`shares_reason`, set from the Journey
+    check). From Explore it together on it may always be said.
 
     Args:
-        step: The step planned for.
-        form: The Stage Planner's form.
+        step: The state planned for.
+        form: The form, with `shares_reason` set by code.
 
     Returns:
-        False at Explore and at Share before the sharing reply; True
-        otherwise.
+        False at Get context and at Share before their yes; True otherwise.
     """
-    if step == JourneyStepName.EXPLORE:
+    if step == JourneyStepName.GET_CONTEXT:
         return False
     if step == JourneyStepName.SHARE:
-        return form.check_step_exit
+        return form.shares_reason
     return True
-
-
-def may_say_the_reason(
-    step: JourneyStepName, form: StagePlanForm, revised_because: str
-) -> bool:
-    """Say whether this reply may say the possible reason and give the Read.
-
-    Args:
-        step: The step planned for.
-        form: The Stage Planner's form.
-        revised_because: What didn't fit when the possible reason was just
-            revised; "" otherwise.
-
-    Returns:
-        False right after a revise, otherwise `says_the_reason`.
-    """
-    return not revised_because and says_the_reason(step, form)
 
 
 def may_voice_the_point(
     step: JourneyStepName,
     form: StagePlanForm,
-    revised_because: str,
     own_version_id: UUID,
     overwhelmed: bool,
 ) -> bool:
@@ -417,16 +362,14 @@ def may_voice_the_point(
     Args:
         step: The step planned for.
         form: The Stage Planner's form, with the items it chose.
-        revised_because: What didn't fit when the possible reason was just
-            revised; "" otherwise.
         own_version_id: The knowledge version the possible reason is built on.
         overwhelmed: Whether the Understanding reads them as Overwhelmed.
 
     Returns:
-        False while Overwhelmed or right after a revise; for a plan choosing
-        the possible reason's own item, `says_the_reason`; True otherwise.
+        False while Overwhelmed; for a plan choosing the possible reason's
+        own item, `says_the_reason`; True otherwise.
     """
-    if overwhelmed or revised_because:
+    if overwhelmed:
         return False
     if own_version_id in form.knowledge:
         return says_the_reason(step, form)
@@ -447,8 +390,8 @@ def understand_reply_brief(
 
     Args:
         name: The Journey's plain name.
-        step: The step planned for.
-        form: The form.
+        step: The state planned for.
+        form: The form, with `shares_reason` set by code.
         formulation: The Journey's Formulation.
         moves: The Moves it may make.
         understanding: The Understanding, for the mood.
@@ -458,27 +401,27 @@ def understand_reply_brief(
             last reply on the Journey asked one and the planner still did.
 
     Returns:
-        A Brief with the Understand Direction: the Journey, step and goal,
-        the step aim, then either (right after a revise) what didn't fit
-        with a note to name it and say or ask nothing new, or the possible
-        reason to offer only as a possibility when this reply may say it
-        (at Explore, a note never to say or hint at it; at Share before the
-        reply that shares it, a note to ask first); the note to ask nothing, when
-        told; the Read when it may be said, the Moves (leaving out those
-        that ask a question when the reply asks nothing) and the mood.
+        A Brief with the Understand Direction: the Journey, state and goal,
+        the aim, right after a revise what didn't fit with a note to name it
+        first, then the possible reason to offer only as a possibility when
+        this reply may say it (at Get context, a note never to say or hint
+        at it; at Share before their yes, a note to ask first); the note to
+        ask nothing, when told; the Read when it may be said, the Moves
+        (leaving out those that ask a question when the reply asks nothing)
+        and the mood.
     """
     lines = [
-        f'What this reply is for: the Understand Journey on "{name}", step '
-        f"{STEP_NAMES[step]}. The step's goal: {STEP_GOALS[step]}",
+        f'What this reply is for: the Understand Journey on "{name}", state '
+        f"{STEP_NAMES[step]}. The state's goal: {STEP_GOALS[step]}",
         f"This reply's aim: {form.step_aim}",
     ]
-    says_it = may_say_the_reason(step, form, revised_because)
+    says_it = says_the_reason(step, form)
     if revised_because:
         lines.append(
             f"{JUST_REVISED_NOTE} Just revised: {what_did_not_fit(revised_because)}"
         )
-    elif step == JourneyStepName.EXPLORE:
-        lines.append(EXPLORE_NOTE)
+    if step == JourneyStepName.GET_CONTEXT:
+        lines.append(GET_CONTEXT_NOTE)
     elif not says_it:
         lines.append(ASK_TO_SHARE_NOTE)
     else:
@@ -499,30 +442,6 @@ def understand_reply_brief(
         support_move=by_name.get(form.support_move) if form.support_move else None,
         tone=mood_lines(understanding),
     )
-
-
-def formulation_ready_to_share(
-    repositories: Repositories, snapshot: UserSnapshot, formulation: Formulation
-) -> bool:
-    """Say whether a Formulation is ready to share, by code's rule.
-
-    Args:
-        repositories: Where Formulations and Knowledge are stored.
-        snapshot: Its User.
-        formulation: The Formulation.
-
-    Returns:
-        True when `ready_to_share` holds for it.
-    """
-    store = repositories.formulations
-    counts_by_id = count_evidence_by_formulation(store.list_assessed(snapshot.user.id))
-    published = {
-        entry.version_id
-        for entry in repositories.knowledge_base.published(
-            [formulation.knowledge_version_id]
-        )
-    }
-    return ready_to_share(formulation, counts_for(formulation, counts_by_id), published)
 
 
 def open_understand_journey(
@@ -551,35 +470,6 @@ def open_understand_journey(
         return None
     formulation = formulations.get(journey.formulation_id)
     return (journey, formulation) if formulation is not None else None
-
-
-def reach_explore_if_ready(
-    repositories: Repositories,
-    snapshot: UserSnapshot,
-    journey: Journey,
-    formulation: Formulation,
-    now: datetime,
-) -> Journey:
-    """Reach Explore, and save it, once the Formulation is ready to share.
-
-    Args:
-        repositories: Where Journeys, Formulations and Knowledge are stored.
-        snapshot: The Journey's User.
-        journey: The Understand Journey.
-        formulation: Its Formulation.
-        now: The current time.
-
-    Returns:
-        The Journey as it now stands.
-    """
-    step = next_step(journey)
-    if step is None or step.step != JourneyStepName.EXPLORE:
-        return journey
-    ready = formulation_ready_to_share(repositories, snapshot, formulation)
-    reached = explore_reached_if_ready(journey, ready, now)
-    if reached != journey:
-        repositories.journeys.save(reached)
-    return reached
 
 
 UNDERSTAND_STAGE_PLANNER = StagePlannerSettings(
@@ -677,6 +567,7 @@ class UnderstandStagePlanner:
         knowledge_retrieval: KnowledgeRetrieval,
         clock: Clock,
         model_call_log: ModelCallLog,
+        journey_checker: JourneyChecker,
     ) -> None:
         """Set up the planner.
 
@@ -689,8 +580,10 @@ class UnderstandStagePlanner:
             clock: Tells the current time.
             model_call_log: Records whether each plan asked a question and
                 whether the planner was asked again.
+            journey_checker: Moves the Journey's state before planning.
         """
         self._repositories = repositories
+        self._journey_checker = journey_checker
         self._chat_model = chat_model
         self._model_call_log = model_call_log
         self._clock = clock
@@ -712,12 +605,14 @@ class UnderstandStagePlanner:
     ) -> PlannedStage | HeldBack | None:
         """Plan and save the reply on an Understand Journey.
 
-        Explore is reached first, by code's "ready to share" rule, so a
-        ready Formulation is planned at Share. A Journey whose Formulation
-        was just recognised gets the summary reply, written by code with no
-        model call. A failed or unreadable call
-        falls back to a plain aim toward the step's goal, with no Moves,
-        Knowledge or Step Check. A plan must move the step or give a valid
+        The Journey check runs first and may move the state, so the plan is
+        made from the new state on the same turn: a Journey that just became
+        Aware (or was owed it) gets the summary reply, written by code with
+        no model call; after a revise into a new Formulation the plan is on
+        its Journey; after a rejection there is nothing to plan. A yes at
+        Share makes this reply say the possible reason. A failed or
+        unreadable call falls back to a plain aim toward the state's goal,
+        with no Moves or Knowledge. A plan must move the step or give a valid
         "not now" (`plan_or_hold_back`); a held-back plan is not saved. A
         plan that would make two question-led replies in a row on the
         Journey is asked for once more; if it still asks, the Brief tells
@@ -752,6 +647,16 @@ class UnderstandStagePlanner:
         journeys = self._repositories.journeys.list_for_user(user_id)
         formulations = formulations_by_id(self._repositories, user_id)
         now = self._clock.now()
+        their_yes = None
+        opened = open_understand_journey(journeys, formulations, journey_id)
+        if opened is not None and not self._summary_owed(
+            journeys, formulations, journey_id
+        ):
+            outcome = self._journey_checker.check(snapshot, recent, *opened)
+            journey_id = outcome.journey_id
+            their_yes = outcome.their_yes
+            journeys = self._repositories.journeys.list_for_user(user_id)
+            formulations = formulations_by_id(self._repositories, user_id)
         owed = summary_due_journey(
             [journey for journey in journeys if journey.id == journey_id],
             formulations,
@@ -771,9 +676,6 @@ class UnderstandStagePlanner:
         if opened is None:
             return None
         journey, formulation = opened
-        journey = reach_explore_if_ready(
-            self._repositories, snapshot, journey, formulation, now
-        )
         step = next_step(journey)
         if step is None:
             return None
@@ -805,11 +707,6 @@ class UnderstandStagePlanner:
                 self._repositories.formulations.list_assessed(user_id)
             ),
         )
-        points = (
-            self._repositories.recognition_points.list_for_formulation(formulation.id)
-            if step.step in POINT_STEPS
-            else None
-        )
         description = describe_for_understand_planner(
             snapshot,
             understanding,
@@ -820,16 +717,12 @@ class UnderstandStagePlanner:
             journey,
             name,
             describe_formulation_for_stage(
-                formulation,
-                counts.supporting,
-                counts.contradicting,
-                points_not_yet_shown(points, formulation) if points is not None else (),
+                formulation, counts.supporting, counts.contradicting
             ),
             knowledge_entries,
             moves,
             earlier,
             recent,
-            describe_points_met(points, formulation) if points is not None else "",
             drift,
             revised_because,
             director_reason,
@@ -876,6 +769,7 @@ class UnderstandStagePlanner:
             form = checked.form
             ask_nothing = checked.shape.told_to_ask_nothing
             self._model_call_log.record_stage_plan_shape(snapshot, checked.shape)
+        shares_reason = their_yes is not None and step.step == JourneyStepName.SHARE
         stage_plan = StagePlan(
             id=uuid4(),
             user_id=user_id,
@@ -883,8 +777,10 @@ class UnderstandStagePlanner:
             conversation_id=recent.conversation_id,
             message_id=newest_incoming_message_id(recent.messages),
             step=step.step,
-            form=without_step_check_if_revised(
-                form or StagePlanForm(step_aim=FALLBACK_AIM), revised_because
+            form=replace(
+                form or StagePlanForm(step_aim=FALLBACK_AIM),
+                check_step_exit=False,
+                shares_reason=shares_reason,
             ),
             made_at=now,
         )
@@ -894,7 +790,6 @@ class UnderstandStagePlanner:
             if may_voice_the_point(
                 step.step,
                 stage_plan.form,
-                revised_because,
                 formulation.knowledge_version_id,
                 understanding.form.overwhelmed,
             )
@@ -914,22 +809,25 @@ class UnderstandStagePlanner:
             ),
             knowledge=knowledge,
             journey=journey,
+            their_yes=their_yes if shares_reason else None,
         )
 
     def record_after_reply(
         self, snapshot: UserSnapshot, conversation_id: UUID, planned: PlannedStage
     ) -> None:
-        """Keep the step the sent reply worked on, or the summary it gave.
+        """Keep the state the sent reply worked on, or the summary it gave.
 
         A summary marks the Formulation summed up and keeps the Reflect
         invitation it offered as an ask on that Journey's first step, so
         Conversation-end Journey judging applies their answer as for any
-        stage invitation. Otherwise the step is marked in progress. Every
-        step is also kept as a Journey ask raised by Zeph, so Journey
-        judging reads the User's answer at Conversation end: at Share and
-        Validate "not now", a time, "no" and brush-offs, as for a stage
-        invitation; at Explore, which is quiet, only a clear "I don't want
-        to talk about this", as a "no". The ask that starts the Journey
+        stage invitation. A reply that said the possible reason after their
+        yes reaches Share and marks the Formulation shared, only now that it
+        was sent. Otherwise the state is marked in progress. Every state is
+        also kept as a Journey ask raised by Zeph, so Journey judging reads
+        the User's answer at Conversation end: at Share and Explore it
+        together "not now", a time, "no" and brush-offs, as for a stage
+        invitation; at Get context, which is quiet, only a clear "I don't
+        want to talk about this", as a "no". The ask that starts the Journey
         counts toward the weekly cap.
 
         Args:
@@ -953,7 +851,61 @@ class UnderstandStagePlanner:
             ask_for(journey, step, conversation_id, now, JourneyAskRaiser.ZEPH),
         )
         if step.status == JourneyStepStatus.PENDING:
-            self._repositories.journeys.save(start_step(journey, step.id, now))
+            journey = start_step(journey, step.id, now)
+            self._repositories.journeys.save(journey)
+        if planned.their_yes is not None:
+            self._record_shared(snapshot, journey, planned.their_yes, now)
+
+    def _record_shared(
+        self,
+        snapshot: UserSnapshot,
+        journey: Journey,
+        their_yes: TheirYes,
+        now: datetime,
+    ) -> None:
+        """Reach Share and mark the Formulation shared, once the reply was sent.
+
+        Args:
+            snapshot: The User the reply went to.
+            journey: The Understand Journey at Share.
+            their_yes: Their yes to hearing it, with its context.
+            now: When the reply was sent.
+        """
+        formulation = (
+            formulations_by_id(self._repositories, snapshot.user.id).get(
+                journey.formulation_id
+            )
+            if journey.formulation_id is not None
+            else None
+        )
+        if formulation is None:
+            return
+        reached, marked = shared(
+            journey, formulation, their_yes.quote, their_yes.context, now
+        )
+        with self._repositories.transaction() as transaction:
+            repositories = transaction.repositories
+            repositories.journeys.save(reached)
+            repositories.formulations.update_statuses([marked])
+
+    def _summary_owed(
+        self,
+        journeys: Sequence[Journey],
+        formulations: Mapping[UUID, Formulation],
+        journey_id: UUID,
+    ) -> bool:
+        """Say whether a Journey's Aware is still owed its summary reply.
+
+        Args:
+            journeys: The User's Journeys.
+            formulations: Their Formulations, by ID.
+            journey_id: The Journey.
+
+        Returns:
+            True when that Journey reached Aware and is not summed up yet.
+        """
+        own = [journey for journey in journeys if journey.id == journey_id]
+        return summary_due_journey(own, formulations) is not None
 
     def _plan_summary(
         self,
@@ -966,27 +918,23 @@ class UnderstandStagePlanner:
         names: Mapping[UUID, str],
         now: datetime,
     ) -> PlannedStage:
-        """Plan the reply that sums up a recognition, by code alone.
+        """Plan the reply that sums up what they became aware of, by code alone.
 
         Args:
             snapshot: The User being answered.
             understanding: The Understanding, for the mood.
             recent: The Recent Messages, ending with the Message.
-            journey: The recognised Formulation's Understand Journey.
+            journey: The Understand Journey with Aware reached.
             formulation: The recognised Formulation.
             journeys: The User's Journeys.
             names: Each named Journey's plain name, by ID.
             now: The current time.
 
         Returns:
-            The saved form, at Recognise, and a Brief to sum it up in their
+            The saved form, at Aware, and a Brief to sum it up in their
             words, say it is on their Dashboard and offer its Reflect
             Journey, if one waits for its invitation.
         """
-        points = points_counted(
-            self._repositories.recognition_points.list_for_formulation(formulation.id),
-            formulation.shared_at,
-        )
         offered = reflect_journey_to_offer(
             journeys,
             formulation,
@@ -1000,7 +948,7 @@ class UnderstandStagePlanner:
             journey_id=journey.id,
             conversation_id=recent.conversation_id,
             message_id=newest_incoming_message_id(recent.messages),
-            step=JourneyStepName.RECOGNISE,
+            step=JourneyStepName.AWARE,
             form=StagePlanForm(step_aim=SUMMARY_STEP_AIM),
             made_at=now,
         )
@@ -1010,8 +958,8 @@ class UnderstandStagePlanner:
             direction=Direction.UNDERSTAND,
             aim=(
                 f'What this reply is for: the Understand Journey on "{name}": '
-                f"they recognised it.\n"
-                f"{summary_aim(formulation, points, offered is not None)}"
+                f"they are aware of it.\n"
+                f"{summary_aim(journey, formulation, offered is not None)}"
             ),
             tone=mood_lines(understanding),
         )

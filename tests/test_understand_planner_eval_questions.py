@@ -5,7 +5,7 @@ from companion.core.models import StagePlanForm
 CASE_CONTENT = {
     "hypothesis": "They may read someone pulling back as not being wanted.",
     "plain_name": "when someone they count on seems to pull back",
-    "step": "validate",
+    "step": "explore_together",
     "supporting": 3,
     "messages": [
         {"who": "person", "text": "I shouldn't be setting expectations on them"}

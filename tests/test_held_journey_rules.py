@@ -205,14 +205,14 @@ def message(text: str, incoming: bool) -> ConversationMessage:
 
 
 def plan(journey_id: UUID, message_id: UUID, aim: str) -> StagePlan:
-    """A Validate Stage Plan made for a User message."""
+    """An Explore it together Stage Plan made for a User message."""
     return StagePlan(
         id=uuid4(),
         user_id=USER_ID,
         journey_id=journey_id,
         conversation_id=CONVERSATION_ID,
         message_id=message_id,
-        step=JourneyStepName.VALIDATE,
+        step=JourneyStepName.EXPLORE_TOGETHER,
         form=StagePlanForm(step_aim=aim),
         made_at=NOW,
     )
@@ -262,20 +262,23 @@ def test_the_casual_planner_note_names_the_open_step_and_what_they_answered() ->
     note = describe_held_journey_for_casual_planner(
         "Friends who pull back",
         JourneyStage.UNDERSTAND,
-        JourneyStepName.VALIDATE,
+        JourneyStepName.EXPLORE_TOGETHER,
         [AnsweredAsk("Ask what they want from friends.", "to feel I matter")],
     )
 
     assert "Friends who pull back" in note
     assert "Understand" in note
-    assert "Validate" in note
+    assert "Explore it together" in note
     assert '- Ask what they want from friends. They said: "to feel I matter"' in note
     assert "don't ask again" in note.lower()
 
 
 def test_the_casual_planner_note_without_answers_says_so() -> None:
     note = describe_held_journey_for_casual_planner(
-        "Friends who pull back", JourneyStage.UNDERSTAND, JourneyStepName.VALIDATE, []
+        "Friends who pull back",
+        JourneyStage.UNDERSTAND,
+        JourneyStepName.EXPLORE_TOGETHER,
+        [],
     )
 
     assert "None in this Conversation." in note

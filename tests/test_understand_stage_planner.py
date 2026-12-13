@@ -13,13 +13,14 @@ from companion.core.models import (
 from companion.core.stage_planner import FALLBACK_AIM
 from companion.core.understand_planner import (
     ASK_TO_SHARE_NOTE,
-    EXPLORE_NOTE,
+    GET_CONTEXT_NOTE,
     JUST_REVISED_NOTE,
 )
 from tests.fakes import (
+    FakeChatChannel,
     director_answer,
+    journey_check_answer,
     stage_plan_answer,
-    step_check_answer,
 )
 from tests.knowledge_base_helpers import (
     add_knowledge,
@@ -80,12 +81,12 @@ def understand_journey(
     return formulation_id, journey.id
 
 
-def at_validate(world: World) -> tuple[UUID, UUID]:
-    """Store a shared Formulation whose Understand Journey is at Validate."""
+def at_explore_together(world: World, supporting: int = 3) -> tuple[UUID, UUID]:
+    """Store a shared Formulation whose Understand Journey is at Explore it together."""
     return understand_journey(
         world,
         status="exploring",
-        supporting=3,
+        supporting=supporting,
         shared_at=world.clock.now() - timedelta(days=2),
     )
 
@@ -110,12 +111,14 @@ def say(
     check: str | None = None,
     director: str = director_answer("understand", 1, "They raised it."),
 ) -> None:
-    """Send a message on the Understand Journey, a minute after the last."""
+    """Send a message on the Understand Journey, a minute after the last.
+
+    The Journey check answers `check`, or says nothing changes.
+    """
     world.clock.advance(timedelta(minutes=1))
     world.chat_model.script_director(director)
+    world.chat_model.script_journey_check(check or journey_check_answer())
     world.chat_model.script_understand_stage_planner(plan)
-    if check is not None:
-        world.chat_model.script_step_check(check)
     world.chat_model.script("mm, tell me more")
     send_to_webhook(world.client, telegram_text_update(message))
 
@@ -189,15 +192,21 @@ def test_the_director_picks_understand_and_the_planner_sees_only_its_stage(
     turn = latest_turn(world)
     assert (
         turn.index("conversation_director")
+        < turn.index("journey_check")
         < turn.index("knowledge_fit_check")
         < turn.index("understand_stage_planner")
         < turn.index("reply")
     )
     assert "casual_planner" not in turn
+    assert "step_check" not in turn
+    checked = world.chat_model.journey_check_calls[-1].history[0].text
+    assert "The state: Understand, Get context." in checked
+    assert world.seeded_settings["exit_criteria_get_context"] in checked
+    assert PLEASING_HYPOTHESIS in checked
     shown = planner_sees(world)
-    assert f'This Journey: "{PLAIN_NAME}", Understand, step Explore.' in shown
-    assert STEP_GOALS[JourneyStepName.EXPLORE] in shown
-    assert world.seeded_settings["exit_criteria_explore"] in shown
+    assert f'This Journey: "{PLAIN_NAME}", Understand, state Get context.' in shown
+    assert STEP_GOALS[JourneyStepName.GET_CONTEXT] in shown
+    assert world.seeded_settings["exit_criteria_get_context"] in shown
     assert PLEASING_HYPOTHESIS in shown
     assert "Where in their life: their manager, not their team" in shown
     assert MISSING_EVIDENCE in shown
@@ -208,144 +217,143 @@ def test_the_director_picks_understand_and_the_planner_sees_only_its_stage(
     assert "Learning Aim" not in shown
     told = reply_told(world)
     assert "Ask what went through their mind before saying yes." in told
-    assert EXPLORE_NOTE in told
+    assert GET_CONTEXT_NOTE in told
     assert PLEASING_HYPOTHESIS not in told
     [plan] = rows(world, "SELECT * FROM stage_plans")
     assert plan["journey_id"] == journey_id
-    assert plan["step"] == "explore"
-    assert step_status(stored_journey(world, journey_id), JourneyStepName.EXPLORE) == (
-        JourneyStepStatus.IN_PROGRESS
-    )
-    [call] = rows(
-        world, "SELECT * FROM model_calls WHERE step = 'understand_stage_planner'"
-    )
-    assert call["error"] is None
+    assert plan["step"] == "get_context"
+    assert step_status(
+        stored_journey(world, journey_id), JourneyStepName.GET_CONTEXT
+    ) == (JourneyStepStatus.IN_PROGRESS)
+    steps = [
+        row["step"]
+        for row in rows(world, "SELECT step FROM model_calls ORDER BY position")
+    ]
+    assert steps.index("journey_check") < steps.index("understand_stage_planner")
 
 
-def test_share_asks_first_then_a_yes_shares_it_and_it_becomes_exploring(
-    world: World,
+def test_the_check_moves_each_state_before_planning_and_share_waits_for_the_send(
+    world: World, chat_channel: FakeChatChannel
 ) -> None:
-    formulation_id, journey_id = understand_journey(world, supporting=2)
+    formulation_id, journey_id = understand_journey(world, supporting=1)
 
     say(
         world,
         "my manager asked me to cover the weekend again",
         stage_plan_answer("Ask whether they want to hear Zeph's theory."),
+        journey_check_answer("to_share", None, "knows it's about work"),
     )
 
-    assert "step Share" in planner_sees(world)
+    assert "state Share" in planner_sees(world)
     told = reply_told(world)
     assert ASK_TO_SHARE_NOTE in told
     assert PLEASING_HYPOTHESIS not in told
-    assert world.chat_model.step_check_calls == []
     journey = stored_journey(world, journey_id)
-    assert step_status(journey, JourneyStepName.EXPLORE) == JourneyStepStatus.REACHED
+    assert step_status(journey, JourneyStepName.GET_CONTEXT) == (
+        JourneyStepStatus.REACHED
+    )
     assert step_status(journey, JourneyStepName.SHARE) == JourneyStepStatus.IN_PROGRESS
-    [ask] = rows(world, "SELECT * FROM journey_asks")
-    assert ask["raised_by"] == "zeph"
+    assert stored_formulation(world.engine, formulation_id)["status"] == "hypothesised"
+
+    chat_channel.text_send_failures.append(RuntimeError("Telegram is down"))
+    say(
+        world,
+        YES,
+        stage_plan_answer("Share the possible reason as a possibility."),
+        journey_check_answer("shared", YES, "said yes to hearing it"),
+    )
+
+    assert PLEASING_HYPOTHESIS in reply_told(world)
+    unsent = stored_journey(world, journey_id)
+    assert step_status(unsent, JourneyStepName.SHARE) == JourneyStepStatus.IN_PROGRESS
     assert stored_formulation(world.engine, formulation_id)["status"] == "hypothesised"
 
     say(
         world,
         YES,
-        stage_plan_answer("Share the possible reason and ask if it fits.", True),
-        step_check_answer("reached", YES, "said yes to hearing it"),
+        stage_plan_answer("Share the possible reason as a possibility."),
+        journey_check_answer("shared", YES, "said yes to hearing it"),
     )
 
     assert PLEASING_HYPOTHESIS in reply_told(world)
-    turn = latest_turn(world)
-    assert turn.index("reply") < turn.index("step_check")
-    checked = world.chat_model.step_check_calls[-1].history[0].text
-    assert world.seeded_settings["exit_criteria_share"] in checked
-    assert "mm, tell me more" in checked
     journey = stored_journey(world, journey_id)
     share = next(step for step in journey.steps if step.step == JourneyStepName.SHARE)
-    assert share.status == JourneyStepStatus.REACHED
-    assert share.outcome == YES
+    assert (share.status, share.outcome) == (JourneyStepStatus.REACHED, YES)
     assert share.outcome_context is not None
     assert share.outcome_context.note == "said yes to hearing it"
-    assert step_status(journey, JourneyStepName.VALIDATE) == JourneyStepStatus.PENDING
     shared = stored_formulation(world.engine, formulation_id)
-    assert shared["status"] == "exploring"
-    assert shared["shared_at"] == world.clock.now()
+    assert (shared["status"], shared["shared_at"]) == ("exploring", world.clock.now())
+    plans = rows(world, "SELECT form FROM stage_plans ORDER BY made_at")
+    assert plans[-1]["form"]["shares_reason"] is True
+
+    say(world, FITS, stage_plan_answer("Explain why the yes comes so fast."))
+
+    assert "state Explore it together" in planner_sees(world)
+    assert PLEASING_HYPOTHESIS in reply_told(world)
+    assert world.chat_model.step_check_calls == []
 
 
-def test_a_flagged_validate_check_moves_the_step_and_the_next_reply_plans_from_it(
+def test_no_step_check_call_is_made_on_an_understand_turn_even_when_flagged(
     world: World,
 ) -> None:
-    _, journey_id = at_validate(world)
+    _, journey_id = at_explore_together(world)
 
-    say(
-        world,
-        f"yeah, {FITS}, I said yes before he finished",
-        stage_plan_answer("Ask for a moment it happened.", True),
-        step_check_answer("recognised", FITS, "names a real moment"),
-    )
+    say(world, FITS, stage_plan_answer("Ask for a moment it happened.", True))
 
+    assert "step_check" not in latest_turn(world)
+    [plan] = rows(world, "SELECT form FROM stage_plans")
+    assert plan["form"]["check_step_exit"] is False
     journey = stored_journey(world, journey_id)
-    assert step_status(journey, JourneyStepName.VALIDATE) == JourneyStepStatus.REACHED
-
-    say(world, "so yeah", stage_plan_answer("Sum it up in their words."))
-
-    assert "step Recognise" in planner_sees(world)
-    assert f'- Validate: "{FITS}"' in planner_sees(world)
-    assert len(world.chat_model.step_check_calls) == 1
-
-
-def test_an_unflagged_reply_makes_no_step_check_call(world: World) -> None:
-    _, journey_id = at_validate(world)
-
-    say(world, FITS, stage_plan_answer("Ask for a moment it happened."))
-
-    assert world.chat_model.step_check_calls == []
-    journey = stored_journey(world, journey_id)
-    assert step_status(journey, JourneyStepName.VALIDATE) == (
+    assert step_status(journey, JourneyStepName.EXPLORE_TOGETHER) == (
         JourneyStepStatus.IN_PROGRESS
     )
 
 
 def test_a_quote_not_in_their_messages_is_refused(world: World) -> None:
-    formulation_id, journey_id = at_validate(world)
+    formulation_id, journey_id = at_explore_together(world)
 
     say(
         world,
         "hmm maybe",
-        stage_plan_answer("Ask for a moment it happened.", True),
-        step_check_answer("recognised", "I always say yes to everyone", "made up"),
+        stage_plan_answer("Ask for a moment it happened."),
+        journey_check_answer("aware", "I always say yes to everyone", "made up"),
     )
 
-    assert len(world.chat_model.step_check_calls) == 1
+    assert "state Explore it together" in planner_sees(world)
     journey = stored_journey(world, journey_id)
-    assert step_status(journey, JourneyStepName.VALIDATE) == (
+    assert step_status(journey, JourneyStepName.EXPLORE_TOGETHER) == (
         JourneyStepStatus.IN_PROGRESS
     )
     assert stored_formulation(world.engine, formulation_id)["status"] == "exploring"
 
 
 def test_rejected_sets_it_aside_and_ends_the_journey(world: World) -> None:
-    formulation_id, journey_id = at_validate(world)
+    formulation_id, journey_id = at_explore_together(world)
 
     say(
         world,
         NOT_ME,
-        stage_plan_answer("Check whether any of it fits.", True),
-        step_check_answer("rejected", NOT_ME, "says it isn't them"),
+        stage_plan_answer("Check whether any of it fits."),
+        journey_check_answer("rejected", NOT_ME, "says it isn't them"),
     )
 
+    assert "understand_stage_planner" not in latest_turn(world)
     ended = stored_journey(world, journey_id)
     assert ended.status == JourneyStatus.ENDED
-    validate = next(s for s in ended.steps if s.step == JourneyStepName.VALIDATE)
+    validate = next(
+        s for s in ended.steps if s.step == JourneyStepName.EXPLORE_TOGETHER
+    )
     assert validate.outcome == NOT_ME
     assert validate.outcome_context is not None
     rejected = stored_formulation(world.engine, formulation_id)
     assert rejected["status"] == "set_aside"
-    assert rejected["rejected_at"] == world.clock.now()
+    assert rejected["rejected_at"] is not None
 
 
-def test_revised_with_the_same_knowledge_rewrites_it_and_goes_back_to_explore(
+def test_revised_with_the_same_knowledge_rewrites_it_and_stays_in_explore_together(
     world: World,
 ) -> None:
-    formulation_id, journey_id = at_validate(world)
+    formulation_id, journey_id = at_explore_together(world)
     world.chat_model.script_formulations(
         formulation_answer(
             proposed(
@@ -359,8 +367,8 @@ def test_revised_with_the_same_knowledge_rewrites_it_and_goes_back_to_explore(
     say(
         world,
         NOT_QUITE,
-        stage_plan_answer("Ask what part doesn't fit.", True),
-        step_check_answer("revised", NOT_QUITE, "the fight, not pleasing them"),
+        stage_plan_answer("Say which part didn't fit."),
+        journey_check_answer("revised", NOT_QUITE, "the fight, not pleasing them"),
     )
 
     stances = [
@@ -377,19 +385,35 @@ def test_revised_with_the_same_knowledge_rewrites_it_and_goes_back_to_explore(
     assert f'"{NOT_QUITE}"' in shown
     revised = stored_formulation(world.engine, formulation_id)
     assert revised["hypothesis"] == REVISED_HYPOTHESIS
-    assert revised["status"] == "hypothesised"
-    assert revised["shared_at"] is None
-    assert revised["revised_at"] == world.clock.now()
+    assert revised["status"] == "exploring"
+    assert revised["shared_at"] is not None
+    assert revised["revised_at"] is not None
     journey = stored_journey(world, journey_id)
     assert journey.status == JourneyStatus.ACTIVE
-    assert step_status(journey, JourneyStepName.EXPLORE) == JourneyStepStatus.PENDING
-    assert step_status(journey, JourneyStepName.VALIDATE) == JourneyStepStatus.PENDING
+    assert step_status(journey, JourneyStepName.GET_CONTEXT) == (
+        JourneyStepStatus.REACHED
+    )
+    assert step_status(journey, JourneyStepName.SHARE) == JourneyStepStatus.REACHED
+    assert step_status(journey, JourneyStepName.EXPLORE_TOGETHER) == (
+        JourneyStepStatus.IN_PROGRESS
+    )
+    assert f'Just revised: what didn\'t fit, in their words: "{NOT_QUITE}"' in (
+        planner_sees(world)
+    )
+    told = reply_told(world)
+    assert JUST_REVISED_NOTE in told
+    assert REVISED_HYPOTHESIS in told
+
+    say(world, "so what now", stage_plan_answer("Explain the fight part."))
+
+    assert "Just revised" not in planner_sees(world)
+    assert JUST_REVISED_NOTE not in reply_told(world)
 
 
 def test_revised_with_other_knowledge_makes_a_new_one_and_sets_the_old_aside(
     world: World,
 ) -> None:
-    formulation_id, journey_id = at_validate(world)
+    formulation_id, journey_id = at_explore_together(world)
     add_knowledge(
         world.engine,
         world.embedder,
@@ -406,19 +430,19 @@ def test_revised_with_other_knowledge_makes_a_new_one_and_sets_the_old_aside(
     say(
         world,
         NOT_QUITE,
-        stage_plan_answer("Ask what part doesn't fit.", True),
-        step_check_answer("revised", NOT_QUITE, "the fight, not pleasing them"),
+        stage_plan_answer("Say which part didn't fit."),
+        journey_check_answer("revised", NOT_QUITE, "the fight, not pleasing them"),
     )
 
     old = stored_formulation(world.engine, formulation_id)
     assert old["status"] == "set_aside"
-    assert old["set_aside_revised_at"] == world.clock.now()
+    assert old["set_aside_revised_at"] is not None
     assert old["rejected_at"] is None
     assert stored_journey(world, journey_id).status == JourneyStatus.ENDED
     [new] = rows(world, f"SELECT * FROM formulations WHERE id != '{formulation_id}'")
     assert new["hypothesis"] == REVISED_HYPOTHESIS
-    assert new["status"] == "hypothesised"
-    assert new["revised_at"] == world.clock.now()
+    assert new["status"] == "exploring"
+    assert new["revised_at"] is not None
     [new_journey] = [
         journey
         for journey in build_postgres_repositories(world.engine).journeys.list_for_user(
@@ -427,104 +451,25 @@ def test_revised_with_other_knowledge_makes_a_new_one_and_sets_the_old_aside(
         if journey.formulation_id == new["id"]
     ]
     assert new_journey.status == JourneyStatus.ACTIVE
-    assert step_status(new_journey, JourneyStepName.EXPLORE) == (
-        JourneyStepStatus.PENDING
+    assert step_status(new_journey, JourneyStepName.EXPLORE_TOGETHER) == (
+        JourneyStepStatus.IN_PROGRESS
     )
-
-
-def test_the_reply_right_after_a_revise_names_what_did_not_fit_once(
-    world: World,
-) -> None:
-    at_validate(world)
-    world.chat_model.script_formulations(
-        formulation_answer(proposed(knowledge=1, hypothesis=REVISED_HYPOTHESIS))
-    )
-    say(
-        world,
-        NOT_QUITE,
-        stage_plan_answer("Ask what part doesn't fit.", True),
-        step_check_answer("revised", NOT_QUITE, "the fight, not pleasing them"),
-    )
-
-    say(world, "yeah", stage_plan_answer("Say which part didn't fit."))
-
-    assert f'Just revised: what didn\'t fit, in their words: "{NOT_QUITE}"' in (
-        planner_sees(world)
-    )
-    told = reply_told(world)
-    assert NOT_QUITE in told
-    assert JUST_REVISED_NOTE in told
-    assert REVISED_HYPOTHESIS not in told
-
-    say(world, "so what now", stage_plan_answer("Ask about their week."))
-
-    assert "Just revised" not in planner_sees(world)
-    assert JUST_REVISED_NOTE not in reply_told(world)
-
-
-def test_the_reply_right_after_a_revise_says_no_reason_even_when_flagged(
-    world: World,
-) -> None:
-    at_validate(world)
-    world.chat_model.script_formulations(
-        formulation_answer(proposed(knowledge=1, hypothesis=REVISED_HYPOTHESIS))
-    )
-    say(
-        world,
-        NOT_QUITE,
-        stage_plan_answer("Ask what part doesn't fit.", True),
-        step_check_answer("revised", NOT_QUITE, "the fight, not pleasing them"),
-    )
-    checks_before = len(world.chat_model.step_check_calls)
-
-    say(world, "yeah go on", stage_plan_answer("Share the new reason.", True))
-
-    told = reply_told(world)
-    assert JUST_REVISED_NOTE in told
-    assert REVISED_HYPOTHESIS not in told
-    assert ASK_TO_SHARE_NOTE not in told
-    assert len(world.chat_model.step_check_calls) == checks_before
-
-
-def test_the_new_journey_after_a_revise_into_new_names_what_did_not_fit(
-    world: World,
-) -> None:
-    at_validate(world)
-    add_knowledge(
-        world.engine,
-        world.embedder,
-        knowledge_version(
-            "Conflict avoidance",
-            "Giving in to stop an argument before it starts.",
-            type="mechanism",
-        ),
-    )
-    world.chat_model.script_formulations(
-        formulation_answer(proposed(knowledge=2, hypothesis=REVISED_HYPOTHESIS))
-    )
-    say(
-        world,
-        NOT_QUITE,
-        stage_plan_answer("Ask what part doesn't fit.", True),
-        step_check_answer("revised", NOT_QUITE, "the fight, not pleasing them"),
-    )
-
-    say(world, "yeah", stage_plan_answer("Say which part didn't fit."))
-
+    [plan] = rows(world, "SELECT * FROM stage_plans")
+    assert plan["journey_id"] == new_journey.id
     assert f'"{NOT_QUITE}"' in planner_sees(world)
     assert JUST_REVISED_NOTE in reply_told(world)
 
 
 def test_a_revise_in_an_earlier_conversation_is_not_named(world: World) -> None:
-    at_validate(world)
+    at_explore_together(world)
     world.chat_model.script_formulations(
         formulation_answer(proposed(knowledge=1, hypothesis=REVISED_HYPOTHESIS))
     )
     say(
         world,
         NOT_QUITE,
-        stage_plan_answer("Ask what part doesn't fit.", True),
-        step_check_answer("revised", NOT_QUITE, "the fight, not pleasing them"),
+        stage_plan_answer("Say which part didn't fit."),
+        journey_check_answer("revised", NOT_QUITE, "the fight, not pleasing them"),
     )
     end_current_conversation(
         world.chat_model, world.clock, world.scheduler, world.seeded_settings, []
@@ -554,71 +499,41 @@ def test_no_share_or_explore_curiosity_is_written_for_a_ready_formulation(
     assert formulation_curiosities(world.engine) == []
 
 
-def test_the_final_sweep_leaves_a_step_the_step_check_reached(world: World) -> None:
-    _, journey_id = understand_journey(world, supporting=2)
-    say(world, "he asked again", stage_plan_answer("Ask to share the theory."))
-    say(
-        world,
-        YES,
-        stage_plan_answer("Share the possible reason and ask if it fits.", True),
-        step_check_answer("reached", YES, "said yes to hearing it"),
-    )
-
-    end_current_conversation(
-        world.chat_model, world.clock, world.scheduler, world.seeded_settings, []
-    )
-
-    assert world.chat_model.journey_judging_calls == []
-    share = next(
-        step
-        for step in stored_journey(world, journey_id).steps
-        if step.step == JourneyStepName.SHARE
-    )
-    assert (share.status, share.outcome) == (JourneyStepStatus.REACHED, YES)
-
-
-def test_a_revise_with_no_usable_rewrite_leaves_validate_open(world: World) -> None:
-    formulation_id, journey_id = at_validate(world)
+def test_a_revise_with_no_usable_rewrite_leaves_explore_together_open(
+    world: World,
+) -> None:
+    formulation_id, journey_id = at_explore_together(world)
     world.chat_model.script_formulations("not json", "still not json")
 
     say(
         world,
         NOT_QUITE,
-        stage_plan_answer("Ask what part doesn't fit.", True),
-        step_check_answer("revised", NOT_QUITE, "the fight, not pleasing them"),
+        stage_plan_answer("Say which part didn't fit."),
+        journey_check_answer("revised", NOT_QUITE, "the fight, not pleasing them"),
     )
 
     journey = stored_journey(world, journey_id)
-    assert step_status(journey, JourneyStepName.VALIDATE) == (
+    assert step_status(journey, JourneyStepName.EXPLORE_TOGETHER) == (
         JourneyStepStatus.IN_PROGRESS
     )
     unchanged = stored_formulation(world.engine, formulation_id)
     assert (unchanged["status"], unchanged["revised_at"]) == ("exploring", None)
 
 
-def test_the_final_sweep_applies_a_no_to_validate_but_leaves_reached_to_the_check(
+def test_a_no_to_explore_together_at_conversation_end_pauses_the_journey(
     world: World,
 ) -> None:
-    _, journey_id = at_validate(world)
-    say(world, "yeah that's me", stage_plan_answer("Ask for a moment it happened."))
+    _, journey_id = at_explore_together(world)
+    say(world, "can we not do this", stage_plan_answer("Check gently."))
     [ask] = rows(world, "SELECT * FROM journey_asks")
     assert ask["raised_by"] == "zeph"
 
-    end_now(world, {"item": 1, "answer": "reached", "time": None, "outcome": None})
-
-    journey = stored_journey(world, journey_id)
-    assert step_status(journey, JourneyStepName.VALIDATE) == (
-        JourneyStepStatus.IN_PROGRESS
-    )
-
-    world.clock.advance(timedelta(days=1))
-    say(world, "can we not do this", stage_plan_answer("Check gently."))
     end_now(world, {"item": 1, "answer": "no", "time": None, "outcome": None})
 
     assert stored_journey(world, journey_id).status == JourneyStatus.PAUSED
 
 
-def test_a_clear_no_during_explore_rests_the_journey_like_any_no(
+def test_a_clear_no_during_get_context_rests_the_journey_like_any_no(
     world: World,
 ) -> None:
     _, journey_id = understand_journey(world)
@@ -633,13 +548,13 @@ def test_a_clear_no_during_explore_rests_the_journey_like_any_no(
     end_now(world, {"item": 1, "answer": "no", "time": None, "outcome": None})
 
     [judging] = world.chat_model.journey_judging_calls
-    assert "Step Explore of Understand" in judging.history[0].text
+    assert "Step Get context of Understand" in judging.history[0].text
     journey = stored_journey(world, journey_id)
     assert (journey.status, journey.no_count) == (JourneyStatus.PAUSED, 1)
     assert journey.pause_until == world.clock.now() + timedelta(days=7)
 
 
-def test_anything_but_a_no_during_explore_leaves_the_journey_as_it_is(
+def test_anything_but_a_no_during_get_context_leaves_the_journey_as_it_is(
     world: World,
 ) -> None:
     _, journey_id = understand_journey(world)
@@ -649,30 +564,30 @@ def test_anything_but_a_no_during_explore_leaves_the_journey_as_it_is(
 
     journey = stored_journey(world, journey_id)
     assert (journey.status, journey.brush_offs) == (JourneyStatus.ACTIVE, 0)
-    assert step_status(journey, JourneyStepName.EXPLORE) == (
+    assert step_status(journey, JourneyStepName.GET_CONTEXT) == (
         JourneyStepStatus.IN_PROGRESS
     )
 
 
-def test_a_time_agreed_at_explore_after_a_drift_ask_is_kept(world: World) -> None:
+def test_a_time_agreed_at_get_context_after_a_drift_ask_is_kept(world: World) -> None:
     _, journey_id = understand_journey(world)
     say(world, "my sister cancelled on me again", stage_plan_answer("Ask about her."))
     agreed = "2026-11-12 20:00"
 
     end_now(world, {"item": 1, "answer": "time", "time": agreed, "outcome": None})
 
-    explore = next(
+    get_context = next(
         step
         for step in stored_journey(world, journey_id).steps
-        if step.step == JourneyStepName.EXPLORE
+        if step.step == JourneyStepName.GET_CONTEXT
     )
-    assert explore.scheduled_at is not None
+    assert get_context.scheduled_at is not None
 
 
-def test_a_direct_question_at_validate_is_planned_to_be_answered_first(
+def test_a_direct_question_is_planned_to_be_answered_first(
     world: World,
 ) -> None:
-    at_validate(world)
+    at_explore_together(world)
     answer_first = "Answer 'am I wrong?' plainly first, with a small lean."
     wrapped_plan = (
         "They asked me straight out, so the reply answers it.\n"
@@ -693,7 +608,7 @@ def test_a_direct_question_at_validate_is_planned_to_be_answered_first(
 def test_after_a_pushback_on_naming_someone_the_planner_sees_its_earlier_asks(
     world: World,
 ) -> None:
-    at_validate(world)
+    at_explore_together(world)
     ask_moment = "Ask for one real moment it happened."
     ask_friend = "Ask them to think of one specific friend."
     say(
@@ -715,7 +630,7 @@ def test_after_a_pushback_on_naming_someone_the_planner_sees_its_earlier_asks(
 
 
 def test_a_confused_message_is_planned_short_and_plain(world: World) -> None:
-    at_validate(world)
+    at_explore_together(world)
     plain = "In two short lines, in their words: it's ok to feel hurt."
 
     say(

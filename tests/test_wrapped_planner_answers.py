@@ -64,9 +64,9 @@ def test_a_wrapped_act_ask_is_read(answer: str) -> None:
 
 @pytest.mark.parametrize(
     "answer",
-    wrapped_ways(json.dumps({"result": "recognised", "quote": FITS, "note": "a time"})),
+    wrapped_ways(json.dumps({"result": "reached", "quote": FITS, "note": "a time"})),
 )
 def test_a_wrapped_step_verdict_is_read(answer: str) -> None:
-    assert read_step_verdict(answer, JourneyStepName.VALIDATE) == StepVerdict(
-        StepCheckResult.RECOGNISED, FITS, "a time"
+    assert read_step_verdict(answer, JourneyStepName.MEANING) == StepVerdict(
+        StepCheckResult.REACHED, FITS, "a time"
     )

@@ -188,7 +188,7 @@ def test_fauziahs_two_occasions_in_one_chat_become_a_pattern_and_a_waiting_journ
     assert formulation["pattern_name"] == "Gives, gets nothing back"
     [journey] = stored_understand_journeys(world.engine)
     assert journey["plain_name"] == LEAD_PLAIN_NAME
-    assert journey["steps"][0] == "explore:pending"
+    assert journey["steps"][0] == "get_context:pending"
     assert leads(world) == []
 
 

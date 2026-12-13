@@ -23,6 +23,7 @@ export const modelSteps: { id: ModelStep; label: string }[] = [
   { id: "understand_stage_planner", label: "Understand Stage Planner" },
   { id: "reflect_stage_planner", label: "Reflect Stage Planner" },
   { id: "act_stage_planner", label: "Act Stage Planner" },
+  { id: "journey_check", label: "Journey check" },
   { id: "step_check", label: "Step Check" },
   { id: "photo", label: "Photo" },
   { id: "reply", label: "Reply" },

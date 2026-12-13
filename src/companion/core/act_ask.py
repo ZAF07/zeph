@@ -728,7 +728,7 @@ def theory_told(
     Returns:
         The Journey with Explore and Share reached where still open.
     """
-    explore = step_of(journey, JourneyStepName.EXPLORE)
+    explore = step_of(journey, JourneyStepName.GET_CONTEXT)
     if explore.status in OPEN_STEP_STATUSES:
         journey = reach_step(journey, explore.id, now, None)
     share = step_of(journey, JourneyStepName.SHARE)
@@ -1050,7 +1050,7 @@ class DirectAsk:
             None,
         )
         if journey is not None:
-            explore = step_of(journey, JourneyStepName.EXPLORE)
+            explore = step_of(journey, JourneyStepName.GET_CONTEXT)
             store.save(reach_step(journey, explore.id, now, None))
 
     def _start_understand_journey(

@@ -3266,10 +3266,10 @@ class JourneyStatus(StrEnum):
 class JourneyStepName(StrEnum):
     """A step of a Journey, fixed in code; each belongs to one stage."""
 
-    EXPLORE = "explore"
+    GET_CONTEXT = "get_context"
     SHARE = "share"
-    VALIDATE = "validate"
-    RECOGNISE = "recognise"
+    EXPLORE_TOGETHER = "explore_together"
+    AWARE = "aware"
     MEANING = "meaning"
     ORIGINS = "origins"
     COSTS_AND_GAINS = "costs_and_gains"
@@ -3643,6 +3643,9 @@ class StagePlanForm:
             plan is not kept.
         asks_question: Whether the reply asks the User a question; False
             on a plan saved before this was kept.
+        shares_reason: Whether, at Understand's Share, the reply says the
+            possible reason after their yes (set by code from the Journey
+            check, never by the planner).
     """
 
     step_aim: str
@@ -3657,6 +3660,20 @@ class StagePlanForm:
     knowledge_claims: tuple[ChosenClaim, ...] = ()
     not_now_reason: NotNowReason | None = None
     asks_question: bool = False
+    shares_reason: bool = False
+
+
+@dataclass(frozen=True)
+class TheirYes:
+    """The User's yes to hearing the possible reason, found in their messages.
+
+    Attributes:
+        quote: Their yes, word for word.
+        context: The exchange around it and the note.
+    """
+
+    quote: str
+    context: EvidenceContext
 
 
 @dataclass(frozen=True)
@@ -3970,6 +3987,7 @@ class ModelStep(StrEnum):
     REFLECT_STAGE_PLANNER = "reflect_stage_planner"
     ACT_STAGE_PLANNER = "act_stage_planner"
     STEP_CHECK = "step_check"
+    JOURNEY_CHECK = "journey_check"
     KNOWLEDGE_FIT_CHECK = "knowledge_fit_check"
     REPLY = "reply"
     PHOTO = "photo"

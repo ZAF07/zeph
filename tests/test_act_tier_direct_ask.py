@@ -418,7 +418,7 @@ def test_another_time_keeps_a_follow_up_that_is_sent_and_casual_comes_next(
     assert (journey["stage"], journey["formulation_id"]) == ("understand", None)
     assert journey["observation_id"] == observation["id"]
     [step] = rows(world, "SELECT * FROM journey_steps WHERE status <> 'skipped'")
-    assert (step["step"], step["status"]) == ("explore", "in_progress")
+    assert (step["step"], step["status"]) == ("get_context", "in_progress")
     assert ABOUT in step["goal"]
     kept = rows(world, "SELECT * FROM direct_asks ORDER BY position")[-1]
     assert (kept["next_direction"], kept["next_journey_id"]) == ("casual", None)
@@ -475,7 +475,7 @@ def test_saying_yes_to_the_follow_up_makes_the_formulation_from_the_kept_words(
         "SELECT * FROM journey_steps WHERE status <> 'skipped' "
         f"AND journey_id = '{journey['id']}'",
     )
-    assert (step["step"], step["status"]) == ("explore", "reached")
+    assert (step["step"], step["status"]) == ("get_context", "reached")
     [understand] = rows(
         world, "SELECT * FROM journeys WHERE formulation_id IS NOT NULL"
     )
@@ -489,10 +489,10 @@ def test_saying_yes_to_the_follow_up_makes_the_formulation_from_the_kept_words(
         f"WHERE journey_id = '{understand['id']}' ORDER BY position",
     )
     assert [(row["step"], row["status"]) for row in steps] == [
-        ("explore", "reached"),
+        ("get_context", "reached"),
         ("share", "reached"),
-        ("validate", "pending"),
-        ("recognise", "pending"),
+        ("explore_together", "pending"),
+        ("aware", "pending"),
     ]
     latest = directions(world)[-1]
     assert (latest["direction"], latest["direct_ask"], latest["journey_id"]) == (
@@ -577,7 +577,7 @@ def test_hearing_a_theory_tells_it_then_understand_comes_next(world: World) -> N
             f"SELECT * FROM journey_steps WHERE journey_id = '{journey['id']}'",
         )
     }
-    assert (steps["explore"], steps["share"], steps["validate"]) == (
+    assert (steps["get_context"], steps["share"], steps["explore_together"]) == (
         "reached",
         "reached",
         "pending",
@@ -687,7 +687,7 @@ def test_home_shows_an_understand_journey_with_what_they_asked_help_with(
         {
             "id": str(journey["id"]),
             "stage": "understand",
-            "next_step": "explore",
+            "next_step": "get_context",
             "hypothesis": ABOUT,
         }
     ]

@@ -132,7 +132,7 @@ def listed(journey_id: UUID, **fields: Any) -> ListedJourney:
         journey_id=journey_id,
         name="Saying yes",
         stage=JourneyStage.UNDERSTAND,
-        step=JourneyStepName.EXPLORE,
+        step=JourneyStepName.GET_CONTEXT,
         status=JourneyStatus.ACTIVE,
         ready=False,
         awaits_invitation=False,

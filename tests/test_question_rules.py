@@ -26,7 +26,7 @@ OFFERS = StagePlanForm(step_aim="Say they can keep the wish.", asks_question=Fal
 
 def plan(
     form: StagePlanForm,
-    step: JourneyStepName = JourneyStepName.VALIDATE,
+    step: JourneyStepName = JourneyStepName.EXPLORE_TOGETHER,
     journey_id: UUID = JOURNEY,
     conversation_id: UUID | None = CONVERSATION,
     minutes_ago: int = 1,
@@ -47,7 +47,7 @@ def plan(
 def breaks(earlier: list[StagePlan], form: StagePlanForm = ASKS) -> bool:
     """Whether a new Validate plan on the Journey breaks the rule."""
     return breaks_the_question_rule(
-        earlier, JOURNEY, CONVERSATION, JourneyStepName.VALIDATE, form
+        earlier, JOURNEY, CONVERSATION, JourneyStepName.EXPLORE_TOGETHER, form
     )
 
 
@@ -84,7 +84,7 @@ def test_the_share_reply_that_shares_it_counts() -> None:
     sharing = StagePlanForm(
         step_aim="Share it and ask where it rings true.",
         asks_question=True,
-        check_step_exit=True,
+        shares_reason=True,
     )
 
     assert counts_as_a_question(plan(sharing, JourneyStepName.SHARE))

@@ -87,7 +87,7 @@ from companion.core.platform_settings import (
 from companion.core.ports import Clock, Repositories
 from companion.core.promised_topics import describe_promised_topic_for_director
 from companion.core.recent_messages import RecentMessages, describe_recent_messages
-from companion.core.recognition_rules import summary_due_journey
+from companion.core.understand_states import summary_due_journey
 from companion.core.understanding import (
     describe_understanding,
     newest_incoming_message_id,
