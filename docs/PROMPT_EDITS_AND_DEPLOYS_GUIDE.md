@@ -930,3 +930,18 @@ What it does by itself:
 Checked read-only on 13 Dec 2026 (SGT, Asia/Singapore): prod is at 0188, its Understand Stage Planner prompt is your own rewrite, and it has no Moves named Observe, Synthesise, Explain, Challenge or Conclude, so all five are added.
 
 **After the deploy:** check `docker compose logs backend | grep "Kept the stored"` names only `understand_stage_planner_prompt`; the Moves page lists the five new Moves with "Journeys only" ticked; and an Understand Stage Planner call's input in the Model Call Log lists only its state's Moves under "Moves you may make".
+
+### 0196: the Understand Stage Planner sees how to use each item (13 Dec 2026)
+
+0196 (journey-manager issue 11, ADR-0051) changes no rows. Code now shows the Understand Stage Planner, for each item, "More about it" (the explanation), "Everyday signs" (indicators), "Its parts" (components) and, once an item has them, its worked examples and look-alike questions. Casual, Reflect and Act are unchanged, and the reply still gets only the planner's point and the "never say" lines.
+
+**Hand-merge `understand_stage_planner_prompt`** (prod's is your own rewrite, so 0196 keeps it). Do it after the 0195 steps above. Without it, the planner still sees the new fields but isn't told what they are for. In Dashboard → Platform Settings → Understand Stage Planner prompt, under MOVES AND KNOWLEDGE:
+
+1. Where it says what each item shows (what it is, when it fits, how it works…), add at the end: "more about it, its everyday signs and its parts, and, when it has them, worked examples and look-alike questions."
+2. After the line "Choose an item only when its \"When it fits\" matches what they are going through…", add:
+
+   > - Check their words against an item's everyday signs: what they actually said or did, not what you guess.
+   > - When two ideas could fit what they said, don't run with one. First ask one of the item's look-alike questions, in their own words about their life and naming neither idea (Get curious), and let their answer decide.
+   > - An item's examples show the shape of a Move with that idea: what a good reply does, and how a bad one fails. They are not words to copy, and their situations are not theirs: build the reply from what they just said.
+
+**After the deploy:** `docker compose logs backend | grep "Kept the stored"` names `understand_stage_planner_prompt`; an Understand Stage Planner call's input in the Model Call Log shows "More about it:", "Everyday signs:" and "Its parts:" under each item.

@@ -2670,6 +2670,19 @@ class KnowledgeOrigin:
 
 
 @dataclass(frozen=True)
+class KnowledgeComponent:
+    """One part of a knowledge item.
+
+    Attributes:
+        name: The part's name, e.g. "Magnifying".
+        description: What it is, e.g. "Making the threat bigger than it is.".
+    """
+
+    name: str
+    description: str
+
+
+@dataclass(frozen=True)
 class KnowledgeExample:
     """A worked example of using a knowledge item in a reply.
 
@@ -2811,6 +2824,9 @@ class KnowledgeEntry:
         limitations: When it doesn't fit, or what it is confused with.
         applicability: When it fits a person: the moments Zeph would bring
             it in.
+        indicators: Its everyday signs: what a person says or does when it
+            fits them.
+        components: Its parts.
         claims: Its statements: definitions, then mechanisms, findings and
             limitations.
         sources: The sources its claims rest on, e.g. "Self-Compassion
@@ -2851,6 +2867,8 @@ class KnowledgeEntry:
     mechanism: str | None
     limitations: tuple[str, ...] = ()
     applicability: tuple[str, ...] = ()
+    indicators: tuple[str, ...] = ()
+    components: tuple[KnowledgeComponent, ...] = ()
     claims: tuple[KnowledgeClaim, ...] = ()
     sources: tuple[str, ...] = ()
     framework_description: str = ""

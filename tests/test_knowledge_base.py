@@ -262,6 +262,8 @@ def test_a_seeded_idea_is_offered_and_the_chosen_entry_reaches_the_reply(
         in shown
     )
     assert f"How it works: {perfectionism.mechanism}" in shown
+    for understand_only in ("More about it:", "Everyday signs:", "Its parts:"):
+        assert understand_only not in shown
     assert seeded_settings["knowledge_entries_per_reply"] == 3
     listed = shown.split(f"{KNOWLEDGE_HEADING}\n")[1].split("\n\nEarlier Casual")[0]
     assert listed.count(", knowledge version ") == 1
