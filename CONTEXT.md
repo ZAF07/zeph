@@ -319,15 +319,15 @@ Zeph's path with one Formulation through the stages: Understand → Supported an
 _Avoid_: Programme, course, track, plan
 
 **Journey Manager**:
-The part of Zeph that owns Journeys: which one is current in a Conversation, its state and Journey memory, starting and inviting, Paused and Inconclusive, and the weekly cap. Before each Journey reply it checks the User's latest message against the memory and the state's Exit criteria; code applies any change. *(Agreed 13 Dec 2026, ADR-0051, not built.)* *(Built in part 13 Dec 2026, journey-manager issue 01: the **Journey check**, one model call with its own prompt, model (Sonnet) and Model Call Log step, runs before the Understand Stage Planner on every Understand turn and answers a state change (none, to Share, shared, aware, revised, rejected) with the User's words; code applies it only when the quote is word for word in their messages, and the planner plans from the new state on the same turn. Journey memory, Inconclusive and owning the current Journey come in issues 03 and 06.)*
+The part of Zeph that owns Journeys: which one is current in a Conversation, its state and Journey memory, starting and inviting, Paused and Inconclusive, and the weekly cap. Before each Journey reply it checks the User's latest message against the memory and the state's Exit criteria; code applies any change. *(Agreed 13 Dec 2026, ADR-0051, not built.)* *(Built in part 13 Dec 2026, journey-manager issue 01: the **Journey check**, one model call with its own prompt, model (Sonnet) and Model Call Log step, runs before the Understand Stage Planner on every Understand turn and answers a state change (none, to Share, shared, aware, revised, rejected) with the User's words; code applies it only when the quote is word for word in their messages, and the planner plans from the new state on the same turn. Journey memory and Inconclusive were built in issue 03; owning the current Journey comes in issue 06.)*
 _Avoid_: Director, Step Check, orchestrator
 
 **Journey memory**:
-What Zeph knows on one Journey: the Formulation and its scope, the User's words that fit it or don't, the Journey questions, and the knowledge offered with how it landed. *(Agreed 13 Dec 2026, ADR-0051, not built.)*
+What Zeph knows on one Journey: the Formulation and its scope, the User's words that fit it or don't, the Journey questions, and the knowledge offered with how it landed. *(Agreed 13 Dec 2026, ADR-0051. Built 13 Dec 2026, journey-manager issue 03: the Journey check updates it before planning (a question answered, **matching words** marked fits, doesn't fit or unclear with the part they speak to, how offered knowledge landed, a sharper Scope), each quote kept only when it is word for word the User's; the Understand Stage Planner and the Journey check read it as one "Journey so far" block. It is deleted with its Journey, so Delete My Data and Account Deletion remove it, and no Admin page shows it.)*
 _Avoid_: Journey quotes (part of it), context, notes
 
 **Journey question**:
-A question Zeph means to ask, or asked, on one Journey: asked and answered, or queued and not asked yet with why it was held. Not a Curiosity: it moves only with its Journey. *(Agreed 13 Dec 2026, ADR-0051, not built.)*
+A question Zeph means to ask, or asked, on one Journey: asked and answered, or queued and not asked yet with why it was held. Not a Curiosity: it moves only with its Journey. *(Agreed 13 Dec 2026, ADR-0051. Built 13 Dec 2026, journey-manager issue 03: **queued** (planned for later, or its reply was never sent), **asked** (only once the reply asking it was sent), **answered** (with the User's own words and the exchange around them) or **held** (code told the reply to ask nothing).)*
 _Avoid_: Curiosity, Exploration question
 
 **Scope**:
@@ -335,7 +335,7 @@ Where a Formulation applies in the User's life ("this group of friends, not Kris
 _Avoid_: Context, area
 
 **Inconclusive**:
-An Understand Journey that was explored, where the User is still unsure and the talk has stopped moving. Zeph says so and rests it until something new about it comes up. *(Agreed 13 Dec 2026, ADR-0051, not built.)*
+An Understand Journey that was explored, where the User is still unsure and the talk has stopped moving. Zeph says so and rests it until something new about it comes up. *(Agreed 13 Dec 2026, ADR-0051. Built 13 Dec 2026, journey-manager issue 03: the Journey check judges it at Explore it together, never by a counter; that turn's reply, written by code, says so plainly; the Journey rests with no end time, is never listed or Due, and is active again at Conversation end once an Observation supporting its Formulation was said after it was left.)*
 _Avoid_: Failed, stuck, abandoned
 
 **Opening**:

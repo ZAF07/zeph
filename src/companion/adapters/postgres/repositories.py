@@ -34,6 +34,7 @@ from sqlalchemy.exc import IntegrityError
 
 from companion.adapters.postgres.direct_asks import PostgresDirectAskRepository
 from companion.adapters.postgres.gap_notes import PostgresGapNoteRepository
+from companion.adapters.postgres.journey_memory import PostgresJourneyMemoryRepository
 from companion.adapters.postgres.journeys import (
     PostgresChangePlanRepository,
     PostgresJourneyRepository,
@@ -2807,6 +2808,12 @@ class PostgresStagePlanRepository:
                             form.knowledge_rule.value if form.knowledge_rule else None
                         ),
                         "web_source_url": form.web_source_url,
+                        "question": form.question,
+                        "question_now": form.question_now,
+                        "question_why": form.question_why,
+                        "question_id": (
+                            str(form.question_id) if form.question_id else None
+                        ),
                         "knowledge_point": form.knowledge_point,
                         "point_names_idea": form.point_names_idea,
                         "knowledge_claims": [
@@ -2892,6 +2899,12 @@ def _to_stage_plan(row: Row[Any]) -> StagePlan:
                 else None
             ),
             web_source_url=form.get("web_source_url"),
+            question=form.get("question") or "",
+            question_now=form.get("question_now") is True,
+            question_why=form.get("question_why") or "",
+            question_id=(
+                UUID(form["question_id"]) if form.get("question_id") else None
+            ),
             knowledge_point=form.get("knowledge_point") or "",
             point_names_idea=form.get("point_names_idea") is True,
             knowledge_claims=tuple(
@@ -7895,6 +7908,21 @@ class PostgresFormulationRepository:
                     )
                 )
 
+    def set_scope(self, formulation_id: UUID, scope: str, now: datetime) -> None:
+        """Store a Formulation's sharper Scope.
+
+        Args:
+            formulation_id: The Formulation's ID.
+            scope: Where in the User's life it applies.
+            now: The current time.
+        """
+        with self._database.begin() as connection:
+            connection.execute(
+                update(formulations)
+                .where(formulations.c.id == formulation_id)
+                .values(scope=scope, updated_at=now)
+            )
+
     def delete_for_user(self, user_id: UUID) -> None:
         """Delete every one of a User's Formulations, with their evidence.
 
@@ -8055,6 +8083,7 @@ def _build_repositories(
         directions=PostgresDirectionRepository(database),
         direct_asks=PostgresDirectAskRepository(database),
         gap_notes=PostgresGapNoteRepository(database),
+        journey_memory=PostgresJourneyMemoryRepository(database),
         recognition_points=PostgresRecognitionPointRepository(database),
         stage_plans=PostgresStagePlanRepository(database),
         user_memory=PostgresUserMemoryRepository(database),

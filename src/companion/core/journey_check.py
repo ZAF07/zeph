@@ -7,8 +7,13 @@ recent messages, and says whether the state changes. Code applies it, only
 when its quote is the User's own words, word for word: Get context moves to
 Share; at Share their yes means this turn's reply says the possible reason
 (Share is reached once it was sent); Explore it together ends Aware,
-Revised (it stays in Explore it together) or Rejected. The planner then
+Revised (it stays in Explore it together), Rejected or Inconclusive (the
+planner rests it once the reply saying so was sent). The planner then
 plans from the new state on the same turn.
+
+The same answer updates the Journey's memory (`core/journey_memory.py`):
+questions answered, words that fit or don't, how offered knowledge landed
+and a sharper Scope, each quote kept only when it is word for word theirs.
 
 The planner depends on the `JourneyChecker` port, not on this class.
 """
@@ -27,6 +32,8 @@ from companion.core.journey_check_rules import (
     read_journey_check,
 )
 from companion.core.journey_evidence import evidence_context_for
+from companion.core.journey_memory import JourneyMemoryKeeper
+from companion.core.journey_memory_rules import NumberedMemory
 from companion.core.journey_rules import next_step
 from companion.core.journeys import StageJourneyMaker
 from companion.core.models import (
@@ -64,10 +71,17 @@ class JourneyCheckOutcome:
             after a revise into a new one, the same one otherwise.
         their_yes: Their yes at Share, so this turn's reply says the
             possible reason; None otherwise.
+        left_inconclusive: Whether the check judged the Journey
+            Inconclusive, so this turn's reply says so plainly and leaves
+            it; the Journey rests once that reply was sent.
+        unsure_words: Their words showing they are still unsure, when the
+            Journey was left Inconclusive on a quote; "" otherwise.
     """
 
     journey_id: UUID
     their_yes: TheirYes | None = None
+    left_inconclusive: bool = False
+    unsure_words: str = ""
 
 
 class JourneyChecker(Protocol):
@@ -143,6 +157,7 @@ class JourneyCheck:
         self._clock = clock
         self._reviser = FormulationReviser(repositories, formulation_keeper, clock)
         self._journey_maker = journey_maker
+        self._memory = JourneyMemoryKeeper(repositories, clock)
 
     def check(
         self,
@@ -153,9 +168,10 @@ class JourneyCheck:
     ) -> JourneyCheckOutcome:
         """Judge the User's latest message and apply any state change.
 
-        A failed call, an unreadable answer, a change the state doesn't
-        allow or a quote none of their messages holds word for word changes
-        nothing.
+        A failed call, an unreadable answer or a change the state doesn't
+        allow changes nothing. The memory updates are applied first, each
+        under the word-for-word rule; then the state change, unless its
+        quote is in none of their messages word for word.
 
         Args:
             snapshot: The User being answered.
@@ -170,8 +186,19 @@ class JourneyCheck:
         step = next_step(journey)
         if step is None or step.step == JourneyStepName.AWARE:
             return unchanged
-        verdict = self._ask(snapshot, journey, step.step, formulation, recent)
-        if verdict is None or verdict.state_change == StateChange.NONE:
+        numbered = self._memory.read(journey.id)
+        verdict = self._ask(snapshot, journey, step.step, formulation, recent, numbered)
+        if verdict is None:
+            return unchanged
+        self._memory.apply_updates(
+            snapshot,
+            journey.id,
+            formulation,
+            verdict.memory_updates,
+            numbered,
+            recent.messages,
+        )
+        if verdict.state_change == StateChange.NONE:
             return unchanged
         context = evidence_context_for(
             recent.messages,
@@ -222,10 +249,16 @@ class JourneyCheck:
             self._journey_maker.make(snapshot)
         elif change == StateChange.REJECTED:
             self._save(*rejected(journey, formulation, quote, context, now))
+        elif change == StateChange.INCONCLUSIVE:
+            return JourneyCheckOutcome(
+                journey_id=journey.id, left_inconclusive=True, unsure_words=quote
+            )
         elif change == StateChange.REVISED:
             carried_on = self._reviser.revise(
                 snapshot, journey, formulation, quote, context
             )
+            if carried_on is not None and carried_on != journey.id:
+                self._repositories.journey_memory.move(journey.id, carried_on)
             return JourneyCheckOutcome(journey_id=carried_on or journey.id)
         return JourneyCheckOutcome(journey_id=journey.id)
 
@@ -248,6 +281,7 @@ class JourneyCheck:
         state: JourneyStepName,
         formulation: Formulation,
         recent: RecentMessages,
+        numbered: NumberedMemory,
     ) -> JourneyCheckVerdict | None:
         """Ask the model whether the state changes.
 
@@ -257,6 +291,7 @@ class JourneyCheck:
             state: Its state now.
             formulation: Its Formulation.
             recent: The Recent Messages.
+            numbered: The Journey's memory, numbered.
 
         Returns:
             The verdict; None if the call failed or the answer can't be read.
@@ -266,7 +301,7 @@ class JourneyCheck:
                 self._chat_model,
                 snapshot,
                 describe_for_journey_check(
-                    snapshot, journey, state, formulation, recent
+                    snapshot, journey, state, formulation, recent, numbered
                 ),
             )
         except Exception:

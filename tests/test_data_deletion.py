@@ -333,6 +333,34 @@ def add_journey(
     )
     connection.execute(
         text(
+            "INSERT INTO journey_questions (id, user_id, journey_id, question, "
+            "why, state, status, created_at, updated_at) VALUES "
+            "(gen_random_uuid(), :user_id, :journey_id, 'Who asks the most of "
+            "you?', 'To learn the scope.', 'get_context', 'queued', :now, :now)"
+        ),
+        values,
+    )
+    connection.execute(
+        text(
+            "INSERT INTO journey_matching_words (id, user_id, journey_id, quote, "
+            "context, fit, part, kept_at) VALUES (gen_random_uuid(), :user_id, "
+            ":journey_id, 'with my mates too', CAST(:context AS jsonb), 'fits', "
+            "'where it shows up', :now)"
+        ),
+        values | {"context": '{"note": "", "exchange": []}'},
+    )
+    connection.execute(
+        text(
+            "INSERT INTO journey_knowledge_offered (id, user_id, journey_id, "
+            "knowledge_version_id, name, said, landed, offered_at) VALUES "
+            "(gen_random_uuid(), :user_id, :journey_id, gen_random_uuid(), "
+            "'People-pleasing', 'A yes can be about them, not you.', "
+            "'no_reaction', :now)"
+        ),
+        values,
+    )
+    connection.execute(
+        text(
             "INSERT INTO recognition_points (id, user_id, formulation_id, "
             "conversation_id, point, quote, context, met_at) VALUES "
             "(gen_random_uuid(), :user_id, :formulation_id, :conversation_id, "

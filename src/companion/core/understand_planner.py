@@ -17,6 +17,14 @@ Once Aware is reached the reply sums it up, written by code. The Step Check
 never runs on an Understand reply. Code allows no two question-led replies
 in a row on the Journey (`question_rules`), and holds a plan whose Move
 explains to a knowledge item (`knowledge_rule`).
+
+It also reads the "Journey so far" block (Journey memory): the Formulation
+and its Scope, the User's words that fit or don't, the Journey questions
+asked, answered and queued, and the knowledge offered. The question it
+plans is kept queued and marked asked only once the reply was sent; the
+knowledge the reply offered is logged then too. A Journey the check judged
+Inconclusive gets a reply, written by code, that says so plainly, and rests
+once that reply was sent.
 """
 
 import logging
@@ -36,6 +44,8 @@ from companion.core.formulation_rules import (
 )
 from companion.core.journey_check import JourneyChecker
 from companion.core.journey_evidence import WITH_CONTEXT, evidence_context_for
+from companion.core.journey_memory import JourneyMemoryKeeper
+from companion.core.journey_memory_rules import describe_journey_so_far
 from companion.core.journey_rules import (
     EXIT_CRITERIA_SETTINGS,
     STEP_GOALS,
@@ -136,6 +146,7 @@ from companion.core.stage_planner import (
     with_waiting_notes,
 )
 from companion.core.understand_states import (
+    inconclusive,
     shared,
     summary_aim,
     summary_due_journey,
@@ -159,6 +170,18 @@ SUMMARY_STEP_AIM = (
 GET_CONTEXT_NOTE = (
     "Don't say the possible reason Zeph has in mind, or hint at it. An idea "
     "about what they just said, as the aim puts it, is fine."
+)
+INCONCLUSIVE_STEP_AIM = (
+    "Say plainly that this is still an open question for them, and leave it here."
+)
+INCONCLUSIVE_AIM = (
+    "They explored this possible reason with Zeph and are still unsure, and "
+    "the talk has stopped moving. If their latest message says something new, "
+    "answer that first in a line. Then say plainly and warmly, in a line or "
+    'two, that this is still a "depends" for them, that this is fine, and '
+    "that Zeph will leave it here. Don't argue for the possible reason, don't "
+    "ask a question about it and don't offer a next step. It can come back if "
+    "something new about it comes up."
 )
 ASK_TO_SHARE_NOTE = (
     "Don't say the possible reason Zeph has in mind yet, or hint at it: ask "
@@ -273,6 +296,7 @@ def describe_for_understand_planner(
     drift: DriftAction = DriftAction.NONE,
     revised_because: str = "",
     director_reason: str = "",
+    journey_so_far: str = "",
 ) -> str:
     """Write what the Understand Stage Planner is given.
 
@@ -297,12 +321,15 @@ def describe_for_understand_planner(
             possible reason was just revised (`just_revised`); "" otherwise.
         director_reason: Why the Conversation Director picked this Journey
             now; "" for none.
+        journey_so_far: The "Journey so far" block (Journey memory); "" for
+            none.
 
     Returns:
         The time, the Understanding, the Director's reason, any pull-back
         note, any "Just revised" line, the shared base, this Journey's
         state, its goal, Exit criteria and evidence, the Formulation, the
-        Knowledge, the Moves, the earlier forms and the recent messages.
+        "Journey so far" block, the Knowledge, the Moves, the earlier forms
+        and the recent messages.
     """
     step = next_step(journey)
     assert step is not None
@@ -318,6 +345,7 @@ def describe_for_understand_planner(
         if revised_because
         else ""
     )
+    so_far = f"{journey_so_far}\n\n" if journey_so_far else ""
     return (
         f"Time where they are: {format_local_time(snapshot.local_now)}\n\n"
         f"The Understanding of their latest message:\n"
@@ -336,6 +364,7 @@ def describe_for_understand_planner(
         f"What they said at earlier states, in their own words, {WITH_CONTEXT}:\n"
         f"{describe_steps_so_far(journey)}\n\n"
         f"{formulation_section}\n\n"
+        f"{so_far}"
         f"{KNOWLEDGE_HEADING}\n{knowledge_lines or 'None.'}\n\n"
         f"Moves you may make:\n{move_lines or 'None.'}\n\n"
         f"Your earlier plans for this Journey, oldest first:\n"
@@ -427,7 +456,8 @@ def understand_reply_brief(
         this reply may say it (at Get context, a note never to say or hint
         at it; at Share before their yes, a note to ask first; on a plan
         rewritten to explain nothing, a note not to say it); the note to
-        ask nothing, when told; the Read when it may be said, the Moves
+        ask nothing, when told, or else the question the plan asks now;
+        the Read when it may be said, the Moves
         (leaving out those that ask a question when the reply asks nothing)
         and the mood.
     """
@@ -455,6 +485,8 @@ def understand_reply_brief(
         )
     if ask_nothing:
         lines.append(ASK_NOTHING_NOTE)
+    elif form.question and form.question_now:
+        lines.append(f"The question this reply asks, in its own words: {form.question}")
     by_name = {
         move.name: move for move in moves if not (ask_nothing and move.asks_a_question)
     }
@@ -618,6 +650,7 @@ class UnderstandStagePlanner:
         self._clock = clock
         self._knowledge_retrieval = knowledge_retrieval
         self._steering = JourneySteering(repositories, clock)
+        self._memory = JourneyMemoryKeeper(repositories, clock)
 
     def plan(
         self,
@@ -638,8 +671,12 @@ class UnderstandStagePlanner:
         made from the new state on the same turn: a Journey that just became
         Aware (or was owed it) gets the summary reply, written by code with
         no model call; after a revise into a new Formulation the plan is on
-        its Journey; after a rejection there is nothing to plan. A yes at
-        Share makes this reply say the possible reason. A failed or
+        its Journey; after a rejection there is nothing to plan; a Journey
+        just left Inconclusive gets a reply, written by code, that says so
+        plainly and leaves it. A yes at Share makes this reply say the
+        possible reason. The planner reads the "Journey so far" block, and
+        the question it plans is kept queued (held when code tells the
+        reply to ask nothing) until the reply was sent. A failed or
         unreadable call falls back to a plain aim toward the state's goal,
         with no Moves or Knowledge. A plan must move the step or give a valid
         "not now" (`plan_or_hold_back`); a held-back plan is not saved. A
@@ -692,6 +729,16 @@ class UnderstandStagePlanner:
             their_yes = outcome.their_yes
             journeys = self._repositories.journeys.list_for_user(user_id)
             formulations = formulations_by_id(self._repositories, user_id)
+            judged = open_understand_journey(journeys, formulations, journey_id)
+            if outcome.left_inconclusive and judged is not None:
+                return self._plan_inconclusive(
+                    understanding,
+                    recent,
+                    *judged,
+                    journey_names(journeys, formulations),
+                    outcome.unsure_words,
+                    now,
+                )
         owed = summary_due_journey(
             [journey for journey in journeys if journey.id == journey_id],
             formulations,
@@ -736,6 +783,7 @@ class UnderstandStagePlanner:
             journey.id, EARLIER_PLANS_SHOWN
         )
         revised_because = just_revised(formulation, earlier, recent)
+        numbered = self._memory.read(journey.id)
         counts = counts_for(
             formulation,
             count_evidence_by_formulation(
@@ -761,6 +809,7 @@ class UnderstandStagePlanner:
             drift,
             revised_because,
             director_reason,
+            describe_journey_so_far(formulation, numbered),
         )
         must_move = must_move_the_step(moves, journey)
 
@@ -842,6 +891,13 @@ class UnderstandStagePlanner:
                     knowledge_rule=form.knowledge_rule,
                 ),
             )
+        planned_form = form or StagePlanForm(step_aim=FALLBACK_AIM)
+        queued = numbered.questions.get(planned_form.queued_question or 0)
+        if queued is not None:
+            planned_form = replace(planned_form, question=queued.question)
+        question_id = self._memory.keep_planned_question(
+            snapshot, journey.id, step.step, planned_form, numbered, ask_nothing
+        )
         stage_plan = StagePlan(
             id=uuid4(),
             user_id=user_id,
@@ -850,9 +906,11 @@ class UnderstandStagePlanner:
             message_id=newest_incoming_message_id(recent.messages),
             step=step.step,
             form=replace(
-                form or StagePlanForm(step_aim=FALLBACK_AIM),
+                planned_form,
                 check_step_exit=False,
                 shares_reason=shares_reason,
+                queued_question=None,
+                question_id=question_id,
             ),
             made_at=now,
         )
@@ -900,7 +958,10 @@ class UnderstandStagePlanner:
         together "not now", a time, "no" and brush-offs, as for a stage
         invitation; at Get context, which is quiet, only a clear "I don't
         want to talk about this", as a "no". The ask that starts the Journey
-        counts toward the weekly cap.
+        counts toward the weekly cap. The question the reply asked is marked
+        asked and the knowledge it offered is logged (Journey memory). A
+        reply that said the Journey is Inconclusive rests it, only now that
+        it was sent.
 
         Args:
             snapshot: The User the reply went to.
@@ -911,7 +972,13 @@ class UnderstandStagePlanner:
         if planned.summed_up is not None:
             self._record_summary(snapshot, conversation_id, planned, now)
             return
+        if planned.left_inconclusive:
+            self._repositories.journeys.save(inconclusive(planned.journey, now))
+            return
         journey = planned.journey
+        self._memory.record_sent(
+            snapshot, journey.id, planned.stage_plan.form, planned.knowledge, now
+        )
         step = next(
             (item for item in journey.steps if item.step == planned.stage_plan.step),
             None,
@@ -1042,6 +1109,64 @@ class UnderstandStagePlanner:
             journey=journey,
             summed_up=formulation,
             offered_journey=offered,
+        )
+
+    def _plan_inconclusive(
+        self,
+        understanding: Understanding,
+        recent: RecentMessages,
+        journey: Journey,
+        formulation: Formulation,
+        names: Mapping[UUID, str],
+        unsure_words: str,
+        now: datetime,
+    ) -> PlannedStage:
+        """Plan the reply that leaves a Journey Inconclusive, by code alone.
+
+        Args:
+            understanding: The Understanding, for the mood.
+            recent: The Recent Messages, ending with the Message.
+            journey: The Understand Journey the check judged Inconclusive.
+            formulation: Its Formulation.
+            names: Each named Journey's plain name, by ID.
+            unsure_words: Their words showing they are still unsure; "" for
+                none kept.
+            now: The current time.
+
+        Returns:
+            The saved form, at Explore it together, and a Brief to say
+            plainly that it is still open for them and leave it there.
+        """
+        stage_plan = StagePlan(
+            id=uuid4(),
+            user_id=journey.user_id,
+            journey_id=journey.id,
+            conversation_id=recent.conversation_id,
+            message_id=newest_incoming_message_id(recent.messages),
+            step=JourneyStepName.EXPLORE_TOGETHER,
+            form=StagePlanForm(step_aim=INCONCLUSIVE_STEP_AIM),
+            made_at=now,
+        )
+        self._repositories.stage_plans.add(stage_plan)
+        name = names.get(journey.id, formulation.plain_name)
+        lines = [
+            f'What this reply is for: the Understand Journey on "{name}": it '
+            "is left open for now.",
+            INCONCLUSIVE_AIM,
+            f"The possible reason it is about: {hypothesis_with_scope(formulation)}",
+        ]
+        if unsure_words:
+            lines.append(f'Their words: "{unsure_words}"')
+        return PlannedStage(
+            stage_plan=stage_plan,
+            brief=ReplyBrief(
+                direction=Direction.UNDERSTAND,
+                aim="\n".join(lines),
+                tone=mood_lines(understanding),
+            ),
+            knowledge=None,
+            journey=journey,
+            left_inconclusive=True,
         )
 
     def _record_summary(

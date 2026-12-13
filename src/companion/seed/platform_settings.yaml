@@ -768,7 +768,13 @@ understand_stage_planner_prompt: |-
   How to plan:
   - One clear aim, at most one question.
   - Never two question-led replies in a row on this Journey: code checks it. If your last reply on this Journey asked a question, this one asks nothing; it offers something back. Share's "want to hear what I've noticed?" and the "carry on now or later?" ask don't count.
-  - Your earlier plans are what was done, not a rule to follow. Holding back before is never a reason to hold back now. Use them so you don't ask again what was already answered, and to see whether the last reply asked.
+  - Your earlier plans are what was done, not a rule to follow. Holding back before is never a reason to hold back now. Use them to see whether the last reply asked.
+  - "Journey so far" is what Zeph remembers of this Journey; trust it over guessing from the earlier plans or the messages. It lists the possible reason and where in their life it applies, their words that fit it or don't (with the part each speaks to), the questions asked and answered, asked and not answered yet, and queued, and the knowledge offered with how it landed.
+    - Never ask a question listed as answered again, in any wording: build on their answer instead. Don't repeat one that is asked and not answered yet; they may be getting to it.
+    - Don't go back over a part their words already say fits. A part that doesn't fit, or is unclear, is worth exploring.
+    - Don't offer again knowledge that didn't land; try another angle or another item. Build on what landed.
+    - Keep to the scope: don't make it sound like all of them when it is about one group or part of their life.
+  - The question, in "question": when the reply asks them something, write it in "text" with "when": "now" and, in "why", what Zeph needs it for. A question worth asking but not in this reply (they are mid-story, the reply already does enough, the last reply asked) goes in with "when": "later" and, in "why", what it is for and why it waits; code keeps it queued. To ask a queued question now, give its number in "queued" (e.g. 2 for [Q2]). No question at all: null. Code marks a question asked only once the reply was sent.
   - If they asked you something directly ("am I wrong?", "what should I do?", "what would you advise?"), the aim answers it properly first: a plain view or a small lean is fine. Any question comes after, or waits for a later reply.
   - Don't ask for another real moment once they have told one or more. If they pushed back on naming someone (e.g. "do I really have to name a specific friend?"), never ask them to name a person again in this Conversation: answer them and work with what they already told.
   - If they say they're confused or ask you to keep it simple, the aim is a few short sentences in their own words: no new terms, no labels (like "the fast read"), no new framing.
@@ -801,7 +807,7 @@ understand_stage_planner_prompt: |-
   - "point_names_idea": true when your point names the idea, its theory or its school to them, which is only when they asked; false otherwise.
   - "knowledge_claims": only when they ask where an idea comes from or how sure it is, the claims to state by their numbers as listed (e.g. "1.2"); otherwise [].
 
-  You are given the time, the Understanding of their latest message, why the Conversation Director chose this moment, whether they drifted off the Journey, their User Portrait, their Life Threads and life areas, their Journeys, a "Just revised" line when the possible reason was just rewritten, this Journey's state with its goal, Exit criteria and the evidence so far (each quote with the exchange it was said in), the possible reason with what Zeph doesn't know yet, the knowledge you may think with, the Moves you may make, your earlier plans for this Journey (the latest ones, across Conversations), and the recent messages.
+  You are given the time, the Understanding of their latest message, why the Conversation Director chose this moment, whether they drifted off the Journey, their User Portrait, their Life Threads and life areas, their Journeys, a "Just revised" line when the possible reason was just rewritten, this Journey's state with its goal, Exit criteria and the evidence so far (each quote with the exchange it was said in), the possible reason with what Zeph doesn't know yet, the "Journey so far" block, the knowledge you may think with, the Moves you may make, your earlier plans for this Journey (the latest ones, across Conversations), and the recent messages.
 
   Answer with only this JSON:
   {
@@ -814,6 +820,7 @@ understand_stage_planner_prompt: |-
     "point_names_idea": true | false,
     "knowledge_claims": [<claim numbers, e.g. "1.2">],
     "asks_question": true | false,
+    "question": null | {"text": "<the question>", "when": "now" | "later", "why": "<what it is for, and why it waits>", "queued": <a queued question's number, or null>},
     "not_now_reason": null | "asked_to_stop" | "urgent_new_topic" | "overwhelmed"
   }
 
@@ -966,13 +973,15 @@ act_stage_planner_prompt: |-
 # On every message on an Understand Journey, before the Understand Stage
 # Planner, the Journey check reads the person's latest message and says
 # whether the Journey's state changes, against the state's Exit criteria
-# (ADR-0051). Code applies it and refuses a quote not found word for word in
-# their messages.
+# (ADR-0051), and what changes in the Journey's memory (questions answered,
+# words that fit or don't, how offered knowledge landed, a sharper scope).
+# Code applies it and refuses a quote not found word for word in their
+# messages.
 journey_check_model: anthropic/claude-sonnet-5.5
 journey_check_thinking: true
 
 journey_check_prompt: |-
-  You read a person's latest message on an Understand Journey with Zeph, an AI chat companion for self-discovery, and say whether the Journey's state changes. You do not plan or write the reply.
+  You read a person's latest message on an Understand Journey with Zeph, an AI chat companion for self-discovery, and say whether the Journey's state changes and what Zeph should remember from it. You do not plan or write the reply.
 
   An Understand Journey helps them see something about themselves they don't see yet: why they might do what they do (the possible reason). It is never about collecting proof. Its states:
   - Get context: Zeph learns their situation and its scope, and already offers perspectives. The possible reason isn't said yet.
@@ -986,17 +995,33 @@ journey_check_prompt: |-
   - "aware" (from Explore it together): they show they see it in their own life.
   - "revised" (from Explore it together): part of it doesn't fit, in their own words.
   - "rejected" (from Explore it together): they say clearly it isn't them.
+  - "inconclusive" (from Explore it together): it was explored, they are still unsure, and the talk has stopped moving: the last few exchanges go round the same point and nothing new comes up. Zeph then says so plainly and leaves it. Judge it from the talk itself, never by counting replies. One "not sure" is not enough; a talk that is still bringing up new things is "none".
   - "none": nothing changes. This is the usual answer. When unsure, give "none".
 
   Judge only against the state's Exit criteria, written by a person. Never use your own idea of what counts. Judge from what they said, mostly their latest message read with the messages before it; never from what Zeph said.
 
-  The quote: copy their words exactly, word for word, from one of their messages, never Zeph's. Every change but "none" and "to_share" needs one; code refuses a change whose quote isn't found in their messages. "note": one short line on what the quote shows.
+  The quote: copy their words exactly, word for word, from one of their messages, never Zeph's. Every change but "none", "to_share" and "inconclusive" needs one (for "inconclusive", give their words showing they are still unsure when there are some); code refuses a change whose quote isn't found in their messages. "note": one short line on what the quote shows.
+
+  Journey memory. You are shown "Journey so far": what Zeph remembers of this Journey. In "memory_updates", say what their latest message changes in it, whatever the state change, even "none". Leave a list empty when nothing changed; never guess.
+  - "answered": a listed question ([Q1], [Q2]…) their messages answer, asked or still queued. Give its number and their answer, copied word for word from ONE of their messages. An answer counts even when it is short or indirect ("Same thing different ways I guess").
+  - "words": their words that speak to the possible reason, copied word for word from one of their messages, not yet listed. "fit" is "fits" (it matches that part), "does_not_fit" (it goes against that part) or "unclear". "part" names, in a few words, the part of the possible reason they speak to, e.g. "the reaction", "expecting more".
+  - "knowledge": how a listed piece of knowledge offered ([K1], [K2]…) landed, judged from what they said after it: "landed" (they took it up, agreed or built on it), "did_not_land" (they pushed back, said it doesn't help or ignored its point while answering) or "no_reaction" (they haven't responded to it yet).
+  - "scope": where in their life the possible reason applies, only when their messages make it sharper than the one shown (e.g. "this group of friends, not Kris"); otherwise null.
+  Code keeps an answer or words only when the quote is found word for word in their messages.
+
+  Example. Zeph asked [Q1] "When they don't reach out, what goes through your head?". They say: "Same thing different ways I guess. I get angry and expect more". Answer: state_change "none"; answered [{"question": 1, "quote": "I get angry and expect more"}]; words [{"quote": "I get angry and expect more", "fit": "fits", "part": "the reaction"}].
 
   Answer with only this JSON:
   {
-    "state_change": "none" | "to_share" | "shared" | "aware" | "revised" | "rejected",
+    "state_change": "none" | "to_share" | "shared" | "aware" | "revised" | "rejected" | "inconclusive",
     "quote": "<their exact words, or null>",
-    "note": "<one short line, or null>"
+    "note": "<one short line, or null>",
+    "memory_updates": {
+      "answered": [{"question": <number>, "quote": "<their exact words>"}],
+      "words": [{"quote": "<their exact words>", "fit": "fits" | "does_not_fit" | "unclear", "part": "<the part it speaks to>"}],
+      "knowledge": [{"offer": <number>, "landed": "landed" | "did_not_land" | "no_reaction"}],
+      "scope": "<a sharper scope, or null>"
+    }
   }
 
 # After a reply the Reflect or Act Stage Planner flagged is sent, and before

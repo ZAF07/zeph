@@ -45,6 +45,7 @@ from companion.core.journey_rules import (
     awaits_invitation,
     finish_change,
     formulation_of,
+    is_inconclusive,
     keep_next_try,
     limits_from,
     next_step,
@@ -267,7 +268,7 @@ def list_items_raised(
     by_step: dict[UUID, Journey] = {
         step.id: journey
         for journey in journeys
-        if journey.status != JourneyStatus.ENDED
+        if journey.status != JourneyStatus.ENDED and not is_inconclusive(journey)
         for step in journey.steps
     }
     steps = {step.id: step for journey in journeys for step in journey.steps}

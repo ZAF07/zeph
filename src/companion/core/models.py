@@ -3488,6 +3488,10 @@ class Journey:
         due_conversations: How many ended Conversations it was the Due
             Journey in without being started or carried on, since it was
             last worked on or rested; at 2 it is overdue.
+        inconclusive_at: When an Understand Journey was left Inconclusive
+            (explored, still unsure, the talk stopped moving); None
+            otherwise. It rests, and is active again only once new words
+            supporting its Formulation are kept after that.
     """
 
     id: UUID
@@ -3504,6 +3508,142 @@ class Journey:
     observation_id: UUID | None = None
     paused_at: datetime | None = None
     due_conversations: int = 0
+    inconclusive_at: datetime | None = None
+
+
+class QuestionStatus(StrEnum):
+    """Where a Journey question is.
+
+    Queued: planned, not sent yet (to ask later, or its reply never went
+    out). Asked: the reply asking it was sent. Answered: the User answered
+    it, in their own words. Held: code kept it out of a reply.
+    """
+
+    QUEUED = "queued"
+    ASKED = "asked"
+    ANSWERED = "answered"
+    HELD = "held"
+
+
+@dataclass(frozen=True)
+class JourneyQuestion:
+    """A question Zeph has for the User on one Journey (Journey memory).
+
+    User Memory: it moves only with its Journey, never as a Curiosity, and
+    goes with Delete My Data and Account Deletion.
+
+    Attributes:
+        id: Our ID for it.
+        user_id: The User it is for.
+        journey_id: The Journey it belongs to.
+        question: The question, as planned.
+        why: Why Zeph wants to know.
+        state: The Journey's state when it was planned.
+        status: Queued, asked, answered or held.
+        created_at: When it was planned.
+        updated_at: When it last changed.
+        held_reason: Why it waits (queued for later, or held by code); ""
+            for none.
+        asked_at: When the reply asking it was sent; None until then.
+        answer: The User's answer, word for word; None until answered.
+        answer_context: The exchange around the answer and a note on what
+            it shows; None until answered.
+    """
+
+    id: UUID
+    user_id: UUID
+    journey_id: UUID
+    question: str
+    why: str
+    state: JourneyStepName
+    status: QuestionStatus
+    created_at: datetime
+    updated_at: datetime
+    held_reason: str = ""
+    asked_at: datetime | None = None
+    answer: str | None = None
+    answer_context: EvidenceContext | None = None
+
+
+class WordsFit(StrEnum):
+    """What the User's kept words say about a Formulation."""
+
+    FITS = "fits"
+    DOES_NOT_FIT = "does_not_fit"
+    UNCLEAR = "unclear"
+
+
+@dataclass(frozen=True)
+class MatchingWords:
+    """The User's words about a Journey's Formulation (Journey memory).
+
+    Attributes:
+        id: Our ID for it.
+        user_id: The User who said them.
+        journey_id: The Journey they were kept on.
+        quote: Their words, word for word.
+        context: The exchange around the quote and a note on what it shows.
+        fit: Whether they fit the Formulation, don't, or it is unclear.
+        part: The part of the Formulation they speak to; "" for none given.
+        kept_at: When they were kept.
+    """
+
+    id: UUID
+    user_id: UUID
+    journey_id: UUID
+    quote: str
+    context: EvidenceContext
+    fit: WordsFit
+    part: str
+    kept_at: datetime
+
+
+class HowItLanded(StrEnum):
+    """How knowledge Zeph offered on a Journey landed with the User."""
+
+    LANDED = "landed"
+    DID_NOT_LAND = "did_not_land"
+    NO_REACTION = "no_reaction"
+
+
+@dataclass(frozen=True)
+class KnowledgeOffered:
+    """Knowledge Zeph offered in a sent reply on a Journey (Journey memory).
+
+    Attributes:
+        id: Our ID for it.
+        user_id: The User it was offered to.
+        journey_id: The Journey it was offered on.
+        knowledge_version_id: The knowledge version the point was built on.
+        name: The item's name, as it was then.
+        said: The point the reply was told to make with it.
+        landed: How it landed; no reaction until the Journey check says.
+        offered_at: When the reply was sent.
+    """
+
+    id: UUID
+    user_id: UUID
+    journey_id: UUID
+    knowledge_version_id: UUID
+    name: str
+    said: str
+    landed: HowItLanded
+    offered_at: datetime
+
+
+@dataclass(frozen=True)
+class JourneyMemory:
+    """What Zeph remembers of one Journey, beyond its state.
+
+    Attributes:
+        questions: Its Journey questions, oldest first.
+        words: The User's words about its Formulation, oldest first.
+        offered: The knowledge offered on it, oldest first.
+    """
+
+    questions: tuple[JourneyQuestion, ...] = ()
+    words: tuple[MatchingWords, ...] = ()
+    offered: tuple[KnowledgeOffered, ...] = ()
 
 
 class Direction(StrEnum):
@@ -3679,6 +3819,15 @@ class StagePlanForm:
             Journey; None when the rule wasn't applied.
         web_source_url: The address of the web source the plan was built
             on, when no knowledge item fit; None for none.
+        question: The Journey question it plans, in words; "" for none.
+        question_now: Whether this reply asks the question; False when it
+            is queued for a later reply.
+        question_why: Why Zeph wants to know, and for a queued one why it
+            waits; "" for none.
+        queued_question: The number of the queued Journey question, as
+            listed, that this reply asks; None for a new one. Never saved.
+        question_id: The Journey question kept for it (set by code); None
+            for none.
     """
 
     step_aim: str
@@ -3697,6 +3846,11 @@ class StagePlanForm:
     topic: str = ""
     knowledge_rule: "KnowledgeRuleOutcome | None" = None
     web_source_url: str | None = None
+    question: str = ""
+    question_now: bool = False
+    question_why: str = ""
+    queued_question: int | None = None
+    question_id: UUID | None = None
 
 
 @dataclass(frozen=True)

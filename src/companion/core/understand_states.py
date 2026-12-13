@@ -2,7 +2,8 @@
 
 An Understand Journey moves Get context → Share → Explore it together →
 Aware, or ends Rejected; Revised rewrites the Formulation and stays in
-Explore it together. The Journey check before planning and Conversation-end
+Explore it together; Inconclusive rests it until new matching words are
+kept. The Journey check before planning and Conversation-end
 judging both apply a state change with these functions, so a Journey moves
 the same way whichever judged it. They also find the Journey whose Aware
 Zeph still has to sum up, and write that summary's aim.
@@ -27,6 +28,7 @@ from companion.core.models import (
     FormulationStatus,
     Journey,
     JourneyStage,
+    JourneyStatus,
     JourneyStepName,
     JourneyStepStatus,
 )
@@ -157,6 +159,61 @@ def rejected(
     explore = step_of(journey, JourneyStepName.EXPLORE_TOGETHER)
     reached = reach_step(journey, explore.id, now, quote, context)
     return end_journey(reached, now), set_aside
+
+
+def inconclusive(journey: Journey, now: datetime) -> Journey:
+    """Apply Inconclusive: explored, still unsure, and the talk stopped moving.
+
+    Args:
+        journey: The Understand Journey at Explore it together.
+        now: When the reply saying so was sent.
+
+    Returns:
+        The Journey resting with no end time, marked Inconclusive: it is
+        not Due and Zeph never brings it up until new words supporting its
+        Formulation are kept (`woken_by_new_words`).
+    """
+    return replace(
+        journey,
+        status=JourneyStatus.PAUSED,
+        pause_until=None,
+        paused_at=now,
+        inconclusive_at=now,
+        due_conversations=0,
+        updated_at=now,
+    )
+
+
+def woken_by_new_words(
+    journey: Journey, newest_supporting_at: datetime | None, now: datetime
+) -> Journey | None:
+    """Make an Inconclusive Journey active again once new matching words are kept.
+
+    Args:
+        journey: The Journey.
+        newest_supporting_at: When the User said the newest Observation
+            supporting its Formulation; None for none.
+        now: The current time.
+
+    Returns:
+        The Journey active again, no longer Inconclusive, when it was
+        Inconclusive and the User said something supporting its Formulation
+        after that; None otherwise.
+    """
+    if (
+        journey.inconclusive_at is None
+        or newest_supporting_at is None
+        or newest_supporting_at <= journey.inconclusive_at
+    ):
+        return None
+    return replace(
+        journey,
+        status=JourneyStatus.ACTIVE,
+        pause_until=None,
+        paused_at=None,
+        inconclusive_at=None,
+        updated_at=now,
+    )
 
 
 def revised_in_place(
