@@ -1,6 +1,6 @@
 # 01 — Understand states and the Journey check
 
-Status: in-progress
+Status: completed
 Type: feature
 Track: A
 Blocked by: —
@@ -28,15 +28,15 @@ Out of this issue: Journey memory, Inconclusive, Moves, Director/Casual changes,
 
 ## Acceptance criteria
 
-- [ ] A live Journey at each old step is at the mapped state after the migration (migration test)
-- [ ] Get context → Share → Explore it together → Aware, each moved by the check before planning, and the planner sees the new state on the same turn (World tests)
-- [ ] Share is marked shared only after the sharing reply was sent (World test)
-- [ ] Revised rewrites the Formulation and the Journey stays in Explore it together; Rejected sets it aside and ends the Journey (World tests)
-- [ ] Aware makes the Formulation Supported and relevant with 1 supporting Observation, and the summary reply follows (World test)
-- [ ] A quote not in the User's messages is refused (World test)
-- [ ] No `step_check` call is made on an Understand turn; Reflect still gets one (World test)
-- [ ] `docs/message-pipeline/README.md` and the prompt guide updated
-- [ ] `/run`: a scripted chat moves Get context → Share → Explore it together → Aware in the running backend; Model Call Log shows the check before the planner
+- [x] A live Journey at each old step is at the mapped state after the migration (migration test)
+- [x] Get context → Share → Explore it together → Aware, each moved by the check before planning, and the planner sees the new state on the same turn (World tests)
+- [x] Share is marked shared only after the sharing reply was sent (World test)
+- [x] Revised rewrites the Formulation and the Journey stays in Explore it together; Rejected sets it aside and ends the Journey (World tests)
+- [x] Aware makes the Formulation Supported and relevant with 1 supporting Observation, and the summary reply follows (World test)
+- [x] A quote not in the User's messages is refused (World test)
+- [x] No `step_check` call is made on an Understand turn; Reflect still gets one (World test)
+- [x] `docs/message-pipeline/README.md` and the prompt guide updated
+- [x] `/run`: a scripted chat moves Get context → Share → Explore it together → Aware in the running backend; Model Call Log shows the check before the planner
 
 ## Comments
 
@@ -50,3 +50,24 @@ Out of this issue: Journey memory, Inconclusive, Moves, Director/Casual changes,
 - Revised: same knowledge rewrites in place and the Journey stays at Explore it together; other knowledge makes a new Formulation (already shared) whose Journey starts at Explore it together. The reply right after names what didn't fit and offers the reworked reason.
 - Aware: Explore it together and Aware reached on their words, `recognised_at` set, Supported and relevant with no Observation floor (`formulation_status` drops the floor), Reflect Journey made, summary reply on the same turn (summary uses their Aware words, not Recognition points).
 - Retired for Understand: Step Check branch, planner `check_step_exit`, Recognition points (Recognition class, final sweep). Conversation-end judging's "recognised" at Explore it together applies Aware the same way (needed because the points gate is gone); its prompt is Track B's (06).
+
+### Evidence (13 Dec 2026)
+
+- Migration: `tests/test_understand_states_migration.py` (a live Journey at Explore/Share/Validate/Recognise lands at Get context/Share/Explore it together/Aware, status and Admin goals kept, `stage_plans.step` mapped).
+- World tests: `tests/test_understand_stage_planner.py` (each state moved by the check before planning, planner sees it the same turn; Share kept in progress when the sharing send fails, reached once sent; revised in place and into new stay in Explore it together; rejected ends it; made-up quote refused; no `step_check` on a flagged Understand reply), `tests/test_aware.py` (Aware with 1 supporting Observation, summary and Reflect offer on the same turn, per Tier). Reflect still gets its Step Check: `tests/test_reflect_stage_planner.py::test_a_flagged_step_check_moves_a_reflect_step_mid_conversation`.
+- Checks: ruff, ruff format, mypy (`src/`, 403 files) pass; web lint, format, typecheck and Vitest (950) pass. Full suite once after the work: 3766 passed, 3 failed on stale step names (`test_drift`, `test_lead_to_pattern`, `knowledge_pipeline/test_measure` plus the stage-plan count query); fixed, and those files re-run green.
+- `/run` (worktree backend, real models, load-test chat channel, 13 Dec 2026 ~12:50 SGT, Asia/Singapore): "my manager asked me to cover the weekend…" → check `to_share` (quote kept), reply asked permission; "yeah ok go on, tell me" → `shared`, reply said the reason, then Share reached and the Formulation Exploring; "why would someone being annoyed…" → `none`, Explore it together; "…it's me dodging his annoyance. I do that with my sister too" → `aware`: Formulation Supported and relevant with 1 supporting Observation, summary with the Dashboard line and Reflect offer, Reflect Journey made. Model Call Log per turn: safeguard, understanding, conversation_director, journey_check, knowledge_fit_check, understand_stage_planner, reply. 4 `journey_check` calls, 0 `step_check`.
+- Docs: `docs/message-pipeline/README.md` §4c; `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md` 0189 (prod's planner prompt is Admin-edited, md5 `397a699c…`: 11 hand-merge steps; prod's `exit_criteria_share` equals the old seed, so it reloads); `CONTEXT.md`; ADR-0051.
+
+### Caveats (from /code-review)
+
+- A Journey whose Validate was reached but Recognise not would sit at Aware pending with nothing to reach it. Prod has 0 such open Journeys (read-only check, 13 Dec 2026); nothing in the new code makes one.
+- The Journey judging, Director and Step Check prompts still say Explore/Validate/Recognise and "points": Track B's prompts (issue 06). Code hands judging the new state names.
+- After Rejected, Casual plans the reply with no aim naming the rejection.
+- A "shared" yes lives only for that turn: if the planner holds back or the drift ask fires, the next turn relies on the check reading the yes again.
+- The Journey check seeds on Sonnet, the one exception in `tests/test_model_defaults.py`.
+
+## Completion
+
+- Completed: 2026-12-13
+- Commit: <to be filled in after merge>
