@@ -74,4 +74,15 @@ What 08 built, and what this issue must match:
 ## Completion
 
 - Completed: 2026-12-13
-- Commit: to be filled in after the merge
+- Commit: 98235938 (merge into main: "Merge journey-manager issue 09: the knowledge pipeline writes examples and look-alike questions; calibration batch")
+- Branch commits (`worktree-journey-manager-09-pipeline-fields`):
+  - 811d9007 Issue 09: pipeline rules, lint and add mode for examples and look-alike questions
+  - 5550625c Issue 09: calibration drafts of examples and look-alike questions (6 items, critic round 2); lint accepts contractions of open words
+  - 6d0c6fbb Issue 09: owner approved the calibration batch (6 items gain examples and look-alike questions); item-craft lessons from the critic's round 1
+  - 2d28ca3f Issue 09: review fixes (one missing-field case per new field, one changed-keys helper, readable field list)
+  - 498f9ea6 Issue 09: completed and archived, with evidence per criterion
+  - 24e95b67 Issue 09: the Ask Move is Get curious (issue 05's Journey Moves); three calibration items re-approved with the label only changed
+  - 89417f71 Issue 09: CONTEXT.md and ADR-0051 record the pipeline writing examples and look-alike questions
+  - a12cb05f Issue 09: issue 08's load test starts from a template without the two fields, now that the template has them
+- Full suite after the rebase (one run): 3787 passed, 1 failed (`test_examples_and_look_alike_questions_load_onto_the_version_and_its_entry`: issue 08's test assumed the template had no examples); fixed in a12cb05f, that file and every test using the template then passed (258).
+- Production gets the six items on its next deploy (the backend loads approved knowledge on start); each becomes one new published version, its fit unchanged.
