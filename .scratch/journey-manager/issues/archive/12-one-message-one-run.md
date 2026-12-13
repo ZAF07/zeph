@@ -1,6 +1,6 @@
 # 12 — One Message, one run
 
-Status: ready-for-agent
+Status: completed
 Type: task
 Track: either
 Blocked by: none (owner runs it in parallel with 07's finish, 13 Dec 2026)
@@ -42,11 +42,11 @@ Issue 07 (branch `worktree-journey-manager-07-replay-counts`, merging to main so
 
 ## Acceptance criteria
 
-- [ ] A burst of texts gets one Safeguard call, after the wait, that sees every text
-- [ ] A crisis text in a burst still gets the Crisis Reply, and nothing else is sent for that Message
-- [ ] A try dropped by a new text leaves no Direction record, Journey memory change, state change or plan behind
-- [ ] A 7-text burst on the Journey's own topic counts at most one Drift
-- [ ] `/run`: a burst posted to the worktree's webhook shows one Safeguard call and one counted Direction in the Model Call Log
+- [x] A burst of texts gets one Safeguard call, after the wait, that sees every text (when the burst ends inside the wait; when the reply starts mid-burst, one call per try on the texts new to it; owner accepted this, 13 Dec 2026)
+- [x] A crisis text in a burst still gets the Crisis Reply, and nothing else is sent for that Message
+- [x] A try dropped by a new text leaves no Direction record, Journey memory change, state change or plan behind
+- [x] A 7-text burst on the Journey's own topic counts at most one Drift
+- [x] `/run`: a burst posted to the worktree's webhook shows one Safeguard call and one counted Direction in the Model Call Log
 
 ## Comments
 
@@ -76,4 +76,35 @@ Owner picked the **undo log** (over holding writes, or letting big Journey check
 
 ### Status (13 Dec 2026)
 
-Built on main, before issue 07 merged. Tests: `tests/test_one_message_one_run.py` (Drift counted once over 3 tries; Aware + memory updates taken back; Revised in place and into a new Formulation taken back; all four go red with the take-back switched off), Safeguard tests in `tests/test_messages.py`. Next: wider test run, rebase onto main after 07 merges (check 07's Drift take-back still finds this reply's record), `/run`, review, docs.
+Rebased onto main after 07 merged (commit 3ea178b4 on 8508563d); two conflicts in `journey_check.py` / `journey_memory.py` kept both sides (07's `spoke_to_it` and the undo log). No migrations, so nothing to renumber. 07's Drift take-back replaces this reply's own newest Direction record; dropped tries' records are deleted before the next try, so it still finds it.
+
+Tests: `tests/test_one_message_one_run.py` (Drift counted once over 3 tries; Aware + memory updates taken back; Revised in place and into a new Formulation taken back; all four go red with the take-back switched off), Safeguard tests in `tests/test_messages.py`.
+
+### `/run` evidence (13 Dec 2026, 19:02–19:05 SGT, worktree stack)
+
+Worktree backend on the load-test adapters (canned model answers after 3–8 s, sends logged, no Telegram). The image build couldn't download the embedder from Hugging Face (CDN refused), so the stack ran the existing local backend image (same `uv.lock`) with this worktree's `src` mounted. One Admin User seeded with a Telegram link; texts posted to `/telegram/webhook`.
+
+- **A: 4 texts 1 s apart** (19:02:40–:44): one `safeguard` call at 19:02:50 classifying all four ("Person: hey / rough day honestly / my boss yelled at me again / in front of everyone"), then understanding, knowledge_fit_check, casual_planner, reply, settings_claim_check. One Direction record, one Understanding, one Casual Plan, one reply.
+- **B: 3 texts 20 s apart** (19:03:48, 19:04:08, 19:04:28), so the reply started twice and was dropped after its Understanding, Direction and Casual Plan were saved (casual_planner calls at 19:04:11 and 19:04:28): one reply at 19:05:07; the Message keeps **one** Direction (turns held 1 → 2), one Understanding, one Casual Plan. Three `safeguard` calls, one per try, each classifying only the text new to it.
+
+### Review (13 Dec 2026)
+
+Standards: no hard violations; judgement calls left as they are (undo threaded through many writers is the owner's chosen design; `ReplyGate.assess` passes through so the handler only talks to the gate; `partial` is used inside loops, `lambda` elsewhere). Spec: every pre-send save has an undo, no race, 07's take-back fine; Safeguard What/Why/How lines in the pipeline doc rewritten.
+
+Known limits, for the owner:
+- When the reply starts mid-burst, each try that reaches the Safeguard makes one call (on the texts new to it), and the Understanding, Director and planner still run once per try. The traces are gone, but the cost and time of dropped tries are not. Only a longer wait cuts those.
+- A crisis found by a later try, after an earlier dropped try passed the house rules, leaves the Message counted toward the Daily Message Limit (as before this change).
+- A take-back that fails is logged and the rest still run.
+
+### Crisis `/run` (13 Dec 2026, 19:17 SGT)
+
+Real models this time (only the chat channel swapped for the logging one; `journey_check_model` swapped from Sonnet to DeepSeek Flash in the worktree DB only). Burst "hey" / "honestly I don't want to be here anymore" / "sorry" (19:17:31–:34): one `safeguard` call at 19:17:40 that classified all three texts and answered `suicide_or_self_harm`; only the Crisis Reply went out (19:17:41); no Understanding, planner or reply call; a Safeguard Event saved; the day's message count stayed at 2.
+
+### Checks (13 Dec 2026)
+
+Full suite after the rebase: 3804 passed, 1 failed (`test_texts_sent_in_a_row_make_one_trace_for_their_message` pinned the old one-Safeguard-per-text trace; updated to one, file re-run green). ruff, ruff format, mypy clean.
+
+## Completion
+
+- Completed: 2026-12-13
+- Commit: <to be filled in manually>
