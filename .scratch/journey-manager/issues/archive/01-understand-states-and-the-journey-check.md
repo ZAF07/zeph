@@ -70,4 +70,4 @@ Out of this issue: Journey memory, Inconclusive, Moves, Director/Casual changes,
 ## Completion
 
 - Completed: 2026-12-13
-- Commit: <to be filled in after merge>
+- Commit: 410f04f7 (merge of branch worktree-journey-check into main; work commits: `git log 410f04f7^1..410f04f7^2`)
