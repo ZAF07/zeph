@@ -62,4 +62,4 @@ PRD stories: 46–52
 ## Completion
 
 - Completed: 2026-12-13
-- Commit: <to be filled in after the merge>
+- Commit: db67cd80 (merge of branch worktree-journey-manager-06-owns-journeys into main; work commits: `git log db67cd80^1..db67cd80^2`)
