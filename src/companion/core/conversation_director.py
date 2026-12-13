@@ -355,6 +355,7 @@ class ConversationDirector:
                     promised_topic=promised is not None,
                     lead=bool(lead_note),
                 ),
+                now,
             )
             if may_list_journeys
             else []

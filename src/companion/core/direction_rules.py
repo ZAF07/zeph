@@ -920,7 +920,8 @@ def read_director_choice(
         The choice, with "drift" true only when the answer says so; None
         when it can't be read, names no known Direction, picks a Direct ask
         it wasn't offered, picks a Journey it wasn't shown, or names a
-        stage other than the Journey's. The Understand Journey of a Direct
+        stage other than the Journey's. A Direct ask answered with
+        "journey" reads as one answered with "act". The Understand Journey of a Direct
         ask put off is a Direct ask on that Journey.
     """
     parsed = read_object(answer)
@@ -933,6 +934,8 @@ def read_director_choice(
     number = parsed.get("journey")
     if raw_direction == JOURNEY_ANSWER and parsed.get("direct_ask") is not True:
         return journey_choice(number, listed, reason, drift)
+    if raw_direction == JOURNEY_ANSWER:
+        raw_direction = Direction.ACT.value
     if raw_direction not in {direction.value for direction in Direction}:
         return None
     direction = Direction(raw_direction)

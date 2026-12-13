@@ -35,3 +35,11 @@ PRD stories: 46–52
 - **Casual Planner**: the Held Journey note names the Journey only (no step, no earlier asks and answers); the Casual reply does no Journey work and asks nothing about it. No Casual path records a Journey ask (World test pins it).
 - **Conversation-end judging for Understand**: the call is shown their messages on Casual turns; an Understand state change (Aware, Revised, Rejected) is applied only when its words are from a Casual turn. A Journey turn (Understand, or one its Stage Planner held back: new `directions.held_back` column) was judged by the Journey check. Share is no longer reached at Conversation end (only once the sharing reply is sent, PRD 45). Rests (no, a time, brush-offs) are judged as today: the check doesn't judge rests. The judging prompt gets the new state names.
 - Prompts reloaded unless edited (Director, Casual Planner, Journey judging); hand-merge steps in the deploy guide when prod's are edited.
+
+### Evidence (13 Dec 2026)
+
+- `/run` (worktree backend, real models with every model on DeepSeek Flash in the worktree DB only, load-test chat channel, a seeded look-alike Understand Journey at Explore it together; 13 Dec 2026, 14:30–14:33 SGT, Asia/Singapore). Model Call Log per turn:
+  1. "Morning. I'm sick today, stuck in bed with a fever" → Casual (code: Overwhelmed): safeguard, understanding, knowledge_fit_check, `casual_planner`, reply. No journey_check, no Stage Planner; 0 Journey asks.
+  2. "Nah I'm good to go on. Funny thing, my manager just texted asking me to cover the weekend again…" → Director picked the Journey (Understand, "Due Journey… at a calm opening"): `conversation_director`, `journey_check`, knowledge_fit_check, `understand_stage_planner`, reply. 1 Journey ask, kept after the send.
+  3. "ugh my soup is getting cold, gonna eat and nap" → Casual: understanding, `casual_planner`; its reply call got a 400 from OpenRouter (adapter/provider side, not this change), so no reply was sent for that turn.
+  4. "lol yeah. ok soup first, bbl" → Director picked Casual ("closing to eat and nap… the Journey waits"): `conversation_director`, `casual_planner`, reply. Still 1 Journey ask.

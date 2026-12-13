@@ -180,6 +180,7 @@ class JourneyManager:
         journeys: ConversationJourneys,
         current: DirectionRecord | None,
         first: WhatGoesFirst,
+        now: datetime,
     ) -> list[ListedJourney]:
         """List the Journeys the Director may pick now, the Due Journey marked.
 
@@ -193,6 +194,7 @@ class JourneyManager:
             current: The Conversation's latest Direction record; None for
                 none.
             first: What comes before the Due Journey in this reply.
+            now: The current time.
 
         Returns:
             The Journeys code allows, numbered from 1, with the Due Journey
@@ -203,7 +205,7 @@ class JourneyManager:
             journeys.journeys,
             journeys.formulations,
             journeys.names,
-            self._clock.now(),
+            now,
             current_journey_id=ongoing_journey_id(current),
             natural_stop=journeys.natural_stop,
             first=first,

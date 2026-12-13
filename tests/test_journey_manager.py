@@ -290,6 +290,9 @@ def test_casual_turns_leave_the_journey_alone_and_going_on_plans_from_its_state(
     assert PLEASING_HYPOTHESIS not in casual_input
     assert "Explore it together" not in casual_input
     assert journey_asks(world) == 0
+    assert step_status(
+        stored_journey(world, journey_id), JourneyStepName.EXPLORE_TOGETHER
+    ) == (JourneyStepStatus.PENDING)
 
     chat(
         world,
