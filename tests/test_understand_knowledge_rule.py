@@ -4,8 +4,8 @@ from typing import Any
 import pytest
 
 from companion.core.knowledge_rule import (
-    FALLBACK_ASK_AIM,
     NO_ITEM_NOTE,
+    NO_KNOWLEDGE_AIM,
     WEB_SOURCE_NOTE,
 )
 from companion.core.models import WebSearchResult
@@ -157,14 +157,14 @@ def test_with_nothing_usable_from_the_web_the_reply_explains_nothing(
     assert len(world.chat_model.understand_stage_planner_calls) == 2
     assert web_search.queries == ([] if limit_used_up else [MEANS])
     told = reply_told(world)
-    assert FALLBACK_ASK_AIM in told
+    assert NO_KNOWLEDGE_AIM in told
     assert REFRAME_AIM not in told
     assert PLEASING_HYPOTHESIS not in told
     assert "Reframe" not in told
     [form] = saved_forms(world)
     assert form["knowledge_rule"] == "fallback"
     assert form["lead_move"] is None
-    assert form["asks_question"] is True
+    assert form["asks_question"] is False
     assert form["web_source_url"] is None
     [note] = gap_notes(world)
     assert note["kind"] == "missing_knowledge"

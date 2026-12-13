@@ -6,7 +6,8 @@ be built on a knowledge item it was shown. One with none is asked for
 once more. If it still has none, the gap is logged and the web is searched
 once; a usable result is given to the planner for that reply only. With
 nothing usable the reply explains nothing: it acknowledges what they said
-and asks for context.
+and gives something back from their own words, asking only if the planner
+chose to.
 """
 
 from collections.abc import Callable, Sequence
@@ -47,9 +48,11 @@ NO_EXPLANATION = (
     "for one, say plainly, in a line, that you don't have a good answer to "
     "that yet."
 )
-FALLBACK_ASK_AIM = (
-    "Acknowledge what they said, in their own words, then ask one open "
-    f"question about their situation, for more context. {NO_EXPLANATION}"
+NO_KNOWLEDGE_AIM = (
+    "Acknowledge what they said, in their own words, and give something back "
+    "from their own words: what stands out, or how it links to what they said "
+    "before. Ask only if something is genuinely missing. "
+    f"{NO_EXPLANATION}"
 )
 
 
@@ -120,18 +123,18 @@ def explaining_nothing(form: StagePlanForm, moves: Sequence[Move]) -> StagePlanF
 
     Returns:
         The plan with no explaining Move, no reading, no Read and no Step
-        Check, whose aim acknowledges what they said and asks for context.
+        Check, whose aim acknowledges what they said and gives something
+        back from their own words. It asks only if the planner chose to.
     """
     explaining = explaining_move_names(moves)
     return replace(
         form,
-        step_aim=FALLBACK_ASK_AIM,
+        step_aim=NO_KNOWLEDGE_AIM,
         read="",
         interprets=False,
         lead_move=None if form.lead_move in explaining else form.lead_move,
         support_move=None if form.support_move in explaining else form.support_move,
         check_step_exit=False,
-        asks_question=True,
     )
 
 
