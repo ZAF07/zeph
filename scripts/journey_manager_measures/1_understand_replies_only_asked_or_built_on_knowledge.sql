@@ -44,5 +44,5 @@ select person.name,
        count(*) as understand_replies
 from replies
 join users person on person.id = replies.user_id
-group by person.name, person.time_zone, week_from
+group by person.id, person.name, person.time_zone, week_from
 order by week_from, person.name

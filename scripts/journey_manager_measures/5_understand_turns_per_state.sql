@@ -28,5 +28,5 @@ select person.name,
        count(distinct replied.journey_id) as journeys
 from replied
 join users person on person.id = replied.user_id
-group by person.name, person.time_zone, week_from, replied.step
+group by person.id, person.name, person.time_zone, week_from, replied.step
 order by week_from, person.name, replied.step

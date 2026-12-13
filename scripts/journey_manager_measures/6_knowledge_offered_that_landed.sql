@@ -11,5 +11,5 @@ select person.name,
 from journey_knowledge_offered offered
 join users person on person.id = offered.user_id
 where offered.offered_at >= :'since'
-group by person.name, person.time_zone, week_from
+group by person.id, person.name, person.time_zone, week_from
 order by week_from, person.name

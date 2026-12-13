@@ -47,5 +47,5 @@ from ends
 join users person on person.id = ends.user_id
 cross join column_kept
 where ends.ended_at >= :'since'
-group by person.name, person.time_zone, week_from, column_kept.has_inconclusive
+group by person.id, person.name, person.time_zone, week_from, column_kept.has_inconclusive
 order by week_from, person.name
