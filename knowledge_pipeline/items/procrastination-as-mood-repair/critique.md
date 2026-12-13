@@ -1,35 +1,31 @@
-# Critique: procrastination-as-mood-repair — round 3
+# Critique: procrastination-as-mood-repair — add mode, round 3
 Verdict: PASS
-Lint: PASS (second try; the first hit a Crossref 429). `./kp tier --audit` also passes.
+Lint: PASS (`./kp added procrastination-as-mood-repair`)
 
 ## Checklist
-1. No overclaiming: PASS — the account is "an explanation, not a proven cause". The stress idea is credited to "one researcher". The one-lab experiments come "with no replication found". Later costs are "linked", not caused. The genes limitation shows both sides of the dispute.
-2. Claims match the ledger: PASS — all 23 claims copy the ledger's meaning, Kind and status. The prose wording now matches FC-004 and FC-027.
-3. Indicators: PASS — 6 everyday signs, each grounded in a claim. None names the item. Together they set it apart from perfectionism, experiential avoidance and laziness.
-4. No diagnosis: PASS — no condition is named. The attention limitation points to a professional.
-5. Plain English: PASS — no banned words, terms are explained, and the two clumsy phrases from round 2 are fixed.
-6. Limitations: PASS — 11. Look-alikes named, both myths corrected. The genes limitation (FC-014) says it "says nothing certain about one person" and "Zeph never tells anyone 'it's in your genes'". FC-016 "Little is known about how this develops" is there.
-7. Kindness: PASS — nothing judges or blames.
-8. Operational: PASS — clear triggers, a check to make first (does the person expect to be worse off?) and things not to assume. More specific than the framework.
-9. Fit for Zeph (mechanism): PASS — it supports one gentle "maybe putting it off buys some relief from how the task feels".
-10. Right type: PASS — `mechanism`.
-11. origins: PASS — 1 origin (FC-015), a green-lit `finding` about how this develops. It is worded as how the teen felt ("may have felt… tended to"), blames no parent and stays within the one study. The 1-origin rule is met: the Green-Light now clears FC-015 only and says why FC-014 is used as a limitation, and FC-014's Notes and the Verdict Summary agree. The "Little is known about how this develops" limitation rests on FC-016, a green-lit `limitation` claim. It tells Zeph not to guess beyond the listed route and never to blame parents.
-12. reflection_questions: n/a
-13. misreadings: n/a
-14. steps: n/a
-15. dose: n/a
-16. signs_its_working: n/a
-17. obstacles: n/a
-18. not_when: n/a
-19. Links: PASS — `{}`, correct for a mechanism. The research lists none.
-20. No field of another type: PASS — only `origins`; `content` is `{}`. No spin-off candidate is in the item. Stroud is worded as her view in the limitation and the FC-020 claim.
+1. No overclaiming: n/a (add mode)
+2. Claims match the ledger: n/a (add mode)
+3. Indicators: n/a (add mode)
+4. No diagnosis: n/a (add mode)
+5. Plain English: n/a (add mode)
+6. Limitations: n/a (add mode)
+7. Kindness: n/a (add mode)
+8. Operational: n/a (add mode)
+9. Fit for Zeph, by type: n/a (add mode)
+10. Right type: n/a (add mode)
+11. origins: n/a (add mode)
+12. reflection_questions: n/a (add mode)
+13. misreadings: n/a (add mode)
+14. steps: n/a (add mode)
+15. dose: n/a (add mode)
+16. signs_its_working: n/a (add mode)
+17. obstacles: n/a (add mode)
+18. not_when: n/a (add mode)
+19. Links: n/a (add mode)
+20. No field of another type: n/a (add mode)
+21. Reasoning quality: n/a (add mode)
+22. examples: PASS — Three Moves (Explain, Challenge, Get curious) in three situations (tax letter, essay, dentist). Each good reply teaches the item's why (an unpleasant feeling tied to the task, quick relief from "later", a cost that comes later) as a possibility, never names the idea and adds no new facts. The Explain reply leaves room for another reason. The Get curious reply now asks "what, if anything, does it cost you later?", so it checks for a cost rather than assuming one (limitation 1). The three closing questions differ, each `why` matches its reply, and the bad replies are real failures (a label plus an order; the slogan limitation 5 says goes too far; guessing their feeling).
+23. look_alike_questions: PASS — deliberate choice (three answers that can each be true), illness/exhaustion/workload, and lifelong difficulty (no condition hinted) each come from limitation 1 or 8. Each is open, plain and about their own life, offers every side evenly and matches its opening word.
 
 ## Failures to fix
 None.
-
-Non-blocking ledger tidy-up (does not affect the item): three older lines in `fact-check.md` still describe FC-014 as an origin:
-- R-13 in Corrections ("cleared as a hedged origin").
-- FC-016's Notes ("must travel with the origins (FC-014, FC-015)").
-- The Do-Not-Assert line ("FC-014, FC-015 are worded as possibilities only").
-
-The Green-Light is the binding list and is correct. These could be updated for consistency.

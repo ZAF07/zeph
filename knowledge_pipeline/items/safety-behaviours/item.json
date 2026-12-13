@@ -49,7 +49,40 @@
       "just-in-case habits"
     ],
     "content": {},
-    "origins": []
+    "origins": [],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "The presentation went fine, but only because I wrote out every single word beforehand.",
+        "good": "That might be part of it. When we lean on a habit and nothing goes wrong, it's easy to give the habit the credit, and then we never get to find out whether it would have gone fine anyway. If you've given talks before, how did this one feel next to those: any easier, or about the same?",
+        "bad": "You need to stop writing scripts. They're only keeping your fear going.",
+        "why": "The good reply offers the crediting step as a possibility and asks whether facing talks has made them any easier; the bad one tells them to drop the habit, which the item says Zeph never does."
+      },
+      {
+        "move": "Observe",
+        "user": "At parties I just stay on my phone so nobody talks to me. I never know what to say.",
+        "good": "I notice the phone has a job there: keeping people from starting a chat. A habit like that can feel like it gets you through, and yet doing it might also keep the party feeling just as risky each time. What do you picture happening if someone did start talking to you?",
+        "bad": "Being on your phone makes you look unfriendly. That's probably why people don't talk to you.",
+        "why": "The good reply names the job they gave the phone and asks what they fear; the bad one says their habit puts others off, which the item says Zeph never claims."
+      },
+      {
+        "move": "Get curious",
+        "user": "I can only go to the supermarket if my sister comes with me.",
+        "good": "Having someone there can make a place easier to get through, and for some people they become the reason it seems to go OK. I'm curious, when a trip does go OK, how much of that do you put down to her being there?",
+        "bad": "That sounds like agoraphobia. You should see someone about it.",
+        "why": "The good reply offers a possible why and asks how much they credit their sister; the bad one names a condition and treats the habit as a sign of one."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What is the habit mostly for: getting ready for a problem that's likely to come up, calming yourself enough to join in, or stopping something you fear from happening?",
+        "tells_apart_from": "ordinary coping"
+      },
+      {
+        "question": "When this situation comes up, what do you tend to do: not go at all or leave early, go but do certain things to get through, or a mix?",
+        "tells_apart_from": "avoidance (not going at all, or leaving)"
+      }
+    ]
   },
   "links": {},
   "sources": [
@@ -742,6 +775,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T02:34:58.852109+00:00"
+    "approved_at": "2026-12-13T08:39:16.265770+00:00"
   }
 }

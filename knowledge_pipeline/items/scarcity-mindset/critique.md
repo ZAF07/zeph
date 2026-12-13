@@ -1,29 +1,32 @@
-# Critique: scarcity-mindset — round 2
-Verdict: PASS
-Lint: PASS (offline)
+# Critique: scarcity-mindset — add mode, round 3
+Verdict: REVISE
+Lint: PASS (`./kp added scarcity-mindset`)
 
 ## Checklist
-1. No overclaiming: PASS — The new name ("pulls attention onto the shortfall") matches the definition, which presents the idea as the researchers' contested proposal. The `mechanism` now names each field study's own result and adds the payday studies that found no change. FC-004 now reads "Scarcity can sharpen some choices", which no longer takes for granted that scarcity makes thinking worse. There is no "causes" wording, and the bandwidth tax is shown as not holding up, with the original authors' dispute.
-2. Claims match the ledger: PASS — All 27 ids are green-lit, and kind and status are copied exactly. FC-028 and FC-029 now say whose view each sentence is ("On his view…", "He wrote…").
-3. Indicators: PASS — There are 6, each something the person says or does, in everyday words, and each keeps the "money or time really is short" context. The borrowing indicator is now something the person says: a loan has made the next month tighter, and it keeps happening. The borrowing itself is no longer the sign, and "a late night" is gone. Together the indicators tell this apart from plain worry and from avoiding money matters for other reasons.
-4. No diagnosis: PASS — No clinical labels.
-5. Plain English: PASS — "Meta-analysis" and "prompt" are now explained where they appear, and the Seneca scene reads clearly. No banned words.
-6. Limitations: PASS — Look-alikes are named, the three myths appear only as corrections, and the FC-021 and Epicurus/Seneca guards are there.
-7. Kindness: PASS — Nothing judges or blames. The explanation says this is not a personal fault.
-8. Operational: PASS — The item says when to use it, what kinds of shortfall to tell apart, and what not to assume. It is narrower than the behavioural-science framework.
-9. Fit for Zeph (mechanism): PASS — Zeph can offer one gentle "maybe the pressure is pulling your attention onto the bill" and explore it with the person.
-10. Right type: PASS — mechanism.
-11. origins: PASS — There are 5 routes, each worded as a possibility and hedged to its claim: FC-014 says "better results on thinking tests" and "one small study", FC-015 says lab games only, and Epicurus and Seneca are worded as views and never applied to hardship. The FC-021 limitation now says Zeph never assumes a route applies to this person unless they say so themselves.
-12. reflection_questions: n/a
-13. misreadings: n/a
-14. steps: n/a
-15. dose: n/a
-16. signs_its_working: n/a
-17. obstacles: n/a
-18. not_when: n/a
-19. Links: PASS — A mechanism has no links, so `{}` is correct.
-20. No field of another type: PASS — `content` is `{}`.
-21. Reasoning quality: PASS — The indicators carry the context that the shortfall is real and ongoing. The borrowing sign rests on what the person reports, not on Zeph reading their behaviour. Limitation 11 says borrowing or putting off a bill can be sensible. The item asks Zeph to explore the reading with the person, not to confirm it.
+1. No overclaiming: n/a (add mode)
+2. Claims match the ledger: n/a (add mode)
+3. Indicators: n/a (add mode)
+4. No diagnosis: n/a (add mode)
+5. Plain English: n/a (add mode)
+6. Limitations: n/a (add mode)
+7. Kindness: n/a (add mode)
+8. Operational: n/a (add mode)
+9. Fit for Zeph, by type: n/a (add mode)
+10. Right type: n/a (add mode)
+11. origins: n/a (add mode)
+12. reflection_questions: n/a (add mode)
+13. misreadings: n/a (add mode)
+14. steps: n/a (add mode)
+15. dose: n/a (add mode)
+16. signs_its_working: n/a (add mode)
+17. obstacles: n/a (add mode)
+18. not_when: n/a (add mode)
+19. Links: n/a (add mode)
+20. No field of another type: n/a (add mode)
+21. Reasoning quality: n/a (add mode)
+22. examples: FAIL — Re-read in full. Examples 1 and 3 pass: Moves differ (Explain, Reframe, Observe), situations differ (rent and work, bank letters and a partner, deadlines and friends), closing lines differ, no item name or key term, no gender guessed, and the bad replies are real failures the limitations name. Example 1's `why` now matches its question. Example 2 now teaches the item's own why for unopened letters (the Dutch panel link, FC-016), hedges it ("If that's what's happening"), puts the weight on the pressure, not their character, and asks how money has been instead of assuming a shortfall. Two phrases in it still state more than the item holds.
+23. look_alike_questions: PASS — unchanged since round 2 and re-read. Q1 (plain worry: short now, versus might go wrong later, or a mix) and Q2 (learned helplessness: money now, versus many parts of life, or both) come from the confusion limitation. Both are open, even, plain and about the person's own life, and each answer points to a different idea.
 
 ## Failures to fix
-None.
+1. examples[1].good: "often goes along with it" states a frequency the item doesn't hold. The item has one Dutch panel in which feeling short of money predicted later putting off money matters (FC-016), a link, not how often → "can go along with it".
+2. examples[1].good: "so it gets harder to open them the longer it goes on" adds a worsening over time that the item doesn't hold. The item says only that the two "may feed each other" → drop that clause, e.g. "Another way to see it: when money feels short, putting off things like bank letters can go along with it, and the two may feed each other. If that's what's happening, it would be about the pressure, not your character. How has money been for you lately?"

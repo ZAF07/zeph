@@ -78,6 +78,39 @@
         "looked_like": "On Rousseau's view, a childhood full of rivalry with other children, with lots of who-did-best contests, can plant envy and vanity; he wanted a child measured only against their own progress from year to year. Scholars read him as trying to keep amour-propre (valuing yourself by how you compare with others) from turning harmful.",
         "fact_check_id": "FC-027"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "My coworker got promoted and now I feel like I'm going nowhere.",
+        "good": "That can land hard. When there's no clear measure of how you're doing, the people around you quietly become the measure, so their news can make you feel behind even when your own work hasn't changed. Is that how it feels, or has something in your own work shifted too?",
+        "bad": "Comparison is the thief of joy. Stop looking at what they've got and focus on yourself.",
+        "why": "The good reply teaches why other people become the yardstick and checks both ways; the bad one repeats the myth the item corrects and orders them to stop."
+      },
+      {
+        "move": "Observe",
+        "user": "Been scrolling Instagram all night and now I hate how I look.",
+        "good": "I noticed you put the scrolling and the feeling about your looks side by side. Next to people who seem better off, we often rate ourselves lower for a while, though that may not be the whole story. What was it about those posts that stayed with you?",
+        "bad": "Social media is making you depressed. Delete the app and you'll feel better.",
+        "why": "The good reply points out the link they made and offers the why as a possibility; the bad one states a cause the item says not to claim and hints at depression."
+      },
+      {
+        "move": "Get curious",
+        "user": "My brother's going through a divorce, so honestly my life isn't that bad.",
+        "good": "Setting your life next to someone having a harder time can give a bit of a lift, though for some people it doesn't feel comforting at all. How does it actually sit with you when you think of his situation next to yours?",
+        "bad": "That's a healthy way to cope, thinking about people worse off always makes you feel better.",
+        "why": "The good reply offers the lift as one possibility and asks how it really lands; the bad one states as fact the myth the item corrects."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What is stronger right now: working out where you stand next to them, a sting about them having it at all, or both?",
+        "tells_apart_from": "envy"
+      },
+      {
+        "question": "What was your mood like before you saw how they're doing, and what was it like after?",
+        "tells_apart_from": "people who feel low comparing more"
+      }
     ]
   },
   "links": {},
@@ -888,6 +921,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T02:46:21.746350+00:00"
+    "approved_at": "2026-12-13T08:39:16.265770+00:00"
   }
 }

@@ -71,7 +71,44 @@
         "fact_check_id": "FC-015"
       }
     ],
-    "content": {}
+    "content": {},
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "Got a letter from the tax office two weeks ago and still haven't opened it. I know it'll only get worse.",
+        "good": "For some people, a task like that stirs up an unpleasant feeling just thinking about it, and deciding to do it later brings a quick bit of relief, even while they know the waiting will cost them. Does that fit at all, or is something else keeping it shut?",
+        "bad": "You're procrastinating. Just open it right now and get it over with.",
+        "why": "The good reply offers the relief-now, cost-later loop as a possible why and checks it; the bad one labels them and gives an order."
+      },
+      {
+        "move": "Challenge",
+        "user": "Essay's due Friday and I spent the whole evening cleaning my room instead. I'm so lazy.",
+        "good": "You call yourself lazy, yet a whole evening went into cleaning. Sometimes the easy jobs get done and the one that waits is the one that feels heavy to even start. What comes up when you picture sitting down to the essay?",
+        "bad": "Studies show putting things off is an emotion problem, not a time-management problem, so planning your week won't help.",
+        "why": "The good reply sets 'lazy' beside what they did and offers the heavy-task pull as a possible why; the bad one repeats a slogan the item says goes further than the evidence."
+      },
+      {
+        "move": "Get curious",
+        "user": "Been meaning to book a dentist appointment for a month. Every time I go to call, I just don't.",
+        "good": "A call like that can take minutes, but if something about it feels unpleasant to face, putting it off brings a small lift right then, which makes 'later' easy to pick again. I'm curious, what does putting off the call give you right then, and what, if anything, does it cost you later?",
+        "bad": "You're probably scared of the dentist. Loads of people are.",
+        "why": "The good reply explains why 'later' keeps winning and asks what putting it off gives them and what it costs; the bad one guesses their feeling and states it as fact."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What do you expect waiting on this will do: make things harder for you later, make no real difference, or help because you're waiting on something?",
+        "tells_apart_from": "a deliberate choice"
+      },
+      {
+        "question": "What is happening with the rest of your tasks right now: getting done while this one waits, or slipping too because there's too much or you're worn out?",
+        "tells_apart_from": "illness, exhaustion, an impossible workload"
+      },
+      {
+        "question": "Where does putting things off show up for you: mostly with certain tasks that feel unpleasant, or with starting and finishing almost everything, for as long as you can remember?",
+        "tells_apart_from": "lifelong difficulty starting and finishing tasks in every area of life"
+      }
+    ]
   },
   "links": {},
   "sources": [
@@ -1202,6 +1239,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T03:40:40.938032+00:00"
+    "approved_at": "2026-12-13T08:39:16.265770+00:00"
   }
 }
