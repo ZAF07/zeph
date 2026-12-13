@@ -100,7 +100,40 @@
         "fact_check_id": "FC-029"
       }
     ],
-    "content": {}
+    "content": {},
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "Rent's due Friday and I'm 200 short. I can't think about anything else, even at work.",
+        "good": "One way of seeing it: when something urgent is running short, attention gets pulled onto it and other things get less room, which says more about the pressure than about you. While Friday has been taking up so much of your mind, what, if anything, has been getting less of your attention?",
+        "bad": "Being short of money actually lowers your IQ, so no wonder you can't think straight.",
+        "why": "The good reply offers the pull of a pressing shortfall as a possible why and asks what, if anything, is getting less attention; the bad one repeats a myth the item corrects."
+      },
+      {
+        "move": "Reframe",
+        "user": "Haven't opened the bank letters in weeks, my partner thinks I'm hiding things. I'm just useless with money.",
+        "good": "Another way to see it: when money feels short, putting off things like bank letters can go along with it, and the two may feed each other. If that's what's happening, it would be about the pressure, not your character. How has money been for you lately?",
+        "bad": "You need to switch to an abundance mindset. Stop seeing yourself as broke and things will start to change.",
+        "why": "The good reply offers, only as a possibility, that feeling short of money and putting off money matters can feed each other, puts the weight on the pressure rather than their character, and asks how money has been; the bad one tells someone who may be in real hardship to just think differently."
+      },
+      {
+        "move": "Observe",
+        "user": "Three deadlines this week. Forgot my dentist appointment and my friend's birthday. What's wrong with me?",
+        "good": "I notice the things that slipped are the ones outside those three deadlines. When several deadlines land at once, some people find the urgent ones crowd everything else out for a while. How long has it been like this?",
+        "bad": "Sounds like your willpower has simply run out after all those deadlines.",
+        "why": "The good reply points to what slipped and offers the crowding out as one possible why, then asks; the bad one uses the willpower idea the item says not to use."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What is the worry tied to: something running short right now, like a bill due this week, something that might go wrong later even though nothing is short at the moment, or a mix of both?",
+        "tells_apart_from": "plain worry"
+      },
+      {
+        "question": "Where does the sense that nothing you do changes things show up: mostly around money right now, across lots of parts of your life that aren't about money, or a bit of both?",
+        "tells_apart_from": "learned helplessness"
+      }
+    ]
   },
   "links": {},
   "sources": [
@@ -1433,6 +1466,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-10T13:28:40.511460+00:00"
+    "approved_at": "2026-12-13T08:39:16.265770+00:00"
   }
 }

@@ -145,6 +145,43 @@
         "why": "No study tests the sort or shows that using it helps; say so plainly and offer it only as one way of seeing things.",
         "fact_check_id": "FC-014"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "Got the promotion I'd wanted for two years. Felt great for about a week. Now I'm already eyeing the director role.",
+        "good": "Congrats on getting it. One way of looking at wants is that some have a natural end, like thirst once you've had a drink, while others rest on a belief that the next step will finally be enough, so each gain sets a new target. I wonder if some of the director pull is that second kind, though it may also be a role you'd truly enjoy. What do you picture it giving you that this one doesn't?",
+        "bad": "That's an empty desire. Epicurus said chasing status never makes you happy, so be content with what you have.",
+        "why": "The good reply offers the moving finish line as a possibility, leaves room the role is a real fit and asks what they expect from it; the bad one names the idea, labels their want and lectures."
+      },
+      {
+        "move": "Get curious",
+        "user": "My best friend just bought a house. We earn about the same and I'm still renting. I feel so behind.",
+        "good": "That's a hard feeling, especially with someone so close. One way of looking at wants is to ask whether a want is your own and has a point where it's met, or whether it's set by someone else's life. If you set your friend's house aside for a moment, what would you want for your own home?",
+        "bad": "You shouldn't compare yourself to your friend. Just be happy with what you have.",
+        "why": "The good reply offers a question to bring to the comparison and asks what they want for themselves; the bad one lectures and treats their wish as the problem."
+      },
+      {
+        "move": "Observe",
+        "user": "Bought myself a nice coffee today and now I feel awful about wasting money.",
+        "good": "I notice a nice coffee ended up feeling awful. One way of seeing wants is that small pleasures that do no harm are fine to enjoy, and the trouble is wants with no end point, not wanting as such. If money's tight right now, that's a different matter; if it isn't, what is the awful feeling telling you about the coffee?",
+        "bad": "Treat yourself! You deserve it, life's too short to worry about a coffee.",
+        "why": "The good reply teaches that harmless pleasures are allowed, leaves room for a tight budget and asks about the feeling; the bad one brushes past it and tells them how to feel."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What are you hoping this gives you: what's fair for what you do, the sense that once you get it you'll finally be enough, or some of each?",
+        "tells_apart_from": "a wish for fair pay, respect or recognition"
+      },
+      {
+        "question": "What would enough look like here: a point you could name where you'd stop, or more whenever you get there?",
+        "tells_apart_from": "materialism and goals about money, fame and image (extrinsic goals)"
+      },
+      {
+        "question": "What would this money go to first: covering rent, food or bills, something on top of what you already have, or some of both?",
+        "tells_apart_from": "being short of money for rent, food or bills"
+      }
     ]
   },
   "links": {
@@ -1193,6 +1230,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T04:29:56.819558+00:00"
+    "approved_at": "2026-12-13T08:49:16.788194+00:00"
   }
 }

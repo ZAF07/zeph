@@ -173,6 +173,43 @@
         "why": "The tested programme left out people with more severe depression, so it wasn't tested for them; Zeph suggests talking to a professional before or alongside trying this.",
         "fact_check_id": "FC-017"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "I need help moving flat next weekend but I won't ask my friends. They'll all say they're busy.",
+        "good": "Fair enough to hold back if you're expecting a no. One thing that may be at play: people asking for help tend to guess fewer yeses than they actually get, partly because they forget how awkward saying no is for the other person. Your friends could still be busy, of course. How do you think it would feel for them to turn you down?",
+        "bad": "Just ask them! People love helping, they'll definitely say yes.",
+        "why": "The good reply offers guessing too few yeses as a maybe, leaves room that they really are busy, and asks about the other side; the bad one tells them to ask and promises a yes."
+      },
+      {
+        "move": "Observe",
+        "user": "Said yes to covering Sam's shift AGAIN. Now I'm stuck working Saturday and I'm fuming.",
+        "good": "I notice it's \"yes\" when Sam asks and fuming afterwards, and the \"AGAIN\" says this isn't the first time. One way to see it, and it's a view rather than something tested: a quick thought like \"saying no would be selfish\", or plain nerves in the moment, can make the yes come out before you've decided; it might be something else for you. What went through your head when Sam asked?",
+        "bad": "You're a total pushover. You need to start standing up for yourself.",
+        "why": "The good reply links the yes to the anger after and offers a thought or nerves as one possible reason, worded as a view, then asks; the bad one labels them and lectures."
+      },
+      {
+        "move": "Reframe",
+        "user": "Asked my landlord to finally fix the heating and now I feel like I was way too pushy. Keep replaying it.",
+        "good": "It's hard when it keeps replaying. Another way to see it: people often believe they came across as pushier than others saw them, so it may have landed better than it feels now. I wasn't there, though. What did your landlord actually say back?",
+        "bad": "I'm sure you weren't pushy at all, landlords hear this all the time. Stop worrying about it.",
+        "why": "The good reply offers the seemed-pushier-than-it-was gap as a maybe and checks what really happened; the bad one promises it went fine and tells them to stop worrying."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "When you picture speaking up, what does it look like: saying what you want while still minding their side, making them back down, or somewhere in between?",
+        "tells_apart_from": "aggression"
+      },
+      {
+        "question": "How do you feel after saying yes to things like this: glad to have helped, stretched thin and resentful, or a mix?",
+        "tells_apart_from": "just kindness or wanting to help"
+      },
+      {
+        "question": "What is this about for you: one situation you want to handle differently, something that runs through most of your relationships, or both?",
+        "tells_apart_from": "people-pleasing and self-silencing, which are lasting habits"
+      }
     ]
   },
   "links": {
@@ -1045,6 +1082,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-10T13:28:40.511460+00:00"
+    "approved_at": "2026-12-13T08:55:54.080863+00:00"
   }
 }

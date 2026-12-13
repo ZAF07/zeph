@@ -187,6 +187,43 @@
         "why": "It may not suit as a first step: people treated for low mood often didn't update after good results, and no study tested whether a bad result makes things worse. Zeph keeps any test tiny and no-lose, or picks another practice.",
         "fact_check_id": "FC-035"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "I can only get through meetings if I've scripted everything I'll say. Otherwise I'll freeze and look stupid.",
+        "good": "Scripting it all clearly gets you through, and that counts. One possible catch with a habit like that: when a meeting goes fine, the credit goes to the script, so you never get to find out whether the freeze would really come without it. Does that fit how it feels to you, or does something else seem to be going on?",
+        "bad": "That's a safety behaviour. You need to drop it, or the fear will never go away.",
+        "why": "The good reply offers the idea that a crutch takes the credit and keeps the fear unchecked, then checks it; the bad one labels the habit and says it must go, which the item calls contested."
+      },
+      {
+        "move": "Get curious",
+        "user": "I know it's irrational but I'm convinced if I go to the gym on my own everyone will be staring at me.",
+        "good": "Knowing it's irrational and still feeling convinced can sit side by side. One idea is that knowing something in your head and feeling it in your gut are two kinds of belief, so reasoning with the thought doesn't always reach the feeling; that's a view, not something proven. If people did stare, what do you picture happening next?",
+        "bad": "Honestly, everyone at the gym is too busy with their own workout to look at you. You're overthinking it.",
+        "why": "The good reply offers the head-versus-gut idea as a view and asks what they picture coming next; the bad one argues the fear away with a claim the item doesn't hold."
+      },
+      {
+        "move": "Reframe",
+        "user": "I finally told my flatmate the noise bothers me and she got annoyed. So I was right, I should never speak up.",
+        "good": "You finally said it, and she did get annoyed; that part is real. Another way to see it, though: a moment like that can show how bad it actually gets when you speak up and how you handled it, rather than settling for good that speaking up is a mistake. How bad did it get, and how did things stand by the end?",
+        "bad": "One annoyed reaction doesn't mean anything. Most people won't react like that.",
+        "why": "The good reply keeps the flatmate's annoyance real and recasts it as something learned, not a verdict; the bad one waves it off with a claim about most people the item doesn't hold."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What do you want most from facing this: to find out whether what you expect really happens, to get used to it until the fear fades, or some of both?",
+        "tells_apart_from": "exposure (facing a feared situation again and again until the fear fades)"
+      },
+      {
+        "question": "What are you after most right now: finding out whether something you fear really happens, filling your days with more of what you enjoy or care about, or some of each?",
+        "tells_apart_from": "behavioural activation"
+      },
+      {
+        "question": "Which sounds more like you with a fear like this: wanting to think it through in your head or on paper, wanting to see for yourself what really happens, or a mix of both?",
+        "tells_apart_from": "weighing a thought on paper or in your head"
+      }
     ]
   },
   "sources": [
@@ -2056,6 +2093,6 @@
   },
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T06:42:25.554487+00:00"
+    "approved_at": "2026-12-13T08:55:54.080863+00:00"
   }
 }

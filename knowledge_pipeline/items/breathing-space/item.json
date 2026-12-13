@@ -185,6 +185,43 @@
         "why": "More is not shown to help, and in one course study more everyday practice went with more unwanted effects; Zeph suggests a few planned pauses, which is what the course asked.",
         "fact_check_id": "FC-036"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "Back-to-back meetings since 8, didn't even notice I skipped lunch. I've been on autopilot all day.",
+        "good": "Back-to-back since 8 leaves almost no gap. One idea is that even a short stop between things gives you a moment to see where you are and choose what comes next, instead of being carried straight into the next meeting. What do you make of the day, now you're looking back at it?",
+        "bad": "You should do a three-minute breathing space between meetings. It'll fix the autopilot.",
+        "why": "The good reply explains, as one idea, why a short stop can give room to choose the next step and asks about their day; the bad one names a practice, tells them to do it and promises a fix."
+      },
+      {
+        "move": "Observe",
+        "user": "Just got off the phone with my dad. My jaw's been clenched the whole call and I didn't realise till now.",
+        "good": "I notice the clenching only came into view once the call was over. Maybe while you're in the middle of something, reactions can just run, and stopping to notice them may turn them into something you can see rather than something that's running you, which might loosen their hold a little. What was it like to catch it?",
+        "bad": "A clenched jaw means you're stressed and anxious about your dad. You need to calm down before you call him again.",
+        "why": "The good reply points to the moment they noticed and offers, as a possibility, why noticing may loosen an automatic reaction; the bad one tells them what they feel and makes calming down the goal."
+      },
+      {
+        "move": "Reframe",
+        "user": "I tried sitting quietly before my exam like the app said and I was still nervous after. Pointless.",
+        "good": "\"Pointless\" makes sense if the point was to stop feeling nervous. Not every quiet moment is meant for that, though: some are meant to calm you down, and others only to help you notice what's there, nerves included. With the noticing kind, calm may come or it may not, and nerves that stay don't mean you did it wrong. What did the app say the sitting was for?",
+        "bad": "That's because you didn't breathe deeply enough. Slow your breathing right down next time and you'll feel calm.",
+        "why": "The good reply separates calming from noticing without assuming which one the app taught, and asks; the bad one mixes it up with deep breathing and promises calm."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What would feel like a good outcome after a short pause in a hard moment: the feeling gone, the feeling still there but clearer to you, or a mix of both?",
+        "tells_apart_from": "a relaxation or calming technique"
+      },
+      {
+        "question": "What would you rather do with your breath when you're tense: slow it down on purpose to settle your body, leave it as it is and just follow it, or either way?",
+        "tells_apart_from": "slow or deep breathing exercises"
+      },
+      {
+        "question": "What would you want from a short pause when thoughts keep going round: for them to stop, to see them a bit more from the outside even if they carry on, or some of each?",
+        "tells_apart_from": "a way to stop looping thoughts"
+      }
     ]
   },
   "links": {
@@ -1678,6 +1715,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T06:14:15.245897+00:00"
+    "approved_at": "2026-12-13T08:55:54.080863+00:00"
   }
 }

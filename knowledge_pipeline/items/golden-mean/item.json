@@ -155,6 +155,43 @@
         "why": "Critics say the mean gives little help with choices that are not about how much; this one is disputed. Use another lens that helps weigh the two duties.",
         "fact_check_id": "FC-011"
       }
+    ],
+    "examples": [
+      {
+        "move": "Reframe",
+        "user": "My manager said I was too blunt in the last meeting, so now I just don't say anything. Easier that way.",
+        "good": "That's a swing from blunt to silent, and it makes sense after feedback like that. One way to see it: the choice may not be only those two. There can be a third option, one that fits the room, the people and your reason for speaking, and it can still be firm. Does an option like that feel possible to you, or does staying quiet suit you better for now?",
+        "bad": "The answer is always somewhere in the middle. Just aim for moderate and you'll be fine.",
+        "why": "The good reply offers a third, fitting option as one way to see it, keeps firmness allowed and checks whether it fits them; the bad one hands out \"always pick the middle\" as a rule."
+      },
+      {
+        "move": "Get curious",
+        "user": "Am I overreacting? I got really angry at my friend for cancelling on me last minute.",
+        "good": "How much anger fits isn't a set amount: sometimes a lot fits and sometimes a little, depending on the person, what happened and why it mattered. So it could be your anger fit, or it could have gone past what fit. What was it about this cancel that got to you?",
+        "bad": "Yes, that's an overreaction. A cancelled plan isn't worth getting angry about, so try to stay calm next time.",
+        "why": "The good reply teaches that the fitting amount depends on the case and leaves both answers open; the bad one rules on it and treats calm as always right."
+      },
+      {
+        "move": "Observe",
+        "user": "I always end up lending my brother money even when I can't really afford it. I'm just too nice.",
+        "good": "I notice the word \"always\", and that it happens even when you can't really afford it. One way to look at it: being kind may not mean giving every time. Kindness can also mean holding back where giving would cost you more than fits. What goes on in you right when he asks?",
+        "bad": "You need to stop being so generous. Just say no to him from now on.",
+        "why": "The good reply reflects their own words and offers kindness that can hold back as one way to see it; the bad one pushes them to the other extreme."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What drives it more when you say yes to people: a sense of what fits that moment, keeping them happy even when it costs you, or a mix of both?",
+        "tells_apart_from": "people-pleasing"
+      },
+      {
+        "question": "What are you trying to settle here: how you yourself want to feel and act, a middle point between what you want and what someone else wants, or some of each?",
+        "tells_apart_from": "compromise or splitting the difference between two people"
+      },
+      {
+        "question": "What are you weighing up here: how to act in a situation, how to judge a result or yourself after the fact, or a bit of both?",
+        "tells_apart_from": "all-or-nothing thinking"
+      }
     ]
   },
   "links": {
@@ -872,6 +909,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T04:05:29.675200+00:00"
+    "approved_at": "2026-12-13T08:47:27.966387+00:00"
   }
 }

@@ -91,6 +91,47 @@
         "looked_like": "Relationships in early adulthood can have had little warmth and a lot of fighting, so closeness did not get much chance to feel safe.",
         "fact_check_id": "FC-034"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "Mum hasn't rung back since Sunday and I've called her three times now.",
+        "good": "For some people, when closeness feels unsure, a few quiet days can start to feel like a sign that something's wrong, and calling again feels like the only way to settle it. It might mean nothing, or it might mean something. What do you fear her silence means?",
+        "bad": "You have an anxious attachment style, so you need to stop calling so much.",
+        "why": "The good reply offers a possible why for the urge to keep calling and asks what they fear; the bad one labels them and tells them what to do."
+      },
+      {
+        "move": "Challenge",
+        "user": "Asked my girlfriend twice last night if she still loves me. She said yes but it didn't stick, so I'll ask again today.",
+        "good": "A yes can bring calm for a while, but when the worry itself is what needs settling, the calm often fades and the question comes back. I wonder whether asking again would feel any different this time. What happens in you in the hours after she says yes?",
+        "bad": "Just trust her. If she said yes she means it, so stop asking.",
+        "why": "The good reply explains why the calm from a yes fades and asks about their experience; the bad one lectures and claims to know what the partner means."
+      },
+      {
+        "move": "Synthesise",
+        "user": "My best friend's always with her new flatmate now. Same thing happened when my sister got a boyfriend. I always end up left behind.",
+        "good": "For some people, when being left feels like a real risk, someone close making room for someone new can feel like the start of losing them, and the pull is to hold on tighter. Sometimes people really do have less time for us, too. What went through your mind when your friend first mentioned the flatmate?",
+        "bad": "You're being a bit needy and jealous. They're allowed to have other people in their lives.",
+        "why": "The good reply offers the fear of being left and the pull to hold on as one possible link between the two moments; the bad one judges them and lectures."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What do you want most after a fight with someone you're close to: more contact and to hear things are okay, or some space on your own?",
+        "tells_apart_from": "avoidant attachment"
+      },
+      {
+        "question": "What has your partner done or said lately, warm or cool, that shapes how you read them?",
+        "tells_apart_from": "worry about a partner who really is pulling away"
+      },
+      {
+        "question": "How is it with people you're less close to, like colleagues or new acquaintances: do you brace for them turning you down too, or is it mostly with the people you lean on?",
+        "tells_apart_from": "rejection sensitivity"
+      },
+      {
+        "question": "When things feel settled with the people you're close to, how are you about other things like work, health or money: mostly at ease, or worried about them anyway?",
+        "tells_apart_from": "neuroticism"
+      }
     ]
   },
   "links": {},
@@ -838,6 +879,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T02:10:46.320296+00:00"
+    "approved_at": "2026-12-13T08:27:25.506017+00:00"
   }
 }

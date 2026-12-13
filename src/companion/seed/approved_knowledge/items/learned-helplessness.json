@@ -78,6 +78,43 @@
         "looked_like": "A stretch of feeling low as a child or at school can leave behind a gloomier way of explaining setbacks, and that way of explaining can stay even after the low mood has lifted.",
         "fact_check_id": "FC-028"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "Applied to about 40 jobs, nothing back. A friend sent me another listing today but what's the point.",
+        "good": "After a long run of trying and getting nothing back, it makes sense to start expecting nothing, and that expectation can make a new chance look like more of the same before you've really looked at it. Sometimes it is a long shot, too. What do you make of this listing on its own, apart from the ones before it?",
+        "bad": "That's learned helplessness. You just need to keep applying and stay positive.",
+        "why": "The good reply teaches how expecting nothing can hide a new chance and leaves room that it may be a long shot; the bad one names the idea and hands out a slogan."
+      },
+      {
+        "move": "Observe",
+        "user": "Tried every diet going and my weight never budges. Doctor wants me to see a dietitian, I said there's no point.",
+        "good": "I notice the \"no point\" came before seeing the dietitian, after all the diets that didn't work. Giving up can follow a run of efforts that didn't pay off, even when the next thing might be different. What did the diets that didn't work leave you expecting from the next thing someone suggests?",
+        "bad": "You can't say no before you've even tried it. You need to give the dietitian a chance.",
+        "why": "The good reply points out when the \"no point\" came, says why giving up can follow, and asks what the diets left them expecting; the bad one lectures and tells them what to do."
+      },
+      {
+        "move": "Reframe",
+        "user": "My partner left and nothing I said changed their mind. Now I can't even be bothered to fix my bike or text my mates back. I mess everything up.",
+        "good": "When one big thing goes out of your hands, the sense that trying doesn't help can spill over into other parts of life. \"I mess everything up\" is one way to read what's happened; another is that one hard knock is colouring the rest. Which of those feels closer to you?",
+        "bad": "It's not your fault they left, so stop beating yourself up and just go fix the bike.",
+        "why": "The good reply explains how giving up can spread and offers a second reading to weigh; the bad one tells them how to feel and what to do."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What came first for you: a stretch of trying that didn't change anything, a low mood about most things, or both at once?",
+        "tells_apart_from": "depression"
+      },
+      {
+        "question": "When you doubt it's worth trying, what is that doubt built on: things you tried before that didn't change anything, or a sense you couldn't do it well even if you tried?",
+        "tells_apart_from": "low self-efficacy (doubting you can do what's needed)"
+      },
+      {
+        "question": "What, if anything, has changed since you stopped trying: is there a new option open now, or is it still the same situation it was?",
+        "tells_apart_from": "stopping in a situation that truly still cannot be changed"
+      }
     ]
   },
   "sources": [
@@ -715,6 +752,6 @@
   "links": {},
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T02:10:46.320296+00:00"
+    "approved_at": "2026-12-13T08:39:16.265770+00:00"
   }
 }

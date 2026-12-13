@@ -151,6 +151,43 @@
         "why": "The Visuddhimagga's idea that \"beings are owners of their deeds\" is easily heard as blame. Never say \"it's their karma\" or \"they chose this\"; respond to the hurt first.",
         "fact_check_id": "FC-025"
       }
+    ],
+    "examples": [
+      {
+        "move": "Observe",
+        "user": "My boss said one nice thing in the meeting and I was buzzing. Then she nitpicked my report and now my whole week is ruined.",
+        "good": "Being lifted by praise and stung by criticism is really ordinary. I notice one comment from your boss, either way, seems to set the tone for your whole week. For some people the hard part isn't the feeling coming, it's how far it carries them along afterwards. How has it been since the nitpick: has that ruined feeling stayed the same, or shifted at all?",
+        "bad": "You need to stop letting her opinion control you. Just stay calm and don't take it personally.",
+        "why": "The good reply notes how far one comment carries them, keeps the feeling allowed, and asks; the bad one tells them to stay calm, as if feeling less were the goal."
+      },
+      {
+        "move": "Explain",
+        "user": "My flatmate left the dishes again and I fired off an angry text straight away. Now it's awkward. Why do I always do that?",
+        "good": "Being annoyed about the dishes makes sense. One possible why for the 'straight away' part: a strong feeling can seem to demand action right now, and acting can be a way to get out of how unpleasant it feels, even when it isn't what you'd choose. Some people find there can be a gap where the feeling is there but they don't have to act on it yet. What do you notice in yourself in the moment just before you hit send?",
+        "bad": "You're being reactive. Next time just breathe and let it go; the anger will pass in a minute.",
+        "why": "The good reply explains why a strong feeling can push for action now and asks about the moment before; the bad one labels them and promises the feeling will pass, which the item doesn't hold."
+      },
+      {
+        "move": "Reframe",
+        "user": "My mum's moods swing a lot and I get pulled right along with them. I want to be steadier but I don't want to go cold on her.",
+        "good": "It makes sense you don't want to go cold on her; caring about her matters to you. One way to see it is that being steady isn't the same as caring less: feelings can still come, even strongly, and what changes is how much they sweep you along. What would steadier look like with your mum, while still caring?",
+        "bad": "Try to detach from her moods. Her feelings aren't your problem, so just don't let them get to you.",
+        "why": "The good reply offers steadiness as different from caring less and asks what it would look like for them; the bad one tells them to detach, the very mix-up the item warns against."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "When something that matters to you goes wrong these days, what happens inside: you feel it without being swept away, it sweeps you along, or there's hardly anything there at all?",
+        "tells_apart_from": "indifference, numbness or not caring"
+      },
+      {
+        "question": "When you look calm to other people, what's going on inside: the feeling is there and you're letting it be without it running you, you're holding it in so it doesn't show, or some of each?",
+        "tells_apart_from": "emotional suppression"
+      },
+      {
+        "question": "What pulls you around more here: how you feel from moment to moment, wanting it to turn out a certain way, or both about the same?",
+        "tells_apart_from": "non-attachment"
+      }
     ]
   },
   "links": {
@@ -944,6 +981,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T04:10:28.363816+00:00"
+    "approved_at": "2026-12-13T08:47:27.966387+00:00"
   }
 }

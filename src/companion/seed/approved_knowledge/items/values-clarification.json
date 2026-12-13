@@ -164,6 +164,43 @@
         "why": "Values work is not the response here, and it is not a stand-alone treatment for low mood. Safety comes first: Zeph follows its safety path and points to professional help.",
         "fact_check_id": "FC-022"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "I really miss my old uni friends, but every time I think about messaging the group chat I get nervous and put it off.",
+        "good": "Missing them and still putting it off is a tricky mix. One way to see it: the thing you care about can be the reason to make room for the nerves, rather than the nerves being the reason to wait. Does that fit, or is something else making it hard to send?",
+        "bad": "You need to work out your core values. Write a list and the nerves will go away.",
+        "why": "The good reply offers caring as a reason to make room for discomfort and checks it; the bad one names the idea, tells them what to do and promises the nerves will go."
+      },
+      {
+        "move": "Get curious",
+        "user": "Got the promotion everyone told me to go for. Mum's thrilled. I just feel kind of flat about it.",
+        "good": "Congratulations on the promotion, flat feeling and all. Sometimes what we go after because others expect it and what we care about can come apart, though making your mum proud can be something you care about too, and flat can have other reasons. Which parts of the new role, if any, matter to you?",
+        "bad": "It sounds like you're living for your mum's approval instead of your own values.",
+        "why": "The good reply offers the expectation-versus-own split as a possibility and leaves room that their mum's pride may matter to them, and that flat has other reasons; the bad one pins a motive on them as fact."
+      },
+      {
+        "move": "Reframe",
+        "user": "Set myself a goal to run a half marathon, did it, and now I've stopped running completely. Feels like there's no point anymore.",
+        "good": "So the race is done and the running stopped with it. One way to see the \"no point\": a goal like that has a finish line, so once it's crossed there's nothing left to aim at, while something you keep moving towards doesn't run out in the same way. What, if anything, did running give you apart from the race?",
+        "bad": "That's because you need a new goal. Sign up for a full marathon to keep yourself going.",
+        "why": "The good reply offers the difference between a finished goal and an ongoing direction and lets them name what mattered; the bad one just hands them another finish line."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What are you after here: something you can finish and tick off, a way you want to keep going about things, or a bit of both?",
+        "tells_apart_from": "goal setting"
+      },
+      {
+        "question": "What would help more right now: noticing what's already good in your life, working out what you want to stand for and do, or a mix of the two?",
+        "tells_apart_from": "gratitude practice"
+      },
+      {
+        "question": "What sounds closer to what you want: kinder things to tell yourself about who you are, a clearer sense of what you want to spend your time doing, or both?",
+        "tells_apart_from": "repeating positive self-statements"
+      }
     ]
   },
   "links": {
@@ -2208,6 +2245,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T07:45:09.796998+00:00"
+    "approved_at": "2026-12-13T09:01:47.398115+00:00"
   }
 }

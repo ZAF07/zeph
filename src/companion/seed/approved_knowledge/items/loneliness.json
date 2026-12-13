@@ -80,6 +80,47 @@
         "looked_like": "They may have become a parent, separated from a partner, been widowed or lost a job. In one Dutch study these changes were linked, on average, to loneliness that rose and stayed higher; retiring or moving in together were not.",
         "fact_check_id": "FC-019"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "Moved for this job three months ago. The people at work are fine but there's no one I'd just text on a Friday night.",
+        "good": "Having people around and having someone you feel close to are different things, and the gap between the two can hurt. It's about the kind of connection you're missing, not how many people are near. Is it more one close person you miss, or a wider group to belong to?",
+        "bad": "You're probably just an introvert who likes your own company. Enjoy the quiet.",
+        "why": "The good reply explains that the feeling is about a gap in closeness and asks which kind; the bad one assumes they are introverted and brushes the gap off."
+      },
+      {
+        "move": "Reframe",
+        "user": "Everyone at my sister's wedding was laughing and I felt like a ghost. Something must be wrong with me.",
+        "good": "That sounds a hard moment, and it doesn't mean something is wrong with you. I wonder if it was more that the closeness you wanted felt missing there, even with everyone around, or if it was something else. What was that moment like for you?",
+        "bad": "Feeling like that can be an early sign of depression. It might be worth getting checked out.",
+        "why": "The good reply offers missing closeness as one possible reading and checks it; the bad one turns the feeling into a sign of depression."
+      },
+      {
+        "move": "Get curious",
+        "user": "Since the baby came it's just me and my partner. Haven't seen my friends in months.",
+        "good": "A big change like a new baby can take away the routines that kept friends close, and for some people that leaves them feeling cut off, though not for everyone. How has it been for you, not seeing them?",
+        "bad": "You're probably pushing your friends away without realising it.",
+        "why": "The good reply explains how a life change can thin out bonds and checks how it feels; the bad one blames them for the distance."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What's it like for you when you spend an evening on your own: restful, or empty?",
+        "tells_apart_from": "being alone"
+      },
+      {
+        "question": "When you do get some real company, what happens to how you feel: does it lift, or stay much the same?",
+        "tells_apart_from": "low mood"
+      },
+      {
+        "question": "What do you miss most: them in particular, or having someone close to you at all?",
+        "tells_apart_from": "grief"
+      },
+      {
+        "question": "When someone does reach out to you, what goes through your mind: glad they did, or a sense they don't really mean it?",
+        "tells_apart_from": "the loneliness loop"
+      }
     ]
   },
   "links": {},
@@ -986,6 +1027,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-10T13:28:40.511460+00:00"
+    "approved_at": "2026-12-13T08:27:25.506017+00:00"
   }
 }

@@ -147,6 +147,43 @@
         "why": "Aristotle's word philia covered family too, but the split into use, pleasure and character is mainly discussed for chosen friends and may fit family ties less well, so use another lens for this.",
         "fact_check_id": "FC-009"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "Left my old job in March and haven't heard from anyone from there since. Thought at least a couple of them were actual friends.",
+        "good": "When a friendship grows around something you share, like a workplace, it can fade once that shared thing goes, without either side deciding it and without it meaning the friendship was fake. With the couple you thought were real friends, what did you share apart from the job, if anything?",
+        "bad": "Sounds like they were just work friends: friendships of utility. Once you stopped being useful to each other, it was over.",
+        "why": "The good reply explains how losing a shared setting can fade a friendship and asks what else they shared; the bad one names the idea and says the friendship was only about use."
+      },
+      {
+        "move": "Get curious",
+        "user": "My friend only ever calls when she needs a favour. I thought we were closer than that.",
+        "good": "Sometimes two people see the same friendship differently: one feels it's about the two of them, the other leans on it more for help. That doesn't have to mean she doesn't care about you. When you do hear from her, what's it like apart from the favour?",
+        "bad": "Sounds like she's using you. Real friends don't only call when they need something.",
+        "why": "The good reply offers a mismatch in how the two see the friendship as a reading, leaves room that the friend cares, and asks what contact is like beyond favours; the bad one pins a motive on the friend and calls the friendship fake."
+      },
+      {
+        "move": "Synthesise",
+        "user": "My best friend moved to Canada last year. We used to talk every day, now it's like once a month. Is the friendship dying?",
+        "good": "Putting it together: you two talked every day, and since the move it's about once a month. One way of seeing it is that distance can pause the everyday part of a friendship without ending it, though a long stretch with little contact can let it slip, so it may rest less on the miles than on how you keep in touch. What still feels the same between you when you do talk?",
+        "bad": "Don't worry, true friendships survive any distance. If it's real, it'll last.",
+        "why": "The good reply links the move and the drop in contact, offers why keeping in touch may matter more than distance, and asks what still feels the same when they talk; the bad one states a promise the item doesn't hold."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What's on your mind more about this friendship: whether the giving between you is fair, what drew you to each other in the first place, or a bit of both?",
+        "tells_apart_from": "communal versus exchange relationships"
+      },
+      {
+        "question": "What changed things between you: life moving on, something that happened between you like a fight or broken trust, or something else?",
+        "tells_apart_from": "a friendship that ended through betrayal, a fight or abuse"
+      },
+      {
+        "question": "What would help more right now: making sense of how a friendship has changed, finding people to feel close to, or a bit of both?",
+        "tells_apart_from": "being lonely in general rather than puzzled by one friendship"
+      }
     ]
   },
   "links": {
@@ -907,6 +944,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T04:36:57.087147+00:00"
+    "approved_at": "2026-12-13T08:49:16.788194+00:00"
   }
 }

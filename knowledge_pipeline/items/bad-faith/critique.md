@@ -1,30 +1,31 @@
-# Critique: bad-faith — round 1 (re-run 2026-12-06)
+# Critique: bad-faith — add mode, round 2
 Verdict: PASS
-Lint: PASS
-
-Light re-run: the owner retyped the item from concept to mechanism. This round added `origins` (FC-025, FC-026), claims FC-025/026/027, two sources (`webber-2018-ch4`, `sep-merleau-ponty`), small edits to `explanation`, `mechanism`, one `applicability` entry and the last `limitations` entry, and `"links": {}`. `./kp lint bad-faith`: PASS. `./kp tier --audit bad-faith`: 30 claims, 27 usable, 27 green-lit, PASS. The whole item was audited, not only the diff.
+Lint: PASS (`./kp added bad-faith`)
 
 ## Checklist
-1. No overclaiming: PASS — every field says "Sartre held", "Beauvoir thought", "one philosopher argues", and `mechanism` ends with "a philosopher's account of how it works, not a tested process". The new sentence in `mechanism` ("One philosopher adds… can settle into a habit… can change, but only slowly") matches FC-026's hedge, which names one philosopher. Nothing says "causes". No Contested claims are used. One minor point carried over from the approved version: `explanation` says Beauvoir held the oppressed "are not in bad faith at all" and leaves out FC-010's "with no means to challenge it". It errs on the kind side, and limitation 3 keeps the full wording, so it is not a fail.
-2. Claims match the ledger: PASS — FC-025, FC-026 and FC-027 keep the ledger's meaning and are no stronger. FC-025 credits the "most common form" reading to the IEP in its claim limitations, as the ledger asks. Kind and status are copied exactly (finding/theoretical, finding/theoretical, limitation/supported). Each claim cites only sources the ledger lists for it, each with `supports`. FC-028/029/030 (DO NOT USE) are left out.
-3. Indicators: PASS — 6 indicators. Each is something a person says, in everyday words with concrete settings (job, family plan, manager, son, relationship, money). Each rests on FC-001/002/005/018. None names the item. The "and in the same breath…" detail tells this apart from real constraint and from learned helplessness, which are its closest look-alikes. Indicator 6 is the person wondering aloud, which suits a "why" Zeph would offer.
-4. No diagnosis: PASS — no clinical labels. Limitation 2 bans telling anyone they are "in bad faith", "avoidant" or "making excuses".
-5. Plain English: PASS — "facticity" and "transcendence" are explained where they first appear. No banned words (checked by scan). The claim FC-026 says "inertia", but `mechanism` and `origins` turn it into "its own weight".
-6. Limitations: PASS — 10 limitations. They name the look-alikes (dishonesty to others, self-deception research, learned helplessness, the absurd), correct three myths, and the new text says origins are a philosopher's view and a setting the person once responded to, never a cause (FC-027, Do-Not-Assert).
-7. Kindness: PASS — the explanation calls it "an ordinary pull everyone feels, not a rare flaw". Real limits come first, and the person decides what a good life is.
-8. Operational: PASS — `applicability` gates use on first acknowledging real limits. `explanation` gives the questions to explore. `limitations` say what not to assume. The item is narrower than the existentialism framework and turns every one of the framework's limitations into a concrete rule.
-9. Fit for Zeph, by type (mechanism): PASS — Zeph could offer one gentle "maybe this is why": seeing the room to choose brings the weight of deciding, and calling it "I have to" lifts that weight for now. `explanation` now says to offer it "as a possible why, in a question the person can take or leave", and the edited `applicability` entry gives the trigger: the person wondering why they keep saying "I have to".
-10. Right type: PASS — item-craft names bad faith as the example of a pure "why" idea that is "just a mechanism". The item now reads as a causal account the person's words can support or contradict. The loop is in `mechanism` (short-term relief from the weight of choosing, at the long-term cost of denying part of one's situation). There is no leftover lens or advice that would need a separate concept item.
-11. origins: PASS — 2 routes, which meets the 2–4 range. (1) "Growing up where rules were simply given": a scene someone could recognise ("adults' rules and values came ready-made and a child could only respect and obey"). It uses "may have been", is credited to Beauvoir, says the child is not at fault, blames no adult, and states no cause. FC-025 is a green-lit `finding` about how this develops. (2) "A habit of letting things decide, repeated over years": "can repeat… until that feels like the natural way to be", credited to "one philosopher", and keeps the hopeful side ("it can change"). FC-026 is a green-lit `finding` about development. Both follow the fact-checker's ruling that a primary text plus an independent T2 reading may back a `finding` held at Thin/theoretical. The dropped routes (conditional regard, Genet label, narrow role) are rightly left out. Optional tweak, not a fail: Beauvoir holds that every child meets values as given. Zeph should therefore not read origin 1 as "stricter homes lead to this". If the writer touches it again, "Like every child, they met the adults' rules as ready-made…" would be closer to her view than "may have been a place where…".
-12. reflection_questions: n/a — mechanism.
-13. misreadings: n/a — mechanism.
-14. steps: n/a — mechanism.
-15. dose: n/a — mechanism.
-16. signs_its_working: n/a — mechanism.
-17. obstacles: n/a — mechanism.
-18. not_when: n/a — mechanism. (Its safety content stays in `applicability` and `limitations`: real limits first, take "I had no choice" about surviving harm at face value.)
-19. Links: PASS — `"links": {}`, as a mechanism needs. The research's "Link candidates" says none. The `learned-helplessness` item named in limitation 9 exists (mechanism), and `the-absurd` exists (concept). Both are mentions in the text, not links.
-20. No field of another type: PASS — `version` has only the shared fields plus `origins`. There is no `reflection_questions`, `misreadings`, `not_when`, `steps`, `dose`, `signs_its_working` or `obstacles`, and `content` is `{}`. Nothing from the old concept type was moved into `content` or another field.
+1. No overclaiming: n/a (add mode)
+2. Claims match the ledger: n/a (add mode)
+3. Indicators: n/a (add mode)
+4. No diagnosis: n/a (add mode)
+5. Plain English: n/a (add mode)
+6. Limitations: n/a (add mode)
+7. Kindness: n/a (add mode)
+8. Operational: n/a (add mode)
+9. Fit for Zeph, by type: n/a (add mode)
+10. Right type: n/a (add mode)
+11. origins: n/a (add mode)
+12. reflection_questions: n/a (add mode)
+13. misreadings: n/a (add mode)
+14. steps: n/a (add mode)
+15. dose: n/a (add mode)
+16. signs_its_working: n/a (add mode)
+17. obstacles: n/a (add mode)
+18. not_when: n/a (add mode)
+19. Links: n/a (add mode)
+20. No field of another type: n/a (add mode)
+21. Reasoning quality: n/a (add mode)
+22. examples: PASS — Get curious, Explain, Observe in three situations (job, bills, family shop). Each asks about real limits first (limitation 1) and offers a why only as a possibility (limitation 2). The "weight of choosing" line is now in one reply only; Explain teaches that a 'who I am' label can make a habit feel settled and closes on a different question ("what was different then?"); Observe words it as not having to stand behind the decision. Closings now differ. No "bad faith", "inauthentic" or "excuse"; leaves room that the duty is truly theirs (limitation 4). Bad replies are failures limitations 2 and 5 name.
+23. look_alike_questions: PASS — the absurd (limitation 9) replaces the word-confusion question: meaning vs a choice in front of them, even and about their life. Learned helplessness now asks about now, answerable by anyone. Self-deception no longer assumes something hard to look at. Role or custom (limitation 4) is even and grounded.
 
 ## Failures to fix
 None.

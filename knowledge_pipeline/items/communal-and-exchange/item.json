@@ -141,6 +141,43 @@
         "why": "Cultures differ in how far exchange rules apply to friends and family, and most of this research is North American and European. Ask about their norms rather than assume.",
         "fact_check_id": "FC-014"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "My best mate paid me back for lunch like 10 minutes later. Why does that bother me so much?",
+        "good": "That kind of sting can be hard to put into words, because paying back looks fair. One way some people see it: between close friends, help can be given just because it's wanted, with no debt, so a quick payback can seem to say they'd like things a bit less close. It might mean nothing of the sort; some people follow their own family or cultural habit about paying back. What do you think this friendship is, in your mate's eyes?",
+        "bad": "Paying you back that fast means your mate doesn't see you as a close friend.",
+        "why": "The good reply offers why a quick payback can sting as one possibility and leaves room for their mate's own habit; the bad one states the mate's feelings as fact."
+      },
+      {
+        "move": "Get curious",
+        "user": "My partner keeps a spreadsheet of who did which chores. It upsets me but I can't say why.",
+        "good": "Being upset by something you can't quite name makes sense here: a tally looks fair, but in a close tie it can feel like care is being counted. Then again, some couples keep track just so they take turns fairly, and that can be caring too. What happens between you two when one of you is ill or can't do their share?",
+        "bad": "That's keeping score, and healthy couples don't go 50/50. Your partner needs to drop the spreadsheet.",
+        "why": "The good reply offers why a tally can sting, allows it may be fair turn-taking, and asks how need is handled; the bad one calls it scorekeeping and decides for their partner."
+      },
+      {
+        "move": "Reframe",
+        "user": "After everything I've done for my brother, he couldn't even help me move house.",
+        "good": "That hurts, after all you've done for him. One other way to see it: in a close tie, help can go where the need is rather than as a debt to repay, and someone can want to help and still not be able to, or have a more pressing need of their own. Or it may be that care isn't coming back to you the way it goes out. Which of those sounds closer to what's going on with your brother?",
+        "bad": "If he couldn't help you move, he clearly doesn't care about you as much as you care about him.",
+        "why": "The good reply offers other readings of the no, including that care may not be coming back, and lets them choose; the bad one decides the brother doesn't care."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "How do you handle giving and paying back with the people in your life: the same way with everyone, or differently depending on who it is?",
+        "tells_apart_from": "a general belief that all relationships should run on give-and-take"
+      },
+      {
+        "question": "What bothers you more: the amount each of you puts in, the way giving is handled between you (like paying back straight away or keeping track), or both?",
+        "tells_apart_from": "feeling you give more than you get (keeping score)"
+      },
+      {
+        "question": "When you need something from them, what do you usually do: say so and ask, or keep it to yourself so as not to be a bother?",
+        "tells_apart_from": "people-pleasing or self-neglecting care"
+      }
     ]
   },
   "links": {
@@ -1199,6 +1236,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-10T13:28:40.511460+00:00"
+    "approved_at": "2026-12-13T08:47:27.966387+00:00"
   }
 }

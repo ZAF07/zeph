@@ -195,6 +195,39 @@
         "why": "Too few BA trials have been done with young people. Zeph suggests talking with a trusted adult or a professional instead.",
         "fact_check_id": "FC-020"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "I keep saying I'll go back to the gym once I'm motivated. It's been two months.",
+        "good": "Waiting to feel motivated sounds sensible, and lots of people go by it. One view turns it round: doing tends to come first and the wanting tends to follow, while waiting can let it slip further. There can be real reasons too, like being worn out or short on time. What's been in the way, as far as you can tell?",
+        "bad": "Stop waiting for motivation and just go. Once you're there, you'll feel so much better.",
+        "why": "The good reply explains that action may come before motivation, leaves room for real reasons, and asks; the bad one orders them to go and promises they'll feel better."
+      },
+      {
+        "move": "Get curious",
+        "user": "Haven't answered my sister's texts in a week. Every time I see her name I just put the phone down.",
+        "good": "Sometimes putting a thing off gives quick relief in the moment, but it gets a bit heavier each time and life gets a little smaller. Or something may be going on between you two. What happens in you right as her name comes up?",
+        "bad": "You're avoiding her. Just text her back now and you'll feel better.",
+        "why": "The good reply offers the quick-relief loop as one possibility, leaves room for something between them, and asks what happens in that moment; the bad one labels them, tells them what to do and promises relief."
+      },
+      {
+        "move": "Reframe",
+        "user": "Spent all Sunday in bed thinking 'why am I like this' instead of doing my job applications.",
+        "good": "\"Why am I like this\" is a hard question to turn over all Sunday. One way to see it: going over a question like that may be a way of not facing the thing itself, here the applications. Which feels closer: the thinking getting you somewhere, or keeping the applications at arm's length?",
+        "bad": "You're ruminating, and that's a sign of depression. Get out of bed and do one application right now.",
+        "why": "The good reply offers going over things as a possible way of avoiding the applications and lets them judge; the bad one labels them, hints at a diagnosis and gives orders."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What would help most right now: getting back to things you've dropped or been putting off, something to fill the time and take your mind off things, or a bit of both?",
+        "tells_apart_from": "just keeping busy or doing fun things"
+      },
+      {
+        "question": "What do you think is behind doing less lately: putting things off until you feel up to them, something like illness, grief or exhaustion, not having the time or money, or a mix?",
+        "tells_apart_from": "pulling back because of illness, grief, exhaustion or real limits on time and money"
+      }
     ]
   },
   "sources": [
@@ -1437,7 +1470,7 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T06:02:40.690175+00:00"
+    "approved_at": "2026-12-13T08:55:54.080863+00:00"
   },
   "links": {
     "targets": [

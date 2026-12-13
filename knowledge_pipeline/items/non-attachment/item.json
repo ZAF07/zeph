@@ -146,7 +146,44 @@
         "fact_check_id": "FC-039"
       }
     ],
-    "content": {}
+    "content": {},
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "Last day of our trip tomorrow and honestly it's already ruined. I just keep thinking about going home.",
+        "good": "For some people, holding tight to a good time makes its ending loom over the part that's still here, so the last day gets lost to the going home. That might not be it for you. What's on your mind when you think about going home?",
+        "bad": "You need to practise non-attachment. Nothing lasts forever, so just enjoy it while you can.",
+        "why": "The good reply offers gripping a good time as a possible why and asks what going home brings up; the bad one names the idea and lectures them."
+      },
+      {
+        "move": "Observe",
+        "user": "The venue moved our wedding date by a week and now the whole thing feels wrong. I had it all planned perfectly.",
+        "good": "I notice one change has made the whole wedding feel wrong. When a plan has to go one exact way, feeling okay about it can hang on every piece, so one shift shakes all of it. The date may also really matter to you for its own reasons. How much of this is about that date itself, and how much about the plan changing at all?",
+        "bad": "It's only a week. Things change, you just need to be more flexible.",
+        "why": "The good reply notices the jump from one change to the whole wedding, leaves room that the date matters, and asks them to sort the two; the bad one shrinks it and tells them what to be."
+      },
+      {
+        "move": "Reframe",
+        "user": "My dad still won't say he's proud of me. He should, after everything I've done.",
+        "good": "It makes sense to want to hear that from him. One way to see it: some of this may come from a picture of how he should be, set against how he actually is. You can keep wanting it; I wonder what it would be like to want it without needing him to match that picture. Does that fit at all, or does it miss something?",
+        "bad": "That's the Buddha's point: craving causes suffering. Stop expecting anything from him and you'll be free.",
+        "why": "The good reply offers the gap between their picture and their dad as one way to see it, keeps the wanting, and checks the fit; the bad one names the tradition, tells them to stop wanting, and promises a result."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "How would you describe where you are with this now: still caring a lot how it goes, not caring about it at all anymore, or somewhere in between?",
+        "tells_apart_from": "not caring or being cool and detached"
+      },
+      {
+        "question": "When you picture loosening your grip on this, what does it look like: still working for it without needing one set result, giving up on it altogether, or a bit of both?",
+        "tells_apart_from": "passive giving up"
+      },
+      {
+        "question": "What feels more like what you're holding on to here: a picture of how things must turn out, being close to a particular person, or both?",
+        "tells_apart_from": "attachment in attachment theory, about bonds with parents and partners"
+      }
+    ]
   },
   "links": {
     "pairs_with": [
@@ -1378,6 +1415,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T04:33:18.295926+00:00"
+    "approved_at": "2026-12-13T08:49:16.788194+00:00"
   }
 }

@@ -77,7 +77,48 @@
         "fact_check_id": "FC-022"
       }
     ],
-    "content": {}
+    "content": {},
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "Said yes to Christmas with my partner's family again. Not worth the argument. Now I'm just irritated.",
+        "good": "Saying yes heads off the argument right then, which makes sense. For some people, though, giving something up mainly to avoid a fight feels less like them than giving it gladly, and that can leave them irritated afterwards. Does that fit, or is the irritation about something else?",
+        "bad": "You're a people-pleaser. Next year you need to stand up for yourself and say no.",
+        "why": "The good reply teaches why giving to avoid a fight can feel less true to yourself and checks it; the bad one turns one act into a trait and pushes them to refuse."
+      },
+      {
+        "move": "Observe",
+        "user": "My best mate asked to borrow money again. Said yes because I'd feel too guilty saying no. I feel used tbh.",
+        "good": "I notice you named two things: saying yes to escape the guilt, and feeling used after. Giving to get away from guilt can feel less genuine, and feeling used can also mean the giving really has become one-sided. Which feels closer, or is it both?",
+        "bad": "That's resentment building up because you never say no.",
+        "why": "The good reply reflects their words and leaves room that the giving really is one-sided; the bad one claims resentment as a cause, which the item says not to."
+      },
+      {
+        "move": "Get curious",
+        "user": "Mum wanted me to come round every Sunday so I said yes. Didn't want her upset.",
+        "good": "Saying yes so someone won't be upset spares them in the moment, and how giving feels often depends on why we give it: gladly, or mainly to keep the peace. How is it for you when Sunday comes round?",
+        "bad": "You shouldn't give in just to avoid upsetting her. That kind of giving always backfires.",
+        "why": "The good reply teaches that the reason behind giving matters and asks without assuming a problem; the bad one judges their choice and states a cost as certain."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "Who do you give in to like this: mostly this one person, or lots of people across work, friends and family?",
+        "tells_apart_from": "people-pleasing"
+      },
+      {
+        "question": "When you disagree with them, what usually happens: you say what you want and still give in, you keep what you want to yourself, or it varies?",
+        "tells_apart_from": "self-silencing"
+      },
+      {
+        "question": "When does the sense of who owes what come up: only after you've given in to avoid a row, or also when nothing was given up?",
+        "tells_apart_from": "keeping score"
+      },
+      {
+        "question": "When you give in to them, what is it mostly about: heading off a row or upset, that they rarely give back so it falls to you, or a mix?",
+        "tells_apart_from": "giving in a relationship that really is one-sided"
+      }
+    ]
   },
   "links": {},
   "sources": [
@@ -1006,6 +1047,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-10T13:28:40.511460+00:00"
+    "approved_at": "2026-12-13T08:37:52.402981+00:00"
   }
 }
