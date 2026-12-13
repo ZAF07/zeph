@@ -638,6 +638,7 @@ def stage_plan_answer(
     not_now_reason: str | None = None,
     asks_question: bool = False,
     topic: str | None = None,
+    question: Mapping[str, object] | None = None,
 ) -> str:
     """Write a Stage Planner answer.
 
@@ -659,12 +660,15 @@ def stage_plan_answer(
         asks_question: Whether the reply asks the User a question.
         topic: What knowledge the reply would need, in a few words; None
             for none.
+        question: The Journey question it plans: {"text", "when", "why",
+            "queued"}; None for none.
 
     Returns:
         The answer as JSON.
     """
     return json.dumps(
         {
+            "question": dict(question) if question is not None else None,
             "step_aim": step_aim,
             "read": read,
             "topic": topic,
@@ -711,20 +715,32 @@ def direct_ask_plan_answer(
 
 
 def journey_check_answer(
-    state_change: str = "none", quote: str | None = None, note: str | None = None
+    state_change: str = "none",
+    quote: str | None = None,
+    note: str | None = None,
+    memory_updates: Mapping[str, object] | None = None,
 ) -> str:
     """Write a Journey check answer.
 
     Args:
-        state_change: "none", "to_share", "shared", "aware", "revised" or
-            "rejected".
+        state_change: "none", "to_share", "shared", "aware", "revised",
+            "rejected" or "inconclusive".
         quote: The User's words it rests on; None for none.
         note: One line on what the quote shows; None for none.
+        memory_updates: What changes in the Journey's memory: {"answered",
+            "words", "knowledge", "scope"}; None for nothing.
 
     Returns:
         The answer as JSON.
     """
-    return json.dumps({"state_change": state_change, "quote": quote, "note": note})
+    return json.dumps(
+        {
+            "state_change": state_change,
+            "quote": quote,
+            "note": note,
+            "memory_updates": dict(memory_updates or {}),
+        }
+    )
 
 
 def step_check_answer(

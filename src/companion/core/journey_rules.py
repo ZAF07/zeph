@@ -1031,6 +1031,18 @@ def is_paused_by_no(journey: Journey) -> bool:
     )
 
 
+def is_inconclusive(journey: Journey) -> bool:
+    """Say whether an Understand Journey was left Inconclusive and still rests.
+
+    Args:
+        journey: The Journey.
+
+    Returns:
+        True from when it was left until new matching words wake it.
+    """
+    return journey.inconclusive_at is not None
+
+
 def is_resting_after_brush_offs(journey: Journey) -> bool:
     """Say whether two brush-offs rest a Journey.
 
@@ -1050,7 +1062,7 @@ def apply_user_raised(journey: Journey, now: datetime) -> Journey:
     """Record that the User raised a Journey's topic themselves.
 
     Their brush-offs are forgiven and a rest after brush-offs ends; a rest
-    after a "no" stays.
+    after a "no" stays, and so does an Inconclusive Journey's.
 
     Args:
         journey: The Journey.
@@ -1060,7 +1072,7 @@ def apply_user_raised(journey: Journey, now: datetime) -> Journey:
         The Journey with no brush-offs, active again if brush-offs rested
         it.
     """
-    if is_paused_by_no(journey):
+    if is_paused_by_no(journey) or is_inconclusive(journey):
         return journey
     return replace(
         journey,
@@ -1141,13 +1153,14 @@ def is_out_of_reach(journey: Journey, tier: Tier) -> bool:
         tier: The User's Tier.
 
     Returns:
-        True for a Journey ended, resting after a "no", above the Tier or
-        with no step left, and for the Understand Journey of a Direct ask
-        when the User isn't on the Act Tier.
+        True for a Journey ended, resting after a "no", left Inconclusive,
+        above the Tier or with no step left, and for the Understand Journey
+        of a Direct ask when the User isn't on the Act Tier.
     """
     return (
         journey.status == JourneyStatus.ENDED
         or is_paused_by_no(journey)
+        or is_inconclusive(journey)
         or is_paused_by_tier(journey, tier)
         or next_step(journey) is None
         or (is_direct_ask_journey(journey) and not tier.includes(Tier.ACT))

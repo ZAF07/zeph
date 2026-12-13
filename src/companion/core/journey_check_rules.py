@@ -4,15 +4,22 @@ The Journey check model reads the User's latest message on an Understand
 Journey and says whether its state changes. These functions write what it
 is shown, read its answer and say which changes each state allows. Code
 applies a change only when its quote is the User's own words, word for
-word; the Journey check (`core/journey_check.py`) does that.
+word; the Journey check (`core/journey_check.py`) does that. The answer
+also carries the Journey's memory updates (`core/journey_memory_rules.py`).
 """
 
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import StrEnum
 
 from companion.core.formulation_rules import hypothesis_with_scope
 from companion.core.journey_evidence import WITH_CONTEXT
+from companion.core.journey_memory_rules import (
+    MemoryUpdates,
+    NumberedMemory,
+    describe_journey_so_far,
+    read_memory_updates,
+)
 from companion.core.journey_rules import (
     EXIT_CRITERIA_SETTINGS,
     STEP_GOALS,
@@ -39,16 +46,24 @@ class StateChange(StrEnum):
     AWARE = "aware"
     REVISED = "revised"
     REJECTED = "rejected"
+    INCONCLUSIVE = "inconclusive"
 
 
 CHANGES_BY_STATE: Mapping[JourneyStepName, frozenset[StateChange]] = {
     JourneyStepName.GET_CONTEXT: frozenset({StateChange.TO_SHARE}),
     JourneyStepName.SHARE: frozenset({StateChange.SHARED}),
     JourneyStepName.EXPLORE_TOGETHER: frozenset(
-        {StateChange.AWARE, StateChange.REVISED, StateChange.REJECTED}
+        {
+            StateChange.AWARE,
+            StateChange.REVISED,
+            StateChange.REJECTED,
+            StateChange.INCONCLUSIVE,
+        }
     ),
 }
-QUOTE_NOT_NEEDED = frozenset({StateChange.NONE, StateChange.TO_SHARE})
+QUOTE_NOT_NEEDED = frozenset(
+    {StateChange.NONE, StateChange.TO_SHARE, StateChange.INCONCLUSIVE}
+)
 
 
 @dataclass(frozen=True)
@@ -59,11 +74,13 @@ class JourneyCheckVerdict:
         state_change: The change it said happens; NONE for none.
         quote: The User's words it rests on; None for none given.
         note: One line on what the quote shows; None for none given.
+        memory_updates: What it says changes in the Journey's memory.
     """
 
     state_change: StateChange
     quote: str | None
     note: str | None
+    memory_updates: MemoryUpdates = field(default_factory=MemoryUpdates)
 
 
 def allowed_changes(state: JourneyStepName) -> frozenset[StateChange]:
@@ -74,7 +91,7 @@ def allowed_changes(state: JourneyStepName) -> frozenset[StateChange]:
 
     Returns:
         Get context: to Share. Share: shared (their yes). Explore it
-        together: aware, revised or rejected. Aware: none.
+        together: aware, revised, rejected or inconclusive. Aware: none.
     """
     return CHANGES_BY_STATE.get(state, frozenset())
 
@@ -86,13 +103,14 @@ def read_journey_check(
 
     Args:
         answer: The model's answer: JSON, maybe with prose or ```json marks
-            around it, with "state_change", "quote" and "note".
+            around it, with "state_change", "quote", "note" and
+            "memory_updates".
         state: The state it judged.
 
     Returns:
         The verdict; None when it can't be read, gives an unknown change or
         one the state doesn't allow, or gives no quote for a change that
-        needs one (every change but none and to Share).
+        needs one (every change but none, to Share and inconclusive).
     """
     parsed = read_json_object(answer)
     if parsed is None:
@@ -107,7 +125,10 @@ def read_journey_check(
     if quote is None and change not in QUOTE_NOT_NEEDED:
         return None
     return JourneyCheckVerdict(
-        state_change=change, quote=quote, note=read_text(parsed.get("note"))
+        state_change=change,
+        quote=quote,
+        note=read_text(parsed.get("note")),
+        memory_updates=read_memory_updates(parsed.get("memory_updates")),
     )
 
 
@@ -117,6 +138,7 @@ def describe_for_journey_check(
     state: JourneyStepName,
     formulation: Formulation,
     recent: RecentMessages,
+    numbered: NumberedMemory,
 ) -> str:
     """Write what the Journey check is given.
 
@@ -126,11 +148,12 @@ def describe_for_journey_check(
         state: Its state now.
         formulation: Its Formulation.
         recent: The Recent Messages, ending with their latest message.
+        numbered: The Journey's memory, numbered.
 
     Returns:
         The time, the state with its goal, its Exit criteria (at Explore it
         together also Aware's), the changes it allows, the Formulation, the
-        evidence so far and the recent messages.
+        evidence so far, the "Journey so far" block and the recent messages.
     """
     settings = snapshot.settings
     criteria = settings.get(EXIT_CRITERIA_SETTINGS[state])
@@ -152,5 +175,6 @@ def describe_for_journey_check(
         f"How the evidence leads there: {formulation.reasoning}\n\n"
         f"What they said at earlier states, in their own words, {WITH_CONTEXT}:\n"
         f"{describe_steps_so_far(journey)}\n\n"
+        f"{describe_journey_so_far(formulation, numbered)}\n\n"
         f"{describe_recent_messages(recent, snapshot.user.time_zone)}"
     )

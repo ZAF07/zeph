@@ -9,7 +9,11 @@ from uuid import UUID, uuid4
 from companion.core.curiosities import CuriosityKeeper
 from companion.core.formulations import FormulationKeeper
 from companion.core.journey_judging import JourneyJudge
-from companion.core.journeys import StageJourneyMaker, count_due_conversations
+from companion.core.journeys import (
+    StageJourneyMaker,
+    count_due_conversations,
+    wake_inconclusive_journeys,
+)
 from companion.core.leads import LeadOutcome
 from companion.core.life_map import (
     LifeMapKeeper,
@@ -1010,8 +1014,9 @@ class PostConversationProcessor:
         """Judge and count the Journeys, and make those due.
 
         Each Journey's due count is kept after judging, so a Journey that
-        rests now goes back to 0. A failure in any of them is logged, not
-        raised.
+        rests now goes back to 0. An Inconclusive Journey is made active
+        again when new words supporting its Formulation were kept. A
+        failure in any of them is logged, not raised.
 
         Args:
             snapshot: The User whose Conversation it was.
@@ -1022,6 +1027,12 @@ class PostConversationProcessor:
             self._journey_judge.judge(snapshot, conversation_id, messages)
         except Exception:
             logger.exception("Could not judge Journeys")
+        try:
+            wake_inconclusive_journeys(
+                self._repositories, snapshot.user.id, self._clock.now()
+            )
+        except Exception:
+            logger.exception("Could not wake the Inconclusive Journeys")
         try:
             count_due_conversations(
                 self._repositories, snapshot.user.id, conversation_id

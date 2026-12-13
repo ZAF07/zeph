@@ -29,6 +29,7 @@ from companion.core.journey_rules import (
     apply_user_raised,
     ask_for,
     formulation_of,
+    is_inconclusive,
     is_woven_follow_up,
     limits_from,
     new_journey,
@@ -53,6 +54,7 @@ from companion.core.models import (
 )
 from companion.core.ports import Clock, Repositories
 from companion.core.timing import local_now
+from companion.core.understand_states import woken_by_new_words
 
 logger = logging.getLogger(__name__)
 
@@ -327,6 +329,44 @@ def count_due_conversations(
         if (count := next_due_count(journey, records)) != journey.due_conversations
     }
     repositories.journeys.set_due_conversations(changed)
+
+
+def wake_inconclusive_journeys(
+    repositories: Repositories, user_id: UUID, now: datetime
+) -> None:
+    """Make a User's Inconclusive Journeys active again on new matching words.
+
+    It runs at Conversation end, once the Formulations' evidence is up to
+    date: an Inconclusive Journey is active again when the User said
+    something supporting its Formulation after it was left
+    (`woken_by_new_words`).
+
+    Args:
+        repositories: Where Journeys and Formulations are stored.
+        user_id: The User whose Conversation ended.
+        now: The current time.
+    """
+    resting = [
+        journey
+        for journey in repositories.journeys.list_for_user(user_id)
+        if is_inconclusive(journey) and journey.formulation_id is not None
+    ]
+    if not resting:
+        return
+    counts_by_id = count_evidence_by_formulation(
+        repositories.formulations.list_assessed(user_id)
+    )
+    for journey in resting:
+        counts = (
+            counts_by_id.get(journey.formulation_id)
+            if journey.formulation_id is not None
+            else None
+        )
+        woken = woken_by_new_words(
+            journey, counts.newest_supporting_at if counts else None, now
+        )
+        if woken is not None:
+            repositories.journeys.save(woken)
 
 
 def journey_cap_reached(

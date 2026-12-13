@@ -841,3 +841,26 @@ Code does the rest whatever the prompt says: the planner is shown "state Get con
 Checked read-only on 13 Dec 2026 (13:40 SGT, Asia/Singapore): prod is at 0188 and has all three Moves under those names, so nothing to do by hand. If you rename one of them before deploying, tick "Explains" on it yourself on the Moves page.
 
 What changes for Users after the deploy: an Understand reply that leads with or supports with one of those Moves and names no knowledge item is planned again (one more planner call). Still none: one web search (Tavily), counted in the User's daily Web Search Limit, and one more planner call. With Web Search off, the limit used up or no result, the reply explains nothing and says so if they asked.
+
+### 0192: Journey memory, and Inconclusive (13 Dec 2026)
+
+0192 (journey-manager issue 03, ADR-0051) adds Journey memory (Journey questions, matching words, knowledge offered) and the Inconclusive end. It changes two prompts.
+
+**Nothing to do by hand for `journey_check_prompt`** if you haven't edited it since 0190: 0192 reloads it. If the log says it was kept, copy the new seed text over yours and redo your edit.
+
+**Hand-merge `understand_stage_planner_prompt`** (prod's is your own rewrite, so 0192 keeps it). Without these steps the planner still sees the "Journey so far" block in its input, but it isn't told what the block is and never writes a question, so no Journey question is kept. After the deploy, in Dashboard → Platform Settings → Understand Stage Planner prompt:
+
+1. Under PLANNING THE NEXT REPLY, add:
+
+   > "Journey so far" is what Zeph remembers of this Journey; trust it over guessing from the earlier plans or the messages. It lists the possible reason and where in their life it applies, their words that fit it or don't (with the part each speaks to), the questions asked and answered, asked and not answered yet, and queued, and the knowledge offered with how it landed.
+   > - Never ask a question listed as answered again, in any wording: build on their answer instead. Don't repeat one that is asked and not answered yet.
+   > - Don't go back over a part their words already say fits. A part that doesn't fit, or is unclear, is worth exploring.
+   > - Don't offer again knowledge that didn't land; try another angle or another item. Build on what landed.
+   > - Keep to the scope: don't make it sound like all of them when it is about one group or part of their life.
+   > - The question, in "question": when the reply asks them something, write it in "text" with "when": "now" and, in "why", what Zeph needs it for. A question worth asking but not in this reply goes in with "when": "later" and, in "why", what it is for and why it waits; code keeps it queued. To ask a queued question now, give its number in "queued" (e.g. 2 for [Q2]). No question at all: null. Code marks a question asked only once the reply was sent.
+
+2. Where it says to use the earlier plans so you don't ask again what was already answered, change it to: "Use them to see whether the last reply asked."
+3. Under AVAILABLE CONTEXT, add "the \"Journey so far\" block," after the possible reason.
+4. Under ANSWER FORMAT, add this line after `"asks_question"`: `"question": null | {"text": "<the question>", "when": "now" | "later", "why": "<what it is for, and why it waits>", "queued": <a queued question's number, or null>},`
+
+**After the deploy:** check `docker compose logs backend | grep "Kept the stored"` names only `understand_stage_planner_prompt`, and that a Journey check call's input in the Model Call Log holds "Journey so far".

@@ -23,7 +23,7 @@ from companion.core.journey_rules import (
     next_step,
 )
 from companion.core.journeys import JourneySteering, step_notes
-from companion.core.json_answer import read_json_object
+from companion.core.json_answer import read_json_object, read_text
 from companion.core.models import (
     ChatLine,
     ChatRole,
@@ -418,6 +418,8 @@ class PlannedStage:
         their_yes: At Understand's Share, their yes to hearing the
             possible reason, which the reply says; Share is reached once it
             was sent. None otherwise.
+        left_inconclusive: Whether the reply says an Understand Journey is
+            left Inconclusive, so no state is kept as raised once sent.
     """
 
     stage_plan: StagePlan
@@ -428,6 +430,7 @@ class PlannedStage:
     offered_journey: Journey | None = None
     step_terms: OfferedStep | None = None
     their_yes: TheirYes | None = None
+    left_inconclusive: bool = False
 
 
 def re_anchor_note(
@@ -562,8 +565,10 @@ def read_stage_plan_form(
 
     Returns:
         The form, with unknown Knowledge numbers, Moves and "not now"
-        reasons dropped, and the knowledge point and claims only when it
-        picked Knowledge; None when it can't be read or has no step aim.
+        reasons dropped, the knowledge point and claims only when it
+        picked Knowledge, and any Journey question it plans ("question":
+        {"text", "when": "now" or "later", "why", "queued"}); None when it
+        can't be read or has no step aim.
     """
     parsed = read_json_object(answer)
     if parsed is None:
@@ -582,6 +587,9 @@ def read_stage_plan_form(
         )
     )
     lookup = read_knowledge_lookup(parsed, dict(knowledge_entries))
+    question = parsed.get("question")
+    asked = question if isinstance(question, dict) else {}
+    queued = asked.get("queued")
     return StagePlanForm(
         step_aim=step_aim.strip(),
         read=read.strip() if isinstance(read, str) else "",
@@ -596,6 +604,10 @@ def read_stage_plan_form(
         not_now_reason=read_not_now_reason(parsed.get("not_now_reason")),
         asks_question=parsed.get("asks_question") is True,
         topic=topic.strip() if isinstance(topic, str) else "",
+        question=read_text(asked.get("text")) or "",
+        question_now=asked.get("when") == "now",
+        question_why=read_text(asked.get("why")) or "",
+        queued_question=queued if is_whole_number(queued) else None,
     )
 
 

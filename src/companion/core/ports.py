@@ -41,12 +41,16 @@ from companion.core.models import (
     GapNote,
     Helpline,
     HelplineDetails,
+    HowItLanded,
     Journey,
     JourneyAsk,
     JourneyFollowUp,
+    JourneyMemory,
+    JourneyQuestion,
     JourneyStage,
     KnowledgeEntry,
     KnowledgeLinkKind,
+    KnowledgeOffered,
     KnowledgeType,
     LibrarySticker,
     LifeArea,
@@ -54,6 +58,7 @@ from companion.core.models import (
     LifeMapArea,
     LifeThread,
     LifeThreadToSave,
+    MatchingWords,
     MemoryCategory,
     MemoryCategoryDetails,
     MemoryCategoryOverview,
@@ -1199,6 +1204,64 @@ class GapNoteRepository(Protocol):
         ...
 
 
+class JourneyMemoryRepository(Protocol):
+    """Stores each Journey's memory: questions, matching words, knowledge offered."""
+
+    def read(self, journey_id: UUID) -> JourneyMemory:
+        """Read a Journey's memory.
+
+        Args:
+            journey_id: The Journey's ID.
+
+        Returns:
+            Its questions, matching words and knowledge offered, each
+            oldest first.
+        """
+        ...
+
+    def save_question(self, question: JourneyQuestion) -> None:
+        """Save a Journey question, new or changed.
+
+        Args:
+            question: The question as it should be stored.
+        """
+        ...
+
+    def add_words(self, words: Sequence[MatchingWords]) -> None:
+        """Save matching words.
+
+        Args:
+            words: The words to save.
+        """
+        ...
+
+    def add_offered(self, offered: Sequence[KnowledgeOffered]) -> None:
+        """Save knowledge offered in a sent reply.
+
+        Args:
+            offered: The knowledge offered.
+        """
+        ...
+
+    def set_landed(self, offered_id: UUID, landed: HowItLanded) -> None:
+        """Keep how a piece of knowledge offered landed.
+
+        Args:
+            offered_id: The knowledge offered.
+            landed: How it landed.
+        """
+        ...
+
+    def move(self, from_journey_id: UUID, to_journey_id: UUID) -> None:
+        """Move one Journey's memory to another Journey.
+
+        Args:
+            from_journey_id: The Journey it was kept on.
+            to_journey_id: The Journey that carries it on.
+        """
+        ...
+
+
 class RecognitionPointRepository(Protocol):
     """Stores the Recognition points Users met, each with its context."""
 
@@ -2079,6 +2142,16 @@ class FormulationRepository(Protocol):
 
         Args:
             changed: The Formulations, with their new status and reactions.
+        """
+        ...
+
+    def set_scope(self, formulation_id: UUID, scope: str, now: datetime) -> None:
+        """Store a Formulation's sharper Scope.
+
+        Args:
+            formulation_id: The Formulation's ID.
+            scope: Where in the User's life it applies.
+            now: The current time.
         """
         ...
 
@@ -3763,6 +3836,7 @@ class Repositories:
     directions: DirectionRepository
     direct_asks: DirectAskRepository
     gap_notes: GapNoteRepository
+    journey_memory: JourneyMemoryRepository
     recognition_points: RecognitionPointRepository
     stage_plans: StagePlanRepository
     user_memory: UserMemoryRepository
