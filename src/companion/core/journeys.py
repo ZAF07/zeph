@@ -4,10 +4,10 @@ When a Formulation becomes Supported and relevant for a User whose Tier
 includes Reflect, code makes its Reflect Journey, every step pending; after
 a Reflection, an Act Tier User gets an Act Journey the same way. Each waits
 for its stage invitation, which its Stage Planner asks at an Opening once
-it is the Due Journey. Each Journey step is planned by its Stage Planner;
-the step a reply takes is kept for the weekly cap and moves to in progress.
+it is the Due Journey. Each Journey step is planned by its Stage Planner.
 The Casual Planner never sees Journeys: Zeph leads them through the Due
-Journey (ADR-0046). The rules are in `journey_rules`.
+Journey (ADR-0046). The Journey Manager (`journey_manager`) keeps the
+steps replies take and the weekly cap. The rules are in `journey_rules`.
 """
 
 import logging
@@ -16,36 +16,22 @@ from collections.abc import Collection, Mapping, Sequence
 from datetime import datetime
 from uuid import UUID
 
-from companion.core.direction_rules import next_due_count
 from companion.core.formulation_rules import (
     count_evidence_by_formulation,
     is_held_back,
 )
-from companion.core.journey_follow_up_rules import new_follow_up
 from companion.core.journey_rules import (
-    WEEK,
     OfferedStep,
-    accept_invitation,
-    apply_user_raised,
-    ask_for,
     formulation_of,
     is_inconclusive,
-    is_woven_follow_up,
-    limits_from,
     new_journey,
-    next_step,
     plain_name_from,
-    raiser_for,
-    start_step,
-    weekly_cap_reached,
-    zeph_asks_this_week,
 )
 from companion.core.memory_retrieval import format_local_time
 from companion.core.models import (
     Formulation,
     FormulationStatus,
     Journey,
-    JourneyAskRaiser,
     JourneyStage,
     JourneyStepName,
     JourneyStepStatus,
@@ -308,29 +294,6 @@ def formulations_by_id(
     }
 
 
-def count_due_conversations(
-    repositories: Repositories, user_id: UUID, conversation_id: UUID
-) -> None:
-    """Keep each Journey's due count once a Conversation has ended.
-
-    A Journey due in the Conversation and not worked on counts one more; one
-    worked on or resting goes back to 0 (`next_due_count`). Only changed
-    counts are saved.
-
-    Args:
-        repositories: Where Journeys and Direction records are stored.
-        user_id: The User whose Conversation it was.
-        conversation_id: The ended Conversation.
-    """
-    records = repositories.directions.list_for_conversation(conversation_id)
-    changed = {
-        journey.id: count
-        for journey in repositories.journeys.list_for_user(user_id)
-        if (count := next_due_count(journey, records)) != journey.due_conversations
-    }
-    repositories.journeys.set_due_conversations(changed)
-
-
 def wake_inconclusive_journeys(
     repositories: Repositories, user_id: UUID, now: datetime
 ) -> None:
@@ -367,135 +330,6 @@ def wake_inconclusive_journeys(
         )
         if woken is not None:
             repositories.journeys.save(woken)
-
-
-def journey_cap_reached(
-    repositories: Repositories, snapshot: UserSnapshot, now: datetime
-) -> bool:
-    """Say whether Zeph has used up its Journey asks for the week.
-
-    Journeys Zeph started in chat count through their Journey asks; a Due
-    Journey Check-in that starts one counts once it is sent, and through
-    its Journey ask once a reply answers it.
-
-    Args:
-        repositories: Where Journey asks and Check-ins are stored.
-        snapshot: The User.
-        now: The current time.
-
-    Returns:
-        True at or over the Admin-set weekly cap.
-    """
-    since = now - WEEK
-    started_in_chat = zeph_asks_this_week(
-        repositories.journeys.list_asks_since(snapshot.user.id, since), now
-    )
-    started_by_check_in = repositories.check_ins.count_unanswered_journey_starts_since(
-        snapshot.user.id, since
-    )
-    return weekly_cap_reached(
-        started_in_chat + started_by_check_in,
-        limits_from(snapshot.settings).asks_per_week,
-    )
-
-
-class JourneySteering:
-    """Keeps the Journey step a Stage Planner's reply took."""
-
-    def __init__(self, repositories: Repositories, clock: Clock) -> None:
-        """Set up the steering.
-
-        Args:
-            repositories: Where Journeys, their asks, Follow-ups and Formulations
-                are stored.
-            clock: Tells the current time.
-        """
-        self._repositories = repositories
-        self._clock = clock
-
-    def record_invitation(
-        self,
-        snapshot: UserSnapshot,
-        conversation_id: UUID,
-        journey: Journey,
-        starts_now: bool,
-    ) -> None:
-        """Keep a reply on a Journey waiting for its stage invitation.
-
-        The invitation is kept as a Journey ask on its first step, raised by
-        Zeph and starting the Journey, so it counts toward the weekly cap and
-        Journey judging judges the User's answer at Conversation end. When
-        their latest message already said yes to starting now, the Journey
-        starts: its first step moves to in progress.
-
-        Args:
-            snapshot: The User the reply went to.
-            conversation_id: The Conversation it was sent in.
-            journey: The Reflect or Act Journey, not started yet.
-            starts_now: Whether the reply went straight into the first step.
-        """
-        step = next_step(journey)
-        if step is None:
-            return
-        now = self._clock.now()
-        self._repositories.journeys.record_ask(
-            snapshot.user.id,
-            ask_for(journey, step, conversation_id, now, JourneyAskRaiser.ZEPH),
-        )
-        if starts_now:
-            self._repositories.journeys.save(accept_invitation(journey, now, None))
-
-    def record_taken(
-        self,
-        snapshot: UserSnapshot,
-        conversation_id: UUID,
-        offered: OfferedStep,
-        raised_by_user: bool,
-    ) -> None:
-        """Keep the step a reply took: the ask, the step in progress, a pause lifted.
-
-        A step Zeph brought up because its agreed time had come is also kept
-        as a Follow-up woven into the reply, so it isn't sent on its own and
-        Check-ins don't ask it again. Both are saved only if the step's time
-        is still the one read: if the scheduled job sent it meanwhile, that
-        Follow-up stands and nothing more is saved.
-
-        Args:
-            snapshot: The User the reply went to.
-            conversation_id: The Conversation it was sent in.
-            offered: The step taken, on the terms it was taken.
-            raised_by_user: Whether the User's own latest message raised it.
-        """
-        now = self._clock.now()
-        self._repositories.journeys.record_ask(
-            snapshot.user.id,
-            ask_for(
-                offered.journey,
-                offered.step,
-                conversation_id,
-                now,
-                raiser_for(offered, raised_by_user),
-            ),
-        )
-        journey = start_step(offered.journey, offered.step.id, now)
-        if raised_by_user:
-            journey = apply_user_raised(journey, now)
-        store = self._repositories.journeys
-        if not is_woven_follow_up(offered, raised_by_user):
-            store.save(journey)
-            return
-        follow_up = new_follow_up(
-            offered.journey,
-            offered.step,
-            formulation_of(
-                offered.journey,
-                formulations_by_id(self._repositories, snapshot.user.id),
-            ),
-            now,
-            conversation_id=conversation_id,
-        )
-        if offered.step.scheduled_at is not None:
-            store.add_follow_up(follow_up, journey, offered.step.scheduled_at)
 
 
 def journey_names(

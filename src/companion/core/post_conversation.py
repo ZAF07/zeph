@@ -9,9 +9,9 @@ from uuid import UUID, uuid4
 from companion.core.curiosities import CuriosityKeeper
 from companion.core.formulations import FormulationKeeper
 from companion.core.journey_judging import JourneyJudge
+from companion.core.journey_manager import JourneyManager
 from companion.core.journeys import (
     StageJourneyMaker,
-    count_due_conversations,
     wake_inconclusive_journeys,
 )
 from companion.core.leads import LeadOutcome
@@ -783,6 +783,7 @@ class PostConversationProcessor:
         self._curiosity_keeper = curiosity_keeper
         self._journey_judge = journey_judge
         self._journey_maker = journey_maker
+        self._journey_manager = JourneyManager(repositories, clock)
         self._move_outcome_keeper = move_outcome_keeper
         self._portrait_writer = portrait_writer
         self._clock = clock
@@ -1034,8 +1035,8 @@ class PostConversationProcessor:
         except Exception:
             logger.exception("Could not wake the Inconclusive Journeys")
         try:
-            count_due_conversations(
-                self._repositories, snapshot.user.id, conversation_id
+            self._journey_manager.count_due_conversations(
+                snapshot.user.id, conversation_id
             )
         except Exception:
             logger.exception("Could not count the Conversations Journeys were due in")

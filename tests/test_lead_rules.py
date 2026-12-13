@@ -134,7 +134,6 @@ def listed(journey_id: UUID, **fields: Any) -> ListedJourney:
         stage=JourneyStage.UNDERSTAND,
         step=JourneyStepName.GET_CONTEXT,
         status=JourneyStatus.ACTIVE,
-        ready=False,
         awaits_invitation=False,
         **fields,
     )

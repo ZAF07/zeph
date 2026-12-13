@@ -1,6 +1,7 @@
-"""Conversation-end Journey judging ends Explore it together, Casual turns included.
+"""Conversation-end Journey judging ends Explore it together from Casual turns only.
 
-ADR-0050, ADR-0051: "recognised" applies Aware as the Journey check does.
+ADR-0050, ADR-0051: "recognised" applies Aware as the Journey check does; a
+turn the Journey check already judged is never judged again.
 
 Times are UTC, the test User's own time zone.
 """
@@ -8,6 +9,7 @@ Times are UTC, the test User's own time zone.
 import json
 from datetime import timedelta
 
+from companion.core.journey_judging import CASUAL_TURNS_HEADING
 from companion.core.models import JourneyStatus, JourneyStepName, JourneyStepStatus
 from tests.fakes import director_answer, journey_check_answer, stage_plan_answer
 from tests.telegram_helpers import send_to_webhook, telegram_text_update
@@ -56,6 +58,12 @@ def judging_answer(
     )
 
 
+def casual_turns_shown(world: World) -> str:
+    """The Casual-turn messages the latest judging call was shown."""
+    judged = world.chat_model.journey_judging_calls[-1].history[0].text
+    return judged.split(CASUAL_TURNS_HEADING)[1].split("The Conversation:")[0]
+
+
 def end_with_judging(world: World, answer: str) -> None:
     """End the Conversation with the given Journey judging answer."""
     world.chat_model.script_journey_judging(answer)
@@ -74,7 +82,7 @@ def test_recognised_on_casual_turns_applies_aware_at_the_end(world: World) -> No
     judged = world.chat_model.journey_judging_calls[-1].history[0].text
     assert world.seeded_settings["exit_criteria_explore_together"] in judged
     assert world.seeded_settings["exit_criteria_aware"] in judged
-    assert SEES_IT in judged
+    assert SEES_IT in casual_turns_shown(world)
     journey = stored_journey(world, journey_id)
     aware = next(step for step in journey.steps if step.step == JourneyStepName.AWARE)
     assert (aware.status, aware.outcome) == (JourneyStepStatus.REACHED, QUOTE)
@@ -185,3 +193,22 @@ def test_aware_mid_conversation_is_not_undone_at_the_end(world: World) -> None:
     assert step_status(journey, JourneyStepName.AWARE) == JourneyStepStatus.REACHED
     kept = stored_formulation(world.engine, formulation_id)
     assert (kept["status"], kept["rejected_at"]) == ("supported_and_relevant", None)
+
+
+def test_words_the_journey_check_already_judged_are_not_judged_again(
+    world: World,
+) -> None:
+    formulation_id, journey_id = at_explore_together(world, supporting=1)
+    say(world, SEES_IT, stage_plan_answer("Ask what that weekend cost them."))
+    chat_casually(world, "anyway, dinner time")
+
+    end_with_judging(world, judging_answer("recognised", QUOTE, "a real moment"))
+
+    shown = casual_turns_shown(world)
+    assert "anyway, dinner time" in shown
+    assert SEES_IT not in shown
+    journey = stored_journey(world, journey_id)
+    assert step_status(journey, JourneyStepName.EXPLORE_TOGETHER) == (
+        JourneyStepStatus.IN_PROGRESS
+    )
+    assert stored_formulation(world.engine, formulation_id)["status"] == "exploring"

@@ -23,6 +23,7 @@ from uuid import UUID, uuid4
 from companion.core.direction_rules import DriftAction, describe_drift_for_planner
 from companion.core.formulation_rules import hypothesis_with_scope
 from companion.core.journey_evidence import WITH_CONTEXT
+from companion.core.journey_manager import JourneyManager
 from companion.core.journey_rules import (
     EXIT_CRITERIA_SETTINGS,
     STEP_GOALS,
@@ -33,9 +34,7 @@ from companion.core.journey_rules import (
     step_terms_of,
 )
 from companion.core.journeys import (
-    JourneySteering,
     formulations_by_id,
-    journey_cap_reached,
     journey_names,
 )
 from companion.core.knowledge_retrieval import format_knowledge_for_planner
@@ -379,7 +378,7 @@ class ReflectStagePlanner:
         self._clock = clock
         self._step_reader = ReflectStepReader(repositories, embedder)
         self._knowledge_search = StageKnowledgeSearch(repositories, embedder)
-        self._steering = JourneySteering(repositories, clock)
+        self._journey_manager = JourneyManager(repositories, clock)
 
     def plan(
         self,
@@ -440,7 +439,7 @@ class ReflectStagePlanner:
             journey,
             snapshot.tier,
             now,
-            journey_cap_reached(self._repositories, snapshot, now),
+            self._journey_manager.cap_reached(snapshot, now),
             snapshot.user.check_ins.is_paused_at(now),
         )
         names = journey_names(journeys, formulations)
@@ -542,12 +541,14 @@ class ReflectStagePlanner:
             conversation_id: The Conversation it was sent in.
             planned: What the planner planned for the reply.
         """
-        if record_invitation_reply(self._steering, snapshot, conversation_id, planned):
+        if record_invitation_reply(
+            self._journey_manager, snapshot, conversation_id, planned
+        ):
             return
         terms = planned.step_terms
         if terms is None or terms.step.step != planned.stage_plan.step:
             return
-        self._steering.record_taken(
+        self._journey_manager.record_taken(
             snapshot,
             conversation_id,
             terms,

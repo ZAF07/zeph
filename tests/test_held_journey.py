@@ -47,8 +47,9 @@ def test_being_upset_mid_validate_holds_the_journey_and_a_calm_message_goes_back
     assert held["drift_count"] == 0
     planner_input = casual_planner_sees(world)
     assert "A Journey is held open" in planner_input
-    assert "step Explore it together" in planner_input
-    assert f'- {ASK} They said: "{ANSWER}"' in planner_input
+    assert "ask nothing about it" in planner_input
+    assert "Explore it together" not in planner_input
+    assert ASK not in planner_input
 
     upset(world, "I just can't with them")
 

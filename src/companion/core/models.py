@@ -3699,6 +3699,10 @@ class DirectionRecord:
             under way when code went Casual because they were upset
             (Overwhelmed, or the Safeguard set off), kept until the Director
             goes back to it or it can't be picked; None for none.
+        held_back: Whether this Casual reply was on a Journey's stage until
+            its Stage Planner held the Journey back; that planner (for an
+            Understand Journey, after the Journey check) already read the
+            Message, so Conversation-end judging doesn't judge it again.
     """
 
     id: UUID
@@ -3716,6 +3720,7 @@ class DirectionRecord:
     direct_ask: bool = False
     due_journey_id: UUID | None = None
     held_journey_id: UUID | None = None
+    held_back: bool = False
 
 
 @dataclass(frozen=True)

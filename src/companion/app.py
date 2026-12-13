@@ -51,6 +51,7 @@ from companion.core.intelligence_backfill import IntelligenceBackfill
 from companion.core.journey_check import JourneyCheck
 from companion.core.journey_follow_ups import JourneyFollowUps
 from companion.core.journey_judging import JourneyJudge
+from companion.core.journey_manager import JourneyManager
 from companion.core.journeys import StageJourneyMaker
 from companion.core.knowledge_cards import KnowledgeCards
 from companion.core.knowledge_fit_check import KnowledgeFitCheck
@@ -327,6 +328,9 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
             chat_model=chat_model,
             clock=dependencies.clock,
             curiosity_raiser=curiosity_raiser,
+            journey_manager=JourneyManager(
+                dependencies.repositories, dependencies.clock
+            ),
         ),
         gap_matcher=GapMatcher(
             repositories=dependencies.repositories,

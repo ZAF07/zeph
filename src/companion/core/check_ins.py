@@ -42,8 +42,8 @@ from companion.core.due_journey_check_ins import (
     describe_due_journey_for_check_in,
     latest_is_overwhelmed,
 )
-from companion.core.due_journeys import DueJourney, DueJourneyFinder
 from companion.core.features import FeatureService
+from companion.core.journey_manager import DueJourney, JourneyManager
 from companion.core.journey_rules import is_started
 from companion.core.learning_aims import (
     HeldAim,
@@ -765,7 +765,7 @@ class CheckInService:
         self._usage_limiter = usage_limiter
         self._chat_channel = chat_channel
         self._clock = clock
-        self._due_journeys = DueJourneyFinder(repositories)
+        self._journey_manager = JourneyManager(repositories, clock)
 
     def change_settings(
         self,
@@ -1778,7 +1778,7 @@ class CheckInService:
             self._repositories.understandings.list_for_conversation(conversation_id)
         ):
             return None
-        return self._due_journeys.find(snapshot, now)
+        return self._journey_manager.find_due(snapshot, now)
 
     def _unfinished_aim(self, user: User) -> HeldAim | None:
         """Find the last unfinished Learning Aim a Check-in may open with.

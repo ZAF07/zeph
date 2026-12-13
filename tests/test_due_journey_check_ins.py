@@ -24,7 +24,9 @@ from tests.test_check_in_now import check_in_now
 from tests.test_check_in_sending import send_answer
 from tests.test_conversation import set_platform_setting
 from tests.test_conversation_director import directions, director_sees
-from tests.test_due_journey import (
+from tests.test_formulation_sharing import PLEASING_HYPOTHESIS
+from tests.test_journey_follow_ups import onboard
+from tests.test_journey_manager import (
     PULL_BACK_HYPOTHESIS,
     PULL_BACK_NAME,
     YES_NAME,
@@ -32,8 +34,6 @@ from tests.test_due_journey import (
     number_of,
     two_unstarted_journeys,
 )
-from tests.test_formulation_sharing import PLEASING_HYPOTHESIS
-from tests.test_journey_follow_ups import onboard
 from tests.test_journeys import (
     MEANING_AIM,
     World,

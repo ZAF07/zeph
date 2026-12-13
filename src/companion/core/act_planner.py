@@ -43,6 +43,7 @@ from companion.core.formulation_rules import (
     hypothesis_with_scope,
 )
 from companion.core.journey_evidence import WITH_CONTEXT
+from companion.core.journey_manager import JourneyManager
 from companion.core.journey_rules import (
     EXIT_CRITERIA_SETTINGS,
     STEP_GOALS,
@@ -55,9 +56,7 @@ from companion.core.journey_rules import (
     step_terms_of,
 )
 from companion.core.journeys import (
-    JourneySteering,
     formulations_by_id,
-    journey_cap_reached,
     journey_names,
 )
 from companion.core.json_answer import read_json_object
@@ -651,7 +650,7 @@ class ActStagePlanner:
         self._clock = clock
         self._direct_ask = direct_ask
         self._step_reader = ActStepReader(repositories, embedder)
-        self._steering = JourneySteering(repositories, clock)
+        self._journey_manager = JourneyManager(repositories, clock)
 
     def plan(
         self,
@@ -710,7 +709,7 @@ class ActStagePlanner:
             journey,
             snapshot.tier,
             now,
-            journey_cap_reached(self._repositories, snapshot, now),
+            self._journey_manager.cap_reached(snapshot, now),
             snapshot.user.check_ins.is_paused_at(now),
         )
         names = journey_names(journeys, formulations)
@@ -805,7 +804,9 @@ class ActStagePlanner:
             conversation_id: The Conversation it was sent in.
             planned: What the planner planned for the reply.
         """
-        if record_invitation_reply(self._steering, snapshot, conversation_id, planned):
+        if record_invitation_reply(
+            self._journey_manager, snapshot, conversation_id, planned
+        ):
             return
         self._record_step(
             snapshot, conversation_id, planned.step_terms, planned.stage_plan.step
@@ -861,7 +862,7 @@ class ActStagePlanner:
                 journey,
                 snapshot.tier,
                 now,
-                journey_cap_reached(self._repositories, snapshot, now),
+                self._journey_manager.cap_reached(snapshot, now),
                 snapshot.user.check_ins.is_paused_at(now),
             )
             if journey is not None
@@ -993,7 +994,7 @@ class ActStagePlanner:
         """
         if terms is None or terms.step.step != step:
             return
-        self._steering.record_taken(
+        self._journey_manager.record_taken(
             snapshot,
             conversation_id,
             terms,

@@ -15,6 +15,7 @@ from companion.core.direction_rules import (
 )
 from companion.core.gap_notes import describe_gap_notes_for
 from companion.core.journey_evidence import WITH_CONTEXT, describe_evidence
+from companion.core.journey_manager import JourneyManager
 from companion.core.journey_rules import (
     STEP_NAMES,
     OfferedStep,
@@ -22,7 +23,7 @@ from companion.core.journey_rules import (
     is_started,
     next_step,
 )
-from companion.core.journeys import JourneySteering, step_notes
+from companion.core.journeys import step_notes
 from companion.core.json_answer import read_json_object, read_text
 from companion.core.models import (
     ChatLine,
@@ -785,7 +786,7 @@ def describe_step_notes(
 
 
 def record_invitation_reply(
-    steering: JourneySteering,
+    journey_manager: JourneyManager,
     snapshot: UserSnapshot,
     conversation_id: UUID,
     planned: PlannedStage,
@@ -793,7 +794,7 @@ def record_invitation_reply(
     """Keep a sent reply on a Journey waiting for its stage invitation.
 
     Args:
-        steering: Keeps the invitation ask, and starts the step on a yes.
+        journey_manager: Keeps the invitation ask, and starts the step on a yes.
         snapshot: The User the reply went to.
         conversation_id: The Conversation it was sent in.
         planned: What the Reflect or Act Stage Planner planned.
@@ -806,7 +807,7 @@ def record_invitation_reply(
     """
     if not awaits_invitation(planned.journey):
         return False
-    steering.record_invitation(
+    journey_manager.record_invitation(
         snapshot, conversation_id, planned.journey, planned.stage_plan.form.starts_now
     )
     return True

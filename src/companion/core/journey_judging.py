@@ -7,10 +7,13 @@ and each step taken (reached, not reached, brushed off, a time, no).
 For Act steps it also gives the practice chosen, the plan agreed, how a try
 went and the Review's result, judged by meaning. At an Understand Journey's
 Explore it together it gives recognised (Aware), revised or rejected,
-judged against the Admin-written Exit criteria from the whole Conversation,
-Casual turns included (ADR-0050). Code then applies it with the Journey,
-Change Plan and Understand state rules, the same rules the Journey check
-uses (ADR-0051). With no Journey raised it makes no call.
+judged against the Admin-written Exit criteria only from the User's
+messages on Casual turns: the Journey check already judged every Journey
+turn before it was planned, so no turn is judged twice (ADR-0051). Code
+then applies it with the Journey, Change Plan and Understand state rules,
+the same rules the Journey check uses. Share is never reached here: only
+the reply that says the possible reason reaches it. With no Journey raised
+it makes no call.
 """
 
 import json
@@ -31,7 +34,7 @@ from companion.core.change_plan_rules import (
     with_try,
 )
 from companion.core.formulation_revision import FormulationReviser
-from companion.core.formulation_rules import hypothesis_with_scope, mark_shared
+from companion.core.formulation_rules import hypothesis_with_scope
 from companion.core.formulations import FormulationKeeper
 from companion.core.gap_notes import describe_gap_notes_for
 from companion.core.journey_evidence import WITH_CONTEXT, evidence_context_for
@@ -56,7 +59,6 @@ from companion.core.journey_rules import (
     rest_until,
     schedule_step,
     skip_step,
-    step_of,
 )
 from companion.core.json_answer import read_text
 from companion.core.memory_retrieval import format_local_time
@@ -65,6 +67,8 @@ from companion.core.models import (
     ChatLine,
     ChatRole,
     ConversationMessage,
+    Direction,
+    DirectionRecord,
     EvidenceContext,
     Formulation,
     Journey,
@@ -99,6 +103,11 @@ logger = logging.getLogger(__name__)
 
 TIME_FORMAT = "%Y-%m-%d %H:%M"
 
+CASUAL_TURNS_HEADING = (
+    "Their messages on Casual turns, the only ones an Understand item is "
+    "judged from (Zeph's Journey check already judged every other turn):"
+)
+NO_CASUAL_TURNS = "None: every message of theirs was on a Journey turn, already judged."
 GAP_NOTES_TO_JUDGE = (
     "Gap notes: their words in casual chat in this Conversation that filled a "
     f"gap in one of these Journeys, {WITH_CONTEXT}"
@@ -133,13 +142,10 @@ NO_TIME_OR_BRUSH_OFF = frozenset(
 )
 UNDERSTAND_ANSWERS_APPLIED: Mapping[JourneyStepName, frozenset[JourneyAnswer]] = {
     JourneyStepName.GET_CONTEXT: frozenset({JourneyAnswer.NO, JourneyAnswer.TIME}),
-    JourneyStepName.SHARE: NO_TIME_OR_BRUSH_OFF | {JourneyAnswer.REACHED},
+    JourneyStepName.SHARE: NO_TIME_OR_BRUSH_OFF,
     JourneyStepName.EXPLORE_TOGETHER: NO_TIME_OR_BRUSH_OFF | EXPLORE_TOGETHER_ENDINGS,
     JourneyStepName.AWARE: NO_TIME_OR_BRUSH_OFF,
 }
-EXIT_CRITERIA_SHOWN = frozenset(
-    {JourneyStepName.SHARE, JourneyStepName.EXPLORE_TOGETHER}
-)
 REVIEW_ANSWERS: Mapping[JourneyAnswer, ReviewResult] = {
     JourneyAnswer.PART_OF_LIFE: ReviewResult.PART_OF_LIFE,
     JourneyAnswer.NEEDS_ADJUSTING: ReviewResult.NEEDS_ADJUSTING,
@@ -326,8 +332,8 @@ def describe_item(
         E.g. "[1] Stage invitation: start Reflect, on the possible reason:
         ..." or "[2] Step Meaning of Reflect, on the possible reason: ...
         Goal: ...", with any time still to come they agreed for the step
-        and how to move it, and at Share and Explore it together the
-        state's Exit criteria (at Explore it together with Aware's).
+        and how to move it, and at Explore it together its Exit criteria
+        and Aware's.
     """
     about = (
         f", on the possible reason: {hypothesis_with_scope(item.formulation)}"
@@ -357,25 +363,26 @@ def describe_item(
 
 
 def describe_understand_extras(item: JourneyItem, settings: PlatformSettings) -> str:
-    """Write what the judging call needs to judge Share or Explore it together.
+    """Write what the judging call needs to judge Explore it together.
 
     Args:
         item: The item.
         settings: The platform settings, for the Exit criteria.
 
     Returns:
-        At an Understand Journey's Share or Explore it together, the state's
-        Admin-written Exit criteria; at Explore it together also Aware's
-        (what counts as recognised). "" for any other step.
+        At an Understand Journey's Explore it together, its Admin-written
+        Exit criteria and Aware's (what counts as recognised). "" for any
+        other step.
     """
     step = item.step.step
-    if item.journey.stage != JourneyStage.UNDERSTAND or step not in EXIT_CRITERIA_SHOWN:
+    if (
+        item.journey.stage != JourneyStage.UNDERSTAND
+        or step != JourneyStepName.EXPLORE_TOGETHER
+    ):
         return ""
-    criteria = f"\n  Its Exit criteria:\n{settings.get(EXIT_CRITERIA_SETTINGS[step])}"
-    if step != JourneyStepName.EXPLORE_TOGETHER:
-        return criteria
     return (
-        f"{criteria}\n  What counts as recognised (Aware's Exit criteria):\n"
+        f"\n  Its Exit criteria:\n{settings.get(EXIT_CRITERIA_SETTINGS[step])}"
+        f"\n  What counts as recognised (Aware's Exit criteria):\n"
         f"{settings.get(EXIT_CRITERIA_SETTINGS[JourneyStepName.AWARE])}"
     )
 
@@ -420,6 +427,7 @@ def describe_items_to_judge(
     snapshot: UserSnapshot,
     now: datetime,
     gap_notes: str = "",
+    casual_turns: Sequence[ConversationMessage] = (),
 ) -> str:
     """Write what the judging call is given.
 
@@ -430,9 +438,11 @@ def describe_items_to_judge(
         now: The current time.
         gap_notes: The Gap notes kept in the Conversation on the items'
             Journeys, written out; "" for none.
+        casual_turns: The User's messages on Casual turns, oldest first.
 
     Returns:
-        The time where they are, the items, any Gap notes, then the
+        The time where they are, the items, any Gap notes, their messages
+        on Casual turns when an Understand item is judged, then the
         Conversation.
     """
     time_zone = snapshot.user.time_zone
@@ -441,12 +451,82 @@ def describe_items_to_judge(
         for number, item in items.items()
     )
     gaps_section = f"{gap_notes}\n\n" if gap_notes else ""
+    casual_section = (
+        f"{CASUAL_TURNS_HEADING}\n"
+        f"{to_transcript_lines(list(casual_turns), time_zone) or NO_CASUAL_TURNS}\n\n"
+        if any(item.journey.stage == JourneyStage.UNDERSTAND for item in items.values())
+        else ""
+    )
     return (
         f"Time where they are: {format_local_time(local_now(time_zone, now))}\n\n"
         f"Journey items Zeph raised:\n{item_lines}\n\n"
         f"{gaps_section}"
+        f"{casual_section}"
         f"The Conversation:\n{to_transcript_lines(messages, time_zone)}"
     )
+
+
+def casual_turn_messages(
+    messages: Sequence[ConversationMessage], records: Sequence[DirectionRecord]
+) -> list[ConversationMessage]:
+    """Pick the User's messages on Casual turns of a Conversation.
+
+    A turn is the User's texts answered by one reply; its Direction record
+    names its newest text. A turn on a Journey's stage, or one whose Stage
+    Planner held its Journey back, was read by that Journey's planner (an
+    Understand one by the Journey check first), so it isn't a Casual turn.
+    Texts no reply answered are Casual: no Journey check read them.
+
+    Args:
+        messages: The Conversation's messages, oldest first.
+        records: Its Direction records.
+
+    Returns:
+        Their messages on Casual turns, oldest first.
+    """
+    by_message = {record.message_id: record for record in records}
+    casual: list[ConversationMessage] = []
+    waiting: list[ConversationMessage] = []
+    for message in messages:
+        if message.direction != MessageDirection.INCOMING:
+            continue
+        waiting.append(message)
+        record = by_message.get(message.id)
+        if record is None:
+            continue
+        if record.direction == Direction.CASUAL and not record.held_back:
+            casual.extend(waiting)
+        waiting = []
+    return [*casual, *waiting]
+
+
+def from_a_casual_turn(
+    item: JourneyItem,
+    judgement: Judgement,
+    casual_turns: Sequence[ConversationMessage],
+) -> Judgement:
+    """Keep an Understand ending only when its words are from a Casual turn.
+
+    Args:
+        item: The item judged.
+        judgement: How it was judged, its outcome found in their messages.
+        casual_turns: The User's messages on Casual turns.
+
+    Returns:
+        For an Explore it together ending (recognised, revised, rejected)
+        whose outcome no Casual-turn message holds, the judgement with no
+        outcome, so it isn't applied: the Journey check judged that turn.
+        Otherwise the judgement as it was.
+    """
+    outcome = judgement.outcome
+    if (
+        item.journey.stage != JourneyStage.UNDERSTAND
+        or judgement.answer not in EXPLORE_TOGETHER_ENDINGS
+        or outcome is None
+        or any(outcome in message.content for message in casual_turns)
+    ):
+        return judgement
+    return replace(judgement, outcome=None, outcome_context=None)
 
 
 def read_time(value: object, time_zone: str | None) -> datetime | None:
@@ -833,11 +913,12 @@ def understand_answer_applied(
     Get context is quiet: the User doesn't know about the Journey, so
     brushing it off means nothing and the Journey check moves it. Only a
     clear "I don't want to talk about this" (a "no"), or a time agreed after
-    a drift ask to go on now or later, counts. Share is reached as any step
-    is. Explore it together ends recognised (Aware), revised or rejected,
-    as the Journey check's verdict does, and only on the User's own words.
-    Aware is never reached by a "reached". Anywhere but Get context a time,
-    "no" or a brush-off applies.
+    a drift ask to go on now or later, counts. Share is never reached here:
+    only the reply that says the possible reason reaches it. Explore it
+    together ends recognised (Aware), revised or rejected, as the Journey
+    check's verdict does, and only on the User's own words. Aware is never
+    reached by a "reached". Anywhere but Get context a time, "no" or a
+    brush-off applies.
 
     Args:
         step: The Understand step judged.
@@ -885,30 +966,6 @@ def judged_by_step_check(item: JourneyItem, last_said_at: datetime) -> bool:
             and change_plan.updated_at >= last_said_at
         )
     return False
-
-
-def shared_by_step(
-    item: JourneyItem, journey: Journey | None, now: datetime
-) -> Formulation | None:
-    """Mark a Formulation shared when its Understand Journey's Share was reached.
-
-    Args:
-        item: The step item judged.
-        journey: Its Journey once the judgement is applied; None if deleted.
-        now: The current time.
-
-    Returns:
-        The Formulation shared and Exploring; None for any other step, or
-        one already shared.
-    """
-    if journey is None or item.formulation is None:
-        return None
-    if item.step.step != JourneyStepName.SHARE:
-        return None
-    share = step_of(journey, JourneyStepName.SHARE)
-    if share.status != JourneyStepStatus.REACHED:
-        return None
-    return mark_shared(item.formulation, now)
 
 
 def keep_outcome_in_their_words(
@@ -1027,8 +1084,9 @@ class JourneyJudge:
         is kept with the exchange around it and the note on what it shows.
         The Gap notes kept in the Conversation on the Journeys judged are
         shown as evidence; they never make a step judged on their own. An
-        Explore it together ending is applied only on their words; revised
-        rewrites the Formulation once the Journeys are saved.
+        Explore it together ending is applied only on their words on a
+        Casual turn (`from_a_casual_turn`); revised rewrites the
+        Formulation once the Journeys are saved.
 
         Args:
             snapshot: The User whose Conversation it was.
@@ -1079,9 +1137,14 @@ class JourneyJudge:
                 if note.journey_id in judged_journey_ids
             ],
         )
+        casual_turns = casual_turn_messages(
+            messages, repositories.directions.list_for_conversation(conversation_id)
+        )
         judgements = self._ask(
             snapshot,
-            describe_items_to_judge(items, messages, snapshot, now, gap_notes),
+            describe_items_to_judge(
+                items, messages, snapshot, now, gap_notes, casual_turns
+            ),
             items,
         )
         if judgements is None:
@@ -1092,7 +1155,11 @@ class JourneyJudge:
             snapshot,
             items,
             {
-                number: keep_outcome_in_their_words(judgement, messages, context_size)
+                number: from_a_casual_turn(
+                    items[number],
+                    keep_outcome_in_their_words(judgement, messages, context_size),
+                    casual_turns,
+                )
                 for number, judgement in judgements.items()
             },
             now,
@@ -1200,9 +1267,6 @@ class JourneyJudge:
                 applied = apply_to_understand_step(
                     item, journey, judgement, now, limits
                 )
-                shared = shared_by_step(item, applied.journey, now)
-                if shared is not None:
-                    formulations_changed.append(shared)
                 if applied.formulation is not None:
                     formulations_changed.append(applied.formulation)
                 if (

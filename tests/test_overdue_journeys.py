@@ -21,14 +21,14 @@ from companion.core.models import (
 from companion.core.timing import users_today
 from tests.fakes import casual_planner_answer, director_answer, stage_plan_answer
 from tests.test_conversation_director import directions, director_sees
-from tests.test_due_journey import (
+from tests.test_formulation_sharing import the_user_id
+from tests.test_journey_manager import (
     PULL_BACK_HYPOTHESIS,
     PULL_BACK_NAME,
     chat,
     journey_line,
     unstarted_understand_journey,
 )
-from tests.test_formulation_sharing import the_user_id
 from tests.test_journeys import World, end_now, world
 from tests.test_recent_messages import change_settings
 from tests.test_understand_stage_planner import step_status, stored_journey

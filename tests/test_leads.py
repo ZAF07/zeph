@@ -38,7 +38,7 @@ from tests.fakes import (
     understanding_answer,
 )
 from tests.test_conversation_director import directions, director_sees
-from tests.test_due_journey import (
+from tests.test_journey_manager import (
     PULL_BACK_NAME,
     journey_line,
     number_of,

@@ -480,8 +480,8 @@ def describe_message_for_casual_planner(
             carried; None unless this is the Conversation's first Casual Plan.
         life_areas: Every life area's wording, for a Learning Aim's area
             and each due Curiosity's target; empty to leave them out.
-        held_journey: The Held Journey note: the Journey and step held open
-            while they are upset and what they answered on it; "" for none.
+        held_journey: The Held Journey note: the Journey held open, named
+            only, which the reply does no work on; "" for none.
         lead: Where the chat's Lead stands
             (`describe_lead_for_casual_planner`); "" for none.
         patterns: The Patterns Zeph already knows, which a new Lead is
@@ -1649,7 +1649,7 @@ class CasualPlanner:
                 the Message, best first, for it to choose from.
             held_journey_id: The Journey the reply's Direction holds while
                 they are upset, or that its Stage Planner just held back; it
-                is told which step is open and what they answered on it.
+                is told only the Journey's name, never its state or asks.
                 None for none.
             held_because: Why its Stage Planner held it back this turn,
                 with the Director's reason; "" otherwise.
@@ -1716,7 +1716,6 @@ class CasualPlanner:
                 self._repositories,
                 snapshot.user.id,
                 held_journey_id,
-                recent,
                 held_because,
             ),
             lead=describe_lead_for_casual_planner(lead, overwhelmed),
