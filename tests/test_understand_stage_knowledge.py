@@ -191,6 +191,85 @@ def test_the_own_item_is_shown_at_its_current_version_once_the_pinned_one_retire
     assert str(row["knowledge_version_id"]) == pinned
 
 
+EXAMPLE = {
+    "move": "Explain",
+    "user": "They never ask about me.",
+    "good": "A quiet friend can read as a friend who doesn't care.",
+    "bad": "You're too sensitive.",
+    "why": "It teaches the why and never labels them.",
+}
+LOOK_ALIKE = {
+    "question": "Does it sting with everyone, or only with this group?",
+    "tells_apart_from": "A friendship that really is one-sided",
+}
+
+
+def rewrite_item(tmp_path: Path, slug: str, **fields: object) -> None:
+    """Change fields of a copied item's version; None removes the field."""
+    item_file = tmp_path / "items" / f"{slug}.json"
+    item = json.loads(item_file.read_text("utf-8"))
+    for field, value in fields.items():
+        if value is None:
+            item["version"].pop(field, None)
+        else:
+            item["version"][field] = value
+    item_file.write_text(json.dumps(item), "utf-8")
+
+
+def test_the_planner_sees_how_to_use_each_item_and_the_reply_does_not(
+    world: World, tmp_path: Path
+) -> None:
+    at_explore_together(world, tmp_path, ("musts-to-preferences",))
+    rewrite_item(
+        tmp_path,
+        "rejection-sensitivity",
+        examples=[EXAMPLE],
+        look_alike_questions=[LOOK_ALIKE],
+    )
+    rewrite_item(
+        tmp_path, "musts-to-preferences", examples=None, look_alike_questions=None
+    )
+    load_approved_knowledge(world.engine, tmp_path, world.embedder)
+    world.chat_model.script_knowledge_fit_check(fit_check_picks(world.engine, MUSTS))
+
+    say(
+        world,
+        EXPECTATIONS,
+        stage_plan_answer(
+            "Offer a way to see it.",
+            lead_move="Explain",
+            knowledge=[2],
+            knowledge_point=POINT,
+        ),
+    )
+
+    own, other = knowledge_shown(planner_sees(world)).split(f"\n\n[2] {MUSTS}")
+    [item] = rows(
+        world,
+        "SELECT v.explanation, v.indicators, v.components FROM knowledge_versions v "
+        f"WHERE v.id = '{published_version_of(world, 'rejection-sensitivity')}'",
+    )
+    assert f"More about it: {item['explanation']}" in own
+    assert f"Everyday signs:\n- {item['indicators'][0]}" in own
+    first_part = item["components"][0]
+    assert f"Its parts:\n- {first_part['name']}: {first_part['description']}" in own
+    assert (
+        f'- {EXAMPLE["move"]}. They say: "{EXAMPLE["user"]}" '
+        f'Good: "{EXAMPLE["good"]}" Bad: "{EXAMPLE["bad"]}" Why: {EXAMPLE["why"]}'
+    ) in own
+    assert (
+        f"- {LOOK_ALIKE['question']} (tells it apart from "
+        f"{LOOK_ALIKE['tells_apart_from']})"
+    ) in own
+    assert "Everyday signs:" in other
+    assert "Examples" not in other
+    assert "Look-alike questions" not in other
+    told = reply_told(world)
+    assert POINT in told
+    assert EXAMPLE["good"] not in told
+    assert LOOK_ALIKE["question"] not in told
+
+
 def test_the_fit_check_reads_they_mean_the_message_and_their_texts_before(
     world: World, tmp_path: Path
 ) -> None:

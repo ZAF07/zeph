@@ -66,7 +66,7 @@ from companion.core.journeys import (
 from companion.core.knowledge_fit_check import MOST_FITS
 from companion.core.knowledge_retrieval import (
     KnowledgeRetrieval,
-    format_knowledge_for_planner,
+    format_knowledge_for_understand_planner,
 )
 from companion.core.knowledge_rule import (
     first_usable_result,
@@ -337,7 +337,7 @@ def describe_for_understand_planner(
     assert step is not None
     criteria = snapshot.settings.get(EXIT_CRITERIA_SETTINGS[step.step])
     knowledge_lines = "\n\n".join(
-        format_knowledge_for_planner(number, entry, snapshot.tier)
+        format_knowledge_for_understand_planner(number, entry, snapshot.tier)
         for number, entry in knowledge_entries.items()
     )
     move_lines = "\n".join(f"- {move.name}: {move.when_it_fits}" for move in moves)

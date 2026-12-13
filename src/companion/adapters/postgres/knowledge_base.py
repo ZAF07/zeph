@@ -20,6 +20,7 @@ from companion.adapters.postgres.tables import (
 from companion.core.models import (
     KNOWLEDGE_FIT_FIELDS,
     KnowledgeClaim,
+    KnowledgeComponent,
     KnowledgeEntry,
     KnowledgeExample,
     KnowledgeLinkKind,
@@ -61,6 +62,8 @@ def published_versions(types: Collection[KnowledgeType] | None = None) -> Select
             knowledge_versions.c.mechanism,
             knowledge_versions.c.limitations,
             knowledge_versions.c.applicability,
+            knowledge_versions.c.indicators,
+            knowledge_versions.c.components,
             knowledge_versions.c.origins,
             knowledge_versions.c.reflection_questions,
             knowledge_versions.c.misreadings,
@@ -131,9 +134,13 @@ def typed_fields(row: Row[Any]) -> dict[str, Any]:
             that doesn't have it and on versions written before they existed.
 
     Returns:
-        The `KnowledgeEntry` fields from `origins` on.
+        The `KnowledgeEntry` fields from `origins` on, and its `components`.
     """
     return {
+        "components": tuple(
+            KnowledgeComponent(entry["name"], entry["description"])
+            for entry in row.components or []
+        ),
         "origins": tuple(
             KnowledgeOrigin(
                 entry["route"], entry["looked_like"], entry.get("fact_check_id") or ""
@@ -307,6 +314,7 @@ def with_claims_and_sources(
             mechanism=row.mechanism,
             limitations=tuple(row.limitations),
             applicability=tuple(row.applicability),
+            indicators=tuple(row.indicators),
             claims=tuple(claims[row.id]),
             sources=tuple(cited[row.id]),
             framework_description=row.framework_description or "",
