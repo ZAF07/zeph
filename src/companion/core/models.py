@@ -1076,6 +1076,9 @@ class MoveDetails:
         needed_feature: The Feature it can't be made without; None for none.
         asks_a_question: Whether making it asks the User a question, so it is
             never made in two replies in a row or with another question.
+        explains: Whether making it explains something to the User, so an
+            Understand Stage Plan making it must be built on a knowledge
+            item.
     """
 
     name: str
@@ -1083,6 +1086,7 @@ class MoveDetails:
     how_to_do_it: str
     needed_feature: "Feature | None"
     asks_a_question: bool = False
+    explains: bool = False
 
 
 @dataclass(frozen=True)
@@ -1099,6 +1103,9 @@ class Move:
             Search for Research; None for none.
         asks_a_question: Whether making it asks the User a question, so it is
             never made in two replies in a row or with another question.
+        explains: Whether making it explains something to the User, so an
+            Understand Stage Plan making it must be built on a knowledge
+            item.
     """
 
     id: UUID
@@ -1108,6 +1115,7 @@ class Move:
     sort_order: int
     needed_feature: "Feature | None"
     asks_a_question: bool = False
+    explains: bool = False
 
 
 class MoodIntensity(StrEnum):
@@ -3342,12 +3350,16 @@ class GapKind(StrEnum):
 
     An Understand Journey's gaps are its Formulation's missing evidence and
     exploration questions; a Reflect or Act Journey's gap is its current
-    step's goal.
+    step's goal. Missing knowledge is a different thing kept in the same
+    shape: an Understand reply needed to explain something and no knowledge
+    item fit (ADR-0051). It is for the knowledge pipeline and is never shown
+    to a model as the User's words filling a gap.
     """
 
     MISSING_EVIDENCE = "missing_evidence"
     EXPLORATION_QUESTION = "exploration_question"
     STEP_GOAL = "step_goal"
+    MISSING_KNOWLEDGE = "missing_knowledge"
 
 
 @dataclass(frozen=True)
@@ -3617,6 +3629,21 @@ class NotNowReason(StrEnum):
     LEAD_FIRST = "lead_first"
 
 
+class KnowledgeRuleOutcome(StrEnum):
+    """How an Understand Stage Plan met the knowledge rule (ADR-0051).
+
+    A plan whose Move explains must be built on a knowledge item. `OK`: the
+    first plan held to it. `RETRIED`: the planner was asked once more and
+    that plan held to it. `WEB`: still no item, so the plan was built on one
+    web source. `FALLBACK`: nothing usable, so the reply explains nothing.
+    """
+
+    OK = "ok"
+    RETRIED = "retried"
+    WEB = "web"
+    FALLBACK = "fallback"
+
+
 @dataclass(frozen=True)
 class StagePlanForm:
     """What a Stage Planner decided for one reply on a Journey's step.
@@ -3646,6 +3673,12 @@ class StagePlanForm:
         shares_reason: Whether, at Understand's Share, the reply says the
             possible reason after their yes (set by code from the Journey
             check, never by the planner).
+        topic: What knowledge the reply would need, in a few words, when it
+            explains and no item fits; "" for none.
+        knowledge_rule: How the plan met the knowledge rule on an Understand
+            Journey; None when the rule wasn't applied.
+        web_source_url: The address of the web source the plan was built
+            on, when no knowledge item fit; None for none.
     """
 
     step_aim: str
@@ -3661,6 +3694,9 @@ class StagePlanForm:
     not_now_reason: NotNowReason | None = None
     asks_question: bool = False
     shares_reason: bool = False
+    topic: str = ""
+    knowledge_rule: "KnowledgeRuleOutcome | None" = None
+    web_source_url: str | None = None
 
 
 @dataclass(frozen=True)
@@ -4210,11 +4246,14 @@ class StagePlanShape:
             plan made two question-led replies in a row on the Journey.
         told_to_ask_nothing: Whether it still asked, so the Reply Brief told
             the reply to ask nothing.
+        knowledge_rule: How the plan met the knowledge rule; None on a call
+            logged before the rule.
     """
 
     asked_a_question: bool
     asked_again: bool
     told_to_ask_nothing: bool
+    knowledge_rule: "KnowledgeRuleOutcome | None" = None
 
 
 @dataclass(frozen=True)

@@ -1,6 +1,6 @@
 # 08 — Ideas said without an item: the Fit Check misses, the planner doesn't name
 
-Status: needs-triage
+Status: completed
 Type: improvement
 Track: either
 Found by: 05 (replay, 11–12 Dec 2026)
@@ -23,7 +23,7 @@ Tried in 05 and dropped: a prompt line ("never carry an idea only in step_aim", 
 
 ## Acceptance criteria
 
-- [ ] Decided with the owner which cause to fix first
+- [x] Decided with the owner which cause to fix first
 - [ ] Re-measured with issue 05's replay and `scripts/measure_knowledge_led_replies.py`
 
 ## Comments
@@ -60,3 +60,15 @@ What the planner's own thinking shows (all 5 prod calls): it reasons about where
 Not the cause: wording of the knowledge rules, where the items sit in the message. Likely cause: nothing makes the planner decide about the items; null is the silent default. Unlike Curiosities (`no_curiosity_why`) and Openings ("ask one, or say why not"), knowledge has no "use it, or say why not" field.
 
 Next to test (needs more spend; ask first): (a) a required `no_knowledge_why` when items were offered and none chosen, (b) (a) plus deciding knowledge before `guidance`, (c) a second case, 12:32, so one moment doesn't decide it. Same loop, 5 runs each.
+
+### 13 Dec 2026: closed by journey-manager issue 04
+
+- **Decided** in the journey-manager grill (Q5, ADR-0051): fix cause 2 in code. An Understand plan whose Move explains must name a knowledge item; one with none is asked once more, then a missing-knowledge note and one web search, then a reply that explains nothing. Built in journey-manager issue 04 (`core/knowledge_rule.py`).
+- **Cause 1 (the Fit Check misses an item)** is not fixed here. When it misses, the rule now logs a missing-knowledge note instead of letting the planner explain from its own knowledge.
+- **Re-measuring** is not done under this issue: it moved to journey-manager issue 07 (replay and prod counts), which counts `knowledge_rule` on Stage Plans. The second box stays unticked for that reason.
+- Casual replies are outside the rule (Casual keeps its own planner).
+
+## Completion
+
+- Completed: 2026-12-13 (closed as replaced by journey-manager issue 04; see its archived file for evidence)
+- Commit: COMMIT_LINE

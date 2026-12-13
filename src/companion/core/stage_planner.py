@@ -321,6 +321,24 @@ def plan_or_hold_back(
     return HeldBack(journey_id, None)
 
 
+def is_usable_when_asked_again(retried: StagePlanForm | None, must_move: bool) -> bool:
+    """Say whether a plan asked for once more, after a code rule, may be used.
+
+    Args:
+        retried: The second plan; None when the call failed or can't be read.
+        must_move: Whether code holds the plan to moving the step.
+
+    Returns:
+        False when there is none, it holds the Journey back, or it doesn't
+        move the step when it must.
+    """
+    return (
+        retried is not None
+        and retried.not_now_reason is None
+        and (not must_move or moves_the_step(retried))
+    )
+
+
 def read_not_now_reason(value: object) -> NotNowReason | None:
     """Read a Stage Planner's "not now" reason, keeping only a valid one.
 
@@ -554,6 +572,7 @@ def read_stage_plan_form(
     if not isinstance(step_aim, str) or not step_aim.strip():
         return None
     read = parsed.get("read")
+    topic = parsed.get("topic")
     numbers = parsed.get("knowledge")
     knowledge = tuple(
         dict.fromkeys(
@@ -576,6 +595,7 @@ def read_stage_plan_form(
         knowledge_claims=lookup.claims if lookup else (),
         not_now_reason=read_not_now_reason(parsed.get("not_now_reason")),
         asks_question=parsed.get("asks_question") is True,
+        topic=topic.strip() if isinstance(topic, str) else "",
     )
 
 

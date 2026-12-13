@@ -328,6 +328,7 @@ describe("ModelCallTraceView", () => {
             asked_a_question: true,
             asked_again: true,
             told_to_ask_nothing: true,
+            knowledge_rule: null,
           },
         },
       ],

@@ -40,7 +40,7 @@ def test_the_understand_planner_may_offer_a_perspective_and_it_gets_an_outcome(
 ) -> None:
     understand_journey(world)
 
-    say(world, EXPECTATIONS, stage_plan_answer(WISH, lead_move=OFFER))
+    say(world, EXPECTATIONS, stage_plan_answer(WISH, lead_move=OFFER, knowledge=[1]))
 
     assert f"- {OFFER}: {when_it_fits(OFFER)}" in planner_sees(world)
     [plan] = rows(world, "SELECT form FROM stage_plans")

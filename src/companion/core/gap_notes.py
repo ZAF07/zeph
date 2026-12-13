@@ -10,7 +10,7 @@ from uuid import UUID
 
 from companion.core.gap_rules import describe_gap_notes, journey_labels
 from companion.core.journeys import formulations_by_id
-from companion.core.models import GapNote
+from companion.core.models import GapKind, GapNote
 from companion.core.ports import Repositories
 
 
@@ -27,13 +27,15 @@ def describe_gap_notes_for(
 
     Returns:
         The heading and each note with its context; "" when there are none,
-        and then nothing is read.
+        and then nothing is read. Missing-knowledge notes are left out: they
+        are for the knowledge pipeline, not the User's words filling a gap.
     """
-    if not notes:
+    filled = [note for note in notes if note.kind != GapKind.MISSING_KNOWLEDGE]
+    if not filled:
         return ""
     journeys = repositories.journeys.list_for_user(user_id)
     return describe_gap_notes(
         heading,
-        notes,
+        filled,
         journey_labels(journeys, formulations_by_id(repositories, user_id)),
     )

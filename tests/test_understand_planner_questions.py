@@ -91,9 +91,19 @@ def test_two_plans_in_a_row_that_ask_ask_the_planner_again_then_ask_nothing(
     assert "Get curious" not in told
     assert saved_asks(world) == [True, False]
     assert planner_shapes(world) == [
-        {"asked_a_question": True, "asked_again": False, "told_to_ask_nothing": False},
+        {
+            "asked_a_question": True,
+            "asked_again": False,
+            "told_to_ask_nothing": False,
+            "knowledge_rule": "ok",
+        },
         None,
-        {"asked_a_question": True, "asked_again": True, "told_to_ask_nothing": True},
+        {
+            "asked_a_question": True,
+            "asked_again": True,
+            "told_to_ask_nothing": True,
+            "knowledge_rule": "ok",
+        },
     ]
 
 
@@ -122,6 +132,7 @@ def test_a_second_answer_that_asks_nothing_is_used(world: World) -> None:
         "asked_a_question": False,
         "asked_again": True,
         "told_to_ask_nothing": False,
+        "knowledge_rule": "ok",
     }
 
 
@@ -192,7 +203,12 @@ def test_the_admin_trace_shows_asked_a_question_and_asked_again(world: World) ->
     ]
     assert shapes == [
         None,
-        {"asked_a_question": False, "asked_again": True, "told_to_ask_nothing": False},
+        {
+            "asked_a_question": False,
+            "asked_again": True,
+            "told_to_ask_nothing": False,
+            "knowledge_rule": "ok",
+        },
     ]
 
 
