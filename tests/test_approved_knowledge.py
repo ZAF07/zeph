@@ -106,7 +106,10 @@ def test_examples_and_look_alike_questions_load_onto_the_version_and_its_entry(
     engine: Engine, embedder: FakeEmbedder
 ) -> None:
     knowledge_base = PostgresKnowledgeBaseRepository(engine)
-    load_approved_item(engine, approved(example_item()), embedder)
+    untaught = example_item()
+    del untaught["version"]["examples"]
+    del untaught["version"]["look_alike_questions"]
+    load_approved_item(engine, approved(untaught), embedder)
     [before] = knowledge_base.published(knowledge_base.published_version_ids())
     taught = example_item()
     taught["version"]["examples"] = [
