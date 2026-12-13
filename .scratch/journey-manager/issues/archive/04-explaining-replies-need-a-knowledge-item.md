@@ -88,4 +88,4 @@ Found in the run and fixed: the acknowledge-only fallback still asked a question
   - `/run`: web and fallback turns shown on the Stage Plan (`stage_plans.form`) and on the Model Call Log's card (Comments).
 - Docs: `docs/message-pipeline/README.md` (4c), `CONTEXT.md` (Move, Gap note), ADR-0051 status line, `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md` (0191).
 - Checks: ruff, ruff format and mypy pass; full backend suite 3778 passed (9m34s) after the rebase; Dashboard lint, format, typecheck pass and 950 tests pass.
-- Commit: COMMIT_LINE
+- Commit: 158e5861 (merge into main; branch commits a23cf01c, f7026d87, 2fddc181, 5d8a9d32)

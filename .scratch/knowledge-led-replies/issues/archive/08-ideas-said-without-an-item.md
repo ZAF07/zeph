@@ -71,4 +71,4 @@ Next to test (needs more spend; ask first): (a) a required `no_knowledge_why` wh
 ## Completion
 
 - Completed: 2026-12-13 (closed as replaced by journey-manager issue 04; see its archived file for evidence)
-- Commit: COMMIT_LINE
+- Commit: 158e5861 (merge into main; branch commits a23cf01c, f7026d87, 2fddc181, 5d8a9d32)
