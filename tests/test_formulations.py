@@ -314,10 +314,10 @@ def test_a_new_formulation_has_an_understand_journey_at_explore_with_a_plain_nam
     assert journey["plain_name"] == "Going along to keep the peace"
     assert journey["status"] == "active"
     assert journey["steps"] == [
-        "explore:pending",
+        "get_context:pending",
         "share:pending",
-        "validate:pending",
-        "recognise:pending",
+        "explore_together:pending",
+        "aware:pending",
     ]
 
 

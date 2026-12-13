@@ -210,13 +210,13 @@ VALID_CONTENT: dict[EvalName, dict[str, Any]] = {
     },
     EvalName.STEP_CHECK: {
         "hypothesis": "They may say yes because a no feels unsafe.",
-        "step": "validate",
+        "step": "meaning",
         "messages": [
-            {"who": "zeph", "text": "Does that fit?"},
+            {"who": "zeph", "text": "Where do you notice it?"},
             {"who": "person", "text": "like last week with my manager"},
             {"who": "zeph", "text": "What went through your head?"},
         ],
-        "expect": "recognised",
+        "expect": "reached",
     },
     EvalName.REFLECT_STAGE_PLANNER: {
         "hypothesis": "They may say yes because a no feels unsafe.",
@@ -656,7 +656,7 @@ def test_an_invalid_save_is_refused_with_a_message_per_field(
                     {
                         "name": "Saying yes before checking",
                         "stage": "reflect",
-                        "step": "explore",
+                        "step": "get_context",
                         "status": "active",
                     }
                 ]
@@ -690,9 +690,9 @@ def test_an_invalid_save_is_refused_with_a_message_per_field(
         ),
         (
             EvalName.STEP_CHECK,
-            {"step": "share", "expect": "recognised"},
-            "expect",
-            "Share is judged not_reached, reached.",
+            {"step": "share", "expect": "reached"},
+            "step",
+            "Pick one of: Meaning,",
         ),
         (
             EvalName.STEP_CHECK,

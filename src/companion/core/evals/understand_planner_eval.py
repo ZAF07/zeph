@@ -51,7 +51,6 @@ from companion.core.models import (
     UserSnapshot,
 )
 from companion.core.recent_messages import RecentMessages
-from companion.core.recognition_rules import points_not_yet_shown
 from companion.core.stage_planner import (
     describe_journey_list,
     moves_the_step,
@@ -64,7 +63,6 @@ from companion.core.step_check_rules import (
     read_step_verdict,
 )
 from companion.core.understand_planner import (
-    POINT_STEPS,
     describe_for_understand_planner,
     describe_formulation_for_stage,
 )
@@ -297,17 +295,11 @@ def describe_planner_case(
         describe_journey_list([journey], {journey.id: case.plain_name}),
         journey,
         case.plain_name,
-        describe_formulation_for_stage(
-            formulation,
-            case.supporting,
-            0,
-            points_not_yet_shown([], formulation) if case.step in POINT_STEPS else (),
-        ),
+        describe_formulation_for_stage(formulation, case.supporting, 0),
         {},
         moves,
         earlier_plans(case.earlier_aims, journey, conversation_id, now),
         RecentMessages(conversation_id=conversation_id, messages=messages),
-        "",
         director_reason=case.director_reason,
     )
 
@@ -322,7 +314,9 @@ def check_plan(
         form: The form as the reply path reads it; None when unreadable.
 
     Returns:
-        Whether it flags the Step Check as expected, then whether the step
+        For a Reflect case whether it flags the Step Check as expected (an
+        Understand plan never does: the Journey check moves its state),
+        then whether the step
         aim holds one of the words asked for and none it must not, then,
         for a Reflect or Act case that asks it, whether the plan goes
         straight into the step or opens with the invitation, and, for an
@@ -336,9 +330,17 @@ def check_plan(
         return [Check(flag_name, False, UNREADABLE)]
     aim = form.step_aim
     flagged = "flagged" if form.check_step_exit else "not flagged"
-    checks = [
-        Check(flag_name, form.check_step_exit == case.expect_check, f"{flagged}: {aim}")
-    ]
+    checks = (
+        []
+        if isinstance(case, UnderstandPlannerCase)
+        else [
+            Check(
+                flag_name,
+                form.check_step_exit == case.expect_check,
+                f"{flagged}: {aim}",
+            )
+        ]
+    )
     if case.aim_has_one_of:
         checks.append(
             Check(
@@ -444,7 +446,6 @@ def describe_step_check_case(
         case.step,
         formulation,
         messages,
-        [],
     )
 
 

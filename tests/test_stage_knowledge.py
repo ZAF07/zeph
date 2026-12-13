@@ -178,8 +178,8 @@ def test_journey_quotes_are_the_reached_steps_of_every_journey_on_the_formulatio
         formulation_id,
         JourneyStage.UNDERSTAND,
         {
-            JourneyStepName.EXPLORE: "friends should ask about my life",
-            JourneyStepName.VALIDATE: "they're not real friends",
+            JourneyStepName.GET_CONTEXT: "friends should ask about my life",
+            JourneyStepName.EXPLORE_TOGETHER: "they're not real friends",
         },
     )
     reflect = journey(
@@ -189,7 +189,7 @@ def test_journey_quotes_are_the_reached_steps_of_every_journey_on_the_formulatio
         skipped=(JourneyStepName.ORIGINS,),
     )
     other = journey(
-        uuid4(), JourneyStage.UNDERSTAND, {JourneyStepName.EXPLORE: "work stuff"}
+        uuid4(), JourneyStage.UNDERSTAND, {JourneyStepName.GET_CONTEXT: "work stuff"}
     )
 
     quotes = journey_quotes(reflect, [understand, other, reflect])

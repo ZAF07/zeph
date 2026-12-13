@@ -142,7 +142,7 @@ def test_a_due_understand_journey_gets_an_explore_check_in_and_the_reply_starts_
     )
     assert (reply["direction"], reply["journey_id"]) == ("understand", due_id)
     assert "set by the Check-in Zeph sent on this Due Journey" in director_sees(world)
-    assert step_status(stored_journey(world, due_id), JourneyStepName.EXPLORE) == (
+    assert step_status(stored_journey(world, due_id), JourneyStepName.GET_CONTEXT) == (
         JourneyStepStatus.IN_PROGRESS
     )
     [ask] = journey_asks(world)

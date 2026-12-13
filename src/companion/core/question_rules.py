@@ -38,7 +38,7 @@ def is_steering_ask(step: JourneyStepName, form: StagePlanForm) -> bool:
         True for Share's permission ask (at Share, before the reply that
         shares it) and for the drift ask; False otherwise.
     """
-    share_permission = step == JourneyStepName.SHARE and not form.check_step_exit
+    share_permission = step == JourneyStepName.SHARE and not form.shares_reason
     drift_ask = form.step_aim == ASK_TO_GO_ON_AIM
     return share_permission or drift_ask
 

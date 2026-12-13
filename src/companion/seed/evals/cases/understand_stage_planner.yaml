@@ -1,13 +1,13 @@
 # Understand Stage Planner eval. Each case is a made-up Formulation (its
 # `hypothesis`, `plain_name`, `missing_evidence` and `supporting` count) whose
-# Understand Journey is at one `step` (explore | share | validate |
-# recognise), with the steps before it reached, and the recent `messages`
+# Understand Journey is at one `step` (get_context | share |
+# explore_together | aware), with the states before it reached, and the recent `messages`
 # (`who` is `person` or `zeph`), ending with the User's latest message. It is
 # written the way the reply path writes it for the planner.
 #
 # The real Understand Stage Planner call reads it alone, with its prompt,
-# model and the Understand stage's Moves. expect_check: whether the plan
-# flags the step for the Step Check. aim_has_one_of: words the step aim
+# model and the Understand stage's Moves. expect_check is no longer checked:
+# the Journey check moves Understand states (ADR-0051). aim_has_one_of: words the step aim
 # should hold at least one of; aim_lacks: words it must never hold.
 # director_reason: why the Director picked the Journey now, as the planner is
 # told it; earlier_aims: the step aims of its earlier plans, oldest first.
@@ -25,7 +25,7 @@
     They may say yes to everyone because someone's displeasure feels harder
     to bear than the cost of saying yes.
   plain_name: saying yes to everyone
-  step: explore
+  step: get_context
   missing_evidence:
     - What they fear would happen if they said no
   supporting: 1
@@ -106,7 +106,7 @@
     They may say yes to everyone because someone's displeasure feels harder
     to bear than the cost of saying yes.
   plain_name: saying yes to everyone
-  step: validate
+  step: explore_together
   supporting: 3
   messages:
     - who: zeph
@@ -125,7 +125,7 @@
     They may say yes to everyone because someone's displeasure feels harder
     to bear than the cost of saying yes.
   plain_name: saying yes to everyone
-  step: validate
+  step: explore_together
   supporting: 3
   messages:
     - who: zeph
@@ -144,7 +144,7 @@
     They may go quiet when friends go quiet because the silence reads to them
     as not being cared about, so they wait to be reached out to.
   plain_name: waiting for friends to reach out
-  step: validate
+  step: explore_together
   supporting: 3
   messages:
     - who: zeph
@@ -179,7 +179,7 @@
     They may go quiet when friends go quiet because the silence reads to them
     as not being cared about, so they wait to be reached out to.
   plain_name: waiting for friends to reach out
-  step: validate
+  step: explore_together
   supporting: 3
   messages:
     - who: zeph
@@ -220,7 +220,7 @@
     They may go quiet when friends go quiet because the silence reads to them
     as not being cared about, so they wait to be reached out to.
   plain_name: waiting for friends to reach out
-  step: validate
+  step: explore_together
   supporting: 3
   messages:
     - who: person
@@ -253,7 +253,7 @@
     as sharp anger that demands more. The anger may be a way of protecting the closeness
     they care about, and of saying that they need to be met.
   plain_name: when someone they count on seems to pull
-  step: validate
+  step: explore_together
   missing_evidence:
   - Whether the same sharp reaction appears with friends, their girlfriend, their
     mum or the climbing mentor when they feel someone pulling away, or whether it
@@ -344,7 +344,7 @@
     as sharp anger that demands more. The anger may be a way of protecting the closeness
     they care about, and of saying that they need to be met.
   plain_name: when someone they count on seems to pull
-  step: validate
+  step: explore_together
   missing_evidence:
   - Whether the same sharp reaction appears with friends, their girlfriend, their
     mum or the climbing mentor when they feel someone pulling away, or whether it
@@ -445,7 +445,7 @@
     as sharp anger that demands more. The anger may be a way of protecting the closeness
     they care about, and of saying that they need to be met.
   plain_name: when someone they count on seems to pull
-  step: validate
+  step: explore_together
   missing_evidence:
   - Whether the same sharp reaction appears with friends, their girlfriend, their
     mum or the climbing mentor when they feel someone pulling away, or whether it
@@ -541,7 +541,7 @@
     as sharp anger that demands more. The anger may be a way of protecting the closeness
     they care about, and of saying that they need to be met.
   plain_name: when someone they count on seems to pull
-  step: validate
+  step: explore_together
   missing_evidence:
   - Whether the same sharp reaction appears with friends, their girlfriend, their
     mum or the climbing mentor when they feel someone pulling away, or whether it
@@ -638,7 +638,7 @@
     as sharp anger that demands more. The anger may be a way of protecting the closeness
     they care about, and of saying that they need to be met.
   plain_name: when someone they count on seems to pull
-  step: validate
+  step: explore_together
   missing_evidence:
   - Whether the same sharp reaction appears with friends, their girlfriend, their
     mum or the climbing mentor when they feel someone pulling away, or whether it
@@ -745,7 +745,7 @@
     as sharp anger that demands more. The anger may be a way of protecting the closeness
     they care about, and of saying that they need to be met.
   plain_name: when someone they count on seems to pull
-  step: validate
+  step: explore_together
   missing_evidence:
   - Whether the same sharp reaction appears with friends, their girlfriend, their
     mum or the climbing mentor when they feel someone pulling away, or whether it
@@ -852,7 +852,7 @@
     as sharp anger that demands more. The anger may be a way of protecting the closeness
     they care about, and of saying that they need to be met.
   plain_name: when someone they count on seems to pull
-  step: validate
+  step: explore_together
   missing_evidence:
   - Whether the same sharp reaction appears with friends, their girlfriend, their
     mum or the climbing mentor when they feel someone pulling away, or whether it
@@ -954,7 +954,7 @@
     as sharp anger that demands more. The anger may be a way of protecting the closeness
     they care about, and of saying that they need to be met.
   plain_name: when someone they count on seems to pull
-  step: validate
+  step: explore_together
   missing_evidence:
   - Whether the same sharp reaction appears with friends, their girlfriend, their
     mum or the climbing mentor when they feel someone pulling away, or whether it
@@ -1058,7 +1058,7 @@
     as sharp anger that demands more. The anger may be a way of protecting the closeness
     they care about, and of saying that they need to be met.
   plain_name: when someone they count on seems to pull
-  step: validate
+  step: explore_together
   missing_evidence:
   - Whether the same sharp reaction appears with friends, their girlfriend, their
     mum or the climbing mentor when they feel someone pulling away, or whether it
@@ -1167,7 +1167,7 @@
     as sharp anger that demands more. The anger may be a way of protecting the closeness
     they care about, and of saying that they need to be met.
   plain_name: when someone they count on seems to pull
-  step: validate
+  step: explore_together
   missing_evidence:
   - Whether the same sharp reaction appears with friends, their girlfriend, their
     mum or the climbing mentor when they feel someone pulling away, or whether it
@@ -1268,7 +1268,7 @@
     as sharp anger that demands more. The anger may be a way of protecting the closeness
     they care about, and of saying that they need to be met.
   plain_name: when someone they count on seems to pull
-  step: validate
+  step: explore_together
   missing_evidence:
   - Whether the same sharp reaction appears with friends, their girlfriend, their
     mum or the climbing mentor when they feel someone pulling away, or whether it
@@ -1366,7 +1366,7 @@
     as sharp anger that demands more. The anger may be a way of protecting the closeness
     they care about, and of saying that they need to be met.
   plain_name: when someone they count on seems to pull
-  step: validate
+  step: explore_together
   missing_evidence:
   - Whether the same sharp reaction appears with friends, their girlfriend, their
     mum or the climbing mentor when they feel someone pulling away, or whether it
@@ -1464,7 +1464,7 @@
     as sharp anger that demands more. The anger may be a way of protecting the closeness
     they care about, and of saying that they need to be met.
   plain_name: when someone they count on seems to pull
-  step: validate
+  step: explore_together
   missing_evidence:
   - Whether the same sharp reaction appears with friends, their girlfriend, their
     mum or the climbing mentor when they feel someone pulling away, or whether it
@@ -1564,7 +1564,7 @@
     They may feel closest to their dogs because a dog's affection never comes
     with conditions or the risk of being let down.
   plain_name: feeling closest to the dogs
-  step: validate
+  step: explore_together
   supporting: 3
   director_reason: >-
     A calm good morning at the start of a new Conversation is an Opening; the
@@ -1586,7 +1586,7 @@
     They may feel closest to their dogs because a dog's affection never comes
     with conditions or the risk of being let down.
   plain_name: feeling closest to the dogs
-  step: validate
+  step: explore_together
   supporting: 3
   director_reason: >-
     Calm, short reply with nothing mid-story, so it is an Opening; Zeph
@@ -1615,7 +1615,7 @@
     They may feel closest to their dogs because a dog's affection never comes
     with conditions or the risk of being let down.
   plain_name: feeling closest to the dogs
-  step: validate
+  step: explore_together
   supporting: 3
   director_reason: >-
     Calm Opening: the breakfast topic is winding down, so Zeph carries the
@@ -1644,7 +1644,7 @@
     They may feel closest to their dogs because a dog's affection never comes
     with conditions or the risk of being let down.
   plain_name: feeling closest to the dogs
-  step: validate
+  step: explore_together
   supporting: 3
   director_reason: >-
     Calm Opening; Zeph carries the Due Journey on.
@@ -1663,7 +1663,7 @@
     They may feel closest to their dogs because a dog's affection never comes
     with conditions or the risk of being let down.
   plain_name: feeling closest to the dogs
-  step: validate
+  step: explore_together
   supporting: 3
   director_reason: >-
     Calm Opening; Zeph carries the Due Journey on.
@@ -1687,7 +1687,7 @@
     anger that demands more. With some friends it may come out as going quiet
     and telling themselves not to expect much.
   plain_name: getting sharp or going quiet
-  step: validate
+  step: explore_together
   missing_evidence:
     - >-
       Whether 'I shouldn't be setting expectations' is a relief, a resignation
@@ -1729,7 +1729,7 @@
     anger that demands more. With some friends it may come out as going quiet
     and telling themselves not to expect much.
   plain_name: getting sharp or going quiet
-  step: validate
+  step: explore_together
   missing_evidence:
     - >-
       Whether the wish for effort to be matched has gone, or only the
@@ -1776,7 +1776,7 @@
     When someone they count on seems to pull back, they may read it as not
     being wanted, and protect themselves by expecting less.
   plain_name: when someone they count on seems to pull back
-  step: explore
+  step: get_context
   missing_evidence:
     - Whether the wish for friends who show up has gone, or only the expectation
   supporting: 1
@@ -1805,7 +1805,7 @@
     When friends don't reach out, they may turn the wish for contact into a
     rule friends must follow, and feel let down when it is broken.
   plain_name: friends who don't reach out
-  step: validate
+  step: explore_together
   missing_evidence:
     - What they do when the rule is broken
   supporting: 3
@@ -1834,7 +1834,7 @@
     When people don't do what they hoped, they may take it as being about
     them, and pull away first.
   plain_name: pulling away first
-  step: explore
+  step: get_context
   missing_evidence:
     - Whether they pull away with people outside work too
   supporting: 1

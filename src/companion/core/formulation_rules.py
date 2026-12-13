@@ -20,7 +20,6 @@ from companion.core.platform_settings import (
 )
 
 FEWEST_SUPPORTING_TO_SHARE = 2
-FEWEST_SUPPORTING_FOR_SUPPORTED = 3
 FEWEST_BRUSH_OFFS_TO_HOLD_BACK = 2
 
 
@@ -232,8 +231,8 @@ def formulation_status(
         as revised and no supporting Observation is newer than that; or
         when its contradicting Observations outnumber its supporting ones.
         A Formulation set aside otherwise reopens as Hypothesised. Else
-        Supported and relevant when the User met all three Recognition
-        points and at least 3 Observations support it, Exploring when it was shared, and
+        Supported and relevant once the User became aware of it (no
+        Observation floor, ADR-0051), Exploring when it was shared, and
         Hypothesised otherwise.
     """
     if formulation.rejected_at is not None or formulation.merged_into_id is not None:
@@ -247,10 +246,7 @@ def formulation_status(
         return FormulationStatus.SET_ASIDE
     if formulation.status == FormulationStatus.SET_ASIDE:
         return FormulationStatus.HYPOTHESISED
-    if (
-        formulation.recognised_at is not None
-        and counts.supporting >= FEWEST_SUPPORTING_FOR_SUPPORTED
-    ):
+    if formulation.recognised_at is not None:
         return FormulationStatus.SUPPORTED_AND_RELEVANT
     if formulation.shared_at is not None:
         return FormulationStatus.EXPLORING

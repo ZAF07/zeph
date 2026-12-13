@@ -12,11 +12,11 @@ from companion.core.direction_rules import (
 from companion.core.journey_rules import understand_journey_for
 from companion.core.models import JourneyStepName, JourneyStepStatus
 from companion.core.stage_planner import RE_ANCHOR_NOTE
-from companion.core.understand_planner import EXPLORE_NOTE
+from companion.core.understand_planner import GET_CONTEXT_NOTE
 from tests.fakes import (
     director_answer,
+    journey_check_answer,
     stage_plan_answer,
-    step_check_answer,
     understanding_answer,
 )
 from tests.telegram_helpers import send_to_webhook, telegram_text_update
@@ -37,7 +37,7 @@ from tests.test_formulation_sharing import (
 from tests.test_journeys import World, world
 from tests.test_understand_stage_planner import (
     FITS,
-    at_validate,
+    at_explore_together,
     reply_told,
     step_status,
     stored_journey,
@@ -135,12 +135,12 @@ def test_a_short_reply_in_a_casual_chat_starts_explore_on_the_due_journey(
     assert DUE_NOTE not in journey_line(shown, YES_NAME)
     last = directions(world)[-1]
     assert (last["direction"], last["journey_id"]) == ("understand", due_id)
-    assert step_status(stored_journey(world, due_id), JourneyStepName.EXPLORE) == (
+    assert step_status(stored_journey(world, due_id), JourneyStepName.GET_CONTEXT) == (
         JourneyStepStatus.IN_PROGRESS
     )
     told = reply_told(world)
     assert "Ask who they lean on when work gets busy." in told
-    assert EXPLORE_NOTE in told
+    assert GET_CONTEXT_NOTE in told
     assert PULL_BACK_HYPOTHESIS not in told
     assert PLEASING_HYPOTHESIS not in told
 
@@ -209,7 +209,7 @@ def test_mid_story_and_upset_messages_stay_casual_while_a_journey_is_due(
     ]
     for call in world.chat_model.director_calls:
         assert DUE_NOTE in journey_line(call.history[0].text, PULL_BACK_NAME)
-    assert step_status(stored_journey(world, due_id), JourneyStepName.EXPLORE) == (
+    assert step_status(stored_journey(world, due_id), JourneyStepName.GET_CONTEXT) == (
         JourneyStepStatus.PENDING
     )
 
@@ -217,11 +217,11 @@ def test_mid_story_and_upset_messages_stay_casual_while_a_journey_is_due(
 def test_after_a_step_is_reached_no_journey_is_due_for_the_rest_of_it(
     world: World,
 ) -> None:
-    _, journey_id = at_validate(world)
+    _, journey_id = at_explore_together(world)
     unstarted_understand_journey(world, PULL_BACK_NAME, PULL_BACK_HYPOTHESIS, 1)
 
-    world.chat_model.script_step_check(
-        step_check_answer("recognised", FITS, "names a real moment")
+    world.chat_model.script_journey_check(
+        journey_check_answer("aware", FITS, "names a real moment")
     )
     chat(
         world,
@@ -229,9 +229,9 @@ def test_after_a_step_is_reached_no_journey_is_due_for_the_rest_of_it(
         director_answer("understand", number_of(world, journey_id), "An Opening."),
         stage_plan_answer("Ask for a moment it happened.", True),
     )
-    assert step_status(stored_journey(world, journey_id), JourneyStepName.VALIDATE) == (
-        JourneyStepStatus.REACHED
-    )
+    assert step_status(
+        stored_journey(world, journey_id), JourneyStepName.EXPLORE_TOGETHER
+    ) == (JourneyStepStatus.REACHED)
     chat(world, "haha yeah anyway", director_answer("casual", None, "Natural stop."))
 
     shown = director_sees(world)

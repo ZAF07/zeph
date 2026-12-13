@@ -47,10 +47,10 @@ def a_formulation(status: FormulationStatus) -> Formulation:
 
 def test_understand_steps_are_explore_share_validate_recognise() -> None:
     assert STEPS_BY_STAGE[JourneyStage.UNDERSTAND] == (
-        JourneyStepName.EXPLORE,
+        JourneyStepName.GET_CONTEXT,
         JourneyStepName.SHARE,
-        JourneyStepName.VALIDATE,
-        JourneyStepName.RECOGNISE,
+        JourneyStepName.EXPLORE_TOGETHER,
+        JourneyStepName.AWARE,
     )
 
 
@@ -68,7 +68,7 @@ def test_a_new_formulation_gets_an_understand_journey_at_explore() -> None:
     assert journey.formulation_id == formulation.id
     assert journey.status == JourneyStatus.ACTIVE
     step = next_step(journey)
-    assert step is not None and step.step == JourneyStepName.EXPLORE
+    assert step is not None and step.step == JourneyStepName.GET_CONTEXT
     assert all(step.status == JourneyStepStatus.PENDING for step in journey.steps)
 
 
@@ -76,17 +76,17 @@ def test_a_new_formulation_gets_an_understand_journey_at_explore() -> None:
     "status",
     [FormulationStatus.EXPLORING, FormulationStatus.SUPPORTED_AND_RELEVANT],
 )
-def test_a_shared_formulation_gets_an_understand_journey_at_validate(
+def test_a_shared_formulation_gets_an_understand_journey_at_explore_together(
     status: FormulationStatus,
 ) -> None:
     journey = understand_journey_for(a_formulation(status), NOW)
 
     assert journey is not None
     statuses = {step.step: step.status for step in journey.steps}
-    assert statuses[JourneyStepName.EXPLORE] == JourneyStepStatus.REACHED
+    assert statuses[JourneyStepName.GET_CONTEXT] == JourneyStepStatus.REACHED
     assert statuses[JourneyStepName.SHARE] == JourneyStepStatus.REACHED
     step = next_step(journey)
-    assert step is not None and step.step == JourneyStepName.VALIDATE
+    assert step is not None and step.step == JourneyStepName.EXPLORE_TOGETHER
 
 
 def test_a_set_aside_formulation_gets_no_understand_journey() -> None:

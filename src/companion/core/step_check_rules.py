@@ -1,16 +1,12 @@
 """Step Check rules: plain code, no model calls (ADR-0045).
 
-The Step Check model judges a step against its Admin-written Exit criteria.
-These functions read its verdict, keep it only when its quote is the User's
-own words, and apply it: Explore by code's "ready to share" rule, Share once
-the possible reason was sent, Validate as recognised, revised or rejected,
-and each Reflect step reached or, for Origins and Links, skipped. At
-Validate recognised and at Recognise it also reads the Recognition points
-met, each with its own quote. An Act step is reached or not (Pick a
+The Step Check model judges a Reflect or Act step against its Admin-written
+Exit criteria. These functions read its verdict, keep it only when its
+quote is the User's own words, and apply it: each Reflect step reached or,
+for Origins and Links, skipped. An Act step is reached or not (Pick a
 practice with the practice chosen, Plan with the plan agreed), and a Review
-gives its result; Conversation-end judging's own rules apply it. The
-Validate endings and the Recognition points are applied with
-`core/validate_rules.py`, as Conversation-end judging applies them too.
+gives its result; Conversation-end judging's own rules apply it. Understand
+states are moved by the Journey check instead (ADR-0051).
 """
 
 from collections.abc import Mapping, Sequence
@@ -18,7 +14,6 @@ from dataclasses import dataclass
 from datetime import datetime
 from uuid import uuid4
 
-from companion.core.formulation_rules import mark_shared
 from companion.core.journey_evidence import evidence_context_for
 from companion.core.journey_judging import (
     AgreedPlan,
@@ -32,14 +27,11 @@ from companion.core.models import (
     ChangePlan,
     ConversationMessage,
     EvidenceContext,
-    Formulation,
     Journey,
     JourneyStepName,
-    JourneyStepStatus,
     Reflection,
     StepCheckResult,
 )
-from companion.core.validate_rules import PointVerdict, read_points
 
 REACHED_OR_NOT = frozenset({StepCheckResult.REACHED, StepCheckResult.NOT_REACHED})
 REACHED_SKIPPED_OR_NOT = frozenset({*REACHED_OR_NOT, StepCheckResult.SKIPPED})
@@ -60,18 +52,6 @@ ACT_ANSWERS: Mapping[StepCheckResult, JourneyAnswer] = {
     StepCheckResult.UNSURE: JourneyAnswer.UNSURE,
 }
 RESULTS_BY_STEP: Mapping[JourneyStepName, frozenset[StepCheckResult]] = {
-    JourneyStepName.SHARE: frozenset(
-        {StepCheckResult.REACHED, StepCheckResult.NOT_REACHED}
-    ),
-    JourneyStepName.VALIDATE: frozenset(
-        {
-            StepCheckResult.RECOGNISED,
-            StepCheckResult.REVISED,
-            StepCheckResult.REJECTED,
-            StepCheckResult.NOT_REACHED,
-        }
-    ),
-    JourneyStepName.RECOGNISE: frozenset({StepCheckResult.NOT_REACHED}),
     JourneyStepName.MEANING: REACHED_OR_NOT,
     JourneyStepName.ORIGINS: REACHED_SKIPPED_OR_NOT,
     JourneyStepName.COSTS_AND_GAINS: REACHED_OR_NOT,
@@ -90,11 +70,9 @@ class StepVerdict:
     """What the Step Check model judged, read but not yet checked.
 
     Attributes:
-        result: Whether the step was reached, and for Validate how.
+        result: Whether the step was reached, and for a Review how.
         quote: The User's words it rests on; None for none given.
         note: One line on what the quote shows; None for none given.
-        points: The Recognition points it judged met in this
-            Conversation; read only at Validate recognised and at Recognise.
         practice: The name of the practice chosen, at Pick a practice; None
             for none.
         plan: The plan agreed, at Plan; None for none.
@@ -103,23 +81,8 @@ class StepVerdict:
     result: StepCheckResult
     quote: str | None
     note: str | None
-    points: tuple[PointVerdict, ...] = ()
     practice: str | None = None
     plan: AgreedPlan | None = None
-
-
-def needs_model_call(step: JourneyStepName) -> bool:
-    """Say whether the Step Check model judges a step.
-
-    Explore is judged by code's "ready to share" rule.
-
-    Args:
-        step: The step.
-
-    Returns:
-        True for Share, Validate, Recognise and every Reflect and Act step.
-    """
-    return step in RESULTS_BY_STEP
 
 
 def read_step_verdict(
@@ -127,42 +90,31 @@ def read_step_verdict(
 ) -> StepVerdict | None:
     """Read the Step Check model's answer.
 
-    At Recognise the result isn't read: the points alone decide it, so it
-    is always "not reached".
-
     Args:
         answer: The model's answer: JSON, maybe with prose or ```json marks
-            around it, with "result", "quote", "note", "points" and, for
-            Act steps, "practice" and "plan".
+            around it, with "result", "quote", "note" and, for Act steps,
+            "practice" and "plan".
         step: The step it judged.
         time_zone: The User's IANA time zone, for the plan's times.
 
     Returns:
-        The verdict, with the points read at Validate recognised and at
-        Recognise, the practice at Pick a practice and the plan at Plan;
-        None when it can't be read or gives a result the step doesn't
-        allow.
+        The verdict, with the practice at Pick a practice and the plan at
+        Plan; None when it can't be read or gives a result the step doesn't
+        allow (every Understand state included).
     """
     parsed = read_json_object(answer)
     if parsed is None:
         return None
-    if step == JourneyStepName.RECOGNISE:
-        result = StepCheckResult.NOT_REACHED
-    else:
-        try:
-            result = StepCheckResult(str(parsed.get("result")))
-        except ValueError:
-            return None
+    try:
+        result = StepCheckResult(str(parsed.get("result")))
+    except ValueError:
+        return None
     if result not in RESULTS_BY_STEP.get(step, frozenset()):
         return None
-    reads_points = (
-        step == JourneyStepName.RECOGNISE or result == StepCheckResult.RECOGNISED
-    )
     return StepVerdict(
         result=result,
         quote=read_text(parsed.get("quote")),
         note=read_text(parsed.get("note")),
-        points=read_points(parsed.get("points")) if reads_points else (),
         practice=(
             read_text(parsed.get("practice"))
             if step == JourneyStepName.PICK_A_PRACTICE
@@ -240,52 +192,6 @@ def evidence_for(
         word, so the verdict is refused.
     """
     return evidence_context_for(messages, verdict.quote, verdict.note, size)
-
-
-def explore_reached_if_ready(journey: Journey, ready: bool, now: datetime) -> Journey:
-    """Reach Explore once its Formulation is ready to share (code's rule).
-
-    Args:
-        journey: The Understand Journey.
-        ready: Whether its Formulation is ready to share now.
-        now: The current time.
-
-    Returns:
-        The Journey with Explore reached when it was open and the
-        Formulation is ready; as it was otherwise.
-    """
-    explore = step_of(journey, JourneyStepName.EXPLORE)
-    if not ready or explore.status in (
-        JourneyStepStatus.REACHED,
-        JourneyStepStatus.SKIPPED,
-    ):
-        return journey
-    return reach_step(journey, explore.id, now, None)
-
-
-def share_reached(
-    journey: Journey,
-    formulation: Formulation,
-    quote: str,
-    context: EvidenceContext | None,
-    now: datetime,
-) -> tuple[Journey, Formulation]:
-    """Apply Share reached: the possible reason was sent after they said yes.
-
-    Args:
-        journey: The Understand Journey.
-        formulation: Its Formulation.
-        quote: Their yes, in their own words.
-        context: The exchange around it and the note.
-        now: The current time.
-
-    Returns:
-        The Journey with Share reached, so Validate is next, and the
-        Formulation shared and Exploring (as it was if already shared).
-    """
-    share = step_of(journey, JourneyStepName.SHARE)
-    shared = mark_shared(formulation, now) or formulation
-    return reach_step(journey, share.id, now, quote, context), shared
 
 
 def apply_reflect_verdict(

@@ -1,11 +1,13 @@
-"""Rewriting a Formulation the User revised at Validate (ADR-0045, ADR-0050).
+"""Rewriting a Formulation the User revised in Explore it together (ADR-0051).
 
-The Step Check mid-Conversation and Journey judging at Conversation end both
-revise a Formulation this way, so a revised Validate moves the same way
-whichever judged it.
+The Journey check before planning and Journey judging at Conversation end
+both revise a Formulation this way, so a revise moves the same way whichever
+judged it. The talk stays in Explore it together: no second Get context and
+Share.
 """
 
 import logging
+from uuid import UUID
 
 from companion.core.formulations import FormulationKeeper
 from companion.core.journey_evidence import describe_evidence
@@ -17,7 +19,7 @@ from companion.core.models import (
     UserSnapshot,
 )
 from companion.core.ports import Clock, Repositories
-from companion.core.validate_rules import revised_in_place, revised_into_new
+from companion.core.understand_states import revised_in_place, revised_into_new
 
 logger = logging.getLogger(__name__)
 
@@ -49,15 +51,15 @@ class FormulationReviser:
         formulation: Formulation,
         quote: str,
         context: EvidenceContext | None,
-    ) -> None:
+    ) -> UUID | None:
         """Rewrite a revised Formulation at once and move its Journey.
 
         The same knowledge rewrites it, its evidence is reassessed and its
-        Journey goes back to Explore; other knowledge makes a new
-        Formulation with its own Understand Journey, and the old one is Set
-        aside as revised with its Journey ended. When the Formulation call
-        gives nothing usable, nothing changes and Validate stays open, so a
-        later check can try again.
+        Journey stays in Explore it together; other knowledge makes a new
+        Formulation, already shared, with its own Understand Journey at
+        Explore it together, and the old one is Set aside as revised with
+        its Journey ended. When the Formulation call gives nothing usable,
+        nothing changes, so a later check can try again.
 
         Args:
             snapshot: The User.
@@ -66,6 +68,10 @@ class FormulationReviser:
             quote: Their words saying what doesn't fit, found in their
                 messages; kept on the rewritten Formulation.
             context: The quote's exchange and note.
+
+        Returns:
+            The Understand Journey the talk carries on in: the same one, or
+            the new Formulation's; None when nothing changed.
         """
         revision = self._formulation_keeper.revise(
             snapshot,
@@ -74,21 +80,18 @@ class FormulationReviser:
         )
         if revision is None:
             logger.warning("A revised Formulation got no usable rewrite; left as is")
-            return
+            return None
         now = self._clock.now()
         with self._repositories.transaction() as transaction:
             repositories = transaction.repositories
             if revision.same_knowledge:
-                reopened, revised = revised_in_place(
-                    journey, revision.formulation, quote, now
-                )
+                revised = revised_in_place(revision.formulation, quote, now)
                 repositories.formulations.save_changes(
                     FormulationChanges(updated=(revised,))
                 )
                 repositories.formulations.reassess_evidence(revision.evidence)
                 repositories.formulations.update_statuses([revised])
-                repositories.journeys.save(reopened)
-                return
+                return journey.id
             into_new = revised_into_new(
                 journey, formulation, revision.formulation, quote, now
             )
@@ -98,3 +101,4 @@ class FormulationReviser:
             repositories.formulations.update_statuses([into_new.old])
             repositories.journeys.save(into_new.old_journey)
             repositories.journeys.save(into_new.new_journey)
+        return into_new.new_journey.id

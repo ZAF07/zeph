@@ -1,6 +1,6 @@
 # 01 — Understand states and the Journey check
 
-Status: ready-for-agent
+Status: in-progress
 Type: feature
 Track: A
 Blocked by: —
@@ -37,3 +37,16 @@ Out of this issue: Journey memory, Inconclusive, Moves, Director/Casual changes,
 - [ ] No `step_check` call is made on an Understand turn; Reflect still gets one (World test)
 - [ ] `docs/message-pipeline/README.md` and the prompt guide updated
 - [ ] `/run`: a scripted chat moves Get context → Share → Explore it together → Aware in the running backend; Model Call Log shows the check before the planner
+
+## Comments
+
+### Plan (13 Dec 2026, worktree `journey-check`)
+
+- `JourneyStepName`: `get_context`, `share`, `explore_together`, `aware` (values renamed). Migration 0189 maps `journey_steps.step` (and the step goal where it is still the old seed goal), `stage_plans.step` and the `step` values inside stored `eval_cases`; archives the stored Step Check eval cases at Share and Validate (the Step Check no longer judges Understand).
+- Exit criteria: new settings `exit_criteria_get_context`, `exit_criteria_explore_together`, `exit_criteria_aware`; `exit_criteria_share` is kept and reloaded unless edited. `exit_criteria_explore`, `_validate`, `_recognise` rows stay but code stops reading them.
+- New `core/journey_check.py` (behind a `JourneyChecker` port in `ports.py`) + pure `core/journey_check_rules.py`. Prompt/model/thinking settings `journey_check_*` (Sonnet), `ModelStep.JOURNEY_CHECK`, Dashboard label.
+- The Understand planner runs the check first. Allowed changes per state: Get context → `to_share`; Share → `shared` (their yes); Explore it together → `aware`, `revised`, `rejected`. Quote required except for `to_share`; any quote must be word for word.
+- `shared` is a yes: this turn's reply shares the reason; Share is reached and the Formulation marked shared in `record_after_reply`, only after the send.
+- Revised: same knowledge rewrites in place and the Journey stays at Explore it together; other knowledge makes a new Formulation (already shared) whose Journey starts at Explore it together. The reply right after names what didn't fit and offers the reworked reason.
+- Aware: Explore it together and Aware reached on their words, `recognised_at` set, Supported and relevant with no Observation floor (`formulation_status` drops the floor), Reflect Journey made, summary reply on the same turn (summary uses their Aware words, not Recognition points).
+- Retired for Understand: Step Check branch, planner `check_step_exit`, Recognition points (Recognition class, final sweep). Conversation-end judging's "recognised" at Explore it together applies Aware the same way (needed because the points gate is gone); its prompt is Track B's (06).

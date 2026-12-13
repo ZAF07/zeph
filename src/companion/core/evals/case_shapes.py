@@ -1930,7 +1930,7 @@ JOURNEY_JUDGING_SHAPE = FormShape(
                         ChoiceOption("costs_and_gains", "Costs and gains"),
                         ChoiceOption("links", "Links"),
                         ChoiceOption("what_i_see_now", "What I see now"),
-                        ChoiceOption("validate", "Validate"),
+                        ChoiceOption("explore_together", "Explore it together"),
                         ChoiceOption("review", "Act Review"),
                     ],
                     default="meaning",
@@ -2220,10 +2220,10 @@ CONVERSATION_DIRECTOR_SHAPE = FormShape(
 )
 
 UNDERSTAND_STEP_OPTIONS = [
-    ChoiceOption("explore", "Explore"),
+    ChoiceOption("get_context", "Get context"),
     ChoiceOption("share", "Share"),
-    ChoiceOption("validate", "Validate"),
-    ChoiceOption("recognise", "Recognise"),
+    ChoiceOption("explore_together", "Explore it together"),
+    ChoiceOption("aware", "Aware"),
 ]
 
 OPENING_OPTIONS = [
@@ -2282,7 +2282,7 @@ UNDERSTAND_STAGE_PLANNER_SHAPE = FormShape(
                     FieldKind.CHOICE,
                     required=True,
                     options=UNDERSTAND_STEP_OPTIONS,
-                    default="explore",
+                    default="get_context",
                 ),
                 text_list_field(
                     "missing_evidence",
@@ -2521,9 +2521,8 @@ STEP_CHECK_SHAPE = FormShape(
     [
         ShapeSection(
             "The step",
-            "A made-up Formulation whose Understand Journey is at Share or "
-            "Validate, or whose Reflect or Act Journey is at one step, and a "
-            "Conversation ending with the reply Zeph just sent.",
+            "A made-up Formulation whose Reflect or Act Journey is at one step, "
+            "and a Conversation ending with the reply Zeph just sent.",
             [
                 long_text_field(
                     "hypothesis",
@@ -2536,12 +2535,8 @@ STEP_CHECK_SHAPE = FormShape(
                     "The step the Step Check judges.",
                     FieldKind.CHOICE,
                     required=True,
-                    options=[
-                        *UNDERSTAND_STEP_OPTIONS[1:3],
-                        *REFLECT_STEP_OPTIONS,
-                        *ACT_STEP_OPTIONS,
-                    ],
-                    default="validate",
+                    options=[*REFLECT_STEP_OPTIONS, *ACT_STEP_OPTIONS],
+                    default="meaning",
                 ),
             ],
         ),

@@ -18,7 +18,6 @@ def test_the_new_settings_load_with_their_starting_values(
         "Reframe",
         "Offer a perspective",
     ]
-    assert '"check_step_exit"' in seeded_settings["understand_stage_planner_prompt"]
     assert '"result"' in seeded_settings["step_check_prompt"]
     assert seeded_settings["understand_stage_planner_model"]
     assert seeded_settings["step_check_model"]

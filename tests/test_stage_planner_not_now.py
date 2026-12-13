@@ -29,7 +29,7 @@ from tests.test_curiosity_pace_in_replies import send
 from tests.test_journeys import World, rows, take_step
 from tests.test_reflect_steps import ready
 from tests.test_understand_stage_planner import (
-    at_validate,
+    at_explore_together,
     latest_turn,
     planner_sees,
     say,
@@ -270,7 +270,7 @@ def opening(world: World) -> None:
 
 
 def test_the_understand_planner_is_told_the_directors_reason(world: World) -> None:
-    at_validate(world)
+    at_explore_together(world)
     opening(world)
 
     say(
@@ -290,7 +290,7 @@ def test_the_understand_planner_is_told_the_directors_reason(world: World) -> No
 def test_a_valid_not_now_goes_to_the_casual_planner_with_the_journey_held(
     world: World,
 ) -> None:
-    at_validate(world)
+    at_explore_together(world)
     opening(world)
 
     say(
@@ -317,7 +317,7 @@ def test_a_valid_not_now_goes_to_the_casual_planner_with_the_journey_held(
 
 
 def test_urgent_news_holds_the_journey_for_the_next_opening(world: World) -> None:
-    _, journey_id = at_validate(world)
+    _, journey_id = at_explore_together(world)
     opening(world)
 
     say(
@@ -338,7 +338,7 @@ def test_urgent_news_holds_the_journey_for_the_next_opening(world: World) -> Non
 def test_a_hold_back_with_no_reason_is_retried_then_goes_casual_and_is_logged(
     world: World,
 ) -> None:
-    _, journey_id = at_validate(world)
+    _, journey_id = at_explore_together(world)
     opening(world)
     held_back = stage_plan_answer(HOLDING_AIM, lead_move=None)
     world.chat_model.script_understand_stage_planner(held_back)
@@ -366,7 +366,7 @@ def test_a_hold_back_with_no_reason_is_retried_then_goes_casual_and_is_logged(
 
 
 def test_a_retry_that_moves_the_step_is_used(world: World) -> None:
-    at_validate(world)
+    at_explore_together(world)
     opening(world)
     world.chat_model.script_understand_stage_planner(
         stage_plan_answer(HOLDING_AIM, lead_move=None)

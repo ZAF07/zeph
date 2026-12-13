@@ -53,7 +53,7 @@ def test_the_understand_planner_may_offer_a_perspective_and_it_gets_an_outcome(
 
     keeper_saw = world.chat_model.move_outcome_keeping_calls[-1].history[0].text
     assert f"[1] {OFFER} (lead)" in keeper_saw
-    assert f"Journey step Explore; lead {OFFER};" in keeper_saw
+    assert f"Journey step Get context; lead {OFFER};" in keeper_saw
     [outcome] = rows(world, "SELECT move, role FROM move_outcomes")
     assert (outcome["move"], outcome["role"]) == (OFFER, "lead")
 

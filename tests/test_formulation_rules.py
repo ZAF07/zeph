@@ -246,8 +246,8 @@ def test_evidence_is_counted_by_stance_with_the_newest_of_each() -> None:
         ),
         (
             formulation(status=EXPLORING, shared_at=NOW, recognised_at=NOW),
-            counts(supporting=2),
-            EXPLORING,
+            counts(supporting=1),
+            SUPPORTED,
         ),
         (formulation(recognised_at=None), counts(supporting=9), HYPOTHESISED),
         (

@@ -36,10 +36,10 @@ def test_an_understand_journey_starts_at_explore_with_the_rest_skipped() -> None
     assert journey.status == JourneyStatus.ACTIVE
     statuses = {step.step: step.status for step in journey.steps}
     assert statuses == {
-        JourneyStepName.EXPLORE: JourneyStepStatus.IN_PROGRESS,
+        JourneyStepName.GET_CONTEXT: JourneyStepStatus.IN_PROGRESS,
         JourneyStepName.SHARE: JourneyStepStatus.SKIPPED,
-        JourneyStepName.VALIDATE: JourneyStepStatus.SKIPPED,
-        JourneyStepName.RECOGNISE: JourneyStepStatus.SKIPPED,
+        JourneyStepName.EXPLORE_TOGETHER: JourneyStepStatus.SKIPPED,
+        JourneyStepName.AWARE: JourneyStepStatus.SKIPPED,
     }
     step = next_step(journey)
     assert step is not None and ABOUT in step.goal
@@ -70,7 +70,7 @@ def test_an_understand_step_with_a_time_come_is_due_its_follow_up() -> None:
         journey,
         steps=tuple(
             replace(step, scheduled_at=NOW + timedelta(days=1))
-            if step.step == JourneyStepName.EXPLORE
+            if step.step == JourneyStepName.GET_CONTEXT
             else step
             for step in journey.steps
         ),
