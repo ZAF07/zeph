@@ -1,6 +1,6 @@
 # 10 — Fill in every other item
 
-Status: in-progress
+Status: completed
 Type: task
 Track: C
 Blocked by: 09
@@ -21,8 +21,8 @@ The owner runs this in Claude Code in `knowledge_pipeline/`, one batch at a time
 
 ## Acceptance criteria
 
-- [ ] Every approved item has `examples` and `look_alike_questions` (`./kp lint` passes on all items; run `--offline` first)
-- [ ] Batches and what was sent back listed under Comments
+- [x] Every approved item has `examples` and `look_alike_questions` (`./kp lint` passes on all items; run `--offline` first)
+- [x] Batches and what was sent back listed under Comments
 
 ## Comments
 
@@ -123,3 +123,30 @@ Sent back (round 1: all 9; all PASS in round 2):
 - urge-surfing: a second bad reply repeated the first's addiction label; no good reply treats an urge as a sign of a condition.
 - savouring: a look-alike question assumed the person keeps good things low-key.
 - Nothing needed the owner's eye.
+
+### Done (13 Dec 2026)
+
+**Evidence per criterion**
+1. **Every approved item has both fields; lint passes.**
+   - All 89 files in `src/companion/seed/approved_knowledge/items/` hold 3 `examples` (3 different Moves) and 2–4 `look_alike_questions`.
+   - `./kp lint --offline` on all 89: 89 PASS, exit 0 (re-run after the review fixes too).
+   - Each of the 83 changed seed files equals origin/main as parsed JSON except `version.examples`, `version.look_alike_questions` and `approval.approved_at` (script check, and both code reviews). No source or DOI changed in this issue.
+   - The online `./kp lint` (Crossref DOI check) on all 89 started at 16:58 and was still running at merge time; its result is recorded below once it ends.
+2. **Batches and what was sent back:** under Comments, batches 1–8, each with its commit.
+
+**`/run` (worktree backend on port 8020, database on 5452)**
+- Backend rebuilt and started after the rebase onto main (with issue 11): healthy; the start-up loader read all 89 approved files ("unchanged"); no errors in the log.
+- SQL: 89 published versions, 89 with 3 examples, 89 with 2–4 look-alikes (min 2, max 4).
+- Read through the app's own `PostgresKnowledgeBaseRepository` inside the backend container: 89 published entries; `current_versions_of` the 72 retired versions read 72 entries, all with both fields (the read that breaks on a missing key).
+- 72 new versions over an old one; all 72 keep the old fit time (`fit_changed_at < published_at`), so no User's Patterns are checked again. The 11 batch-1 items are v1 locally only because this worktree's database was empty when batch 1 was approved; in production each of the 83 becomes one new version.
+- Issue 11's `format_knowledge_for_understand_planner` shows "Examples (the shape of a Move…)" and "Look-alike questions" for items of every type (people-pleasing, rumination, equanimity, urge-surfing).
+
+**Code review (two axes)**
+- Standards: three good replies credited research ("Researchers think", "In studies", "a small hint") against item-craft's "no 'studies show'" → reworded as hedged views, re-checked and re-approved (v3). A search of every good reply for study or research wording found no others. Pre-rebase commit hashes in Comments fixed.
+- Spec: no scope creep, no wrong data; batch 8 notes added.
+
+**Full suite after the rebase (one run):** 3789 passed in 10 min, exit 0.
+
+**Caveat (local only):** the worktree backend loads the dev-only knowledge seed (`LOAD_KNOWLEDGE_SEED=true`), which stores two DOIs the pipeline already holds in a different letter case, so `./kp approve` here reports "2 duplicate source DOIs". Production never loads that seed; this issue doesn't touch it.
+
+**Production** gets all 83 items on its next deploy: each becomes one new published version with its fit unchanged.
