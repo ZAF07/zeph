@@ -41,7 +41,14 @@ OPEN_QUESTION_STARTS = ("what", "how", "where", "when", "which", "who")
 LINK_KINDS = {"pairs_with": "concept", "targets": "practice"}
 LINKED_TO_TYPES = ("construct", "mechanism")
 ORIGINS_AIMED_FOR = 2
-UNDERSTAND_MOVES = ("Explain", "Reframe", "Challenge", "Observe", "Synthesise", "Ask")
+UNDERSTAND_MOVES = (
+    "Explain",
+    "Reframe",
+    "Challenge",
+    "Observe",
+    "Synthesise",
+    "Get curious",
+)
 LITTLE_IS_KNOWN = "Little is known about how this develops"
 
 

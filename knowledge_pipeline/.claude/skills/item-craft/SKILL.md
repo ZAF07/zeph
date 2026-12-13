@@ -332,7 +332,7 @@ Exactly 3 entries. Each entry:
 
 | Part | Rule |
 |---|---|
-| `move` | One of the Understand Moves: `Explain`, `Reframe`, `Challenge`, `Observe`, `Synthesise`, `Ask`. Each example on a **different** Move. |
+| `move` | One of the Understand Moves: `Explain`, `Reframe`, `Challenge`, `Observe`, `Synthesise`, `Get curious` (how Zeph asks on a Journey; there is no "Ask"). The names match the Journey Moves in `../src/companion/seed/moves.yaml`. Each example on a **different** Move. |
 | `user` | A short line a person might really send, in everyday words. Each example in a **different situation** (work, family, partner, friends, health, money…). |
 | `good` | 6+ words. A reply that teaches the "why" plainly, in Zeph's voice. It **never names the idea unasked**, never breaks one of the item's `limitations`, and asks about their life only when that helps. |
 | `bad` | A reply showing a real failure: labelling them, lecturing, pinning the idea on them as fact, stating a fact the item doesn't hold, or asking what they already said. Never a straw man. |
@@ -343,7 +343,7 @@ Exactly 3 entries. Each entry:
 - **Examples show the shape, not the words.** Vary the situations so the planner doesn't copy a line.
 
 **From the calibration batch (13 Dec 2026).** The owner approved the six calibration items with no notes. The critic sent all six back in round 1 for the same few mistakes, so avoid them from the start:
-- **Every good reply teaches a "why", even on Ask or Challenge.** One plain clause from the item before the question ("Being sure of a no ahead of time can feel like protection…"). A bare question teaches nothing.
+- **Every good reply teaches a "why", even on Get curious or Challenge.** One plain clause from the item before the question ("Being sure of a no ahead of time can feel like protection…"). A bare question teaches nothing.
 - **Offer a reading, then check it.** Never state their motive or feeling as fact ("sorting it out alone felt safest"); say "for some people…", "I wonder if…", then ask. Leave room that the other person really did mean it.
 - **Don't add what they didn't say.** No feeling, number or detail beyond their line ("most of your day" when they said "40 times").
 - **No guessed gender.** In `why` lines and replies, a partner or friend the person names stays "them" unless the person said otherwise.

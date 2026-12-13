@@ -141,7 +141,7 @@
           "why": "The good reply points to what they noticed and asks; the bad one states a health fact the item does not hold."
         },
         {
-          "move": "Ask",
+          "move": "Get curious",
           "user": "Meditation never works for me.",
           "good": "That's worth knowing about you. What happened the times you tried it?",
           "bad": "You probably weren't doing it right.",
