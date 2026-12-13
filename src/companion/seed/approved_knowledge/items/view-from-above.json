@@ -175,6 +175,47 @@
         "why": "Researchers caution, untested, that the long view may add distress by showing years more of it; stay with support instead.",
         "fact_check_id": "FC-036"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "I froze in the middle of my presentation today. Everyone will remember this forever.",
+        "good": "That sounds like a rough moment to have in front of people. Right after something like this, it can fill the whole view when we're seeing it from right up close; looking at the same moment from further off may change how hard it hits, without pretending it didn't happen. How much room is it taking up for you right now?",
+        "bad": "Try imagining yourself floating high above the earth. From up there your presentation is a tiny speck.",
+        "why": "The good reply explains how closeness can make it fill the view and asks how big it feels; the bad one tells them to do the exercise and calls their worry tiny."
+      },
+      {
+        "move": "Reframe",
+        "user": "One person left a nasty review on my bakery's page and I've been stewing on it for three days.",
+        "good": "Three days is a long time to have one comment going round your head. One way to see it: a lot of the sting of praise and blame can sit in the weight we give it, and seen from further back it is one part of a much bigger picture. That may not be all of it, though; what's bothering you more, what it might do to the bakery, or what that one person thought?",
+        "bad": "That's just one person's opinion. A true Stoic wouldn't let it bother them.",
+        "why": "The good reply offers a wider view as one way to see it and leaves room for a real cost to the business; the bad one cites a tradition and asks them to switch the feeling off."
+      },
+      {
+        "move": "Observe",
+        "user": "Me and my brother had a massive row about Dad's birthday plans. Feels like the end of the world.",
+        "good": "I notice \"the end of the world\" in there, as if nothing exists past this row. Seeing it against a longer stretch of time, months or years from now, can bring out that it may pass, while the row and your brother still matter. What part of it feels like yours to do something about?",
+        "bad": "Honestly, it's only a birthday plan. You'll both have forgotten it in a year.",
+        "why": "The good reply names how total the row feels, sets it against a longer stretch of time while keeping it mattering, and ends on what is still theirs to do; the bad one shrinks the row and claims a fact the item doesn't hold."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What helps more when this comes up: checking whether one thought about it really holds up, stepping back to see the whole thing as part of something bigger, or a mix?",
+        "tells_apart_from": "Stoic \"examining impressions\""
+      },
+      {
+        "question": "What would shift it most for you: seeing what happened in a different light, seeing it from further away, or neither?",
+        "tells_apart_from": "cognitive reappraisal, in the sense of finding a new meaning for an event"
+      },
+      {
+        "question": "How do you usually handle it when it comes to mind: keep looking at it, try not to think about it at all, or a bit of both?",
+        "tells_apart_from": "avoidance"
+      },
+      {
+        "question": "What is the worry mostly about: what it could really cost you, like a job or a friendship, how it feels inside, or both?",
+        "tells_apart_from": "a real cost, like a job or a friendship, that deserves practical attention"
+      }
     ]
   },
   "links": {
@@ -1552,6 +1593,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T07:26:38.418542+00:00"
+    "approved_at": "2026-12-13T09:01:47.398115+00:00"
   }
 }

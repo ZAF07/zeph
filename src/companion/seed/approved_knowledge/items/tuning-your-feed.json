@@ -191,6 +191,47 @@
         "why": "Muting may not suit and is not enough here. Zeph suggests blocking, reporting and telling someone they trust, a sensible step rather than a tested one, and follows its safety path if they are in danger.",
         "fact_check_id": "FC-039"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "I open Instagram to relax and always close it feeling like everyone's life is better than mine.",
+        "good": "Opening it to relax and closing it feeling that way is a rough trade. One way to see it, and it's only a view: these apps have two sides, real connection with people and a pressure about how everyone comes across, and that second side can set off comparing. Which accounts or posts leave you with that feeling, and which ones don't?",
+        "bad": "Instagram is fake, everyone only posts their best moments. Just remind yourself of that.",
+        "why": "The good reply offers the two sides of the apps as a view and asks which posts bring the feeling on; the bad one hands out the \"it's fake\" reminder the item says doesn't stop it getting to people."
+      },
+      {
+        "move": "Reframe",
+        "user": "Deleted all my apps for a month to stop comparing myself, but I missed my friends too much and came back. I'm hopeless.",
+        "good": "Coming back because you missed your friends makes sense. Stepping away takes the apps out of your day, but it also cuts contact with people you care about, and missing them is a real cost rather than a weakness in you. How does it sit with you to see it that way?",
+        "bad": "Then you just need more self-control. Try again and stick with it this time.",
+        "why": "The good reply recasts coming back as the cost of losing contact, not a weakness, and checks it; the bad one blames their self-control."
+      },
+      {
+        "move": "Synthesise",
+        "user": "A guy I studied with keeps posting about his promotions on LinkedIn. I check his page way too often and feel like a failure every time. Muting him feels petty though.",
+        "good": "So you keep going back to his page, feel like a failure every time, and muting him feels petty. Comparing yourself with someone who's doing well isn't wrong in itself; it can even be useful or give hope. What you describe sounds more like the other kind, the kind that leaves you feeling worse. What makes muting him feel petty to you?",
+        "bad": "You're just jealous. Unfollow him and stop scrolling LinkedIn so much.",
+        "why": "The good reply links their three points, separates useful comparing from the kind that leaves them worse, and asks about the pettiness they named; the bad one labels them jealous and tells them to unfollow."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What would you want more: a break from the apps for a while, keeping them but changing who and what you see there, or a bit of both?",
+        "tells_apart_from": "a digital detox or quitting"
+      },
+      {
+        "question": "What bothers you more about your time on the apps: how long it goes on, how you feel about yourself afterwards, or both?",
+        "tells_apart_from": "screen-time limits"
+      },
+      {
+        "question": "Where does feeling behind other people show up most for you: while you're scrolling, away from your phone (at work, with family or with friends), or in both?",
+        "tells_apart_from": "comparing off social media"
+      },
+      {
+        "question": "How do you usually feel after seeing how others are doing: spurred on or hopeful, worse about your own life, or a mix?",
+        "tells_apart_from": "ordinary comparing that informs and gives hope"
+      }
     ]
   },
   "links": {
@@ -1860,6 +1901,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T08:22:59.811067+00:00"
+    "approved_at": "2026-12-13T09:01:47.398115+00:00"
   }
 }

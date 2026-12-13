@@ -67,3 +67,47 @@ Sent back (round 1: all 10; round 2: 5 PASS; round 3: the rest):
 - safety-behaviours: a fear assumed that the person hadn't stated (the user line now states it); every example had ended on the same question.
 - personalisation: "cancelled again" shrunk to one evening; a culture question that sent Zeph into the person's past (limitation 1).
 - Owner's notes: none. Flagged to the owner and kept: "common"/"often" in three replies that the critic judged the items hold.
+
+### Batch 4 — 12 concepts (standing approval; commit ada33538)
+
+akrasia, amor-fati, amour-propre, assent, authenticity, beginners-mind, communal-and-exchange, equanimity, eudaimonia, golden-mean, i-thou, ideal-self.
+
+Sent back (round 1: 11 of 12; akrasia passed; all PASS by round 2, eudaimonia round 3):
+- A thinker's view stated as fact or wrongly (assent: only the first jolt comes by itself; "for some people" hedge was wrong).
+- Look-alike questions that couldn't tell the two apart: beginners-mind's "openness to experience" dropped for limitation 10's "a fair reading of a real pattern"; i-thou's empathy question; equanimity's suppression question treated feeling less as the goal.
+- Examples that read as a ladder or a verdict (amor-fati: three ways of holding a past turn, "no rush" → "none of these is the one you should be at"; ideal-self ended on self-compassion's friend test → this item's own split).
+- Same kind of situation twice (eudaimonia: two weekend-with-friends scenes → one about comparison and approval).
+- Nothing needed the owner's eye.
+
+### Batch 5 — 12 concepts (standing approval; commit 9f00ab21)
+
+impermanence, kinds-of-desire, know-thyself, narrative-identity, non-attachment, not-self, second-arrow, servility-and-self-respect, solitude-and-loneliness, the-absurd, three-kinds-of-friendship, unconditional-self-acceptance.
+
+Sent back (round 1: 9 of 12; narrative-identity, know-thyself, second-arrow passed; all PASS by round 2, three-kinds-of-friendship by a one-line round 3 checked by hand):
+- kinds-of-desire: a third look-alike question added for the riskiest one, being short of money for rent, food or bills (limitation 1).
+- impermanence: an example too close to not_when ("nothing will ever get better") → an ordinary rough week; a question that pointed to a fixed self.
+- the-absurd: Nagel's look-alike reworded with the limitation's own words; all three replies had opened "One way of seeing it".
+- unconditional-self-acceptance: misquoted the person; two examples taught the same half of the reason.
+- Nothing needed the owner's eye.
+
+### Batch 6 — 9 practices (standing approval; commit 9857353f)
+
+affect-labelling, assertive-communication, behavioural-activation, behavioural-experiments, best-possible-self, body-scan, breathing-space, closeness-conversation, cognitive-reappraisal.
+
+Sent back (round 1: all 9; all PASS in round 2):
+- Replies crediting someone ("a mindfulness course founder", "some teachers", and a critic's own suggestion "people who teach speaking up") → plain "it's a view rather than something tested". Decided once, used across batches 6–8: no attributions inside replies.
+- A training's view stated as fact (assertive-communication); naming a feeling treated as "talking it all out" (affect-labelling, limitation 9).
+- breathing-space assumed what the person's app taught; two examples taught the same reason.
+- behavioural-activation keeps 2 look-alikes (the others are about the method, not the person's life).
+- Nothing needed the owner's eye.
+
+### Batch 7 — 9 practices (standing approval; commit 364ae3e8)
+
+decentering, evening-review, examining-impressions, gratitude-practice, if-then-plans, loving-kindness, mastery-experiences, musts-to-preferences, negative-visualisation.
+
+Sent back (round 1: 8 of 9; gratitude-practice passed; all PASS by round 2, evening-review by a one-line round 3 checked by hand):
+- Thinkers and traditions named in replies (Seneca, "the Stoics" ×2, "an old Buddhist view") → "one old view" / "one idea".
+- examining-impressions treated a real money worry as all imagined (limitation 5 / not_when) and borrowed the thought record's evidence-weighing move.
+- negative-visualisation now checks how raw a past loss still feels before using the idea (applicability); no example near a recent or expected loss.
+- musts-to-preferences named the "must" as the cause of panic, which the item forbids.
+- Nothing needed the owner's eye.
