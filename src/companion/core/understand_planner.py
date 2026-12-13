@@ -646,7 +646,9 @@ class UnderstandStagePlanner:
         plan that would make two question-led replies in a row on the
         Journey is asked for once more; if it still asks, the Brief tells
         the reply to ask nothing (`hold_to_one_question`). A plan whose Move
-        explains with no knowledge item is asked for once more; still with
+        explains with no knowledge item is asked for once more (except on
+        the reply that shares the possible reason after their yes, which is
+        built on the Formulation's own item); still with
         none, a Gap note is kept and the web searched once, and the plan is
         built on that source or, with nothing usable, explains nothing
         (`hold_to_knowledge`). The Model Call Log keeps whether it asked,
@@ -785,6 +787,7 @@ class UnderstandStagePlanner:
         if isinstance(form, HeldBack):
             return form
         ask_nothing = False
+        shares_reason = their_yes is not None and step.step == JourneyStepName.SHARE
         if form is not None:
             noted = with_waiting_notes(description, promised_topic, lead)
 
@@ -802,17 +805,21 @@ class UnderstandStagePlanner:
                 )
 
             checked = hold_to_one_question(ask_planner, noted, form, breaks, must_move)
-            form = hold_to_knowledge(
-                ask_planner,
-                noted,
-                checked.form,
-                moves,
-                must_move,
-                understanding.form.means,
-                lambda topic: self._log_gap_and_search_web(
-                    snapshot, recent, journey, step.id, topic
-                ),
-                lambda planned: not breaks(planned),
+            form = (
+                checked.form
+                if shares_reason
+                else hold_to_knowledge(
+                    ask_planner,
+                    noted,
+                    checked.form,
+                    moves,
+                    must_move,
+                    understanding.form.means,
+                    lambda topic: self._log_gap_and_search_web(
+                        snapshot, recent, journey, step.id, topic
+                    ),
+                    lambda planned: not breaks(planned),
+                )
             )
             ask_nothing = (
                 checked.shape.told_to_ask_nothing
@@ -835,7 +842,6 @@ class UnderstandStagePlanner:
                     knowledge_rule=form.knowledge_rule,
                 ),
             )
-        shares_reason = their_yes is not None and step.step == JourneyStepName.SHARE
         stage_plan = StagePlan(
             id=uuid4(),
             user_id=user_id,

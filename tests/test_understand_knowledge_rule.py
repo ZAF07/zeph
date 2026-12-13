@@ -16,7 +16,7 @@ from tests.telegram_helpers import owner_headers
 from tests.test_formulation_sharing import PLEASING_HYPOTHESIS
 from tests.test_journeys import World, end_now, rows, world
 from tests.test_understand_planner_questions import planner_shapes
-from tests.test_understand_stage_planner import at_validate, reply_told, say
+from tests.test_understand_stage_planner import at_explore_together, reply_told, say
 
 __all__ = ["world"]
 
@@ -52,7 +52,7 @@ def explains_with_no_item(topic: str | None = None) -> str:
 def test_an_explaining_plan_with_no_item_is_asked_again_and_the_second_is_used(
     world: World, web_search: FakeWebSearch
 ) -> None:
-    at_validate(world)
+    at_explore_together(world)
     world.chat_model.script_understand_stage_planner(explains_with_no_item())
 
     say(
@@ -82,7 +82,7 @@ def test_an_explaining_plan_with_no_item_is_asked_again_and_the_second_is_used(
 def test_still_no_item_writes_a_gap_note_and_plans_from_one_web_source(
     world: World, web_search: FakeWebSearch
 ) -> None:
-    _, journey_id = at_validate(world)
+    _, journey_id = at_explore_together(world)
     web_search.results = [SOURCE]
     world.chat_model.script_understand_stage_planner(
         explains_with_no_item(), explains_with_no_item(TOPIC)
@@ -128,7 +128,7 @@ def test_still_no_item_writes_a_gap_note_and_plans_from_one_web_source(
 def test_with_nothing_usable_from_the_web_the_reply_explains_nothing(
     world: World, web_search: FakeWebSearch, limit_used_up: bool
 ) -> None:
-    at_validate(world)
+    at_explore_together(world)
     if limit_used_up:
         web_search.results = [SOURCE]
         response = world.client.patch(
@@ -161,7 +161,7 @@ def test_with_nothing_usable_from_the_web_the_reply_explains_nothing(
 def test_an_asking_plan_with_no_item_passes(
     world: World, web_search: FakeWebSearch
 ) -> None:
-    at_validate(world)
+    at_explore_together(world)
 
     say(
         world,
@@ -180,7 +180,7 @@ def test_an_asking_plan_with_no_item_passes(
 def test_right_after_a_question_the_reply_only_acknowledges(
     world: World, web_search: FakeWebSearch
 ) -> None:
-    at_validate(world)
+    at_explore_together(world)
     say(
         world,
         "I told them how I felt",
