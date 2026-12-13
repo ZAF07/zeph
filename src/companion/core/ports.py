@@ -2045,6 +2045,17 @@ class FormulationRepository(Protocol):
         """
         ...
 
+    def list_evidence(self, user_id: UUID) -> list[FormulationEvidence]:
+        """List every evidence link of a User's Formulations, with its reasoning.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            Their links, oldest first.
+        """
+        ...
+
     def save_changes(self, changes: FormulationChanges) -> None:
         """Save what one Formulation call changed, all of it or none.
 

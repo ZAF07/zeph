@@ -12,6 +12,7 @@ from datetime import datetime, timedelta
 from uuid import UUID, uuid4
 
 from companion.core.check_in_decision import REFUSED_CHECK_IN_RETRY_GAP
+from companion.core.formulation_rules import hypothesis_with_scope
 from companion.core.journey_rules import STEP_NAMES
 from companion.core.models import (
     CheckInSettings,
@@ -148,7 +149,9 @@ def new_follow_up(
         user_id=journey.user_id,
         journey_step_id=step.id,
         covered=describe_covered(
-            journey, step, formulation.hypothesis if formulation else None
+            journey,
+            step,
+            hypothesis_with_scope(formulation) if formulation else None,
         ),
         decided_at=decided_at,
         message=message,

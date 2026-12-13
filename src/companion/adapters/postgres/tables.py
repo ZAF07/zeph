@@ -831,6 +831,16 @@ formulations = Table(
     Column("revised_because", Text, nullable=False, server_default=""),
     Column("set_aside_revised_at", DateTime(timezone=True)),
     Column("recognition_summed_up_at", DateTime(timezone=True)),
+    Column("scope", Text, nullable=False, server_default=""),
+    Column(
+        "merged_into_id",
+        Uuid,
+        ForeignKey(
+            "formulations.id",
+            name="fk_formulations_merged_into_id",
+            ondelete="SET NULL",
+        ),
+    ),
     Column("created_at", DateTime(timezone=True), nullable=False),
     Column("updated_at", DateTime(timezone=True), nullable=False),
     CheckConstraint(

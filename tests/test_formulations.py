@@ -82,10 +82,18 @@ def publish_pleasing_and_avoidance(
 
 
 def formulation_answer(
-    formulation: dict[str, Any] | None, *competing: dict[str, Any]
+    formulation: dict[str, Any] | None,
+    *competing: dict[str, Any],
+    adds_to: int | None = None,
 ) -> str:
     """Build the JSON the Formulation model answers with."""
-    return json.dumps({"formulation": formulation, "competing": list(competing)})
+    return json.dumps(
+        {
+            "formulation": formulation,
+            "competing": list(competing),
+            **({"adds_to": adds_to} if adds_to is not None else {}),
+        }
+    )
 
 
 def proposed(
@@ -93,12 +101,14 @@ def proposed(
     evidence: dict[int, str] | None = None,
     hypothesis: str = PLEASING_HYPOTHESIS,
     plain_name: str | None = None,
+    scope: str | None = None,
 ) -> dict[str, Any]:
     """Build a Formulation as the model writes it."""
     return {
         "knowledge": knowledge,
         "hypothesis": hypothesis,
         **({"plain_name": plain_name} if plain_name is not None else {}),
+        **({"scope": scope} if scope is not None else {}),
         "reasoning": "Both times someone asked for more and they kept quiet.",
         "evidence": [
             {"observation": number, "stance": stance, "reasoning": "Their words."}
@@ -114,8 +124,8 @@ def stored_formulations(engine: Engine) -> list[dict[str, Any]]:
     with engine.connect() as connection:
         rows = connection.execute(
             text(
-                "SELECT f.id, f.hypothesis, f.reasoning, f.status, "
-                "f.missing_evidence, f.exploration_questions, "
+                "SELECT f.id, f.hypothesis, f.reasoning, f.status, f.scope, "
+                "f.plain_name, f.missing_evidence, f.exploration_questions, "
                 "f.knowledge_version_id, p.name AS pattern_name, "
                 "i.name AS knowledge_name, v.status::text AS version_status "
                 "FROM formulations f "
@@ -233,12 +243,17 @@ def test_a_conversation_end_writes_a_hypothesised_formulation_grounded_in_knowle
         scheduler,
         seeded_settings,
         formulation_answer(
-            proposed(knowledge=1, evidence={1: "supports", 2: "unclear"})
+            proposed(
+                knowledge=1,
+                evidence={1: "supports", 2: "unclear"},
+                scope="at work and with their sister",
+            )
         ),
     )
 
     [formulation] = stored_formulations(engine)
     assert formulation["status"] == "hypothesised"
+    assert formulation["scope"] == "at work and with their sister"
     assert formulation["hypothesis"] == PLEASING_HYPOTHESIS
     assert formulation["pattern_name"] == "Goes along, says nothing"
     assert formulation["knowledge_version_id"] == pleasing
@@ -1036,7 +1051,8 @@ def store_open_formulations(engine: Engine, version_id: UUID, count: int) -> Non
     with engine.begin() as connection:
         user_id = connection.execute(text("SELECT id FROM users")).scalar_one()
         for number in range(count):
-            pattern_id, now = uuid4(), datetime(2026, 11, 1, tzinfo=UTC)
+            pattern_id = uuid4()
+            now = datetime(2026, 11, 1, tzinfo=UTC) + timedelta(minutes=number)
             connection.execute(
                 text(
                     "INSERT INTO patterns (id, user_id, name, description, "
@@ -1099,6 +1115,68 @@ def test_a_user_with_five_open_formulations_still_gets_a_new_one(
     hypotheses = [item["hypothesis"] for item in stored_formulations(engine)]
     assert len(hypotheses) == 6
     assert PLEASING_HYPOTHESIS in hypotheses
+    assert pattern_checked_at(engine, "Goes along, says nothing") is not None
+    [call] = chat_model.formulation_calls
+    assert "[5] an older hypothesis 4: An older hypothesis 4 Scope: not written" in (
+        call.history[0].text
+    )
+
+
+def test_a_first_formulation_matching_another_patterns_open_one_adds_to_it(
+    client: TestClient,
+    engine: Engine,
+    auth_verifier: FakeAuthVerifier,
+    chat_channel: FakeChatChannel,
+    chat_model: ScriptedChatModel,
+    embedder: FakeEmbedder,
+    clock: FakeClock,
+    scheduler: FakeScheduler,
+    seeded_settings: dict[str, Any],
+) -> None:
+    connect_telegram(client, auth_verifier, chat_channel)
+    pleasing, _ = publish_pleasing_and_avoidance(engine, embedder)
+    store_open_formulations(engine, pleasing, 2)
+    with engine.begin() as connection:
+        connection.execute(
+            text(
+                "UPDATE formulations SET scope = 'their friend group' "
+                "WHERE hypothesis = 'An older hypothesis 1'"
+            )
+        )
+
+    have_two_conversations(
+        client,
+        chat_model,
+        clock,
+        scheduler,
+        seeded_settings,
+        formulation_answer(
+            proposed(
+                knowledge=None,
+                hypothesis=PLEASING_HYPOTHESIS,
+                plain_name="going along with friends",
+                scope="their friend group, and at work",
+            ),
+            adds_to=2,
+        ),
+    )
+
+    [call] = chat_model.formulation_calls
+    assert "[2] an older hypothesis 1: An older hypothesis 1 Scope: their friend " in (
+        call.history[0].text
+    )
+    by_pattern = {item["pattern_name"]: item for item in stored_formulations(engine)}
+    assert set(by_pattern) == {"Older Pattern 0", "Older Pattern 1"}
+    assert by_pattern["Older Pattern 0"]["hypothesis"] == "An older hypothesis 0"
+    added_to = by_pattern["Older Pattern 1"]
+    assert added_to["hypothesis"] == PLEASING_HYPOTHESIS
+    assert added_to["plain_name"] == "going along with friends"
+    assert added_to["scope"] == "their friend group, and at work"
+    assert added_to["knowledge_version_id"] == pleasing
+    assert stored_formulation_evidence(engine) == [
+        (PLEASING_HYPOTHESIS, "I stayed late and said nothing", "supports"),
+        (PLEASING_HYPOTHESIS, "I said yes like always", "supports"),
+    ]
     assert pattern_checked_at(engine, "Goes along, says nothing") is not None
 
 

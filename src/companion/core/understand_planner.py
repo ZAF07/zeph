@@ -29,6 +29,7 @@ from companion.core.direction_rules import (
 from companion.core.formulation_rules import (
     count_evidence_by_formulation,
     counts_for,
+    hypothesis_with_scope,
     ready_to_share,
 )
 from companion.core.journey_evidence import WITH_CONTEXT
@@ -256,7 +257,7 @@ def describe_formulation_for_stage(
         + [f"- Recognition point not yet shown: {point}" for point in points_missing]
     )
     return (
-        f"The possible reason: {formulation.hypothesis}\n"
+        f"The possible reason: {hypothesis_with_scope(formulation)}\n"
         f"How the evidence leads there: {formulation.reasoning}\n"
         f"Observations from their own words: {supporting} support it, "
         f"{contradicting} go against it.\n\n"
@@ -483,7 +484,7 @@ def understand_reply_brief(
     else:
         lines.append(
             "The possible reason, to offer only as a possibility, never as a fact "
-            f"or a diagnosis: {formulation.hypothesis}"
+            f"or a diagnosis: {hypothesis_with_scope(formulation)}"
         )
     if ask_nothing:
         lines.append(ASK_NOTHING_NOTE)

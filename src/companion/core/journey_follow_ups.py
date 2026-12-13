@@ -11,6 +11,7 @@ import logging
 from datetime import datetime
 
 from companion.core.act_steps import describe_goal, describe_plan
+from companion.core.formulation_rules import hypothesis_with_scope
 from companion.core.journey_evidence import WITH_CONTEXT, describe_evidence
 from companion.core.journey_follow_up_rules import (
     HoldForPause,
@@ -110,7 +111,9 @@ def describe_follow_up(
         f"When they agreed to come back to it: {agreed}",
     ]
     if formulation is not None:
-        lines.append(f"The possible reason they recognised: {formulation.hypothesis}")
+        lines.append(
+            f"The possible reason they recognised: {hypothesis_with_scope(formulation)}"
+        )
     lines.append(
         f"The step: {journey.stage.value.capitalize()}, {STEP_NAMES[step.step]}. "
         f"Its goal: {step.goal}"

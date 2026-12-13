@@ -12,7 +12,11 @@ from dataclasses import replace
 from datetime import datetime
 from uuid import UUID
 
-from companion.core.formulation_rules import EvidenceCounts, formulation_status
+from companion.core.formulation_rules import (
+    EvidenceCounts,
+    formulation_status,
+    hypothesis_with_scope,
+)
 from companion.core.journey_evidence import WITH_CONTEXT, describe_evidence
 from companion.core.journey_rules import reach_step, step_of
 from companion.core.models import (
@@ -221,7 +225,7 @@ def summary_aim(
         "a few lines, in their terms and using their words, not Zeph's: what it "
         "is, where it shows up in their life and what it does to what they do, "
         "think or feel.",
-        f"The possible reason it is about: {formulation.hypothesis}",
+        f"The possible reason it is about: {hypothesis_with_scope(formulation)}",
         f"Their words, {WITH_CONTEXT}:\n{words}",
         "Tell them it is now on their Dashboard, on Home, so they can come back to it.",
     ]

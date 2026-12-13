@@ -38,7 +38,10 @@ from companion.core.direction_rules import (
     describe_drift_for_planner,
     journey_name,
 )
-from companion.core.formulation_rules import count_evidence_by_formulation
+from companion.core.formulation_rules import (
+    count_evidence_by_formulation,
+    hypothesis_with_scope,
+)
 from companion.core.journey_evidence import WITH_CONTEXT
 from companion.core.journey_rules import (
     EXIT_CRITERIA_SETTINGS,
@@ -315,7 +318,7 @@ def describe_for_act_planner(
     earlier_lines = "\n".join(format_earlier_stage_plan(plan) for plan in earlier)
     notes_part = f"{step_notes}\n" if step_notes else ""
     reason = (
-        f"The possible reason it is about: {formulation.hypothesis}"
+        f"The possible reason it is about: {hypothesis_with_scope(formulation)}"
         if formulation is not None
         else "The possible reason it is about: none; they asked for practices."
     )
@@ -420,7 +423,9 @@ def act_reply_brief(
         f"This reply's aim: {form.step_aim}",
     ]
     if formulation is not None:
-        lines.append(f"The possible reason they recognised: {formulation.hypothesis}")
+        lines.append(
+            f"The possible reason they recognised: {hypothesis_with_scope(formulation)}"
+        )
     if re_anchor is not None:
         lines.append(re_anchor)
     if inviting:

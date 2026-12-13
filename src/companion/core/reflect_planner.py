@@ -21,6 +21,7 @@ from datetime import datetime
 from uuid import UUID, uuid4
 
 from companion.core.direction_rules import DriftAction, describe_drift_for_planner
+from companion.core.formulation_rules import hypothesis_with_scope
 from companion.core.journey_evidence import WITH_CONTEXT
 from companion.core.journey_rules import (
     EXIT_CRITERIA_SETTINGS,
@@ -134,7 +135,7 @@ def describe_recognised_formulation(formulation: Formulation) -> str:
         The possible reason and how the evidence leads there.
     """
     return (
-        f"The possible reason they recognised: {formulation.hypothesis}\n"
+        f"The possible reason they recognised: {hypothesis_with_scope(formulation)}\n"
         f"How the evidence leads there: {formulation.reasoning}"
     )
 
@@ -265,7 +266,7 @@ def reflect_reply_brief(
         f'What this reply is for: the Reflect Journey on "{name}", step '
         f"{STEP_NAMES[step]}. The step's goal: {STEP_GOALS[step]}",
         f"This reply's aim: {form.step_aim}",
-        f"The possible reason they recognised: {formulation.hypothesis}",
+        f"The possible reason they recognised: {hypothesis_with_scope(formulation)}",
     ]
     if step in STEP_GUIDANCE:
         lines.append(STEP_GUIDANCE[step])

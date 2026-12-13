@@ -202,6 +202,21 @@ def is_open(formulation: Formulation) -> bool:
     return formulation.status != FormulationStatus.SET_ASIDE
 
 
+def hypothesis_with_scope(formulation: Formulation) -> str:
+    """Write a Formulation's hypothesis with its Scope, as a model reads it.
+
+    Args:
+        formulation: The Formulation.
+
+    Returns:
+        Its hypothesis, then where in their life it applies when a Scope
+        is written.
+    """
+    if not formulation.scope:
+        return formulation.hypothesis
+    return f"{formulation.hypothesis} (Where in their life: {formulation.scope})"
+
+
 def formulation_status(
     formulation: Formulation, counts: EvidenceCounts
 ) -> FormulationStatus:
@@ -212,7 +227,8 @@ def formulation_status(
         counts: Its evidence, added up.
 
     Returns:
-        Set aside when the User rejected it, for good; when it was Set aside
+        Set aside when the User rejected it or it was merged into another,
+        for good; when it was Set aside
         as revised and no supporting Observation is newer than that; or
         when its contradicting Observations outnumber its supporting ones.
         A Formulation set aside otherwise reopens as Hypothesised. Else
@@ -220,7 +236,7 @@ def formulation_status(
         points and at least 3 Observations support it, Exploring when it was shared, and
         Hypothesised otherwise.
     """
-    if formulation.rejected_at is not None:
+    if formulation.rejected_at is not None or formulation.merged_into_id is not None:
         return FormulationStatus.SET_ASIDE
     if formulation.set_aside_revised_at is not None and (
         counts.newest_supporting_at is None
@@ -517,7 +533,8 @@ def list_work(
 ) -> list[FormulationWork]:
     """List every Formulation call a User's evidence asks for.
 
-    A Formulation the User didn't reject is updated when its Pattern has
+    A Formulation the User didn't reject, and not merged into another, is
+    updated when its Pattern has
     Observations it hasn't assessed. A Pattern with no such Formulation,
     and not Faded, is looked at for a first one when it has never been
     looked at, when it got Observations since, or when knowledge was
@@ -548,7 +565,9 @@ def list_work(
         to_update = [
             formulation
             for formulation in formulations
-            if formulation.pattern_id == pattern.id and formulation.rejected_at is None
+            if formulation.pattern_id == pattern.id
+            and formulation.rejected_at is None
+            and formulation.merged_into_id is None
         ]
         for formulation in to_update:
             seen = assessed_by_formulation.get(formulation.id, set())

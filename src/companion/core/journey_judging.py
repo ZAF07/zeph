@@ -31,7 +31,7 @@ from companion.core.change_plan_rules import (
     with_try,
 )
 from companion.core.formulation_revision import FormulationReviser
-from companion.core.formulation_rules import mark_shared
+from companion.core.formulation_rules import hypothesis_with_scope, mark_shared
 from companion.core.formulations import FormulationKeeper
 from companion.core.gap_notes import describe_gap_notes_for
 from companion.core.journey_evidence import WITH_CONTEXT, evidence_context_for
@@ -344,7 +344,7 @@ def describe_item(
         criteria (at Validate with the Recognition points).
     """
     about = (
-        f", on the possible reason: {item.formulation.hypothesis}"
+        f", on the possible reason: {hypothesis_with_scope(item.formulation)}"
         if item.formulation
         else ""
     )

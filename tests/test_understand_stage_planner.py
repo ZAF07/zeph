@@ -168,7 +168,7 @@ def test_the_director_picks_understand_and_the_planner_sees_only_its_stage(
             type="mechanism",
         ),
     )
-    _, journey_id = understand_journey(world)
+    _, journey_id = understand_journey(world, scope="their manager, not their team")
     send(
         world.client,
         world.chat_model,
@@ -199,6 +199,7 @@ def test_the_director_picks_understand_and_the_planner_sees_only_its_stage(
     assert STEP_GOALS[JourneyStepName.EXPLORE] in shown
     assert world.seeded_settings["exit_criteria_explore"] in shown
     assert PLEASING_HYPOTHESIS in shown
+    assert "Where in their life: their manager, not their team" in shown
     assert MISSING_EVIDENCE in shown
     assert "Fear of conflict (mechanism, knowledge version " in shown
     assert "Weekend guilt" not in shown

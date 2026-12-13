@@ -25,6 +25,7 @@ from uuid import UUID
 from companion.core.act_planner import open_act_journey
 from companion.core.act_steps import ActStepReader
 from companion.core.formulation_revision import FormulationReviser
+from companion.core.formulation_rules import hypothesis_with_scope
 from companion.core.formulations import FormulationKeeper
 from companion.core.journey_evidence import WITH_CONTEXT
 from companion.core.journey_judging import (
@@ -129,6 +130,9 @@ def describe_for_step_check(
     """
     transcript = to_transcript_lines(messages, snapshot.user.time_zone)
     act_part = f"{act_section}\n\n" if act_section else ""
+    possible_reason = (
+        hypothesis_with_scope(formulation) if formulation is not None else "none"
+    )
     points_section = (
         f"{describe_points(points, formulation)}\n\n"
         if step in POINT_STEPS and formulation is not None
@@ -145,8 +149,7 @@ def describe_for_step_check(
         f"Its goal: {STEP_GOALS[step]}\n"
         f"Its Exit criteria:\n"
         f"{snapshot.settings.get(EXIT_CRITERIA_SETTINGS[step])}\n\n"
-        f"The possible reason it is about: "
-        f"{formulation.hypothesis if formulation is not None else 'none'}\n\n"
+        f"The possible reason it is about: {possible_reason}\n\n"
         f"What they said at earlier steps, in their own words, {WITH_CONTEXT}:\n"
         f"{describe_steps_so_far(journey)}\n\n"
         f"{points_section}"

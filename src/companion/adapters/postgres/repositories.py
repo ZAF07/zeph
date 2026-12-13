@@ -7137,6 +7137,8 @@ def _to_formulation(row: Row[Any]) -> Formulation:
         set_aside_revised_at=row.set_aside_revised_at,
         recognition_summed_up_at=row.recognition_summed_up_at,
         revised_because=row.revised_because,
+        scope=row.scope,
+        merged_into_id=row.merged_into_id,
     )
 
 
@@ -7695,6 +7697,35 @@ class PostgresFormulationRepository:
             for row in rows
         ]
 
+    def list_evidence(self, user_id: UUID) -> list[FormulationEvidence]:
+        """List every evidence link of a User's Formulations, with its reasoning.
+
+        Args:
+            user_id: The User's ID.
+
+        Returns:
+            Their links, oldest first.
+        """
+        statement = (
+            select(formulation_evidence)
+            .select_from(formulation_evidence.join(formulations))
+            .where(formulations.c.user_id == user_id)
+            .order_by(formulation_evidence.c.created_at, formulation_evidence.c.id)
+        )
+        with self._database.connect() as connection:
+            rows = connection.execute(statement).all()
+        return [
+            FormulationEvidence(
+                id=row.id,
+                formulation_id=row.formulation_id,
+                observation_id=row.observation_id,
+                stance=EvidenceStance(row.stance),
+                reasoning=row.reasoning,
+                created_at=row.created_at,
+            )
+            for row in rows
+        ]
+
     def save_changes(self, changes: FormulationChanges) -> None:
         """Save what one Formulation call changed, all of it or none.
 
@@ -7748,6 +7779,7 @@ class PostgresFormulationRepository:
                         missing_evidence=list(formulation.missing_evidence),
                         exploration_questions=list(formulation.exploration_questions),
                         plain_name=formulation.plain_name,
+                        scope=formulation.scope,
                         revised_at=formulation.revised_at,
                         revised_because=formulation.revised_because,
                         updated_at=formulation.updated_at,
@@ -7823,6 +7855,7 @@ class PostgresFormulationRepository:
                         revised_because=formulation.revised_because,
                         set_aside_revised_at=formulation.set_aside_revised_at,
                         recognition_summed_up_at=(formulation.recognition_summed_up_at),
+                        merged_into_id=formulation.merged_into_id,
                         updated_at=formulation.updated_at,
                     )
                 )
