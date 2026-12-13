@@ -342,6 +342,14 @@ Exactly 3 entries. Each entry:
 - **No new facts.** A good reply says nothing the item's definition, explanation, mechanism or claims don't already hold. No numbers, no "studies show".
 - **Examples show the shape, not the words.** Vary the situations so the planner doesn't copy a line.
 
+**From the calibration batch (13 Dec 2026).** The owner approved the six calibration items with no notes. The critic sent all six back in round 1 for the same few mistakes, so avoid them from the start:
+- **Every good reply teaches a "why", even on Ask or Challenge.** One plain clause from the item before the question ("Being sure of a no ahead of time can feel like protection…"). A bare question teaches nothing.
+- **Offer a reading, then check it.** Never state their motive or feeling as fact ("sorting it out alone felt safest"); say "for some people…", "I wonder if…", then ask. Leave room that the other person really did mean it.
+- **Don't add what they didn't say.** No feeling, number or detail beyond their line ("most of your day" when they said "40 times").
+- **No guessed gender.** In `why` lines and replies, a partner or friend the person names stays "them" unless the person said otherwise.
+- **Look-alike questions offer both sides evenly.** Not "Who else do you…" (assumes the pattern), not "…or do you also…" (leans to one answer), not evidence in one direction only ("what else has she done that shows…"). Each answer must point to a different idea; check the item's own indicators don't make every answer point to this one.
+- **Start a question with "What is…" or "What's…"**: both pass lint.
+
 Good:
 ```json
 {"move": "Explain", "user": "When she wants to talk about us I just go quiet. I need space.", "good": "A lot of people feel that pull when someone gets close: part of you tenses and wants room, as if leaning in is risky. What happens in you right when she starts that talk?", "bad": "That sounds like avoidant attachment.", "why": "The good reply teaches the why from the item and asks about their life; the bad one labels them."}
