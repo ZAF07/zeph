@@ -833,3 +833,11 @@ Checked read-only on 13 Dec 2026 (12:30 SGT, Asia/Singapore): prod is at 0188 an
 Code does the rest whatever the prompt says: the planner is shown "state Get context / Share / Explore it together", never Recognition points, and its `check_step_exit` is saved false.
 
 **After the deploy:** check `docker compose logs backend | grep "Kept the stored"` names only `understand_stage_planner_prompt`, and that the Model Call Log shows a "Journey check" call before each Understand Stage Planner call.
+
+### 0191: Moves that explain (13 Dec 2026)
+
+0191 adds each Move's "Explains" setting and turns it on for Reframe, Offer a perspective and Push, matched by name (journey-manager issue 04, ADR-0051). It writes nothing else on a Move, so your own wording stays. No prompt changes: the planner's prompt lines for this come with issue 05.
+
+Checked read-only on 13 Dec 2026 (13:40 SGT, Asia/Singapore): prod is at 0188 and has all three Moves under those names, so nothing to do by hand. If you rename one of them before deploying, tick "Explains" on it yourself on the Moves page.
+
+What changes for Users after the deploy: an Understand reply that leads with or supports with one of those Moves and names no knowledge item is planned again (one more planner call). Still none: one web search (Tavily), counted in the User's daily Web Search Limit, and one more planner call. With Web Search off, the limit used up or no result, the reply explains nothing and says so if they asked.
