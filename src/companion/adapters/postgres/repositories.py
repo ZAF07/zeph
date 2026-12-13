@@ -159,6 +159,7 @@ from companion.core.models import (
     JourneyStepName,
     JourneyStepStatus,
     KnowledgeLookup,
+    KnowledgeRuleOutcome,
     LeadChoice,
     LearningAim,
     LearningAimPurpose,
@@ -433,6 +434,7 @@ def _to_move(row: Row[Any]) -> Move:
             None if row.needed_feature is None else Feature(row.needed_feature)
         ),
         asks_a_question=row.asks_a_question,
+        explains=row.explains,
     )
 
 
@@ -453,6 +455,7 @@ def _move_values(details: MoveDetails) -> dict[str, Any]:
             None if details.needed_feature is None else details.needed_feature.value
         ),
         "asks_a_question": details.asks_a_question,
+        "explains": details.explains,
     }
 
 
@@ -2799,6 +2802,11 @@ class PostgresStagePlanRepository:
                         "starts_now": form.starts_now,
                         "shares_reason": form.shares_reason,
                         "asks_question": form.asks_question,
+                        "topic": form.topic,
+                        "knowledge_rule": (
+                            form.knowledge_rule.value if form.knowledge_rule else None
+                        ),
+                        "web_source_url": form.web_source_url,
                         "knowledge_point": form.knowledge_point,
                         "point_names_idea": form.point_names_idea,
                         "knowledge_claims": [
@@ -2877,6 +2885,13 @@ def _to_stage_plan(row: Row[Any]) -> StagePlan:
             starts_now=bool(form.get("starts_now", False)),
             shares_reason=bool(form.get("shares_reason", False)),
             asks_question=form.get("asks_question") is True,
+            topic=form.get("topic") or "",
+            knowledge_rule=(
+                KnowledgeRuleOutcome(form["knowledge_rule"])
+                if form.get("knowledge_rule")
+                else None
+            ),
+            web_source_url=form.get("web_source_url"),
             knowledge_point=form.get("knowledge_point") or "",
             point_names_idea=form.get("point_names_idea") is True,
             knowledge_claims=tuple(
@@ -6634,6 +6649,24 @@ def _to_check_in_shape(values: dict[str, Any]) -> CheckInShape | None:
     return CheckInShape(kind=values["kind"], brought_up=values["brought_up"])
 
 
+def stage_plan_shape_from_json(values: dict[str, Any]) -> StagePlanShape:
+    """Read a Stage Plan's shape as stored on a model call.
+
+    Args:
+        values: The stored shape.
+
+    Returns:
+        The shape; one saved before the knowledge rule has no outcome.
+    """
+    outcome = values.get("knowledge_rule")
+    return StagePlanShape(
+        asked_a_question=values["asked_a_question"],
+        asked_again=values["asked_again"],
+        told_to_ask_nothing=values["told_to_ask_nothing"],
+        knowledge_rule=KnowledgeRuleOutcome(outcome) if outcome else None,
+    )
+
+
 def to_model_call(row: Row[Any]) -> ModelCall:
     """Turn a `model_calls` row into a model call.
 
@@ -6676,7 +6709,9 @@ def to_model_call(row: Row[Any]) -> ModelCall:
             else None
         ),
         stage_plan_shape=(
-            StagePlanShape(**row.stage_plan_shape) if row.stage_plan_shape else None
+            stage_plan_shape_from_json(row.stage_plan_shape)
+            if row.stage_plan_shape
+            else None
         ),
     )
 

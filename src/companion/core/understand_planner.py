@@ -15,7 +15,8 @@ carrying its knowledge point in any state unless the point draws on the
 possible reason's own item before Share's yes (`may_voice_the_point`).
 Once Aware is reached the reply sums it up, written by code. The Step Check
 never runs on an Understand reply. Code allows no two question-led replies
-in a row on the Journey (`question_rules`).
+in a row on the Journey (`question_rules`), and holds a plan whose Move
+explains to a knowledge item (`knowledge_rule`).
 """
 
 import logging
@@ -34,7 +35,7 @@ from companion.core.formulation_rules import (
     hypothesis_with_scope,
 )
 from companion.core.journey_check import JourneyChecker
-from companion.core.journey_evidence import WITH_CONTEXT
+from companion.core.journey_evidence import WITH_CONTEXT, evidence_context_for
 from companion.core.journey_rules import (
     EXIT_CRITERIA_SETTINGS,
     STEP_GOALS,
@@ -57,6 +58,11 @@ from companion.core.knowledge_retrieval import (
     KnowledgeRetrieval,
     format_knowledge_for_planner,
 )
+from companion.core.knowledge_rule import (
+    first_usable,
+    hold_to_knowledge,
+    only_acknowledges,
+)
 from companion.core.life_map import list_life_areas
 from companion.core.life_threads import (
     RemindedThread,
@@ -66,8 +72,11 @@ from companion.core.memory_retrieval import SavedMemory, format_local_time
 from companion.core.model_call_log import ModelCallLog
 from companion.core.models import (
     Direction,
+    EvidenceContext,
     Feature,
     Formulation,
+    GapKind,
+    GapNote,
     Journey,
     JourneyAskRaiser,
     JourneyStage,
@@ -75,6 +84,7 @@ from companion.core.models import (
     JourneyStepName,
     JourneyStepStatus,
     KnowledgeEntry,
+    MessageDirection,
     ModelStep,
     Move,
     StagePlan,
@@ -83,14 +93,17 @@ from companion.core.models import (
     Tier,
     Understanding,
     UserSnapshot,
+    WebSearchResult,
 )
 from companion.core.platform_settings import (
+    JOURNEY_EVIDENCE_CONTEXT_MESSAGES,
     UNDERSTAND_STAGE_MOVES,
     UNDERSTAND_STAGE_PLANNER_MODEL,
     UNDERSTAND_STAGE_PLANNER_PROMPT,
     UNDERSTAND_STAGE_PLANNER_THINKING,
+    WEB_SEARCH_DAILY_LIMIT,
 )
-from companion.core.ports import Clock, Repositories
+from companion.core.ports import Clock, Repositories, WebSearch
 from companion.core.question_rules import (
     breaks_the_question_rule,
     hold_to_one_question,
@@ -161,6 +174,9 @@ ASK_NOTHING_NOTE = (
     "the last reply on this Journey asked one. Take what they said and offer "
     "something back. If the aim above asks something, say it as a thought "
     "instead."
+)
+MISSING_KNOWLEDGE_NOTE = (
+    "This reply needed to explain something and no knowledge item fit."
 )
 JUST_REVISED_NOTE = (
     "Part of the possible reason just didn't fit them, and Zeph reworked it. "
@@ -568,6 +584,7 @@ class UnderstandStagePlanner:
         clock: Clock,
         model_call_log: ModelCallLog,
         journey_checker: JourneyChecker,
+        web_search: WebSearch,
     ) -> None:
         """Set up the planner.
 
@@ -581,7 +598,13 @@ class UnderstandStagePlanner:
             model_call_log: Records whether each plan asked a question and
                 whether the planner was asked again.
             journey_checker: Moves the Journey's state before planning.
+            model_call_log: Records whether each plan asked a question,
+                whether the planner was asked again and how the plan met the
+                knowledge rule.
+            web_search: Searches the web once when a reply must explain and
+                no knowledge item fits.
         """
+        self._web_search = web_search
         self._repositories = repositories
         self._journey_checker = journey_checker
         self._chat_model = chat_model
@@ -616,8 +639,12 @@ class UnderstandStagePlanner:
         "not now" (`plan_or_hold_back`); a held-back plan is not saved. A
         plan that would make two question-led replies in a row on the
         Journey is asked for once more; if it still asks, the Brief tells
-        the reply to ask nothing (`hold_to_one_question`). The Model Call
-        Log keeps whether it asked and whether it was asked again.
+        the reply to ask nothing (`hold_to_one_question`). A plan whose Move
+        explains with no knowledge item is asked for once more; still with
+        none, a Gap note is kept and the web searched once, and the plan is
+        built on that source or, with nothing usable, explains nothing
+        (`hold_to_knowledge`). The Model Call Log keeps whether it asked,
+        whether it was asked again and how it met the knowledge rule.
 
         Args:
             snapshot: The User being answered.
@@ -753,22 +780,49 @@ class UnderstandStagePlanner:
             return form
         ask_nothing = False
         if form is not None:
-            checked = hold_to_one_question(
+            noted = with_waiting_notes(description, promised_topic, lead)
+
+            def breaks(planned: StagePlanForm) -> bool:
+                """Say whether a plan makes two question-led replies in a row.
+
+                Args:
+                    planned: The plan.
+
+                Returns:
+                    True when it breaks the question rule on this Journey.
+                """
+                return breaks_the_question_rule(
+                    earlier, journey.id, recent.conversation_id, step.step, planned
+                )
+
+            checked = hold_to_one_question(ask_planner, noted, form, breaks, must_move)
+            form = hold_to_knowledge(
                 ask_planner,
-                with_waiting_notes(description, promised_topic, lead),
-                form,
-                lambda planned: breaks_the_question_rule(
-                    earlier,
-                    journey.id,
-                    recent.conversation_id,
-                    step.step,
-                    planned,
-                ),
+                noted,
+                checked.form,
+                moves,
                 must_move,
+                understanding.form.means,
+                lambda topic: self._web_source_for_gap(
+                    snapshot, recent, journey, step.id, topic
+                ),
+                lambda planned: not breaks(planned),
             )
-            form = checked.form
-            ask_nothing = checked.shape.told_to_ask_nothing
-            self._model_call_log.record_stage_plan_shape(snapshot, checked.shape)
+            ask_nothing = (
+                checked.shape.told_to_ask_nothing
+                or breaks(form)
+                or only_acknowledges(form)
+            )
+            if ask_nothing:
+                form = replace(form, asks_question=False)
+            self._model_call_log.record_stage_plan_shape(
+                snapshot,
+                replace(
+                    checked.shape,
+                    told_to_ask_nothing=ask_nothing,
+                    knowledge_rule=form.knowledge_rule,
+                ),
+            )
         shares_reason = their_yes is not None and step.step == JourneyStepName.SHARE
         stage_plan = StagePlan(
             id=uuid4(),
@@ -995,6 +1049,91 @@ class UnderstandStagePlanner:
             self._steering.record_invitation(
                 snapshot, conversation_id, planned.offered_journey, starts_now=False
             )
+
+    def _web_source_for_gap(
+        self,
+        snapshot: UserSnapshot,
+        recent: RecentMessages,
+        journey: Journey,
+        step_id: UUID,
+        topic: str,
+    ) -> WebSearchResult | None:
+        """Log that no knowledge item fit, then search the web once for the topic.
+
+        The search counts toward the User's daily Web Search Limit, as a
+        search in a Casual reply does.
+
+        Args:
+            snapshot: The User being answered.
+            recent: The Recent Messages, ending with the Message.
+            journey: The Understand Journey planned for.
+            step_id: Its current step.
+            topic: What the missing knowledge is about.
+
+        Returns:
+            The first usable result; None when the topic is blank, Web
+            Search doesn't work for them, their limit is used up, the search
+            failed or nothing usable came back.
+        """
+        self._log_missing_knowledge(snapshot, recent, journey, step_id, topic)
+        if not topic.strip() or not snapshot.works(Feature.WEB_SEARCH):
+            return None
+        claimed = self._repositories.usage.claim_web_search(
+            snapshot.user.id,
+            snapshot.today,
+            snapshot.settings.get(WEB_SEARCH_DAILY_LIMIT),
+        )
+        if not claimed:
+            return None
+        try:
+            return first_usable(self._web_search.search(topic))
+        except Exception:
+            logger.exception("The web search for missing knowledge failed")
+            return None
+
+    def _log_missing_knowledge(
+        self,
+        snapshot: UserSnapshot,
+        recent: RecentMessages,
+        journey: Journey,
+        step_id: UUID,
+        topic: str,
+    ) -> None:
+        """Keep a Gap note saying a reply needed knowledge and no item fit.
+
+        Args:
+            snapshot: The User being answered.
+            recent: The Recent Messages, ending with the Message.
+            journey: The Understand Journey planned for.
+            step_id: Its current step.
+            topic: What the missing knowledge is about.
+        """
+        said = next(
+            message.content
+            for message in reversed(recent.messages)
+            if message.direction == MessageDirection.INCOMING
+        )
+        context = evidence_context_for(
+            recent.messages,
+            said,
+            MISSING_KNOWLEDGE_NOTE,
+            snapshot.settings.get(JOURNEY_EVIDENCE_CONTEXT_MESSAGES),
+        )
+        self._repositories.gap_notes.add(
+            GapNote(
+                id=uuid4(),
+                user_id=snapshot.user.id,
+                journey_id=journey.id,
+                journey_step_id=step_id,
+                conversation_id=recent.conversation_id,
+                direction_id=None,
+                kind=GapKind.MISSING_KNOWLEDGE,
+                gap=topic,
+                quote=said,
+                context=context or EvidenceContext((), MISSING_KNOWLEDGE_NOTE),
+                made_at=self._clock.now(),
+            )
+        )
 
     def _knowledge_to_think_with(
         self,

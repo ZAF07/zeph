@@ -9,6 +9,7 @@ const saved: MoveInput = {
   how_to_do_it: "Look it up.",
   needed_feature: null,
   asks_a_question: false,
+  explains: false,
 };
 
 describe("isMoveChanged", () => {

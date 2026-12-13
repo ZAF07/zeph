@@ -10,8 +10,8 @@ import type { FeatureSwitch, MoveInput } from "@/lib/api-client";
 
 /**
  * A Move's fields inside its card or the add box: name, "when it fits",
- * "how to do it", then field rows for the Feature it needs and whether it
- * asks a question.
+ * "how to do it", then field rows for the Feature it needs, whether it
+ * asks a question and whether it explains.
  *
  * @param props - `value` is the Move as edited; `features` are the
  *   Features it can need; `onChange` gets the edited Move.
@@ -90,6 +90,17 @@ export function MoveFields({
             onChange={(asksAQuestion) =>
               onChange({ ...value, asks_a_question: asksAQuestion })
             }
+          />
+        </FieldRow>
+        <FieldRow
+          title="Explains"
+          caption="An Understand reply that makes it must be built on a knowledge item."
+          htmlFor={`${fieldId}-explains`}
+        >
+          <CardCheckbox
+            id={`${fieldId}-explains`}
+            checked={value.explains}
+            onChange={(explains) => onChange({ ...value, explains })}
           />
         </FieldRow>
       </ul>

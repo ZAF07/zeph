@@ -7,6 +7,7 @@ import type {
   LearningAimStatus,
   ModelStep,
   CasualPlanShape,
+  KnowledgeRuleOutcome,
   OpeningCall,
   StagePlanShape,
   TraceKind,
@@ -364,13 +365,21 @@ export function casualPlanShapeFacts(
   ];
 }
 
+const KNOWLEDGE_RULE_NAMES: Record<KnowledgeRuleOutcome, string> = {
+  ok: "Kept",
+  retried: "Kept after asking again",
+  web: "Web source",
+  fallback: "Explained nothing",
+};
+
 /**
  * Lists the facts of an Understand Stage Plan's question, as labels and
  * values.
  *
  * @param shape - The plan's shape.
  * @returns E.g. "Asked a question: Yes", "Asked again: Yes", "Told to ask
- *   nothing: No".
+ *   nothing: No", and "Knowledge rule: Web source" when the rule was
+ *   applied.
  */
 export function stagePlanShapeFacts(
   shape: StagePlanShape,
@@ -382,5 +391,13 @@ export function stagePlanShapeFacts(
       label: "Told to ask nothing",
       value: shape.told_to_ask_nothing ? "Yes" : "No",
     },
+    ...(shape.knowledge_rule
+      ? [
+          {
+            label: "Knowledge rule",
+            value: KNOWLEDGE_RULE_NAMES[shape.knowledge_rule],
+          },
+        ]
+      : []),
   ];
 }

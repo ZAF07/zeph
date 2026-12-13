@@ -10,7 +10,9 @@
 # for Web Search, while their daily limit isn't used up). A Move with
 # `asks_a_question: true` asks the User something: it is never made in two
 # replies in a row, and is dropped from a reply that already asks why or
-# raises a Curiosity. It is false when left out.
+# raises a Curiosity. It is false when left out. A Move with `explains: true`
+# explains something to the User: an Understand Stage Plan making it must be
+# built on a knowledge item (ADR-0051). It is false when left out.
 
 - name: Calm
   when_it_fits: >-
@@ -31,6 +33,7 @@
     one thing they can do or let go of today.
 
 - name: Reframe
+  explains: true
   when_it_fits: >-
     A belief or story is holding them back ("I always mess up", "it's too
     late for me"), and they are steady enough to look at it.
@@ -69,6 +72,7 @@
     enough to text.
 
 - name: Push
+  explains: true
   when_it_fits: >-
     They are avoiding, stalling or making excuses about something they said
     they want, and are steady enough to be challenged.
@@ -103,6 +107,7 @@
     never a quiz. If they give a short answer, let it go.
 
 - name: Offer a perspective
+  explains: true
   when_it_fits: >-
     They are working something out, and a fitting idea would let them see it
     from another side.

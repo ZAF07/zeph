@@ -14,6 +14,7 @@ const emptyMove: MoveInput = {
   how_to_do_it: "",
   needed_feature: null,
   asks_a_question: false,
+  explains: false,
 };
 
 /**

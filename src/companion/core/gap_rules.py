@@ -33,6 +33,7 @@ GAP_KIND_NAMES: Mapping[GapKind, str] = {
     GapKind.MISSING_EVIDENCE: "missing evidence",
     GapKind.EXPLORATION_QUESTION: "exploration question",
     GapKind.STEP_GOAL: "step goal",
+    GapKind.MISSING_KNOWLEDGE: "missing knowledge",
 }
 
 

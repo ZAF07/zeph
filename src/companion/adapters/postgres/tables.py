@@ -247,6 +247,7 @@ moves = Table(
     Column("sort_order", Integer, nullable=False),
     Column("needed_feature", Text, nullable=True),
     Column("asks_a_question", Boolean, nullable=False, server_default="false"),
+    Column("explains", Boolean, nullable=False, server_default="false"),
     Index("moves_name_ignoring_case", text("lower(name)"), unique=True),
 )
 

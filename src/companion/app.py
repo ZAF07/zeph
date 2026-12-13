@@ -347,6 +347,7 @@ def create_app(dependencies: AppDependencies) -> FastAPI:
                 formulation_keeper=formulation_keeper,
                 journey_maker=journey_maker,
             ),
+            web_search=dependencies.web_search,
         ),
         reflect_planner=ReflectStagePlanner(
             repositories=dependencies.repositories,

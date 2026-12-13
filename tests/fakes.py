@@ -637,6 +637,7 @@ def stage_plan_answer(
     knowledge_claims: Sequence[str] = (),
     not_now_reason: str | None = None,
     asks_question: bool = False,
+    topic: str | None = None,
 ) -> str:
     """Write a Stage Planner answer.
 
@@ -656,6 +657,8 @@ def stage_plan_answer(
         not_now_reason: Why the reply holds the Journey back, e.g.
             "asked_to_stop"; None to work on the step.
         asks_question: Whether the reply asks the User a question.
+        topic: What knowledge the reply would need, in a few words; None
+            for none.
 
     Returns:
         The answer as JSON.
@@ -664,6 +667,7 @@ def stage_plan_answer(
         {
             "step_aim": step_aim,
             "read": read,
+            "topic": topic,
             "lead_move": lead_move,
             "support_move": None,
             "knowledge": list(knowledge),
