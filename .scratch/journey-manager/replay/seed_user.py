@@ -13,12 +13,17 @@ Run inside the worktree's backend container:
     docker compose exec -T -e REPLAY_KEY=journey-manager backend python - \
         < .scratch/journey-manager/replay/seed_user.py
 
+To replay from a later turn, pass the messages before it in REPLAY_HISTORY,
+as JSON [[direction, text], ...] (`history.py` writes it); they follow
+Zeph's question in the open Conversation, a few seconds apart.
+
 Prints the User's Telegram ID.
 """
 
+import json
 import os
 import zlib
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
 from sqlalchemy import text
@@ -205,20 +210,26 @@ def main() -> None:
         ],
         [],
     )
+    history = [("outgoing", ZEPH_QUESTION)] + [
+        (direction, words)
+        for direction, words in json.loads(os.environ.get("REPLAY_HISTORY", "[]"))
+    ]
+    started = now - timedelta(seconds=10 * len(history))
     conversation = Conversation(
-        id=uuid4(), user_id=user.id, started_at=now, last_message_at=now
+        id=uuid4(), user_id=user.id, started_at=started, last_message_at=now
     )
     repositories.conversations.add(conversation)
-    repositories.conversations.add_message(
-        ConversationMessage(
-            id=uuid4(),
-            conversation_id=conversation.id,
-            direction=MessageDirection.OUTGOING,
-            kind=MessageKind.TEXT,
-            content=ZEPH_QUESTION,
-            sent_at=now,
+    for number, (direction, words) in enumerate(history):
+        repositories.conversations.add_message(
+            ConversationMessage(
+                id=uuid4(),
+                conversation_id=conversation.id,
+                direction=MessageDirection(direction),
+                kind=MessageKind.TEXT,
+                content=words,
+                sent_at=started + timedelta(seconds=10 * number),
+            )
         )
-    )
     print(telegram_id)
 
 

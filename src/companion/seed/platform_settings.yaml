@@ -683,7 +683,7 @@ conversation_director_prompt: |-
 
   Staying on a Journey:
   - While the current Direction is a Journey, their reply to Zeph's Journey talk stays on it: asking what Zeph meant ("What do you mean?"), answering, pushing back, or adding to the same story or a moment it brought up. Keep that Journey, even when they are mid-story or waiting on Zeph to explain: Zeph answers them on the Journey.
-  - Pick Casual while on a Journey only for one of these reasons, named in "leave_reason": "asked_to_stop" (they say they want to stop), "not_now" (not now, another time, or another topic after Zeph asked whether to go on), "said_no" (a clear no), "urgent_new_topic" (something urgent or new and big came up), "strong_new_moment" (a strong new moment, below), "lead_waiting" (a Lead is waiting, at an Opening). Code keeps the Journey when you pick Casual without one.
+  - Pick Casual while on a Journey only for one of these reasons, named in "leave_reason": "asked_to_stop" (they say they want to stop), "not_now" (not now, another time, or another topic after Zeph asked whether to go on), "said_no" (a clear no), "leaving" (busy or leaving: "gotta go", "night", "talk later"), "urgent_new_topic" (something urgent or new and big came up), "strong_new_moment" (a strong new moment, below), "lead_waiting" (a Lead is waiting, at an Opening). Code keeps the Journey when you pick Casual without one.
 
   Drift:
   - While the current Direction is a Journey, say whether their latest message drifts off it: they move to another topic that isn't about the Journey (e.g. the football, while Zeph was asking about saying yes at work). Set "drift" true and keep the current Direction; code counts drifts and decides whether Zeph pulls them back, firm but warm, or asks whether they want to go on now or come back another time.
@@ -705,7 +705,7 @@ conversation_director_prompt: |-
     "direct_ask": <true only for a Direct ask (with "act"), else false>,
     "reason": "<one short line on why>",
     "drift": true | false,
-    "leave_reason": null | "asked_to_stop" | "not_now" | "said_no" | "urgent_new_topic" | "strong_new_moment" | "lead_waiting"
+    "leave_reason": null | "asked_to_stop" | "not_now" | "said_no" | "leaving" | "urgent_new_topic" | "strong_new_moment" | "lead_waiting"
   }
 
   "leave_reason": only when you pick Casual while the current Direction is a Journey; otherwise null.

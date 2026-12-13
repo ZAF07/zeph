@@ -40,6 +40,7 @@ from companion.core.models import (
     JourneyStage,
     JourneyStatus,
     JourneyStepName,
+    LeaveReason,
     NotNowReason,
     Tier,
 )
@@ -103,16 +104,6 @@ NO_FORMULATION_NAMES: Mapping[JourneyStage, str] = {
 }
 DIRECT_ASK_JOURNEY_DIRECTIONS = frozenset({Direction.UNDERSTAND, Direction.ACT})
 JOURNEY_ANSWER = "journey"
-LEAVE_REASONS = frozenset(
-    {
-        "asked_to_stop",
-        "not_now",
-        "said_no",
-        "urgent_new_topic",
-        "strong_new_moment",
-        "lead_waiting",
-    }
-)
 KEPT_ON_JOURNEY_REASON = (
     "Their message carries on the Journey's talk and no reason to leave it "
     "was named: the Journey is kept."
@@ -219,7 +210,7 @@ class DirectionChoice:
             current Journey's stage.
         direct_ask: Whether it answers an Act Tier User's Direct ask.
         leave_reason: For Casual, the reason the Director named for leaving
-            the Journey under way, one of `LEAVE_REASONS`; None for none.
+            the Journey under way; None for none.
     """
 
     direction: Direction
@@ -227,7 +218,7 @@ class DirectionChoice:
     reason: str
     drift: bool = False
     direct_ask: bool = False
-    leave_reason: str | None = None
+    leave_reason: LeaveReason | None = None
 
 
 @dataclass(frozen=True)
@@ -738,7 +729,7 @@ def hold_on_journey_talk(
 
     While the current Direction is a Journey, their message replies to or
     carries on Zeph's Journey talk unless the Director names a reason to
-    leave it (`LEAVE_REASONS`): asking what Zeph meant or adding to the
+    leave it (`LeaveReason`): asking what Zeph meant or adding to the
     same story is never a reason to go Casual (grill Q16, ADR-0051).
 
     Args:
@@ -1006,7 +997,11 @@ def read_director_choice(
             None,
             reason,
             drift,
-            leave_reason=leave_reason if leave_reason in LEAVE_REASONS else None,
+            leave_reason=(
+                LeaveReason(leave_reason)
+                if leave_reason in {item.value for item in LeaveReason}
+                else None
+            ),
         )
     if parsed.get("direct_ask") is True:
         if not may_direct_ask or direction != Direction.ACT:

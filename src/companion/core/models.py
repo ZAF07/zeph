@@ -3848,6 +3848,22 @@ class NotNowReason(StrEnum):
     LEAD_FIRST = "lead_first"
 
 
+class LeaveReason(StrEnum):
+    """The only reasons the Director may go Casual while on a Journey (grill Q16).
+
+    A reply to Zeph's Journey talk (asking what Zeph meant, answering,
+    adding to the same story) is none of these, so it stays on the Journey.
+    """
+
+    ASKED_TO_STOP = "asked_to_stop"
+    NOT_NOW = "not_now"
+    SAID_NO = "said_no"
+    LEAVING = "leaving"
+    URGENT_NEW_TOPIC = "urgent_new_topic"
+    STRONG_NEW_MOMENT = "strong_new_moment"
+    LEAD_WAITING = "lead_waiting"
+
+
 class KnowledgeRuleOutcome(StrEnum):
     """How an Understand Stage Plan met the knowledge rule (ADR-0051).
 

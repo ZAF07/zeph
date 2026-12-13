@@ -8,6 +8,9 @@ a new Conversation. Run from the worktree root after seed_user.py:
 
     uv run python .scratch/journey-manager/replay/send_chat.py 9400070194
 
+Two more numbers send only those turns, counted across both chats from 1
+(e.g. `4 15`); seed the turns before them with REPLAY_HISTORY.
+
 Reads BACKEND_PORT and TELEGRAM_WEBHOOK_SECRET from the worktree's .env.
 """
 
@@ -120,13 +123,18 @@ def wait_for_replies(telegram_id: int, before: int) -> None:
 def main() -> None:
     """Send every burst of both chats, waiting for Zeph after each."""
     telegram_id = int(sys.argv[1])
+    first, last = (int(sys.argv[2]), int(sys.argv[3])) if len(sys.argv) > 3 else (1, 99)
     env = read_env()
     update_id = telegram_id % 1_000_000 * 100
+    turn_number = 0
     for number, chat in enumerate(CHATS):
-        if number:
+        if number and turn_number + 1 > first and turn_number < last:
             close_conversations(telegram_id)
             print("--- next Conversation", flush=True)
         for turn in chat:
+            turn_number += 1
+            if not first <= turn_number <= last:
+                continue
             before = outgoing_count(telegram_id)
             for gap, words in turn["texts"]:
                 time.sleep(gap)

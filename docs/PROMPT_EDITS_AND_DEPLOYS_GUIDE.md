@@ -966,7 +966,7 @@ If you edited the Observe Move on the Moves page after 0195, 0197 keeps your wor
 
 ### 0198: a reply to Zeph's Journey talk stays on the Journey (13 Dec 2026)
 
-0198 (journey-manager issue 07, grill Q16, ADR-0051) reloads `conversation_director_prompt` where you never edited it. While on a Journey, the Director now names a `leave_reason` when it goes Casual (stop, not now, a no, something urgent, a strong new moment, a waiting Lead); code keeps the Journey when it names none, so "What do you mean?" after a Journey reply is answered on the Journey. The prompt also says Openings are only for starting or coming back to a Journey.
+0198 (journey-manager issue 07, grill Q16, ADR-0051) reloads `conversation_director_prompt` where you never edited it. While on a Journey, the Director now names a `leave_reason` when it goes Casual (stop, not now, a no, leaving, something urgent, a strong new moment, a waiting Lead); code keeps the Journey when it names none, so "What do you mean?" after a Journey reply is answered on the Journey. The prompt also says Openings are only for starting or coming back to a Journey.
 
 Prod's Director prompt is the plain seed (checked read-only today for 0193), so 0193 and then 0198 reload it. Nothing to merge by hand. If you edit it before deploying, it is kept: then add the "Staying on a Journey" lines and the `"leave_reason"` answer field from the seed yourself, or every Casual pick while on a Journey is kept on the Journey.
 

@@ -4,9 +4,11 @@ For each burst of the owner's texts: what prod said on 11 Dec 2026, what
 the new code said, the Director's path, the Journey check's answer, the
 Stage Plan (state, Moves, items, question, knowledge rule) and the cost
 and wait. Then the Journey memory at the end. Run from the worktree root
-once send_chat.py has finished, with the REPLAY_KEY the User was seeded with:
+once send_chat.py has finished, with the REPLAY_KEY the User was seeded with
+and, for a replay that started later, its first turn (the turns before it
+were seeded from prod and are left out):
 
-    uv run python .scratch/journey-manager/replay/report.py journey-manager-2 \
+    uv run python .scratch/journey-manager/replay/report.py journey-manager-final 4 \
         > .scratch/journey-manager/replay/turns.md
 
 Cost uses prod's model prices (USD per million tokens, read-only check on
@@ -24,6 +26,7 @@ from typing import Any
 from sqlalchemy import create_engine, text
 
 REPLAY_KEY = sys.argv[1] if len(sys.argv) > 1 else "journey-manager"
+FIRST_TURN = int(sys.argv[2]) if len(sys.argv) > 2 else 1
 AUTH_ID = f"load-test-replay-{REPLAY_KEY}"
 PRICES = {
     "anthropic/claude-haiku-5.5": (0.13, 0.64),
@@ -263,6 +266,8 @@ def main() -> None:
         for number, (turn, start, end) in enumerate(
             zip(turns, starts, ends, strict=True), 1
         ):
+            if number < FIRST_TURN:
+                continue
             print(f"## Turn {number} ({turn['sgt']} SGT on prod)\n")
             print("**Owner:**\n")
             print("\n".join(f"> {words}" for _, words in turn["texts"]))
