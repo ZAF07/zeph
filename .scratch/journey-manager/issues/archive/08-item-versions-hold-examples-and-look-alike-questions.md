@@ -60,4 +60,4 @@ Setup: fresh worktree database (every migration ran on start, this issue's then 
   - `/run`: Comments above.
 - Docs: `CONTEXT.md` (Knowledge Version), ADR-0051 status line, `docs/message-pipeline/README.md` (Understand knowledge, knowledge re-check), `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md` (0194).
 - Checks: ruff, ruff format and mypy pass; full backend suite 3786 passed (13m35s) after the rebase onto issues 03 and 06. No Dashboard changes.
-- Commit: bcca2765 (merge into main; branch commits )
+- Commit: bcca2765 (merge into main; branch commits 5941e161, 92f19bdf, 9518b3f0, 5590215f)
