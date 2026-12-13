@@ -1,6 +1,6 @@
 # 02 — One Formulation per theme and scope
 
-Status: ready-for-agent
+Status: completed
 Type: feature
 Track: B
 Blocked by: —
@@ -20,12 +20,12 @@ PRD stories: 9, 53–57
 
 ## Acceptance criteria
 
-- [ ] A Conversation end whose new Observations match an open Formulation of another Pattern adds to it instead of making a new one (Conversation-end test)
-- [ ] A genuinely different one is still made (test)
-- [ ] Scope is written and shown to the Understand planner (test)
-- [ ] Merge script: dry run changes nothing and lists groups; apply keeps one, moves evidence, ends the others' Journeys (test)
-- [ ] Formulation prompt reloaded with `reload_prompt_unless_edited`; docs updated
-- [ ] `/run` with `make db-copy`: the dry run on the copied owner data groups the friends Formulations; paste its output under Comments for the owner
+- [x] A Conversation end whose new Observations match an open Formulation of another Pattern adds to it instead of making a new one (Conversation-end test)
+- [x] A genuinely different one is still made (test)
+- [x] Scope is written and shown to the Understand planner (test)
+- [x] Merge script: dry run changes nothing and lists groups; apply keeps one, moves evidence, ends the others' Journeys (test)
+- [x] Formulation prompt reloaded with `reload_prompt_unless_edited`; docs updated
+- [x] `/run` with `make db-copy`: the dry run on the copied owner data groups the friends Formulations; paste its output under Comments for the owner
 
 ## Comments
 
@@ -68,6 +68,8 @@ The friends Formulations are grouped (three friends groups). Left apart: "notici
 
 **Prod check (read-only, 13 Dec 2026 12:30 SGT, Asia/Singapore):** prod at 0188; `formulation_prompt` and `formulation_at_once_prompt` still match their seeds, so 0189 reloads both (nothing to hand-merge). Open Formulations: zaf 21, Fauziah 8, Drey 5.
 
+**After the review fixes** (backend rebuilt, `--dry-run`, on the data already merged above plus the two Conversation-end runs): two leftover pairs, "lighting up when the build moves" + "measuring the platform by real value" (projects), and "naming the distance after hangouts" (28 supporting) + "reaching out after being left out", the loneliness one the real Formulation call had just made as new. So the Formulation call can still miss a match now and then; the merge catches it, and the dry run is the place to see it.
+
 ### 13 Dec 2026: decisions and code review
 
 - **`adds_to` only in a first-Formulation call** (the Pattern has no Formulation yet). In an update the model rewrites its own Formulation; an `adds_to` there, or a number it wasn't shown, is ignored. Joining two existing ones is the merge's job. Competing explanations are kept apart from other Patterns' open ones by the prompt only.
@@ -79,3 +81,17 @@ The friends Formulations are grouped (three friends groups). Left apart: "notici
 - Review fixes made: scope also on the Pattern's other Formulations in the Formulation call and in Journey Follow-up text; a `--dry-run` flag; one `plain_name_of` helper; a `ProposedGroup` type; fewer repeated reads.
 
 **For the owner, what the friend (Fauziah) may lose:** the prod dry run lists her groups and the Journeys that would end. Run it with `--user <her id>` first and read her part before `--apply`. Steps are in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md` under 0189.
+
+## Completion
+
+- Completed: 2026-12-13
+- Evidence per criterion:
+  - Adds to a match: `tests/test_formulations.py::test_a_first_formulation_matching_another_patterns_open_one_adds_to_it`; real model in the worktree added the "counting who texts first" quotes to the existing friends Formulation (Comments).
+  - A different one is still made: `test_a_user_with_five_open_formulations_still_gets_a_new_one` (now also checks the open list is shown); real model made "reaching out after being left out".
+  - Scope written and shown to the planner: `test_a_conversation_end_writes_a_hypothesised_formulation_grounded_in_knowledge`, `tests/test_understand_stage_planner.py::test_the_director_picks_understand_and_the_planner_sees_only_its_stage`; planner text from the real run in Comments.
+  - Merge script: `tests/test_merge_formulations.py` (dry run changes nothing and lists groups; apply keeps one, moves evidence, ends Journeys; production refused); real `--apply` in the worktree (Comments).
+  - Prompts reloaded: migration 0189 (`reload_prompt_unless_edited`, both hashes match prod's stored prompts); worktree DB at 0189 with the new prompt loaded; docs: `docs/message-pipeline/README.md`, `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md` (0189, with the after-deploy merge steps), `CONTEXT.md` (Scope).
+  - /run: rebuilt owner data (not `make db-copy`, which has no owner data; see Comments); dry-run output pasted above.
+- Checks: ruff, ruff format, mypy pass; full suite 3853 passed (9m32s).
+- Commit: (merge commit recorded below after merging)
+
