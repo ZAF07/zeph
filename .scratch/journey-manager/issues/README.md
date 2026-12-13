@@ -1,8 +1,8 @@
 # Journey Manager: how to work these issues
 
-Two agents work in parallel, one per **Track**. Read this file, then your issue, before writing any code.
+Agents work in parallel, one per **Track** (A, B, and C for the knowledge pipeline). Read this file, then your issue, before writing any code.
 
-**Goal:** on an Understand Journey, Zeph helps the User see something about themselves (explains, reframes, challenges, from knowledge) instead of testing a theory. A Journey Manager owns Journeys; Understand is a state machine with Journey memory. Source: `../PRD.md`, `../GRILL.md` (Q1–Q9), ADR-0051.
+**Goal:** on an Understand Journey, Zeph helps the User see something about themselves (explains, reframes, challenges, from knowledge) instead of testing a theory. A Journey Manager owns Journeys; Understand is a state machine with Journey memory. Each knowledge item also carries worked examples and look-alike questions that the planner uses (Q10–Q14). Source: `../PRD.md`, `../GRILL.md` (Q1–Q14), ADR-0051.
 
 ## Order
 
@@ -14,18 +14,24 @@ Two agents work in parallel, one per **Track**. Read this file, then your issue,
 | 04 | Explaining replies need a knowledge item | B | — | medium |
 | 05 | Moves for each Understand state | A | 03, 04 | medium |
 | 06 | The Journey Manager owns Journeys; Casual stays Casual | B | 01 | medium |
-| 07 | Replay and prod counts | either | 01–06 | small |
+| 08 | Item versions hold examples and look-alike questions | B | — | small |
+| 09 | The pipeline writes the new fields; calibration batch | C | 08 | medium |
+| 10 | Fill in every other item (owner, in batches) | C | 09 | owner time |
+| 11 | The Understand Stage Planner sees how to use each item | A | 05, 08 | small |
+| 07 | Replay and prod counts | either | 01–06, 09, 11 | small |
 
 - Round 1: 01 (A) and 02 (B).
 - Round 2: 03 (A) and 04 (B).
 - Round 3: 05 (A) and 06 (B).
-- Round 4: 07 (one agent).
+- Round 4: 08 (B); then 09 (C) and 11 (A).
+- Round 5: 07 (one agent). 10 runs whenever the owner has time and never blocks 07.
 
 An issue is unblocked only when every issue it lists is `Status: completed`. If yours is blocked, stop and say so. Track B may finish early; it then waits, it never takes a Track A issue.
 
 ## Who owns which shared text
 
 - **Track A owns** the Understand Stage Planner prompt (all of it) and the new Journey check prompt.
+- **Track C owns** everything in `knowledge_pipeline/` and touches nothing else.
 - **Track B owns** the Formulation prompt, the Casual Planner prompt, the Director prompt and the Journey judging prompt. It never edits Track A's prompts. Issue 04 is code only; its prompt lines land in 05.
 - Both Tracks touch the Understand planner's code (A: input, form, states; B in 04: the knowledge check after the form). Different functions; rebase and keep both.
 - Migrations: renumber on every rebase (another Track or agent may take your number). Prod is at 0188.

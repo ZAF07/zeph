@@ -2,7 +2,7 @@
 
 Status: ready-for-agent
 
-Sources: `.scratch/journey-manager/GRILL.md` (Q1–Q9, 13 Dec 2026), ADR-0051. Changes ADR-0044, ADR-0045, ADR-0046, ADR-0047 and ADR-0050. Closes knowledge-led-replies issue 08 (ideas said without an item). Related: message-pipeline issue 22 (Life Thread filed under the wrong person), the same kind of scope slip.
+Sources: `.scratch/journey-manager/GRILL.md` (Q1–Q14, 13 Dec 2026; Q10–Q14 add knowledge items that guide replies), ADR-0051. Changes ADR-0044, ADR-0045, ADR-0046, ADR-0047 and ADR-0050. Closes knowledge-led-replies issue 08 (ideas said without an item). Related: message-pipeline issue 22 (Life Thread filed under the wrong person), the same kind of scope slip.
 
 ## Problem Statement
 
@@ -83,6 +83,15 @@ Target (owner):
 30. As the owner, I want a web result used for that reply only, with its source kept, and the gap still logged, so that checked items replace it later.
 31. As the owner, I want web searches in Journeys to count toward the same daily limit as Casual, so that costs stay bounded.
 32. As the owner, I want to see which knowledge was offered on a Journey and how it landed, so that I can tell what helps.
+
+### Knowledge items that guide replies
+
+61. As a User, I want Zeph to use an idea the way a skilled guide would (explain, reframe, challenge) rather than reciting it, so that it helps.
+62. As a User, I want Zeph to check which of two look-alike ideas fits me before running with one, so that it doesn't mix up, say, needing space with fear of closeness.
+63. As Zeph's planner, I want each item's everyday signs, parts and full explanation, so that I can see which signs the User's words show and which are missing.
+64. As Zeph's planner, I want 3 worked examples per item, each on a Move with a good and a bad reply, so that I know what using it well looks like.
+65. As the owner, I want the knowledge pipeline to write the examples and look-alike questions, and to review a calibration batch closely and then the rest in batches, so that Zeph's voice stays mine without reviewing 89 items in depth.
+66. As the owner, I want new item versions not to drop a Journey's own item or re-check every Pattern, so that filling in items breaks nothing.
 
 ### Journey memory
 
@@ -183,6 +192,14 @@ Get context ──(enough scope to say it)──▶ Share ──(yes, and heard 
 - Prompts reloaded with `reload_prompt_unless_edited`. Prod's Understand planner prompt is Admin-edited, so hand-merge steps go in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`.
 - **Merging duplicates:** a one-off step merges each User's open Formulations with the same theme and scope. The merge itself is a model call run per User, after deploy, by the owner, not inside a migration. It keeps the stronger one, moves the evidence and ends the other Journeys.
 
+**Knowledge items that guide replies** (Q10–Q14):
+
+- **New version fields, every type:** `examples` (3 per item: `move`, `user`, `good`, `bad`, `why`; each a different Understand Move and situation; a practice's only explain) and `look_alike_questions` (`question`, `tells_apart_from`, drawn from the item's limitations). Two JSON columns on `knowledge_versions`, like `origins`. Loaded from approved knowledge.
+- **The Understand Stage Planner sees** `indicators`, `components`, the whole `explanation`, `examples` and `look_alike_questions` for each item, beside what it sees today. The prompt says the examples show the shape, not the words, and to use look-alike questions when two ideas could fit. The reply still gets only the planner's point. Casual is unchanged.
+- **Current version, not only the pin:** the planner shows a Formulation's item at its current published version; `formulations.knowledge_version_id` stays as the record.
+- **Re-check only on fit changes:** `shows_newer_knowledge` counts a version as new only when its definition, indicators, applicability or mechanism differ from the version before.
+- **Pipeline (`knowledge_pipeline/` only):** `item-craft` rules; `item-writer` writes and `item-critic` checks the new fields (a good reply never breaks a limitation or names a label unasked); `lint`/`item_rules` and the templates require them; `build-item` gets an "add to an existing item" mode with no new research or fact-checks. Calibration batch (~6 items, including those the owner's 11–12 Dec friends chat used), then the other ~83 in batches of ~10. Each approved batch ships on the next deploy.
+
 **Measuring:** a read-only prod count script like `scripts/measure_moment_to_journey.py`, run over `ssh zeph-deploy`, per User per week in their time zone, with a baseline taken before release.
 
 ## Testing Decisions
@@ -200,6 +217,10 @@ Get context ──(enough scope to say it)──▶ Share ──(yes, and heard 
   - the Formulation call adding to a match
   - live Journeys mapped by the migration (one test, since it rewrites rows)
   - Delete My Data removing Journey memory
+  - the planner shown an item's examples, look-alike questions, indicators, components and explanation
+  - a Formulation whose pinned version was retired still showing its item's current version
+  - a version that only added examples not re-checking Patterns
+  - pipeline lint refusing an item missing the new fields (in `tests/knowledge_pipeline/`)
 - **No tests** for prompt wording, setting defaults or columns existing. No migration tests except the row-rewriting one. Pure rule functions get tested only where they branch.
 - **No evals** unless the owner asks (they cost money). Quality is checked by replaying the owner's 11–12 Dec chat and by reading real turns after release.
 
@@ -210,11 +231,12 @@ Get context ──(enough scope to say it)──▶ Share ──(yes, and heard 
 - Cutting the number of model calls per Casual reply.
 - A separate Response Composer call for Journeys.
 - Changing Casual Moves or the Casual Planner beyond removing Journey asks.
+- Worked examples for Reflect and Act Moves (their own grill), and for the Casual Planner.
 - Dashboard changes beyond what Aware already shows on Home.
 
 ## Further Notes
 
-- **Cost:** about one more model call per Journey turn (the check), with the Step Check removed. Web search adds Tavily calls only on gaps, within the daily limit.
+- **Cost:** about one more model call per Journey turn (the check), with the Step Check removed. The planner's prompt grows by about 800 words at 4 items. Web search adds Tavily calls only on gaps, within the daily limit.
 - **The friend testing in prod** (Fauziah) has live Understand Journeys. They're mapped, not wiped. The duplicate merge may end some of their Journeys; list them for the owner before running it.
 - **Prod is at migration 0188.** Renumber migrations on each rebase (parallel agents).
 - **Time zones:** every count and log is shown in the User's own zone, named.

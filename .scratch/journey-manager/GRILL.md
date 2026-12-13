@@ -112,3 +112,71 @@ Build the Journey Manager and Understand first, shaped so Reflect and Act plug i
 ## Next
 
 ADR-0051 and `CONTEXT.md` updated. Then `/to-prd`.
+
+---
+
+## Part 2: knowledge items that guide replies (grill 13 Dec 2026)
+
+Why: issues 04 and 05 make Zeph build explaining replies on an item. How well it uses the item depends on what the planner sees. Today `format_knowledge_for_planner` leaves out `indicators`, `components` and the explore part of `explanation`, and items hold no examples of a good reply.
+
+Ideas in: (1) the planner sees indicators, components and the explore part of explanation; (2) worked examples per item; (3) look-alike questions per item. Dropped: construct-to-construct links (`knowledge_links` already links concepts and practices for Reflect and Act).
+
+### Decided by Claude (obvious)
+
+- New issues after 05; 07 (replay) runs last so it measures these too.
+- Only the planner sees the new fields. The reply still gets only the planner's point and the "never say" lines (ADR-0047).
+- Look-alike questions come from what `limitations` already says ("often confused with…"); no new research.
+
+### Q10. Where examples and look-alike questions live — decided: A, in the item
+
+They are fields of the knowledge version, written by the knowledge pipeline, fact-checked and linted, shipped with the app (ADR-0039, ADR-0041). Not a separate Admin table: that splits an item in two and skips review.
+
+Follows:
+- **Pipeline:** `item-craft` gets the rules; `item-writer` writes and `item-critic` checks the new fields (a good reply never breaks a limitation or names a label unasked); `lint`/`item_rules` and the templates require them; `build-item` gets an "add to an existing item" mode so existing items gain the fields without new research or fact-checks. The fact-checker is unchanged; an example that states a fact is flagged by the critic.
+- **New versions must not break Journeys:** the planner shows the **current** published version of a Formulation's item, not only the pinned one (today `published([formulation.knowledge_version_id])` returns nothing once the pin is retired). The pin stays as the record.
+- **New versions must not re-check every Pattern:** `shows_newer_knowledge` counts a version as new only when what decides fit changed (definition, indicators, applicability, mechanism), not when only the new fields were added.
+
+### Q11. Shape of an example — decided: 3 per item, each on a Move, with a bad reply
+
+Each example: the Move (Explain, Reframe, Challenge, Observe…), a User line, a good reply, a bad reply, and why. Three per item, each a different Move and a different situation.
+
+- The bad reply shows a real failure (labelling, lecturing, pinning, asking twice). Contrast teaches the line better than a rule (ADR-0051 rejected rule lists).
+- Cost: about 200 words per item, about 800 more per Journey turn at 4 items. Accepted.
+- Copying risk: varied situations, and the prompt says the examples show the shape, not the words.
+
+Example (Avoidant attachment):
+> Move: Explain. User: "When she wants to talk about us I just go quiet. I need space."
+> Good: "A lot of people feel that pull when someone gets close: part of you tenses and wants room, as if leaning in is risky. What happens in you right when she starts that talk?"
+> Bad: "That sounds like avoidant attachment."
+> Why: teaches the why from the item and asks about their life; never labels them.
+
+### Q12. Which items, which planner — decided: all 89, Understand Planner only
+
+- All items of every type get examples and look-alike questions: the Fit Check picks any type for Understand (ADR-0050).
+- Examples use only Understand Moves (Explain, Reframe, Challenge, Observe, Synthesise, Ask). A practice's examples only explain, never "try this". Reflect and Act examples wait for their own grill (Q9).
+- Only the Understand Stage Planner sees the new fields. Casual stays out of scope (PRD); add it later if Understand shows they help.
+
+### Q13. Who writes, how much the owner reviews — decided: agents write; calibrate, then skim batches
+
+1. **Calibration batch (~6 mixed items):** e.g. Avoidant attachment, "Should" statements, Dichotomy of control, Rumination, Self-compassion, Impermanence. The owner reads every example and question; what they dislike becomes an `item-craft` rule, and those items are rewritten.
+2. **The other ~83 in batches of ~10:** `item-writer` writes, `item-critic` checks; the owner sees only the new fields side by side and approves the batch or sends items back.
+3. **No new research or fact-checks:** sources and claims don't change, so no Crossref calls.
+
+Owner time: ~1 hour for calibration, ~10 minutes per batch.
+
+### Q14. Issues, Tracks and what the replay waits for — decided
+
+| # | Issue | Track | Blocked by |
+|---|---|---|---|
+| 08 | Versions store `examples` and `look_alike_questions`; the planner uses a Formulation's current item version; re-check only when fit fields change | B | — |
+| 09 | Pipeline: rules, writer, critic, lint, "add to an existing item" mode, calibration batch | C (new) | 08 |
+| 10 | Fill in the other ~83 items in batches | C | 09 |
+| 11 | Understand Stage Planner sees indicators, components, explanation, examples and look-alike questions | A | 05, 08 |
+| 07 | Replay and prod counts | either | 01–06, 09, 11 |
+
+- **07 waits for calibration (09), not the full backfill (10).** The calibration batch includes the items the owner's 11–12 Dec friends chat uses. Backfill batches ship on each next deploy.
+- Decided by Claude: the planner sees the whole `explanation`; two new JSON columns on `knowledge_versions` (like `origins`); Track C works only in `knowledge_pipeline/`.
+
+## Next (part 2)
+
+ADR-0051, `CONTEXT.md`, the PRD and the issues README updated; issues 08–11 written; 07's Blocked by updated.
