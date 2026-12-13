@@ -2780,6 +2780,11 @@ class KnowledgeNotWhen:
     why: str
 
 
+KNOWLEDGE_FIT_FIELDS = ("definition", "indicators", "applicability", "mechanism")
+"""The fields of a knowledge version that say whom it fits; a new version
+that changes none of them gives Patterns nothing new to be checked against."""
+
+
 @dataclass(frozen=True)
 class KnowledgeEntry:
     """A published knowledge version, as replies draw on it.
@@ -2822,10 +2827,11 @@ class KnowledgeEntry:
         look_alike_questions: Questions that tell it apart from items that
             look like it; any type.
         published_at: When it went live; None if not known.
-        fit_changed_at: When the first version with its definition,
-            indicators, applicability and mechanism went live, so a version
-            that only added examples keeps the time of the one before it;
-            None if not known.
+        fit_changed_at: When its fit (`KNOWLEDGE_FIT_FIELDS`) last changed:
+            when it went live, or, while each version back has the same fit
+            as the one before it, when the earliest of those went live. So
+            a version that only added examples keeps the time of the one
+            before it. None if not known.
     """
 
     version_id: UUID
