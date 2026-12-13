@@ -84,4 +84,4 @@ Worktree backend, real models (DeepSeek Flash for every step, the Journey check 
 ## Completion
 
 - Completed: 2026-12-13
-- Commit: <merge commit, filled in after the merge>
+- Commit: 61092ad9 (merge to main; work in d5c2cb69 and 8d538d6b)
