@@ -604,6 +604,7 @@ def read_stage_plan_form(
         knowledge_claims=lookup.claims if lookup else (),
         not_now_reason=read_not_now_reason(parsed.get("not_now_reason")),
         asks_question=parsed.get("asks_question") is True,
+        interprets=parsed.get("interprets") is True,
         topic=topic.strip() if isinstance(topic, str) else "",
         question=read_text(asked.get("text")) or "",
         question_now=asked.get("when") == "now",

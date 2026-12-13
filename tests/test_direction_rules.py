@@ -3,9 +3,12 @@ from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
+import pytest
+
 from companion.core.direction_rules import (
     FAILED_CASUAL_REASON,
     FAILED_KEEP_REASON,
+    KEPT_ON_JOURNEY_REASON,
     NO_JOURNEY_REASON,
     OVERWHELMED_REASON,
     SAFEGUARD_REASON,
@@ -15,6 +18,7 @@ from companion.core.direction_rules import (
     describe_listed_journey,
     fallback_choice,
     handoff_choice,
+    hold_on_journey_talk,
     journeys_to_list,
     read_director_choice,
     skip_reason,
@@ -367,3 +371,49 @@ def test_the_choice_leads_only_the_very_next_reply() -> None:
     later = replace(current, message_id=uuid4())
     assert handoff_choice(later, chosen) is None
     assert handoff_choice(replace(current, direct_ask=False), chosen) is None
+
+
+@pytest.mark.parametrize(
+    ("leave_reason", "natural_stop", "still_listed", "kept"),
+    [
+        (None, False, True, True),
+        ("declined", False, True, True),
+        ("leaving", False, True, False),
+        (None, True, True, False),
+        (None, False, False, False),
+    ],
+    ids=[
+        "no reason: kept",
+        "a reason not on the list: kept",
+        "leaving: casual",
+        "after a natural stop: casual",
+        "journey no longer listed: casual",
+    ],
+)
+def test_going_casual_while_on_a_journey_needs_a_reason(
+    leave_reason: str | None, natural_stop: bool, still_listed: bool, kept: bool
+) -> None:
+    journeys = listed(JourneyStage.UNDERSTAND)
+    current = record(Direction.UNDERSTAND, journeys[0].journey_id)
+    answer = json.dumps(
+        {
+            "direction": "casual",
+            "journey": None,
+            "reason": "Mid-topic.",
+            "drift": False,
+            "leave_reason": leave_reason,
+        }
+    )
+    picked = read_director_choice(answer, journeys)
+    assert picked is not None
+
+    choice = hold_on_journey_talk(
+        picked, current, journeys if still_listed else [], natural_stop
+    )
+
+    if kept:
+        assert choice == DirectionChoice(
+            Direction.UNDERSTAND, journeys[0].journey_id, KEPT_ON_JOURNEY_REASON
+        )
+    else:
+        assert choice == picked

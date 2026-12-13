@@ -15,6 +15,7 @@ from companion.core.stage_planner import (
 from tests.fakes import (
     FakeChatChannel,
     director_answer,
+    journey_check_answer,
     stage_plan_answer,
     understanding_answer,
 )
@@ -163,6 +164,22 @@ def test_the_understand_stage_planner_is_told_to_pull_them_back(
 
     assert PULL_BACK_NOTE in planner_sees(world)
     assert records(world)[-1] == ("understand", 1, True)
+
+    on_topic = "I used to tease them about never texting first"
+    say(
+        world,
+        on_topic,
+        stage_plan_answer(),
+        check=journey_check_answer(
+            memory_updates={
+                "words": [{"quote": on_topic, "fit": "fits", "part": "the reaction"}]
+            }
+        ),
+        director=director_answer("understand", 1, DRIFTED, drift=True),
+    )
+
+    assert PULL_BACK_NOTE not in planner_sees(world)
+    assert records(world)[-1] == ("understand", 1, False)
 
 
 def test_overwhelmed_mid_journey_goes_casual_with_no_pull_back_or_drift(

@@ -166,7 +166,7 @@ Get context ──(enough scope to say it)──▶ Share ──(yes, and heard 
 - It owns the current Journey (one per Conversation), the Due Journey pick (moved from today's code), starting, inviting, rests, Inconclusive and the weekly cap.
 - **Before planning,** it runs the **Journey check**: one model call (Sonnet, its own prompt, model and Model Call Log step). It is shown the state, its Exit criteria, the Journey memory, the Formulation and the recent messages. It answers `{state_change, memory_updates}`. Code applies it. A quote is kept only when it is word for word in the User's messages, as today.
 - **After the reply is sent,** it records what was sent: questions move from queued to asked, knowledge offered is logged, and Share is marked shared.
-- The **Director** still picks Casual, Journey or safety. The Journey Manager tells it which Journey is current.
+- The **Director** still picks Casual, Journey or safety. The Journey Manager tells it which Journey is current. While a Journey is current, a reply to its talk stays on it: the Director goes Casual only for a named reason (`leave_reason`: stop, not now, a no, leaving, something urgent, a strong new moment, a waiting Lead), else code keeps the Journey (grill Q16).
 
 **Understand Stage Planner** (changed):
 
@@ -174,7 +174,7 @@ Get context ──(enough scope to say it)──▶ Share ──(yes, and heard 
 - Its form names the Move, the knowledge item(s) it built on, and any question, as queued or asked now.
 - **Moves per state:** Get context (Ask, Observe, Explain, Reframe). Share (Synthesise, then ask permission). Explore it together (Explain, Reframe, Challenge, Observe, Synthesise, Ask). Aware (Conclude). New Move rows: Observe, Synthesise, Explain, Challenge, Conclude. Today's Get curious, Mirror, Offer a perspective and Push map to Ask, Observe, Explain and Challenge for Journeys. Casual Moves are unchanged.
 - **The knowledge rule:**
-  - A plan whose Move explains (Explain, Reframe, Challenge, naming options) with no item chosen is refused and asked once more.
+  - A plan whose Move explains (Explain, Reframe, Challenge, naming options) with no item chosen is refused and asked once more. So is a plan that gives a reading of why or what it means in any Move, Observe included (the form's `interprets`; grill Q15). Observe stays the plain link.
   - Still none means a gap note, then the web search tool (the existing Tavily port, the same per-User daily limit). The source is kept on the plan.
   - Still nothing usable means the plan falls back to Ask or acknowledge.
 - Explain may say what the idea means openly. The idea's label is said only when asked.

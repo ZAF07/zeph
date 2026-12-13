@@ -3848,6 +3848,22 @@ class NotNowReason(StrEnum):
     LEAD_FIRST = "lead_first"
 
 
+class LeaveReason(StrEnum):
+    """The only reasons the Director may go Casual while on a Journey (grill Q16).
+
+    A reply to Zeph's Journey talk (asking what Zeph meant, answering,
+    adding to the same story) is none of these, so it stays on the Journey.
+    """
+
+    ASKED_TO_STOP = "asked_to_stop"
+    NOT_NOW = "not_now"
+    SAID_NO = "said_no"
+    LEAVING = "leaving"
+    URGENT_NEW_TOPIC = "urgent_new_topic"
+    STRONG_NEW_MOMENT = "strong_new_moment"
+    LEAD_WAITING = "lead_waiting"
+
+
 class KnowledgeRuleOutcome(StrEnum):
     """How an Understand Stage Plan met the knowledge rule (ADR-0051).
 
@@ -3894,6 +3910,10 @@ class StagePlanForm:
             check, never by the planner).
         topic: What knowledge the reply would need, in a few words, when it
             explains and no item fits; "" for none.
+        interprets: Whether the reply gives a reading of why they do or
+            feel something, or what it means ("sounds like", "might be"),
+            whatever its Move; such a reading explains, so it needs a
+            knowledge item (ADR-0051).
         knowledge_rule: How the plan met the knowledge rule on an Understand
             Journey; None when the rule wasn't applied.
         web_source_url: The address of the web source the plan was built
@@ -3923,6 +3943,7 @@ class StagePlanForm:
     asks_question: bool = False
     shares_reason: bool = False
     topic: str = ""
+    interprets: bool = False
     knowledge_rule: "KnowledgeRuleOutcome | None" = None
     web_source_url: str | None = None
     question: str = ""

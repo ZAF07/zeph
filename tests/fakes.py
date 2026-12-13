@@ -581,6 +581,7 @@ def director_answer(
     reason: str = "Chatting.",
     drift: bool = False,
     direct_ask: bool = False,
+    leave_reason: str | None = None,
 ) -> str:
     """Write a Conversation Director answer.
 
@@ -591,6 +592,8 @@ def director_answer(
         reason: The one-line reason.
         drift: Whether the latest message drifted from the current stage.
         direct_ask: Whether it picks an Act Tier User's Direct ask.
+        leave_reason: For Casual while on a Journey, the reason to leave it,
+            e.g. "asked_to_stop"; None for none.
 
     Returns:
         The answer as JSON.
@@ -602,6 +605,7 @@ def director_answer(
             "direct_ask": direct_ask,
             "reason": reason,
             "drift": drift,
+            "leave_reason": leave_reason,
         }
     )
 
@@ -639,6 +643,7 @@ def stage_plan_answer(
     asks_question: bool = False,
     topic: str | None = None,
     question: Mapping[str, object] | None = None,
+    interprets: bool = False,
 ) -> str:
     """Write a Stage Planner answer.
 
@@ -662,6 +667,8 @@ def stage_plan_answer(
             for none.
         question: The Journey question it plans: {"text", "when", "why",
             "queued"}; None for none.
+        interprets: Whether the reply gives a reading of why or what it
+            means.
 
     Returns:
         The answer as JSON.
@@ -669,6 +676,7 @@ def stage_plan_answer(
     return json.dumps(
         {
             "question": dict(question) if question is not None else None,
+            "interprets": interprets,
             "step_aim": step_aim,
             "read": read,
             "topic": topic,

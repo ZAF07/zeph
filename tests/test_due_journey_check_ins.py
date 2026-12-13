@@ -185,7 +185,9 @@ def test_a_no_to_the_check_in_goes_casual_and_is_judged_at_the_end(
     world.clock.advance(timedelta(hours=1))
 
     world.chat_model.script_director(
-        director_answer("casual", None, "They said no to the invitation.")
+        director_answer(
+            "casual", None, "They said no to the invitation.", leave_reason="said_no"
+        )
     )
     world.chat_model.script("fair enough!")
     send_to_webhook(

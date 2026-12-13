@@ -177,6 +177,27 @@ Owner time: ~1 hour for calibration, ~10 minutes per batch.
 - **07 waits for calibration (09), not the full backfill (10).** The calibration batch includes the items the owner's 11–12 Dec friends chat uses. Backfill batches ship on each next deploy.
 - Decided by Claude: the planner sees the whole `explanation`; two new JSON columns on `knowledge_versions` (like `origins`); Track C works only in `knowledge_pipeline/`.
 
+### Q15. An Observe that interprets — decided (owner, 13 Dec 2026, during issue 07's replay)
+
+The replay of the owner's 11 Dec chat (first run, 16:46–17:08 SGT) showed Observe replies reading into their words with no item behind them, though the planner was shown 3–4 items: "That sounds more like a rule you landed on than something you actually feel", "It looks like you stopped waiting on them, which might be how you keep these friendships going". That is explaining from the model's own reasoning, against ADR-0051.
+
+- **Decided:** a reading of why they do or feel something, or of what it means ("sounds like", "looks like", "might be", a guess at what they feel underneath) explains, whatever the Move. It needs an item; issue 04's rule applies (asked once more, then a gap note and web search, then the fallback).
+- **Observe stays the plain link:** "you said X before, and now Y", "that's the second time the effort only went one way".
+- **How (decided by Claude):** the planner's form says `interprets` (true / false), and `explains_without_knowledge` counts an interpreting plan as explaining. It's a plan field, not a Move setting, so a reading slipped into Get curious is caught too. The fallback turns `interprets` off. Observe's "how to do it" and the planner prompt say so (migration 0197, reloaded unless edited; prod's prompt is Admin-edited, so hand-merge steps are in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`).
+
+### Q16. Replies to Journey talk going Casual — decided (owner, 13 Dec 2026, during issue 07's replay)
+
+The second replay run (17:20 SGT) sent "What do you mean? / And yes of course / He's ALWAYS been like that / The few times he actually reaches out was during Covid", a reply to Zeph's Journey reply, to Casual: the Director read it as "mid-topic and waiting on Zeph, not an Opening… the Due Journey waits". The Casual plan used an item ("Three kinds of friendship"), but the reply added its own reading ("the part that seems to sting isn't really the shallow chat. It's the 'ALWAYS'… That's just my read"), and Casual has no knowledge rule.
+
+- **Decided (owner):** fix the Director; the knowledge rule for Casual stays out of scope. While a Journey is current, a message that replies to or carries on Zeph's Journey talk (asks what Zeph meant, answers, adds to the same story) is Journey, never Casual. Casual is for a real change of topic, small talk or care (Q8: "Morning, I'm sick today" goes Casual; "Nah I'm good to go on" goes Journey).
+- **How (decided by Claude):** the Director's answer names `leave_reason` when it goes Casual while on a Journey, one of: asked to stop, not now, said no, leaving (busy or going), urgent new topic, strong new moment, Lead waiting (the reasons its prompt already allowed; leaving added after review). `hold_on_journey_talk` keeps the current Journey when a Casual pick names none, except after a natural stop, on a Direct ask, or when the Journey is no longer listed. The prompt says Openings are only for starting a Journey (migration 0198; prod's Director prompt is the seed, so it reloads).
+
+### Q17. On-topic talk counted as Drift, and bursts — decided (owner, 13 Dec 2026, during issue 07's final replay)
+
+In the final run (17:45 SGT), the 7-text burst about the friends and the mentor ("I used to be very vocal… told them off jokingly… I've figured that I shouldn't change them… so I should not expect anything from them") was called a "light aside" Drift on 3 restarts of the same reply, went past the limit of 2, asked "go on now or later?", and the rest of the chat went Casual.
+
+- **Decided (owner): fix both.** (1) Talk on the Journey's own topic is never a Drift: Director prompt lines, and a code check (decided by Claude): when the Journey check keeps an answer or new matching words from the message, or moves the state on their words, the Drift is taken back and the planner isn't told to pull back. Understand only: Reflect and Act have no Journey check yet. (2) A burst counts once: moved, with the Safeguard and the Understanding running once per Message, to issue 12 ("One Message, one run"), built right after 07. The wait for more texts stays as it is.
+
 ## Next (part 2)
 
 ADR-0051, `CONTEXT.md`, the PRD and the issues README updated; issues 08–11 written; 07's Blocked by updated.

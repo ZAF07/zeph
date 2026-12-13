@@ -50,6 +50,7 @@ from companion.core.direction_rules import (
     hold_for_commitment,
     hold_for_lead,
     hold_for_promised_topic,
+    hold_on_journey_talk,
     marked_due_id,
     name_direction,
     pick_held_journey_id,
@@ -293,7 +294,9 @@ class ConversationDirector:
         due, so the Conversation-end step can count it. Going Casual
         because they are upset holds the Journey under way (see
         `held_journey_id`): at the next calm message it counts as current
-        and is due, even after a natural stop.
+        and is due, even after a natural stop. While on a Journey, a Casual
+        pick that names no reason to leave it keeps the Journey
+        (`hold_on_journey_talk`).
 
         Args:
             snapshot: The User being answered.
@@ -389,9 +392,10 @@ class ConversationDirector:
                 if asked is not None
                 else fallback_choice(current, listed, may_direct_ask)
             )
+            kept = hold_on_journey_talk(picked, current, listed, natural_stop)
             choice = hold_for_lead(
                 hold_for_promised_topic(
-                    hold_for_commitment(picked, current, commitment_first),
+                    hold_for_commitment(kept, current, commitment_first),
                     current,
                     promised is not None,
                 ),
