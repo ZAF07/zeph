@@ -1313,6 +1313,8 @@ knowledge_versions = Table(
     Column("signs_its_working", ARRAY(Text)),
     Column("obstacles", JSONB(none_as_null=True)),
     Column("not_when", JSONB(none_as_null=True)),
+    Column("examples", JSONB(none_as_null=True)),
+    Column("look_alike_questions", JSONB(none_as_null=True)),
     UniqueConstraint("knowledge_item_id", "version"),
 )
 

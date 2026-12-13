@@ -2664,6 +2664,39 @@ class KnowledgeOrigin:
 
 
 @dataclass(frozen=True)
+class KnowledgeExample:
+    """A worked example of using a knowledge item in a reply.
+
+    Attributes:
+        move: The Move the reply makes, e.g. "Reframe".
+        user: What the User said.
+        good: A reply that uses the item well.
+        bad: A reply that uses it badly.
+        why: Why the good one works and the bad one doesn't.
+    """
+
+    move: str
+    user: str
+    good: str
+    bad: str
+    why: str
+
+
+@dataclass(frozen=True)
+class LookAlikeQuestion:
+    """A question that tells a knowledge item apart from one that looks like it.
+
+    Attributes:
+        question: What to find out, e.g. "Do they say yes to keep someone
+            pleased?".
+        tells_apart_from: The look-alike it separates the item from.
+    """
+
+    question: str
+    tells_apart_from: str
+
+
+@dataclass(frozen=True)
 class ReflectionQuestion:
     """An open question a concept gives a person to reflect with.
 
@@ -2785,7 +2818,14 @@ class KnowledgeEntry:
         signs_its_working: Signs a practice is working.
         obstacles: What commonly gets in the way of a practice.
         not_when: When a concept or practice isn't right for someone.
+        examples: Worked examples of using it in a reply; any type.
+        look_alike_questions: Questions that tell it apart from items that
+            look like it; any type.
         published_at: When it went live; None if not known.
+        fit_changed_at: When the first version with its definition,
+            indicators, applicability and mechanism went live, so a version
+            that only added examples keeps the time of the one before it;
+            None if not known.
     """
 
     version_id: UUID
@@ -2812,7 +2852,10 @@ class KnowledgeEntry:
     signs_its_working: tuple[str, ...] = ()
     obstacles: tuple[PracticeObstacle, ...] = ()
     not_when: tuple[KnowledgeNotWhen, ...] = ()
+    examples: tuple[KnowledgeExample, ...] = ()
+    look_alike_questions: tuple[LookAlikeQuestion, ...] = ()
     published_at: datetime | None = None
+    fit_changed_at: datetime | None = None
 
 
 @dataclass(frozen=True)

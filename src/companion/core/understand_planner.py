@@ -602,7 +602,7 @@ def own_item_then_picked(
     """Order the Understand planner's knowledge: its own item, then the picks.
 
     Args:
-        own: The Formulation's own item, while published.
+        own: The Formulation's own item at its current version, if any.
         picked: The items the Knowledge Fit Check picked, best first.
 
     Returns:
@@ -1293,12 +1293,13 @@ class UnderstandStagePlanner:
             recent: The Recent Messages, ending with the Message.
 
         Returns:
-            The Formulation's own item while published, then the items of
+            The Formulation's own item at its current published version
+            (even once the version it pins is retired), then the items of
             any type the Knowledge Fit Check picked; each once.
         """
         if not snapshot.works(Feature.KNOWLEDGE):
             return []
-        own = self._repositories.knowledge_base.published(
+        own = self._repositories.knowledge_base.current_versions_of(
             [formulation.knowledge_version_id]
         )
         picked = self._knowledge_retrieval.candidates(

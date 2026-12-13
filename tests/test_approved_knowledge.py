@@ -10,6 +10,7 @@ from companion.adapters.postgres.approved_knowledge import (
     load_approved_item,
     load_approved_knowledge,
 )
+from companion.adapters.postgres.knowledge_base import PostgresKnowledgeBaseRepository
 from companion.adapters.postgres.knowledge_base_seed import seed_knowledge_base
 from companion.adapters.postgres.tables import (
     claim_evidence,
@@ -18,6 +19,7 @@ from companion.adapters.postgres.tables import (
     knowledge_versions,
     sources,
 )
+from companion.core.models import KnowledgeExample, LookAlikeQuestion
 from companion.main import APPROVED_KNOWLEDGE_DIR
 from knowledge_pipeline.scripts.knowledge_writer import final_checks, load_item
 from tests.conftest import KNOWLEDGE_BASE_SEED_FILE
@@ -98,6 +100,51 @@ def test_a_changed_item_becomes_a_new_version_and_the_old_one_retires(
         (1, "retired", "owner"),
         (2, "published", "owner"),
     ]
+
+
+def test_examples_and_look_alike_questions_load_onto_the_version_and_its_entry(
+    engine: Engine, embedder: FakeEmbedder
+) -> None:
+    knowledge_base = PostgresKnowledgeBaseRepository(engine)
+    load_approved_item(engine, approved(example_item()), embedder)
+    [before] = knowledge_base.published(knowledge_base.published_version_ids())
+    taught = example_item()
+    taught["version"]["examples"] = [
+        {
+            "move": "Reframe",
+            "user": "If I fail this exam my life is over.",
+            "good": "One exam feels like everything right now.",
+            "bad": "You're catastrophising.",
+            "why": "It names the leap without labelling them.",
+        }
+    ]
+    taught["version"]["look_alike_questions"] = [
+        {
+            "question": "Is the worst case the only one they can see?",
+            "tells_apart_from": "Realistic worry",
+        }
+    ]
+
+    load_approved_item(engine, approved(taught), embedder)
+
+    [after] = knowledge_base.published(knowledge_base.published_version_ids())
+    assert (before.examples, before.look_alike_questions) == ((), ())
+    assert after.examples == (
+        KnowledgeExample(
+            move="Reframe",
+            user="If I fail this exam my life is over.",
+            good="One exam feels like everything right now.",
+            bad="You're catastrophising.",
+            why="It names the leap without labelling them.",
+        ),
+    )
+    assert after.look_alike_questions == (
+        LookAlikeQuestion(
+            question="Is the worst case the only one they can see?",
+            tells_apart_from="Realistic worry",
+        ),
+    )
+    assert knowledge_base.current_versions_of([before.version_id]) == [after]
 
 
 def test_a_seeded_item_gets_a_new_published_version(

@@ -20,11 +20,13 @@ from companion.adapters.postgres.tables import (
 from companion.core.models import (
     KnowledgeClaim,
     KnowledgeEntry,
+    KnowledgeExample,
     KnowledgeLinkKind,
     KnowledgeMisreading,
     KnowledgeNotWhen,
     KnowledgeOrigin,
     KnowledgeType,
+    LookAlikeQuestion,
     PracticeDose,
     PracticeObstacle,
     PracticeStep,
@@ -66,7 +68,10 @@ def published_versions(types: Collection[KnowledgeType] | None = None) -> Select
             knowledge_versions.c.signs_its_working,
             knowledge_versions.c.obstacles,
             knowledge_versions.c.not_when,
+            knowledge_versions.c.examples,
+            knowledge_versions.c.look_alike_questions,
             knowledge_versions.c.published_at,
+            knowledge_versions.c.knowledge_item_id,
             knowledge_items.c.slug,
             knowledge_items.c.name,
             knowledge_items.c.type,
@@ -164,7 +169,62 @@ def typed_fields(row: Row[Any]) -> dict[str, Any]:
             KnowledgeNotWhen(entry["situation"], entry["why"])
             for entry in row.not_when or []
         ),
+        "examples": tuple(
+            KnowledgeExample(
+                entry["move"], entry["user"], entry["good"], entry["bad"], entry["why"]
+            )
+            for entry in row.examples or []
+        ),
+        "look_alike_questions": tuple(
+            LookAlikeQuestion(entry["question"], entry["tells_apart_from"])
+            for entry in row.look_alike_questions or []
+        ),
     }
+
+
+def fit_changed_times(
+    connection: Connection, item_ids: Collection[UUID]
+) -> dict[UUID, datetime]:
+    """Tell, for each version that went live, when its fit last changed.
+
+    A version's fit is its definition, indicators, applicability and
+    mechanism. A version whose fit is the same as the item's version before
+    it keeps that version's time; any other takes its own `published_at`.
+    Versions that never went live are left out.
+
+    Args:
+        connection: The open database connection.
+        item_ids: The knowledge items whose versions to read.
+
+    Returns:
+        The time by version ID.
+    """
+    times: dict[UUID, datetime] = {}
+    previous: dict[UUID, tuple[Any, datetime]] = {}
+    for row in connection.execute(
+        select(
+            knowledge_versions.c.id,
+            knowledge_versions.c.knowledge_item_id,
+            knowledge_versions.c.published_at,
+            knowledge_versions.c.definition,
+            knowledge_versions.c.indicators,
+            knowledge_versions.c.applicability,
+            knowledge_versions.c.mechanism,
+        )
+        .where(
+            knowledge_versions.c.knowledge_item_id.in_(list(item_ids)),
+            knowledge_versions.c.published_at.is_not(None),
+        )
+        .order_by(knowledge_versions.c.knowledge_item_id, knowledge_versions.c.version)
+    ):
+        fit = (row.definition, row.indicators, row.applicability, row.mechanism)
+        before = previous.get(row.knowledge_item_id)
+        changed_at = (
+            before[1] if before is not None and before[0] == fit else row.published_at
+        )
+        previous[row.knowledge_item_id] = (fit, changed_at)
+        times[row.id] = changed_at
+    return times
 
 
 def with_claims_and_sources(
@@ -231,6 +291,9 @@ def with_claims_and_sources(
         )
     ):
         cited[source.knowledge_version_id].append(describe_source(source))
+    fit_changed_at = fit_changed_times(
+        connection, {row.knowledge_item_id for row in rows}
+    )
     return [
         KnowledgeEntry(
             version_id=row.id,
@@ -251,6 +314,7 @@ def with_claims_and_sources(
             framework_limitations=row.framework_limitations or "",
             **typed_fields(row),
             published_at=row.published_at,
+            fit_changed_at=fit_changed_at.get(row.id),
         )
         for row in rows
     ]
@@ -406,6 +470,42 @@ class PostgresKnowledgeBaseRepository:
             ordered = [
                 by_id[version_id] for version_id in version_ids if version_id in by_id
             ]
+            return with_claims_and_sources(connection, ordered)
+
+    def current_versions_of(self, version_ids: Sequence[UUID]) -> list[KnowledgeEntry]:
+        """Read the published version of each given version's item.
+
+        A version that is still published is its own current version; one
+        that was retired gives the version that replaced it.
+
+        Args:
+            version_ids: Knowledge versions' IDs, published or not.
+
+        Returns:
+            Each item's published version once, in the order asked for;
+            none for an item with no published version or that isn't active.
+        """
+        if not version_ids:
+            return []
+        with self._database.connect() as connection:
+            item_of = dict(
+                connection.execute(
+                    select(
+                        knowledge_versions.c.id, knowledge_versions.c.knowledge_item_id
+                    ).where(knowledge_versions.c.id.in_(version_ids))
+                ).all()
+            )
+            rows = connection.execute(
+                published_versions().where(
+                    knowledge_versions.c.knowledge_item_id.in_(set(item_of.values()))
+                )
+            ).all()
+            by_item = {row.knowledge_item_id: row for row in rows}
+            ordered: list[Row[Any]] = []
+            for version_id in version_ids:
+                current = by_item.get(item_of.get(version_id))
+                if current is not None and current not in ordered:
+                    ordered.append(current)
             return with_claims_and_sources(connection, ordered)
 
     def published_version_ids(self) -> list[UUID]:

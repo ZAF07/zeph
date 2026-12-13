@@ -615,15 +615,19 @@ def shows_newer_knowledge(
 ) -> bool:
     """Say whether a Pattern's knowledge search shows something new to it.
 
+    A version that only added examples or look-alike questions shows
+    nothing new: only a change to an item's fit (its definition,
+    indicators, applicability or mechanism) counts.
+
     Args:
         entries: The knowledge entries its Formulation call would be shown.
         checked_at: When the Pattern was last looked at for a Formulation.
 
     Returns:
-        True when one of them went live after that.
+        True when one of them went live, or had its fit changed, after that.
     """
     return any(
-        entry.published_at is not None and entry.published_at > checked_at
+        entry.fit_changed_at is not None and entry.fit_changed_at > checked_at
         for entry in entries
     )
 
