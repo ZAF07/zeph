@@ -113,4 +113,4 @@ Plans: Get curious (no item), then Explain + Get curious built on an item; both 
 ## Completion
 
 - Completed: 2026-12-13
-- Commit: <to be filled in after the merge>
+- Commit: merge c77077c8 (branch commits c89725c3 "Issue 05: Moves for each Understand state", 4ca86a38 review fixes, a0bde55a criteria ticked and issue archived)

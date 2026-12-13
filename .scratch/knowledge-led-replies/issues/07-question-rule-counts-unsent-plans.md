@@ -39,4 +39,4 @@ The 00:10:39 plan was compared with the 00:10:18 one (no question), not with 00:
 
 ## Comments
 
-- 13 Dec 2026 (journey-manager issue 05): moot. The owner rejected rule lists for Understand (ADR-0051), so issue 05 removed the "no two question-led replies in a row" rule and deleted `core/question_rules.py`. Reflect and Act were never held to it, so there is no code left to fix. Marked `wontfix`.
+- 13 Dec 2026 (journey-manager issue 05): moot. The owner rejected rule lists for Understand (ADR-0051), so issue 05 removed the "no two question-led replies in a row" rule and deleted `core/question_rules.py`. Reflect and Act were never held to it, so there is no code left to fix. Marked `wontfix` (merge c77077c8).
