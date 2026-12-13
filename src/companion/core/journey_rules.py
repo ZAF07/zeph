@@ -414,6 +414,18 @@ def is_formulation_understand_journey(journey: Journey) -> bool:
     )
 
 
+def plain_name_of(formulation: Formulation) -> str:
+    """Name a Formulation in plain words.
+
+    Args:
+        formulation: The Formulation.
+
+    Returns:
+        Its plain name, or one taken from its hypothesis when it has none.
+    """
+    return formulation.plain_name or plain_name_from(formulation.hypothesis)
+
+
 def plain_name_from(hypothesis: str) -> str:
     """Write a plain name for a Formulation from its hypothesis, with no model.
 

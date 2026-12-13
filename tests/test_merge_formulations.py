@@ -95,7 +95,7 @@ def test_the_dry_run_lists_groups_and_apply_keeps_the_strongest_and_ends_the_res
     seed_with_journey(world, GIRLFRIEND, supporting=2)
     before = formulation_rows(world)
 
-    printed = "\n".join(merge(world, "--all"))
+    printed = "\n".join(merge(world, "--all", "--dry-run"))
 
     shown = world.chat_model.calls[-1].history[0].text
     assert f"[1] {FRIENDS}" in shown

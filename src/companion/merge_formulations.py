@@ -90,7 +90,13 @@ def read_arguments(arguments: Sequence[str]) -> argparse.Namespace:
     who = parser.add_mutually_exclusive_group(required=True)
     who.add_argument("--user", type=UUID, help="one User's ID")
     who.add_argument("--all", action="store_true", help="every User")
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="print the groups and change nothing (the default)",
+    )
+    mode.add_argument(
         "--apply", action="store_true", help="make the changes (default: dry run)"
     )
     parser.add_argument(
@@ -153,10 +159,10 @@ def run(
         groups = merger.find_groups(snapshot)
         write(
             f"\nUser {user_id} ({snapshot.user.name or 'no name'}):\n"
-            f"{describe_groups(groups, merger.supporting_by_id(user_id))}"
+            f"{describe_groups(groups)}"
         )
         if parsed.apply:
-            merger.apply(user_id, groups)
+            merger.apply(user_id, groups, settings)
     return 0
 
 

@@ -8,8 +8,10 @@ from companion.core.formulation_rules import (
     count_evidence_by_formulation,
     counts_for,
     is_open,
+    limits_from,
+    plan_statuses,
 )
-from companion.core.journey_rules import end_journey, plain_name_from
+from companion.core.journey_rules import end_journey, plain_name_of
 from companion.core.life_threads import read_text
 from companion.core.models import (
     ChatLine,
@@ -22,6 +24,7 @@ from companion.core.models import (
     Journey,
     JourneyStatus,
     ModelStep,
+    PlatformSettings,
     UserSnapshot,
 )
 from companion.core.platform_settings import (
@@ -69,6 +72,21 @@ no duplicates, answer {"groups": []}."""
 
 
 @dataclass(frozen=True)
+class ProposedGroup:
+    """Open Formulations the merge model says have the same theme and scope.
+
+    Attributes:
+        formulations: The Formulations, at least 2.
+        theme: The theme, as the model named it.
+        scope: Where in their life it applies, as the model wrote it.
+    """
+
+    formulations: tuple[Formulation, ...]
+    theme: str
+    scope: str
+
+
+@dataclass(frozen=True)
 class MergeGroup:
     """Open Formulations with the same theme and scope, and how they merge.
 
@@ -79,6 +97,8 @@ class MergeGroup:
         journeys_to_end: The merged ones' Journeys that haven't ended.
         theme: The theme, as the model named it.
         scope: Where in their life it applies, as the model wrote it.
+        supporting_by_id: How many Observations support each of the
+            User's Formulations, by ID.
     """
 
     kept: Formulation
@@ -86,11 +106,12 @@ class MergeGroup:
     journeys_to_end: tuple[Journey, ...]
     theme: str
     scope: str
+    supporting_by_id: Mapping[UUID, int]
 
 
 def read_groups(
     answer: str, by_number: Mapping[int, Formulation]
-) -> list[tuple[list[Formulation], str, str]]:
+) -> list[ProposedGroup]:
     """Read the merge model's JSON answer.
 
     A number it wasn't shown, or one already in an earlier group, is
@@ -101,8 +122,7 @@ def read_groups(
         by_number: The open Formulations it was shown, by number.
 
     Returns:
-        Each group's Formulations, theme and scope; none if it can't be
-        read.
+        Each group; none if it can't be read.
     """
     start, end = answer.find("{"), answer.rfind("}")
     if start == -1 or end < start:
@@ -113,7 +133,7 @@ def read_groups(
         return []
     groups = parsed.get("groups") if isinstance(parsed, dict) else None
     taken: set[int] = set()
-    read: list[tuple[list[Formulation], str, str]] = []
+    read: list[ProposedGroup] = []
     for group in groups if isinstance(groups, list) else []:
         if not isinstance(group, dict):
             continue
@@ -130,28 +150,24 @@ def read_groups(
             continue
         taken.update(picked)
         read.append(
-            (
-                [by_number[number] for number in picked],
-                read_text(group, "theme") or "",
-                read_text(group, "scope") or "",
+            ProposedGroup(
+                formulations=tuple(by_number[number] for number in picked),
+                theme=read_text(group, "theme") or "",
+                scope=read_text(group, "scope") or "",
             )
         )
     return read
 
 
 def plan_group(
-    formulations: Sequence[Formulation],
-    theme: str,
-    scope: str,
+    proposed: ProposedGroup,
     supporting_by_id: Mapping[UUID, int],
     journeys: Sequence[Journey],
 ) -> MergeGroup:
     """Pick which of a group's Formulations is kept and what ends.
 
     Args:
-        formulations: The group's Formulations.
-        theme: The theme the model named.
-        scope: The scope the model wrote.
+        proposed: The group, as the model gave it.
         supporting_by_id: How many Observations support each, by ID.
         journeys: The User's Journeys.
 
@@ -160,6 +176,7 @@ def plan_group(
         (the oldest on a tie), the others merged, and their Journeys that
         haven't ended.
     """
+    formulations = proposed.formulations
     kept = min(
         formulations,
         key=lambda item: (-supporting_by_id.get(item.id, 0), item.created_at),
@@ -175,8 +192,9 @@ def plan_group(
             if journey.formulation_id in merged_ids
             and journey.status != JourneyStatus.ENDED
         ),
-        theme=theme,
-        scope=scope,
+        theme=proposed.theme,
+        scope=proposed.scope,
+        supporting_by_id=supporting_by_id,
     )
 
 
@@ -209,38 +227,34 @@ def moved_evidence(
     return list(moved.values())
 
 
-def name_of(formulation: Formulation) -> str:
-    """Name a Formulation in plain words.
+def describe_member(formulation: Formulation, group: MergeGroup) -> str:
+    """Write one Formulation of a merge group in plain words, for the owner.
 
     Args:
         formulation: The Formulation.
+        group: Its group.
 
     Returns:
-        Its plain name, or one taken from its hypothesis.
+        Its plain name, status, supporting Observations and ID.
     """
-    return formulation.plain_name or plain_name_from(formulation.hypothesis)
+    return (
+        f'"{plain_name_of(formulation)}" ({formulation.status.value}, '
+        f"{group.supporting_by_id.get(formulation.id, 0)} supporting, "
+        f"{formulation.id})"
+    )
 
 
-def describe_group(group: MergeGroup, supporting_by_id: Mapping[UUID, int]) -> str:
+def describe_group(group: MergeGroup) -> str:
     """Write one merge group in plain words, for the owner.
 
     Args:
         group: The group.
-        supporting_by_id: How many Observations support each, by ID.
 
     Returns:
         The theme and scope, the one kept, each one merged into it and
         each Journey that ends.
     """
-
-    def line(formulation: Formulation) -> str:
-        return (
-            f'"{name_of(formulation)}" ({formulation.status.value}, '
-            f"{supporting_by_id.get(formulation.id, 0)} supporting, "
-            f"{formulation.id})"
-        )
-
-    names = {item.id: name_of(item) for item in group.merged}
+    names = {item.id: plain_name_of(item) for item in group.merged}
     journeys = [
         f'  - ends the {journey.stage.value.title()} Journey on "'
         f'{names.get(journey.formulation_id or group.kept.id, "")}" '
@@ -251,11 +265,26 @@ def describe_group(group: MergeGroup, supporting_by_id: Mapping[UUID, int]) -> s
         [
             f"Theme: {group.theme or 'not named'}. "
             f"Scope: {group.scope or 'not written'}.",
-            f"  Keeps {line(group.kept)}",
-            *[f"  Merges {line(item)} into it" for item in group.merged],
+            f"  Keeps {describe_member(group.kept, group)}",
+            *[
+                f"  Merges {describe_member(item, group)} into it"
+                for item in group.merged
+            ],
             *(journeys or ["  - no Journey ends"]),
         ]
     )
+
+
+def describe_groups(groups: Sequence[MergeGroup]) -> str:
+    """Write a User's merge groups in plain words, for the owner.
+
+    Args:
+        groups: The groups.
+
+    Returns:
+        Each group; "No duplicates." with none.
+    """
+    return "\n".join(describe_group(group) for group in groups) or "No duplicates."
 
 
 class FormulationMerger:
@@ -307,7 +336,7 @@ class FormulationMerger:
         if len(open_formulations) < 2:
             return []
         by_number = dict(enumerate(open_formulations, start=1))
-        supporting = self.supporting_by_id(user_id)
+        supporting = self.supporting_by_id(user_id, open_formulations)
         answer = self._chat_model.generate(
             snapshot=snapshot,
             step=ModelStep.FORMULATIONS,
@@ -325,15 +354,18 @@ class FormulationMerger:
         )
         journeys = self._repositories.journeys.list_for_user(user_id)
         return [
-            plan_group(formulations, theme, scope, supporting, journeys)
-            for formulations, theme, scope in read_groups(answer, by_number)
+            plan_group(proposed, supporting, journeys)
+            for proposed in read_groups(answer, by_number)
         ]
 
-    def supporting_by_id(self, user_id: UUID) -> dict[UUID, int]:
-        """Count each of the User's Formulations' supporting Observations.
+    def supporting_by_id(
+        self, user_id: UUID, formulations: Sequence[Formulation]
+    ) -> dict[UUID, int]:
+        """Count some of the User's Formulations' supporting Observations.
 
         Args:
             user_id: The User's ID.
+            formulations: Their Formulations to count.
 
         Returns:
             How many Observations support each, by Formulation ID.
@@ -341,21 +373,23 @@ class FormulationMerger:
         counts = count_evidence_by_formulation(
             self._repositories.formulations.list_assessed(user_id)
         )
-        return {
-            item.id: counts_for(item, counts).supporting
-            for item in self._repositories.formulations.list_for_user(user_id)
-        }
+        return {item.id: counts_for(item, counts).supporting for item in formulations}
 
-    def apply(self, user_id: UUID, groups: Sequence[MergeGroup]) -> None:
+    def apply(
+        self, user_id: UUID, groups: Sequence[MergeGroup], settings: PlatformSettings
+    ) -> None:
         """Merge each group, all of it or none.
 
         The kept one gets the others' evidence and the group's scope when
         it has none; the others are Set aside as merged into it, for good;
-        their Journeys that haven't ended end.
+        their Journeys that haven't ended end. Every status is then set
+        again from the evidence, so a kept one with more support shows it
+        at once.
 
         Args:
             user_id: The User whose Formulations they are.
             groups: The groups, from `find_groups`.
+            settings: The Platform Settings, for the Formulation limits.
         """
         if not groups:
             return
@@ -388,6 +422,15 @@ class FormulationMerger:
                 )
                 for journey in group.journeys_to_end:
                     repositories.journeys.save(end_journey(journey, now))
+        formulations = self._repositories.formulations
+        changed = plan_statuses(
+            formulations.list_for_user(user_id),
+            count_evidence_by_formulation(formulations.list_assessed(user_id)),
+            limits_from(settings),
+            now,
+        )
+        if changed:
+            formulations.update_statuses(changed)
 
     def _describe_formulations(
         self, user_id: UUID, by_number: Mapping[int, Formulation]
@@ -420,28 +463,10 @@ class FormulationMerger:
                 f'  - "{quote}"' for quote in words[:MOST_QUOTES_PER_FORMULATION]
             )
             blocks.append(
-                f"[{number}] {name_of(formulation)}\n"
+                f"[{number}] {plain_name_of(formulation)}\n"
                 f"Hypothesis: {formulation.hypothesis}\n"
                 f"Scope: {formulation.scope or 'not written'}\n"
                 f"Reasoning: {formulation.reasoning}\n"
                 f"Their words that support it:\n{quoted or '  None.'}"
             )
         return "\n\n".join(blocks)
-
-
-def describe_groups(
-    groups: Sequence[MergeGroup], supporting_by_id: Mapping[UUID, int]
-) -> str:
-    """Write a User's merge groups in plain words, for the owner.
-
-    Args:
-        groups: The groups.
-        supporting_by_id: How many Observations support each, by ID.
-
-    Returns:
-        Each group; "No duplicates." with none.
-    """
-    return (
-        "\n".join(describe_group(group, supporting_by_id) for group in groups)
-        or "No duplicates."
-    )

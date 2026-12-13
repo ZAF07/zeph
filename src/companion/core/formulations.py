@@ -13,6 +13,7 @@ from companion.core.formulation_rules import (
     admit,
     count_evidence,
     count_evidence_by_formulation,
+    hypothesis_with_scope,
     is_open,
     limits_from,
     list_work,
@@ -23,7 +24,11 @@ from companion.core.formulation_rules import (
 )
 from companion.core.gap_notes import describe_gap_notes_for
 from companion.core.journey_evidence import WITH_CONTEXT
-from companion.core.journey_rules import missing_understand_journeys, plain_name_from
+from companion.core.journey_rules import (
+    missing_understand_journeys,
+    plain_name_from,
+    plain_name_of,
+)
 from companion.core.knowledge_retrieval import format_knowledge_entry, fuse_rankings
 from companion.core.life_threads import describe_thread, read_text
 from companion.core.memory_retrieval import format_calendar_day, format_day
@@ -773,7 +778,7 @@ def describe_other_formulations(
         status = STATUS_WORDS[formulation.status]
         if formulation.rejected_at is not None:
             status += "; they said it isn't them"
-        lines.append(f"({status}) {formulation.hypothesis}")
+        lines.append(f"({status}) {hypothesis_with_scope(formulation)}")
     return describe_lines(lines)
 
 
@@ -788,9 +793,8 @@ def describe_open_elsewhere(call: FormulationCall) -> str:
         scope; "None." with none.
     """
     lines = [
-        f"[{number}] "
-        f"{formulation.plain_name or plain_name_from(formulation.hypothesis)}: "
-        f"{formulation.hypothesis} Scope: {formulation.scope or SCOPE_NOT_WRITTEN}"
+        f"[{number}] {plain_name_of(formulation)}: {formulation.hypothesis} "
+        f"Scope: {formulation.scope or SCOPE_NOT_WRITTEN}"
         for number, formulation in call.open_elsewhere_by_number.items()
     ]
     return "\n".join(lines) or "None."
