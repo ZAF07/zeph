@@ -1,6 +1,6 @@
 # 05 — Moves for each Understand state
 
-Status: in-progress
+Status: completed
 Type: feature
 Track: A
 Blocked by: 03, 04
@@ -20,11 +20,11 @@ PRD stories: 1–5, 22, 24
 
 ## Acceptance criteria
 
-- [ ] Each state offers only its Moves to the planner (World test)
-- [ ] Challenge is not offered before Share; Conclude only at Aware (World test)
-- [ ] Migration adds the Moves and state settings; an Admin's edits are kept
-- [ ] Prompt reloaded with `reload_prompt_unless_edited`; hand-merge steps for prod in the prompt guide
-- [ ] `/run`: replay the owner's "never good enough" example and the 11 Dec friends chat in the worktree; paste Zeph's replies under Comments for the owner
+- [x] Each state offers only its Moves to the planner (World test). Evidence: `tests/test_understand_stage_planner.py::test_the_check_moves_each_state_before_planning_and_share_waits_for_the_send` asserts the exact list offered at Get context, Share and Explore it together; run A, B and D below (logged "Moves you may make").
+- [x] Challenge is not offered before Share; Conclude only at Aware (World test). Evidence: the same test's exact lists (no Challenge or Conclude at Get context or Share); `tests/test_aware.py::test_aware_with_one_observation_is_supported_and_summed_up_on_the_same_turn` asserts the summary plan leads with Conclude; run B's Aware plan led with Conclude.
+- [x] Migration adds the Moves and state settings; an Admin's edits are kept. Evidence: migration 0195 (`0195_moves_per_understand_state.py`, numbered 0193 before the rebase); `tests/test_moves_per_state_migration.py`; run C below (Admin's own "explain" Move and edited Share setting kept); the four state settings load from the seed only where not stored.
+- [x] Prompt reloaded with `reload_prompt_unless_edited`; hand-merge steps for prod in the prompt guide. Evidence: 0195 calls it with the previous seed's hash (`99ccdac7…`, checked against origin/main after the rebase); "### 0195: Moves for each Understand state" in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`, written against prod's own prompt headings (read-only select); run C logged "Kept the stored understand_stage_planner_prompt".
+- [x] `/run`: replay the owner's "never good enough" example and the 11 Dec friends chat in the worktree; paste Zeph's replies under Comments for the owner. Evidence: runs A, B and D below.
 
 ## Comments
 
@@ -97,3 +97,20 @@ Against the target: turn 2 explains from an item, as the target does, though it 
 **C. Migration on an existing install** (worktree database, 15:30 SGT, in the backend container): taken back to 0192, the five Journey Moves removed, an Admin-made Move "explain" (own wording) added and `understand_share_moves` edited to Synthesise, Observe; then upgraded. Result: at 0193 (now 0195); Observe, Synthesise, Challenge, Conclude added last with "journeys only" on (Challenge explains); the Admin's "explain" left as written, no tick; `understand_share_moves` still `["Synthesise", "Observe"]`. The stored planner prompt (already the new text) differs from the 0192 seed, so it was kept and the backend logged "Kept the stored understand_stage_planner_prompt … Merge the new seed text into it by hand", as prod will.
 
 - Worth the owner's eye: "I don't think that's peace, that's you talking yourself into it" (15:19) is a sharp read the owner then corrected; and the summary adds a line about it coming out "sharper" with close people, which the User never said in this chat (it is from the seeded Formulation).
+
+**D. Final code, after the review fixes and the rebase** (15:49 SGT, Asia/Singapore; fresh worktree database at 0195, the per-state settings under their final keys `understand_get_context_moves` and so on; DeepSeek Flash for every step). The first two "never good enough" turns:
+
+> **Sam:** I feel like I'm never good enough.
+> **Zeph:** That's a heavy thing to carry around. What's been making you feel that way?
+> **Sam:** I always compare myself to others.
+> **Zeph:** That's such an easy trap to fall into, and it's not a character flaw or a sign something's wrong with you. When there's no clear yardstick for how you're doing, the people around you quietly become the yardstick. And the measuring happens before you've even decided to do it.
+> **Zeph:** Where does it hit hardest for you, work or a particular set of people?
+
+Plans: Get curious (no item), then Explain + Get curious built on an item; both calls were offered only Reframe, Get curious, Observe, Explain. Turn 1 now matches the owner's target almost word for word.
+
+**Checks** (after the rebase onto origin/main `ff19826f`): `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy src` pass; full `uv run pytest`: 3763 passed in 10 min 18 s; Dashboard `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test`: 950 passed.
+
+## Completion
+
+- Completed: 2026-12-13
+- Commit: <to be filled in after the merge>
