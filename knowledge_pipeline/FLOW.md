@@ -29,9 +29,14 @@
   - construct, mechanism: **`origins`**: would someone recognise their own past in each route, without feeling blamed?
   - concept: **`reflection_questions`**: would you be glad to be asked each one? **`misreadings`**: are these the ways people really get it wrong? **`not_when`**: is anyone missing who this could hurt?
   - practice: **`steps`**: could you do it right now from these alone? **`dose`**: is it realistic? **`signs_its_working`** and **`obstacles`**: do they sound like what a person would say? **`not_when`**: is anyone missing who should not do this?
+- **Examples and look-alike questions** (every type): does each good reply sound like you, teach the why without naming the idea, and break none of the limitations? Is each bad reply a mistake Zeph could really make? Would each look-alike question tell the two ideas apart?
 - **Links:** does each concept really help someone reflect on, and each practice really help change, the items it links? A wrong link sends a person from a Formulation to something that doesn't fit.
 
 To change something, **edit `items/<slug>/item.json` directly**. Then say *"approved"* (or name the items). That's your last step.
+
+## Adding examples to an approved item
+
+Say *"add examples to <slugs>"*. The writer adds only `examples` and `look_alike_questions`, the critic checks them, and `./kp added` makes sure nothing else changed (no research, no Crossref). You see only the new fields, side by side. Say *"approved"* and they publish as a new version.
 
 ## Changing your mind
 

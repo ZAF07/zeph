@@ -148,6 +148,8 @@ When the idea is only a "why" (e.g. bad faith: lying to yourself to escape a cho
 
 **`content`**: `{}` unless there is something extra worth keeping.
 
+**`examples`** and **`look_alike_questions`**: on every type; see "Examples and look-alike questions" below.
+
 ## Per-type fields
 
 Each type has extra fields under `version`, read by one stage of Zeph's help. An item has **all** of its type's fields and **none** of another type's. Lint fails both a missing field and a field that belongs to another type.
@@ -198,7 +200,7 @@ Why bad: the route names no route; `looked_like` is 4 words, blames, and states 
 
 | Part | Rule |
 |---|---|
-| `question` | Ends with "?". Open: its first word is what, how, where, when, which or who. Lint fails any other first word, so a yes-or-no question ("Do you…", "Is it…", "Could you…") never passes. Not "why": it can sound like blame. Never leads to an answer. |
+| `question` | Ends with "?". Open: its first word is what, how, where, when, which or who (or a contraction such as "what's"). Lint fails any other first word, so a yes-or-no question ("Do you…", "Is it…", "Could you…") never passes. Not "why": it can sound like blame. Never leads to an answer. |
 | `about` | 6+ words. The part of the concept this question opens up. Every question is tied to a different part. |
 
 Good:
@@ -317,6 +319,65 @@ Bad:
 {"situation": "Contraindicated in some populations.", "why": "Risk.", "fact_check_id": "FC-003"}
 ```
 Why bad: jargon; Zeph can't tell from a chat who "some populations" are; `why` is one word and says nothing to do.
+
+## Examples and look-alike questions (every type)
+
+Every item, of every type, has `examples` and `look_alike_questions` under `version`. Only the Understand Stage Planner reads them: they show it what using the idea well looks like, and how to check the idea fits before running with it. The reply never sees them. They add **no new facts**: they rest on what the item already says, so they need no research, sources or fact-check (grill Q10–Q13, 13 Dec 2026).
+
+The app reads exactly these keys. A missing or empty key, or a value that isn't text, breaks every read of the item, so lint fails it.
+
+### `examples` — 3 worked replies, each on its own Move
+
+Exactly 3 entries. Each entry:
+
+| Part | Rule |
+|---|---|
+| `move` | One of the Understand Moves: `Explain`, `Reframe`, `Challenge`, `Observe`, `Synthesise`, `Get curious` (how Zeph asks on a Journey; there is no "Ask"). The names match the Journey Moves in `../src/companion/seed/moves.yaml`. Each example on a **different** Move. |
+| `user` | A short line a person might really send, in everyday words. Each example in a **different situation** (work, family, partner, friends, health, money…). |
+| `good` | 6+ words. A reply that teaches the "why" plainly, in Zeph's voice. It **never names the idea unasked**, never breaks one of the item's `limitations`, and asks about their life only when that helps. |
+| `bad` | A reply showing a real failure: labelling them, lecturing, pinning the idea on them as fact, stating a fact the item doesn't hold, or asking what they already said. Never a straw man. |
+| `why` | 6+ words. One line: what the good one does that the bad one doesn't. |
+
+- **A practice's examples only explain** how the practice is thought to work or why it might fit. Never "try this": suggesting it is Act's job.
+- **No new facts.** A good reply says nothing the item's definition, explanation, mechanism or claims don't already hold. No numbers, no "studies show".
+- **Examples show the shape, not the words.** Vary the situations so the planner doesn't copy a line.
+
+**From the calibration batch (13 Dec 2026).** The owner approved the six calibration items with no notes. The critic sent all six back in round 1 for the same few mistakes, so avoid them from the start:
+- **Every good reply teaches a "why", even on Get curious or Challenge.** One plain clause from the item before the question ("Being sure of a no ahead of time can feel like protection…"). A bare question teaches nothing.
+- **Offer a reading, then check it.** Never state their motive or feeling as fact ("sorting it out alone felt safest"); say "for some people…", "I wonder if…", then ask. Leave room that the other person really did mean it.
+- **Don't add what they didn't say.** No feeling, number or detail beyond their line ("most of your day" when they said "40 times").
+- **No guessed gender.** In `why` lines and replies, a partner or friend the person names stays "them" unless the person said otherwise.
+- **Look-alike questions offer both sides evenly.** Not "Who else do you…" (assumes the pattern), not "…or do you also…" (leans to one answer), not evidence in one direction only ("what else has she done that shows…"). Each answer must point to a different idea; check the item's own indicators don't make every answer point to this one.
+- **Start a question with "What is…" or "What's…"**: both pass lint.
+
+Good:
+```json
+{"move": "Explain", "user": "When she wants to talk about us I just go quiet. I need space.", "good": "A lot of people feel that pull when someone gets close: part of you tenses and wants room, as if leaning in is risky. What happens in you right when she starts that talk?", "bad": "That sounds like avoidant attachment.", "why": "The good reply teaches the why from the item and asks about their life; the bad one labels them."}
+```
+Bad:
+```json
+{"move": "Guide", "user": "I struggle with intimacy due to my attachment style.", "good": "Try to open up more.", "bad": "No.", "why": "Bad."}
+```
+Why bad: Guide isn't an Understand Move; the User line is jargon nobody texts; the good reply is advice in 4 words that teaches nothing; the bad reply is no real failure; `why` says nothing.
+
+### `look_alike_questions` — 2 to 4 ways to tell it apart
+
+Each comes from one of the item's `limitations` that says what the idea is often confused with or "not the same as". Each entry:
+
+| Part | Rule |
+|---|---|
+| `question` | An open question about the person's own life that would tell the two apart. Starts with what, how, where, when, which or who (or a contraction such as "what's"), and ends with "?". |
+| `tells_apart_from` | The look-alike it separates this item from, named the way the limitation names it. |
+
+Good:
+```json
+{"question": "How do you feel once you have that space: relieved and settled, or still uneasy about the closeness?", "tells_apart_from": "simply needing time alone"}
+```
+Bad:
+```json
+{"question": "Are you avoidant?", "tells_apart_from": "other things"}
+```
+Why bad: yes-or-no, names the item; `tells_apart_from` names nothing from the limitations.
 
 ## Links
 

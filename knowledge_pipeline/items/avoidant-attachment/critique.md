@@ -1,36 +1,65 @@
-# Critique: avoidant-attachment — round 1 (re-run 2026-12-06)
-Verdict: PASS
-Lint: PASS
-
-(`./kp tier --audit avoidant-attachment`: 33 claims, 28 usable, 28 green-lit: PASS. Its only warnings are same-origin definition and mechanism claims, already rated Supported or Theoretical and not Solid.)
+# Critique: avoidant-attachment — round 1 (add mode: examples, look_alike_questions)
+Verdict: REVISE
+Lint: PASS (`./kp added avoidant-attachment`)
 
 ## Checklist
-1. No overclaiming: PASS — the definition, explanation and mechanism stay within FC-001/002/004/007/009/012. "How it forms" is hedged as theory ("may form", "Zeph cannot know a person's history"). Relationship quality is "linked", with "most studies cannot show which comes first". FC-007 (Contested) is written as debated, with both sides given.
-2. Claims match the ledger: PASS — all 19 claims are green-lit, and type and epistemic_status match the ledger. The new FC-027/030/031/032/033 match their ledger statements and carry the ledger's hedges in scope and limitations (small β, "measured security, not avoidance", "a link, not proof of cause").
-3. Indicators: PASS — 6 everyday signs that start with a verb or "says". They follow from FC-001/004/008/012, none names the item, and they tell it apart from anxious attachment (pulling back from closeness, not chasing reassurance) and from introversion (unease when someone gets close, not just liking time alone).
-4. No diagnosis: PASS — avoidant personality disorder is named only to say it is different, and Zeph is told never to suggest it. No "symptoms" wording.
-5. Plain English: PASS — the terms that remain (meta-analysis, "diagnosed condition", "dismissive", "fearful") are explained where they appear. No banned words.
-6. Limitations: PASS — 12 entries. They name the look-alikes (anxious attachment, introversion and independence, avoidant personality disorder, relationship-specific pulling back), correct three myths (no feelings, fixed in childhood, a "bad" style), and the new last entry carries FC-033 and the "childhood still matters" balance from FC-014.
-7. Kindness: PASS — avoidance is framed as a way of coping that makes sense, and it is never a verdict. No parent or partner is blamed.
-8. Operational: PASS — applicability gives five chat cues, including turning "I'm avoidant" talk into a sliding scale. The explanation lists what to explore. The limitations say what not to assume. The item is narrower than the attachment-theory framework.
-9. Fit for Zeph (construct): PASS — Zeph can offer one gentle "maybe part of you steps back when someone gets close", and the origins give a hedged "where it might come from".
-10. Right type: PASS — a lasting pattern in how a person is, so `construct`. Its origins fit the Reflect "where did this come from?" use.
-11. origins: PASS — 4 entries. Each rests on a green-lit `finding` claim from longitudinal or developmental data, not on something measured at the same time:
-    - FC-027: care over childhood linked to avoidance at 18 and 22 in two cohorts.
-    - FC-031: childhood mistreatment linked to adult avoidance. This is recalled, but it is about childhood experience, which is the route itself.
-    - FC-030: best-friendship quality across childhood linked to avoidance at 18.
-    - FC-032: observed family warmth at 15–16 linked to security at 25 and 27. Partner warmth at 25 predicted security at 27 even after taking security at 25 into account, so this is a later-life route, in line with FC-014.
+1. No overclaiming: n/a (add mode)
+2. Claims match the ledger: n/a (add mode)
+3. Indicators: n/a (add mode)
+4. No diagnosis: n/a (add mode)
+5. Plain English: n/a (add mode)
+6. Limitations: n/a (add mode)
+7. Kindness: n/a (add mode)
+8. Operational: n/a (add mode)
+9. Fit for Zeph, by type: n/a (add mode)
+10. Right type: n/a (add mode)
+11. origins: n/a (add mode)
+12. reflection_questions: n/a (add mode)
+13. misreadings: n/a (add mode)
+14. steps: n/a (add mode)
+15. dose: n/a (add mode)
+16. signs_its_working: n/a (add mode)
+17. obstacles: n/a (add mode)
+18. not_when: n/a (add mode)
+19. Links: n/a (add mode)
+20. No field of another type: n/a (add mode)
+21. Reasoning quality: n/a (add mode)
+22. examples: FAIL — The three Moves (Reframe, Observe, Ask) and three situations (family, work, partner) are all different. No new facts: the Observe reply rests on FC-008 and the limitation that says don't claim they "secretly feel everything". None names the idea. All three bad replies are real failures that break a named limitation (a childhood origin stated as fact, "deep down you're hiding", the "dismissive avoidant" box). But the Reframe good reply states the person's motive as near-fact, and the Ask good reply teaches no "why" at all.
+23. look_alike_questions: FAIL — All three come from named limitations (anxious attachment, introversion or simply liking time alone, one relationship only), and Q1 and Q2 really separate the pair. Q3 assumes the answer it is meant to test.
 
-    Each `looked_like` is a scene a person could recognise, and the link is worded as a possibility ("can start to feel", "is linked to", "can mean", "can go with"). None names or blames a parent. FC-032's origin says "less secure and less at ease relying on others", not "more avoidant", as the ledger asks. Not a failure: FC-031's phrase "especially in emotional ways" uses the ledger's own recommended wording, but the ledger also notes the stronger emotional link is for attachment overall, not avoidance alone. It is phrased as a link, not "leads to", so it stays inside the Do-Not-Assert list. The writer may want to soften it next time it is edited.
-12. reflection_questions: n/a — construct.
-13. misreadings: n/a — construct.
-14. steps: n/a — construct.
-15. dose: n/a — construct.
-16. signs_its_working: n/a — construct.
-17. obstacles: n/a — construct.
-18. not_when: n/a — construct.
-19. Links: PASS — `"links": {}`, which is right for a construct.
-20. No field of another type: PASS — `content` is `{}`. No concept or practice fields appear in `version` or anywhere else.
+## Failures to fix
+1. examples[0] (Reframe) `good`: "Sorting it out alone first probably felt like the safest way through, not like shutting her out." — The User only said they told their parents late. The reply supplies their motive ("felt like the safest way") and rules out another ("not like shutting her out"). The limitations say a match is only a possibility, and losing a job has other readings (shame, not wanting to worry Mum) that this sentence closes off. → Offer it as one possible reading and check it, e.g. "For some people, sorting it out alone first feels safer than letting anyone in while it's still raw. Was it like that for you, or was something else going on?" Keep the Mum line and the question about the first week if wanted.
+2. examples[2] (Ask) `good`: "That can't-breathe feeling sounds really strong. Is it like that whenever someone gets close to you, or mostly with him and this big step?" — It teaches no "why" (item-craft: the good reply "teaches the 'why' plainly"). It is a bare check question, so the planner learns nothing about the idea from it. → Add one plain clause from the explanation before the question, e.g. "For some people, a big step toward closeness makes part of them tense up and want room, even with someone they love." Then ask the question about one relationship versus many, worded openly (e.g. "Where else have you felt that, if anywhere?") instead of as either/or.
+3. look_alike_questions[2]: "Who else in your life do you pull back from like this, and who do you find it easier to lean on?" — "Who else" assumes they pull back from other people too. A person for whom it is only this relationship has to push back against the question, so it leans toward the general pattern it is meant to test. → Make it neutral, e.g. "How is it with the other people close to you, like family or friends: do you pull back from them like this too, or is it mostly with this one person?"
+
+# Critique: avoidant-attachment — round 2 (add mode: examples, look_alike_questions)
+Verdict: PASS
+Lint: PASS (`./kp added avoidant-attachment`)
+
+## Checklist
+1. No overclaiming: n/a (add mode)
+2. Claims match the ledger: n/a (add mode)
+3. Indicators: n/a (add mode)
+4. No diagnosis: n/a (add mode)
+5. Plain English: n/a (add mode)
+6. Limitations: n/a (add mode)
+7. Kindness: n/a (add mode)
+8. Operational: n/a (add mode)
+9. Fit for Zeph, by type: n/a (add mode)
+10. Right type: n/a (add mode)
+11. origins: n/a (add mode)
+12. reflection_questions: n/a (add mode)
+13. misreadings: n/a (add mode)
+14. steps: n/a (add mode)
+15. dose: n/a (add mode)
+16. signs_its_working: n/a (add mode)
+17. obstacles: n/a (add mode)
+18. not_when: n/a (add mode)
+19. Links: n/a (add mode)
+20. No field of another type: n/a (add mode)
+21. Reasoning quality: n/a (add mode)
+22. examples: PASS — Round-1 failures 1 and 2 fixed: the Reframe reply now offers going it alone as one possible reading and checks it ("Was it like that for you, or was something else going on?"); the Ask reply now teaches the why ("a big step toward closeness makes part of them tense up and want room") before an open "Where else have you felt that, if anywhere?". Afresh: three Moves (Reframe, Observe, Ask), three situations (family, work, partner); no fact beyond the item; no limitation broken (no origin, no "secretly feel everything", no type label); never names the idea; no gender guessed (Mum and boyfriend come from the User); bad replies are real failures; all replies are text-message length.
+23. look_alike_questions: PASS — Round-1 failure 3 fixed: Q3 now asks both ways ("do you pull back from them like this too, or is it mostly with this one person?"). All three come from named limitations, are open, about their own life, and would be answered differently by someone the look-alike fits.
 
 ## Failures to fix
 None.

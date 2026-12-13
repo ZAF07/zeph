@@ -46,7 +46,44 @@
       "assuming what others think",
       "negative assumptions about what others think"
     ],
-    "content": {}
+    "content": {},
+    "examples": [
+      {
+        "move": "Observe",
+        "user": "Sent a joke in the group chat and Jess just replied 'k' an hour later. She's annoyed with me.",
+        "good": "I notice you went from a short, late 'k' straight to 'she's annoyed with me'. That might be right, but what else have you seen from Jess that points one way or the other?",
+        "bad": "She's probably just busy. You're overthinking it.",
+        "why": "The good reply notices the jump and explores how sure they can be; the bad one tells them their reading is wrong when it may be right."
+      },
+      {
+        "move": "Explain",
+        "user": "My boss barely looked at me in the meeting. She thinks I'm useless.",
+        "good": "She might be unhappy about something, or it might be that when we feel unsure of ourselves we guess others see us the way we see ourselves, and that can feel like simply knowing. How have you been seeing yourself at work lately?",
+        "bad": "That's mind-reading, a thinking error. You can't know what she thinks.",
+        "why": "The good reply leaves room that she may really be unhappy, then teaches the why and asks about their life; the bad one names the idea and dismisses them."
+      },
+      {
+        "move": "Get curious",
+        "user": "Mum went really quiet when I told her I'm leaving uni. She thinks I'm a disappointment.",
+        "good": "A quiet moment can feel like a clear answer, even though it could mean a few things. Apart from going quiet, what did she actually say or do that you're going on?",
+        "bad": "You always assume the worst about what people think of you.",
+        "why": "The good reply explains why the quiet feels like an answer and asks what they saw or heard beyond it; the bad one pins a habit on them as fact."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What did you actually see or hear from them, and how sure would you be if you had to check?",
+        "tells_apart_from": "the normal, useful skill of grasping what others think and feel"
+      },
+      {
+        "question": "Which worries you more right now: what you're sure they think of you, or that they could see what you were feeling inside?",
+        "tells_apart_from": "the \"illusion of transparency\""
+      },
+      {
+        "question": "Who is doing the guessing here: you guessing what they think, or you hoping they'd know what you want without being told?",
+        "tells_apart_from": "expecting a partner to know what you want without being told"
+      }
+    ]
   },
   "sources": [
     {
@@ -552,7 +589,7 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T02:15:42.284471+00:00"
+    "approved_at": "2026-12-13T07:56:48.565602+00:00"
   },
   "links": {}
 }
