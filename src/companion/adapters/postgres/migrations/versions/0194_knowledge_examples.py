@@ -5,8 +5,8 @@ and `why`) and `look_alike_questions` (each a `question` and
 `tells_apart_from`). Both are lists, allowed on every knowledge type, and
 empty on existing versions. Nothing else is written.
 
-Revision ID: 0192
-Revises: 0191
+Revision ID: 0194
+Revises: 0193
 Create Date: 2026-12-13
 """
 
@@ -14,8 +14,8 @@ from collections.abc import Sequence
 
 from alembic import op
 
-revision: str = "0192"
-down_revision: str | None = "0191"
+revision: str = "0194"
+down_revision: str | None = "0193"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
