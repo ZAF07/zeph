@@ -134,9 +134,13 @@ def typed_fields(row: Row[Any]) -> dict[str, Any]:
             that doesn't have it and on versions written before they existed.
 
     Returns:
-        The `KnowledgeEntry` fields from `origins` on.
+        The `KnowledgeEntry` fields from `origins` on, and its `components`.
     """
     return {
+        "components": tuple(
+            KnowledgeComponent(entry["name"], entry["description"])
+            for entry in row.components or []
+        ),
         "origins": tuple(
             KnowledgeOrigin(
                 entry["route"], entry["looked_like"], entry.get("fact_check_id") or ""
@@ -311,10 +315,6 @@ def with_claims_and_sources(
             limitations=tuple(row.limitations),
             applicability=tuple(row.applicability),
             indicators=tuple(row.indicators),
-            components=tuple(
-                KnowledgeComponent(component["name"], component["description"])
-                for component in row.components
-            ),
             claims=tuple(claims[row.id]),
             sources=tuple(cited[row.id]),
             framework_description=row.framework_description or "",

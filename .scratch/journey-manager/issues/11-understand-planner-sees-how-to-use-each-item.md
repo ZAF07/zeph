@@ -22,3 +22,25 @@ PRD stories: 61, 62, 63, 64
 - [ ] The planner is shown an item's indicators, components, explanation, examples and look-alike questions; an item without examples shows none and still works (World test)
 - [ ] The Casual Planner's input is unchanged (extend its existing test)
 - [ ] `/run`: with the calibration items (09) loaded, send a friends-chat message on a Journey; the Model Call Log shows the new fields, and paste Zeph's reply under Comments for the owner
+
+## Comments
+
+### 13 Dec 2026: run evidence, for the owner (worktree stack, real models, times UTC; SGT = UTC+8)
+
+Setup: fresh worktree database (every migration ran on start, this issue's 0196 included; `understand_stage_planner_prompt` reloaded, it has the new lines). Chat channel logging instead of sending (`LOAD_TEST_RUN`, `CHAT_CHANNEL_ADAPTER=load_test`). Every model DeepSeek Flash; `journey_check_model` swapped from Sonnet to DeepSeek Flash in the worktree database only. Issue 09 is not merged, so its six calibration items (Avoidant attachment, Dichotomy of control, Mind-reading, Rejection sensitivity, Self-compassion, "Should" statements) were copied from 09's worktree into the backend container only (not this branch); the start-up loader published them as new versions with 3 examples and 3–4 look-alike questions each. With SQL and the real repositories: an Admin User with a Telegram link, a shared Formulation on Rejection sensitivity (v2) about friends not asking, and its Understand Journey at Explore it together.
+
+Message posted to `/telegram/webhook` at 08:11: "my friends group chat went quiet again. I posted about my new job and nobody even reacted". Calls: safeguard → understanding → Director → Journey check → Fit Check → Understand Stage Planner → reply, no errors.
+
+- **Planner input (Model Call Log):** [1] Rejection sensitivity v2, [2] The loneliness loop, [3] Mind-reading v2, [4] Loneliness. Every item shows "More about it", "Everyday signs" and "Its parts"; [1] and [3] also show "Examples (the shape of a Move with this idea, not words to copy)" and "Look-alike questions". [2] and [4] have no examples yet and show none; the plan still came back fine.
+- **Reply input:** only the planner's point and the "Never say" lines; no example, look-alike question, sign or explanation in it.
+- **Plan:** Explain + Get curious, built on [1]. Its point: "Say that when part of you is already braced for a no, a silence like that can land as proof they're not interested, so the hurt comes fast — it might mean that, or it might not — and what he expected before he posted is worth looking at."
+
+Zeph's reply:
+
+> Aw man. That stings — you put actual good news out there and got nothing back.
+>
+> I think part of why it lands so hard is that you were probably a little braced for it. Like some corner of you was half expecting a flat response, so the silence didn't read as "chat's dead" — it read as an answer. And maybe it is one, or maybe everyone's just buried in their own Sunday. Hard to tell from the outside, both are possible.
+>
+> What were you hoping they'd do when you hit send? And honestly — what were you expecting?
+
+**Worth your eye:** the plan's point is close to the wording of Rejection sensitivity's first example ("When part of you is already braced for a no, a silence like that can land as proof, so the hurt comes fast. It might mean that, or it might mean something else. What did you expect her to say before you sent it?"). The reply rephrased it in Zeph's own voice, but the planner leaned on the example's words, which is the copying risk Q11 named. Issue 07's replay is the place to see how often it happens; if it does, the examples could be made more varied (09/10) or the prompt line made firmer. The planner also called the User "he" with no reason to; that's the model, not this change.

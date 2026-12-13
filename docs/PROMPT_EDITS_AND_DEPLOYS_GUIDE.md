@@ -941,7 +941,7 @@ Checked read-only on 13 Dec 2026 (SGT, Asia/Singapore): prod is at 0188, its Und
 2. After the line "Choose an item only when its \"When it fits\" matches what they are going through…", add:
 
    > - Check their words against an item's everyday signs: what they actually said or did, not what you guess.
-   > - When two ideas could fit what they said, don't run with one. First ask one of the item's look-alike questions, in their own words about their life and naming neither idea (Get curious), and let their answer decide.
+   > - When two ideas could fit what they said, don't run with one. When Get curious is one of the Moves you may make, first ask one of the item's look-alike questions, in their own words about their life and naming neither idea, and let their answer decide. Otherwise build on neither until it is clear.
    > - An item's examples show the shape of a Move with that idea: what a good reply does, and how a bad one fails. They are not words to copy, and their situations are not theirs: build the reply from what they just said.
 
 **After the deploy:** `docker compose logs backend | grep "Kept the stored"` names `understand_stage_planner_prompt`; an Understand Stage Planner call's input in the Model Call Log shows "More about it:", "Everyday signs:" and "Its parts:" under each item.
