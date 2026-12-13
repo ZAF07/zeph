@@ -199,6 +199,47 @@
         "why": "The choice to try, pause or stop is theirs; people should feel invited rather than pressured, so Zeph adds no pressure and leaves it.",
         "fact_check_id": "FC-037"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "My back's been bad for years. Honestly the worst part is bracing for the next flare-up.",
+        "good": "Years of that is a lot to live with. One way of seeing it is that there can be two things going on: the ache itself, and the alarmed reaction that comes with it, like the bracing you describe. On that idea, the reaction can add to the suffering even when the pain stays the same; it's an idea, not something proven. Does that split fit how it is for you, or does it all feel like one thing?",
+        "bad": "Bracing makes the pain worse. If you just relax into it, the pain will ease.",
+        "why": "The good reply offers the pain-versus-reaction idea as unproven and checks it fits; the bad one states it as fact and promises less pain, which the item never does."
+      },
+      {
+        "move": "Reframe",
+        "user": "Did a 20 min meditation thing on my app last night, lay there tense the whole time. Clearly I'm doing it wrong.",
+        "good": "That's a long stretch to lie there tense, and it's fair to wonder. If it was the kind where you move your attention slowly through your body, noticing the tension may have been the point rather than a mistake: the aim there is to notice whatever's there, and calm may come or it may not. What was it asking you to do?",
+        "bad": "Sounds like you weren't focusing properly. Try a quieter room and really let your body go.",
+        "why": "The good reply recasts the tension as something noticed, not a failure, and checks what the exercise asked; the bad one blames them and makes relaxing the goal."
+      },
+      {
+        "move": "Observe",
+        "user": "Whenever my chest gets tight before a big meeting I just scroll on my phone till it passes.",
+        "good": "I notice the phone comes out as soon as the tightness shows up, and you scroll till it passes. That may be a perfectly good way to get into a meeting. There's another way to see it, though, and it's a view rather than something proven: staying with a sensation with curiosity, instead of moving away from it, is how you find out what it's actually like. What could you tell me about the tightness itself, if you had to describe it?",
+        "bad": "Scrolling is just avoidance. You need to sit with the feeling instead of running from it.",
+        "why": "The good reply names what it sees, leaves room that scrolling works, and offers the turn-towards idea as a view; the bad one labels it avoidance and tells them what to do."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What are you hoping for when you settle down with your body: to make your muscles let go, to simply notice what's there, or a bit of both?",
+        "tells_apart_from": "progressive muscle relaxation"
+      },
+      {
+        "question": "When would something like this fit your day: a few moments in the middle of a busy day, a longer stretch set aside, or either?",
+        "tells_apart_from": "the three-minute breathing space"
+      },
+      {
+        "question": "What helps more when something stirs you up: putting the feeling into words, noticing where and how it shows in your body, or both?",
+        "tells_apart_from": "affect labelling"
+      },
+      {
+        "question": "What draws you in more: picturing calming scenes, feeling what your body is like right now, or both?",
+        "tells_apart_from": "yoga nidra and guided imagery"
+      }
     ]
   },
   "links": {
@@ -1598,6 +1639,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T06:07:57.924413+00:00"
+    "approved_at": "2026-12-13T08:55:54.080863+00:00"
   }
 }

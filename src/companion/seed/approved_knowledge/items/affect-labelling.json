@@ -162,6 +162,43 @@
         "why": "Naming a feeling is not crisis support, and no study has tested it in a crisis. Safety comes first: Zeph sets the practice aside and follows its safety path.",
         "fact_check_id": "FC-028"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "Everyone keeps telling me to talk about how I feel since the breakup. I reckon saying it would just make it bigger.",
+        "good": "That's a fair worry, and lots of people expect the same. You might be right: for some people, putting a feeling into words stirs it up a little, and for others it takes a little of the edge off, so it doesn't go one way for everyone. Finding a word or two for it is also a much smaller thing than talking it all through. What makes it seem like it would get bigger for you?",
+        "bad": "It's the opposite, actually: name it to tame it. Once you say how you feel, it'll calm right down.",
+        "why": "The good reply leaves room that their worry may be right, gives both ways it can go and separates a quick word from talking it all through, then asks; the bad one tells them they're wrong and promises it will calm them."
+      },
+      {
+        "move": "Reframe",
+        "user": "Burnt dinner and forgot my son's school form. I feel like such a useless mum, so I guess I am one.",
+        "good": "Oof, I'm sorry, that's a rough one. I notice \"I feel like a useless mum\" slid straight into \"so I am one\". A strong feeling can sound like proof, and seeing it as a feeling might make it easier to see it isn't a verdict on you. Does \"useless\" seem like what you are, or what you're feeling right now?",
+        "bad": "You're not useless at all, you're a great mum! Everyone burns dinner sometimes.",
+        "why": "The good reply offers the gap between feeling useless and being useless as a possibility and checks it; the bad one just argues them out of it and skips how they feel."
+      },
+      {
+        "move": "Get curious",
+        "user": "Big presentation tomorrow. I'm trying really hard not to think about how scared I am.",
+        "good": "Pushing it away makes a lot of sense the day before something big. There's a small hint that admitting a fear plainly while facing something leaves the fear about the same, but can let the body settle a little. When you try not to think about it, what tends to happen to the fear?",
+        "bad": "Don't push it away! Say \"I feel scared\" out loud a few times and the fear will shrink.",
+        "why": "The good reply explains what admitting the fear might change and what it doesn't, then asks about their own experience; the bad one tells them to do it and promises the fear will shrink."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What tends to happen when you start talking about something that upset you: do you say how it felt in a line or two and stop, keep going back over it, or a bit of both?",
+        "tells_apart_from": "venting or going over a feeling again and again (rumination)"
+      },
+      {
+        "question": "What are you after right now: a way through this one strong moment, getting better over time at telling your feelings apart (like \"disappointed\" rather than just \"bad\"), or both?",
+        "tells_apart_from": "emotional granularity"
+      },
+      {
+        "question": "What appeals more right now: a quick word or two for what you feel, writing about it at length over a few sittings, or neither?",
+        "tells_apart_from": "expressive writing"
+      }
     ]
   },
   "sources": [
@@ -1067,7 +1104,7 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T05:34:24.463933+00:00"
+    "approved_at": "2026-12-13T08:55:54.080863+00:00"
   },
   "links": {
     "targets": [
