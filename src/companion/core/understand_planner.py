@@ -648,17 +648,11 @@ class UnderstandStagePlanner:
         formulations = formulations_by_id(self._repositories, user_id)
         now = self._clock.now()
         their_yes = None
-        to_check = (
-            open_understand_journey(journeys, formulations, journey_id)
-            if summary_due_journey(
-                [journey for journey in journeys if journey.id == journey_id],
-                formulations,
-            )
-            is None
-            else None
-        )
-        if to_check is not None:
-            outcome = self._journey_checker.check(snapshot, recent, *to_check)
+        opened = open_understand_journey(journeys, formulations, journey_id)
+        if opened is not None and not self._summary_owed(
+            journeys, formulations, journey_id
+        ):
+            outcome = self._journey_checker.check(snapshot, recent, *opened)
             journey_id = outcome.journey_id
             their_yes = outcome.their_yes
             journeys = self._repositories.journeys.list_for_user(user_id)
@@ -893,6 +887,25 @@ class UnderstandStagePlanner:
             repositories = transaction.repositories
             repositories.journeys.save(reached)
             repositories.formulations.update_statuses([marked])
+
+    def _summary_owed(
+        self,
+        journeys: Sequence[Journey],
+        formulations: Mapping[UUID, Formulation],
+        journey_id: UUID,
+    ) -> bool:
+        """Say whether a Journey's Aware is still owed its summary reply.
+
+        Args:
+            journeys: The User's Journeys.
+            formulations: Their Formulations, by ID.
+            journey_id: The Journey.
+
+        Returns:
+            True when that Journey reached Aware and is not summed up yet.
+        """
+        own = [journey for journey in journeys if journey.id == journey_id]
+        return summary_due_journey(own, formulations) is not None
 
     def _plan_summary(
         self,

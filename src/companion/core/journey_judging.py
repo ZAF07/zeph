@@ -124,7 +124,7 @@ class JourneyAnswer(StrEnum):
     REJECTED = "rejected"
 
 
-VALIDATE_ENDINGS = frozenset(
+EXPLORE_TOGETHER_ENDINGS = frozenset(
     {JourneyAnswer.RECOGNISED, JourneyAnswer.REVISED, JourneyAnswer.REJECTED}
 )
 NO_TIME_OR_BRUSH_OFF = frozenset(
@@ -133,7 +133,7 @@ NO_TIME_OR_BRUSH_OFF = frozenset(
 UNDERSTAND_ANSWERS_APPLIED: Mapping[JourneyStepName, frozenset[JourneyAnswer]] = {
     JourneyStepName.GET_CONTEXT: frozenset({JourneyAnswer.NO, JourneyAnswer.TIME}),
     JourneyStepName.SHARE: NO_TIME_OR_BRUSH_OFF | {JourneyAnswer.REACHED},
-    JourneyStepName.EXPLORE_TOGETHER: NO_TIME_OR_BRUSH_OFF | VALIDATE_ENDINGS,
+    JourneyStepName.EXPLORE_TOGETHER: NO_TIME_OR_BRUSH_OFF | EXPLORE_TOGETHER_ENDINGS,
     JourneyStepName.AWARE: NO_TIME_OR_BRUSH_OFF,
 }
 EXIT_CRITERIA_SHOWN = frozenset(
@@ -297,9 +297,9 @@ def settled_before_judging(journey: Journey, step: JourneyStep) -> bool:
 
     Returns:
         True for a step reached or skipped, and for an Understand step that
-        is no longer its Journey's next step, e.g. Validate after a revise
-        mid-Conversation sent the Journey back to Explore; such a step is
-        never judged or applied twice.
+        is no longer its Journey's next step, e.g. one the Journey check
+        moved past mid-Conversation; such a step is never judged or applied
+        twice.
     """
     if step.status in (JourneyStepStatus.REACHED, JourneyStepStatus.SKIPPED):
         return True
@@ -652,7 +652,7 @@ def apply_to_step(
     return AppliedJudgement(journey=journey)
 
 
-def apply_validate_ending(
+def apply_explore_together_ending(
     journey: Journey,
     formulation: Formulation,
     judgement: Judgement,
@@ -661,7 +661,7 @@ def apply_validate_ending(
     """Apply recognised, revised or rejected at Explore it together, as the check does.
 
     Args:
-        journey: The Understand Journey at Validate.
+        journey: The Understand Journey at Explore it together.
         formulation: Its Formulation.
         judgement: The revise, its outcome their words found in their
             messages.
@@ -844,14 +844,17 @@ def understand_answer_applied(
             word for word in their messages; None when it wasn't judged.
 
     Returns:
-        True when the answer is one the step takes, and for a Validate
+        True when the answer is one the step takes, and for an Explore it together
         ending only with their words kept as its outcome.
     """
     if judgement is None:
         return False
     if judgement.answer not in UNDERSTAND_ANSWERS_APPLIED.get(step, frozenset()):
         return False
-    return judgement.answer not in VALIDATE_ENDINGS or judgement.outcome is not None
+    return (
+        judgement.answer not in EXPLORE_TOGETHER_ENDINGS
+        or judgement.outcome is not None
+    )
 
 
 def judged_by_step_check(item: JourneyItem, last_said_at: datetime) -> bool:
@@ -952,13 +955,14 @@ def apply_to_understand_step(
 
     Returns:
         The Journey as it is for an answer the step doesn't take (see
-        `understand_answer_applied`); a Validate ending applied as the Step
-        Check applies it; anything else applied as for any step.
+        `understand_answer_applied`); an Explore it together ending applied
+        as the Journey check applies it; anything else applied as for any
+        step.
     """
     if judgement is None or not understand_answer_applied(item.step.step, judgement):
         return AppliedJudgement(journey=journey)
-    if judgement.answer in VALIDATE_ENDINGS and item.formulation is not None:
-        return apply_validate_ending(journey, item.formulation, judgement, now)
+    if judgement.answer in EXPLORE_TOGETHER_ENDINGS and item.formulation is not None:
+        return apply_explore_together_ending(journey, item.formulation, judgement, now)
     return apply_to_step(journey, item.step, judgement, now, limits)
 
 
@@ -1148,7 +1152,7 @@ class JourneyJudge:
 
         Everything is saved in one transaction, so a Journey ended by "What
         I see now" is never saved without its Reflection, nor an Act step
-        moved on without its Change Plan, nor a rejected Validate without
+        moved on without its Change Plan, nor a rejected Explore it together without
         its Formulation Set aside.
 
         Args:
@@ -1158,7 +1162,7 @@ class JourneyJudge:
             now: The current time.
 
         Returns:
-            Each Validate ending recognised or revised, left to finish once the
+            Each Explore it together revise, left to finish once the
             Journeys are saved.
         """
         limits = limits_from(snapshot.settings)
