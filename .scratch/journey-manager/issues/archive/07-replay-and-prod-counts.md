@@ -1,6 +1,6 @@
 # 07 — Replay and prod counts
 
-Status: ready-for-agent
+Status: completed
 Type: task
 Track: either
 Blocked by: 01, 02, 03, 04, 05, 06, 09, 11
@@ -19,9 +19,9 @@ PRD stories: 32, 59
 
 ## Acceptance criteria
 
-- [ ] Script tested as `tests/test_moment_to_journey_measures.py` is
-- [ ] Baseline pasted under Comments
-- [ ] Replay written to `.scratch/journey-manager/replay/REPLAY.md` for the owner
+- [x] Script tested as `tests/test_moment_to_journey_measures.py` is
+- [x] Baseline pasted under Comments
+- [x] Replay written to `.scratch/journey-manager/replay/REPLAY.md` for the owner
 
 ## Comments
 
@@ -92,3 +92,19 @@ After the rebase onto issue 10 (all 89 published versions hold 3 examples and lo
 - **Found, not fixed:** the Journey check's self-corrected answer (two JSON objects) can't be read and is dropped, and curly vs straight apostrophes can refuse a correct quote. Suggested as its own issue.
 
 Total replay spend: $8.58 (owner approved each run). Written up for the owner in `.scratch/journey-manager/replay/REPLAY.md`.
+
+## Completion
+
+- Completed: 2026-12-13
+- Evidence, per criterion:
+  - **Script tested like the moment-to-journey one:** `scripts/measure_journey_manager.py` with six selects in `scripts/journey_manager_measures/`; `tests/test_journey_manager_measures.py` (one select per measure; each is one read-only select that runs on the test database; a missing table prints "n/a" and any other error fails the run): 8 passed. Running app: run read-only on prod (`--since 2026-11-29`, exit 0, new counts "n/a" at migration 0188) and on the worktree database after the replays (post-release rows: per User, 6 of 11 replies built on knowledge in the final run, knowledge rule ok/retried/web counted, 0 questions asked twice of 6, 13 knowledge offers with how they landed). Review fixes: questions asked twice counted from replies (an exact repeat reuses the same row), knowledge rule counts replies and says 0 after release, "n/a" only for a missing table, counts per User not per name.
+  - **Baseline under Comments:** "Baseline (13 Dec 2026, ~16:45 SGT)": before release 50 of 81 Understand replies only asked, 2 built on knowledge, Validate held 69 of 74 turns past Get context.
+  - **Replay for the owner:** `.scratch/journey-manager/replay/REPLAY.md`, four runs ($8.58, each approved by the owner), the final one per reply, with the full side-by-side turns of each run beside it.
+- Built here as well, on the owner's decisions during the replay (grill Q15–Q17, ADR-0051, PRD):
+  - Q15, an Observe that interprets needs an item: `interprets` on the Stage Plan, the knowledge rule treats such a plan as explaining (`tests/test_understand_knowledge_rule.py`, red without the change); migration 0197 reloads the planner prompt and Observe's how-to unless edited (prod's planner prompt is Admin-edited: hand-merge steps in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`).
+  - Q16, a reply to Journey talk stays on the Journey: the Director's `leave_reason` (`LeaveReason`), `hold_on_journey_talk` (`tests/test_journey_manager.py`, red without it; `tests/test_direction_rules.py` for each branch); migration 0198 reloads the Director prompt (prod's is the seed).
+  - Q17, talk on the Journey's own topic is no Drift: Director prompt lines; a Drift is taken back when the Journey check keeps an answer or words (`tests/test_drift.py`, red without it).
+  - Running app: replay run 4 (all three on, 11 of 12 replies on the Journey, every reading built on knowledge, the banter burst no Drift).
+- Filed: issue 12 (one Message, one run: bursts, the Safeguard and the Understanding run once per Message). Suggested, not filed: the Journey check dropping a self-corrected answer, and curly vs straight apostrophes refusing a correct quote (REPLAY.md).
+- Checks: ruff, ruff format and mypy pass; full backend suite 3803 passed (15m09s) after the rebase onto main (78ef6ca8).
+- Commit: <merge commit, filled in after the merge>
