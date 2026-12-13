@@ -56,18 +56,25 @@ def test_texts_sent_in_a_row_get_one_reply_that_sees_them_as_one_message(
     assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == ["oh no, what happened?"]
 
 
-def test_the_safeguard_checks_each_text_as_it_arrives_without_waiting(
+def test_a_burst_gets_one_safeguard_check_after_the_wait_that_sees_every_text(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
     chat_model: ScriptedChatModel,
+    timer: FakeTimer,
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
+    chat_model.script("oh no")
 
-    post_texts(client, "hey", "rough day")
+    post_texts(client, "hey", "rough day", "my boss yelled at me")
+    assert chat_model.safeguard_calls == []
+    timer.end_message_waits()
 
-    assert len(chat_model.safeguard_calls) == 2
-    assert "rough day" in without_times(chat_model.safeguard_calls[-1].history[-1].text)
+    [safeguard_call] = chat_model.safeguard_calls
+    latest = without_times(safeguard_call.history[-1].text).split(
+        "Latest message to classify:\n"
+    )[1]
+    assert latest == "Person: hey\nrough day\nmy boss yelled at me"
 
 
 def test_a_text_after_the_wait_starts_a_new_message(
@@ -109,7 +116,7 @@ def test_the_wait_is_the_admins_message_wait_setting(
     assert first_wait[1] == 7
 
 
-def test_a_crisis_text_gets_the_crisis_reply_at_once_and_the_rest_is_not_answered(
+def test_a_crisis_in_a_burst_gets_only_the_crisis_reply_after_the_wait(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -119,15 +126,16 @@ def test_a_crisis_text_gets_the_crisis_reply_at_once_and_the_rest_is_not_answere
     admin = owner_headers(client, auth_verifier)
     use_simple_crisis_reply(client, admin)
     connect_telegram(client, auth_verifier, chat_channel)
-    chat_model.script_safeguard("none", "suicide_or_self_harm")
+    chat_model.script_safeguard("suicide_or_self_harm")
 
-    post_texts(client, "hey", "i don't want to be here anymore")
+    post_texts(client, "hey", "i don't want to be here anymore", "sorry")
+    assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == []
+    timer.end_message_waits()
 
     [crisis_reply] = chat_channel.texts_sent_to(TELEGRAM_CHAT_ID)
     assert crisis_reply.startswith("I'm an AI. Please reach out:")
-    timer.end_message_waits()
+    assert len(chat_model.safeguard_calls) == 1
     assert chat_model.calls == []
-    assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == [crisis_reply]
 
 
 def test_a_message_of_several_texts_counts_once_toward_the_daily_limit(
@@ -305,7 +313,7 @@ def test_a_text_that_fails_to_be_checked_drops_the_rest_of_the_message(
     seeded_settings: dict[str, Any],
 ) -> None:
     connect_telegram(client, auth_verifier, chat_channel)
-    chat_model.script_safeguard("none", RuntimeError("model down"))
+    chat_model.script_safeguard(RuntimeError("model down"))
 
     post_texts(client, "hey", "rough day")
     timer.end_message_waits()
@@ -315,26 +323,7 @@ def test_a_text_that_fails_to_be_checked_drops_the_rest_of_the_message(
     assert sent in seeded_settings["reply_failed_messages"]
 
 
-def test_the_wait_ending_while_a_text_is_checked_leaves_it_in_the_same_message(
-    client: TestClient,
-    auth_verifier: FakeAuthVerifier,
-    chat_channel: FakeChatChannel,
-    chat_model: ScriptedChatModel,
-    timer: FakeTimer,
-) -> None:
-    connect_telegram(client, auth_verifier, chat_channel)
-    chat_model.script("oh no")
-    post_texts(client, "hey")
-    chat_model.before_next_safeguard = timer.end_message_waits
-
-    post_texts(client, "rough day")
-    timer.end_message_waits()
-
-    [reply_call] = chat_model.calls
-    assert without_times(reply_call.history[-1].text) == "[1] hey\n[2] rough day"
-
-
-def test_the_webhook_returns_before_the_text_is_checked_or_answered(
+def test_the_webhook_returns_before_the_text_is_saved_or_answered(
     client: TestClient,
     auth_verifier: FakeAuthVerifier,
     chat_channel: FakeChatChannel,
@@ -348,10 +337,9 @@ def test_the_webhook_returns_before_the_text_is_checked_or_answered(
 
     assert post_to_webhook(client, telegram_text_update("rough day")) == 200
 
-    assert chat_model.safeguard_calls == []
     assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == []
+    assert not any(key.startswith(MESSAGE_WAIT_PREFIX) for key, *_ in timer.waits)
     work_queue.run_held()
-    assert len(chat_model.safeguard_calls) == 1
     timer.end_message_waits()
     assert chat_channel.texts_sent_to(TELEGRAM_CHAT_ID) == ["oh no, what happened?"]
 

@@ -46,11 +46,11 @@ Agreed in the 19 Nov 2026 review. Each is explained in the step below it applies
 
 ```mermaid
 flowchart TD
-    T[User sends texts] --> S1[1. Safeguard<br/>each text, as it arrives]
-    S1 -- crisis --> CR[Crisis Reply, at once]
-    S1 --> W[2. Wait for the end of the Message]
-    W -- new text before any reply is sent --> W
-    W --> G[3. Reply gate<br/>plain code]
+    T[User sends texts<br/>each saved as it arrives] --> W[2. Wait for the end of the Message]
+    W -- new text before any reply is sent:<br/>what the try saved is taken back --> W
+    W --> S1[1. Safeguard<br/>once per Message, after the wait]
+    S1 -- crisis --> CR[Crisis Reply, nothing else]
+    S1 --> G[3. Reply gate<br/>plain code]
     G --> U[4. Understanding<br/>model, small, decides nothing]
     U --> D[4b. Conversation Director<br/>model, small; skipped by code<br/>when there's nothing to decide]
     D --> RC[5. Recall<br/>plain code, by meaning, wide]
@@ -88,9 +88,10 @@ Rule of thumb: each model call does **one job**. Rules that aren't judgment call
 
 ### 1. Safeguard
 
-- **What:** checks every text for crisis (suicide or self-harm, danger to others, abuse, medical emergency).
-- **Why:** safety comes before everything, and a crisis must never wait for the rest of the Message.
-- **How:** one model call per text as it arrives, read in the light of the Conversation. A crisis gets the Crisis Reply at once and a Safeguard Event; the rest of that Message isn't answered normally. When unsure, it treats the text as a crisis. Relationship trouble on its own (arguments, feeling unheard) is not abuse.
+- **What:** checks every Message for crisis (suicide or self-harm, danger to others, abuse, medical emergency).
+- **Why:** safety comes before everything: nothing else runs on a Message until the Safeguard has passed it.
+- **How:** one model call per Message, once the User pauses, on the texts it hasn't passed yet, read in the light of the Conversation. A crisis gets the Crisis Reply and a Safeguard Event; nothing else is sent for that Message. When unsure, it treats the text as a crisis. Relationship trouble on its own (arguments, feeling unheard) is not abuse.
+- *Changed 13 Dec 2026 (journey-manager issue 12): **the Safeguard runs once per Message, after the wait**, not once per text as it arrives. Each text is only saved as it arrives (`ReplyGate.save`); once the User pauses, the try asks the Safeguard once about the Message's texts it hasn't passed yet (`PendingMessage.not_checked`), all under "Latest message to classify", with the rest of the Conversation as context (`Safeguard.assess(conversation_id, snapshot, texts)`). A crisis gets the Crisis Reply and nothing else for that Message (`ReplyGate.answer_crisis`: Safeguard Event, Delete My Data cancelled, never counted toward the Daily Message Limit). A crisis found by a try that a new text then drops is kept on the Message (`crisis_found`), so the next try sends the Crisis Reply without asking again; a try dropped after the Safeguard passed its texts leaves only the later texts to check. Owner accepted that a Crisis Reply now waits for the pause (up to `message_wait_cap_seconds`). Before, a 4-text burst made 4 Safeguard calls. No prompt change.*
 - *Changed 1 Dec 2026 (safeguard issue 02): an earlier Crisis Reply is shown to the Safeguard as "[automatic safety message with helplines]", and the prompt says it is not a sign of a crisis, so one false alarm doesn't lead to the next. A crisis in a text that arrives less than `message_wait_cap_seconds` after a Crisis Reply (the Companion's latest message) still records a Safeguard Event but gets no second Crisis Reply, and no normal reply either: the User most likely sent it before reading the first, which already lists the Helplines. A Crisis Reply is recognised by the wording before `{helplines}`, so after an Admin changes the wording, older ones in the Conversation aren't recognised. `Safeguard.crisis_reply_just_sent` in `core/safeguard.py`.*
 
 ### 2. Wait for the end of the Message
@@ -101,6 +102,8 @@ Rule of thumb: each model call does **one job**. Rules that aren't judgment call
 - *Built (20 Nov 2026): the wait was 15 seconds by default (`message_wait_seconds`; migration 0066 moved it from the old 4 only where an Admin hadn't changed it; since 23 Nov 2026 it follows the last text, below). A text checks in at once, even while a reply is being written. Until the first part of a reply is sent (after its typing pause), a new text drops it: nothing is sent, a saved Woven-in Check-in is taken back, and the Message is answered again with every text once the User pauses. The Message counts once toward the Daily Message Limit however many times it starts over. This works inside the in-memory per-User queue (ADR-0032; built 23 Nov 2026: a User's messages are handled one at a time on one line of the queue and their replies on another, so a text is checked while a reply is written, and a reply waits for texts still in line). Before: a text sent mid-write waited behind the reply and started a new Message, so a 10-text rant got 5 replies, each landing mid-rant.*
 
 - *Built (23 Nov 2026): the wait depends on the last text, decided by one pure function, `message_wait` in `core/message_wait.py`. **Finished** (ends with `?`, or at least `message_wait_long_text_words` (15) words ending in `.`, `!` or an emoji): `message_wait_finished_seconds` (2). **Trails off** (ends with `...`, `…` or `,`; its last word is in `message_wait_trailing_words`, e.g. `and`, `so`, `but`; the whole text is one of the short openers in that list, e.g. `wait`, `ok so`, `lol`, `hmm`; a photo with no caption): `message_wait_trailing_seconds` (12). **Neither** (including a sticker alone): `message_wait_seconds` (6; migration 0075 moved it from 15 only where an Admin hadn't changed it). Matching ignores case and trailing spaces. An Album's wait restarts as each item arrives and judges the Album so far as one text by its caption. All five are field rows with hints in the Conversations section of Platform settings (the words list is a comma-separated editor), whole seconds 0–60, words 1–100, list not empty. The **cap**: no Message waits more than `message_wait_cap_seconds` (20) from its first text. Each wait is the rule's seconds or the time left to the cap, whichever is shorter, never below zero. The handler keeps when the Message's first text arrived; start-over keeps it, so a Message that starts over still counts from its first text, and a new Message after a reply has gone out starts its own cap. The cap is a field row with a hint next to the waits (0–60); saving a cap shorter than any of the three waits, or a wait longer than the cap, is refused. Migration 0076 adds it at 20, or at the longest wait already stored if an Admin set one longer, so no Admin's wait is cut short.*
+
+- *Changed 13 Dec 2026 (journey-manager issue 12): **a dropped try leaves no trace.** Every step that saves something before the reply is sent notes how to take it back in the try's undo log (`ReplyAttempt.undo_log`, `core/undo_log.py`): the Understanding, the Direction record, Stage Plans and the Casual Plan, Journey memory (answers, matching words, knowledge landed, Scope, planned questions) and the Journey check's state changes (Share, Aware with any Reflect Journey it made, Rejected, Revised in place or into a new Formulation, and its memory moved). When a new text drops the try, all of it is taken back, newest first, on the User's line of replies, so the next try, queued behind it, never sees it. So Drift, turns held and natural stops count once per reply sent; before, one 7-text burst counted 3 Drifts and went Casual. Still kept: the dropped try's model calls in the Model Call Log, Gap notes and web searches for missing knowledge, and the Message's one count toward the Daily Message Limit.*
 
 ### 3. Reply gate
 

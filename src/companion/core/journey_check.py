@@ -20,6 +20,7 @@ The planner depends on the `JourneyChecker` port, not on this class.
 
 import logging
 from dataclasses import dataclass, replace
+from functools import partial
 from typing import Protocol
 from uuid import UUID
 
@@ -57,6 +58,7 @@ from companion.core.platform_settings import (
 from companion.core.ports import Clock, Repositories
 from companion.core.recent_messages import RecentMessages
 from companion.core.understand_states import aware, ready_to_share, rejected
+from companion.core.undo_log import UndoLog
 from companion.core.usage import UsageRecordingChatModel
 
 logger = logging.getLogger(__name__)
@@ -97,6 +99,7 @@ class JourneyChecker(Protocol):
         recent: RecentMessages,
         journey: Journey,
         formulation: Formulation,
+        undo_log: UndoLog,
     ) -> JourneyCheckOutcome:
         """Judge the User's latest message and apply any state change.
 
@@ -105,6 +108,7 @@ class JourneyChecker(Protocol):
             recent: The Recent Messages, ending with their latest message.
             journey: The open Understand Journey.
             formulation: Its Formulation.
+            undo_log: Puts back what it saves if the reply is dropped.
 
         Returns:
             The Journey to plan on and any yes to hearing the possible reason.
@@ -169,19 +173,22 @@ class JourneyCheck:
         recent: RecentMessages,
         journey: Journey,
         formulation: Formulation,
+        undo_log: UndoLog,
     ) -> JourneyCheckOutcome:
         """Judge the User's latest message and apply any state change.
 
         A failed call, an unreadable answer or a change the state doesn't
         allow changes nothing. The memory updates are applied first, each
         under the word-for-word rule; then the state change, unless its
-        quote is in none of their messages word for word.
+        quote is in none of their messages word for word. Everything it
+        saves is put back as it was if the reply is dropped.
 
         Args:
             snapshot: The User being answered.
             recent: The Recent Messages, ending with their latest message.
             journey: The open Understand Journey.
             formulation: Its Formulation.
+            undo_log: Puts back what it saves if the reply is dropped.
 
         Returns:
             The Journey to plan on, any yes to hearing the possible reason,
@@ -202,6 +209,7 @@ class JourneyCheck:
             verdict.memory_updates,
             numbered,
             recent.messages,
+            undo_log,
         )
         if verdict.state_change == StateChange.NONE:
             return replace(unchanged, spoke_to_it=kept)
@@ -216,7 +224,9 @@ class JourneyCheck:
                 "Refused a Journey check whose quote isn't in the User's messages"
             )
             return replace(unchanged, spoke_to_it=kept)
-        outcome = self._apply(snapshot, journey, formulation, verdict, context)
+        outcome = self._apply(
+            snapshot, journey, formulation, verdict, context, undo_log
+        )
         return replace(outcome, spoke_to_it=kept or verdict.quote is not None)
 
     def _apply(
@@ -226,6 +236,7 @@ class JourneyCheck:
         formulation: Formulation,
         verdict: JourneyCheckVerdict,
         context: EvidenceContext | None,
+        undo_log: UndoLog,
     ) -> JourneyCheckOutcome:
         """Apply a checked state change and save it.
 
@@ -235,6 +246,7 @@ class JourneyCheck:
             formulation: Its Formulation.
             verdict: The verdict, any quote found in their messages.
             context: The quote's exchange and note; None for no quote.
+            undo_log: Puts back what it saves if the reply is dropped.
 
         Returns:
             The Journey to plan on and any yes to hearing the possible reason.
@@ -243,32 +255,59 @@ class JourneyCheck:
         quote = verdict.quote or ""
         change = verdict.state_change
         if change == StateChange.TO_SHARE:
-            self._repositories.journeys.save(
-                ready_to_share(journey, verdict.quote, context, now)
-            )
+            journeys = self._repositories.journeys
+            journeys.save(ready_to_share(journey, verdict.quote, context, now))
+            undo_log.add(lambda: journeys.save(journey))
         elif change == StateChange.SHARED and context is not None:
             return JourneyCheckOutcome(
                 journey_id=journey.id, their_yes=TheirYes(quote, context)
             )
         elif change == StateChange.AWARE:
-            self._save(*aware(journey, formulation, quote, context, now))
-            self._journey_maker.make(snapshot)
+            self._save(
+                aware(journey, formulation, quote, context, now),
+                (journey, formulation),
+                undo_log,
+            )
+            for made in self._journey_maker.make(snapshot):
+                undo_log.add(partial(self._repositories.journeys.delete, made.id))
         elif change == StateChange.REJECTED:
-            self._save(*rejected(journey, formulation, quote, context, now))
+            self._save(
+                rejected(journey, formulation, quote, context, now),
+                (journey, formulation),
+                undo_log,
+            )
         elif change == StateChange.INCONCLUSIVE:
             return JourneyCheckOutcome(
                 journey_id=journey.id, left_inconclusive=True, unsure_words=quote
             )
         elif change == StateChange.REVISED:
             carried_on = self._reviser.revise(
-                snapshot, journey, formulation, quote, context
+                snapshot, journey, formulation, quote, context, undo_log
             )
             if carried_on is not None and carried_on != journey.id:
-                self._repositories.journey_memory.move(journey.id, carried_on)
+                memory = self._repositories.journey_memory
+                memory.move(journey.id, carried_on)
+                undo_log.add(partial(memory.move, carried_on, journey.id))
             return JourneyCheckOutcome(journey_id=carried_on or journey.id)
         return JourneyCheckOutcome(journey_id=journey.id)
 
-    def _save(self, journey: Journey, formulation: Formulation) -> None:
+    def _save(
+        self,
+        changed: tuple[Journey, Formulation],
+        before: tuple[Journey, Formulation],
+        undo_log: UndoLog,
+    ) -> None:
+        """Save a Journey and its Formulation's status, to be put back if dropped.
+
+        Args:
+            changed: The Journey and Formulation as they should be stored.
+            before: The Journey and Formulation as they were stored.
+            undo_log: Puts them back as they were if the reply is dropped.
+        """
+        self._save_both(*changed)
+        undo_log.add(lambda: self._save_both(*before))
+
+    def _save_both(self, journey: Journey, formulation: Formulation) -> None:
         """Save a Journey and its Formulation's status together.
 
         Args:

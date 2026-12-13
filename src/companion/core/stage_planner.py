@@ -60,6 +60,7 @@ from companion.core.understanding import (
     is_whole_number,
     newest_incoming_message_id,
 )
+from companion.core.undo_log import UndoLog
 from companion.core.usage import UsageRecordingChatModel
 
 EARLIER_PLANS_SHOWN = 10
@@ -681,6 +682,20 @@ def ask_to_go_on_brief(
     )
 
 
+def save_stage_plan(
+    repositories: Repositories, stage_plan: StagePlan, undo_log: UndoLog
+) -> None:
+    """Save a Stage Planner's form, to be taken back if its reply is dropped.
+
+    Args:
+        repositories: Where Stage Planner forms are stored.
+        stage_plan: The form to save.
+        undo_log: Takes the form back if the reply is dropped.
+    """
+    repositories.stage_plans.add(stage_plan)
+    undo_log.add(lambda: repositories.stage_plans.delete(stage_plan.id))
+
+
 def plan_ask_to_go_on(
     repositories: Repositories,
     understanding: Understanding,
@@ -688,6 +703,7 @@ def plan_ask_to_go_on(
     journey: Journey,
     name: str,
     now: datetime,
+    undo_log: UndoLog,
     step_terms: OfferedStep | None = None,
 ) -> PlannedStage | None:
     """Plan the reply that asks whether to go on, with no model call.
@@ -701,6 +717,7 @@ def plan_ask_to_go_on(
         journey: The Journey they drifted off.
         name: Its plain name.
         now: The current time.
+        undo_log: Takes the form back if the reply is dropped.
         step_terms: The terms its step may be taken on, for a Reflect
             Journey; None otherwise.
 
@@ -721,7 +738,7 @@ def plan_ask_to_go_on(
         form=StagePlanForm(step_aim=ASK_TO_GO_ON_AIM),
         made_at=now,
     )
-    repositories.stage_plans.add(stage_plan)
+    save_stage_plan(repositories, stage_plan, undo_log)
     return PlannedStage(
         stage_plan=stage_plan,
         brief=ask_to_go_on_brief(journey, name, understanding),

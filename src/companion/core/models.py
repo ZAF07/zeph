@@ -768,6 +768,23 @@ class TextToScreen:
 
 
 @dataclass(frozen=True)
+class SavedText:
+    """One saved text of a Message, as the Safeguard reads it.
+
+    Attributes:
+        message_id: The saved message's ID.
+        safeguard_text: The text as the Safeguard reads it when that differs
+            from the saved one; None when it is the same.
+        safeguard_replied_to: What it replies to as the Safeguard reads it
+            when that differs from the saved one; None when it is the same.
+    """
+
+    message_id: UUID
+    safeguard_text: str | None = None
+    safeguard_replied_to: RepliedToText | None = None
+
+
+@dataclass(frozen=True)
 class MessageToAnswer:
     """A connected User's Message whose texts all passed the Safeguard.
 

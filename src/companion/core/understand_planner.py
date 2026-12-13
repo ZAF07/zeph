@@ -144,6 +144,7 @@ from companion.core.stage_planner import (
     plan_ask_to_go_on,
     plan_or_hold_back,
     read_stage_plan_form,
+    save_stage_plan,
     stage_moves,
     with_waiting_notes,
 )
@@ -157,6 +158,7 @@ from companion.core.understanding import (
     describe_understanding,
     newest_incoming_message_id,
 )
+from companion.core.undo_log import UndoLog
 from companion.core.usage import UsageRecordingChatModel
 
 logger = logging.getLogger(__name__)
@@ -670,6 +672,7 @@ class UnderstandStagePlanner:
         saved: SavedMemory,
         journey_id: UUID,
         reminded: Sequence[RemindedThread],
+        undo_log: UndoLog,
         drift: DriftAction = DriftAction.NONE,
         director_reason: str = "",
         promised_topic: str = "",
@@ -708,6 +711,7 @@ class UnderstandStagePlanner:
             saved: The User's saved memory, read for this reply.
             journey_id: The Understand Journey the Director picked.
             reminded: The Life Threads in mind.
+            undo_log: Takes back what the plan saves if the reply is dropped.
             drift: What the reply does about a Drift: pull them back, or,
                 past the limit, ask whether to go on now or another time,
                 with no model call. None when the Journey check kept their
@@ -736,7 +740,7 @@ class UnderstandStagePlanner:
         if opened is not None and not self._summary_owed(
             journeys, formulations, journey_id
         ):
-            outcome = self._journey_checker.check(snapshot, recent, *opened)
+            outcome = self._journey_checker.check(snapshot, recent, *opened, undo_log)
             journey_id = outcome.journey_id
             if outcome.spoke_to_it and drift != DriftAction.NONE:
                 drift = DriftAction.NONE
@@ -753,6 +757,7 @@ class UnderstandStagePlanner:
                     journey_names(journeys, formulations),
                     outcome.unsure_words,
                     now,
+                    undo_log,
                 )
         owed = summary_due_journey(
             [journey for journey in journeys if journey.id == journey_id],
@@ -768,6 +773,7 @@ class UnderstandStagePlanner:
                 journeys,
                 journey_names(journeys, formulations),
                 now,
+                undo_log,
             )
         opened = open_understand_journey(journeys, formulations, journey_id)
         if opened is None:
@@ -780,7 +786,7 @@ class UnderstandStagePlanner:
         name = names.get(journey.id, formulation.plain_name)
         if drift == DriftAction.ASK_TO_GO_ON:
             return plan_ask_to_go_on(
-                self._repositories, understanding, recent, journey, name, now
+                self._repositories, understanding, recent, journey, name, now, undo_log
             )
         moves = state_moves(
             self._repositories.moves.list_all(), snapshot.settings, step.step
@@ -877,7 +883,7 @@ class UnderstandStagePlanner:
         if queued is not None:
             planned_form = replace(planned_form, question=queued.question)
         question_id = self._memory.keep_planned_question(
-            snapshot, journey.id, step.step, planned_form, numbered
+            snapshot, journey.id, step.step, planned_form, numbered, undo_log
         )
         stage_plan = StagePlan(
             id=uuid4(),
@@ -895,7 +901,7 @@ class UnderstandStagePlanner:
             ),
             made_at=now,
         )
-        self._repositories.stage_plans.add(stage_plan)
+        save_stage_plan(self._repositories, stage_plan, undo_log)
         knowledge = (
             knowledge_lookup(stage_plan.form, knowledge_entries)
             if may_voice_the_point(
@@ -1047,6 +1053,7 @@ class UnderstandStagePlanner:
         journeys: Sequence[Journey],
         names: Mapping[UUID, str],
         now: datetime,
+        undo_log: UndoLog,
     ) -> PlannedStage:
         """Plan the reply that sums up what they became aware of, by code alone.
 
@@ -1059,6 +1066,7 @@ class UnderstandStagePlanner:
             journeys: The User's Journeys.
             names: Each named Journey's plain name, by ID.
             now: The current time.
+            undo_log: Takes the form back if the reply is dropped.
 
         Returns:
             The saved form, at Aware, and a Brief to sum it up in their
@@ -1096,7 +1104,7 @@ class UnderstandStagePlanner:
             ),
             made_at=now,
         )
-        self._repositories.stage_plans.add(stage_plan)
+        save_stage_plan(self._repositories, stage_plan, undo_log)
         name = names.get(journey.id, formulation.plain_name)
         brief = ReplyBrief(
             direction=Direction.UNDERSTAND,
@@ -1126,6 +1134,7 @@ class UnderstandStagePlanner:
         names: Mapping[UUID, str],
         unsure_words: str,
         now: datetime,
+        undo_log: UndoLog,
     ) -> PlannedStage:
         """Plan the reply that leaves a Journey Inconclusive, by code alone.
 
@@ -1138,6 +1147,7 @@ class UnderstandStagePlanner:
             unsure_words: Their words showing they are still unsure; "" for
                 none kept.
             now: The current time.
+            undo_log: Takes the form back if the reply is dropped.
 
         Returns:
             The saved form, at Explore it together, and a Brief to say
@@ -1153,7 +1163,7 @@ class UnderstandStagePlanner:
             form=StagePlanForm(step_aim=INCONCLUSIVE_STEP_AIM),
             made_at=now,
         )
-        self._repositories.stage_plans.add(stage_plan)
+        save_stage_plan(self._repositories, stage_plan, undo_log)
         name = names.get(journey.id, formulation.plain_name)
         lines = [
             f'What this reply is for: the Understand Journey on "{name}": it '

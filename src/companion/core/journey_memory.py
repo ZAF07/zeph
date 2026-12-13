@@ -11,6 +11,7 @@ is marked asked and the knowledge the reply offered is logged.
 import logging
 from collections.abc import Sequence
 from datetime import datetime
+from functools import partial
 from uuid import UUID, uuid4
 
 from companion.core.journey_evidence import evidence_context_for
@@ -26,6 +27,7 @@ from companion.core.models import (
     ConversationMessage,
     Formulation,
     HowItLanded,
+    JourneyQuestion,
     JourneyStepName,
     KnowledgeLookup,
     KnowledgeOffered,
@@ -35,6 +37,7 @@ from companion.core.models import (
 )
 from companion.core.platform_settings import JOURNEY_EVIDENCE_CONTEXT_MESSAGES
 from companion.core.ports import Clock, Repositories
+from companion.core.undo_log import UndoLog
 
 logger = logging.getLogger(__name__)
 
@@ -71,6 +74,7 @@ class JourneyMemoryKeeper:
         updates: MemoryUpdates,
         numbered: NumberedMemory,
         messages: Sequence[ConversationMessage],
+        undo_log: UndoLog,
     ) -> bool:
         """Apply the Journey check's memory updates, under the word-for-word rule.
 
@@ -85,6 +89,7 @@ class JourneyMemoryKeeper:
             updates: What the check said changes.
             numbered: The memory as the check saw it.
             messages: The recent messages, oldest first.
+            undo_log: Puts the memory back as it was if the reply is dropped.
 
         Returns:
             Whether an answer to a Journey question or new words that speak
@@ -101,7 +106,11 @@ class JourneyMemoryKeeper:
             if question is None or context is None:
                 logger.warning("Refused a Journey question's answer")
                 continue
-            store.save_question(answer_question(question, answered.quote, context, now))
+            self._save_question(
+                answer_question(question, answered.quote, context, now),
+                question,
+                undo_log,
+            )
             answered_any = True
         kept_quotes = {item.quote for item in numbered.memory.words}
         new_words = []
@@ -123,13 +132,19 @@ class JourneyMemoryKeeper:
                 )
             )
         store.add_words(new_words)
+        undo_log.add(lambda: store.delete_words([item.id for item in new_words]))
         for landed in updates.landed:
             offered = numbered.offered.get(landed.number)
             if offered is not None:
                 store.set_landed(offered.id, landed.landed)
+                undo_log.add(partial(store.set_landed, offered.id, offered.landed))
         if updates.scope and updates.scope != formulation.scope:
-            self._repositories.formulations.set_scope(
-                formulation.id, updates.scope, now
+            formulations = self._repositories.formulations
+            formulations.set_scope(formulation.id, updates.scope, now)
+            undo_log.add(
+                lambda: formulations.set_scope(
+                    formulation.id, formulation.scope, formulation.updated_at
+                )
             )
         return answered_any or bool(new_words)
 
@@ -140,6 +155,7 @@ class JourneyMemoryKeeper:
         state: JourneyStepName,
         form: StagePlanForm,
         numbered: NumberedMemory,
+        undo_log: UndoLog,
     ) -> UUID | None:
         """Keep the question a plan made, before its reply is sent.
 
@@ -149,6 +165,8 @@ class JourneyMemoryKeeper:
             state: The Journey's state.
             form: The Stage Planner's form.
             numbered: The memory as the planner saw it.
+            undo_log: Puts the question back as it was if the reply is
+                dropped.
 
         Returns:
             The kept question's ID when this reply asks it, so it can be
@@ -164,8 +182,33 @@ class JourneyMemoryKeeper:
         )
         if question is None:
             return None
-        self._repositories.journey_memory.save_question(question)
+        before = next(
+            (item for item in numbered.memory.questions if item.id == question.id),
+            None,
+        )
+        self._save_question(question, before, undo_log)
         return question.id if form.question_now else None
+
+    def _save_question(
+        self,
+        question: JourneyQuestion,
+        before: JourneyQuestion | None,
+        undo_log: UndoLog,
+    ) -> None:
+        """Save a Journey question, to be put back if the reply is dropped.
+
+        Args:
+            question: The question as it should be stored.
+            before: The question as it was stored; None for a new one.
+            undo_log: Puts it back as it was, or deletes a new one, if the
+                reply is dropped.
+        """
+        store = self._repositories.journey_memory
+        store.save_question(question)
+        if before is None:
+            undo_log.add(lambda: store.delete_question(question.id))
+        else:
+            undo_log.add(lambda: store.save_question(before))
 
     def record_sent(
         self,

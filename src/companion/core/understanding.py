@@ -28,6 +28,7 @@ from companion.core.platform_settings import (
 )
 from companion.core.ports import Clock, Repositories
 from companion.core.recent_messages import RecentMessages, describe_recent_messages
+from companion.core.undo_log import UndoLog
 from companion.core.usage import UsageRecordingChatModel
 
 logger = logging.getLogger(__name__)
@@ -362,6 +363,7 @@ class UnderstandingService:
         snapshot: UserSnapshot,
         recent: RecentMessages,
         portrait: str | None,
+        undo_log: UndoLog,
         gaps_filled: str = "",
     ) -> Understanding:
         """Make and save the Understanding of the Conversation's newest Message.
@@ -374,6 +376,7 @@ class UnderstandingService:
             snapshot: The User being answered.
             recent: The Recent Messages, ending with the Message.
             portrait: The User Portrait; None if it isn't written yet.
+            undo_log: Takes the Understanding back if the reply is dropped.
             gaps_filled: The Journey gaps their words filled since their
                 last message, written out; "" for none.
 
@@ -401,6 +404,7 @@ class UnderstandingService:
             is_fallback=model_form is None,
         )
         self._repositories.understandings.add(understanding)
+        undo_log.add(lambda: self._repositories.understandings.delete(understanding.id))
         self._model_call_log.record_understanding_shape(
             snapshot, describe_understanding_shape(form)
         )
