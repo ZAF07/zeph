@@ -89,6 +89,43 @@
         "looked_like": "Family talks in the teens, or a partner in the twenties, that were short on warmth and heavy on criticism can go with feeling less secure and less at ease relying on others.",
         "fact_check_id": "FC-032"
       }
+    ],
+    "examples": [
+      {
+        "move": "Reframe",
+        "user": "Lost my job a month ago and only told my parents yesterday. Mum's hurt I kept it from her.",
+        "good": "For some people, sorting it out alone first feels safer than letting anyone in while it's still raw. Was it like that for you, or was something else going on?",
+        "bad": "You kept it from her because you learned as a kid that nobody would be there for you.",
+        "why": "The good reply offers going it alone as one possible reading and checks it; the bad one guesses at their childhood as if it were fact."
+      },
+      {
+        "move": "Observe",
+        "user": "Honestly I don't need anyone, I sort my own stuff out. Was nice that the team asked me to drinks though.",
+        "good": "I noticed two things in that: you don't feel you need anyone, and being asked along still felt good. Both can be true at once. What was nice about being asked?",
+        "bad": "Everyone needs people. Deep down you're just hiding how much you feel.",
+        "why": "The good reply reflects back what they said without judging; the bad one lectures and claims to know their hidden feelings."
+      },
+      {
+        "move": "Ask",
+        "user": "My boyfriend wants us to move in together and I just feel like I can't breathe when he brings it up.",
+        "good": "For some people, a big step toward closeness makes part of them tense up and want room, even with someone they love. Where else have you felt that, if anywhere?",
+        "bad": "Sounds like you're a dismissive avoidant. They always feel smothered when things get serious.",
+        "why": "The good reply explains the pull for room and asks where else it shows up; the bad one puts them in a box."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "When someone you care about wants more time with you, what comes first: a pull to step back, or a worry that they might leave?",
+        "tells_apart_from": "anxious attachment"
+      },
+      {
+        "question": "How do you feel when one of the few people you're closest to asks how you really are: at ease, or tense?",
+        "tells_apart_from": "introversion or simply liking time alone"
+      },
+      {
+        "question": "How is it with the other people close to you, like family or friends: do you pull back from them like this too, or is it mostly with this one person?",
+        "tells_apart_from": "pulling back from one person"
+      }
     ]
   },
   "links": {},

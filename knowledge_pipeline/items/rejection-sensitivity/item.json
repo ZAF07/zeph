@@ -80,6 +80,47 @@
         "looked_like": "Looking back, some people recall being mistreated as children, especially emotionally. The link is small, memory can be coloured by how someone feels now, and Zeph raises this only if the person brings it up.",
         "fact_check_id": "FC-028"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "Sent my best mate a long message this morning. She's read it and said nothing. Pretty sure she's sick of me.",
+        "good": "When part of you is already braced for a no, a silence like that can land as proof, so the hurt comes fast. It might mean that, or it might mean something else. What did you expect her to say before you sent it?",
+        "bad": "She's probably just busy, don't overthink it.",
+        "why": "The good reply explains why the silence feels like proof and keeps both readings open; the bad one brushes off the hurt and claims to know the friend."
+      },
+      {
+        "move": "Challenge",
+        "user": "I need to ask my brother to borrow some money but there's no point, he'll just say no.",
+        "good": "Being sure of a no ahead of time can feel like protection, because then it can't catch you off guard, but it can also stop you asking at all. What makes you so certain with him?",
+        "bad": "You expect rejection because of how you were treated growing up.",
+        "why": "The good reply explains why being sure of a no can feel safe and asks about him; the bad one assumes a past of mistreatment."
+      },
+      {
+        "move": "Synthesise",
+        "user": "My boss sent a one-line reply to my report and I've stewed all day. Same as when my girlfriend went quiet on Sunday.",
+        "good": "In both, a short or quiet moment came first, then hours of stewing. I wonder if, in between, there was a sense they'd gone off you, though either of them could really have been off with you. What did you first think the boss's reply meant?",
+        "bad": "That sounds like rejection sensitive dysphoria. It's really common in people with ADHD.",
+        "why": "The good reply links the two moments into one possible loop and keeps it open; the bad one hands them a popular label like a diagnosis."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "How is it with friends, family or people at work: do you brace for a no with them too, or is it mostly with your partner?",
+        "tells_apart_from": "anxious attachment"
+      },
+      {
+        "question": "How do you feel about yourself on a day when nobody has let you down: mostly okay, or low anyway?",
+        "tells_apart_from": "low self-esteem"
+      },
+      {
+        "question": "What else do you find yourself going over and over: mostly moments where someone might have turned away from you, or other things too, like mistakes, worries or plans?",
+        "tells_apart_from": "rumination"
+      },
+      {
+        "question": "What has this person done lately, warm or cool, that tells you how they feel about you?",
+        "tells_apart_from": "the other person really pulling away"
+      }
     ]
   },
   "sources": [

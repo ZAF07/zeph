@@ -200,7 +200,7 @@ Why bad: the route names no route; `looked_like` is 4 words, blames, and states 
 
 | Part | Rule |
 |---|---|
-| `question` | Ends with "?". Open: its first word is what, how, where, when, which or who. Lint fails any other first word, so a yes-or-no question ("Do you…", "Is it…", "Could you…") never passes. Not "why": it can sound like blame. Never leads to an answer. |
+| `question` | Ends with "?". Open: its first word is what, how, where, when, which or who (or a contraction such as "what's"). Lint fails any other first word, so a yes-or-no question ("Do you…", "Is it…", "Could you…") never passes. Not "why": it can sound like blame. Never leads to an answer. |
 | `about` | 6+ words. The part of the concept this question opens up. Every question is tied to a different part. |
 
 Good:
@@ -358,7 +358,7 @@ Each comes from one of the item's `limitations` that says what the idea is often
 
 | Part | Rule |
 |---|---|
-| `question` | An open question about the person's own life that would tell the two apart. Starts with what, how, where, when, which or who, and ends with "?". |
+| `question` | An open question about the person's own life that would tell the two apart. Starts with what, how, where, when, which or who (or a contraction such as "what's"), and ends with "?". |
 | `tells_apart_from` | The look-alike it separates this item from, named the way the limitation names it. |
 
 Good:

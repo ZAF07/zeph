@@ -655,3 +655,15 @@ def test_the_calibration_items_pass_lint(slug: str) -> None:
     problems, _ = lint_item(ITEMS_DIR / slug, None, item_types)
 
     assert problems == []
+
+
+def test_a_question_may_open_with_a_contraction_of_an_open_word() -> None:
+    item = example_item()
+    item["version"]["look_alike_questions"][0]["question"] = (
+        "What’s on your mind more: the worst case, or the most likely one?"
+    )
+    item["version"]["look_alike_questions"][1]["question"] = (
+        "How's it different from how you see things in general?"
+    )
+
+    assert item_problems(item) == []

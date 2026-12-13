@@ -447,7 +447,7 @@ def open_question_problems(name: str, question: str) -> list[str]:
     problems: list[str] = []
     if not question.endswith("?"):
         problems.append(f"{name} must end with a question mark.")
-    first_word = question.split()[0].lower().strip(",")
+    first_word = re.split(r"['’]", question.split()[0].lower().strip(","))[0]
     if first_word not in OPEN_QUESTION_STARTS:
         problems.append(
             f"{name} starts with '{first_word}'; an open question starts with "
