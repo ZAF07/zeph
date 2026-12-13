@@ -161,7 +161,44 @@
         "fact_check_id": "FC-016"
       }
     ],
-    "content": {}
+    "content": {},
+    "examples": [
+      {
+        "move": "Observe",
+        "user": "I should be able to write this report in an hour. It's taken me all afternoon and I'm so angry at myself.",
+        "good": "I notice the hour came first, and the anger came when the afternoon didn't fit it. Sometimes a time limit like that is a real requirement. Sometimes it comes from a picture of who we think we should be, one that doesn't count what's possible on a given day. Where did the hour come from: something the job really needs, or your own sense of how fast you should be?",
+        "bad": "An hour is unrealistic for a report. You need to set more realistic goals.",
+        "why": "The good reply leaves room that the hour is a real requirement, offers the inner picture as one possibility and asks which it is; the bad one rules on their standard and hands them a fix."
+      },
+      {
+        "move": "Challenge",
+        "user": "I'm meant to be the one who's always there for everyone. Missed a friend's birthday drinks because I was exhausted and I can't let it go.",
+        "good": "Some of \"always there\" may be a value you truly choose. Part of it might also be a picture of who you think you have to be, one that doesn't count what you can give on a night you're exhausted. What can you really give on a night when you're that exhausted?",
+        "bad": "You should never feel bad for putting yourself first. Your rest matters more than someone else's party.",
+        "why": "The good reply keeps room for a value they truly hold, offers the picture as a possibility and asks what is really possible for them when exhausted; the bad one tells them what to value."
+      },
+      {
+        "move": "Synthesise",
+        "user": "Should be fitter, should be saving more, should call my parents more, should be better at my job. Honestly feels like I fail at everything.",
+        "good": "That's a lot to carry at once. Putting those side by side: fitter, saving more, calling your parents more, better at your job. Each might be something you truly want. Taken together, though, they might add up to a picture of who you think you have to be, and next to a picture no one could reach, everything can feel like failing. Which one on the list feels most like your own wish, and which most like \"I must, or else\"?",
+        "bad": "That sounds like the tyranny of the should. Those are all fair goals though, so just pick one and start on it.",
+        "why": "The good reply opens warmly, offers the list as one possible picture and asks which parts are truly theirs; the bad one names the idea and jumps to advice."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What happens when you fall a bit short of this: it feels like a hope not met yet and you carry on, you turn hard on yourself, or some of each?",
+        "tells_apart_from": "Higgins's ideal self, a person's ordinary hopes"
+      },
+      {
+        "question": "What do you think of yourself most of the time: badly in general, mostly fine until you fall short of who you think you should be, or a mix?",
+        "tells_apart_from": "simply thinking badly of yourself (low self-esteem)"
+      },
+      {
+        "question": "What does it feel like when you go against this standard: that you've let down someone or something you care about, that you're not who you're supposed to be, or both?",
+        "tells_apart_from": "conscience"
+      }
+    ]
   },
   "links": {
     "pairs_with": [
@@ -1399,6 +1436,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T05:21:49.340959+00:00"
+    "approved_at": "2026-12-13T08:47:27.966387+00:00"
   }
 }

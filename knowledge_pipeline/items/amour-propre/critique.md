@@ -1,28 +1,31 @@
-# Critique: amour-propre — round 3
+# Critique: amour-propre — round 2 (add mode: examples, look_alike_questions)
 Verdict: PASS
-Lint: PASS
+Lint: PASS (`./kp added amour-propre`)
 
 ## Checklist
-1. No overclaiming: PASS — Every Rousseau point is worded as his view or a named scholar's reading. "Worthy vs better" is called one common reading, with the scholars' disagreement shown. FC-009 (Contested) is written as contested. The psychology parallels stay parallels (FC-016). The "selfishness" correction matches FC-030.
-2. Claims match the ledger: PASS — All 29 ids are green-lit, and kind and status are copied exactly. The new FC-002 and FC-008 wording says the same as the ledger, no stronger (279 and 268 characters, both under 300). FC-028 is not used.
-3. Indicators: PASS — There are 6, everyday and grounded in research.md, and none names the item. Signs 5 and 6 set it apart from social-comparison.
-4. No diagnosis: PASS — Narcissism appears only as a look-alike and in the not_when that says never to label anyone.
-5. Plain English: PASS — No "SEP" is left in any field or claim statement. "Fall" and "redemption" appear only in source quotes and evidence summaries. Every term is explained.
-6. Limitations: PASS — They say it is a view, not a finding. Look-alikes are named and the five myths are corrected. "Selfishness" is a translation note only, FC-029 is in its young-love context, and no upbringing is blamed.
-7. Kindness: PASS — Nothing judges or blames, and the wish to be valued is treated as ordinary throughout.
-8. Operational: PASS — The item says when to use it, what to explore and what not to assume, and it goes further than the framework.
-9. Fit for Zeph (concept): PASS — Zeph can use it to help someone reflect on what kind of regard they are after, without lecturing.
-10. Right type: PASS — It is a lens. Its causal parts stay worded as Rousseau's view.
-11. origins: n/a
-12. reflection_questions: PASS — There are 6, all open, none leading, and they cover every listed part of the idea, amour de soi included.
-13. misreadings: PASS — All 7 are found in the research, and each correction says what the idea holds instead.
-14. steps: n/a
-15. dose: n/a
-16. signs_its_working: n/a
-17. obstacles: n/a
-18. not_when: PASS — There are 5, and every green-lit safety limitation is covered (FC-017, FC-018, FC-019, FC-020, FC-010). The crisis entry includes "in crisis or very low".
-19. Links: PASS — social-comparison rests on FC-025; people-pleasing on FC-026, hedged; perfectionism on FC-027, by idea only and hedged. impostor-phenomenon is not linked (FC-028).
-20. No field of another type: PASS — `content` is `{}`, no field belongs to another type, and no spin-off appears.
+1. No overclaiming: n/a (add mode)
+2. Claims match the ledger: n/a (add mode)
+3. Indicators: n/a (add mode)
+4. No diagnosis: n/a (add mode)
+5. Plain English: n/a (add mode)
+6. Limitations: n/a (add mode)
+7. Kindness: n/a (add mode)
+8. Operational: n/a (add mode)
+9. Fit for Zeph, by type: n/a (add mode)
+10. Right type: n/a (add mode)
+11. origins: n/a (add mode)
+12. reflection_questions: n/a (add mode)
+13. misreadings: n/a (add mode)
+14. steps: n/a (add mode)
+15. dose: n/a (add mode)
+16. signs_its_working: n/a (add mode)
+17. obstacles: n/a (add mode)
+18. not_when: n/a (add mode)
+19. Links: n/a (add mode)
+20. No field of another type: n/a (add mode)
+21. Reasoning quality: n/a (add mode)
+22. examples: PASS — Both round-1 failures are fixed. The openers now differ: Ex1 "There's nothing odd about wanting…", Ex2 "Wanting your art to be seen…", Ex3 starts from their own word "look" and then "Of course you'd want your family's respect". Ex1 now checks the reading ("Does that fit, or was it something else that made yours feel like nothing?") and leaves room for another reason. Its `why` is updated to match. Ex3's "Of course you'd want your family's respect" goes slightly past what they said, but it is held as a possibility by "I wonder if some of that is in it" before the question, so it passes. No reply names the idea, adds a fact or blames the parents.
+23. look_alike_questions: PASS — Question 2's options are now even: "being seen and respected by people", "the thing itself (the money, the role, the win) for what it gives you", or "a mix of both". The option is no longer worded as selfish (limitation 6). It still separates the wish for regard from wanting the thing for its own sake, the line limitation 13 draws. The social-comparison question is unchanged and passes. Two questions is right, as in round 1.
 
 ## Failures to fix
 None.

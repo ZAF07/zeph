@@ -1,28 +1,35 @@
-# Critique: akrasia — round 2
+# Critique: akrasia — round 1 (add mode: examples, look_alike_questions)
 Verdict: PASS
-Lint: PASS (1 WARN: may-holton-2012 year 2012 vs Crossref 2010. Acceptable: Crossref gives the online-first year; 2012 is the print year of volume 157, and `metadata.note` says "Online 2010; in print 2012, volume 157".)
+Lint: PASS (`./kp added akrasia`)
 
 ## Checklist
-1. No overclaiming: PASS — Philosophy is worded as views throughout ("On Aristotle's view", "Socrates, as Plato tells it", "as SEP describes it", "Henden argues"). The psychology is always called "a parallel, not a test of akrasia". No "causes". The Contested claims (FC-009, FC-013, FC-014, FC-017) are written with both sides. The item never says procrastination is akrasia or that Aristotle explains it, and Stroud's view (FC-013) travels with every mention of procrastination. d = .65 does not appear (the only ".65" in the file is inside Steel's DOI).
-2. Claims match the ledger: PASS — 26 claims, all green-lit. Kind and status are copied exactly. FC-014 is `contested`. FC-015 (Myth) is a `limitation`. FC-025 is gone, along with its source. FC-020's softened statement ("loss of drive can be part of long-lasting low mood") keeps the ledger's meaning and is no stronger.
-3. Indicators: PASS — There are 8, all everyday and grounded. `indicators[5]` now reads "keeps breaking the same resolution, like bed by eleven, and says each time 'I knew right then I should stop'". That carries the clash with a judgement held in the moment, so it no longer blurs into Holton's resolution-breaking. Together the indicators set this apart from ordinary lapses and procrastination.
-4. No diagnosis: PASS — No field Zeph says to the person names a condition. The not_when entries describe only what can be seen in a chat. FC-020 is softened. "ADHD" stays only inside FC-021's statement about stigma research, in brackets after "attention difficulties", and in source titles. That is acceptable at the evidence level.
-5. Plain English: PASS — Terms are explained and there are no banned words. A small grammar slip in `limitations[0]` is left from the edit ("…intending and doing, and everyday temptations is a parallel only"). It is optional to fix: "…intending and doing and on everyday temptations is a parallel only".
-6. Limitations: PASS — There are 8. The look-alikes are named and the myths corrected (weak or lazy, "must not care", the willpower fuel tank as contested).
-7. Kindness: PASS — Nothing calls a person weak or lazy. Those words appear only as the person's own words, and the item then corrects them. "Half-wicked" and "curable" are not used.
-8. Operational: PASS — Applicability, explanation and limitations say when to use the item, what to explore and what not to assume. The item is far more specific than the virtue-ethics framework.
-9. Fit for Zeph (concept): PASS — It helps a person reflect on one moment without lecturing.
-10. Right type: PASS — `concept`. Its only "why" is Aristotle's view, not a testable causal claim.
-11. origins: n/a
-12. reflection_questions: PASS — There are 6, each with an allowed open first word and a different `about`. None leads to an answer.
-13. misreadings: PASS — There are 7, all from the research. The correction for the third now reads "On Aristotle's view, people who see the moment coming are less often carried off by feeling before they think". That stays within FC-003 (feeling leading before thinking), and the if-then practice is gone.
-14. steps: n/a
-15. dose: n/a
-16. signs_its_working: n/a
-17. obstacles: n/a
-18. not_when: PASS — There are 7, all visible in a chat. Each says "could add blame", "may not suit" or similar, and says what Zeph does instead. No `why` names a condition about the person. Each rests on a green-lit `limitation` claim (FC-018 to FC-024), and every ledger safety point is covered.
-19. Links: PASS — `procrastination-as-mood-repair` exists (a mechanism). The fit is backed by research "Link candidates" and FC-028 and FC-016, with FC-013 travelling with it.
-20. No field of another type: PASS — No other-type fields. `content` is `{}`. No spin-off material remains: the if-then plan is removed, and the harmony lens (FC-026) is part of Aristotle's own account, kept as the ledger advises.
+1. No overclaiming: n/a (add mode)
+2. Claims match the ledger: n/a (add mode)
+3. Indicators: n/a (add mode)
+4. No diagnosis: n/a (add mode)
+5. Plain English: n/a (add mode)
+6. Limitations: n/a (add mode)
+7. Kindness: n/a (add mode)
+8. Operational: n/a (add mode)
+9. Fit for Zeph, by type: n/a (add mode)
+10. Right type: n/a (add mode)
+11. origins: n/a (add mode)
+12. reflection_questions: n/a (add mode)
+13. misreadings: n/a (add mode)
+14. steps: n/a (add mode)
+15. dose: n/a (add mode)
+16. signs_its_working: n/a (add mode)
+17. obstacles: n/a (add mode)
+18. not_when: n/a (add mode)
+19. Links: n/a (add mode)
+20. No field of another type: n/a (add mode)
+21. Reasoning quality: n/a (add mode)
+22. examples: PASS — Three Moves (Explain, Reframe, Get curious) in three situations (phone in bed and sleep, a family dinner, cooking at home). Each good reply teaches a why from the item: knowing that is there but not active in the moment (Aristotle's "knowing only in a way", offered as "one way to see it"); a feeling pulling against a choice already made, which is not being a bad person (FC-006), then the weakness-versus-impetuosity question; and the pull-against-judgement reading set evenly beside a real limit (limitation 3, not_when FC-023). No reply names the idea, adds a fact, or says they need more willpower. Closing questions differ. Bad replies are real failures: the Socratic "you must not care" (limitation 6), a dismissive "everyone snaps at family" the item doesn't hold, and the contested fuel-tank idea stated as fact (limitation 5). Each `why` matches its reply. The brother is named by the user, so no gender is guessed.
+23. look_alike_questions: PASS — Three, each grounded in a limitation and labelled the way it names the look-alike: everyday lapses (limitation 3); Holton's resolution-breaking over time (limitation 3), where "still the plan, or had the other thing started to look better" is the real line between acting against a present judgement and a judgement that shifted; and procrastination (limitation 4, Stroud: one clear moment versus a slow drift with no set start). Each offers every side evenly, opens with a word that fits its options, uses no jargon, and anyone could answer it.
 
 ## Failures to fix
-None. (Optional: the grammar slip in `limitations[0]` noted at line 5.)
+None.
+
+Notes (not failures):
+- Leaving out addiction and compulsions is right. Limitation 8 sends both to `not_when` (FC-018, FC-019), where the step is to set the lens aside and gently suggest a professional. A look-alike question would have Zeph probe for an addiction or a compulsion, which is close to screening for a condition; the `not_when` situations are already things Zeph can see in the chat.
+- examples[1] (Reframe): "A strong feeling in the moment can pull against a choice you'd already made" is general and hedged ("can"), so it doesn't claim they had a strong feeling. Fine as is.

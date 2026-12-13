@@ -148,7 +148,44 @@
         "fact_check_id": "FC-017"
       }
     ],
-    "content": {}
+    "content": {},
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "I'm a lawyer because my parents wanted it. Ten years in and I don't even know if I like it.",
+        "good": "That's a big thing to notice. One way to see it is that a lot of life starts out as doing what's expected, and that's where most people begin. Then the question is less about finding a hidden \"real\" answer and more about which parts you'd now take up as your own, if any. When you think about the work itself, apart from what your parents wanted, what's it like for you?",
+        "bad": "Sounds like you've been living someone else's life. Time to quit and go find your true self.",
+        "why": "The good reply offers owning the parts they'd choose as one way to see it and leaves room they like some of it; the bad one decides for them and pushes the hidden true self."
+      },
+      {
+        "move": "Observe",
+        "user": "With my friends I'm loud and funny, with my family I barely talk. Which one is actually me?",
+        "good": "I notice you're asking which one is the real you, as if only one can be. Being different in different places is normal, and how much like yourself you feel in each one matters on its own. When you're quiet with your family, what's it like inside: at ease, holding back, or something else?",
+        "bad": "The real you is the one with your friends. You should be that person with your family too.",
+        "why": "The good reply treats being different in different places as normal and asks how each feels; the bad one picks their true self for them and tells them to act the same everywhere."
+      },
+      {
+        "move": "Get curious",
+        "user": "I never really decided to get engaged, it just kind of happened.",
+        "good": "Some paths feel like they just happened to us. On one view, though, leaving a choice alone is still a way of choosing, so part of this may already be yours, whichever way it goes. When you picture getting married, which parts feel like something you want, and which feel more like what people just do?",
+        "bad": "If you didn't choose it, you shouldn't be marrying them. Call it off before it's too late.",
+        "why": "The good reply offers \"leaving it is still choosing\" as one view and asks them to sort what feels theirs; the bad one decides their relationship for them."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What's closer to it: your picture of who you are keeps changing from day to day or person to person, it feels steady but you're not sure the life you've built is one you chose, or both?",
+        "tells_apart_from": "self-concept clarity"
+      },
+      {
+        "question": "What weighs on you more: feeling pushed or controlled in what you do day to day, wondering whether the bigger path you're on is one you'd take up as your own, or both?",
+        "tells_apart_from": "the need for autonomy"
+      },
+      {
+        "question": "What's closer to how it feels: there's a choice here you know is yours but it feels too hard to face, you're still working out what you'd even choose, or a bit of both?",
+        "tells_apart_from": "bad faith"
+      }
+    ]
   },
   "links": {
     "pairs_with": [
@@ -1408,6 +1445,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-11T10:34:37.848889+00:00"
+    "approved_at": "2026-12-13T08:47:27.966387+00:00"
   }
 }

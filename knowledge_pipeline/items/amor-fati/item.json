@@ -150,6 +150,43 @@
         "why": "Nietzsche wrote it as a wish, and on two readings it cannot be willed, so as a standard it only adds a should. If raised at all, offer it lightly as one way some people see things.",
         "fact_check_id": "FC-031"
       }
+    ],
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "Saw someone post about amor fati. So am I supposed to be grateful my business went under?",
+        "good": "Not grateful, no. As scholars read it, it isn't about being glad the bad thing happened or calling it good; the pain can still be felt and still counts. It's more a hope some people grow into slowly: coming to want nothing in their life to have been different, the hard parts too. No one has to reach it. What did you make of it when you saw that post?",
+        "bad": "Exactly. The Stoics taught that everything happens for a reason, so your business going under was meant to make you stronger.",
+        "why": "The good reply says what the idea does and doesn't ask, makes it no should, and asks what they made of it; the bad one repeats the Stoic and happened-for-a-reason myths."
+      },
+      {
+        "move": "Reframe",
+        "user": "If I hadn't moved abroad for that job I'd still have my friends back home. I keep going over it.",
+        "good": "That's a lot of \"if only\". One way to see it: there's fighting a past turn in your head, there's putting up with it through gritted teeth, and for some people there's a third thing, being able to look at their life with that move in it and not wish it away, while what it cost still counts. Few people reach that third one, and no one has to; none of these is the one you should be at. Is the move the part that feels fixed, or the friendships as well?",
+        "bad": "You should learn to love your fate, hard parts included. Wishing it had gone differently is just what keeps you stuck.",
+        "why": "The good reply lays out different ways of holding a past turn as one way to see it, says no one has to reach the third, and asks what still feels fixed; the bad one makes loving it a new should and claims wishing keeps them stuck."
+      },
+      {
+        "move": "Observe",
+        "user": "Turning 40 next week. Honestly I wouldn't change a thing, even the divorce.",
+        "good": "I notice you named the divorce in the same breath as not changing a thing. Some people come to look at their whole life and want none of it different, even while the divorce can still sting; for others, saying that is a way of not looking at a part that still hurts. Both happen. What's it like for you when you think about the divorce now?",
+        "bad": "Come on, nobody really wouldn't change a divorce. You're just covering up the pain.",
+        "why": "The good reply notices the divorce and leaves room for both readings before asking; the bad one decides they're covering a hurt."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "What's closer to how you feel about this turn in your life now: that nothing much matters anymore, that you still care how your life goes, or somewhere in between?",
+        "tells_apart_from": "resignation"
+      },
+      {
+        "question": "How would you feel about this part of your life if it had led to nothing good at all: much the same as now, or quite different?",
+        "tells_apart_from": "\"it happened for a reason\" or \"it made you stronger\""
+      },
+      {
+        "question": "What happens with any hurt in this when it comes up: you let yourself feel it, you push it down and put on a brave face, or a bit of each?",
+        "tells_apart_from": "\"feel great about it and put on a brave face\""
+      }
     ]
   },
   "links": {
@@ -884,6 +921,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-06T04:10:26.949928+00:00"
+    "approved_at": "2026-12-13T08:47:27.966387+00:00"
   }
 }
