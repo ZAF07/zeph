@@ -168,3 +168,4 @@ Sent back (round 1: all 9; all PASS in round 2):
   - 93c3d3f9 Issue 10: completed and archived with evidence; CONTEXT.md and ADR-0051 record every item holding examples and look-alike questions
 - Full suite after the rebase (one run): 3789 passed, exit 0.
 - Production gets all 83 items on its next deploy (the backend loads approved knowledge on start); each becomes one new published version, its fit unchanged.
+- Online `./kp lint` (with the Crossref DOI check) on all 89 items, finished after the merge: 89 PASS, exit 0. 14 WARNs, all about source details (a year or an author's spelling differing from Crossref's) on sources this issue didn't touch.
