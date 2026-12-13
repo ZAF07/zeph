@@ -107,4 +107,4 @@ Full suite after the rebase: 3804 passed, 1 failed (`test_texts_sent_in_a_row_ma
 ## Completion
 
 - Completed: 2026-12-13
-- Commit: <to be filled in manually>
+- Commit: 18af24a6 (merge into main)
