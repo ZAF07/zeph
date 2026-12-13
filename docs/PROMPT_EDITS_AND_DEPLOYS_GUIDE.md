@@ -945,3 +945,21 @@ Checked read-only on 13 Dec 2026 (SGT, Asia/Singapore): prod is at 0188, its Und
    > - An item's examples show the shape of a Move with that idea: what a good reply does, and how a bad one fails. They are not words to copy, and their situations are not theirs: build the reply from what they just said.
 
 **After the deploy:** `docker compose logs backend | grep "Kept the stored"` names `understand_stage_planner_prompt`; an Understand Stage Planner call's input in the Model Call Log shows "More about it:", "Everyday signs:" and "Its parts:" under each item.
+
+### 0197: an Observe that interprets needs a knowledge item (13 Dec 2026)
+
+0197 (journey-manager issue 07, grill Q15, ADR-0051) rewrites Observe's "how to do it" where it still reads as 0195 added it, and reloads the Understand Stage Planner prompt where no Admin edited it. The planner's answer now has `"interprets"`: true when the reply gives any reading of why they do or feel something, or of what it means. Code treats such a plan like one that explains: with no item it is sent back, then a gap note and web search, then the fallback. Observe stays the plain link ("you said X before, and now Y"). Found in the replay of your 11 Dec chat: Observe replies said "That sounds more like a rule you landed on than something you actually feel" with no item behind them.
+
+**Hand-merge `understand_stage_planner_prompt`** (prod's is your own rewrite, so 0197 keeps it). Do it after the 0195 and 0196 steps above. Without it, the planner never sets `interprets`, so an interpreting Observe still goes out with no item. In Dashboard → Platform Settings → Understand Stage Planner prompt:
+
+1. Under THE MOVES, change the Observe line to: "Observe: say what you noticed, linking what they just said to what they said before, in their words. Only the link ("you said X before, and now Y"): no reading of why or of what it means."
+2. Under MOVES AND KNOWLEDGE, in the line "What Zeph explains comes from these items…", replace its last sentence ("Code sends a plan that explains with no item back to you.") with:
+
+   > So does any reading of why they do or feel something, or of what it means ("sounds more like a rule you landed on than something you feel", "it looks like you stopped waiting on them", "might be how you protect it", a guess at what they feel underneath), whatever the Move, Observe included: set "interprets" true and choose its item. Code sends a plan that explains or interprets with no item back to you.
+
+3. In the line "When no item shown fits but the reply should explain something…", change "Otherwise plan a reply that explains nothing, with Get curious or Observe." to "Otherwise plan a reply that explains nothing and reads nothing into their words, with Get curious or an Observe that only links ("interprets" false)."
+4. Under ANSWER FORMAT, add after `"asks_question": true | false,`: `"interprets": true | false,` and, after the line explaining "asks_question", add: `"interprets": true when the reply gives any reading of why they do or feel something, or of what it means, in any Move; false when it only asks, acknowledges or links their words.`
+
+If you edited the Observe Move on the Moves page after 0195, 0197 keeps your wording: add the same rule to its "How to do it" yourself ("Only the link: no reading of why, of what it means or of what they feel underneath. A reading explains, so it needs a knowledge item.").
+
+**After the deploy:** `docker compose logs backend | grep "Kept the stored"` names `understand_stage_planner_prompt`; the Moves page shows Observe's new "How to do it"; an Understand Stage Plan in the Model Call Log has `"interprets"` in its answer.

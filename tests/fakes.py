@@ -639,6 +639,7 @@ def stage_plan_answer(
     asks_question: bool = False,
     topic: str | None = None,
     question: Mapping[str, object] | None = None,
+    interprets: bool = False,
 ) -> str:
     """Write a Stage Planner answer.
 
@@ -662,6 +663,8 @@ def stage_plan_answer(
             for none.
         question: The Journey question it plans: {"text", "when", "why",
             "queued"}; None for none.
+        interprets: Whether the reply gives a reading of why or what it
+            means.
 
     Returns:
         The answer as JSON.
@@ -669,6 +672,7 @@ def stage_plan_answer(
     return json.dumps(
         {
             "question": dict(question) if question is not None else None,
+            "interprets": interprets,
             "step_aim": step_aim,
             "read": read,
             "topic": topic,

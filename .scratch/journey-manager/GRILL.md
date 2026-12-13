@@ -177,6 +177,14 @@ Owner time: ~1 hour for calibration, ~10 minutes per batch.
 - **07 waits for calibration (09), not the full backfill (10).** The calibration batch includes the items the owner's 11–12 Dec friends chat uses. Backfill batches ship on each next deploy.
 - Decided by Claude: the planner sees the whole `explanation`; two new JSON columns on `knowledge_versions` (like `origins`); Track C works only in `knowledge_pipeline/`.
 
+### Q15. An Observe that interprets — decided (owner, 13 Dec 2026, during issue 07's replay)
+
+The replay of the owner's 11 Dec chat (first run, 16:46–17:08 SGT) showed Observe replies reading into their words with no item behind them, though the planner was shown 3–4 items: "That sounds more like a rule you landed on than something you actually feel", "It looks like you stopped waiting on them, which might be how you keep these friendships going". That is explaining from the model's own reasoning, against ADR-0051.
+
+- **Decided:** a reading of why they do or feel something, or of what it means ("sounds like", "looks like", "might be", a guess at what they feel underneath) explains, whatever the Move. It needs an item; issue 04's rule applies (asked once more, then a gap note and web search, then the fallback).
+- **Observe stays the plain link:** "you said X before, and now Y", "that's the second time the effort only went one way".
+- **How (decided by Claude):** the planner's form says `interprets` (true / false), and `explains_without_knowledge` counts an interpreting plan as explaining. It's a plan field, not a Move setting, so a reading slipped into Get curious is caught too. The fallback turns `interprets` off. Observe's "how to do it" and the planner prompt say so (migration 0197, reloaded unless edited; prod's prompt is Admin-edited, so hand-merge steps are in `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md`).
+
 ## Next (part 2)
 
 ADR-0051, `CONTEXT.md`, the PRD and the issues README updated; issues 08–11 written; 07's Blocked by updated.

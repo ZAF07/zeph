@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from typing import Any
 
 import pytest
@@ -20,6 +21,7 @@ __all__ = ["world"]
 
 THEY_SAID = "they listened, nothing changed"
 REFRAME_AIM = "Say that telling them was theirs to do, and what they do next isn't."
+OBSERVE_AIM = "Say it sounds more like a rule they landed on than what they feel."
 MEANS = "They're just saying hi."
 TOPIC = "what is and isn't in your control"
 SOURCE = WebSearchResult(
@@ -47,18 +49,31 @@ def explains_with_no_item(topic: str | None = None) -> str:
     return stage_plan_answer(REFRAME_AIM, lead_move="Reframe", topic=topic)
 
 
+def interprets_with_no_item() -> str:
+    """A plan that leads with Observe, reads into their words and chooses no item."""
+    return stage_plan_answer(OBSERVE_AIM, lead_move="Observe", interprets=True)
+
+
+@pytest.mark.parametrize(
+    ("first_plan", "lead_move"),
+    [(explains_with_no_item, "Reframe"), (interprets_with_no_item, "Observe")],
+    ids=["explaining Move", "Observe that interprets"],
+)
 def test_an_explaining_plan_with_no_item_is_asked_again_and_the_second_is_used(
-    world: World, web_search: FakeWebSearch
+    world: World,
+    web_search: FakeWebSearch,
+    first_plan: Callable[[], str],
+    lead_move: str,
 ) -> None:
     at_explore_together(world)
-    world.chat_model.script_understand_stage_planner(explains_with_no_item())
+    world.chat_model.script_understand_stage_planner(first_plan())
 
     say(
         world,
         THEY_SAID,
         stage_plan_answer(
             REFRAME_AIM,
-            lead_move="Reframe",
+            lead_move=lead_move,
             knowledge=[1],
             knowledge_point="What others do with it isn't theirs to carry.",
         ),

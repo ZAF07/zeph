@@ -1,7 +1,8 @@
 """What Zeph explains on an Understand Journey comes from knowledge (ADR-0051).
 
-Plain rules with no I/O. A Stage Plan whose lead or supporting Move explains
-must be built on a knowledge item it was shown. One with none is asked for
+Plain rules with no I/O. A Stage Plan whose lead or supporting Move explains,
+or whose reply gives a reading of why or what it means (`interprets`), must
+be built on a knowledge item it was shown. One with none is asked for
 once more. If it still has none, the gap is logged and the web is searched
 once; a usable result is given to the planner for that reply only. With
 nothing usable the reply explains nothing: it acknowledges what they said
@@ -20,14 +21,16 @@ from companion.core.models import (
 from companion.core.stage_planner import is_usable_when_asked_again
 
 NO_ITEM_NOTE = (
-    "Your plan for this reply makes a Move that explains, but chose no "
-    "knowledge item. What Zeph explains must come from a knowledge item shown "
-    "above, never from your own reasoning. Plan this reply again, one of three "
-    'ways. Choose the item the explanation is built on in "knowledge" and say '
-    'its point in "knowledge_point". Or, if no item shown fits, keep the Move, '
-    'leave "knowledge" empty and name in "topic", in a few words, what the '
-    "explanation is about. Or plan a reply that explains nothing: ask or "
-    "acknowledge."
+    "Your plan for this reply explains, or gives a reading of why or what it "
+    "means, but chose no knowledge item. What Zeph explains or reads into "
+    "their words must come from a knowledge item shown above, never from your "
+    "own reasoning. Plan this reply again, one of three ways. Choose the item "
+    'the explanation is built on in "knowledge" and say its point in '
+    '"knowledge_point". Or, if no item shown fits, keep the Move, leave '
+    '"knowledge" empty and name in "topic", in a few words, what the '
+    "explanation is about. Or plan a reply that explains nothing and reads "
+    "nothing into their words: ask, acknowledge, or only link what they said "
+    'to what they said before, with "interprets" false.'
 )
 WEB_SOURCE_NOTE = (
     "No knowledge item fits, so here is one web source to think with, for "
@@ -71,10 +74,12 @@ def explains_without_knowledge(form: StagePlanForm, moves: Sequence[Move]) -> bo
         moves: The Moves it may make.
 
     Returns:
-        True when its lead or supporting Move explains and it chose no item.
+        True when it chose no item and its lead or supporting Move explains
+        or its reply interprets.
     """
     made = {form.lead_move, form.support_move}
-    return not form.knowledge and bool(explaining_move_names(moves) & made)
+    explains = form.interprets or bool(explaining_move_names(moves) & made)
+    return explains and not form.knowledge
 
 
 def topic_to_search(form: StagePlanForm, what_they_mean: str) -> str:
@@ -114,14 +119,15 @@ def explaining_nothing(form: StagePlanForm, moves: Sequence[Move]) -> StagePlanF
         moves: The Moves it may make.
 
     Returns:
-        The plan with no explaining Move, no Read and no Step Check, whose
-        aim acknowledges what they said and asks for context.
+        The plan with no explaining Move, no reading, no Read and no Step
+        Check, whose aim acknowledges what they said and asks for context.
     """
     explaining = explaining_move_names(moves)
     return replace(
         form,
         step_aim=FALLBACK_ASK_AIM,
         read="",
+        interprets=False,
         lead_move=None if form.lead_move in explaining else form.lead_move,
         support_move=None if form.support_move in explaining else form.support_move,
         check_step_exit=False,

@@ -174,7 +174,7 @@ Get context ──(enough scope to say it)──▶ Share ──(yes, and heard 
 - Its form names the Move, the knowledge item(s) it built on, and any question, as queued or asked now.
 - **Moves per state:** Get context (Ask, Observe, Explain, Reframe). Share (Synthesise, then ask permission). Explore it together (Explain, Reframe, Challenge, Observe, Synthesise, Ask). Aware (Conclude). New Move rows: Observe, Synthesise, Explain, Challenge, Conclude. Today's Get curious, Mirror, Offer a perspective and Push map to Ask, Observe, Explain and Challenge for Journeys. Casual Moves are unchanged.
 - **The knowledge rule:**
-  - A plan whose Move explains (Explain, Reframe, Challenge, naming options) with no item chosen is refused and asked once more.
+  - A plan whose Move explains (Explain, Reframe, Challenge, naming options) with no item chosen is refused and asked once more. So is a plan that gives a reading of why or what it means in any Move, Observe included (the form's `interprets`; grill Q15). Observe stays the plain link.
   - Still none means a gap note, then the web search tool (the existing Tavily port, the same per-User daily limit). The source is kept on the plan.
   - Still nothing usable means the plan falls back to Ask or acknowledge.
 - Explain may say what the idea means openly. The idea's label is said only when asked.

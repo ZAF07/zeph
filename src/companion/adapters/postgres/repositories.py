@@ -2809,6 +2809,7 @@ class PostgresStagePlanRepository:
                         "shares_reason": form.shares_reason,
                         "asks_question": form.asks_question,
                         "topic": form.topic,
+                        "interprets": form.interprets,
                         "knowledge_rule": (
                             form.knowledge_rule.value if form.knowledge_rule else None
                         ),
@@ -2898,6 +2899,7 @@ def _to_stage_plan(row: Row[Any]) -> StagePlan:
             shares_reason=bool(form.get("shares_reason", False)),
             asks_question=form.get("asks_question") is True,
             topic=form.get("topic") or "",
+            interprets=form.get("interprets") is True,
             knowledge_rule=(
                 KnowledgeRuleOutcome(form["knowledge_rule"])
                 if form.get("knowledge_rule")

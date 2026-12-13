@@ -3894,6 +3894,10 @@ class StagePlanForm:
             check, never by the planner).
         topic: What knowledge the reply would need, in a few words, when it
             explains and no item fits; "" for none.
+        interprets: Whether the reply gives a reading of why they do or
+            feel something, or what it means ("sounds like", "might be"),
+            whatever its Move; such a reading explains, so it needs a
+            knowledge item (ADR-0051).
         knowledge_rule: How the plan met the knowledge rule on an Understand
             Journey; None when the rule wasn't applied.
         web_source_url: The address of the web source the plan was built
@@ -3923,6 +3927,7 @@ class StagePlanForm:
     asks_question: bool = False
     shares_reason: bool = False
     topic: str = ""
+    interprets: bool = False
     knowledge_rule: "KnowledgeRuleOutcome | None" = None
     web_source_url: str | None = None
     question: str = ""
