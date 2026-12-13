@@ -59,3 +59,4 @@ Setup: fresh worktree database (every migration ran on start, this issue's then 
   - Examples-only re-checks nothing, indicators do: `test_a_new_version_rechecks_patterns_only_when_its_fit_changed` (both cases; the examples case red before the change); live 06:40 and 06:52 Conversation ends.
   - `/run`: Comments above.
 - Docs: `CONTEXT.md` (Knowledge Version), ADR-0051 status line, `docs/message-pipeline/README.md` (Understand knowledge, knowledge re-check), `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md` (0194).
+- Checks: ruff, ruff format and mypy pass; full backend suite 3786 passed (13m35s) after the rebase onto issues 03 and 06. No Dashboard changes.
