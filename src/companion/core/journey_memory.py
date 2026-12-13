@@ -71,7 +71,7 @@ class JourneyMemoryKeeper:
         updates: MemoryUpdates,
         numbered: NumberedMemory,
         messages: Sequence[ConversationMessage],
-    ) -> None:
+    ) -> bool:
         """Apply the Journey check's memory updates, under the word-for-word rule.
 
         An answer or words whose quote none of the User's messages holds
@@ -85,9 +85,15 @@ class JourneyMemoryKeeper:
             updates: What the check said changes.
             numbered: The memory as the check saw it.
             messages: The recent messages, oldest first.
+
+        Returns:
+            Whether an answer to a Journey question or new words that speak
+            to the possible reason were kept, so their message is on the
+            Journey.
         """
         now = self._clock.now()
         size = snapshot.settings.get(JOURNEY_EVIDENCE_CONTEXT_MESSAGES)
+        answered_any = False
         store = self._repositories.journey_memory
         for answered in updates.answered:
             question = numbered.questions.get(answered.number)
@@ -96,6 +102,7 @@ class JourneyMemoryKeeper:
                 logger.warning("Refused a Journey question's answer")
                 continue
             store.save_question(answer_question(question, answered.quote, context, now))
+            answered_any = True
         kept_quotes = {item.quote for item in numbered.memory.words}
         new_words = []
         for said in updates.words:
@@ -124,6 +131,7 @@ class JourneyMemoryKeeper:
             self._repositories.formulations.set_scope(
                 formulation.id, updates.scope, now
             )
+        return answered_any or bool(new_words)
 
     def keep_planned_question(
         self,

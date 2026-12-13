@@ -37,6 +37,7 @@ from uuid import UUID, uuid4
 from companion.core.direction_rules import (
     DriftAction,
     describe_drift_for_planner,
+    drift_taken_back,
 )
 from companion.core.formulation_rules import (
     count_evidence_by_formulation,
@@ -709,7 +710,9 @@ class UnderstandStagePlanner:
             reminded: The Life Threads in mind.
             drift: What the reply does about a Drift: pull them back, or,
                 past the limit, ask whether to go on now or another time,
-                with no model call.
+                with no model call. None when the Journey check kept their
+                words or an answer from the message: it spoke to the
+                Journey, so the Drift is taken back.
             director_reason: Why the Conversation Director picked this
                 Journey now, shown to the planner.
             promised_topic: The note on the waiting Promised Topic, which
@@ -735,6 +738,9 @@ class UnderstandStagePlanner:
         ):
             outcome = self._journey_checker.check(snapshot, recent, *opened)
             journey_id = outcome.journey_id
+            if outcome.spoke_to_it and drift != DriftAction.NONE:
+                drift = DriftAction.NONE
+                self._take_back_drift(recent.conversation_id)
             their_yes = outcome.their_yes
             journeys = self._repositories.journeys.list_for_user(user_id)
             formulations = formulations_by_id(self._repositories, user_id)
@@ -915,6 +921,17 @@ class UnderstandStagePlanner:
             journey=journey,
             their_yes=their_yes if shares_reason else None,
         )
+
+    def _take_back_drift(self, conversation_id: UUID) -> None:
+        """Take back the Drift counted on this reply's Direction record.
+
+        Args:
+            conversation_id: The Conversation being replied in; its newest
+                Direction record is this reply's.
+        """
+        records = self._repositories.directions.list_for_conversation(conversation_id)
+        if records:
+            self._repositories.directions.replace(drift_taken_back(records[-1]))
 
     def record_after_reply(
         self, snapshot: UserSnapshot, conversation_id: UUID, planned: PlannedStage

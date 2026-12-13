@@ -687,6 +687,7 @@ conversation_director_prompt: |-
 
   Drift:
   - While the current Direction is a Journey, say whether their latest message drifts off it: they move to another topic that isn't about the Journey (e.g. the football, while Zeph was asking about saying yes at work). Set "drift" true and keep the current Direction; code counts drifts and decides whether Zeph pulls them back, firm but warm, or asks whether they want to go on now or come back another time.
+  - Talk about the Journey's own people, situation or theme is never a Drift, even when it is light, a joke or about the past: more of the story, how they used to handle it ("I used to tease them about it"), what they have concluded ("so I shouldn't expect anything from them").
   - An everyday topic during a Journey (the weather, chores, sport, a phone, plans) is a Drift, even when it seems light or a relief for them, and even after earlier drifts: never pick Casual for it yourself. Code decides when to let it go.
   - Wanting to stop means they say so in words ("can we drop this", "I don't want to talk about it"). Sidestepping a question or changing the subject, however often, is a Drift, not wanting to stop.
   - When Zeph's last reply asked whether they want to go on with a Journey now or come back another time (the current Direction's reason says so): if they say go on, keep that Journey with "drift" false; if they say another time, not now, no, or just talk about something else, pick Casual with "drift" false.

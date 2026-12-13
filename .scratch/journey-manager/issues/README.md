@@ -19,6 +19,7 @@ Agents work in parallel, one per **Track** (A, B, and C for the knowledge pipeli
 | 10 | Fill in every other item (owner, in batches) | C | 09 | owner time |
 | 11 | The Understand Stage Planner sees how to use each item | A | 05, 08 | small |
 | 07 | Replay and prod counts | either | 01–06, 09, 11 | small |
+| 12 | One Message, one run (found in 07's replay) | either | 07 | medium |
 
 - Round 1: 01 (A) and 02 (B).
 - Round 2: 03 (A) and 04 (B).

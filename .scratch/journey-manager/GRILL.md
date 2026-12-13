@@ -192,6 +192,12 @@ The second replay run (17:20 SGT) sent "What do you mean? / And yes of course / 
 - **Decided (owner):** fix the Director; the knowledge rule for Casual stays out of scope. While a Journey is current, a message that replies to or carries on Zeph's Journey talk (asks what Zeph meant, answers, adds to the same story) is Journey, never Casual. Casual is for a real change of topic, small talk or care (Q8: "Morning, I'm sick today" goes Casual; "Nah I'm good to go on" goes Journey).
 - **How (decided by Claude):** the Director's answer names `leave_reason` when it goes Casual while on a Journey, one of: asked to stop, not now, said no, leaving (busy or going), urgent new topic, strong new moment, Lead waiting (the reasons its prompt already allowed; leaving added after review). `hold_on_journey_talk` keeps the current Journey when a Casual pick names none, except after a natural stop, on a Direct ask, or when the Journey is no longer listed. The prompt says Openings are only for starting a Journey (migration 0198; prod's Director prompt is the seed, so it reloads).
 
+### Q17. On-topic talk counted as Drift, and bursts — decided (owner, 13 Dec 2026, during issue 07's final replay)
+
+In the final run (17:45 SGT), the 7-text burst about the friends and the mentor ("I used to be very vocal… told them off jokingly… I've figured that I shouldn't change them… so I should not expect anything from them") was called a "light aside" Drift on 3 restarts of the same reply, went past the limit of 2, asked "go on now or later?", and the rest of the chat went Casual.
+
+- **Decided (owner): fix both.** (1) Talk on the Journey's own topic is never a Drift: Director prompt lines, and a code check (decided by Claude): when the Journey check keeps an answer or new matching words from the message, or moves the state on their words, the Drift is taken back and the planner isn't told to pull back. Understand only: Reflect and Act have no Journey check yet. (2) A burst counts once: moved, with the Safeguard and the Understanding running once per Message, to issue 12 ("One Message, one run"), built right after 07. The wait for more texts stays as it is.
+
 ## Next (part 2)
 
 ADR-0051, `CONTEXT.md`, the PRD and the issues README updated; issues 08–11 written; 07's Blocked by updated.

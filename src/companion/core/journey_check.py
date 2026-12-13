@@ -19,7 +19,7 @@ The planner depends on the `JourneyChecker` port, not on this class.
 """
 
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Protocol
 from uuid import UUID
 
@@ -76,12 +76,16 @@ class JourneyCheckOutcome:
             it; the Journey rests once that reply was sent.
         unsure_words: Their words showing they are still unsure, when the
             Journey was left Inconclusive on a quote; "" otherwise.
+        spoke_to_it: Whether their message spoke to the Journey: the check
+            kept an answer or words from it, or moved the state on their
+            words. Such a message is never a Drift.
     """
 
     journey_id: UUID
     their_yes: TheirYes | None = None
     left_inconclusive: bool = False
     unsure_words: str = ""
+    spoke_to_it: bool = False
 
 
 class JourneyChecker(Protocol):
@@ -180,7 +184,8 @@ class JourneyCheck:
             formulation: Its Formulation.
 
         Returns:
-            The Journey to plan on and any yes to hearing the possible reason.
+            The Journey to plan on, any yes to hearing the possible reason,
+            and whether their message spoke to the Journey.
         """
         unchanged = JourneyCheckOutcome(journey_id=journey.id)
         step = next_step(journey)
@@ -190,7 +195,7 @@ class JourneyCheck:
         verdict = self._ask(snapshot, journey, step.step, formulation, recent, numbered)
         if verdict is None:
             return unchanged
-        self._memory.apply_updates(
+        kept = self._memory.apply_updates(
             snapshot,
             journey.id,
             formulation,
@@ -199,7 +204,7 @@ class JourneyCheck:
             recent.messages,
         )
         if verdict.state_change == StateChange.NONE:
-            return unchanged
+            return replace(unchanged, spoke_to_it=kept)
         context = evidence_context_for(
             recent.messages,
             verdict.quote,
@@ -210,8 +215,9 @@ class JourneyCheck:
             logger.warning(
                 "Refused a Journey check whose quote isn't in the User's messages"
             )
-            return unchanged
-        return self._apply(snapshot, journey, formulation, verdict, context)
+            return replace(unchanged, spoke_to_it=kept)
+        outcome = self._apply(snapshot, journey, formulation, verdict, context)
+        return replace(outcome, spoke_to_it=kept or verdict.quote is not None)
 
     def _apply(
         self,

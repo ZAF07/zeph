@@ -104,6 +104,7 @@ NO_FORMULATION_NAMES: Mapping[JourneyStage, str] = {
 }
 DIRECT_ASK_JOURNEY_DIRECTIONS = frozenset({Direction.UNDERSTAND, Direction.ACT})
 JOURNEY_ANSWER = "journey"
+TAKEN_BACK_DRIFT_REASON = "Not a Drift: the Journey check kept their words from it."
 KEPT_ON_JOURNEY_REASON = (
     "Their message carries on the Journey's talk and no reason to leave it "
     "was named: the Journey is kept."
@@ -1332,6 +1333,29 @@ def drift_action(record: DirectionRecord, limit: int) -> DriftAction:
     if is_past_limit(record.drift_count, limit):
         return DriftAction.ASK_TO_GO_ON
     return DriftAction.PULL_BACK
+
+
+def drift_taken_back(record: DirectionRecord) -> DirectionRecord:
+    """Take back a Drift the Director counted on a message that spoke to the Journey.
+
+    The Journey check kept their words or an answer from it, so it was on
+    the Journey, not a Drift (grill Q16).
+
+    Args:
+        record: The reply's Direction record.
+
+    Returns:
+        The record with no Drift and its count one lower; as it was when it
+        counted none.
+    """
+    if not record.drifted:
+        return record
+    return replace(
+        record,
+        drifted=False,
+        drift_count=max(record.drift_count - 1, 0),
+        reason=f"{TAKEN_BACK_DRIFT_REASON} {record.reason}",
+    )
 
 
 def is_past_limit(drift_count: int, limit: int) -> bool:
