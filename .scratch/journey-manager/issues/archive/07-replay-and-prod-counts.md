@@ -107,4 +107,4 @@ Total replay spend: $8.58 (owner approved each run). Written up for the owner in
   - Running app: replay run 4 (all three on, 11 of 12 replies on the Journey, every reading built on knowledge, the banter burst no Drift).
 - Filed: issue 12 (one Message, one run: bursts, the Safeguard and the Understanding run once per Message). Suggested, not filed: the Journey check dropping a self-corrected answer, and curly vs straight apostrophes refusing a correct quote (REPLAY.md).
 - Checks: ruff, ruff format and mypy pass; full backend suite 3803 passed (15m09s) after the rebase onto main (78ef6ca8).
-- Commit: <merge commit, filled in after the merge>
+- Commit: da20e2dd (merge into main: "Merge journey-manager issue 07: replay and prod counts"); branch commits 6189b7d5, 9fbb447c, dbb629f0, 8d855750, cedf7061, 51392aee, 3c54a543, 789478af, f9a6a1c3, 80c2023b, 66e7f830
