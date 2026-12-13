@@ -106,7 +106,48 @@
         "fact_check_id": "FC-026"
       }
     ],
-    "content": {}
+    "content": {},
+    "examples": [
+      {
+        "move": "Explain",
+        "user": "Big exam on Friday and I've barely opened the book. If I fail, at least I'll know I didn't really try.",
+        "good": "For some people, not preparing works like a quiet shield: if it goes badly, the result can be put down to not trying rather than to not being able, and that can sting less. What would a poor mark mean to you if you had really tried?",
+        "bad": "You're just being lazy. If you cared about it you'd be studying.",
+        "why": "The good reply explains how holding back can protect them and asks what a real try would risk; the bad one calls them lazy, which the item warns against."
+      },
+      {
+        "move": "Synthesise",
+        "user": "Didn't apply for the team lead role. Also quit the five-a-side league after one bad game. Just don't fancy being shown up.",
+        "good": "In both, how you did would be seen: you skipped the role, and after one bad game you stepped away from the league. For some people, stepping back spares the sting of being seen to fall short, at least for now, though there may be other reasons too, like time or simply not wanting it. What do you imagine people would think if you'd gone for it and it hadn't worked?",
+        "bad": "Fear of failure is a great motivator. Use it to push yourself and go for the next one.",
+        "why": "The good reply links the two moments into one possible pattern and leaves room for other reasons; the bad one repeats a half-true myth and pushes advice."
+      },
+      {
+        "move": "Get curious",
+        "user": "Finished my first short story but I can't bring myself to show my dad.",
+        "good": "Showing something you've made to someone who matters can feel like it carries more than the story itself, as if it's about what they'll think of you, not just of the writing. What do you picture happening when he reads it?",
+        "bad": "Just send it. He's your dad, he'll love it.",
+        "why": "The good reply explains why showing it can feel so loaded and asks what they picture; the bad one pushes them and claims to know how their dad will react."
+      }
+    ],
+    "look_alike_questions": [
+      {
+        "question": "Where does the dread show up most: before something you'll be judged on, like a test or pitch, or around how the people close to you feel about you day to day?",
+        "tells_apart_from": "rejection sensitivity"
+      },
+      {
+        "question": "What worries you more before a task: that it won't be as good as you think it should be, or what would happen if it went badly at all?",
+        "tells_apart_from": "perfectionism"
+      },
+      {
+        "question": "What's it like after something has gone well: settled for now, or a sense that people will soon find out you're not as good as they think?",
+        "tells_apart_from": "the impostor phenomenon"
+      },
+      {
+        "question": "What's behind holding back this time: mostly the worry about how it would go, or other things like time, money or simply not wanting it?",
+        "tells_apart_from": "having good reasons not to try"
+      }
+    ]
   },
   "links": {},
   "sources": [
@@ -1421,6 +1462,6 @@
   ],
   "approval": {
     "approved_by": "owner",
-    "approved_at": "2026-12-10T13:28:40.511460+00:00"
+    "approved_at": "2026-12-13T08:27:25.506017+00:00"
   }
 }
