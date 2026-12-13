@@ -93,5 +93,5 @@ The friends Formulations are grouped (three friends groups). Left apart: "notici
   - Prompts reloaded: migration 0189 (`reload_prompt_unless_edited`, both hashes match prod's stored prompts); worktree DB at 0189 with the new prompt loaded; docs: `docs/message-pipeline/README.md`, `docs/PROMPT_EDITS_AND_DEPLOYS_GUIDE.md` (0189, with the after-deploy merge steps), `CONTEXT.md` (Scope).
   - /run: rebuilt owner data (not `make db-copy`, which has no owner data; see Comments); dry-run output pasted above.
 - Checks: ruff, ruff format, mypy pass; full suite 3853 passed (9m32s).
-- Commit: (merge commit recorded below after merging)
+- Commit: 825957a2 (merge into main; branch commits 6fe61f8b, 1e9f1bc5, 26f6a08d)
 
