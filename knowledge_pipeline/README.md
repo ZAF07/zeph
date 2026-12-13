@@ -17,7 +17,7 @@ The user manual is `docs/knowledge-pipeline/user-manual.md`.
 - **Act (planned):** `practice` items give a User something to try. Reads `steps`, `dose`, `signs_its_working`, `obstacles` and `not_when`.
 - **Links:** a concept `pairs_with`, and a practice `targets`, a construct or mechanism (`knowledge_links`, by item). From a Formulation's item, Zeph follows the links to the concepts and practices that fit it.
 
-Every item has all the fields of its type and none of another's; the rules are in `.claude/skills/item-craft/SKILL.md` and `./kp lint` checks them.
+Every item has all the fields of its type and none of another's, plus `examples` and `look_alike_questions` on every type (read only by the Understand Stage Planner); the rules are in `.claude/skills/item-craft/SKILL.md` and `./kp lint` checks them.
 
 ## Gap list
 
@@ -54,7 +54,7 @@ Open Claude Code **in this folder** (so `.claude/` here is used), then:
 ```
 knowledge_pipeline/
 ├── CLAUDE.md, README.md, FLOW.md
-├── kp                      run a script: ./kp <tier|lint|load|approve|items|frameworks|gaps|measure> ...
+├── kp                      run a script: ./kp <tier|lint|added|load|approve|items|frameworks|gaps|measure> ...
 ├── batches/                proposed batches (you pick)
 ├── queries/                read-only measuring queries for `./kp measure`
 ├── gap-list.md             git-ignored; written by `./kp gaps`
@@ -79,6 +79,7 @@ src/companion/seed/approved_knowledge/   the app's copy, loaded on every start
 | `./kp tier --audit <slug>` | The fact-check gate: exits 1 on any FAIL |
 | `./kp lint <slug> ...` | Checks `item.json` against the note's field rules, the per-type fields and their minimum depth, the links (each slug in `items/` or the local database), the ledger, the frameworks and Crossref (`--offline` skips Crossref) |
 | `./kp approve <slug> ... [--by owner]` | Lints, checks every linked item is approved too, records the approval, copies the item into the app's seed data, publishes everything approved in the local database with its links, prints the checks |
+| `./kp added <slug> ...` | "Add to an existing item" mode: lints without Crossref, fails if anything but `examples` and `look_alike_questions` differs from the approved file, and prints the two fields for the owner, good and bad replies side by side |
 | `./kp load <slug> ...` | Loads a hidden draft into the local database with its fields and links, to try it out. Load the items it links first, or with it. Never reaches production. |
 | `./kp load --checks` | Prints only the checks and counts |
 | `./kp items` | Lists every item a link may name, with its type, from `items/` and the local database |

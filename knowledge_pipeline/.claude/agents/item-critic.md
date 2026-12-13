@@ -1,6 +1,6 @@
 ---
 name: item-critic
-description: Stage 4. Audits item.json against the fact-check ledger and the item-craft skill — overclaiming, jargon, weak or invented indicators, diagnoses, missing look-alikes, and every per-type field and link against item-craft's minimums — and returns PASS, REVISE or BLOCKED with numbered failures. Never edits the item.
+description: Stage 4. Audits item.json against the fact-check ledger and the item-craft skill — overclaiming, jargon, weak or invented indicators, diagnoses, missing look-alikes, every per-type field and link against item-craft's minimums, and the examples and look-alike questions (no new facts, no broken limitation) — and returns PASS, REVISE or BLOCKED with numbered failures. Never edits the item.
 tools: Read, Write, Glob, Bash
 skills: [item-craft, source-tiering]
 model: opus
@@ -61,6 +61,19 @@ Lint already counts entries and words against item-craft's minimums, so a lint P
 
     For each problem, list under "Failures to fix": the exact field, the wording, why it is a problem, and the correction. Never ask for a correction that needs evidence the fact-checker did not clear; if one would, say so and mark it BLOCKED only if the item can't be used without it.
 
+### Examples and look-alike questions (every type)
+
+22. **`examples`.** Check each against item-craft's table and its good and bad example:
+    - The `user` line sounds like a real message; the 3 are in different situations.
+    - The `good` reply teaches the "why" in plain words, never names the idea unasked, and asks about their life only when that helps.
+    - The `good` reply breaks none of the item's `limitations`. Read each limitation against each reply: a reply that treats a match as a fact, assumes a motive or an origin, or ignores a look-alike the limitations name, FAILS.
+    - **No new facts.** A `good` reply that states anything the item's fields and claims don't already hold (a number, "studies show", a cause) FAILS. Name the sentence.
+    - The `bad` reply is a failure Zeph could really make (labelling, lecturing, pinning, a fact the item doesn't hold, asking what they already said), not a straw man.
+    - A practice's examples only explain; any "try this" FAILS.
+23. **`look_alike_questions`.** Each comes from a limitation that names a look-alike, asks about the person's own life, leads to no answer, and really tells the two apart: a person for whom the look-alike fits would answer it differently.
+
+In add mode (the item is approved and only these two fields are new), check only 22 and 23; write the other lines as "n/a (add mode)". Run `./kp added <slug>` instead of `./kp lint <slug>`.
+
 ## Verdict
 
 - **PASS**: every line passes.
@@ -82,7 +95,9 @@ Lint: PASS | FAIL
 ...
 20. No field of another type: PASS | FAIL — <reason>
 21. Reasoning quality: PASS | FAIL — <reason>
-(Write every number from 1 to 21. Lines 11–18 for another type's fields are "n/a".)
+22. examples: PASS | FAIL — <reason>
+23. look_alike_questions: PASS | FAIL — <reason>
+(Write every number from 1 to 23. Lines 11–18 for another type's fields are "n/a".)
 
 ## Failures to fix
 1. <field>: <what is wrong> → <what would fix it>
