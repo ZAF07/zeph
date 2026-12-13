@@ -158,7 +158,7 @@ def test_the_stage_query_counts_a_plan_in_the_stage_it_was_made_in(
             {"id": journey_id, "user_id": user_id, "formulation_id": formulation_id},
         )
     add_stage_plan(engine, user_id, journey_id, "share", used_an_item=True)
-    add_stage_plan(engine, user_id, journey_id, "validate", used_an_item=False)
+    add_stage_plan(engine, user_id, journey_id, "explore_together", used_an_item=False)
     add_stage_plan(engine, user_id, journey_id, "meaning", used_an_item=False)
 
     with engine.connect() as connection:

@@ -191,7 +191,7 @@ def test_overwhelmed_mid_journey_goes_casual_with_no_pull_back_or_drift(
     assert journey(world, journey_id) == {"status": "active", "brush_offs": 0}
 
 
-def test_the_ask_on_an_understand_explore_step_is_kept_and_judged(
+def test_the_ask_on_an_understand_get_context_step_is_kept_and_judged(
     world: World,
 ) -> None:
     understand_journey(world)
@@ -213,7 +213,7 @@ def test_the_ask_on_an_understand_explore_step_is_kept_and_judged(
 
     assert len(world.chat_model.understand_stage_planner_calls) == planner_calls
     assert ASK_TO_GO_ON_AIM in world.chat_model.calls[-1].instructions
-    assert asks(world) == [{"step": "explore", "raised_by": "zeph"}]
+    assert asks(world) == [{"step": "get_context", "raised_by": "zeph"}]
     assert records(world)[-1] == ("understand", 3, True)
 
 
